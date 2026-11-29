@@ -346,7 +346,8 @@ theorem exists_repConfig {dc : Fin C.n → Fin C.n → ℕ} (hA : (C.network dc)
       totalCost C.c cfg.groups ≤ planCost C.c P ∧
       (∀ k, ∀ i ∈ cfg.groups k, i ∈ C.reps3) ∧
       ∀ k, cfg.roleLoad ⟨C.dR, C.dbR, dc⟩ k ≤ (M - 1) / C.rolesScale := by
-  obtain ⟨cfg, hsize, hcost, hload⟩ := hP.exists_roleConfig_of_domination hA C.c hpt
+  obtain ⟨cfg, hsize, -, hcost', hload⟩ := hP.exists_roleConfig_of_domination hA hpt
+  have hcost := hcost' C.c
   have hrep := domRep3_le C.d C.dbar C.c
   have hcfg : ∀ k, ∀ i ∈ (cfg.map (domRep3 C.d C.dbar C.c)).groups k, i ∈ C.reps3 :=
     fun k i hi => by
@@ -432,7 +433,8 @@ theorem searchWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.con
   split_ifs with hlist hclosed
   · by_contra hlt
     push Not at hlt
-    obtain ⟨S, hS, hsize, hcost, htmpl⟩ := schedulableDomination_all C.c hpt (hA hlist) hP
+    obtain ⟨S, hS, hsize, -, hcost', htmpl⟩ := schedulableDomination_all hpt (hA hlist) hP
+    have hcost := hcost' C.c
     set rep := domRep3 C.d C.dbar C.c with hrep
     have hreple := domRep3_le C.d C.dbar C.c
     have hS' := hS.map rep

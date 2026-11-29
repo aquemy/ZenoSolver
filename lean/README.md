@@ -143,10 +143,10 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Relaxation.lean` | The relaxation `L(T)`, memoised, and gcd scaling | `relaxCost`, `relaxRow`, `relaxedBoundAt`, `durationScale`, `scaledDurations` |
 | `ZenoFront/Shrink.lean` | Shrinking an admissible partition to `s` landings (SH, partition form); merging cities | `Admissible.exists_shrink`, `Admissible.map` |
 | `ZenoFront/AddPlane.lean` | Adding a plane (Lemma 4.2, AP) | `Admissible.addPlane`, `Admissible.addPlanes` |
-| `ZenoFront/Converse.lean` | (A1), the central landings of a route and their cost | `Network.A1`, `routeLandings`, `landCostSum_eq_cost` |
+| `ZenoFront/Converse.lean` | (A1), the central landings of a route and of a plan (a multiset of cities) and their cost; what a sub-multiset of the landings of a plan gives (Corollaries 4.9 and 5.11) | `Network.A1`, `routeLandings`, `landCostSum_eq_cost`, `planLandings`, `planCost_eq_cost_planLandings`, `cost_le_planCost_of_le_planLandings`, `count_le_of_le_planLandings`, `sup_le_of_le_planLandings` |
 | `ZenoFront/TriSegments.lean` | (AΔ) and its triangles through a hub; the segment bound (Lemma 3.4(b) under (S)); Lemma 4.3 | `Network.ATri`, `Network.ATriHub`, `Network.A1.hub`, `Network.ATri.hub`, `segment_bound`, `PlaneFeasible.exists_segments_tri`, `Admissible.exists_remove_two` |
 | `ZenoFront/TriCore.lean` | Theorem 4.4, Steps 2–5 on abstract data: the `T`-join of the plane–city graph, re-pairing ends with their payments, the selection and its parity witness | `TriCore.Data`, `TriCore.exists_tjoin`, `TriCore.Inv.step`, `TriCore.exists_selection`, `exists_admissible_of_blocks` |
-| `ZenoFront/ConverseTri.lean` | Theorem 4.4, the one symmetric converse (under (S) and the triangles through a hub, so under (A1) and under (AΔ)): passengers' chains, counting per sharing class, merging segments, the per-plane bound `ℓ(X_k) ≤ F_k` | `ToGoal`, `Feasible.exists_chains`, `exists_merge`, `exists_admissible_of_chains`, `Feasible.exists_admissible_hub` |
+| `ZenoFront/ConverseTri.lean` | Theorem 4.4, the one symmetric converse (under (S) and the triangles through a hub, so under (A1) and under (AΔ)): passengers' chains, counting per sharing class, merging segments, the per-plane bound `ℓ(X_k) ≤ F_k`, the landings of the partition among those of the plan; Corollary 4.9 | `ToGoal`, `Feasible.exists_chains`, `exists_merge`, `exists_admissible_of_chains`, `Feasible.exists_admissible_hub`, `Feasible.exists_admissible_hub_family` |
 | `ZenoFront/Bridge.lean` | Planes ending anywhere (bridge B3, Theorem 4.5): the variant's plans, cutting routes after their last chain leg, the converse, the checker's soundness for the variant | `FeasibleAnywhere`, `cutTri`, `FeasibleAnywhere.exists_admissible_hub`, `Cert.check_sound_anywhere_hub` |
 | `ZenoFront/MinCost.lean` | `E(T)`, the least cost of an admissible partition with loads `≤ T` | `minCost`, `minCost_antitone`, `minCost_attained` |
 | `ZenoFront/TreeExact.lean` | Lemma 2.6 "if" and the iff; the link-forest DP is exact | `admissible_iff_exists_linkForest`, `admissible_forestPartition`, `treeBoundAt_eq_minCost` |
@@ -169,7 +169,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/SearchGap.lean` | Scheduled configurations, the closed form of Lemma 5.5, the exhaustive `search` and the completeness of its enumeration | `Sched`, `Sched.tmpl`, `SearchData.closed`, `SearchData.closed_sound` |
 | `ZenoFront/Visits.lean` | Theorem 5.3, Steps 2–6: the visits of the planes, their legs, the visits that carry their passenger through | `KLeg`, `Visit`, `legsOf`, `allK`, `isThrough`, `throughCount` |
 | `ZenoFront/LinkCount.lean` | Theorem 5.3, Steps 3–4: links along the hand-offs, the passenger count | `exists_links` |
-| `ZenoFront/SchedBuild.lean` | Theorem 5.3, Steps 4–6: the scheduled configuration of the links, its closed form, shrinking | `toSched`, `toSched_valid`, `toSched_tmpl_le`, `exists_sched_of` |
+| `ZenoFront/SchedBuild.lean` | Theorem 5.3, Steps 4–6: the scheduled configuration of the links, its landings among those of the legs, its closed form, shrinking | `toSched`, `toSched_valid`, `toSched_landings_le`, `toSched_tmpl_le`, `exists_sched_of` |
 | `ZenoFront/Rewire.lean` | Theorem 5.3, Step 2 for every plan: visits by time, exchanges, cuts into zero-time loops, splices | `TRoute`, `TLoop`, `tExchange_step`, `tCut_step`, `tSplice_step`, `exists_rewired` |
 | `ZenoFront/DominationAll.lean` | Theorem 5.3 for every plan: Step 1, loops attached to one plane, Steps 3–6 | `exists_transfer_pw`, `withLoops`, `planesOK_withLoops`, `schedulableDomination_all` |
 | `ZenoFront/SchedMap.lean` | Scheduled configurations on representatives, rescaled | `Sched.map`, `Sched.tmpl_map_le`, `Sched.mul_tmpl_map_le` |
@@ -276,9 +276,9 @@ Every statement holds for every feasible plan, for any table `dc` of central fli
 
 * `Admissible.addPlane`, `Admissible.addPlane_of_size` (**Lemma 4.2, AP**): an admissible
   grouping of `q` planes with `2t − q` landings, `t ≥ q + 1`, gives an admissible grouping of
-  `q + 1` planes with `2t − q − 1` landings, no larger cost, and loads within every bound on the
-  old ones. One shrinking step removes two landings, and one of them becomes the new plane's
-  group.
+  `q + 1` planes with `2t − q − 1` landings among the old ones (`landings Y ≤ landings X`, so no
+  larger cost for every cost function), and loads within every bound on the old ones. One
+  shrinking step removes two landings, and one of them becomes the new plane's group.
 * `Admissible.addPlanes`: AP applied `m` times, from `q` to `q + m ≤ t` planes (step 4 of
   bridge B3).
 
@@ -286,6 +286,14 @@ Every statement holds for every feasible plan, for any table `dc` of central fli
 
 * `routeLandings`, `landCostSum_eq_cost`: the central landings of a route, and its landing cost
   as their cost.
+* `planLandings`, `planCost_eq_cost_planLandings`: the central landings of a plan, a multiset of
+  cities with one copy of a city per leg that lands in it (`count_planLandings`), and the plan's
+  cost as their cost.
+* `cost_le_planCost_of_le_planLandings`, `count_le_of_le_planLandings`, `mem_planLandings_of_le`,
+  `sup_le_of_le_planLandings`: what a multiset `Y ≤ planLandings P` gives (Corollaries 4.9 and
+  5.11): it costs at most the plan for every cost function, uses every city at most as often,
+  and has no larger supremum of any weight of the cities. The first is an equivalence
+  (`le_planLandings_iff_forall_cost_le`, from `le_iff_forall_cost_le` in `Model.lean`).
 
 **(AΔ) and the segment bound (`TriSegments.lean`)**
 
@@ -342,8 +350,16 @@ cites (`_ATri` for (AΔ)).
 * `Feasible.exists_admissible_hub` (**Theorem 4.4**): under (S) and `ATriHub`, with `p ≤ t` (a
   plan on any number `p ≤ t` of planes, the note's set `Q` with `t ≥ |Q|`), every feasible plan
   gives an admissible partition with `Σ_k |X_k| = 2t − p`, `ℓ(X_k) = 2 δ(X_k) ≤ F_k ≤ M` for every
-  plane, and `c(X) ≤ C`. `Feasible.exists_admissible_ATri`: the same under (AΔ).
+  plane, and `landings X ≤ planLandings P`: the partition uses every city at most as often as the
+  plan lands there (`planLandings`, the multiset of the plan's central landings, `Converse.lean`).
+  So `X` is chosen before the cost function, and `c(X) ≤ C` for every `c`.
+  `Feasible.exists_admissible_ATri`: the same under (AΔ).
 * `Feasible.exists_admissible_A1_flightTime` (**Theorem 4.4**): the same under (A1).
+* `Feasible.exists_admissible_hub_family` (**Corollary 4.9**): the same partition serves every
+  additive cost, every quota on the cities (`Multiset.count`) and every max-type objective
+  (`Multiset.sup` of a weight of the cities). A sub-multiset is exactly a multiset that costs no
+  more for every cost function (`le_iff_forall_cost_le`, `Model.lean`). For planes ending
+  anywhere: `FeasibleAnywhere.exists_admissible_hub_family` (`Bridge.lean`).
 
 **Planes ending anywhere (`Bridge.lean`)**
 
@@ -352,7 +368,8 @@ cites (`_ATri` for (AΔ)).
   the same cost and makespan.
 * `FeasibleAnywhere.exists_admissible_hub` (**Theorem 4.5, converse direction**): under (S) and
   `ATriHub`, with `p ≤ t`, every plan whose planes may end anywhere gives an admissible partition
-  with `Σ_k |X_k| = 2t − p`, `2 δ(X_k) ≤ M′` and `c(X) ≤ C`. Every route is cut after its last leg
+  with `Σ_k |X_k| = 2t − p`, `2 δ(X_k) ≤ M′`, `landings X ≤ planLandings P`, and so `c(X) ≤ C` for
+  every cost function. Every route is cut after its last leg
   on a passenger's chain, and an empty flight `b → C_G` is appended when that leg lands in `b`
   (`cutTri`). The rest of the chain from `b` lasts at least `d̄_b` (`ToGoal.arr_add_d_le`, the
   second use of the triangles through a hub), so the flight arrives by `M′`. Theorem 4.4 from
@@ -523,9 +540,10 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   (`h` the hub of the shorter detour) keeps a plan feasible, with the same cost, no larger
   makespan and no central flight.
 * `Feasible.exists_roleConfig_of_domination` (**Corollary 5.4**, `NSFront.lean`): under (A1-NS),
-  every feasible plan gives a role configuration on the `p` planes with passenger count `t`, cost
-  at most the plan's and every role load at most its makespan. It is a corollary of Theorem 5.3:
-  every role load is at most the closed form `M_tmpl` (`Sched.load_le_tmpl`).
+  every feasible plan gives a role configuration on the `p` planes with passenger count `t`,
+  landings among the central landings of the plan (so cost at most the plan's, for every cost
+  function) and every role load at most its makespan. It is a corollary of Theorem 5.3: every role
+  load is at most the closed form `M_tmpl` (`Sched.load_le_tmpl`).
 * `rolesBoundAt_le_totalCost`: the role relaxation is a lower bound on such configurations. It
   takes the larger of two bounds. Per plane: an odd number of crossings, other landings at
   `2 min(d, d̄)`. All planes: the role loads add up to the crossing weight of all landings, by the
@@ -548,8 +566,13 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
 
   It rejects `forest`.
 * `schedulableDomination_all` (**Theorem 5.3**): under (A1-NS), with `p ≤ t`, every feasible
-  plan gives a valid scheduled configuration with `2t − p` landings, cost at most the plan's and
-  closed form at most its makespan, with no event order and no hypothesis on zero durations.
+  plan gives a valid scheduled configuration with `2t − p` landings, closed form at most its
+  makespan, and `S.landings ≤ planLandings P`: its drop-offs, pick-ups and crossings use every
+  city at most as often as the plan lands there. So `S` is chosen before the cost function and
+  costs at most the plan for every `c`. No event order and no hypothesis on zero durations is
+  needed. The template of `S` has exactly the landings of `S` (`Sched.planLandings_tmplPlan`,
+  `schedulableDomination_template`), and `schedulableDomination_family` (**Corollary 5.11**)
+  states what the sub-multiset gives: every additive cost, quotas, max-type objectives.
   Step 1 splits central flights (`Feasible.split`) and finds every passenger's two flights
   (`exists_transfer_pw`). Step 2 works on visits by time (`exists_rewired`): it exchanges
   futures, cuts a backward hand-off on one plane into a loop of zero-time visits and splices such

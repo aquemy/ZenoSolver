@@ -60,6 +60,24 @@ theorem mem_allK {R : Fin p → List (Visit n t K)} {ℓ : KLeg n t K} :
   simp only [allK, Multiset.mem_sum, Finset.mem_univ, true_and, Multiset.mem_coe, legsOf,
     List.mem_flatMap, List.mem_cons, List.not_mem_nil, or_false]
 
+/-- The central landings of a multiset of keyed legs: the cities they land in, with
+multiplicity. -/
+def kLandings (L : Multiset (KLeg n t K)) : Multiset (Fin n) :=
+  L.filterMap fun ℓ =>
+    match ℓ.leg.dst with
+    | .city i => some i
+    | _ => none
+
+/-- The landing cost of keyed legs is the cost of their central landings. -/
+theorem cost_kLandings (c : Fin n → ℕ) (L : Multiset (KLeg n t K)) :
+    cost c (kLandings L) = (L.map fun ℓ => landCost c ℓ.leg).sum := by
+  induction L using Multiset.induction_on with
+  | empty => simp [kLandings]
+  | cons a L ih =>
+    obtain ⟨⟨src, dst, dep, arr, pax⟩, key⟩ := a
+    simp only [kLandings] at ih ⊢
+    cases dst <;> simp [landCost, ih]
+
 /-- The number of visits. -/
 def visitCount (R : Fin p → List (Visit n t K)) : ℕ := ∑ k, (R k).length
 

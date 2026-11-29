@@ -202,6 +202,13 @@
 "class": "ok",
 "where": "§4"
 },
+"Corollary 4.9": {
+"anchor": "node-corollary-4-9",
+"title": "Corollary 4.9 (family of objectives)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§4"
+},
 "Definition 5.1": {
 "anchor": "node-definition-5-1",
 "title": "Definition 5.1 (role configuration)",
@@ -268,6 +275,13 @@
 "Example 5.10": {
 "anchor": "node-example-5-10",
 "title": "Example 5.10 (the shuttle construction misses the front)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.11": {
+"anchor": "node-corollary-5-11",
+"title": "Corollary 5.11 (family of objectives)",
 "lean": "machine-checked",
 "class": "ok",
 "where": "§5"

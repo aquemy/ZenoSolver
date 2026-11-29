@@ -16,6 +16,11 @@ point is sufficient.
 nothing that a numbered result does not prove. The results are numbered consecutively, one counter per
 section. The last section maps the numbers of revision 2 to the new ones and lists what was removed.
 
+*Added to revision 3.* Theorems 4.4 and 5.3 now state what their proofs establish beyond one cost
+function: the landings of the partition, or of the scheduled configuration, form a sub-multiset of the
+central landings of the plan. Corollaries 4.9 and 5.11, at the end of §4 and §5, state what this gives
+for a family of objectives. No result is renumbered.
+
 ## 0. Status
 
 | | Result | Hypotheses | Lean |
@@ -37,9 +42,11 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 * §2 Admissible partitions: parity matrices, and their integer, disjoint and link-forest forms.
 * §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$ and two lower bounds.
 * §4 Symmetric front: achievability, the converse under (S) and (H), the front (H1); an optimal plan
-  with extra landings, why (H) is needed, and why the papers' greedies are not exact.
+  with extra landings, why (H) is needed, and why the papers' greedies are not exact; one partition for
+  a family of objectives.
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
-  the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front.
+  the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front; one
+  scheduled configuration for a family of objectives.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2).
 * §7 Complexity: two reductions to $M(X) \le 2T$ and the step count of the link-forest DP.
@@ -452,9 +459,9 @@ pick-up linked to its drop-off, which leaves no earlier than the drop-off arrive
 central flight, every route ends in $C_G$, and the central landings of plane $k$ are its group. $\square$
 
 **Lemma 4.2 (adding a plane).** An admissible partition of $q$ planes with $2t - q$ landings, $t \ge q +
-1$, gives an admissible partition of $q + 1$ planes with $2t - q - 1$ landings, no larger cost, and
-loads bounded by every bound on the old loads. Repeating, it gives one of $p$ planes for every $q \le p
-\le t$.
+1$, gives an admissible partition of $q + 1$ planes with $2t - q - 1$ landings, taken among the old
+ones (a sub-multiset, so of no larger cost for every cost function), and loads bounded by every bound
+on the old loads. Repeating, it gives one of $p$ planes for every $q \le p \le t$.
 
 *Lean:* `Admissible.addPlane`, `Admissible.addPlane_of_size`, `Admissible.addPlanes` (AddPlane.lean);
 `Admissible.addPlanes_le` (Bridge.lean).
@@ -470,7 +477,8 @@ the cost drops by $c_{y'}$.
 for planes $u \ne v$, by (h3). Remove one copy of $i$ from $X_u$ and from $X_v$ and remove $i$ from
 $\eta_u$ and $\eta_v$, and give the new plane $\{i\}$ with $\eta = \emptyset$. The rows and the sizes of
 $u$ and $v$ drop by one, the column of $i$ by two, $d_i \le \delta(X_u)$, and the cost drops by $c_i$.
-$\square$
+In both cases the new plane takes one of the two removed landings, so the new landings are among the
+old ones. $\square$
 
 **Lemma 4.3 (shrinking).** If $X$ is admissible with at least $s$ landings, $p \le s$ and $s \equiv p
 \pmod 2$, some admissible $Y$ with $Y_k \le X_k$ for every $k$ has exactly $s$ landings. In particular two
@@ -487,14 +495,19 @@ keep a parity matrix. $\square$
 **Theorem 4.4 (converse under (S) and (H)).** Assume (S), (H) and $p \le t$. If every plane flies a
 route from $C_I$ at time 0 to $C_G$ (items 1 and 2 of Definition 1.2) and every passenger rides a chain
 (Lemma 3.2(a)) of legs of the plan, then some admissible partition $X_1, \dots, X_p$ has $|X| = 2t - p$,
-$c(X)$ at most the plan's cost and $2\delta(X_k) \le F_k$ for every plane. In particular every feasible
-plan of makespan $M$ gives such a partition, with $2\delta(X_k) \le F_k \le M$.
+$c(X)$ at most the plan's cost and $2\delta(X_k) \le F_k$ for every plane. Moreover $X \le \mathcal L$,
+where $\mathcal L$ is the multiset of the plan's *central landings*, with one copy of city $i$ for every
+leg that lands in $i$: the partition uses every city at most as often as the plan lands there. So $X$
+does not depend on the costs, and $c(X) \le c(\mathcal L)$, the plan's cost, for every cost function
+$c$. In particular every feasible plan of makespan $M$ gives such a partition, with $2\delta(X_k) \le
+F_k \le M$.
 
 *Lean:* `exists_admissible_of_chains`, `exists_merge`, `PlaneFeasible.durSum_le_planMakespan`,
 `Feasible.exists_admissible_hub` (ConverseTri.lean); `TriCore.exists_tjoin`, `TriCore.exists_init`,
 `TriCore.Inv.step`, `TriCore.Inv.exists_final`, `TriCore.exists_selection`, `exists_admissible_of_blocks`
-(TriCore.lean). Corollaries: `Feasible.exists_admissible_ATri` under (AΔ) and
-`Feasible.exists_admissible_A1_flightTime` under (A1) (ConverseTri.lean).
+(TriCore.lean); `planLandings`, `planCost_eq_cost_planLandings` (Converse.lean). Corollaries:
+`Feasible.exists_admissible_ATri` under (AΔ) and `Feasible.exists_admissible_A1_flightTime` under (A1)
+(ConverseTri.lean).
 
 *Proof.* By Lemma 3.4(b), the route of plane $k$ is the concatenation of its $\sigma_k \ge 1$ segments,
 each landing at least once and flying at least $2d_x$ for each central city $x$ it lands in. A *block*
@@ -545,13 +558,15 @@ landing pays at most one end, different blocks have different landings, and by (
 by $\gamma$ pays no end of another block. Plane
 $k$'s group $X_k$ consists of the cities taken by its blocks, so $|X_k| = m_k$. By (i), $\delta(X_k)
 \le \sum_\gamma R(\gamma)$ over the blocks of $k$, hence $2\delta(X_k) \le F_k$. The taken landings are
-distinct central landings of the plan, so $c(X)$ is at most its cost. Let $\tilde h_{k,y}$ be the number
+distinct central landings of the plan, each in the city its block takes, so $X \le \mathcal L$, and
+$c(X) \le c(\mathcal L)$, the plan's cost, for every $c$. Let $\tilde h_{k,y}$ be the number
 of ends of plane $k$ at city $y$. Each such end is the end of a block of $k$ that takes $y$, so $\tilde
 h_{k,y} \le X_k(y)$; $\sum_y \tilde h_{k,y} \equiv |X_k| + 1$ by (iii); and $\sum_k \tilde h_{k,y}$ is
 even by (ii). By Lemma 2.2 the partition is admissible.
 
 *Step 5: size.* $|X| = \sum_k m_k \ge 2t - p$, and $|X| \equiv p$ by Lemma 2.4. Lemma 4.3 removes
-landings down to exactly $2t - p$; the groups shrink, so the cost and load bounds remain. In a feasible
+landings down to exactly $2t - p$; the groups shrink, so $X \le \mathcal L$ and the load bounds remain.
+In a feasible
 plan, the legs of plane $k$ follow one another from time 0 and end by $M$, so $F_k \le M$. $\square$
 
 By Lemma 1.5 the converse holds under (A1) and under (AΔ). The proof uses no timing: only the
@@ -699,6 +714,45 @@ kernel, so by Theorem 8.2 they hold for every central table: in (a) the front is
 every sequence of tie-breaking choices. The statements about them are finite computations over the PPPs
 of the stated cost and their sets $\beta$, decided by the kernel. $\square$
 
+### One partition for a family of objectives
+
+**Corollary 4.9 (family of objectives).** Assume (S), (H) and $p \le t$. Let a feasible plan have
+makespan $M$, flight times $F_k$ and central landings $\mathcal L$ (the multiset of Theorem 4.4). Then
+one admissible partition $X_1, \dots, X_p$ with $|X| = 2t - p$ and $2\delta(X_k) \le F_k \le M$ for
+every plane satisfies all of the following.
+
+1. *Additive costs.* $c(X) \le c(\mathcal L)$ for every cost function $c$ on the cities.
+2. *Quotas.* $X(i) \le \mathcal L(i)$ for every city $i$: the partition uses $i$ at most as often as
+   the plan lands in $i$.
+3. *Max-type objectives.* Every city of $X$ is a city the plan lands in, so $\max_{i \in X} w_i \le
+   \max_{i \in \mathcal L} w_i$ for every weight $w$ on the cities with values in $\mathbb N$ (a maximum
+   over no city is 0).
+
+For multisets $Y$ and $Z$ of central cities, $Y \le Z$ iff $c(Y) \le c(Z)$ for every cost function
+$c$; so (1), which holds for one $X$ and every $c$, says exactly that $X \le \mathcal L$. The same
+holds for a plan whose planes end anywhere, of makespan $M'$, with $2\delta(X_k) \le M'$ in place of
+$2\delta(X_k) \le F_k \le M$.
+
+*Lean:* `Feasible.exists_admissible_hub_family` (ConverseTri.lean);
+`FeasibleAnywhere.exists_admissible_hub_family` (Bridge.lean); `planLandings`, `mem_planLandings`,
+`count_planLandings`, `cost_le_planCost_of_le_planLandings`, `le_planLandings_iff_forall_cost_le`,
+`count_le_of_le_planLandings`, `mem_planLandings_of_le`, `sup_le_of_le_planLandings` (Converse.lean);
+`count_eq_cost`, `le_iff_forall_cost_le`, `sup_map_le_of_le` (Model.lean).
+
+*Proof.* Take the partition of Theorem 4.4, so $X \le \mathcal L$. For multisets $Y \le Z$: $c(Y) \le
+c(Z)$, since $Z = Y + W$ for some $W$ and costs are natural numbers; $Y(i) \le Z(i)$; and a city of $Y$
+is a city of $Z$, so a maximum over the cities of $Y$ is one over some cities of $Z$. Conversely, if
+$c(Y) \le c(Z)$ for every $c$, take for $c$ the indicator of a city $i$: then $c(Y) = Y(i)$ and $c(Z) =
+Z(i)$, so $Y(i) \le Z(i)$ for every $i$, that is $Y \le Z$. For a plan of the variant, the proof of
+Theorem 4.5 cuts every route after a leg and may append a leg to $C_G$, which adds no central landing;
+Theorem 4.4 gives a partition of landings of the cut plan, and Lemma 4.2 adds the other planes without
+adding a landing. $\square$
+
+By Theorem 4.1, this $X$ is flown by a feasible plan whose central landings are exactly $X$ and whose
+makespan is $2\max_k \delta(X_k) \le M$. So the given plan is matched by a plan of Theorem 4.1 that is
+no later and no worse for every objective of (1)–(3). The front of Theorem 4.5 is for one cost function;
+no front for several objectives at once is defined here.
+
 ## 5. Non-symmetric front
 
 **Definition 5.1 (role configuration).** A *role configuration* on $p$ planes gives every plane $k$
@@ -737,24 +791,31 @@ configuration's drop-offs, pick-ups and crossings.
 
 **Theorem 5.3 (schedulable domination).** Assume (A1-NS) and $p \le t$. Every feasible plan with cost
 $C$ and makespan $M$ gives a valid scheduled configuration $S$ with $|S| = 2t - p$, $c(S) \le C$ and
-$M_{\rm tmpl}(S) \le M$. The template of $S$ (Lemma 5.5) is then a feasible plan of cost $c(S)$ and
-makespan $M_{\rm tmpl}(S) \le M$.
+$M_{\rm tmpl}(S) \le M$. Moreover the landings of $S$ (the cities of its drop-offs, pick-ups and
+crossings, as a multiset) form a sub-multiset of the multiset $\mathcal L$ of the plan's *central
+landings*, which has one copy of city $i$ for every leg that lands in $i$: $S$ uses every city at most
+as often as the plan lands there. So $S$ does not depend on the costs, and $c(S) \le c(\mathcal L)$,
+the plan's cost, for every cost function $c$. The template of $S$ (Lemma 5.5) is then a feasible plan
+with exactly the landings of $S$, of cost $c(S)$ and makespan $M_{\rm tmpl}(S) \le M$.
 
 *Lean:* `schedulableDomination_all` (DominationAll.lean); `schedulableDomination_template`
-(NSFront.lean); `Feasible.split` (NonSymmetric.lean); `exists_transfer_pw`, `withLoops`,
-`planesOK_withLoops` (DominationAll.lean); `tExchange_step`, `tCut_step`, `tSplice_step`,
-`ordered_of_stuck`, `exists_rewired` (Rewire.lean); `exists_links` (LinkCount.lean); `toSched`,
-`toSched_valid`, `toSched_cost_le`, `toSched_tmpl_le`, `exists_sched_of` (SchedBuild.lean).
+(NSFront.lean); `Feasible.split`, `Feasible.planLandings_split` (NonSymmetric.lean);
+`exists_transfer_pw`, `withLoops`, `planesOK_withLoops` (DominationAll.lean); `tExchange_step`,
+`tCut_step`, `tSplice_step`, `ordered_of_stuck`, `exists_rewired` (Rewire.lean); `exists_links`
+(LinkCount.lean); `toSched`, `toSched_valid`, `toSched_cost_le`, `toSched_landings_le`,
+`toSched_tmpl_le`, `exists_sched_of` (SchedBuild.lean); `Sched.landings`,
+`Sched.cost_eq_cost_landings` (SearchGap.lean); `planLandings`, `planCost_eq_cost_planLandings`
+(Converse.lean); `le_iff_forall_cost_le` (Model.lean).
 
 *Proof.* *Step 1: no central flights.* Replace every central leg $a \to b$ by $a \to h \to b$ through
 the hub $h$ with $\mathrm{dur}(a, h) + \mathrm{dur}(h, b) \le d_c(a, b)$, which (A1-NS) provides, leaving
 at the same time. The plane reaches $b$ no later and waits there; a passenger on board stays on board
-through $h$. The plan stays feasible, its cost is the same ($h$ is free), and its makespan does not
-grow. Every route is now a sequence of visits (§3). By Lemma 3.2(b), every passenger $\pi$ rides a leg
-$\alpha_\pi : C_I \to x$ followed by a leg $\beta_\pi : x \to C_G$ that leaves no earlier than
-$\alpha_\pi$ arrives. For a visit $\gamma$ at $x$, $a(\gamma)$ is the time its first leg arrives in $x$
-and $e(\gamma)$ the time its second leg leaves, so $a(\gamma) \le e(\gamma)$. From now on only the
-visits of the planes and the legs $\alpha_\pi$, $\beta_\pi$ are used.
+through $h$. The plan stays feasible, its central landings are the same ($h$ is a hub), so its cost is,
+and its makespan does not grow. Every route is now a sequence of visits (§3). By Lemma 3.2(b), every
+passenger $\pi$ rides a leg $\alpha_\pi : C_I \to x$ followed by a leg $\beta_\pi : x \to C_G$ that
+leaves no earlier than $\alpha_\pi$ arrives. For a visit $\gamma$ at $x$, $a(\gamma)$ is the time its
+first leg arrives in $x$ and $e(\gamma)$ the time its second leg leaves, so $a(\gamma) \le e(\gamma)$.
+From now on only the visits of the planes and the legs $\alpha_\pi$, $\beta_\pi$ are used.
 
 *Step 2: rewiring.* Next to the routes, keep a set of *loops*, empty at first: closed sequences of
 visits whose legs all depart and arrive at one time $\tau$, so they last 0. A passenger is *carried
@@ -780,10 +841,11 @@ $\beta_\pi$, both at its city $x$. While one of these moves applies, apply it.
   first leg of $F$, the second leg of $\delta$. The route stays valid, and $\pi$ is carried through by
   the new visit of $\alpha_\pi$ and $\beta_\pi$.
 
-Every move keeps the multiset of legs, so the cost, and keeps every route's last leg or exchanges two of
-them, so the makespan bound. It carries one more passenger through and none fewer: the only visits it
-breaks are $\gamma$ and $\gamma'$, and a visit that carries another passenger through holds both of its
-legs, so it is neither. So the moves stop. Then every hand-off from $\gamma$
+Every move keeps the multiset of legs, so the central landings and the cost, and keeps every route's
+last leg or exchanges two of them, so the makespan bound. It carries one more passenger through and
+none fewer: the only visits it breaks are $\gamma$ and $\gamma'$, and a visit that carries another
+passenger through holds both of its legs, so it is neither. So the moves stop. Then every hand-off from
+$\gamma$
 to $\gamma'$ has $e(\gamma) \le a(\gamma')$: between two routes since the exchange does not apply; on
 one route since the cut does not apply, so $\gamma'$ comes after $\gamma$; between a loop and a route
 since the splice does not apply; between two loops at times $\tau$ and $\tau'$, since $e(\gamma) = \tau$
@@ -807,8 +869,11 @@ visits last; they last 0. A plane's linked $B$ visits, in this order, are its dr
 $\bar B$ visits, in this order, are its pick-ups; each pick-up is matched to the drop-off of its link;
 and its $A$ and $\bar A$ visits are its crossings, $2a_k + 1$ of them, with $a_k$ its number of $\bar A$
 visits (Lemma 3.1, on the route and on the loops). The configuration is valid. Distinct visits have
-distinct first legs, each a leg of the plan of Step 1 landing in the visit's city, so its cost is at
-most $C$.
+distinct first legs, each a leg of the plan of Step 1 landing in the visit's city, so the landings of
+the configuration form a sub-multiset of $\mathcal L$, and its cost is at most $c(\mathcal L)$ for
+every cost function $c$. (In Lean the cost bound is proved for every $c$, by summing over the visits of
+each plane, and the sub-multiset is read off it: for multisets, $Y \le Z$ iff $c(Y) \le c(Z)$ for every
+$c$, as stated in Corollary 4.9.)
 
 *Step 5: the template value.* By Lemma 3.4(c), every visit of a route lasts its role weight, a visit of
 a loop lasts 0, and the visits of plane $k$ last at most $M$ in all, so $\lambda_k \le M$. Take a link
@@ -825,11 +890,11 @@ e(\gamma')$, the term of the link is at most $M$. So $M_{\rm tmpl} \le M$.
 |\Lambda|$, keep $|\Lambda| - D$ of the links and all crossings. Otherwise keep no link, and $2(a_k -
 b_k) + 1$ of the crossings of plane $k$, with $b_k \le a_k$ and $\sum_k b_k = \#A - t$. Either way the
 configuration has $t$ passengers, so $2t - p$ landings. Dropping links and crossings, with the same
-orders, keeps it valid and does not raise its cost, its role loads, the $\mathrm{Pre}$ and $\mathrm{Suf}$
-or the link terms, so $M_{\rm tmpl} \le M$ still.
+orders, keeps it valid and its landings a sub-multiset of $\mathcal L$, and does not raise its role
+loads, the $\mathrm{Pre}$ and $\mathrm{Suf}$ or the link terms, so $M_{\rm tmpl} \le M$ still.
 
-By Lemma 5.5, the template of $S$ is a feasible plan of cost $c(S)$ and makespan $M_{\rm tmpl}(S)$.
-$\square$
+By Lemma 5.5, the template of $S$ is a feasible plan with the landings of $S$, of cost $c(S)$ and
+makespan $M_{\rm tmpl}(S)$. $\square$
 
 No order of the legs beyond the routes and the passengers' chains is used. The cut and the loops
 handle a passenger handed backwards on one plane; by the cut, the legs between its two flights then all
@@ -848,8 +913,9 @@ $M_{\rm tmpl}(S) \le M$. $\square$
 
 **Lemma 5.5 (template plans).** Let $S$ be a valid scheduled configuration with $|S| = 2t - p$. Then $p
 \le t$, and for every network with these durations, whatever its central table, the *template* of $S$ is
-a feasible plan of cost $c(S)$ and makespan exactly $M_{\rm tmpl}(S)$. In the template every plane $k$,
-from time 0,
+a feasible plan whose central landings are exactly the landings of $S$ (the cities of its drop-offs,
+pick-ups and crossings, as a multiset), so of cost $c(S)$, and of makespan exactly $M_{\rm tmpl}(S)$. In
+the template every plane $k$, from time 0,
 
 1. flies its drop-offs in order, $C_I \to x \to C_I$, the first leg carrying a new passenger, which it
    leaves in $x$;
@@ -862,8 +928,9 @@ Every other leg leaves as soon as the plane arrives. Nothing is assumed on the d
 durations are allowed.
 
 *Lean:* `Sched.tmplPlan`, `Sched.tmplPlan_spec`, `Sched.exists_plan`, `Sched.Valid.count_eq`,
-`Sched.Valid.slot_bijective`, `Sched.slack_succ`, `Sched.pickTime_length_eq`, `Sched.tmplPlan_chain`
-(Template.lean).
+`Sched.Valid.slot_bijective`, `Sched.slack_succ`, `Sched.pickTime_length_eq`, `Sched.tmplPlan_chain`,
+`Sched.planLandings_tmplPlan` (Template.lean); `Sched.landings` (SearchGap.lean); `planLandings`
+(Converse.lean).
 
 *Proof.* *Count.* Let $N$ be the number of drop-offs and $Q = \sum_k (|\mathrm{Cr}_k| + 1)/2$ the number
 of crossings $A$. As every $|\mathrm{Cr}_k|$ is odd, $|S| = 2N + 2Q - p$, so $N + Q = t$, and $Q \ge p$
@@ -889,8 +956,8 @@ it is a bijection, each pick-up slot at the city of its drop-off slot. The passe
 rides the drop-off's first leg $C_I \to x$ and then the second leg $x \to C_G$ of the matched pick-up,
 which leaves no earlier than the first arrives; the passenger of a crossing rides its two legs. These
 are routes from $C_I$ at time 0 to $C_G$, and every other leg is empty, so the legs that carry a
-passenger are exactly its two. The central landings are the drop-offs, pick-ups and crossings, so the
-cost is $c(S)$. $\square$
+passenger are exactly its two. Every drop-off, pick-up and crossing lands once in its city and then in
+a hub, so the central landings are the landings of $S$, and the cost is $c(S)$. $\square$
 
 **Corollary 5.6 (non-symmetric front, H4).** Assume (A1-NS) and $p \le t$. Let $\mathcal K_S$ be the set
 of the points $(c(S), M_{\rm tmpl}(S))$ of the valid scheduled configurations $S$ with $|S| = 2t - p$,
@@ -1052,6 +1119,36 @@ Plane 2 of the plan flies a *split crossing* $C_I \to 2 \to 1 \to C_G$: it leave
 takes another from 1, a link between two cities, which neither role configurations nor the shuttle
 construction contain. The construction is formalised as printed; with the pick-up at the virtual city
 lasting $2\bar d_j$ instead of $2d_j$, a correction proposed in revision 2, nothing is proved here.
+
+### One scheduled configuration for a family of objectives
+
+**Corollary 5.11 (family of objectives).** Assume (A1-NS) and $p \le t$. Let a feasible plan have
+makespan $M$ and central landings $\mathcal L$ (the multiset of Theorem 5.3). Then one valid scheduled
+configuration $S$ with $|S| = 2t - p$ and $M_{\rm tmpl}(S) \le M$, with landings $X$ (the cities of its
+drop-offs, pick-ups and crossings, as a multiset), satisfies all of the following.
+
+1. *Additive costs.* $c(S) = c(X) \le c(\mathcal L)$ for every cost function $c$ on the cities.
+2. *Quotas.* $X(i) \le \mathcal L(i)$ for every city $i$: the configuration uses $i$ at most as often as
+   the plan lands in $i$.
+3. *Max-type objectives.* Every city of $X$ is a city the plan lands in, so $\max_{i \in X} w_i \le
+   \max_{i \in \mathcal L} w_i$ for every weight $w$ on the cities with values in $\mathbb N$ (a maximum
+   over no city is 0).
+
+The template of $S$ is a feasible plan whose central landings are exactly $X$ and whose makespan is
+$M_{\rm tmpl}(S) \le M$.
+
+*Lean:* `schedulableDomination_family` (NSFront.lean); `Sched.landings`,
+`Sched.cost_eq_cost_landings` (SearchGap.lean); `planLandings`,
+`cost_le_planCost_of_le_planLandings`, `count_le_of_le_planLandings`, `mem_planLandings_of_le`,
+`sup_le_of_le_planLandings` (Converse.lean); `Sched.cost_le_planCost_of_landings_le` (SchedBuild.lean).
+
+*Proof.* Take the configuration of Theorem 5.3, so $X \le \mathcal L$; (1)–(3) hold for every
+sub-multiset, as in the proof of Corollary 4.9. By Lemma 5.5 its template is a feasible plan with
+central landings $X$ and makespan $M_{\rm tmpl}(S)$. $\square$
+
+So the given plan is matched by a template plan that is no later and no worse for every objective of
+(1)–(3). The front of Corollary 5.6 is for one cost function; no front for several objectives at once is
+defined here.
 
 ## 6. Algorithm
 
@@ -1552,6 +1649,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | Proposition 6.6 | Proposition 8.5 (`balanced`) |
 | — | Proposition 8.6 (`search`) |
 | the version 2 checker | Theorem 8.7 |
+| — | Corollaries 4.9 and 5.11 (family of objectives), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

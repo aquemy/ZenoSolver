@@ -15,7 +15,11 @@ public import ZenoFront.Bridge
 feasible plan gives a valid scheduled configuration with `2t − p` landings, cost at most the
 plan's and closed form (Lemma 5.5) at most its makespan (`schedulableDomination_all`). No event
 order and no hypothesis on zero durations is needed, so it covers instances with a city of
-`d = d̄ = 0` too.
+`d = d̄ = 0` too. The landings of the configuration (the cities of its drop-offs, pick-ups and
+crossings) are a sub-multiset of the central landings of the plan
+(`S.landings ≤ planLandings P`), so the configuration does not depend on the cost function and
+costs at most the plan for every cost function (Corollary 5.11, `schedulableDomination_family`,
+NSFront.lean).
 
 * Step 1 (`Feasible.split`, `exists_transfer_pw`) gives routes of visits (`TRoute`,
   `tChain_pairs`) and every passenger's two flights: its last departure from `C_I`, a leg
@@ -405,24 +409,31 @@ theorem tChain_pairs {N : Network n} : ∀ (L : List (KLeg n t K)) (s : TState n
     exact ⟨⟨hvok, h₁⟩, h₂, by simp [pairs, h₃]⟩
 
 /-- **Theorem 5.3 (schedulable domination), for every plan.** Under (A1-NS), with `p ≤ t`, every
-feasible plan gives a valid scheduled configuration with `2t − p` landings, cost at most the
-plan's and closed form at most its makespan. No event order and no hypothesis on zero durations
-is needed. -/
-theorem schedulableDomination_all {N : Network n} (c : Fin n → ℕ) (hpt : p ≤ t) (hA : N.A1NS)
+feasible plan gives a valid scheduled configuration with `2t − p` landings, closed form at most
+the plan's makespan, and landings (the cities of its drop-offs, pick-ups and crossings) that are
+a sub-multiset of the central landings of the plan: every city is used at most as often as the
+plan lands there. Hence its cost is at most the plan's for every cost function `c`, with the
+same configuration: the cost clause follows from the sub-multiset clause
+(`Sched.cost_le_planCost_of_landings_le`) and is kept for the callers. No event order and no
+hypothesis on zero durations is needed. -/
+theorem schedulableDomination_all {N : Network n} (hpt : p ≤ t) (hA : N.A1NS)
     {P : Plan n t p} (hP : Feasible N P) :
-    ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧ S.cost c ≤ planCost c P ∧
-      S.tmpl N.d N.dbar ≤ planMakespan P := by
-  obtain ⟨hP', hcost, hmk, hcentral⟩ := hP.split hA
+    ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧ S.landings ≤ planLandings P ∧
+      (∀ c : Fin n → ℕ, S.cost c ≤ planCost c P) ∧ S.tmpl N.d N.dbar ≤ planMakespan P := by
+  obtain ⟨hP', -, hmk, hcentral⟩ := hP.split hA
+  -- Step 1 adds no central landing, so it is enough to land among the landings of the split plan.
   suffices H : ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧
-      S.cost c ≤ planCost c (splitPlan N P) ∧ S.tmpl N.d N.dbar ≤ planMakespan (splitPlan N P) by
+      S.landings ≤ planLandings (splitPlan N P) ∧
+      S.tmpl N.d N.dbar ≤ planMakespan (splitPlan N P) by
     obtain ⟨S, h₁, h₂, h₃, h₄⟩ := H
-    exact ⟨S, h₁, h₂, h₃.trans (hcost c).le, h₄.trans hmk⟩
+    have hsub : S.landings ≤ planLandings P := h₃.trans (hP.planLandings_split hA).le
+    exact ⟨S, h₁, h₂, hsub, S.cost_le_planCost_of_landings_le hsub, h₄.trans hmk⟩
   set P' := splitPlan N P with hP'def
   rcases Nat.eq_zero_or_pos t with ht | ht
   · subst ht
     obtain rfl : p = 0 := by omega
-    obtain ⟨h₁, h₂, h₃, h₄⟩ := Sched.empty_spec (n := n) c N.d N.dbar
-    exact ⟨Sched.empty, h₁, h₂, by omega, by omega⟩
+    obtain ⟨h₁, h₂, -, h₄⟩ := Sched.empty_spec (n := n) (fun _ => 0) N.d N.dbar
+    exact ⟨Sched.empty, h₁, h₂, by simp [Sched.landings], by omega⟩
   -- The legs, as visits without keys.
   set KL : Fin p → List (KLeg n t Unit) := fun k => (P' k).map fun ℓ => ⟨ℓ, ()⟩ with hKLdef
   have hKL : ∀ k, (KL k).map KLeg.leg = P' k := fun k => by
@@ -527,11 +538,15 @@ theorem schedulableDomination_all {N : Network n} (c : Fin n → ℕ) (hpt : p �
       obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hu
       obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hv
       exact ⟨u, ⟨i, hi⟩, v, ⟨j, hj⟩, e₁, e₂, fun _ => hlt⟩
-  obtain ⟨S, hS, hsize, hScost, htmpl⟩ := exists_sched_of hplanes hends hord hpt x₀ c
-  refine ⟨S, hS, hsize, hScost.trans (le_of_eq ?_), htmpl⟩
-  rw [allK_withLoops, hlegs', hall, sum_map_sum_coe]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  simp only [KL, List.map_map]
-  rfl
+  obtain ⟨S, hS, hsize, hSsub, -, htmpl⟩ := exists_sched_of hplanes hends hord hpt x₀
+  -- The legs of the visits are the legs of the split plan, so they have the same landings.
+  have hland : kLandings (allK (withLoops R' Q' k₀)) = planLandings P' :=
+    eq_of_forall_cost_eq fun c => by
+      rw [cost_kLandings, ← planCost_eq_cost_planLandings, allK_withLoops, hlegs', hall,
+        sum_map_sum_coe]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      simp only [KL, List.map_map]
+      rfl
+  exact ⟨S, hS, hsize, hSsub.trans hland.le, htmpl⟩
 
 end ZenoFront
