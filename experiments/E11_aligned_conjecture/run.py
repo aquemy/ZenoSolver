@@ -1,5 +1,9 @@
 """E11, a search for counterexamples to the aligned conjecture.
 
+Status. The conjecture is proved: it is Theorem 5.12 of doc/theory/exact-front.md, machine-checked in
+Lean since 29 November 2026 (`schedulableDomination_aligned`). The experiment is kept as a check of the
+theorem against an independent model, and for its measurement on crossed instances.
+
 The conjecture. Take a non-symmetric clique instance whose flight times satisfy the triangle
 inequality on the flights that exist, and in which the two hubs rank the cities alike: no pair of
 cities has d_x < d_y and dbar_y < dbar_x (no crossed pair). Then every plan is weakly dominated by
@@ -13,8 +17,12 @@ central flight of 2, a plane flying C_I -> 2 -> 1 -> C_G brings the makespan fro
 fails. Two special cases of the conjecture are proved: symmetric durations, and central flights at
 least as long as a hub detour.
 
-The test. The reference is the time-expanded integer flow model of doc/theory/checks/flowplan.py
-(HiGHS), exact for integer durations and with no bound on landings. Let R0(M) be the least cost of
+The test. The reference is the time-expanded integer flow model of doc/theory/checks/flowplan.py,
+exact for integer durations and with no bound on landings. It is solved twice, independently: with
+HiGHS (which `flowplan.min_cost` lets report "infeasible" only when presolve on and off agree, since
+HiGHS 1.16 with presolve can call a feasible model infeasible), and with CP-SAT, which redoes the
+whole search of each instance. An instance counts only when the two solvers agree on its front
+without central flights and on every value compared. Let R0(M) be the least cost of
 a plan with makespan at most M when the central flights are removed, and R(M) with them. Then
 R <= R0, both are non-increasing, and both end at s * c_min (every plan lands at least s = 2t - p
 times). R0 is a step function, so R = R0 everywhere as soon as R = R0 at the level just below each
@@ -26,11 +34,19 @@ flights), where differences must appear, and on two fixed instances, the line of
 and a Euclidean map, which must both be flagged. Without them a pass would only show that the test
 sees nothing.
 
-Pass: no counterexample among the aligned instances, both fixed controls flagged, and at least one
-crossed instance flagged. This is a search on tiny instances, not a proof.
+Pass: no counterexample among the aligned instances, both fixed controls flagged, at least one
+crossed instance flagged, and no instance on which the two solvers disagree. This is a search on tiny instances, not a proof.
 
-`ZS_E11_ALIGNED` and `ZS_E11_CROSSED` override the sample sizes (for a quick run); `--replot` redraws the
-figure from the stored summary.
+Limits. A model gets `TIME_LIMIT` seconds on one thread. An instance that this leaves unresolved, for
+either solver, is solved again by that solver with `LONG_LIMIT` seconds per model (CP-SAT on
+`LONG_WORKERS` threads). What is still unresolved is left out and counted, with the kind of failure.
+
+Output. Besides the summary and the figure, `instances.csv` has one line per instance in the order of
+the draw: its family and size, its verdict, the number of levels compared, whether it needed the second
+pass, and the kind of failure if it stayed unresolved.
+
+`ZS_E11_ALIGNED` and `ZS_E11_CROSSED` override the sample sizes and `ZS_E11_LIMIT` the first time limit
+(for a quick run); `--replot` redraws the figure from the stored summary.
 """
 
 from __future__ import annotations
@@ -39,6 +55,7 @@ import os
 import random
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -51,7 +68,9 @@ import flowplan as fp  # noqa: E402  (read-only research program; HiGHS backend)
 NAME, CLAIM, SEED = "E11_aligned_conjecture", "exp-e11-aligned-conjecture", 0
 ALIGNED = int(os.environ.get("ZS_E11_ALIGNED", 20000))
 CROSSED = int(os.environ.get("ZS_E11_CROSSED", 2000))
-DMAX, CMAX, TIME_LIMIT = 12, 9, 120
+DMAX, CMAX = 12, 9
+TIME_LIMIT = float(os.environ.get("ZS_E11_LIMIT", 120))  # seconds per model, first pass
+LONG_LIMIT, LONG_WORKERS = 1800, 8  # second pass, for the instances the first pass left unresolved
 INFEASIBLE = 10**9
 
 LINE = {"family": "control", "name": "line (Example 5.10)", "d": [1, 3], "db": [3, 1], "c": [6, 1],
@@ -138,9 +157,42 @@ def draw(rng, family):
 # --- the test ----------------------------------------------------------------------------------
 
 
-def test(job):
-    """Compare the least-cost functions with and without central flights at every drop of the latter."""
+def cpsat_least(d, db, c, table, t, p, M, limit, workers):
+    """The flow model of flowplan.py solved by CP-SAT on one thread (flowplan's own CP-SAT call uses 8,
+    too many under a process pool). Same variables and constraints as `flowplan._solve_cpsat`."""
+    from ortools.sat.python import cp_model
+
+    n, arcs, out_arcs, in_arcs, nodes = fp._structure(d, db, table, t, p, M)
+    G = n + 1
+    m = cp_model.CpModel()
+    y = [m.NewIntVar(0, p, "") for _ in arcs]
+    z = [m.NewIntVar(0, 0 if fl and (b == 0 or a == G) else t, "") for (a, _, b, _, fl) in arcs]
+    for var, units in ((y, p), (z, t)):
+        for node in nodes:
+            rhs = units if node == (0, 0) else (-units if node == (G, M) else 0)
+            m.Add(sum(var[k] for k in out_arcs.get(node, [])) - sum(var[k] for k in in_arcs.get(node, [])) == rhs)
+    for k, arc in enumerate(arcs):
+        if arc[4]:
+            m.Add(z[k] <= y[k])
+    m.Minimize(sum(fp._landing_cost(c, n, arc) * y[k] for k, arc in enumerate(arcs)))
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = limit
+    solver.parameters.num_workers = workers
+    status = solver.Solve(m)
+    if status == cp_model.INFEASIBLE:
+        return None
+    if status != cp_model.OPTIMAL:
+        raise RuntimeError("CP-SAT did not finish")
+    return fp._finish(n, arcs, [solver.Value(v) for v in y], [solver.Value(v) for v in z], c, t, p, M)
+
+
+def evaluate(job, solver, limit=None, workers=1):
+    """Compare the least-cost functions with and without central flights at every drop of the latter.
+
+    `solver` is "highs" or "cpsat"; a process uses one of them only (HiGHS 1.16 crashed after OR-Tools
+    had run in the same process)."""
     started = time.time()
+    limit = TIME_LIMIT if limit is None else limit
     d, db, c, D, t, p = job["d"], job["db"], job["c"], job["D"], job["t"], job["p"]
     n, s = len(d), 2 * t - p
     none = [[0] * n for _ in range(n)]
@@ -148,7 +200,10 @@ def test(job):
 
     def least(table, M):
         solves[0] += 1
-        r = fp.min_cost(d, db, c, table, t, p, M, time_limit=TIME_LIMIT)
+        if solver == "highs":
+            r = fp.min_cost(d, db, c, table, t, p, M, time_limit=limit)
+        else:
+            r = cpsat_least(d, db, c, table, t, p, M, limit, workers)
         return (INFEASIBLE, None) if r is None else (r[0], r)
 
     out = dict(job)
@@ -168,6 +223,8 @@ def test(job):
         drops = []
 
         def search(a, b):  # R0 is non-increasing: find every level in (a, b] where it drops
+            if r0(a) < r0(b):
+                raise RuntimeError(f"R0 increases: R0({a}) = {r0(a)} < R0({b}) = {r0(b)}")
             if r0(a) == r0(b):
                 return
             if b == a + 1:
@@ -179,9 +236,12 @@ def test(job):
 
         search(lo, hi)
         drops.sort()
-        cex = None
+        cex, with_central = None, []
         for M in drops:
             cost, plan = least(D, M - 1)
+            with_central.append(cost)
+            if cost > r0(M - 1):
+                raise RuntimeError(f"central flights raise the least cost at {M - 1}: {cost} > {r0(M - 1)}")
             if plan is not None and cost < r0(M - 1):
                 point = fp.simulate(d, db, c, D, t, p, plan[1], plan[2])
                 if point[0] != cost or point[1] > M - 1:
@@ -194,11 +254,46 @@ def test(job):
                        "routes": plan[1], "journeys": plan[2]}
                 break
         out.update(status="differs" if cex else "equal", front_without=[(r0(M), M) for M in drops],
+                   below=[r0(M - 1) for M in drops], with_central=with_central,
                    levels=len(drops), counterexample=cex)
     except Exception as e:  # a solver failure or a time limit: the instance is not counted
         out.update(status="unresolved", error=f"{type(e).__name__}: {e}")
     out.update(solves=solves[0], seconds=round(time.time() - started, 2))
     return out
+
+
+def test_highs(job):
+    return evaluate(job, "highs")
+
+
+def test_cpsat(job):
+    return evaluate(job, "cpsat")
+
+
+def retry_highs(job):
+    return evaluate(job, "highs", limit=LONG_LIMIT)
+
+
+def retry_cpsat(job):
+    return evaluate(job, "cpsat", limit=LONG_LIMIT, workers=LONG_WORKERS)
+
+
+def kind(error):
+    """The error of an unresolved instance without its numbers, to count the kinds."""
+    import re
+
+    return re.sub(r"-?\d+", "#", error)
+
+
+def merge(a, b):
+    """The HiGHS result, kept only if CP-SAT found the same front, the same values and the same verdict."""
+    if "unresolved" in (a["status"], b["status"]):
+        bad = a if a["status"] == "unresolved" else b
+        return dict(a, status="unresolved", error=bad.get("error", ""), solves=a["solves"] + b["solves"])
+    keys = ("status", "front_without", "below", "with_central")
+    if any(a[k] != b[k] for k in keys):
+        return dict(a, status="disagree", solves=a["solves"] + b["solves"], cpsat={k: b[k] for k in keys})
+    return dict(a, solves=a["solves"] + b["solves"])
 
 
 def brief(r):
@@ -255,13 +350,30 @@ def main() -> int:
     jobs = [dict(LINE), dict(MAP)]
     jobs += [draw(rng, "aligned") for _ in range(ALIGNED)]
     jobs += [draw(rng, "crossed") for _ in range(CROSSED)]
-    done = []
-    with ProcessPoolExecutor(max_workers=C.WORKERS) as pool:
-        for r in pool.map(test, jobs, chunksize=2):
-            done.append(r)
-            if len(done) % 200 == 0:
-                bad = sum(x["status"] == "differs" and x["family"] == "aligned" for x in done)
-                print(f"  {len(done)} / {len(jobs)} instances, {bad} aligned counterexamples", flush=True)
+    phases, retried, first_errors, second = [], 0, Counter(), set()
+    for name, fn in (("HiGHS", test_highs), ("CP-SAT", test_cpsat)):  # one solver per pool of processes
+        got = []
+        with ProcessPoolExecutor(max_workers=C.WORKERS) as pool:
+            for r in pool.map(fn, jobs, chunksize=2):
+                got.append(r)
+                if len(got) % 500 == 0:
+                    bad = sum(x["status"] == "differs" and x["family"] == "aligned" for x in got)
+                    print(f"  {name}: {len(got)} / {len(jobs)} instances, {bad} aligned counterexamples", flush=True)
+        # Second pass: what a time limit or a solver failure left unresolved, with a longer limit.
+        again = [i for i, r in enumerate(got) if r["status"] == "unresolved"]
+        first_errors.update(kind(got[i].get("error", "")) for i in again)
+        if again:
+            retry = retry_highs if name == "HiGHS" else retry_cpsat
+            with ProcessPoolExecutor(max_workers=2) as pool:
+                for i, r in zip(again, pool.map(retry, [jobs[i] for i in again])):
+                    got[i] = r
+            left = sum(got[i]["status"] == "unresolved" for i in again)
+            print(f"  {name}: {len(again)} instances tried again with {LONG_LIMIT} s, {left} still unresolved", flush=True)
+            retried += len(again)
+            second.update(again)
+        phases.append(got)
+    done = [merge(a, b) for a, b in zip(*phases)]
+    disagree = [r for r in done if r["status"] == "disagree"]
 
     def of(family, status=None):
         return [r for r in done if r["family"] == family and (status is None or r["status"] == status)]
@@ -273,7 +385,7 @@ def main() -> int:
     outside = [r for r in aligned_done if not useless(r["d"], r["db"], r["D"])]
     controls_flagged = sum(r["status"] == "differs" for r in controls)
     passed = (not aligned_cex and len(aligned_done) > 0 and controls_flagged == len(controls)
-              and len(crossed_diff) > 0)
+              and len(crossed_diff) > 0 and not disagree)
 
     sizes_n = sorted({len(r["d"]) for r in done if r["family"] != "control"})
     table = {fam: {f"n={n}": [sum(len(r["d"]) == n for r in rs), sum(len(r["d"]) == n for r in diff)]
@@ -282,12 +394,27 @@ def main() -> int:
 
     figures = plot(table, passed, len(aligned_cex))
 
+    by_size = {}
+    for r in done:
+        if r["family"] != "control":
+            row = by_size.setdefault(f"{r['family']} n={len(r['d'])} t={r['t']} p={r['p']}", [0, 0, 0])
+            row[{"equal": 0, "differs": 1}.get(r["status"], 2)] += 1  # equal, changed, unresolved or disagree
+    lines = ["index,family,n,t,p,status,levels,second_pass,failure"]
+    for i, r in enumerate(done):
+        failure = '"' + kind(r.get("error", "")).replace('"', "'") + '"' if r["status"] == "unresolved" else ""
+        lines.append(f"{i},{r['family']},{len(r['d'])},{r['t']},{r['p']},{r['status']},{r.get('levels', '')},"
+                     f"{int(i in second)},{failure}")
+    out_dir = C.RESULTS / NAME
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "instances.csv").write_text("\n".join(lines) + "\n")
+
     lo, hi = C.wilson(len(crossed_diff), len(crossed_done))
     result = C.Result(
         name=NAME, claim=CLAIM, seed=SEED, passed=passed,
         criterion="on aligned instances within the triangle inequality, the least cost at every makespan is the "
                   "same with and without central flights (0 counterexamples); both fixed crossed controls and at "
-                  "least one random crossed instance are flagged; a search on tiny instances, not a proof",
+                  "least one random crossed instance are flagged; HiGHS and CP-SAT agree on every instance; a "
+                  "search on tiny instances, not a proof",
         metrics={
             "aligned_compared": len(aligned_done), "aligned_counterexamples": len(aligned_cex),
             "aligned_unresolved": len(aligned_open),
@@ -297,11 +424,21 @@ def main() -> int:
             "crossed_changed_share": round(len(crossed_diff) / max(1, len(crossed_done)), 4),
             "crossed_changed_ci95": [round(lo, 4), round(hi, 4)], "crossed_unresolved": len(crossed_open),
             "controls_flagged": f"{controls_flagged} of {len(controls)}",
+            "solver_disagreements": len(disagree),
+            "disagreement_examples": [{k: r[k] for k in ("family", "d", "db", "c", "D", "t", "p", "front_without",
+                                                         "below", "with_central", "cpsat")} for r in disagree[:5]],
             "by_family_and_n": table,
+            "by_family_and_size": dict(sorted(by_size.items())),
+            "by_family_and_size_columns": ["equal", "changed", "unresolved or disagreeing"],
+            "instances_file": f"{NAME}/instances.csv",
+            "instances_sha256": C.sha256(out_dir / "instances.csv"),
             "flow_models_solved": sum(r["solves"] for r in done),
             "counterexample_list": [brief(r) for r in aligned_cex[:20]],
             "control_list": [brief(r) for r in controls],
             "crossed_examples": [brief(r) for r in crossed_diff[:5]],
+            "retried_with_long_limit": retried,
+            "first_pass_unresolved_kinds": dict(first_errors),
+            "unresolved_kinds": dict(Counter(kind(r.get("error", "")) for r in aligned_open + crossed_open)),
             "unresolved_examples": [{k: r[k] for k in ("family", "d", "db", "c", "D", "t", "p", "error")}
                                     for r in (aligned_open + crossed_open)[:5]],
         },
@@ -311,17 +448,25 @@ def main() -> int:
                           "hub detour, closed under shortest paths",
                "crossed": f"{CROSSED:,} instances drawn the same way with dbar sorted in the opposite order and "
                           "the shortest central flights",
-               "reference": f"flow model of flowplan.py (HiGHS), time limit {TIME_LIMIT} s per model"},
+               "reference": "flow model of flowplan.py, solved independently by HiGHS (infeasibility confirmed "
+                            f"without presolve) and by CP-SAT on one thread, time limit {TIME_LIMIT:g} s per model; an "
+                            "instance counts only if the two agree on every value",
+               "limits": f"first pass {TIME_LIMIT:g} s per model on one thread, {C.WORKERS} processes; an instance "
+                         f"left unresolved is solved again with {LONG_LIMIT} s per model (CP-SAT on "
+                         f"{LONG_WORKERS} threads), 2 processes"},
         tests=["conj-aligned"], refutes=["conj-aligned"] if aligned_cex else [],
-        hypothesis="Aligned conjecture: in a non-symmetric clique instance within the triangle inequality, if no "
-                   "pair of cities is ranked in opposite order by the two hubs, central flights do not change the "
-                   "front.",
+        hypothesis="Theorem 5.12 (the aligned conjecture until 29 November 2026, now machine-checked): in a "
+                   "non-symmetric clique instance within the triangle inequality, if no pair of cities is ranked in "
+                   "opposite order by the two hubs, central flights do not change the front.",
         explanation=f"{len(aligned_done):,} aligned instances compared at {sum(r['levels'] for r in aligned_done):,} "
                     f"levels, {len(outside):,} of them outside the proved cases (not symmetric, some central flight "
                     f"shorter than a hub detour): {len(aligned_cex)} counterexamples. On the crossed control, "
                     f"central flights change {len(crossed_diff)} of {len(crossed_done)} fronts, and "
                     f"{controls_flagged} of {len(controls)} fixed controls are flagged, so the test can see a "
-                    "difference. Evidence on tiny instances, not a proof.",
+                    f"difference. HiGHS and CP-SAT disagree on {len(disagree)} instances; {retried} instance "
+                    f"solves needed the second pass, and {len(aligned_open) + len(crossed_open)} instances stay "
+                    "unresolved. A check on tiny instances of a statement that Lean proves (Theorem 5.12), and a "
+                    "measurement on crossed instances.",
         figures=figures,
     )
     result.write()
