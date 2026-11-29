@@ -248,7 +248,7 @@ lean = ["ZenoFront.Feasible.exists_roleConfig_of_domination", "ZenoFront.Sched.l
 [[node]]
 section = "nonsymmetric"
 label = "Lemma 5.5"
-lean = ["ZenoFront.Sched.tmplPlan", "ZenoFront.Sched.tmplPlan_spec", "ZenoFront.Sched.exists_plan", "ZenoFront.Sched.Valid.count_eq", "ZenoFront.Sched.Valid.slot_bijective", "ZenoFront.Sched.slack_succ", "ZenoFront.Sched.pickTime_length_eq", "ZenoFront.Sched.tmplPlan_chain"]
+lean = ["ZenoFront.Sched.tmplPlan", "ZenoFront.Sched.tmplPlan_spec", "ZenoFront.Sched.exists_plan", "ZenoFront.Sched.Valid.count_eq", "ZenoFront.Sched.Valid.slot_bijective", "ZenoFront.Sched.slack_succ", "ZenoFront.Sched.pickTime_length_eq", "ZenoFront.Sched.tmplPlan_chain", "ZenoFront.Sched.planLandings_tmplPlan", "ZenoFront.Sched.landings", "ZenoFront.planLandings"]
 
 [[node]]
 section = "nonsymmetric"

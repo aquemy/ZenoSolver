@@ -389,9 +389,9 @@ created   = "2026-11-23"
 [claims.lem-6-3]
 label     = "Lemma 5.5"
 kind      = "lemma"
-statement = "Lemma 5.5 (template plans): Let S be a valid scheduled configuration with |S| = 2t − p. Then p ≤ t, and for every network with these durations, whatever its central table, the template of S is a feasible plan of cost c(S) and makespan exactly M_tmpl(S). In the template every plane, from time 0, flies its drop-offs in order (C_I → x → C_I, leaving a new passenger in x), then its crossings (C_I → x → C_G carrying a new passenger and C_G → x → C_I empty, alternately, beginning and ending with the former), then its pick-ups in order (C_G → y → C_G, leaving y at the later of its arrival and the arrival of the passenger dropped by the matched drop-off, and carrying that passenger to C_G). Nothing is assumed on the durations; zero durations are allowed."
+statement = "Lemma 5.5 (template plans): Let S be a valid scheduled configuration with |S| = 2t − p. Then p ≤ t, and for every network with these durations, whatever its central table, the template of S is a feasible plan whose central landings are exactly the landings of S (the cities of its drop-offs, pick-ups and crossings, as a multiset), so of cost c(S), and of makespan exactly M_tmpl(S). In the template every plane, from time 0, flies its drop-offs in order (C_I → x → C_I, leaving a new passenger in x), then its crossings (C_I → x → C_G carrying a new passenger and C_G → x → C_I empty, alternately, beginning and ending with the former), then its pick-ups in order (C_G → y → C_G, leaving y at the later of its arrival and the arrival of the passenger dropped by the matched drop-off, and carrying that passenger to C_G). Nothing is assumed on the durations; zero durations are allowed."
 status    = "math.machine-checked"
-lean      = "ZenoFront.Sched.tmplPlan_spec"
+lean      = "ZenoFront.Sched.tmplPlan_spec, ZenoFront.Sched.Valid.count_eq"
 paper     = "Lemma 5.5, doc/theory/exact-front.md §5"
 created   = "2026-11-23"
 

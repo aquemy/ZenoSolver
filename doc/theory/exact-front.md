@@ -896,8 +896,9 @@ $M_{\rm tmpl}(S) \le M$. $\square$
 
 **Lemma 5.5 (template plans).** Let $S$ be a valid scheduled configuration with $|S| = 2t - p$. Then $p
 \le t$, and for every network with these durations, whatever its central table, the *template* of $S$ is
-a feasible plan of cost $c(S)$ and makespan exactly $M_{\rm tmpl}(S)$. In the template every plane $k$,
-from time 0,
+a feasible plan whose central landings are exactly the landings of $S$ (the cities of its drop-offs,
+pick-ups and crossings, as a multiset), so of cost $c(S)$, and of makespan exactly $M_{\rm tmpl}(S)$. In
+the template every plane $k$, from time 0,
 
 1. flies its drop-offs in order, $C_I \to x \to C_I$, the first leg carrying a new passenger, which it
    leaves in $x$;
@@ -910,8 +911,9 @@ Every other leg leaves as soon as the plane arrives. Nothing is assumed on the d
 durations are allowed.
 
 *Lean:* `Sched.tmplPlan`, `Sched.tmplPlan_spec`, `Sched.exists_plan`, `Sched.Valid.count_eq`,
-`Sched.Valid.slot_bijective`, `Sched.slack_succ`, `Sched.pickTime_length_eq`, `Sched.tmplPlan_chain`
-(Template.lean).
+`Sched.Valid.slot_bijective`, `Sched.slack_succ`, `Sched.pickTime_length_eq`, `Sched.tmplPlan_chain`,
+`Sched.planLandings_tmplPlan` (Template.lean); `Sched.landings` (SearchGap.lean); `planLandings`
+(Converse.lean).
 
 *Proof.* *Count.* Let $N$ be the number of drop-offs and $Q = \sum_k (|\mathrm{Cr}_k| + 1)/2$ the number
 of crossings $A$. As every $|\mathrm{Cr}_k|$ is odd, $|S| = 2N + 2Q - p$, so $N + Q = t$, and $Q \ge p$
@@ -937,8 +939,8 @@ it is a bijection, each pick-up slot at the city of its drop-off slot. The passe
 rides the drop-off's first leg $C_I \to x$ and then the second leg $x \to C_G$ of the matched pick-up,
 which leaves no earlier than the first arrives; the passenger of a crossing rides its two legs. These
 are routes from $C_I$ at time 0 to $C_G$, and every other leg is empty, so the legs that carry a
-passenger are exactly its two. The central landings are the drop-offs, pick-ups and crossings, so the
-cost is $c(S)$. $\square$
+passenger are exactly its two. Every drop-off, pick-up and crossing lands once in its city and then in
+a hub, so the central landings are the landings of $S$, and the cost is $c(S)$. $\square$
 
 **Corollary 5.6 (non-symmetric front, H4).** Assume (A1-NS) and $p \le t$. Let $\mathcal K_S$ be the set
 of the points $(c(S), M_{\rm tmpl}(S))$ of the valid scheduled configurations $S$ with $|S| = 2t - p$,
