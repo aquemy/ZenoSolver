@@ -222,7 +222,8 @@ Different durations to the two hubs, under (A1-NS) (§5). Every feasible plan is
 a scheduled configuration (Theorem 5.3), whose template is a feasible plan (Lemma 5.5), so the
 front is that of the scheduled configurations (Corollary 5.6). Proposition 5.7 shows that role loads
 alone do not give the front, and Examples 5.9 and 5.10 that two constructions of arXiv:2304.14659
-miss it.
+miss it. The configuration of Theorem 5.3 lands among the central landings of the plan, so it serves
+a family of objectives at once (Corollary 5.11).
 '''
 
 [[node]]
@@ -274,6 +275,11 @@ lean = ["ZenoFront.Ex611.U", "ZenoFront.Ex611.U_undirected", "ZenoFront.Ex611.U_
 section = "nonsymmetric"
 label = "Example 5.10"
 lean = ["ZenoFront.Shuttle.TCity", "ZenoFront.Shuttle.plainCity", "ZenoFront.Shuttle.shuttleCity", "ZenoFront.Shuttle.augment", "ZenoFront.Shuttle.TConfig", "ZenoFront.Shuttle.TConfig.Valid", "ZenoFront.Shuttle.points", "ZenoFront.Shuttle.net_ATri", "ZenoFront.Shuttle.not_net_A1NS", "ZenoFront.Shuttle.plan", "ZenoFront.Shuttle.plan_feasible", "ZenoFront.Shuttle.plan_cost", "ZenoFront.Shuttle.plan_makespan", "ZenoFront.Shuttle.front_le", "ZenoFront.Shuttle.load_ge", "ZenoFront.Shuttle.points_ge", "ZenoFront.Shuttle.mem_points", "ZenoFront.Shuttle.shuttle_misses"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.11"
+lean = ["ZenoFront.schedulableDomination_family", "ZenoFront.Sched.landings", "ZenoFront.Sched.cost_eq_cost_landings", "ZenoFront.planLandings", "ZenoFront.cost_le_planCost_of_le_planLandings", "ZenoFront.count_le_of_le_planLandings", "ZenoFront.mem_planLandings_of_le", "ZenoFront.sup_le_of_le_planLandings", "ZenoFront.Sched.cost_le_planCost_of_landings_le"]
 
 [[section]]
 id = "algorithm"

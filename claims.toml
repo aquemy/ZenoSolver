@@ -440,6 +440,16 @@ lean      = "ZenoFront.Shuttle.net_ATri, ZenoFront.Shuttle.not_net_A1NS, ZenoFro
 paper     = "Example 5.10, doc/theory/exact-front.md §5; arXiv:2304.14659 §2.3, §3.3"
 created   = "2026-11-24"
 
+[claims.cor-family-sched]
+label        = "Corollary 5.11"
+kind         = "corollary"
+statement    = "Corollary 5.11 (family of objectives): Assume (A1-NS) and p ≤ t. Let a feasible plan have makespan M and central landings 𝓛 (the multiset of Theorem 5.3). Then one valid scheduled configuration S with |S| = 2t − p and M_tmpl(S) ≤ M, with landings X (the cities of its drop-offs, pick-ups and crossings, as a multiset), satisfies all of: (1) additive costs: c(S) = c(X) ≤ c(𝓛) for every cost function c on the cities; (2) quotas: X(i) ≤ 𝓛(i) for every city i; (3) max-type objectives: every city of X is a city the plan lands in, so max_{i ∈ X} w_i ≤ max_{i ∈ 𝓛} w_i for every weight w on the cities with values in ℕ (a maximum over no city is 0). The template of S is a feasible plan whose central landings are exactly X and whose makespan is M_tmpl(S) ≤ M. Lean form: 𝓛 is planLandings P and X is S.landings; X(i) ≤ 𝓛(i) is stated with Multiset.count, and the maximum is the Multiset.sup of the weights of the landings."
+status       = "math.machine-checked"
+lean         = "ZenoFront.schedulableDomination_family, ZenoFront.Sched.cost_eq_cost_landings"
+lean_partial = "ZenoFront.cost_le_planCost_of_le_planLandings, ZenoFront.count_le_of_le_planLandings, ZenoFront.mem_planLandings_of_le, ZenoFront.sup_le_of_le_planLandings, ZenoFront.Sched.cost_le_planCost_of_landings_le"
+paper        = "Corollary 5.11, doc/theory/exact-front.md §5"
+created      = "2026-11-29"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

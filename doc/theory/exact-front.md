@@ -16,6 +16,11 @@ point is sufficient.
 nothing that a numbered result does not prove. The results are numbered consecutively, one counter per
 section. The last section maps the numbers of revision 2 to the new ones and lists what was removed.
 
+*Added to revision 3.* Theorems 4.4 and 5.3 now state what their proofs establish beyond one cost
+function: the landings of the partition, or of the scheduled configuration, form a sub-multiset of the
+central landings of the plan. Corollaries 4.9 and 5.11, at the end of §4 and §5, state what this gives
+for a family of objectives. No result is renumbered.
+
 ## 0. Status
 
 | | Result | Hypotheses | Lean |
@@ -40,7 +45,8 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
   with extra landings, why (H) is needed, and why the papers' greedies are not exact; one partition for
   a family of objectives.
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
-  the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front.
+  the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front; one
+  scheduled configuration for a family of objectives.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2).
 * §7 Complexity: two reductions to $M(X) \le 2T$ and the step count of the link-forest DP.
@@ -1114,6 +1120,36 @@ takes another from 1, a link between two cities, which neither role configuratio
 construction contain. The construction is formalised as printed; with the pick-up at the virtual city
 lasting $2\bar d_j$ instead of $2d_j$, a correction proposed in revision 2, nothing is proved here.
 
+### One scheduled configuration for a family of objectives
+
+**Corollary 5.11 (family of objectives).** Assume (A1-NS) and $p \le t$. Let a feasible plan have
+makespan $M$ and central landings $\mathcal L$ (the multiset of Theorem 5.3). Then one valid scheduled
+configuration $S$ with $|S| = 2t - p$ and $M_{\rm tmpl}(S) \le M$, with landings $X$ (the cities of its
+drop-offs, pick-ups and crossings, as a multiset), satisfies all of the following.
+
+1. *Additive costs.* $c(S) = c(X) \le c(\mathcal L)$ for every cost function $c$ on the cities.
+2. *Quotas.* $X(i) \le \mathcal L(i)$ for every city $i$: the configuration uses $i$ at most as often as
+   the plan lands in $i$.
+3. *Max-type objectives.* Every city of $X$ is a city the plan lands in, so $\max_{i \in X} w_i \le
+   \max_{i \in \mathcal L} w_i$ for every weight $w$ on the cities with values in $\mathbb N$ (a maximum
+   over no city is 0).
+
+The template of $S$ is a feasible plan whose central landings are exactly $X$ and whose makespan is
+$M_{\rm tmpl}(S) \le M$.
+
+*Lean:* `schedulableDomination_family` (NSFront.lean); `Sched.landings`,
+`Sched.cost_eq_cost_landings` (SearchGap.lean); `planLandings`,
+`cost_le_planCost_of_le_planLandings`, `count_le_of_le_planLandings`, `mem_planLandings_of_le`,
+`sup_le_of_le_planLandings` (Converse.lean); `Sched.cost_le_planCost_of_landings_le` (SchedBuild.lean).
+
+*Proof.* Take the configuration of Theorem 5.3, so $X \le \mathcal L$; (1)–(3) hold for every
+sub-multiset, as in the proof of Corollary 4.9. By Lemma 5.5 its template is a feasible plan with
+central landings $X$ and makespan $M_{\rm tmpl}(S)$. $\square$
+
+So the given plan is matched by a template plan that is no later and no worse for every objective of
+(1)–(3). The front of Corollary 5.6 is for one cost function; no front for several objectives at once is
+defined here.
+
 ## 6. Algorithm
 
 The solver and the checkers work at *levels* $T \in \mathbb N$, bounds on the loads $\delta(X_k)$, with
@@ -1613,6 +1649,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | Proposition 6.6 | Proposition 8.5 (`balanced`) |
 | — | Proposition 8.6 (`search`) |
 | the version 2 checker | Theorem 8.7 |
+| — | Corollaries 4.9 and 5.11 (family of objectives), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.
