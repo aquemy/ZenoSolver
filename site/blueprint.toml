@@ -238,7 +238,7 @@ lean = ["ZenoFront.Sched", "ZenoFront.Sched.Valid", "ZenoFront.Sched.size", "Zen
 [[node]]
 section = "nonsymmetric"
 label = "Theorem 5.3"
-lean = ["ZenoFront.schedulableDomination_all", "ZenoFront.schedulableDomination_template", "ZenoFront.Feasible.split", "ZenoFront.exists_transfer_pw", "ZenoFront.withLoops", "ZenoFront.planesOK_withLoops", "ZenoFront.tExchange_step", "ZenoFront.tCut_step", "ZenoFront.tSplice_step", "ZenoFront.ordered_of_stuck", "ZenoFront.exists_rewired", "ZenoFront.exists_links", "ZenoFront.toSched", "ZenoFront.toSched_valid", "ZenoFront.toSched_cost_le", "ZenoFront.toSched_tmpl_le", "ZenoFront.exists_sched_of"]
+lean = ["ZenoFront.schedulableDomination_all", "ZenoFront.schedulableDomination_template", "ZenoFront.Feasible.split", "ZenoFront.Feasible.planLandings_split", "ZenoFront.exists_transfer_pw", "ZenoFront.withLoops", "ZenoFront.planesOK_withLoops", "ZenoFront.tExchange_step", "ZenoFront.tCut_step", "ZenoFront.tSplice_step", "ZenoFront.ordered_of_stuck", "ZenoFront.exists_rewired", "ZenoFront.exists_links", "ZenoFront.toSched", "ZenoFront.toSched_valid", "ZenoFront.toSched_cost_le", "ZenoFront.toSched_landings_le", "ZenoFront.toSched_tmpl_le", "ZenoFront.exists_sched_of", "ZenoFront.Sched.landings", "ZenoFront.Sched.cost_eq_cost_landings", "ZenoFront.planLandings", "ZenoFront.planCost_eq_cost_planLandings", "ZenoFront.le_iff_forall_cost_le"]
 
 [[node]]
 section = "nonsymmetric"

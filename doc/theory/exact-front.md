@@ -785,24 +785,31 @@ configuration's drop-offs, pick-ups and crossings.
 
 **Theorem 5.3 (schedulable domination).** Assume (A1-NS) and $p \le t$. Every feasible plan with cost
 $C$ and makespan $M$ gives a valid scheduled configuration $S$ with $|S| = 2t - p$, $c(S) \le C$ and
-$M_{\rm tmpl}(S) \le M$. The template of $S$ (Lemma 5.5) is then a feasible plan of cost $c(S)$ and
-makespan $M_{\rm tmpl}(S) \le M$.
+$M_{\rm tmpl}(S) \le M$. Moreover the landings of $S$ (the cities of its drop-offs, pick-ups and
+crossings, as a multiset) form a sub-multiset of the multiset $\mathcal L$ of the plan's *central
+landings*, which has one copy of city $i$ for every leg that lands in $i$: $S$ uses every city at most
+as often as the plan lands there. So $S$ does not depend on the costs, and $c(S) \le c(\mathcal L)$,
+the plan's cost, for every cost function $c$. The template of $S$ (Lemma 5.5) is then a feasible plan
+with exactly the landings of $S$, of cost $c(S)$ and makespan $M_{\rm tmpl}(S) \le M$.
 
 *Lean:* `schedulableDomination_all` (DominationAll.lean); `schedulableDomination_template`
-(NSFront.lean); `Feasible.split` (NonSymmetric.lean); `exists_transfer_pw`, `withLoops`,
-`planesOK_withLoops` (DominationAll.lean); `tExchange_step`, `tCut_step`, `tSplice_step`,
-`ordered_of_stuck`, `exists_rewired` (Rewire.lean); `exists_links` (LinkCount.lean); `toSched`,
-`toSched_valid`, `toSched_cost_le`, `toSched_tmpl_le`, `exists_sched_of` (SchedBuild.lean).
+(NSFront.lean); `Feasible.split`, `Feasible.planLandings_split` (NonSymmetric.lean);
+`exists_transfer_pw`, `withLoops`, `planesOK_withLoops` (DominationAll.lean); `tExchange_step`,
+`tCut_step`, `tSplice_step`, `ordered_of_stuck`, `exists_rewired` (Rewire.lean); `exists_links`
+(LinkCount.lean); `toSched`, `toSched_valid`, `toSched_cost_le`, `toSched_landings_le`,
+`toSched_tmpl_le`, `exists_sched_of` (SchedBuild.lean); `Sched.landings`,
+`Sched.cost_eq_cost_landings` (SearchGap.lean); `planLandings`, `planCost_eq_cost_planLandings`
+(Converse.lean); `le_iff_forall_cost_le` (Model.lean).
 
 *Proof.* *Step 1: no central flights.* Replace every central leg $a \to b$ by $a \to h \to b$ through
 the hub $h$ with $\mathrm{dur}(a, h) + \mathrm{dur}(h, b) \le d_c(a, b)$, which (A1-NS) provides, leaving
 at the same time. The plane reaches $b$ no later and waits there; a passenger on board stays on board
-through $h$. The plan stays feasible, its cost is the same ($h$ is free), and its makespan does not
-grow. Every route is now a sequence of visits (§3). By Lemma 3.2(b), every passenger $\pi$ rides a leg
-$\alpha_\pi : C_I \to x$ followed by a leg $\beta_\pi : x \to C_G$ that leaves no earlier than
-$\alpha_\pi$ arrives. For a visit $\gamma$ at $x$, $a(\gamma)$ is the time its first leg arrives in $x$
-and $e(\gamma)$ the time its second leg leaves, so $a(\gamma) \le e(\gamma)$. From now on only the
-visits of the planes and the legs $\alpha_\pi$, $\beta_\pi$ are used.
+through $h$. The plan stays feasible, its central landings are the same ($h$ is a hub), so its cost is,
+and its makespan does not grow. Every route is now a sequence of visits (§3). By Lemma 3.2(b), every
+passenger $\pi$ rides a leg $\alpha_\pi : C_I \to x$ followed by a leg $\beta_\pi : x \to C_G$ that
+leaves no earlier than $\alpha_\pi$ arrives. For a visit $\gamma$ at $x$, $a(\gamma)$ is the time its
+first leg arrives in $x$ and $e(\gamma)$ the time its second leg leaves, so $a(\gamma) \le e(\gamma)$.
+From now on only the visits of the planes and the legs $\alpha_\pi$, $\beta_\pi$ are used.
 
 *Step 2: rewiring.* Next to the routes, keep a set of *loops*, empty at first: closed sequences of
 visits whose legs all depart and arrive at one time $\tau$, so they last 0. A passenger is *carried
@@ -828,10 +835,11 @@ $\beta_\pi$, both at its city $x$. While one of these moves applies, apply it.
   first leg of $F$, the second leg of $\delta$. The route stays valid, and $\pi$ is carried through by
   the new visit of $\alpha_\pi$ and $\beta_\pi$.
 
-Every move keeps the multiset of legs, so the cost, and keeps every route's last leg or exchanges two of
-them, so the makespan bound. It carries one more passenger through and none fewer: the only visits it
-breaks are $\gamma$ and $\gamma'$, and a visit that carries another passenger through holds both of its
-legs, so it is neither. So the moves stop. Then every hand-off from $\gamma$
+Every move keeps the multiset of legs, so the central landings and the cost, and keeps every route's
+last leg or exchanges two of them, so the makespan bound. It carries one more passenger through and
+none fewer: the only visits it breaks are $\gamma$ and $\gamma'$, and a visit that carries another
+passenger through holds both of its legs, so it is neither. So the moves stop. Then every hand-off from
+$\gamma$
 to $\gamma'$ has $e(\gamma) \le a(\gamma')$: between two routes since the exchange does not apply; on
 one route since the cut does not apply, so $\gamma'$ comes after $\gamma$; between a loop and a route
 since the splice does not apply; between two loops at times $\tau$ and $\tau'$, since $e(\gamma) = \tau$
@@ -855,8 +863,11 @@ visits last; they last 0. A plane's linked $B$ visits, in this order, are its dr
 $\bar B$ visits, in this order, are its pick-ups; each pick-up is matched to the drop-off of its link;
 and its $A$ and $\bar A$ visits are its crossings, $2a_k + 1$ of them, with $a_k$ its number of $\bar A$
 visits (Lemma 3.1, on the route and on the loops). The configuration is valid. Distinct visits have
-distinct first legs, each a leg of the plan of Step 1 landing in the visit's city, so its cost is at
-most $C$.
+distinct first legs, each a leg of the plan of Step 1 landing in the visit's city, so the landings of
+the configuration form a sub-multiset of $\mathcal L$, and its cost is at most $c(\mathcal L)$ for
+every cost function $c$. (In Lean the cost bound is proved for every $c$, by summing over the visits of
+each plane, and the sub-multiset is read off it: for multisets, $Y \le Z$ iff $c(Y) \le c(Z)$ for every
+$c$, as stated in Corollary 4.9.)
 
 *Step 5: the template value.* By Lemma 3.4(c), every visit of a route lasts its role weight, a visit of
 a loop lasts 0, and the visits of plane $k$ last at most $M$ in all, so $\lambda_k \le M$. Take a link
@@ -873,11 +884,11 @@ e(\gamma')$, the term of the link is at most $M$. So $M_{\rm tmpl} \le M$.
 |\Lambda|$, keep $|\Lambda| - D$ of the links and all crossings. Otherwise keep no link, and $2(a_k -
 b_k) + 1$ of the crossings of plane $k$, with $b_k \le a_k$ and $\sum_k b_k = \#A - t$. Either way the
 configuration has $t$ passengers, so $2t - p$ landings. Dropping links and crossings, with the same
-orders, keeps it valid and does not raise its cost, its role loads, the $\mathrm{Pre}$ and $\mathrm{Suf}$
-or the link terms, so $M_{\rm tmpl} \le M$ still.
+orders, keeps it valid and its landings a sub-multiset of $\mathcal L$, and does not raise its role
+loads, the $\mathrm{Pre}$ and $\mathrm{Suf}$ or the link terms, so $M_{\rm tmpl} \le M$ still.
 
-By Lemma 5.5, the template of $S$ is a feasible plan of cost $c(S)$ and makespan $M_{\rm tmpl}(S)$.
-$\square$
+By Lemma 5.5, the template of $S$ is a feasible plan with the landings of $S$, of cost $c(S)$ and
+makespan $M_{\rm tmpl}(S)$. $\square$
 
 No order of the legs beyond the routes and the passengers' chains is used. The cut and the loops
 handle a passenger handed backwards on one plane; by the cut, the legs between its two flights then all

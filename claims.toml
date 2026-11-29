@@ -370,10 +370,10 @@ created   = "2026-11-25"
 [claims.thm-6-9]
 label        = "Theorem 5.3"
 kind         = "theorem"
-statement    = "Theorem 5.3 (schedulable domination): Assume (A1-NS) and p ≤ t. Every feasible plan with cost C and makespan M gives a valid scheduled configuration S with |S| = 2t − p, c(S) ≤ C and M_tmpl(S) ≤ M. The template of S (Lemma 5.5) is then a feasible plan of cost c(S) and makespan M_tmpl(S) ≤ M."
+statement    = "Theorem 5.3 (schedulable domination): Assume (A1-NS) and p ≤ t. Every feasible plan with cost C and makespan M gives a valid scheduled configuration S with |S| = 2t − p, c(S) ≤ C and M_tmpl(S) ≤ M. Moreover the landings of S (the cities of its drop-offs, pick-ups and crossings, as a multiset) form a sub-multiset of the multiset 𝓛 of the plan's central landings, which has one copy of city i for every leg that lands in i: S uses every city at most as often as the plan lands there. So S does not depend on the costs, and c(S) ≤ c(𝓛), the plan's cost, for every cost function c. The template of S (Lemma 5.5) is then a feasible plan with exactly the landings of S, of cost c(S) and makespan M_tmpl(S) ≤ M. Lean form: S.landings ≤ planLandings P, and ∀ c, S.cost c ≤ planCost c P, with S bound before c."
 status       = "math.machine-checked"
 lean         = "ZenoFront.schedulableDomination_all, ZenoFront.schedulableDomination_template"
-lean_partial = "ZenoFront.Feasible.split, ZenoFront.exists_transfer_pw, ZenoFront.exists_rewired, ZenoFront.exists_links, ZenoFront.exists_sched_of"
+lean_partial = "ZenoFront.Feasible.split, ZenoFront.Feasible.planLandings_split, ZenoFront.exists_transfer_pw, ZenoFront.exists_rewired, ZenoFront.exists_links, ZenoFront.toSched_landings_le, ZenoFront.exists_sched_of"
 paper        = "Theorem 5.3, doc/theory/exact-front.md §5"
 created      = "2026-11-24"
 
