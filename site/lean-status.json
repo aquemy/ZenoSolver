@@ -719,15 +719,81 @@
    "name": "ZenoFront.Cert2",
    "range": {
     "end": [
-     94,
+     120,
      19
     ],
     "name": [
-     83,
+     109,
      10
     ],
     "start": [
-     82,
+     108,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.aligned": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.aligned",
+   "range": {
+    "end": [
+     140,
+     73
+    ],
+    "name": [
+     140,
+     4
+    ],
+    "start": [
+     138,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.aligned_iff": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.aligned_iff",
+   "range": {
+    "end": [
+     146,
+     5
+    ],
+    "name": [
+     143,
+     8
+    ],
+    "start": [
+     142,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.aligned_of_check": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.aligned_of_check",
+   "range": {
+    "end": [
+     524,
+     13
+    ],
+    "name": [
+     518,
+     8
+    ],
+    "start": [
+     516,
      0
     ]
    }
@@ -743,15 +809,15 @@
    "name": "ZenoFront.Cert2.balWith_le",
    "range": {
     "end": [
-     420,
+     467,
      17
     ],
     "name": [
-     402,
+     448,
      8
     ],
     "start": [
-     401,
+     447,
      0
     ]
    }
@@ -767,15 +833,39 @@
    "name": "ZenoFront.Cert2.check",
    "range": {
     "end": [
-     279,
+     324,
      82
     ],
     "name": [
-     278,
+     323,
      4
     ],
     "start": [
-     277,
+     322,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.check_eq_false_of_crossed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.check_eq_false_of_crossed",
+   "range": {
+    "end": [
+     533,
+     39
+    ],
+    "name": [
+     528,
+     8
+    ],
+    "start": [
+     526,
      0
     ]
    }
@@ -791,15 +881,135 @@
    "name": "ZenoFront.Cert2.check_sound",
    "range": {
     "end": [
-     554,
-     60
+     655,
+     85
     ],
     "name": [
-     469,
+     650,
      8
     ],
     "start": [
-     464,
+     644,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.check_sound_A1NS": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.check_sound_A1NS",
+   "range": {
+    "end": [
+     635,
+     91
+    ],
+    "name": [
+     633,
+     8
+    ],
+    "start": [
+     631,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.check_sound_aligned": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerAligned",
+   "name": "ZenoFront.Cert2.check_sound_aligned",
+   "range": {
+    "end": [
+     67,
+     88
+    ],
+    "name": [
+     63,
+     8
+    ],
+    "start": [
+     57,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.check_sound_aligned_ATri": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerAligned",
+   "name": "ZenoFront.Cert2.check_sound_aligned_ATri",
+   "range": {
+    "end": [
+     74,
+     40
+    ],
+    "name": [
+     70,
+     8
+    ],
+    "start": [
+     69,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.check_sound_listed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerAligned",
+   "name": "ZenoFront.Cert2.check_sound_listed",
+   "range": {
+    "end": [
+     94,
+     59
+    ],
+    "name": [
+     88,
+     8
+    ],
+    "start": [
+     83,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.check_sound_of_schedDominated": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.check_sound_of_schedDominated",
+   "range": {
+    "end": [
+     629,
+     60
+    ],
+    "name": [
+     544,
+     8
+    ],
+    "start": [
+     535,
      0
     ]
    }
@@ -815,15 +1025,15 @@
    "name": "ZenoFront.Cert2.exists_repConfig",
    "range": {
     "end": [
-     363,
+     408,
      7
     ],
     "name": [
-     342,
+     387,
      8
     ],
     "start": [
-     340,
+     385,
      0
     ]
    }
@@ -839,15 +1049,15 @@
    "name": "ZenoFront.Cert2.fastestOK",
    "range": {
     "end": [
-     238,
+     283,
      16
     ],
     "name": [
-     227,
+     272,
      4
     ],
     "start": [
-     224,
+     269,
      0
     ]
    }
@@ -863,15 +1073,39 @@
    "name": "ZenoFront.Cert2.lagWith_le",
    "range": {
     "end": [
-     399,
+     445,
      17
     ],
     "name": [
-     379,
+     425,
      8
     ],
     "start": [
-     378,
+     423,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.network_aligned_of_check": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerAligned",
+   "name": "ZenoFront.Cert2.network_aligned_of_check",
+   "range": {
+    "end": [
+     55,
+     50
+    ],
+    "name": [
+     52,
+     8
+    ],
+    "start": [
+     50,
      0
     ]
    }
@@ -887,15 +1121,15 @@
    "name": "ZenoFront.Cert2.relaxedWith_le",
    "range": {
     "end": [
-     299,
+     344,
      7
     ],
     "name": [
-     289,
+     334,
      8
     ],
     "start": [
-     287,
+     332,
      0
     ]
    }
@@ -911,15 +1145,39 @@
    "name": "ZenoFront.Cert2.rolesWith_le",
    "range": {
     "end": [
-     376,
+     421,
      17
     ],
     "name": [
-     367,
+     412,
      8
     ],
     "start": [
-     365,
+     410,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.schedAssumed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.schedAssumed",
+   "range": {
+    "end": [
+     152,
+     90
+    ],
+    "name": [
+     152,
+     4
+    ],
+    "start": [
+     148,
      0
     ]
    }
@@ -935,15 +1193,15 @@
    "name": "ZenoFront.Cert2.searchWith_le",
    "range": {
     "end": [
-     462,
+     509,
      17
     ],
     "name": [
-     428,
+     475,
      8
     ],
     "start": [
-     422,
+     469,
      0
     ]
    }
@@ -1495,7 +1753,7 @@
    "range": {
     "end": [
      1050,
-     58
+     54
     ],
     "name": [
      1047,
@@ -11123,10 +11381,10 @@
   }
  },
  "library": {
-  "declarations": 5274,
-  "modules": 58,
+  "declarations": 5291,
+  "modules": 59,
   "nonstandard": [],
-  "theorems": 3159
+  "theorems": 3174
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",

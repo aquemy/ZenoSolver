@@ -10,7 +10,12 @@
 
 namespace zeno
 {
-/// How a gap of the non-symmetric bracket is closed.
+/// How a gap of the non-symmetric bracket is closed. Every kind but Relaxed
+/// needs every plan to be weakly dominated by a role or scheduled
+/// configuration. That holds under (A1-NS) (Theorem 5.3, Corollary 5.4), which
+/// the comments below name, and under the hub triangles (T) for aligned
+/// durations (Theorem 5.12): FlightAssumptions::schedDominated (zeno/flights.hpp)
+/// tells whether one of the two holds for an instance.
 enum class GapProof : std::uint8_t
 {
     Open,      ///< neither lower bound reaches the cost: the true front may hold a point in the gap
@@ -53,6 +58,10 @@ struct BracketResult
     std::vector<OpenReason> openReason;
     [[nodiscard]] bool exact() const;
     /// Assumptions the closed gaps rely on: "A1-NS" for every bound but lemma R.
+    /// The bracket does not read the central flights, so this names the bounds'
+    /// assumption by its first route; when the flights violate (A1-NS) and only
+    /// Theorem 5.12 applies, the certificate and the command line say "T+AL"
+    /// (makeBracketCertificate, kAlignedRoute).
     [[nodiscard]] std::vector<std::string> assumptions() const;
     SolveStats stats;
 };

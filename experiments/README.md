@@ -1,6 +1,6 @@
 # Seeded validation campaign
 
-Eleven experiments that test the statements of `doc/theory/exact-front.md` against references written independently of the solver. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
+Twelve experiments that test the statements of `doc/theory/exact-front.md` against references written independently of the solver. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
 
 - `summary.json`: the verdict (`passed`, `criterion`, `metrics`, `sizes`, `hypothesis`, `explanation`), the claim slugs it `tests` and `refutes`, and the figures;
 - `manifest.json`: provenance (git sha, time, runtime, host, versions, sha256 of every binary used);
@@ -12,7 +12,7 @@ Shared code is in `common.py`: instances and data files, running `zeno`, `zenoOr
 
 ```sh
 cmake --preset release && cmake --build --preset release -j   # zeno, zenoOracle (built on demand if missing)
-(cd lean && lake build zeno-check zeno-front)                  # Lean checker and solver (E3, E8)
+(cd lean && lake build zeno-check zeno-front)                  # Lean checker and solver (E3, E8, E12)
 cd experiments
 uv sync
 uv run python E1_achievability/run.py                          # any experiment; exit code 0 = pass
@@ -35,5 +35,6 @@ The programs of `doc/theory/checks` are compiled into `build/checks/bin`, and E1
 | E9 linear family (archived: revision 3 removed §10) | `thm-10-1` | closed form of Theorem 10.1 of revision 2 | zeno's front = the closed form; no certificate needs the forest bound |
 | E10 greedy density | `paper-greedy-optimal` (refuted), `claim-5` | EvoCOP 2015 Algorithm 1 reimplemented (`E10_greedy_density/greedy.cpp`), validated on the golden instances | the reimplementation fails exactly on `lpt-counterexample` and `n3t5p2-C1D4r10`; reports the share of exact fronts by n, t, p, and the linear family separately |
 | E11 aligned conjecture | `conj-aligned` | flow model of `checks/flowplan.py` (HiGHS), with and without central flights; crossed instances and two fixed counterexamples as controls | 0 aligned instances whose front central flights change; both fixed controls and some crossed instance flagged |
+| E12 aligned fronts | `thm-checker-v2-aligned`, `conj-aligned`, `cor-aligned-front` | flow model of `checks/flowplan.py` (CP-SAT) with central flights; `zeno check` and Lean `zeno-check`; Example 5.10 as a control | on aligned instances whose central flights satisfy the triangle inequality and violate (A1-NS): `zeno` reports the front exact assuming `T+AL`, both checkers accept its certificate and reject it without its token or with two cities crossed, and the front equals the front of all plans; on Example 5.10 `zeno` certifies nothing and the flow model finds the point of makespan 8 |
 
-A pass on a search (E6, E11, and E10 on the linear family) is evidence on the sampled instances, not a proof.
+A pass on a search (E6, E11, and E10 on the linear family) or on a sample of fronts (E12) is evidence on the sampled instances, not a proof.

@@ -22,7 +22,9 @@ central landings of the plan. Corollaries 4.9 and 5.11, at the end of §4 and §
 for a family of objectives. Definition 1.8 and Lemma 1.9, at the end of §1, and Theorem 5.12 and
 Corollary 5.13, at the end of §5, prove the aligned conjecture, which revision 2 left as an open
 question: Theorem 5.3 and its corollaries hold for an aligned instance under the hub triangles (T), in
-particular under (AΔ). No result is renumbered.
+particular under (AΔ). Theorem 8.8, at the end of §8, states what the v2 checker accepts for aligned
+instances: a certificate may list the assumption `T+AL` in place of `A1-NS`, and Theorem 8.7 is now
+stated for the certificates that do not list it. No result is renumbered.
 
 ## 0. Status
 
@@ -33,6 +35,7 @@ particular under (AΔ). No result is renumbered.
 | H3, sound checkers | Theorems 8.2 and 8.7 | (H) for `forest` gaps (v1); (A1-NS) when listed (v2) | `Cert.check_sound_hub`, `Cert2.check_sound` |
 | H4, non-symmetric front | Corollary 5.6 | (A1-NS), $p \le t$ | `minimal_achievable_iff_schedPoints`, `minimal_achievable_iff_configPoints` |
 | H4 for aligned instances | Theorem 5.12, Corollary 5.13 | (T), aligned, $p \le t$ | `schedulableDomination_aligned`, `minimal_achievable_iff_schedPoints_aligned`, `minimal_achievable_iff_configPoints_aligned` |
+| H3 for aligned instances | Theorem 8.8 | (T) when `T+AL` is listed (v2); the checker tests alignment | `Cert2.check_sound_aligned`, `Cert2.aligned_of_check` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -1387,7 +1390,8 @@ durations and the costs only, and alignment is a property of the hub durations. 
 
 So in an aligned instance whose central table satisfies (T), in particular (AΔ), central flights do not
 change the front: it is the front of the scheduled configurations, which read the hub durations only.
-Theorem 8.7 is stated under (A1-NS); it is not restated here for aligned instances.
+For certificates, Theorem 8.8 is the counterpart of Theorem 8.7: the v2 checker accepts the assumption
+(T) in place of (A1-NS) when the durations are aligned, which it tests.
 
 ## 6. Algorithm
 
@@ -1655,9 +1659,9 @@ formalised.
 trusting the solver. The format is `doc/certificate-format.md`. Two checkers read it: `zeno check` (C++,
 the reference reader) and the Lean checker `lake exe zeno-check`, whose soundness is proved below. A
 certificate lists the assumptions it is claimed under; both checkers reject one that lists an
-assumption other than `S`, `A1`, `A1|AD` and `A1-NS` (in Lean in the parser, `Parse.knownAssumptions`,
-outside the verified `check`). A central table is not part of a certificate, so no checker tests it: the
-soundness theorems quantify over the tables.
+assumption other than `S`, `A1`, `A1|AD`, `A1-NS` and `T+AL` (in Lean in the parser,
+`Parse.knownAssumptions`, outside the verified `check`). A central table is not part of a certificate, so
+no checker tests it: the soundness theorems quantify over the tables.
 
 **Theorem 8.1 (obligations imply the front).** Let $\mathcal S \subseteq \mathbb N^2$ and $(C_1, M_1),
 \dots, (C_r, M_r)$, $r \ge 1$, with $M_1 < \dots < M_r$ and $C_1 > \dots > C_r$. If (1) every listed point
@@ -1718,7 +1722,8 @@ least $s\,c_{\min}$, and the gap bounds are lower bounds on admissible partition
 weakly dominates the plan's point. $\square$
 
 *Format v2* (non-symmetric instances). The header is `zeno-certificate 2`, and $\bar d$ may differ from
-$d$; `S` may be listed only if $d = \bar d$. Levels are full loads in units of the gcd $g$ of the weights:
+$d$; `S` may be listed only if $d = \bar d$, and `T+AL` only if the durations are aligned (Definition
+1.8). Levels are full loads in units of the gcd $g$ of the weights:
 a plan of makespan below $M$ fits in level $\lfloor (M - 1)/g\rfloor$. A line `fastest <kind>` names the
 bound that rules out plans faster than $M_1$: the checker accepts $M_1 = 0$ (whatever the kind), the
 closed form of v1 (`closed`, symmetric instances only), or a bound of kind `relaxed`, `roles`, `balanced`
@@ -1726,8 +1731,9 @@ or `search` that is $\infty$ at the level of $M_1$. Obligations 1 and 4 are thos
 
 * `relaxed`: the relaxation $L_e$ with the weight $2e_i = 2\min(d_i, \bar d_i)$ per landing (Lemma 3.5),
   under no assumption;
-* `roles`, `lagrangian` $\mu_1 \dots \mu_n$, `balanced` and `search`, under (A1-NS), which the
-  certificate must list. They are computed on the representatives of $\mathrm{domRep3}$ (Proposition
+* `roles`, `lagrangian` $\mu_1 \dots \mu_n$, `balanced` and `search`, only if the certificate lists
+  `A1-NS` or `T+AL`: under (A1-NS) (Theorem 8.7), or under (T) for aligned durations (Theorem 8.8).
+  They are computed on the representatives of $\mathrm{domRep3}$ (Proposition
   6.6), with durations divided by the gcd of their $d$ and $\bar d$; a city that is not a representative
   is given a weight above every budget;
 * `forest` is read, but the Lean v2 checker gives it no bound, so it never accepts a `forest` gap.
@@ -1800,9 +1806,9 @@ has $s$ landings and as many drop-offs as pick-ups, and the matching of $S$ is o
 assignments. The closed form of that tuple and assignment is $M_{\rm tmpl}(S) \le T$, so the search would
 not report the gap closed. $\square$
 
-**Theorem 8.7 (v2 checker, H3).** If `Cert2.check` accepts a certificate of format v2, its points are the
-Pareto front of the feasible plans of its instance, for every central table that satisfies (A1-NS) if the
-certificate lists `A1-NS`, and for every central table otherwise.
+**Theorem 8.7 (v2 checker, H3).** If `Cert2.check` accepts a certificate of format v2 that does not list
+`T+AL`, its points are the Pareto front of the feasible plans of its instance, for every central table
+that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise.
 
 *Lean:* `Cert2`, `Cert2.check`, `Cert2.fastestOK`, `Cert2.relaxedWith_le`, `Cert2.exists_repConfig`,
 `Cert2.rolesWith_le`, `Cert2.lagWith_le`, `Cert2.balWith_le`, `Cert2.searchWith_le`,
@@ -1810,8 +1816,8 @@ certificate lists `A1-NS`, and for every central table otherwise.
 
 *Proof.* Obligation (1) of Theorem 8.1 is the simulation, as in Theorem 8.2, and (4) is Proposition 3.6,
 which needs no assumption. For (2) and (3), let a feasible plan have makespan below $M$ and cost $C'$;
-every kind's bound at the level of $M$ is at most $C'$. For `relaxed`, by Lemma 3.5. For the other kinds
-(A1-NS) is listed, hence holds for the table. Corollary 5.4 gives a role configuration with $2t - p$
+every kind's bound at the level of $M$ is at most $C'$. For `relaxed`, by Lemma 3.5. The other kinds have
+a bound only if `A1-NS` or `T+AL` is listed, so (A1-NS) is listed, hence holds for the table. Corollary 5.4 gives a role configuration with $2t - p$
 landings, cost at most $C'$ and role loads at most the makespan; by Proposition 6.6 its image on the
 representatives keeps these properties, and it fits in the level once the durations are divided by their
 gcd; Propositions 8.3, 8.4 and 8.5 bound `roles`, `lagrangian` and `balanced`. For `search`, Theorem 5.3
@@ -1822,6 +1828,52 @@ of a closed search. A first point with $M_1 = 0$ needs no bound, and `closed` is
 Theorem 8.1 concludes. $\square$
 
 The proof covers instances with a city of $d_x = \bar d_x = 0$, as Theorem 5.3 does.
+
+*Aligned certificates.* A certificate of format v2 may list `T+AL` in place of `A1-NS`: the hub triangles
+(T) for aligned durations, the hypotheses of Theorem 5.12. The two halves are not treated alike, because a
+certificate holds the durations to the hubs and not the central table. Alignment is a property of the
+durations, so the checker tests it: `Cert2.check` computes whether a pair of cities is crossed
+(`Cert2.aligned`) and rejects a certificate that lists `T+AL` with one. (T) is a property of the central
+table, so it is assumed, as (A1-NS) is in Theorem 8.7: the soundness theorem quantifies over the tables
+that satisfy it. `zeno` lists `A1-NS` when the central table of its instance satisfies (A1-NS), and
+`T+AL` when the table violates (A1-NS), satisfies (T), and the durations are aligned; with neither, it
+writes no certificate that needs one of the four kinds. `zeno check` reads `T+AL` as `Cert2.check` does.
+
+**Theorem 8.8 (v2 checker, aligned certificates, H3).** Let `Cert2.check` accept a certificate of format
+v2.
+
+* (a) If the certificate lists `T+AL`, its durations are aligned. So a certificate that lists `T+AL` and
+  has a crossed pair of cities is rejected.
+* (b) If the certificate lists `T+AL`, its points are the Pareto front of the feasible plans of its
+  instance for every central table that satisfies (T), in particular for every central table that
+  satisfies (AΔ).
+* (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its
+  instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if
+  the certificate lists `A1-NS` or `T+AL`: every feasible plan gives a valid scheduled configuration $S$
+  with $|S| = 2t - p$, landings that form a sub-multiset of the central landings of the plan, and
+  $M_{\rm tmpl}(S)$ at most the plan's makespan. In particular they are the front for every central table that satisfies (A1-NS); and
+  for every central table that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists
+  `T+AL`.
+
+*Lean:* `Cert2.aligned`, `Cert2.aligned_iff`, `Cert2.schedAssumed`, `Cert2.aligned_of_check`,
+`Cert2.check_eq_false_of_crossed`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`
+(CheckerV2.lean); `Cert2.network_aligned_of_check`, `Cert2.check_sound_aligned`,
+`Cert2.check_sound_aligned_ATri`, `Cert2.check_sound_listed` (CheckerAligned.lean).
+
+*Proof.* (a) The header test of `check` requires the durations to be aligned when `T+AL` is listed, and
+`aligned` decides the condition of Definition 1.8 on the durations of the certificate, which are those of
+the network for every central table. (c) The proof of Theorem 8.7 uses (A1-NS) twice, and only through
+the conclusion of Theorem 5.3: for Corollary 5.4, which bounds `roles`, `lagrangian` and `balanced`, and
+for the scheduled configuration that `search` rules out. So it gives the front under that conclusion,
+which is needed only when a bound of these kinds exists, that is, when `A1-NS` or `T+AL` is listed.
+Theorem 5.3 gives the conclusion under (A1-NS), as $p \le t$ by the header test. (b) By (a) the instance
+is aligned for every central table, so Theorem 5.12 gives the conclusion of Theorem 5.3 under (T), and
+(c) applies; (AΔ) implies (T) by Lemma 1.9. For the last claim of (c): if `T+AL` is listed, (T) holds
+and (b) applies; otherwise this is Theorem 8.7. $\square$
+
+The test of (a) cannot be dropped: with a crossed pair the conclusion of Theorem 5.3 can fail under (T)
+(Theorem 5.12, on the instance of Example 5.10). If a certificate lists both `A1-NS` and `T+AL`, either
+assumption on the central table suffices, by (b) and (c).
 
 ## Changes from revision 2
 
@@ -1890,6 +1942,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | the version 2 checker | Theorem 8.7 |
 | — | Corollaries 4.9 and 5.11 (family of objectives), added to revision 3 |
 | the open question at the end of §6.4 (aligned instances) | Definition 1.8, Lemma 1.9, Theorem 5.12 and Corollary 5.13, added to revision 3 |
+| — | Theorem 8.8 (v2 checker, aligned certificates), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

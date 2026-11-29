@@ -272,12 +272,17 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         cert.multipliers.push_back(std::move(mu));
     }
     cert.fastest = kind(result.fastestProof);
-    if(needsA1 && !checkFlights(instance).a1ns)
-        throw std::invalid_argument("no certificate: some bounds need (A1-NS) (Corollary 5.4), which the central flights violate");
+    // The bounds other than lemma R hold under (A1-NS) (Theorem 5.3), and
+    // under the hub triangles (T) for aligned durations (Theorem 5.12).
+    const FlightAssumptions flights = needsA1 ? checkFlights(instance) : FlightAssumptions{};
+    if(needsA1 && !flights.schedDominated())
+        throw std::invalid_argument(std::string("no certificate: some bounds need (A1-NS) (Corollary 5.4), which the central flights violate, or the hub "
+                                                "triangles (T) and aligned durations (Theorem 5.12), and ") +
+                                    (flights.hubTriangles ? "the durations are not aligned" : flights.alignment.aligned ? "the central flights violate (T)" : "the central flights violate (T) and the durations are not aligned"));
     if(instance.symmetric())
         cert.assumptions.push_back("S");
     if(needsA1)
-        cert.assumptions.push_back("A1-NS");
+        cert.assumptions.push_back(flights.a1ns ? "A1-NS" : kAlignedRoute);
     return cert;
 }
 
@@ -443,7 +448,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
         return report;
     }
     for(const auto& a : cert.assumptions)
-        if(a != "S" && a != "A1" && a != kA1OrTriangle && a != "A1-NS")
+        if(a != "S" && a != "A1" && a != kA1OrTriangle && a != "A1-NS" && a != kAlignedRoute)
         {
             fail("unknown assumption '" + a + "'");
             return report;
@@ -458,6 +463,19 @@ CertificateCheck checkCertificate(const Certificate& cert)
         fail("assumption S listed for non-symmetric durations");
         return report;
     }
+    // T+AL: alignment is a property of the durations, which the certificate
+    // holds, so it is tested; (T) is one of the central flights, which it does
+    // not hold, so it is assumed.
+    if(assumed(kAlignedRoute))
+        if(const Alignment al = checkAlignment(in.d, in.dbar); !al.aligned)
+        {
+            const auto x = at(al.x), y = at(al.y);
+            fail(std::string("assumption ") + kAlignedRoute + " listed for crossed durations: cities " + std::to_string(al.x + 1) + " and " +
+                 std::to_string(al.y + 1) + " have d " + std::to_string(in.d[x]) + " < " + std::to_string(in.d[y]) + " and dbar " +
+                 std::to_string(in.dbar[x]) + " > " + std::to_string(in.dbar[y]) + " (" + std::to_string(al.crossedPairs) +
+                 (al.crossedPairs == 1 ? " crossed pair)" : " crossed pairs)"));
+            return report;
+        }
     const auto& f = cert.front;
     if(f.empty())
     {
@@ -494,16 +512,20 @@ CertificateCheck checkCertificate(const Certificate& cert)
         fail("the cheapest point's cost is not s * c_min = " + std::to_string(s * cmin));
 
     const LevelBounds bounds(in, f.back().makespan);
-    bool usedA1 = false, usedA1NS = false;
-    // The search proof (Corollary 5.6) needs A1-NS. Theorem 5.3 covers every
-    // plan, also with cities where d = dbar = 0.
+    bool usedA1 = false, usedSched = false;
+    // The bounds on role and scheduled configurations need every plan to be
+    // weakly dominated by a scheduled configuration: Theorem 5.3 under A1-NS
+    // (every plan, also with cities where d = dbar = 0), Theorem 5.12 under
+    // T+AL (the durations are aligned, tested above).
+    const bool sched = assumed("A1-NS") || assumed(kAlignedRoute);
+    const std::string needsSched = std::string(" bound needs assumption A1-NS or ") + kAlignedRoute;
     const auto searchAllowed = [&](std::string& why) {
-        if(!assumed("A1-NS"))
+        if(!sched)
         {
-            why = "the search bound needs assumption A1-NS";
+            why = "the search" + needsSched;
             return false;
         }
-        usedA1NS = true;
+        usedSched = true;
         return true;
     };
     // A lower bound of the given kind at level T, or a reason it cannot be used.
@@ -526,12 +548,12 @@ CertificateCheck checkCertificate(const Certificate& cert)
             case GapBound::Roles:
             case GapBound::Lagrangian:
             case GapBound::Balanced:
-                if(!assumed("A1-NS"))
+                if(!sched)
                 {
-                    why = std::string("the ") + kindName(kind) + " bound needs assumption A1-NS";
+                    why = std::string("the ") + kindName(kind) + needsSched;
                     return std::nullopt;
                 }
-                usedA1NS = true;
+                usedSched = true;
                 if(kind == GapBound::Roles)
                     return bounds.roles(T);
                 if(kind == GapBound::Lagrangian)
@@ -612,8 +634,8 @@ CertificateCheck checkCertificate(const Certificate& cert)
         report.relied.push_back("S");
     if(usedA1)
         report.relied.push_back(kA1OrTriangle);
-    if(usedA1NS)
-        report.relied.push_back("A1-NS");
+    if(usedSched)
+        report.relied.push_back(assumed("A1-NS") ? "A1-NS" : kAlignedRoute);
     report.ok = report.errors.empty();
     return report;
 }

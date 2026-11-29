@@ -144,7 +144,8 @@ $(36, 8)$. The four other points come from multisets in between.
 takes symmetric instances and sends the others to `solveBracket` ([below](#nonsymmetric)).
 `checkFlights`
 ([`include/zeno/flights.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/flights.hpp))
-decides (A1), (AΔ) and (A1-NS) in exact integer arithmetic. With a central flight table that
+decides (A1), (AΔ), (A1-NS), the hub triangles (T) and the alignment of the durations in exact
+integer arithmetic. With a central flight table that
 satisfies neither (A1) nor (AΔ), `zeno` still prints achieved points but warns that the front may
 not be exact.
 
@@ -726,6 +727,13 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
 - Under (A1-NS), every plan is weakly dominated by a valid scheduled configuration whose template
   finishes no later {{< node "Theorem 5.3" >}}. Hence the front is the Pareto set of (cost, least
   template value) over role configurations {{< node "Corollary 5.6" >}}.
+- The same holds without (A1-NS) when the central flights satisfy the hub triangles (T),
+  $d_{ij} \ge |d_i - d_j|$ and $d_{ij} \ge |\bar d_i - \bar d_j|$, which the triangle inequality
+  implies, and the instance is *aligned*: no two cities $x$, $y$ with $d_x < d_y$ and
+  $\bar d_y < \bar d_x$ {{< node "Theorem 5.12" >}}, {{< node "Corollary 5.13" >}}. With a crossed
+  pair it can fail {{< node "Example 5.10" >}}. `checkFlights` tests both hypotheses, so the solver
+  counts the bounds below as proved under (A1-NS), or under (T) for an aligned instance, and under
+  neither reports the gaps they close as unproved.
 
 **The bracket.**
 
@@ -752,7 +760,8 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
 
    If the Lean checker accepts a certificate of version 2, its points are the front for every table
    of central flights satisfying (A1-NS) when the certificate lists that assumption
-   {{< node "Theorem 8.7" >}}.
+   {{< node "Theorem 8.7" >}}, and for every table satisfying (T) when it lists `T+AL`, the checker
+   having tested that the durations are aligned {{< node "Theorem 8.8" >}}.
 3. *Report.* The front is exact when the fastest makespan is certified and every gap is closed.
    Otherwise `zeno` lists each open gap with its proved lower bound and the reason it stays open,
    rather than print a front it cannot prove ([command line](cli.qmd#front)). The refinement of

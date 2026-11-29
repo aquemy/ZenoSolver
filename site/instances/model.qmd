@@ -29,13 +29,17 @@ integers. The assumptions ([§1.4](../proofs.qmd#node-definition-1-4)) are
   Every PDDL problem `zeno` writes satisfies it (central flights last
   $\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100$);
 - **(A1-NS)**, the non-symmetric version: $d_{ij} \ge \min(d_i + d_j, \bar d_i + \bar d_j)$;
+- **(T)**, the hub triangles: $d_{ij} \ge |d_i - d_j|$ and $d_{ij} \ge |\bar d_i - \bar d_j|$, the
+  triangles of (AΔ) through $C_I$ and through $C_G$. An instance is **aligned** when no two cities
+  $x$, $y$ have $d_x < d_y$ and $\bar d_y < \bar d_x$;
 - **(AΔ)**, the triangle inequality on the flights that exist:
   $\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)$.
 
 The front `zeno` prints is exact for symmetric instances under (A1), and by the note's
 [Theorem 4.5](../proofs.qmd#node-theorem-4-5) under (AΔ) as well. For non-symmetric ones it
-is exact wherever the certified bracket closes, under (A1-NS) when a bound needs it
-([command line](../solver/cli.qmd#front)).
+is exact wherever the certified bracket closes, under (A1-NS) when a bound needs it, or under (T)
+for an aligned instance (the note's [Theorem 5.12](../proofs.qmd#node-theorem-5-12));
+[command line](../solver/cli.qmd#front).
 
 ## Data files {#data-files}
 
