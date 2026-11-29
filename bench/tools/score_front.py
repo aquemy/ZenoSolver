@@ -21,17 +21,25 @@ For each run the script prints:
   hv          the hypervolume of the run's points over that of the exact front: 1 is best;
   eps         the additive epsilon indicator: how far, in normalized units, the run's points must
               move for every point of the exact front to be weakly dominated: 0 is best;
+  igd+        IGD+, the mean over the points of the exact front of the distance to the nearest
+              point of the run, counting only the objectives in which the run's point is worse
+              (Ishibuchi et al., "Modified distance calculation in generational distance and
+              inverted generational distance", EMO 2015): 0 is best;
   impossible  points that no plan achieves, because they are better than the exact front. They
               come from an invalid plan or a makespan measured another way; they are left out of
-              hv and eps, and the exit status is 1.
+              hv, eps and igd+, and the exit status is 1.
 
 Normalization: cost and makespan are mapped to [0, 1] by the ideal and nadir points of the exact
 front (a range of 0, for a front of one point, counts as 1). The hypervolume reference point is
-(r, r) with r = 1 + 1/(|F| - 1), and r = 2 for |F| = 1 (Ishibuchi et al., "How to specify a
-reference point in hypervolume calculation for fair performance comparison", Evolutionary
-Computation 26(3), 2018): for points evenly spread on a line, the volume that only an end of
-the front dominates then equals the volume that only a point between them dominates.
---ref R sets r instead. Points beyond the reference point add no volume.
+(r, r) with r = 1 + 1/(|F| - 1), and r = 2 for |F| = 1. This adapts Ishibuchi et al., "How to
+specify a reference point in hypervolume calculation for fair performance comparison",
+Evolutionary Computation 26(3), 2018, who set r = 1 + 1/(n - 1) for solution sets of n points;
+here n is |F|, the number of points a perfect run returns. For |F| points evenly spread on a line,
+the volume that only an end of the front dominates then equals the volume that only a point
+between them dominates; on an uneven front the points weigh differently. --ref R sets r instead.
+Points beyond the reference point add no volume. The reference point changes how partial runs
+rank, not which run is best: hv is 1 exactly when the run contains the front, whatever r. eps and
+igd+ need no reference point.
 
 Makespans: durations are integers, so a plan's makespan is an integer. PDDL 2.1 planners separate
 dependent actions by a small epsilon and report M + k*epsilon; --floor-makespan rounds makespans
@@ -179,6 +187,15 @@ def hypervolume(points, ref):
     return area
 
 
+def igd_plus(front, points):
+    """IGD+ of points against front, for objectives to minimize: the mean over the front of the
+    distance to the nearest point, counting in each objective only how much worse the point is."""
+    if not points:
+        return math.inf
+    return sum(min(math.hypot(max(a[0] - f[0], 0.0), max(a[1] - f[1], 0.0)) for a in points)
+               for f in front) / len(front)
+
+
 def score(front, points, ref_coord=None):
     cmin, cmax = min(c for c, _ in front), max(c for c, _ in front)
     mmin, mmax = min(m for _, m in front), max(m for _, m in front)
@@ -205,6 +222,7 @@ def score(front, points, ref_coord=None):
         "front": len(front),
         "hv": hv,
         "eps": max(eps, 0.0),
+        "igd_plus": igd_plus(nf, nv),
         "impossible": [list(p) for p in impossible],
         "ref": r,
     }
@@ -238,10 +256,11 @@ def main(argv=None):
             print(json.dumps({k: (None if v == math.inf else v) for k, v in row.items()}))
     else:
         width = max(len("run"), *(len(r["run"]) for r in results))
-        print(f"{'run':<{width}}  points  found     hv      eps  impossible")
+        print(f"{'run':<{width}}  points  found     hv     eps    igd+  impossible")
         for r in results:
             found = f"{r['found']}/{r['front']}"
-            print(f"{r['run']:<{width}}  {r['points']:>6}  {found:>5}  {r['hv']:.4f}  {r['eps']:.4f}  {len(r['impossible']):>10}")
+            print(f"{r['run']:<{width}}  {r['points']:>6}  {found:>5}  {r['hv']:.4f}  {r['eps']:>6.4f}  {r['igd_plus']:>6.4f}  "
+                  f"{len(r['impossible']):>10}")
     for r in results:
         for c, m in r["impossible"]:
             print(f"score_front: {r['run']}: no plan achieves cost {c}, makespan {m}: "
