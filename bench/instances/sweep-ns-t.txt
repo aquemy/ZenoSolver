@@ -1,0 +1,6 @@
+# Ablation sweep in t (non-symmetric): square-root costs, log C_I-side and identity C_G-side durations, x100; n=5 p=3.
+NS-t4|-n 5 -t 4 -p 3 -C 2 -E 1 -W 3 -r 100
+NS-t6|-n 5 -t 6 -p 3 -C 2 -E 1 -W 3 -r 100
+NS-t8|-n 5 -t 8 -p 3 -C 2 -E 1 -W 3 -r 100
+NS-t10|-n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100
+NS-t12|-n 5 -t 12 -p 3 -C 2 -E 1 -W 3 -r 100

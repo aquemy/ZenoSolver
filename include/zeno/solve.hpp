@@ -3,6 +3,7 @@
 #include <zeno/forest.hpp>
 #include <zeno/instance.hpp>
 #include <zeno/plan.hpp>
+#include <zeno/switches.hpp>
 
 #include <cstdint>
 #include <vector>
@@ -30,6 +31,8 @@ struct SolveOptions
     std::size_t roleWork = 50'000'000;
     double refineSeconds = 30;
     std::size_t searchWork = 20'000'000; ///< work limit of the exact gap search per gap
+    /// The algorithmic optimisations, all on by default (zeno/switches.hpp).
+    Switches switches;
 };
 
 /// How the value E(T) of a level was established.

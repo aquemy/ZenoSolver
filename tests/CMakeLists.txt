@@ -88,6 +88,13 @@ foreach(line ${ZS_GOLDEN_LINES})
         endif()
     endforeach()
 
+    # The same front with every algorithmic optimisation off (zeno/switches.hpp):
+    # the ablation benchmarks compare against this path, so it must stay exact too.
+    add_test(NAME golden/zeno-switches-off/${name}
+        COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=${args}|--switches|all=off"
+                -DEXPECTED=${expected} -P ${ZS_GOLDEN_DIR}/checkFront.cmake)
+    set_tests_properties(golden/zeno-switches-off/${name} PROPERTIES LABELS "golden;switches" TIMEOUT 300)
+
     # Its certificate must be accepted by the reference checker.
     add_test(NAME golden/certificate/${name}
         COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> -DARGS=${args}

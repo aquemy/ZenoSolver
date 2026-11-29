@@ -1,0 +1,5 @@
+# Ablation sweep in p (non-symmetric), n=5 t=10 (see sweep-ns-t.txt).
+NS-p2|-n 5 -t 10 -p 2 -C 2 -E 1 -W 3 -r 100
+NS-p3|-n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100
+NS-p4|-n 5 -t 10 -p 4 -C 2 -E 1 -W 3 -r 100
+NS-p6|-n 5 -t 10 -p 6 -C 2 -E 1 -W 3 -r 100

@@ -1,0 +1,9 @@
+# Ablation sweep in n (symmetric). Family F t=40 p=6; family G t=60 p=8 (see sweep-sym-t.txt).
+F-n5|-n 5 -t 40 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-n10|-n 10 -t 40 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-n15|-n 15 -t 40 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-n20|-n 20 -t 40 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-n30|-n 30 -t 40 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+G-n10|-n 10 -t 60 -p 8 -C 1 -D 2 -r 1000
+G-n20|-n 20 -t 60 -p 8 -C 1 -D 2 -r 1000
+G-n40|-n 40 -t 60 -p 8 -C 1 -D 2 -r 1000
