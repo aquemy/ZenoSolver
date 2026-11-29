@@ -5,7 +5,8 @@ the front.
 
 Variants are sets of switches as `zeno --switches` takes them. By default:
 `off` (all=off, the reference), one variant per switch named with --item
-(all=off,<switch>=on), and `on` (every switch on, the default build behaviour).
+(all=off,<switch>=on), `on` (every switch on) and `default` (the switches as
+shipped, which may leave some off).
 Add others with --variant NAME=SWITCHES.
 
 For every instance of every suite and every variant:
@@ -138,15 +139,25 @@ def consistent_brackets(front_a, ns_a, front_b):
 
 
 def check_certificate(exe, args, extra, timeout):
-    """Run once with a certificate and check it; returns (status, detail)."""
+    """Run once with a certificate and check it; returns (status, detail).
+
+    Status: accepted, rejected (with the checker's first line), bracket (no
+    certificate: the front has open gaps), error, or timeout (of the solver
+    or of the checker)."""
     with tempfile.TemporaryDirectory() as tmp:
         cert = Path(tmp) / "front.cert"
-        proc = subprocess.run([exe] + extra + args + ["--certificate", str(cert)], capture_output=True, text=True, timeout=timeout)
+        try:
+            proc = subprocess.run([exe] + extra + args + ["--certificate", str(cert)], capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return "timeout", "solver"
         if proc.returncode != 0:
             if "no certificate: the front is a bracket" in proc.stderr:
                 return "bracket", ""
             return "error", proc.stderr.strip().splitlines()[-1] if proc.stderr.strip() else "non-zero exit"
-        check = subprocess.run([exe, "check", str(cert)], capture_output=True, text=True, timeout=timeout)
+        try:
+            check = subprocess.run([exe, "check", str(cert)], capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return "timeout", "checker"
         first = check.stdout.strip().splitlines()[0] if check.stdout.strip() else ""
         return ("accepted" if check.returncode == 0 else "rejected"), first
 
@@ -179,6 +190,7 @@ def main():
         variants.append(("off", "all=off"))
         variants += [(item, f"all=off,{item}=on") for item in opts.item]
         variants.append(("on", "all=on"))
+        variants.append(("default", ""))  # the switches as shipped
     for v in opts.variant:
         name, _, switches = v.partition("=")
         variants.append((name, switches))
@@ -192,7 +204,7 @@ def main():
         for name, args in read_suite(suite):
             per_variant = {}
             for vname, switches in variants:
-                cmd_args = args + ["--switches", switches] + extra
+                cmd_args = args + (["--switches", switches] if switches else []) + extra
                 runs = []
                 for _ in range(opts.repetitions):
                     status, wall, cpu, rss, out, err = run_measured([exe, "--stats"] + cmd_args, opts.timeout)
@@ -212,7 +224,7 @@ def main():
                     entry["front"] = parse_front(ok[-1]["stdout"])
                     entry["stats"] = parse_stats(ok[-1]["stderr"])
                     if not opts.no_certificates:
-                        entry["certificate"], entry["certificate_detail"] = check_certificate(exe, args + ["--switches", switches] + extra, [], opts.timeout)
+                        entry["certificate"], entry["certificate_detail"] = check_certificate(exe, cmd_args, [], opts.timeout)
                 per_variant[vname] = entry
 
             # Optimality against the reference.
@@ -227,14 +239,19 @@ def main():
                 else:
                     sound = consistent_brackets(ref["front"], ns_ref, entry["front"]) and consistent_brackets(entry["front"], ns_v, ref["front"])
                     entry["optimality"] = "consistent" if sound else "CONTRADICTED"
-                if entry.get("certificate") in ("rejected", "error"):
+                if entry.get("certificate") in ("rejected", "error", "timeout"):
                     entry["optimality"] += "; certificate " + entry["certificate"]
             for entry in per_variant.values():
                 entry["front_size"] = len(entry.pop("front", ()))
             results.append({"suite": suite_name, "instance": name, "arguments": " ".join(args), "variants": per_variant})
             line = "  ".join(f"{v}={e.get('wall_median', float('nan')):.3f}s[{e['optimality']}]" for v, e in per_variant.items())
             print(f"{suite_name}/{name}: {line}", flush=True)
+            write(opts, variants, reference, exe, results)  # after every instance: a crash loses nothing
 
+    write(opts, variants, reference, exe, results)
+
+
+def write(opts, variants, reference, exe, results):
     manifest = {
         "date": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "commit": git_commit(),
