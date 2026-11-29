@@ -752,3 +752,13 @@ code      = "experiments/E10_greedy_density/run.py"
 results   = "experiments/results/E10_greedy_density"
 paper     = "§5 and Conj 10.2, doc/theory/exact-front.md; EvoCOP 2015 Alg. 1"
 created   = "2026-11-24"
+
+[claims.exp-e11-aligned-conjecture]
+kind      = "experiment"
+statement = "E11 (aligned conjecture, search for counterexamples): on 20,000 random non-symmetric clique instances within (AΔ) whose hubs rank the cities alike (n in 2..4, p in 2..3, t ≤ 6, durations ≤ 12), 18,724 of them outside the proved cases, the least cost of a plan is the same with and without central flights at each of the 84,955 levels compared (0 counterexamples; flow model of flowplan.py, 439,256 models solved, none unresolved). The same test flags 403 of 2,000 crossed instances (20.2%, 95% Wilson [18.5%, 22.0%]) and both fixed controls. Evidence on tiny instances, not a proof."
+status    = "sci.supported"
+tests     = ["conj-aligned"]
+code      = "experiments/E11_aligned_conjecture/run.py"
+results   = "experiments/results/E11_aligned_conjecture"
+paper     = "doc/theory/exact-front.md §6.4, last paragraph"
+created   = "2026-11-29"
