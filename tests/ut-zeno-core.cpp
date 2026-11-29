@@ -166,10 +166,17 @@ void testLevels(std::mt19937& rng, int trials, const Sizes& z)
         const zeno::OnePlaneTable G(r.d, r.c, r.maxGroup(), hi);
         const auto oracleE = oracle::partition::levelValues(toOracle(in), hi * r.scale);
         // The same bounds at every level at once, as step functions (zeno/step_function.hpp).
-        const zeno::StepFunction Lf = zeno::relaxedFunction(r, G, hi);
-        const zeno::StepFunction Uf = zeno::forestFunction(r, G, hi, 2);
-        const zeno::StepFunction U3f = zeno::forestFunction(r, G, hi, 3);
-        const zeno::StepFunction Ef = zeno::forestFunction(r, G, hi, r.maxTree());
+        const zeno::StepFunction Lf = zeno::relaxedFunction(r, G, 0, hi, trial % 2 == 0 ? 1u : 4u);
+        const zeno::StepFunction Uf = zeno::forestFunction(r, G, 0, hi, 2, trial % 2 == 0 ? 1u : 4u);
+        const zeno::StepFunction U3f = zeno::forestFunction(r, G, 0, hi, 3);
+        const zeno::StepFunction Ef = zeno::forestFunction(r, G, 0, hi, r.maxTree(), 4);
+        // Restricted to [lo, hi]: the same values there.
+        const zeno::Time lo = r.lowestLevel();
+        const zeno::StepFunction Lr = zeno::relaxedFunction(r, G, lo, hi);
+        const zeno::StepFunction Er = zeno::forestFunction(r, G, lo, hi, r.maxTree());
+        const zeno::StepFunction Lb = zeno::relaxedFunction(r, G, lo, hi, 2, nullptr, &Uf);
+        for(zeno::Time T = lo; T <= hi; ++T)
+            check(Lr(T) == Lf(T) && Er(T) == Ef(T) && Lb(T) == Lf(T), "step functions on [lo, hi], and L bounded by U: " + describe(in) + " T=" + std::to_string(T));
         for(zeno::Time T = 0; T <= hi; ++T)
         {
             const zeno::Cost L = zeno::relaxedCost(r, G, T);

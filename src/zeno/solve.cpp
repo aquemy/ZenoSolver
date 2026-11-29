@@ -74,15 +74,11 @@ public:
             // L and U at every level at once; the per-level programs then run
             // only where they differ.
             const auto start = Clock::now();
-            LevelStats work[2];
-            std::vector<StepFunction> f(2);
-            parallelFor(2, threads_, [&](std::size_t k) {
-                f[k] = k == 0 ? relaxedFunction(r_, G_, r_.highestLevel(), &work[0]) : forestFunction(r_, G_, r_.highestLevel(), 2, &work[1]);
-            });
-            lowerFn_ = std::move(f[0]);
-            upperFn_ = std::move(f[1]);
-            addWork(work[0]);
-            addWork(work[1]);
+            LevelStats work;
+            const Time lo = r_.lowestLevel(), hi = r_.highestLevel();
+            upperFn_ = forestFunction(r_, G_, lo, hi, 2, threads_, &work);
+            lowerFn_ = relaxedFunction(r_, G_, lo, hi, threads_, &work, switches_.forestPrune ? &*upperFn_ : nullptr);
+            addWork(work);
             stats_.secondsBracket += secondsSince(start);
         }
     }

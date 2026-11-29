@@ -1,6 +1,10 @@
 #include <zeno/step_function.hpp>
 
+#include <zeno/parallel.hpp>
+
 #include <algorithm>
+#include <atomic>
+#include <cstdint>
 #include <limits>
 #include <map>
 
@@ -12,9 +16,10 @@ std::size_t at(int v) { return static_cast<std::size_t>(v); }
 
 constexpr Time kNever = std::numeric_limits<Time>::max();
 
-/// out = op(a(T - ashift), b(T - bshift)) for T <= limit, by one merge of the steps.
+/// out = op(a(T - ashift), b(T - bshift)) for from <= T <= limit, by one merge
+/// of the steps (the steps before `from` only set the values at `from`).
 template<class Op>
-void combine(const StepFunction& a, Time ashift, const StepFunction& b, Time bshift, Time limit, Op op, StepFunction& out)
+void combine(const StepFunction& a, Time ashift, const StepFunction& b, Time bshift, Time from, Time limit, Op op, StepFunction& out)
 {
     out.clear();
     const auto& ax = a.steps();
@@ -23,6 +28,7 @@ void combine(const StepFunction& a, Time ashift, const StepFunction& b, Time bsh
     const auto& bv = b.values();
     std::size_t i = 0, j = 0;
     Cost va = kInfCost, vb = kInfCost;
+    bool started = false;
     while(true)
     {
         const Time ta = i < ax.size() ? ax[i] + ashift : kNever;
@@ -30,12 +36,23 @@ void combine(const StepFunction& a, Time ashift, const StepFunction& b, Time bsh
         const Time t = std::min(ta, tb);
         if(t == kNever || t > limit)
             break;
+        if(!started && t > from)
+        {
+            out.push(from, op(va, vb));
+            started = true;
+        }
         if(ta == t)
             va = av[i++];
         if(tb == t)
             vb = bv[j++];
-        out.push(t, op(va, vb));
+        if(t >= from)
+        {
+            out.push(t, op(va, vb));
+            started = true;
+        }
     }
+    if(!started && from <= limit)
+        out.push(from, op(va, vb));
 }
 
 /// G[m][.] for every m in [1, G.maxLandings()], as step functions of the budget.
@@ -110,10 +127,10 @@ void StepFunction::clear() noexcept
     v_.clear();
 }
 
-void accumulateMin(StepFunction& out, const StepFunction& a, const StepFunction& b, Time shift, Cost add, Time limit,
+void accumulateMin(StepFunction& out, const StepFunction& a, const StepFunction& b, Time shift, Cost add, Time from, Time limit,
                    StepFunction& scratch)
 {
-    combine(a, 0, b, shift, limit, [add](Cost u, Cost w) { return addCost(addCost(u, w), add); }, scratch);
+    combine(a, 0, b, shift, from, limit, [add](Cost u, Cost w) { return addCost(addCost(u, w), add); }, scratch);
     if(scratch.empty())
         return;
     if(out.empty())
@@ -122,36 +139,61 @@ void accumulateMin(StepFunction& out, const StepFunction& a, const StepFunction&
         return;
     }
     thread_local StepFunction merged;
-    combine(out, 0, scratch, 0, kNever - 1, [](Cost u, Cost w) { return std::min(u, w); }, merged);
+    combine(out, 0, scratch, 0, from, kNever - 1, [](Cost u, Cost w) { return std::min(u, w); }, merged);
     std::swap(out, merged);
 }
 
-StepFunction relaxedFunction(const ReducedInstance& r, const OnePlaneTable& G, Time hi, LevelStats* stats)
+void maskAbove(StepFunction& f, const StepFunction& bound, Cost offset, Time from, Time limit, StepFunction& scratch)
+{
+    combine(f, 0, bound, 0, from, limit, [offset](Cost u, Cost w) { return !isInf(u) && !isInf(w) && u + offset > w ? kInfCost : u; }, scratch);
+    std::swap(f, scratch);
+}
+
+StepFunction relaxedFunction(const ReducedInstance& r, const OnePlaneTable& G, Time lo, Time hi, unsigned threads, LevelStats* stats,
+                             const StepFunction* bound)
 {
     const int s = r.landings(), groupMax = std::min(r.maxGroup(), G.maxLandings());
-    const auto g = oneTreeFunctions(G, hi);
+    auto g = oneTreeFunctions(G, hi);
+    const Cost cmin = *std::ranges::min_element(r.c);
+    if(bound)
+    {
+        // A group of m landings leaves s - m landings at c_min or more.
+        StepFunction scratch;
+        for(int m = 1; m < static_cast<int>(g.size()); ++m)
+            maskAbove(g[at(m)], *bound, static_cast<Cost>(s - m) * cmin, lo, hi, scratch);
+    }
     std::vector<StepFunction> prev(at(s + 1)), cur(at(s + 1));
     prev[0] = StepFunction::constant(0);
-    StepFunction scratch;
+    std::atomic<std::uint64_t> work{0};
     for(int planes = 1; planes <= r.p; ++planes)
     {
-        for(auto& f : cur)
-            f.clear();
-        for(int J = 1; J <= s; ++J)
-            for(int m = 1; m <= std::min(groupMax, J); ++m)
+        // Every cell J of the row is independent of the others.
+        parallelFor(at(s + 1), threads, [&](std::size_t J) {
+            StepFunction& out = cur[J];
+            out.clear();
+            thread_local StepFunction scratch;
+            std::uint64_t mine = 0;
+            for(int m = 1; m <= std::min(groupMax, static_cast<int>(J)); ++m)
             {
-                if(prev[at(J - m)].empty() || g[at(m)].empty())
+                const StepFunction& before = prev[J - at(m)];
+                if(before.empty() || g[at(m)].empty())
                     continue;
-                accumulateMin(cur[at(J)], prev[at(J - m)], g[at(m)], 0, 0, hi, scratch);
-                if(stats)
-                    stats->relaxations += prev[at(J - m)].size() + g[at(m)].size();
+                accumulateMin(out, before, g[at(m)], 0, 0, lo, hi, scratch);
+                mine += before.size() + g[at(m)].size();
             }
+            if(bound && !out.empty())
+                maskAbove(out, *bound, static_cast<Cost>(s - static_cast<int>(J)) * cmin, lo, hi, scratch);
+            work += mine;
+        });
         std::swap(prev, cur);
     }
+    if(stats)
+        stats->relaxations += work;
     return prev[at(s)];
 }
 
-StepFunction forestFunction(const ReducedInstance& r, const OnePlaneTable& G, Time hi, int maxTreePlanes, LevelStats* stats)
+StepFunction forestFunction(const ReducedInstance& r, const OnePlaneTable& G, Time lo, Time hi, int maxTreePlanes, unsigned threads,
+                            LevelStats* stats)
 {
     const int n = r.n(), s = r.landings(), Q = std::max(1, std::min(maxTreePlanes, r.p));
     const auto g = oneTreeFunctions(G, hi);
@@ -165,41 +207,48 @@ StepFunction forestFunction(const ReducedInstance& r, const OnePlaneTable& G, Ti
     const auto subAt = [&](int a, int q, int j) -> StepFunction& { return sub[(at(a) * at(Q) + at(q - 1)) * S + at(j)]; };
     const auto rootAt = [&](int q, int j) -> StepFunction& { return root[at(q) * S + at(j)]; };
     kids[0][0].emplace_back(0, StepFunction::constant(0));
-    StepFunction scratch;
-    const auto count = [&](const StepFunction& a, const StepFunction& b) {
-        if(stats)
-            stats->relaxations += a.size() + b.size();
-    };
+    std::atomic<std::uint64_t> work{0}, states{0};
 
     for(int q = 1; q <= Q; ++q)
     {
         const bool childAllowed = q <= Q - 1;
-        for(int jk = 0; jk < s; ++jk)
-            for(const auto& [tau, K] : kids[at(q - 1)][at(jk)])
-                for(int rr = 1; jk + rr <= s && rr <= rrMax; rr += 2)
+        // root(q, j) and sub(a, q, j), cell by cell: a plane with children
+        // kids(q - 1, jk) and an odd filler of rr landings, jk + rr = j (root)
+        // or jk + rr + 1 = j (child, with its own landing in its label a).
+        const std::size_t cells = at(1 + (childAllowed ? n : 0)) * S;
+        parallelFor(cells, threads, [&](std::size_t cell) {
+            const int j = static_cast<int>(cell % S);
+            const int label = static_cast<int>(cell / S) - 1; // -1: the root cell
+            thread_local StepFunction scratch;
+            std::uint64_t mine = 0;
+            StepFunction& out = label < 0 ? rootAt(q, j) : subAt(label, q, j);
+            const Time pick = label < 0 ? 0 : r.pick[at(label)];
+            const Cost labelCost = label < 0 ? 0 : r.c[at(label)];
+            const int own = label < 0 ? 0 : 1;
+            for(int rr = 1; rr + own <= j && rr <= rrMax; rr += 2)
+            {
+                const int jk = j - own - rr;
+                for(const auto& [tau, K] : kids[at(q - 1)][at(jk)])
                 {
-                    const StepFunction& filler = g[at(rr)];
-                    if(firstFinite(filler, tau) > hi)
-                        break; // more landings need at least as much load
-                    accumulateMin(rootAt(q, jk + rr), K, filler, tau, 0, hi, scratch);
-                    count(K, filler);
-                    if(!childAllowed || jk + rr + 1 > s)
-                        continue;
-                    for(int a : r.byPick)
-                    {
-                        if(firstFinite(filler, tau + r.pick[at(a)]) > hi)
-                            break; // by increasing pick weight
-                        accumulateMin(subAt(a, q, jk + rr + 1), K, filler, tau + r.pick[at(a)], r.c[at(a)], hi, scratch);
-                        count(K, filler);
-                    }
+                    if(firstFinite(g[at(rr)], tau + pick) > hi)
+                        break; // by increasing tau
+                    accumulateMin(out, K, g[at(rr)], tau + pick, labelCost, lo, hi, scratch);
+                    mine += K.size() + g[at(rr)].size();
                 }
+            }
+            work += mine;
+        });
         if(!childAllowed)
             break;
 
         // kids(q, j) = kids(q - qc, j - 1 - jc) plus one child subtree (b, qc, jc),
         // the parent dropping its passenger in b (drop[b] added to tau).
-        for(int j = 1; j <= s; ++j)
-        {
+        parallelFor(S, threads, [&](std::size_t jj) {
+            const int j = static_cast<int>(jj);
+            if(j == 0)
+                return;
+            thread_local StepFunction scratch;
+            std::uint64_t mine = 0;
             std::map<Time, StepFunction> byTau;
             for(int b : r.byDrop)
             {
@@ -216,8 +265,8 @@ StepFunction forestFunction(const ReducedInstance& r, const OnePlaneTable& G, Ti
                         {
                             if(tauBefore + db > hi)
                                 break; // by increasing tau
-                            accumulateMin(byTau[tauBefore + db], before, child, 0, r.c[at(b)], hi, scratch);
-                            count(before, child);
+                            accumulateMin(byTau[tauBefore + db], before, child, 0, r.c[at(b)], lo, hi, scratch);
+                            mine += before.size() + child.size();
                         }
                     }
             }
@@ -225,30 +274,37 @@ StepFunction forestFunction(const ReducedInstance& r, const OnePlaneTable& G, Ti
             for(auto& [tau, f] : byTau)
                 if(!f.empty())
                     out.emplace_back(tau, std::move(f));
-            if(stats)
-                stats->states += out.size();
-        }
+            work += mine;
+            states += out.size();
+        });
     }
 
-    // forest(P, J) = min over trees (q, j) of forest(P - q, J - j) + root(q, j).
+    // forest(P, J) = min over trees (q, j) of forest(P - q, J - j) + root(q, j),
+    // row by row, every cell J of a row independent of the others.
     std::vector<StepFunction> forest(at(r.p + 1) * S);
     forest[0] = StepFunction::constant(0);
     for(int planes = 1; planes <= r.p; ++planes)
-        for(int q = 1; q <= std::min(Q, planes); ++q)
-            for(int j = 1; j <= s; ++j)
-            {
-                const StepFunction& tree = rootAt(q, j);
-                if(tree.empty())
-                    continue;
-                for(int J = j; J <= s; ++J)
+        parallelFor(S, threads, [&](std::size_t J) {
+            thread_local StepFunction scratch;
+            std::uint64_t mine = 0;
+            StepFunction& out = forest[at(planes) * S + J];
+            for(int q = 1; q <= std::min(Q, planes); ++q)
+                for(int j = 1; j <= static_cast<int>(J); ++j)
                 {
-                    const StepFunction& before = forest[at(planes - q) * S + at(J - j)];
-                    if(before.empty())
+                    const StepFunction& tree = rootAt(q, j);
+                    const StepFunction& before = forest[at(planes - q) * S + J - at(j)];
+                    if(tree.empty() || before.empty())
                         continue;
-                    accumulateMin(forest[at(planes) * S + at(J)], before, tree, 0, 0, hi, scratch);
-                    count(before, tree);
+                    accumulateMin(out, before, tree, 0, 0, lo, hi, scratch);
+                    mine += before.size() + tree.size();
                 }
-            }
+            work += mine;
+        });
+    if(stats)
+    {
+        stats->relaxations += work;
+        stats->states += states;
+    }
     return forest[at(r.p) * S + at(s)];
 }
 } // namespace zeno
