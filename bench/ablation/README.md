@@ -64,6 +64,18 @@ before it schedules any configuration. `bm-ns BM_SearchGapsWaiting` (the harmful
 Proposition 5.7) is where the gap and schedule searches do real work; there gap-search closes all 26
 gaps of n=2 t=15 p=4 in 5.7 s, against 15 of 26 in 15.8 s (budget exhausted) without it.
 
+## One-plane table merge (#113)
+
+`apple-m4-max/2026-11-29-table-merge.{json,md}`: the binary of #117 over `sweep-sym-n`, 3 repetitions,
+with the variants off, table-merge alone, on, default (as shipped) and default without table-merge
+(load average 72 to 179). Every front identical, every certificate accepted.
+
+As shipped, with against without the switch: F-n30 19.33 -> 9.22 s (2.1x), F-n15 1.75 -> 0.87 s
+(2.0x), F-n20 2.05 -> 1.78 s (1.15x), F-n10 1.17x; the family G points (0.2 to 0.4 s) are within
+noise. Geometric mean over the instances above 0.5 s: 1.31x wall, 1.03x CPU. The table is built
+once, single-threaded, before the parallel phases, so the gain is in wall time. As shipped against
+every switch off: 4.14x on the same instances.
+
 ## Reproduce
 
 ```sh
