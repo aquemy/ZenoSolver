@@ -446,22 +446,22 @@ window.Quarto = {
 
 <section id="the-model" class="level2">
 <h2 class="anchored" data-anchor-id="the-model">The model</h2>
-<p>A MultiZenoTravel instance (<a href="../proofs.html#node-s1-1">§1.1 of the note</a>) has</p>
+<p>A MultiZenoTravel instance (<a href="../proofs.html#node-definition-1-1">§1.1 of the note</a>) has</p>
 <ul>
 <li>two hubs, the initial city <span class="math inline">\(C_I\)</span> and the goal city <span class="math inline">\(C_G\)</span>, and <span class="math inline">\(n\)</span> central cities <span class="math inline">\(1, \dots, n\)</span>;</li>
 <li>flights between a hub and a central city: <span class="math inline">\(C_I\)</span>–<span class="math inline">\(i\)</span> lasts <span class="math inline">\(d_i\)</span>, <span class="math inline">\(i\)</span>–<span class="math inline">\(C_G\)</span> lasts <span class="math inline">\(\bar d_i\)</span>, in both directions. There is no flight <span class="math inline">\(C_I\)</span>–<span class="math inline">\(C_G\)</span>. Central-to-central flights may exist;</li>
 <li>a landing cost <span class="math inline">\(c_i\)</span> in central city <span class="math inline">\(i\)</span> (landing in a hub is free);</li>
 <li><span class="math inline">\(p\)</span> planes and <span class="math inline">\(t \ge p\)</span> passengers, all in <span class="math inline">\(C_I\)</span> at time 0. A plane carries at most one passenger, and boarding and debarking take no time.</li>
 </ul>
-<p>A plan flies every passenger to <span class="math inline">\(C_G\)</span> and ends every plane in <span class="math inline">\(C_G\)</span>. Its <strong>cost</strong> is the sum of its landing costs and its <strong>makespan</strong> the time the last plane reaches <span class="math inline">\(C_G\)</span>. The front is the set of Pareto-optimal (cost, makespan) pairs over all plans, which may wait anywhere, hand passengers over anywhere, and use central flights (<a href="../proofs.html#node-s1-2">§1.2</a>). Every plan lands at least <span class="math inline">\(s = 2t - p\)</span> times in central cities (<a href="../proofs.html#node-lemma-3-2">Lemma 3.2</a>).</p>
-<p>What <code>zeno</code> stores is <code>d</code>, <code>dbar</code>, <code>c</code>, <code>t</code> and <code>p</code>; durations, costs and times are non-negative integers. The assumptions (<a href="../proofs.html#node-s1-4">§1.4</a>) are</p>
+<p>A plan flies every passenger to <span class="math inline">\(C_G\)</span> and ends every plane in <span class="math inline">\(C_G\)</span>. Its <strong>cost</strong> is the sum of its landing costs and its <strong>makespan</strong> the time the last plane reaches <span class="math inline">\(C_G\)</span>. The front is the set of Pareto-optimal (cost, makespan) pairs over all plans, which may wait anywhere, hand passengers over anywhere, and use central flights (<a href="../proofs.html#node-definition-1-2">§1.2</a>). Every plan lands at least <span class="math inline">\(s = 2t - p\)</span> times in central cities (<a href="../proofs.html#node-lemma-3-5">Lemmas 3.3 and 3.5</a>).</p>
+<p>What <code>zeno</code> stores is <code>d</code>, <code>dbar</code>, <code>c</code>, <code>t</code> and <code>p</code>; durations, costs and times are non-negative integers. The assumptions (<a href="../proofs.html#node-definition-1-4">§1.4</a>) are</p>
 <ul>
 <li><strong>(S)</strong>, symmetry: <span class="math inline">\(d_i = \bar d_i\)</span> for every city. Every instance the generator builds without <code>-E</code>/<code>-W</code> is symmetric;</li>
 <li><strong>(A1)</strong>, under (S): central flights are no faster than through a hub, <span class="math inline">\(d_{ij} \ge d_i + d_j\)</span>. Every PDDL problem <code>zeno</code> writes satisfies it (central flights last <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>);</li>
 <li><strong>(A1-NS)</strong>, the non-symmetric version: <span class="math inline">\(d_{ij} \ge \min(d_i + d_j, \bar d_i + \bar d_j)\)</span>;</li>
 <li><strong>(AΔ)</strong>, the triangle inequality on the flights that exist: <span class="math inline">\(\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)\)</span>.</li>
 </ul>
-<p>The front <code>zeno</code> prints is exact for symmetric instances under (A1), and by the note’s <a href="../proofs.html#node-corollary-4-12">Corollary 4.12</a> under (AΔ) as well. For non-symmetric ones it is exact wherever the certified bracket closes, under (A1-NS) when a bound needs it (<a href="../solver/cli.html#front">command line</a>).</p>
+<p>The front <code>zeno</code> prints is exact for symmetric instances under (A1), and by the note’s <a href="../proofs.html#node-theorem-4-5">Theorem 4.5</a> under (AΔ) as well. For non-symmetric ones it is exact wherever the certified bracket closes, under (A1-NS) when a bound needs it (<a href="../solver/cli.html#front">command line</a>).</p>
 </section>
 <section id="data-files" class="level2">
 <h2 class="anchored" data-anchor-id="data-files">Data files</h2>
@@ -469,12 +469,12 @@ window.Quarto = {
 <p><strong>2 lines, symmetric:</strong> durations, then costs.</p>
 <pre class="text"><code>6 10
 40 20</code></pre>
-<p>This is <code>tests/golden/data/lpt-counterexample.dat</code>: <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>. With <code>-n 2 -t 5 -p 2</code> it is the smallest instance on which a greedy schedule of the landings misses a front point (<a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md#5-why-the-per-ppp-greedy-of-both-papers-is-not-exact" title="In the theory note, §5">§5</a>).</p>
+<p>This is <code>tests/golden/data/lpt-counterexample.dat</code>: <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>. With <code>-n 2 -t 5 -p 2</code> it is the smallest instance on which a greedy schedule of the landings misses a front point (<a href="../proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>).</p>
 <p><strong>3 lines, possibly non-symmetric:</strong> <span class="math inline">\(C_I\)</span>-side durations <span class="math inline">\(d\)</span>, <span class="math inline">\(C_G\)</span>-side durations <span class="math inline">\(\bar d\)</span>, costs.</p>
 <pre class="text"><code>3 19
 3 11
 5 1</code></pre>
-<p>This is the instance of <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md#62-scheduling-role-configurations" title="In the theory note, §6.2">Proposition 6.5</a> (<code>zeno -n 2 -t 7 -p 4 -d prop65.dat</code>), on which waiting is harmful. A 3-line file with equal first and second lines is symmetric.</p>
+<p>This is the instance of <a href="../proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span> (<code>zeno -n 2 -t 7 -p 4 -d prop65.dat</code>), on which waiting is harmful. A 3-line file with equal first and second lines is symmetric.</p>
 <p>Reading rules (<code>src/zeno/legacy_input.cpp</code>):</p>
 <ul>
 <li>tokens are separated by whitespace, and every non-blank line must have exactly <span class="math inline">\(n\)</span> of them; blank lines are skipped, so a trailing newline or blank line is harmless (the golden instance <code>trailing-newline</code> checks it);</li>
