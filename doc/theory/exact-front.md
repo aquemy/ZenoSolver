@@ -1655,9 +1655,9 @@ formalised.
 trusting the solver. The format is `doc/certificate-format.md`. Two checkers read it: `zeno check` (C++,
 the reference reader) and the Lean checker `lake exe zeno-check`, whose soundness is proved below. A
 certificate lists the assumptions it is claimed under; both checkers reject one that lists an
-assumption other than `S`, `A1`, `A1|AD` and `A1-NS` (in Lean in the parser, `Parse.knownAssumptions`,
-outside the verified `check`). A central table is not part of a certificate, so no checker tests it: the
-soundness theorems quantify over the tables.
+assumption other than `S`, `A1`, `A1|AD`, `A1-NS` and `T+AL` (in Lean in the parser,
+`Parse.knownAssumptions`, outside the verified `check`). A central table is not part of a certificate, so
+no checker tests it: the soundness theorems quantify over the tables.
 
 **Theorem 8.1 (obligations imply the front).** Let $\mathcal S \subseteq \mathbb N^2$ and $(C_1, M_1),
 \dots, (C_r, M_r)$, $r \ge 1$, with $M_1 < \dots < M_r$ and $C_1 > \dots > C_r$. If (1) every listed point
@@ -1718,7 +1718,8 @@ least $s\,c_{\min}$, and the gap bounds are lower bounds on admissible partition
 weakly dominates the plan's point. $\square$
 
 *Format v2* (non-symmetric instances). The header is `zeno-certificate 2`, and $\bar d$ may differ from
-$d$; `S` may be listed only if $d = \bar d$. Levels are full loads in units of the gcd $g$ of the weights:
+$d$; `S` may be listed only if $d = \bar d$, and `T+AL` only if the durations are aligned (Definition
+1.8). Levels are full loads in units of the gcd $g$ of the weights:
 a plan of makespan below $M$ fits in level $\lfloor (M - 1)/g\rfloor$. A line `fastest <kind>` names the
 bound that rules out plans faster than $M_1$: the checker accepts $M_1 = 0$ (whatever the kind), the
 closed form of v1 (`closed`, symmetric instances only), or a bound of kind `relaxed`, `roles`, `balanced`
@@ -1726,8 +1727,10 @@ or `search` that is $\infty$ at the level of $M_1$. Obligations 1 and 4 are thos
 
 * `relaxed`: the relaxation $L_e$ with the weight $2e_i = 2\min(d_i, \bar d_i)$ per landing (Lemma 3.5),
   under no assumption;
-* `roles`, `lagrangian` $\mu_1 \dots \mu_n$, `balanced` and `search`, under (A1-NS), which the
-  certificate must list. They are computed on the representatives of $\mathrm{domRep3}$ (Proposition
+* `roles`, `lagrangian` $\mu_1 \dots \mu_n$, `balanced` and `search`, only if the certificate lists
+  `A1-NS` or `T+AL`: under (A1-NS) (Theorem 8.7), or under (T) for aligned durations, the hypotheses of
+  Theorem 5.12, which `T+AL` stands for.
+  They are computed on the representatives of $\mathrm{domRep3}$ (Proposition
   6.6), with durations divided by the gcd of their $d$ and $\bar d$; a city that is not a representative
   is given a weight above every budget;
 * `forest` is read, but the Lean v2 checker gives it no bound, so it never accepts a `forest` gap.
@@ -1800,9 +1803,9 @@ has $s$ landings and as many drop-offs as pick-ups, and the matching of $S$ is o
 assignments. The closed form of that tuple and assignment is $M_{\rm tmpl}(S) \le T$, so the search would
 not report the gap closed. $\square$
 
-**Theorem 8.7 (v2 checker, H3).** If `Cert2.check` accepts a certificate of format v2, its points are the
-Pareto front of the feasible plans of its instance, for every central table that satisfies (A1-NS) if the
-certificate lists `A1-NS`, and for every central table otherwise.
+**Theorem 8.7 (v2 checker, H3).** If `Cert2.check` accepts a certificate of format v2 that does not list
+`T+AL`, its points are the Pareto front of the feasible plans of its instance, for every central table
+that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise.
 
 *Lean:* `Cert2`, `Cert2.check`, `Cert2.fastestOK`, `Cert2.relaxedWith_le`, `Cert2.exists_repConfig`,
 `Cert2.rolesWith_le`, `Cert2.lagWith_le`, `Cert2.balWith_le`, `Cert2.searchWith_le`,
@@ -1810,8 +1813,8 @@ certificate lists `A1-NS`, and for every central table otherwise.
 
 *Proof.* Obligation (1) of Theorem 8.1 is the simulation, as in Theorem 8.2, and (4) is Proposition 3.6,
 which needs no assumption. For (2) and (3), let a feasible plan have makespan below $M$ and cost $C'$;
-every kind's bound at the level of $M$ is at most $C'$. For `relaxed`, by Lemma 3.5. For the other kinds
-(A1-NS) is listed, hence holds for the table. Corollary 5.4 gives a role configuration with $2t - p$
+every kind's bound at the level of $M$ is at most $C'$. For `relaxed`, by Lemma 3.5. The other kinds have
+a bound only if `A1-NS` or `T+AL` is listed, so (A1-NS) is listed, hence holds for the table. Corollary 5.4 gives a role configuration with $2t - p$
 landings, cost at most $C'$ and role loads at most the makespan; by Proposition 6.6 its image on the
 representatives keeps these properties, and it fits in the level once the durations are divided by their
 gcd; Propositions 8.3, 8.4 and 8.5 bound `roles`, `lagrangian` and `balanced`. For `search`, Theorem 5.3

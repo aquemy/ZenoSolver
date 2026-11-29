@@ -677,7 +677,7 @@ created      = "2026-11-25"
 [claims.thm-checker-v2]
 label        = "Theorem 8.7"
 kind         = "theorem"
-statement    = "Theorem 8.7 (v2 checker, H3): If `Cert2.check` accepts a certificate of format v2, its points are the Pareto front of the feasible plans of its instance, for every central table that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise."
+statement    = "Theorem 8.7 (v2 checker, H3): If `Cert2.check` accepts a certificate of format v2 that does not list `T+AL`, its points are the Pareto front of the feasible plans of its instance, for every central table that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise."
 status       = "math.machine-checked"
 lean         = "ZenoFront.Cert2.check_sound"
 lean_partial = "ZenoFront.Cert2.check"

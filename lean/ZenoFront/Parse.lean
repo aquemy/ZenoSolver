@@ -13,8 +13,8 @@ Reads the text format of `doc/certificate-format.md` into a `Cert` (v1) or a `Ce
 mirroring `readCertificate`
 in `src/zeno/certificate.cpp`: blank lines and lines starting with `#` are ignored, tokens are
 separated by white space, numbers are non-negative integers, plans, planes and gaps are listed
-in order, and nothing may follow `end`. An assumption other than `S`, `A1`, `A1|AD` and `A1-NS`
-is rejected.
+in order, and nothing may follow `end`. An assumption other than `S`, `A1`, `A1|AD`, `A1-NS` and
+`T+AL` is rejected.
 
 The parser is **not** part of the verified statement: `Cert.check_sound` is about the `Cert`
 value. A wrong parser could make the checker verify a different front than the file's. It is
@@ -157,7 +157,7 @@ inductive AnyCert where
   | v2 (C : Cert2)
 
 /-- The assumptions a certificate may list (`doc/certificate-format.md`). -/
-def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS"]
+def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS", "T+AL"]
 
 /-- A whole certificate. -/
 def anyCert : ParseM AnyCert := do

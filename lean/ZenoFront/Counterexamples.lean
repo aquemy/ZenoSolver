@@ -1038,8 +1038,8 @@ theorem reduced_front :
   · rw [List.mem_singleton.mp hx]
     exact ⟨_, gFeasible_of_planOKDur (P := reducedCert.plans.headD fun _ => [])
       (by decide +kernel), by decide +kernel⟩
-  · have hF := reducedCert.check_sound reducedCert_check (fun _ _ => 100)
-      (fun _ i j => by fin_cases i <;> fin_cases j <;> decide)
+  · have hF := reducedCert.check_sound_A1NS reducedCert_check (fun _ _ => 100)
+      (fun i j => by fin_cases i <;> fin_cases j <;> decide)
     exact hF.dominates y ⟨P, hP.feasible_of_clique _, hy⟩
 
 /-- The front of `f(U)` read in the Lean model, whose table of central flights is complete: for
@@ -1047,7 +1047,7 @@ every table of central flights satisfying (A1-NS), it is `{(8, 10)}`. -/
 theorem reduced_front_network (dc : Fin 2 → Fin 2 → ℕ)
     (hA : (⟨![1, 3], ![3, 1], dc⟩ : Network 2).A1NS) :
     IsParetoFront (achievable ⟨![1, 3], ![3, 1], dc⟩ ![2, 2] 3 2) [(8, 10)] :=
-  reducedCert.check_sound reducedCert_check dc fun _ => hA
+  reducedCert.check_sound_A1NS reducedCert_check dc hA
 
 /-- In particular, every plan of `f(U)` has makespan at least 10. -/
 theorem reduced_makespan_ge : ∀ x ∈ gAchievable (Reduced.graph U) (Reduced.c U c) 3 2, 10 ≤ x.2 :=

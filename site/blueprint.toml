@@ -490,6 +490,6 @@ central table satisfying (H), and for every table if all its gaps are `relaxed`.
 [[main]]
 label = "Theorem 8.7"
 name = "The v2 checker is sound (H3)"
-text = '''For non-symmetric instances, a format v2 certificate that `Cert2.check` accepts lists exactly the
-Pareto front, for every central table satisfying (A1-NS) when the certificate lists it, and for
-every table otherwise.'''
+text = '''For non-symmetric instances, a format v2 certificate that `Cert2.check` accepts and that does not
+list `T+AL` lists exactly the Pareto front, for every central table satisfying (A1-NS) when the
+certificate lists it, and for every table otherwise.'''
