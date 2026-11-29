@@ -56,3 +56,4 @@ public import ZenoFront.PairSched
 public import ZenoFront.FullPaths
 public import ZenoFront.Repair
 public import ZenoFront.Payment
+public import ZenoFront.AlignedDomination
