@@ -142,11 +142,13 @@ $\mathbb N \to \mathbb K$ preserves sums and order. $\square$
 ### 1.3 PDDL semantics
 
 The domain file `pddl/multi-zeno-travel.pddl` (PDDL 2.1, level 3) has a durative action `fly`, lasting
-`(timeTerre ?from ?to)`, whose only condition is that the plane is at `?from` at its start and which
+`(timeTerre ?from ?to)`, whose conditions are that, at its start, the plane is at `?from` and the
+static predicate `(route ?from ?to)` holds, and which
 adds `(citythreat ?to)` to `total-cost` at its end; instantaneous actions `board` and `debark`, with
 the predicate `libre` for capacity one. The problem writer (`src/zeno/io.cpp`) gives `timeTerre` for
 both directions of every hub flight ($d_i$ via $C_I$, $\bar d_i$ via $C_G$) and the instance's central
-table for every ordered pair of distinct central cities, gives `citythreat` the landing costs, and writes
+table for every ordered pair of distinct central cities, gives `route` for exactly the pairs that have a
+`timeTerre` value, gives `citythreat` the landing costs, and writes
 goals that put every person and every plane in $C_G$ and the metric that minimises `total-time` and
 `total-cost`.
 

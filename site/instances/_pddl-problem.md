@@ -16,17 +16,27 @@ $ zeno pddl -n 2 -t 2 -p 1 -O example.pddl
          
 ; city1
          (= (timeTerre city0 city1) 2)
+         (route city0 city1)
          (= (timeTerre city1 city0) 2)
+         (route city1 city0)
          (= (timeTerre city3 city1) 2)
+         (route city3 city1)
          (= (timeTerre city1 city3) 2)
+         (route city1 city3)
          (= (timeTerre city1 city2) 103)
+         (route city1 city2)
          
 ; city2
          (= (timeTerre city0 city2) 1)
+         (route city0 city2)
          (= (timeTerre city2 city0) 1)
+         (route city2 city0)
          (= (timeTerre city3 city2) 1)
+         (route city3 city2)
          (= (timeTerre city2 city3) 1)
+         (route city2 city3)
          (= (timeTerre city2 city1) 103)
+         (route city2 city1)
          
 ; plane init
          (at plane1 city0)

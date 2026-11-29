@@ -7,6 +7,12 @@
 ;
 ; - fly takes (timeTerre ?from ?to) time units and adds (citythreat ?to) to the
 ;   total cost when the plane lands. citythreat is 0 for C_I and C_G.
+; - (route ?from ?to) holds for the pairs of cities joined by a flight, the pairs
+;   for which the problem defines timeTerre: C_I and C_G with every central city,
+;   and every pair of distinct central cities. fly requires it, because a planner
+;   that reads an undefined timeTerre as 0 could otherwise fly a pair without a
+;   flight, such as C_I to C_G, in no time. A numeric condition on timeTerre
+;   would not do: a flight may last 0.
 ; - A plane carries at most one person: (libre ?a) holds while it is empty.
 ; - board and debark are instantaneous. Under PDDL 2.1 epsilon-separation a plan
 ;   with k actions on its critical path ends at M + O(k * epsilon), where M is the
@@ -23,7 +29,8 @@
   (:predicates
     (at ?x - locatable ?c - city)
     (in ?p - person ?a - aircraft)
-    (libre ?a - aircraft))
+    (libre ?a - aircraft)
+    (route ?from ?to - city))
 
   (:functions
     (timeTerre ?from ?to - city)
@@ -43,7 +50,8 @@
   (:durative-action fly
     :parameters (?a - aircraft ?from ?to - city)
     :duration (= ?duration (timeTerre ?from ?to))
-    :condition (at start (at ?a ?from))
+    :condition (and (at start (at ?a ?from))
+                    (at start (route ?from ?to)))
     :effect (and (at start (not (at ?a ?from)))
                  (at end (at ?a ?to))
                  (at end (increase (total-cost) (citythreat ?to))))))
