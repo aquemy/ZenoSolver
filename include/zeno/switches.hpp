@@ -13,6 +13,13 @@ namespace zeno
 /// bracket. All switches default to on.
 struct Switches
 {
+    /// forest-prune: the level programs drop partial structures whose cost
+    /// plus (s - j) c_min exceeds an upper bound already known at that level
+    /// (ForestTuning::bound).
+    bool forestPrune = true;
+    /// forest-merge: the link-forest DP merges its children staircases with a
+    /// heap instead of sorting the candidates (ForestTuning::merge).
+    bool forestMerge = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.

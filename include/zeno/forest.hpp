@@ -37,6 +37,24 @@ struct LinkForest
     [[nodiscard]] std::vector<std::size_t> children(std::size_t k) const;
 };
 
+/// Exact speed-ups of the programs below (zeno/switches.hpp).
+///
+/// bound: a partial structure covering j of the s landings costs at least its
+/// cost plus (s - j) c_min, since every landing costs at least c_min; the
+/// programs drop the partial structures whose such bound exceeds `bound`.
+/// The value is then the true value when that is at most `bound`, and
+/// something above `bound` (possibly +infinity) otherwise, so a caller that
+/// holds an upper bound B on the value it wants loses nothing by passing it.
+///
+/// merge: ForestProgram combines the children staircases, each already sorted
+/// by tau, with a heap (O(N log R) for N candidates in R staircases) instead
+/// of sorting all candidates (O(N log N)).
+struct ForestTuning
+{
+    Cost bound = kInfCost;
+    bool merge = false;
+};
+
 /// The value functions of a level T (half makespan): the cheapest partition of
 /// the s = 2t - p landings into p non-empty groups whose durations each sum to
 /// at most T, +infinity when none exists. G must cover the level T and at
@@ -44,7 +62,8 @@ struct LinkForest
 ///
 /// relaxedCost has no admissibility constraint: a lower bound on E(T) for
 /// every symmetric instance, central flights included (lemma R).
-[[nodiscard]] Cost relaxedCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, LevelStats* stats = nullptr);
+[[nodiscard]] Cost relaxedCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, LevelStats* stats = nullptr,
+                               const ForestTuning& tuning = {});
 
 /// Admissible partitions given by a link forest whose trees have at most
 /// `maxTreePlanes` planes. A plane u holds an odd filler plus one landing per
@@ -60,7 +79,8 @@ struct LinkForest
 class ForestProgram
 {
 public:
-    ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats = nullptr);
+    ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats = nullptr,
+                  const ForestTuning& tuning = {});
 
     [[nodiscard]] Cost value() const noexcept { return value_; }
     /// An optimal link forest. Requires a finite value.
@@ -100,5 +120,6 @@ private:
 };
 
 /// ForestProgram(...).value().
-[[nodiscard]] Cost forestCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats = nullptr);
+[[nodiscard]] Cost forestCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats = nullptr,
+                              const ForestTuning& tuning = {});
 } // namespace zeno

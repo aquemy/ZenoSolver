@@ -177,6 +177,27 @@ void testLevels(std::mt19937& rng, int trials, const Sizes& z)
             check(L <= E && E <= U3 && U3 <= U, "bracket order L <= E <= U3 <= U: " + where);
             check(E == want, "E(T) = oracle (" + std::to_string(E) + " vs " + std::to_string(want) + "): " + where);
             check(all == E, "trees beyond maxTree planes are useless: " + where);
+
+            // ForestTuning: a bound at or above the value leaves it unchanged,
+            // one below it gives something above the bound; merging the
+            // staircases instead of sorting them changes nothing.
+            for(bool merge : {false, true})
+            {
+                const std::string how = merge ? " (merge)" : " (sort)";
+                check(zeno::forestCost(r, G, T, r.maxTree(), nullptr, {zeno::kInfCost, merge}) == E, "merge = sort" + how + ": " + where);
+                for(zeno::Cost bound : {E, U3, U})
+                {
+                    if(zeno::isInf(bound))
+                        continue;
+                    const zeno::ForestTuning tuning{bound, merge};
+                    check(zeno::forestCost(r, G, T, r.maxTree(), nullptr, tuning) == E, "pruned E at bound " + std::to_string(bound) + how + ": " + where);
+                    check(zeno::relaxedCost(r, G, T, nullptr, tuning) == L, "pruned L at bound " + std::to_string(bound) + how + ": " + where);
+                    if(U3 <= bound)
+                        check(zeno::forestCost(r, G, T, 3, nullptr, tuning) == U3, "pruned U3 at bound " + std::to_string(bound) + how + ": " + where);
+                }
+                if(!zeno::isInf(E) && E > 0)
+                    check(zeno::forestCost(r, G, T, r.maxTree(), nullptr, {E - 1, merge}) > E - 1, "a bound below E gives a value above it" + how + ": " + where);
+            }
         }
     }
 }

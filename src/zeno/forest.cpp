@@ -16,29 +16,51 @@ void checkLevel(const ReducedInstance& r, const OnePlaneTable& G, Time T)
 
 std::size_t at(int v) { return static_cast<std::size_t>(v); }
 
+Cost minCost(const ReducedInstance& r) { return *std::ranges::min_element(r.c); }
+
+/// Pruning of ForestTuning::bound: keep a partial structure of cost `cost`
+/// covering j landings iff cost + (s - j) c_min <= bound.
+struct Pruning
+{
+    Cost bound;
+    Cost cmin;
+    int s;
+    [[nodiscard]] bool active() const noexcept { return !isInf(bound); }
+    [[nodiscard]] bool drop(Cost cost, int j) const noexcept
+    {
+        return active() && !isInf(cost) && cost + static_cast<Cost>(s - j) * cmin > bound;
+    }
+};
+
 /// forest[P][J]: cheapest way to cover P planes and J landings with trees,
 /// root(q, j) being the cheapest tree with q planes and j landings.
 template<class RootCost>
-std::vector<Cost> combineTrees(int p, int s, int maxTree, RootCost root, LevelStats* stats)
+std::vector<Cost> combineTrees(int p, int s, int maxTree, RootCost root, LevelStats* stats, const Pruning& prune)
 {
     const auto width = at(s + 1);
     std::vector<Cost> forest(at(p + 1) * width, kInfCost);
     forest[0] = 0;
     for(int planes = 1; planes <= p; ++planes)
+    {
+        Cost* after = forest.data() + at(planes) * width;
         for(int q = 1; q <= std::min(maxTree, planes); ++q)
             for(int j = 1; j <= s; ++j)
             {
                 const Cost tree = root(q, j);
-                if(isInf(tree))
+                if(isInf(tree) || prune.drop(tree, j))
                     continue;
                 const Cost* before = forest.data() + at(planes - q) * width;
-                Cost* after = forest.data() + at(planes) * width;
                 for(int J = j; J <= s; ++J)
                     if(!isInf(before[J - j]))
                         after[J] = std::min(after[J], before[J - j] + tree);
                 if(stats)
                     stats->relaxations += at(s - j + 1);
             }
+        if(prune.active())
+            for(int J = 0; J <= s; ++J)
+                if(prune.drop(after[J], J))
+                    after[J] = kInfCost;
+    }
     return forest;
 }
 } // namespace
@@ -63,13 +85,13 @@ std::vector<std::size_t> LinkForest::children(std::size_t k) const
     return out;
 }
 
-Cost relaxedCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, LevelStats* stats)
+Cost relaxedCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, LevelStats* stats, const ForestTuning& tuning)
 {
     checkLevel(r, G, T);
     // Every group is a one-plane tree with any positive number of landings.
     const auto forest = combineTrees(r.p, r.landings(), 1, [&](int, int m) {
         return m <= r.maxGroup() ? G(m, T) : kInfCost;
-    }, stats);
+    }, stats, Pruning{tuning.bound, minCost(r), r.landings()});
     return forest.back();
 }
 
@@ -81,7 +103,8 @@ Cost& ForestProgram::root(int q, int j) noexcept { return root_[at(q) * S_ + at(
 Cost ForestProgram::root(int q, int j) const noexcept { return root_[at(q) * S_ + at(j)]; }
 Cost ForestProgram::forest(int planes, int j) const noexcept { return forest_[at(planes) * S_ + at(j)]; }
 
-ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats)
+ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats,
+                             const ForestTuning& tuning)
     : r_(r)
     , G_(G)
     , T_(T)
@@ -91,6 +114,7 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
 {
     checkLevel(r, G, T);
     const int n = r.n(), s = s_, Q = Q_;
+    const Pruning prune{tuning.bound, minCost(r), s};
     kids_.assign(at(Q) * S_, {});
     sub_.assign(at(n) * at(Q) * S_, kInfCost);
     root_.assign(at(Q + 1) * S_, kInfCost);
@@ -104,7 +128,26 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
     // sub(a, q, j): a subtree of q planes and j landings hanging from its
     // parent by an edge labelled a (its root's copy of a included).
     // root(q, j): a whole tree.
+    struct Run
+    {
+        const std::vector<KidStep>* before;
+        Time dtau;
+        Cost dcost;
+        int b, qc, jc;
+        [[nodiscard]] KidStep first(std::size_t i) const
+        {
+            const KidStep& k = (*before)[i];
+            return {k.tau + dtau, k.cost + dcost, b, qc, jc, static_cast<int>(i)};
+        }
+    };
+    struct Head
+    {
+        KidStep step;
+        std::size_t run, index;
+    };
     std::vector<KidStep> candidates;
+    std::vector<Run> runs;
+    std::vector<Head> heap;
     for(int q = 1; q <= Q; ++q)
     {
         // A plane with q - 1 descendants: its children plus an odd filler.
@@ -118,6 +161,10 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
                     const Cost asRoot = G(rr, rootBudget);
                     if(isInf(asRoot))
                         break; // G grows with rr at a fixed budget
+                    // G(rr + 2, .) >= G(rr, .) + 2 c_min, so the pruning bound
+                    // of a root (and of a filler) grows with rr: stop there.
+                    if(prune.drop(step.cost + asRoot, jk + rr))
+                        break;
                     root(q, jk + rr) = std::min(root(q, jk + rr), step.cost + asRoot);
                     if(!childAllowed || jk + rr + 1 > s)
                         continue;
@@ -128,8 +175,11 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
                         const Cost filler = G(rr, rootBudget - r.pick[at(a)]);
                         if(isInf(filler))
                             break; // by increasing pick weight: less budget
+                        const Cost value = r.c[at(a)] + step.cost + filler;
+                        if(prune.drop(value, jk + rr + 1))
+                            continue;
                         Cost& cell = sub(a, q, jk + rr + 1);
-                        cell = std::min(cell, r.c[at(a)] + step.cost + filler);
+                        cell = std::min(cell, value);
                     }
                     if(stats)
                         stats->relaxations += at(n) + 1;
@@ -139,9 +189,12 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
             break;
 
         // kids(q, j) = kids(q - qc, j - 1 - jc) plus one child subtree (b, qc, jc).
+        // Each (b, qc, jc) contributes a run: the staircase kids(q - qc, j - 1 - jc)
+        // shifted by (drop[b], c_b + child), still sorted by tau with
+        // decreasing cost. kids(q, j) is the Pareto staircase of all runs.
         for(int j = 1; j <= s; ++j)
         {
-            candidates.clear();
+            runs.clear();
             // The parent drops the passenger in the child edge's city b: that
             // landing weighs drop[b] in the parent's load (tau).
             for(int b : r.byDrop)
@@ -157,32 +210,68 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
                         if(isInf(child))
                             continue;
                         const auto& before = kids(q - qc, j - 1 - jc);
-                        for(std::size_t i = 0; i < before.size(); ++i)
-                        {
-                            const Time tau = before[i].tau + db;
-                            if(tau > T)
-                                break; // staircase: tau increases
-                            candidates.push_back({tau, before[i].cost + cb + child, b, qc, jc, static_cast<int>(i)});
-                        }
+                        if(!before.empty() && before.front().tau + db <= T)
+                            runs.push_back({&before, db, cb + child, b, qc, jc});
                     }
             }
-            if(stats)
-                stats->relaxations += candidates.size();
-            std::ranges::sort(candidates, [](const KidStep& x, const KidStep& y) { return x.tau != y.tau ? x.tau < y.tau : x.cost < y.cost; });
             auto& out = kids(q, j);
-            for(const KidStep& c : candidates)
+            const auto keep = [&](const KidStep& c) {
+                if(prune.drop(c.cost, j))
+                    return;
                 if(out.empty() || c.cost < out.back().cost)
                 {
                     if(!out.empty() && out.back().tau == c.tau)
-                        continue; // same tau, higher cost (sorted)
+                        return; // same tau, higher cost (sorted)
                     out.push_back(c);
                 }
+            };
+            std::uint64_t examined = 0;
+            if(tuning.merge)
+            {
+                // Heap merge of the runs by (tau, cost): O(N log R).
+                heap.clear();
+                for(std::size_t k = 0; k < runs.size(); ++k)
+                    heap.push_back({runs[k].first(0), k, 0});
+                const auto later = [](const Head& x, const Head& y) {
+                    return x.step.tau != y.step.tau ? x.step.tau > y.step.tau : x.step.cost > y.step.cost;
+                };
+                std::ranges::make_heap(heap, later);
+                while(!heap.empty())
+                {
+                    std::ranges::pop_heap(heap, later);
+                    Head& h = heap.back();
+                    keep(h.step);
+                    ++examined;
+                    const Run& run = runs[h.run];
+                    if(++h.index < run.before->size() && (*run.before)[h.index].tau + run.dtau <= T)
+                    {
+                        h.step = run.first(h.index);
+                        std::ranges::push_heap(heap, later);
+                    }
+                    else
+                        heap.pop_back();
+                }
+            }
+            else
+            {
+                candidates.clear();
+                for(const Run& run : runs)
+                    for(std::size_t i = 0; i < run.before->size() && (*run.before)[i].tau + run.dtau <= T; ++i)
+                        candidates.push_back(run.first(i));
+                std::ranges::sort(candidates, [](const KidStep& x, const KidStep& y) { return x.tau != y.tau ? x.tau < y.tau : x.cost < y.cost; });
+                for(const KidStep& c : candidates)
+                    keep(c);
+                examined = candidates.size();
+            }
             if(stats)
+            {
+                stats->relaxations += examined;
                 stats->states += out.size();
+            }
         }
     }
 
-    forest_ = combineTrees(r.p, s, Q, [&](int q, int j) { return root(q, j); }, stats);
+    forest_ = combineTrees(r.p, s, Q, [&](int q, int j) { return root(q, j); }, stats, prune);
     value_ = forest(r.p, s);
 }
 
@@ -245,8 +334,8 @@ LinkForest ForestProgram::reconstruct() const
     return out;
 }
 
-Cost forestCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats)
+Cost forestCost(const ReducedInstance& r, const OnePlaneTable& G, Time T, int maxTreePlanes, LevelStats* stats, const ForestTuning& tuning)
 {
-    return ForestProgram(r, G, T, maxTreePlanes, stats).value();
+    return ForestProgram(r, G, T, maxTreePlanes, stats, tuning).value();
 }
 } // namespace zeno
