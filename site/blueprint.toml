@@ -30,8 +30,8 @@ id = "model"
 title = "Model"
 intro = '''
 The instances, the plans, the rounding of rational and real times, the assumptions on central
-flights and the Pareto front, as fixed in §1 of the note. These definitions are the trusted
-interface of the formalization: every theorem below is about them.
+flights, the Pareto front and aligned instances, as fixed in §1 of the note. These definitions are
+the trusted interface of the formalization: every theorem below is about them.
 '''
 
 [[node]]
@@ -68,6 +68,16 @@ lean = ["ZenoFront.achievable", "ZenoFront.IsParetoFront", "ZenoFront.achievable
 section = "model"
 label = "Lemma 1.7"
 lean = ["ZenoFront.minimal_iff_of_dominated", "ZenoFront.minimal_iff_of_subset_of_dominated", "ZenoFront.IsParetoFront.mem_iff_minimal"]
+
+[[node]]
+section = "model"
+label = "Definition 1.8"
+lean = ["ZenoFront.Network.ATriHub2", "ZenoFront.Network.Aligned"]
+
+[[node]]
+section = "model"
+label = "Lemma 1.9"
+lean = ["ZenoFront.Network.ATri.hub2", "ZenoFront.Network.ATriHub.hub2", "ZenoFront.Network.aligned_of_sym", "ZenoFront.Network.aligned_iff_no_crossed"]
 
 [[node]]
 section = "model"
@@ -164,7 +174,9 @@ intro = '''
 Under (S) and the hub triangles (H) (§4): Theorem 4.1 flies every admissible partition, Theorem 4.4
 reduces every plan to one, and together they give the front (Theorem 4.5). Example 4.6 shows a
 Pareto-optimal plan with more than $2t - p$ landings, Example 4.7 that (H) cannot be dropped, and
-Proposition 4.8 that the greedies of the 2015 and 2023 papers are not exact.
+Proposition 4.8 that the greedies of the 2015 and 2023 papers are not exact. The partition of Theorem
+4.4 lands among the central landings of the plan, so it serves a family of objectives at once
+(Corollary 4.9).
 '''
 
 [[node]]
@@ -185,7 +197,7 @@ lean = ["ZenoFront.Admissible.exists_shrink", "ZenoFront.IsParityWitness.exists_
 [[node]]
 section = "symmetric"
 label = "Theorem 4.4"
-lean = ["ZenoFront.exists_admissible_of_chains", "ZenoFront.exists_merge", "ZenoFront.PlaneFeasible.durSum_le_planMakespan", "ZenoFront.Feasible.exists_admissible_hub", "ZenoFront.TriCore.exists_tjoin", "ZenoFront.TriCore.exists_init", "ZenoFront.TriCore.Inv.step", "ZenoFront.TriCore.Inv.exists_final", "ZenoFront.TriCore.exists_selection", "ZenoFront.exists_admissible_of_blocks", "ZenoFront.Feasible.exists_admissible_ATri", "ZenoFront.Feasible.exists_admissible_A1_flightTime"]
+lean = ["ZenoFront.exists_admissible_of_chains", "ZenoFront.exists_merge", "ZenoFront.PlaneFeasible.durSum_le_planMakespan", "ZenoFront.Feasible.exists_admissible_hub", "ZenoFront.TriCore.exists_tjoin", "ZenoFront.TriCore.exists_init", "ZenoFront.TriCore.Inv.step", "ZenoFront.TriCore.Inv.exists_final", "ZenoFront.TriCore.exists_selection", "ZenoFront.exists_admissible_of_blocks", "ZenoFront.planLandings", "ZenoFront.planCost_eq_cost_planLandings", "ZenoFront.Feasible.exists_admissible_ATri", "ZenoFront.Feasible.exists_admissible_A1_flightTime"]
 
 [[node]]
 section = "symmetric"
@@ -207,6 +219,11 @@ section = "symmetric"
 label = "Proposition 4.8"
 lean = ["ZenoFront.Greedy.minIdxs", "ZenoFront.Greedy.evocopLoadsAll", "ZenoFront.Greedy.evocopMakespansAll", "ZenoFront.Greedy.arxivLoadsAll", "ZenoFront.Greedy.arxivMakespansAll", "ZenoFront.Greedy.evocop_misses_lpt", "ZenoFront.Greedy.arxiv_misses_lpt", "ZenoFront.Greedy.evocop_lpt_noP3", "ZenoFront.Greedy.evocop_lpt_ppp", "ZenoFront.Greedy.p3First_front", "ZenoFront.Greedy.arxiv_misses_p3First", "ZenoFront.Greedy.evocop_reaches_p3First", "ZenoFront.Examples.lptCounterexample_front"]
 
+[[node]]
+section = "symmetric"
+label = "Corollary 4.9"
+lean = ["ZenoFront.Feasible.exists_admissible_hub_family", "ZenoFront.FeasibleAnywhere.exists_admissible_hub_family", "ZenoFront.planLandings", "ZenoFront.mem_planLandings", "ZenoFront.count_planLandings", "ZenoFront.cost_le_planCost_of_le_planLandings", "ZenoFront.le_planLandings_iff_forall_cost_le", "ZenoFront.count_le_of_le_planLandings", "ZenoFront.mem_planLandings_of_le", "ZenoFront.sup_le_of_le_planLandings", "ZenoFront.count_eq_cost", "ZenoFront.le_iff_forall_cost_le", "ZenoFront.sup_map_le_of_le"]
+
 [[section]]
 id = "nonsymmetric"
 title = "Non-symmetric front"
@@ -215,7 +232,10 @@ Different durations to the two hubs, under (A1-NS) (§5). Every feasible plan is
 a scheduled configuration (Theorem 5.3), whose template is a feasible plan (Lemma 5.5), so the
 front is that of the scheduled configurations (Corollary 5.6). Proposition 5.7 shows that role loads
 alone do not give the front, and Examples 5.9 and 5.10 that two constructions of arXiv:2304.14659
-miss it.
+miss it. The configuration of Theorem 5.3 lands among the central landings of the plan, so it serves
+a family of objectives at once (Corollary 5.11). For an aligned instance, in which no two cities are
+ranked in opposite orders by the two hubs, all of this holds under the hub triangles (T), in
+particular under (AΔ), instead of (A1-NS) (Theorem 5.12, Corollary 5.13).
 '''
 
 [[node]]
@@ -231,7 +251,7 @@ lean = ["ZenoFront.Sched", "ZenoFront.Sched.Valid", "ZenoFront.Sched.size", "Zen
 [[node]]
 section = "nonsymmetric"
 label = "Theorem 5.3"
-lean = ["ZenoFront.schedulableDomination_all", "ZenoFront.schedulableDomination_template", "ZenoFront.Feasible.split", "ZenoFront.exists_transfer_pw", "ZenoFront.withLoops", "ZenoFront.planesOK_withLoops", "ZenoFront.tExchange_step", "ZenoFront.tCut_step", "ZenoFront.tSplice_step", "ZenoFront.ordered_of_stuck", "ZenoFront.exists_rewired", "ZenoFront.exists_links", "ZenoFront.toSched", "ZenoFront.toSched_valid", "ZenoFront.toSched_cost_le", "ZenoFront.toSched_tmpl_le", "ZenoFront.exists_sched_of"]
+lean = ["ZenoFront.schedulableDomination_all", "ZenoFront.schedulableDomination_template", "ZenoFront.Feasible.split", "ZenoFront.Feasible.planLandings_split", "ZenoFront.exists_transfer_pw", "ZenoFront.withLoops", "ZenoFront.planesOK_withLoops", "ZenoFront.tExchange_step", "ZenoFront.tCut_step", "ZenoFront.tSplice_step", "ZenoFront.ordered_of_stuck", "ZenoFront.exists_rewired", "ZenoFront.exists_links", "ZenoFront.toSched", "ZenoFront.toSched_valid", "ZenoFront.toSched_cost_le", "ZenoFront.toSched_landings_le", "ZenoFront.toSched_tmpl_le", "ZenoFront.exists_sched_of", "ZenoFront.Sched.landings", "ZenoFront.Sched.cost_eq_cost_landings", "ZenoFront.planLandings", "ZenoFront.planCost_eq_cost_planLandings", "ZenoFront.le_iff_forall_cost_le"]
 
 [[node]]
 section = "nonsymmetric"
@@ -241,7 +261,7 @@ lean = ["ZenoFront.Feasible.exists_roleConfig_of_domination", "ZenoFront.Sched.l
 [[node]]
 section = "nonsymmetric"
 label = "Lemma 5.5"
-lean = ["ZenoFront.Sched.tmplPlan", "ZenoFront.Sched.tmplPlan_spec", "ZenoFront.Sched.exists_plan", "ZenoFront.Sched.Valid.count_eq", "ZenoFront.Sched.Valid.slot_bijective", "ZenoFront.Sched.slack_succ", "ZenoFront.Sched.pickTime_length_eq", "ZenoFront.Sched.tmplPlan_chain"]
+lean = ["ZenoFront.Sched.tmplPlan", "ZenoFront.Sched.tmplPlan_spec", "ZenoFront.Sched.exists_plan", "ZenoFront.Sched.Valid.count_eq", "ZenoFront.Sched.Valid.slot_bijective", "ZenoFront.Sched.slack_succ", "ZenoFront.Sched.pickTime_length_eq", "ZenoFront.Sched.tmplPlan_chain", "ZenoFront.Sched.planLandings_tmplPlan", "ZenoFront.Sched.landings", "ZenoFront.planLandings"]
 
 [[node]]
 section = "nonsymmetric"
@@ -267,6 +287,21 @@ lean = ["ZenoFront.Ex611.U", "ZenoFront.Ex611.U_undirected", "ZenoFront.Ex611.U_
 section = "nonsymmetric"
 label = "Example 5.10"
 lean = ["ZenoFront.Shuttle.TCity", "ZenoFront.Shuttle.plainCity", "ZenoFront.Shuttle.shuttleCity", "ZenoFront.Shuttle.augment", "ZenoFront.Shuttle.TConfig", "ZenoFront.Shuttle.TConfig.Valid", "ZenoFront.Shuttle.points", "ZenoFront.Shuttle.net_ATri", "ZenoFront.Shuttle.not_net_A1NS", "ZenoFront.Shuttle.plan", "ZenoFront.Shuttle.plan_feasible", "ZenoFront.Shuttle.plan_cost", "ZenoFront.Shuttle.plan_makespan", "ZenoFront.Shuttle.front_le", "ZenoFront.Shuttle.load_ge", "ZenoFront.Shuttle.points_ge", "ZenoFront.Shuttle.mem_points", "ZenoFront.Shuttle.shuttle_misses"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.11"
+lean = ["ZenoFront.schedulableDomination_family", "ZenoFront.Sched.landings", "ZenoFront.Sched.cost_eq_cost_landings", "ZenoFront.planLandings", "ZenoFront.cost_le_planCost_of_le_planLandings", "ZenoFront.count_le_of_le_planLandings", "ZenoFront.mem_planLandings_of_le", "ZenoFront.sup_le_of_le_planLandings", "ZenoFront.Sched.cost_le_planCost_of_landings_le"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.12"
+lean = ["ZenoFront.schedulableDomination_aligned", "ZenoFront.schedulableDomination_template_aligned", "ZenoFront.Shuttle.net_not_aligned", "ZenoFront.Shuttle.lt_tmpl", "ZenoFront.Shuttle.not_schedDominated", "ZenoFront.LegSys", "ZenoFront.LegSys.OK", "ZenoFront.Feasible.exists_legSys", "ZenoFront.LegSys.Normal", "ZenoFront.LegSys.OK.exists_normal", "ZenoFront.hub_times", "ZenoFront.LegSys.OK.seg_bound", "ZenoFront.LegSys.OK.chain_bound", "ZenoFront.LegSys.OK.FullHead", "ZenoFront.LegSys.OK.linkR_spec", "ZenoFront.LegSys.OK.linkF_spec", "ZenoFront.LegSys.OK.mate", "ZenoFront.LegSys.OK.pair_flown", "ZenoFront.LegSys.OK.pay_inj", "ZenoFront.LegSys.OK.exists_pax_pair", "ZenoFront.PairSys.OK.exists_sched"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.13"
+lean = ["ZenoFront.SchedDominated", "ZenoFront.schedDominated_of_A1NS", "ZenoFront.SchedDominated.exists_roleConfig", "ZenoFront.SchedDominated.minimal_achievable_iff_schedPoints", "ZenoFront.SchedDominated.family", "ZenoFront.schedDominated_of_aligned", "ZenoFront.Feasible.exists_roleConfig_aligned", "ZenoFront.minimal_achievable_iff_schedPoints_aligned", "ZenoFront.isParetoFront_achievable_iff_schedPoints_aligned", "ZenoFront.minimal_achievable_iff_configPoints_aligned", "ZenoFront.minimal_achievable_congr_aligned", "ZenoFront.schedulableDomination_family_aligned"]
 
 [[section]]
 id = "algorithm"
@@ -420,6 +455,18 @@ M_{\rm tmpl}(S))$ of the valid scheduled configurations with $2t - p$ landings.'
 with = [
   { label = "Theorem 5.3", name = "schedulable domination" },
   { label = "Lemma 5.5", name = "template plans" },
+]
+
+[[main]]
+label = "Theorem 5.12"
+name = "Schedulable domination for aligned instances"
+text = '''Under the hub triangles (T), which the triangle inequality (AΔ) implies, if no two cities are
+ranked in opposite orders by the two hubs, every feasible plan is weakly dominated by a valid
+scheduled configuration whose landings are taken among the plan's. So the front is that of the
+scheduled configurations, as in Corollary 5.6: central flights do not change it.'''
+with = [
+  { label = "Definition 1.8", name = "the hub triangles (T), aligned instances" },
+  { label = "Corollary 5.13", name = "role loads, the front, a family of objectives" },
 ]
 
 [[main]]

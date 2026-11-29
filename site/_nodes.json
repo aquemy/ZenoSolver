@@ -48,6 +48,20 @@
 "class": "ok",
 "where": "§1.5"
 },
+"Definition 1.8": {
+"anchor": "node-definition-1-8",
+"title": "Definition 1.8 (the hub triangles (T), aligned instances)",
+"lean": "Lean definition",
+"class": "ok",
+"where": "§1.6"
+},
+"Lemma 1.9": {
+"anchor": "node-lemma-1-9",
+"title": "Lemma 1.9 (aligned instances and (T))",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§1.6"
+},
 "Notation": {
 "anchor": "node-notation",
 "title": "Notation",
@@ -202,6 +216,13 @@
 "class": "ok",
 "where": "§4"
 },
+"Corollary 4.9": {
+"anchor": "node-corollary-4-9",
+"title": "Corollary 4.9 (family of objectives)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§4"
+},
 "Definition 5.1": {
 "anchor": "node-definition-5-1",
 "title": "Definition 5.1 (role configuration)",
@@ -268,6 +289,27 @@
 "Example 5.10": {
 "anchor": "node-example-5-10",
 "title": "Example 5.10 (the shuttle construction misses the front)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.11": {
+"anchor": "node-corollary-5-11",
+"title": "Corollary 5.11 (family of objectives)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.12": {
+"anchor": "node-theorem-5-12",
+"title": "Theorem 5.12 (schedulable domination, aligned instances)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.13": {
+"anchor": "node-corollary-5-13",
+"title": "Corollary 5.13 (aligned instances: role loads, the front, a family of objectives)",
 "lean": "machine-checked",
 "class": "ok",
 "where": "§5"

@@ -71,6 +71,20 @@ def size : ℕ := ∑ k, ((S.drops k).length + (S.picks k).length + (S.cross k).
 def cost (c : Fin n → ℕ) : ℕ :=
   ∑ k, (((S.drops k).map c).sum + ((S.picks k).map c).sum + ZenoFront.cost c (S.cross k))
 
+/-- The landings: the cities of the drop-offs, pick-ups and crossings of every plane, with
+multiplicity. -/
+def landings : Multiset (Fin n) :=
+  ∑ k, ((S.drops k : Multiset (Fin n)) + (S.picks k : Multiset (Fin n)) + S.cross k)
+
+theorem size_eq_card_landings : S.size = S.landings.card := by
+  simp [size, landings, Multiset.card_sum]
+
+/-- The cost of a scheduled configuration is the cost of its landings. -/
+theorem cost_eq_cost_landings (c : Fin n → ℕ) : S.cost c = ZenoFront.cost c S.landings :=
+  (Finset.sum_congr rfl fun k _ => by simp [ZenoFront.cost]).trans
+    (totalCost_eq_cost_landings c fun k =>
+      (S.drops k : Multiset (Fin n)) + (S.picks k : Multiset (Fin n)) + S.cross k)
+
 /-- The role load of plane `k`, for durations `d` (via `C_I`) and `db` (via `C_G`). -/
 def load (d db : Fin n → ℕ) (k : Fin p) : ℕ :=
   2 * ((S.drops k).map d).sum + 2 * ((S.picks k).map db).sum + ZenoFront.load d (S.cross k) +
