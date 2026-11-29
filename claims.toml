@@ -478,6 +478,16 @@ lean_partial = "ZenoFront.Feasible.exists_legSys, ZenoFront.LegSys.OK.exists_nor
 paper        = "Theorem 5.12, doc/theory/exact-front.md §5; long form doc/theory/aligned-conjecture.md; revision 2 of the note stated it as an open question (§6.4, last paragraph)"
 created      = "2026-11-29"
 
+[claims.cor-aligned-front]
+label        = "Corollary 5.13"
+kind         = "corollary"
+statement    = "Corollary 5.13 (aligned instances: role loads, the front, a family of objectives): Assume (T), an aligned instance and p ≤ t. (a) Every feasible plan with makespan M gives a role configuration with 2t − p landings, taken among the central landings of the plan (so of cost at most the plan's, for every cost function), and every λ_k ≤ M. (b) With 𝒦_S and 𝒦 as in Corollary 5.6, 𝓕 = Min 𝒦_S = Min 𝒦, and a list is the Pareto front of the feasible plans iff it is the Pareto front of 𝒦_S; hence two central tables that satisfy (T), for the same hub durations and costs, give the same front. (c) Every feasible plan gives one valid scheduled configuration with the properties (1)–(3) of Corollary 5.11, whose template is a feasible plan with its landings and makespan M_tmpl(S)."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.exists_roleConfig_aligned, ZenoFront.minimal_achievable_iff_schedPoints_aligned, ZenoFront.isParetoFront_achievable_iff_schedPoints_aligned, ZenoFront.minimal_achievable_iff_configPoints_aligned, ZenoFront.minimal_achievable_congr_aligned, ZenoFront.schedulableDomination_family_aligned"
+lean_partial = "ZenoFront.SchedDominated, ZenoFront.schedDominated_of_aligned"
+paper        = "Corollary 5.13, doc/theory/exact-front.md §5"
+created      = "2026-11-29"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

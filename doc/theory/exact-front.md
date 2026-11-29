@@ -19,7 +19,10 @@ section. The last section maps the numbers of revision 2 to the new ones and lis
 *Added to revision 3.* Theorems 4.4 and 5.3 now state what their proofs establish beyond one cost
 function: the landings of the partition, or of the scheduled configuration, form a sub-multiset of the
 central landings of the plan. Corollaries 4.9 and 5.11, at the end of §4 and §5, state what this gives
-for a family of objectives. No result is renumbered.
+for a family of objectives. Definition 1.8 and Lemma 1.9, at the end of §1, and Theorem 5.12 and
+Corollary 5.13, at the end of §5, prove the aligned conjecture, which revision 2 left as an open
+question: Theorem 5.3 and its corollaries hold for an aligned instance under the hub triangles (T), in
+particular under (AΔ). No result is renumbered.
 
 ## 0. Status
 
@@ -29,6 +32,7 @@ for a family of objectives. No result is renumbered.
 | H2, verified solver | Theorem 6.9 | (S), (H), $1 \le p \le t$ | `solveFront_isParetoFront_hub` |
 | H3, sound checkers | Theorems 8.2 and 8.7 | (H) for `forest` gaps (v1); (A1-NS) when listed (v2) | `Cert.check_sound_hub`, `Cert2.check_sound` |
 | H4, non-symmetric front | Corollary 5.6 | (A1-NS), $p \le t$ | `minimal_achievable_iff_schedPoints`, `minimal_achievable_iff_configPoints` |
+| H4 for aligned instances | Theorem 5.12, Corollary 5.13 | (T), aligned, $p \le t$ | `schedulableDomination_aligned`, `minimal_achievable_iff_schedPoints_aligned`, `minimal_achievable_iff_configPoints_aligned` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -1357,6 +1361,34 @@ $\mathrm{succ}$ is the exchange of futures of Step 2 of Theorem 5.3, at a city i
 route it can close a loop of zero-time legs, which is why the succession is a partial injection and not
 one list per plane.
 
+**Corollary 5.13 (aligned instances: role loads, the front, a family of objectives).** Assume (T), an
+aligned instance and $p \le t$.
+
+* (a) Every feasible plan with makespan $M$ gives a role configuration with $2t - p$ landings, taken
+  among the central landings of the plan (so of cost at most the plan's, for every cost function), and
+  every $\lambda_k \le M$.
+* (b) With $\mathcal K_S$ and $\mathcal K$ as in Corollary 5.6, $\mathcal F = \mathrm{Min}\,\mathcal
+  K_S = \mathrm{Min}\,\mathcal K$, and a list is the Pareto front of the feasible plans iff it is the
+  Pareto front of $\mathcal K_S$. Hence two central tables that satisfy (T), for the same hub durations
+  and costs, give the same front.
+* (c) Every feasible plan gives one valid scheduled configuration with the properties (1)–(3) of
+  Corollary 5.11, whose template is a feasible plan with its landings and makespan $M_{\rm tmpl}(S)$.
+
+*Lean:* `SchedDominated`, `schedDominated_of_A1NS`, `SchedDominated.exists_roleConfig`,
+`SchedDominated.minimal_achievable_iff_schedPoints`, `SchedDominated.family` (NSFront.lean);
+`schedDominated_of_aligned`, `Feasible.exists_roleConfig_aligned`,
+`minimal_achievable_iff_schedPoints_aligned`, `isParetoFront_achievable_iff_schedPoints_aligned`,
+`minimal_achievable_iff_configPoints_aligned`, `minimal_achievable_congr_aligned`,
+`schedulableDomination_family_aligned` (AlignedDomination.lean).
+
+*Proof.* The proofs of Corollaries 5.4, 5.6 and 5.11 use (A1-NS) only through the conclusion of Theorem
+5.3, and Theorem 5.12 gives that conclusion. For the last claim of (b): $\mathcal K_S$ reads the hub
+durations and the costs only, and alignment is a property of the hub durations. $\square$
+
+So in an aligned instance whose central table satisfies (T), in particular (AΔ), central flights do not
+change the front: it is the front of the scheduled configurations, which read the hub durations only.
+Theorem 8.7 is stated under (A1-NS); it is not restated here for aligned instances.
+
 ## 6. Algorithm
 
 The solver and the checkers work at *levels* $T \in \mathbb N$, bounds on the loads $\delta(X_k)$, with
@@ -1857,6 +1889,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Proposition 8.6 (`search`) |
 | the version 2 checker | Theorem 8.7 |
 | — | Corollaries 4.9 and 5.11 (family of objectives), added to revision 3 |
+| the open question at the end of §6.4 (aligned instances) | Definition 1.8, Lemma 1.9, Theorem 5.12 and Corollary 5.13, added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

@@ -296,6 +296,11 @@ section = "nonsymmetric"
 label = "Theorem 5.12"
 lean = ["ZenoFront.schedulableDomination_aligned", "ZenoFront.schedulableDomination_template_aligned", "ZenoFront.Shuttle.net_not_aligned", "ZenoFront.Shuttle.lt_tmpl", "ZenoFront.Shuttle.not_schedDominated", "ZenoFront.LegSys", "ZenoFront.LegSys.OK", "ZenoFront.Feasible.exists_legSys", "ZenoFront.LegSys.Normal", "ZenoFront.LegSys.OK.exists_normal", "ZenoFront.hub_times", "ZenoFront.LegSys.OK.seg_bound", "ZenoFront.LegSys.OK.chain_bound", "ZenoFront.LegSys.OK.FullHead", "ZenoFront.LegSys.OK.linkR_spec", "ZenoFront.LegSys.OK.linkF_spec", "ZenoFront.LegSys.OK.mate", "ZenoFront.LegSys.OK.pair_flown", "ZenoFront.LegSys.OK.pay_inj", "ZenoFront.LegSys.OK.exists_pax_pair", "ZenoFront.PairSys.OK.exists_sched"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.13"
+lean = ["ZenoFront.SchedDominated", "ZenoFront.schedDominated_of_A1NS", "ZenoFront.SchedDominated.exists_roleConfig", "ZenoFront.SchedDominated.minimal_achievable_iff_schedPoints", "ZenoFront.SchedDominated.family", "ZenoFront.schedDominated_of_aligned", "ZenoFront.Feasible.exists_roleConfig_aligned", "ZenoFront.minimal_achievable_iff_schedPoints_aligned", "ZenoFront.isParetoFront_achievable_iff_schedPoints_aligned", "ZenoFront.minimal_achievable_iff_configPoints_aligned", "ZenoFront.minimal_achievable_congr_aligned", "ZenoFront.schedulableDomination_family_aligned"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"
