@@ -53,3 +53,4 @@ public import ZenoFront.LegSystem
 public import ZenoFront.NormalForm
 public import ZenoFront.HubTimes
 public import ZenoFront.PairSched
+public import ZenoFront.FullPaths
