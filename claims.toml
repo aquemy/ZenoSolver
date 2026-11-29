@@ -291,7 +291,7 @@ created   = "2026-11-24"
 [claims.thm-4-10]
 label        = "Theorem 4.4"
 kind         = "theorem"
-statement    = "Theorem 4.4 (converse under (S) and (H)): Assume (S), (H) and p ≤ t. If every plane flies a route from C_I at time 0 to C_G (items 1 and 2 of Definition 1.2) and every passenger rides a chain (Lemma 3.2(a)) of legs of the plan, then some admissible partition X_1, …, X_p has |X| = 2t − p, c(X) at most the plan's cost and 2δ(X_k) ≤ F_k for every plane. In particular every feasible plan of makespan M gives such a partition, with 2δ(X_k) ≤ F_k ≤ M."
+statement    = "Theorem 4.4 (converse under (S) and (H)): Assume (S), (H) and p ≤ t. If every plane flies a route from C_I at time 0 to C_G (items 1 and 2 of Definition 1.2) and every passenger rides a chain (Lemma 3.2(a)) of legs of the plan, then some admissible partition X_1, …, X_p has |X| = 2t − p, c(X) at most the plan's cost and 2δ(X_k) ≤ F_k for every plane. Moreover X ≤ 𝓛, where 𝓛 is the multiset of the plan's central landings, with one copy of city i for every leg that lands in i: the partition uses every city at most as often as the plan lands there. So X does not depend on the costs, and c(X) ≤ c(𝓛), the plan's cost, for every cost function c. In particular every feasible plan of makespan M gives such a partition, with 2δ(X_k) ≤ F_k ≤ M. Lean form: landings X ≤ planLandings P, and ∀ c, totalCost c X ≤ planCost c P, with X bound before c."
 status       = "math.machine-checked"
 lean         = "ZenoFront.exists_admissible_of_chains, ZenoFront.Feasible.exists_admissible_hub"
 lean_partial = "ZenoFront.Feasible.exists_admissible_ATri, ZenoFront.Feasible.exists_admissible_A1_flightTime, ZenoFront.exists_admissible_of_blocks"

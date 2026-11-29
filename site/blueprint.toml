@@ -185,7 +185,7 @@ lean = ["ZenoFront.Admissible.exists_shrink", "ZenoFront.IsParityWitness.exists_
 [[node]]
 section = "symmetric"
 label = "Theorem 4.4"
-lean = ["ZenoFront.exists_admissible_of_chains", "ZenoFront.exists_merge", "ZenoFront.PlaneFeasible.durSum_le_planMakespan", "ZenoFront.Feasible.exists_admissible_hub", "ZenoFront.TriCore.exists_tjoin", "ZenoFront.TriCore.exists_init", "ZenoFront.TriCore.Inv.step", "ZenoFront.TriCore.Inv.exists_final", "ZenoFront.TriCore.exists_selection", "ZenoFront.exists_admissible_of_blocks", "ZenoFront.Feasible.exists_admissible_ATri", "ZenoFront.Feasible.exists_admissible_A1_flightTime"]
+lean = ["ZenoFront.exists_admissible_of_chains", "ZenoFront.exists_merge", "ZenoFront.PlaneFeasible.durSum_le_planMakespan", "ZenoFront.Feasible.exists_admissible_hub", "ZenoFront.TriCore.exists_tjoin", "ZenoFront.TriCore.exists_init", "ZenoFront.TriCore.Inv.step", "ZenoFront.TriCore.Inv.exists_final", "ZenoFront.TriCore.exists_selection", "ZenoFront.exists_admissible_of_blocks", "ZenoFront.planLandings", "ZenoFront.planCost_eq_cost_planLandings", "ZenoFront.Feasible.exists_admissible_ATri", "ZenoFront.Feasible.exists_admissible_A1_flightTime"]
 
 [[node]]
 section = "symmetric"
