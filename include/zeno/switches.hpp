@@ -10,7 +10,7 @@ namespace zeno
 /// benchmarks (bench/tools/ablation.py): the same binary times each
 /// optimisation alone, against all of them off. Every optimisation is exact:
 /// a switch changes the work done, never the front, nor the soundness of a
-/// bracket. All switches default to on.
+/// bracket. All switches default to on, except thread-pool.
 struct Switches
 {
     /// forest-prune: the level programs drop partial structures whose cost
@@ -23,8 +23,10 @@ struct Switches
     bool forestMerge = true;
     /// thread-pool: parallelFor runs on a persistent pool of workers instead
     /// of creating threads at every call (zeno/parallel.hpp). Process-wide:
-    /// solveFront and solveBracket apply it when they start.
-    bool threadPool = true;
+    /// solveFront and solveBracket apply it when they start. Off by default:
+    /// in the ablation over the sweep-sym suites (on a loaded machine) it
+    /// made the wall time worse (0.76x, geometric mean) at the same CPU time.
+    bool threadPool = false;
     /// step-functions: the symmetric solver computes the bounds L and U (pairs)
     /// at every level at once, as step functions of T (zeno/step_function.hpp),
     /// and runs per-level programs only where they differ.
