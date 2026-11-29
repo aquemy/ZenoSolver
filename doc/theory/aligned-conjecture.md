@@ -2,9 +2,12 @@
 
 *Working paper.* It proves the aligned conjecture (ledger slug `conj-aligned`) on paper. The proof is
 complete as written: every step is proved below and none is marked **GAP**. §11 lists what an independent
-adversarial review found and what remains open. The proof is **not** machine-checked, so the ledger entry
-stays `math.conjectured` until Lean proves it; §10 is the plan for that. Definitions, lemmas and numbers
-of `doc/theory/exact-front.md` (revision 3) are cited as "the note".
+adversarial review found and what remains open. The proof is now **machine-checked**: Lean proves Theorem
+A (`schedulableDomination_aligned`) and Corollaries 7.1–7.3, with no lemma of this paper found false, and
+the note states them as Theorem 5.12 and Corollary 5.13; the ledger entry is `math.machine-checked`. §10
+is the plan that was followed, and its last paragraph lists where the Lean proof departs from it.
+Corollary 7.4 is not formalised. Definitions, lemmas and numbers of `doc/theory/exact-front.md`
+(revision 3) are cited as "the note".
 
 ## 0. Statement
 
@@ -665,6 +668,40 @@ exchange into the update of two values, where Rewire.lean needs three list surge
 splice). The ledger entry `conj-aligned` can be closed when `schedulableDomination_aligned` and the
 aligned forms of Corollary 5.6 are proved.
 
+**As built.** The Lean proof is in `Aligned.lean`, `PartialInj.lean`, `LegSystem.lean`,
+`NormalForm.lean`, `HubTimes.lean`, `FullPaths.lean`, `Repair.lean`, `Payment.lean`, `PairSched.lean`
+and `AlignedDomination.lean`; the note gives its route (Theorem 5.12). It follows the plan, with these
+differences.
+
+* *Statement.* `schedulableDomination_aligned` has the shape that `schedulableDomination_all` has since
+  the sub-multiset clause was added: no cost argument, `S.landings ≤ planLandings P`, and `∀ c, S.cost c
+  ≤ planCost c P`.
+* *Chains (§1).* The chains are a partial injection `cnext` of the legs with the first leg of every
+  passenger, not one list per passenger; a leg of a chain without next leg arrives in $C_G$. So
+  $\mathrm{next}$ may have pieces that no passenger rides. Lemma 1.4 then needs two moves, each the
+  composition of a partial injection with a transposition: the swap, whenever $\mathrm{arr}(b) \le
+  \mathrm{dep}(\nu)$, and the exchange otherwise, whether or not the two passengers are the same. The
+  shortcut is the swap on one chain; the legs it deletes stay as a piece without passenger. Items (a)
+  and (b) of Lemma 1.4 are used through one fact: no stop both brings and takes.
+* *Tracks (§§2–3, §6).* Segments, chains, paths of arrows and planes of pairs are tracks of partial
+  injections of a finite set (`PartialInj.lean`): lists for the paths of arrows and the planes, relations
+  elsewhere. The loop pairs are handled by sums over the cycles, not as lists.
+* *Lemma 3.2.* Its count is not used. Every passenger gets a link or a crossing directly
+  (`LegSys.OK.exists_pax_pair`): off the full paths, the segment of its first leg if its arrows lead to a
+  segment that starts in $C_G$, and the segment that its last leg ends otherwise.
+* *Lemma 4.1.* (R) and (F) are both cycles of the *starts* of a full path, applied before
+  $\mathrm{seg}$: $s_{j'} \to \dots \to s_{m+1} \to s_{j'}$ for (R) and $s_0 \to \dots \to s_j \to
+  s_0$ for (F). The pairs are those of the lemma.
+* *Lemma 5.1(iii).* The first stop of a segment off the full paths is a link stop only as the taking
+  stop of an (R) path, so only that case of the argument is needed, and it gives the later bringing stop.
+* *Steps 3–5.* They are proved on pairs alone (`PairSys`, `PairSched.lean`). A drop-off is flown early
+  and every other pair late. `planesOK_withLoops` was generalised to `planesOK_withZero`, for visits
+  that weigh nothing without being organised in closed chains.
+* *Consequences.* The theorems of NSFront.lean are stated once under `SchedDominated`, the conclusion of
+  Theorem 5.3, and instantiated with (A1-NS) and with (T) and alignment. `minimal_achievable_congr_aligned`
+  states that the front does not depend on the central table. `Shuttle.net_not_aligned` and
+  `Shuttle.not_schedDominated` formalise Remark 4 of §7. The checker of format v2 is unchanged.
+
 ## 11. Review and open points
 
 **Independent adversarial review.** A reviewer who had not taken part in the proof was asked to break
@@ -697,12 +734,15 @@ comparison of the exact fronts with and without central flights, with infeasibil
 
 **Open points.**
 
-* **Not machine-checked.** Nothing of §§1–7 is in Lean. Until `schedulableDomination_aligned` and the
-  aligned form of Corollary 5.6 are proved in Lean, the result is a written proof, reviewed once and
-  tested numerically, and `conj-aligned` stays `math.conjectured`.
-* **No known gap.** No step of §§1–7 is marked **GAP**. A second, human, reading of Lemma 1.4 (the
-  three moves) and of Lemma 5.1 (the distinctness of the stops) is the most useful check before the
-  formalisation: they carry the case analysis.
+* **Machine-checked.** Theorem A and Corollaries 7.1–7.3 are proved in Lean
+  (`schedulableDomination_aligned`, `schedulableDomination_template_aligned`,
+  `Feasible.exists_roleConfig_aligned`, `minimal_achievable_iff_schedPoints_aligned`,
+  `minimal_achievable_iff_configPoints_aligned`, `isParetoFront_achievable_iff_schedPoints_aligned`),
+  with no axiom beyond `propext`, `Classical.choice` and `Quot.sound`, and `conj-aligned` is
+  `math.machine-checked`. Corollary 7.4 (the simplification for positive hub durations) and the remark
+  on Theorem 8.7 after Corollary 7.3 are not formalised.
+* **No known gap.** No step of §§1–7 is marked **GAP**, and the formalisation found none: Lemma 1.4
+  and Lemma 5.1, which carry the case analysis, are `LegSys.OK.exists_normal` and `LegSys.OK.pay_inj`.
 * **Checkers.** Corollaries 7.2 and 7.3 make the bounds of certificate format v2 valid for aligned
   instances on paper; the Lean checker and the certificate format are unchanged.
 * **E11's oracle.** `flowplan.min_cost` should accept "infeasible" only when presolve on and off agree,

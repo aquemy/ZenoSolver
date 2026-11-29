@@ -171,7 +171,17 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/LinkCount.lean` | Theorem 5.3, Steps 3–4: links along the hand-offs, the passenger count | `exists_links` |
 | `ZenoFront/SchedBuild.lean` | Theorem 5.3, Steps 4–6: the scheduled configuration of the links, its landings among those of the legs, its closed form, shrinking | `toSched`, `toSched_valid`, `toSched_landings_le`, `toSched_tmpl_le`, `exists_sched_of` |
 | `ZenoFront/Rewire.lean` | Theorem 5.3, Step 2 for every plan: visits by time, exchanges, cuts into zero-time loops, splices | `TRoute`, `TLoop`, `tExchange_step`, `tCut_step`, `tSplice_step`, `exists_rewired` |
-| `ZenoFront/DominationAll.lean` | Theorem 5.3 for every plan: Step 1, loops attached to one plane, Steps 3–6 | `exists_transfer_pw`, `withLoops`, `planesOK_withLoops`, `schedulableDomination_all` |
+| `ZenoFront/DominationAll.lean` | Theorem 5.3 for every plan: Step 1, zero-time visits and loops attached to one plane, Steps 3–6 | `exists_transfer_pw`, `withZero`, `planesOK_withZero`, `withLoops`, `planesOK_withLoops`, `schedulableDomination_all` |
+| `ZenoFront/Aligned.lean` | The hub triangles (T) and aligned instances (Definition 1.8, Lemma 1.9) | `Network.ATriHub2`, `Network.Aligned`, `Network.ATri.hub2`, `Network.aligned_of_sym`, `Network.aligned_iff_no_crossed` |
+| `ZenoFront/PartialInj.lean` | Partial injections of a finite type (`PEquiv`): tracks as lists, cycles, products of cycles on disjoint lists | `pequivOfRel`, `Reach`, `OnTrack`, `walk`, `OnTrack.not_reach_of_step`, `sum_not_onTrack` |
+| `ZenoFront/LegSystem.lean` | Theorem 5.12: leg systems, and the leg system of a feasible plan on its legs with plane and position | `LegSys`, `LegSys.OK`, `PlanIdx`, `planLeg`, `Feasible.exists_legSys` |
+| `ZenoFront/NormalForm.lean` | Theorem 5.12: the normal form of a leg system (no stop both brings and takes a passenger), by two moves | `LegSys.Normal`, `LegSys.OK.swap_step`, `LegSys.OK.exchange_step`, `LegSys.OK.exists_normal` |
+| `ZenoFront/HubTimes.lean` | Theorem 5.12: hub times under (T), segments, the passengers' chains | `hub_times`, `LegSys.seg`, `LegSys.OK.seg_bound`, `LegSys.last`, `LegSys.OK.chain_bound` |
+| `ZenoFront/FullPaths.lean` | Theorem 5.12: the arrows between segments, the first and last hand-offs, full paths | `LegSys.OK.arrow`, `LegSys.OK.linkR_spec`, `LegSys.OK.linkF_spec`, `LegSys.OK.FullHead` |
+| `ZenoFront/Repair.lean` | Theorem 5.12: the re-pairing of the hub departures and arrivals, (R) or (F) on every full path | `LegSys.OK.ModeR`, `LegSys.OK.shift`, `LegSys.OK.mate`, `LegSys.OK.d_le_of_not_modeR` |
+| `ZenoFront/Payment.lean` | Theorem 5.12: every pair is flown through a city or idle, the pairs are paid by distinct legs, every passenger has a crossing or a link | `LegSys.OK.role`, `LegSys.OK.pair_flown`, `LegSys.OK.freeStop_spec`, `LegSys.OK.pay_inj`, `LegSys.OK.exists_pax_pair` |
+| `ZenoFront/PairSched.lean` | Theorem 5.12, Steps 3–5: from pairs to a scheduled configuration (planes as tracks, zero-time cycles) | `PairSys`, `PairSys.OK`, `PairSys.OK.exists_sched` |
+| `ZenoFront/AlignedDomination.lean` | Theorem 5.12 (schedulable domination for aligned instances) and Corollary 5.13; Example 5.10 is not aligned | `schedulableDomination_aligned`, `schedDominated_of_aligned`, `minimal_achievable_iff_schedPoints_aligned`, `minimal_achievable_congr_aligned`, `Shuttle.not_schedDominated` |
 | `ZenoFront/SchedMap.lean` | Scheduled configurations on representatives, rescaled | `Sched.map`, `Sched.tmpl_map_le`, `Sched.mul_tmpl_map_le` |
 | `ZenoFront/Parse.lean` | Parser for both versions of the text format (untrusted) | `parseAnyCert`, `parseCert` |
 | `ZenoFront/Examples.lean` | Two certificates checked by the kernel alone | `Examples.lptCounterexample_front` |
@@ -579,6 +589,29 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   a loop back into a route. Steps 3–6 select links along the hand-offs (`exists_links`), bound
   the closed form and shrink, with the remaining loops attached to one plane (`withLoops`,
   `planesOK_withLoops`, `exists_sched_of`).
+* `schedulableDomination_aligned` (**Theorem 5.12**, `AlignedDomination.lean`): the same
+  conclusion under the hub triangles through both hubs (T) (`Network.ATriHub2`, which (AΔ)
+  implies) for an *aligned* instance (`Network.Aligned`: no cities `x`, `y` with `d_x < d_y` and
+  `d̄_y < d̄_x`), with `p ≤ t`. This was the aligned conjecture. The plan is not modified leg by
+  leg: its legs are kept in a *leg system* (`LegSys`: the next leg of the plane and the next leg
+  of the passenger as partial injections, `Feasible.exists_legSys`), brought to a normal form in
+  which no stop both brings and takes a passenger (`LegSys.OK.exists_normal`). Under (T), a
+  segment from a hub to a hub and a passenger's chain last at least the two hub flights of every
+  city they land in (`hub_times`). The hub departures and arrivals are then paired again, by (R)
+  or (F) on every full path of arrows, which alignment chooses (`LegSys.OK.mate`,
+  `LegSys.OK.pair_flown`); the pairs are paid by distinct legs of the plan (`LegSys.OK.pay_inj`),
+  every passenger has a crossing or a link (`LegSys.OK.exists_pax_pair`), and the pairs give the
+  configuration (`PairSys.OK.exists_sched`). The corollaries of Theorem 5.3 are stated once under
+  its conclusion, `SchedDominated` (`NSFront.lean`), so they hold for aligned instances too
+  (**Corollary 5.13**): `schedulableDomination_template_aligned`,
+  `Feasible.exists_roleConfig_aligned`, `minimal_achievable_iff_schedPoints_aligned`,
+  `isParetoFront_achievable_iff_schedPoints_aligned`,
+  `minimal_achievable_iff_configPoints_aligned`, `schedulableDomination_family_aligned`, and
+  `minimal_achievable_congr_aligned`: the front of an aligned instance does not depend on its
+  central table, among those that satisfy (T). Alignment cannot be dropped: the instance of
+  Example 5.10 satisfies (AΔ), is not aligned (`Shuttle.net_not_aligned`), and its plan of
+  makespan 8 is dominated by no scheduled configuration (`Shuttle.not_schedDominated`). The
+  checker `Cert2.check_sound` is still stated under (A1-NS) only.
 * `Cert2.searchWith_le` (**`search`**): Theorem 5.3, the configuration mapped to representatives
   (`Sched.map`, `Sched.mul_tmpl_map_le`), and the completeness of the search
   (`SearchData.closed_sound`): a closed search below `M` with cost bound `C'` rules out every
@@ -789,4 +822,10 @@ needed for soundness: the plan of every listed point is checked by simulation.
       Theorem 5.3 bounds the closed form directly.
 - [x] `search` gaps and `fastest search` in `Cert2.check_sound` (`Cert2.searchWith_le`), over
       every feasible plan.
+- [x] The aligned conjecture: Theorem 5.3 and Corollaries 5.4, 5.6 and 5.11 under the hub
+      triangles (T), in particular (AΔ), for instances without a crossed pair of cities
+      (`schedulableDomination_aligned`, Theorem 5.12 and Corollary 5.13).
+- [ ] Format v2 for aligned instances: alignment is a property of the hub durations, which a
+      certificate contains, so `Cert2.check_sound` could accept the assumption (T) (or (AΔ)) of
+      the central table instead of `A1-NS` for them.
 - [ ] Simulation with waiting.

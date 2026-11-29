@@ -124,6 +124,24 @@ lean      = "ZenoFront.minimal_iff_of_dominated, ZenoFront.minimal_iff_of_subset
 paper     = "Lemma 1.7, doc/theory/exact-front.md §1.5"
 created   = "2026-11-23"
 
+[claims.def-aligned]
+label     = "Definition 1.8"
+kind      = "definition"
+statement = "Definition 1.8 (the hub triangles (T), aligned instances): (T) is, for all central i, j: d_j ≤ d_i + dc(i, j), d_i ≤ dc(i, j) + d_j, d̄_j ≤ d̄_i + dc(i, j) and d̄_i ≤ dc(i, j) + d̄_j, that is, (H) for the durations to C_I and for the durations to C_G. Central cities x, y are crossed if d_x < d_y and d̄_y < d̄_x. An instance is aligned if, for all central x, y, d̄_x ≤ d̄_y or d_y ≤ d_x."
+status    = "math.machine-checked"
+lean      = "ZenoFront.Network.ATriHub2, ZenoFront.Network.Aligned"
+paper     = "Definition 1.8, doc/theory/exact-front.md §1.6"
+created   = "2026-11-29"
+
+[claims.lem-aligned-hub]
+label     = "Lemma 1.9"
+kind      = "lemma"
+statement = "Lemma 1.9 (aligned instances and (T)): (a) (AΔ) implies (T). (b) Under (S), (H) implies (T), and every instance is aligned. (c) An instance is aligned iff no pair of central cities is crossed."
+status    = "math.machine-checked"
+lean      = "ZenoFront.Network.ATri.hub2, ZenoFront.Network.ATriHub.hub2, ZenoFront.Network.aligned_of_sym, ZenoFront.Network.aligned_iff_no_crossed"
+paper     = "Lemma 1.9, doc/theory/exact-front.md §1.6"
+created   = "2026-11-29"
+
 # ===========================================================================
 # 2. Admissible partitions
 # ===========================================================================
@@ -450,6 +468,26 @@ lean_partial = "ZenoFront.cost_le_planCost_of_le_planLandings, ZenoFront.count_l
 paper        = "Corollary 5.11, doc/theory/exact-front.md §5"
 created      = "2026-11-29"
 
+[claims.conj-aligned]
+label        = "Theorem 5.12"
+kind         = "theorem"
+statement    = "Theorem 5.12 (schedulable domination, aligned instances; the aligned conjecture, proved): Assume (T), an aligned instance (Definition 1.8) and p ≤ t. Every feasible plan with cost C and makespan M gives a valid scheduled configuration S with |S| = 2t − p, c(S) ≤ C and M_tmpl(S) ≤ M, whose landings form a sub-multiset of the multiset 𝓛 of the plan's central landings (as in Theorem 5.3). So S does not depend on the costs, and c(S) ≤ c(𝓛), the plan's cost, for every cost function c. The template of S (Lemma 5.5) is then a feasible plan with exactly the landings of S, of cost c(S) and makespan M_tmpl(S) ≤ M. With a crossed pair the conclusion can fail under (AΔ): the instance of Example 5.10 satisfies (AΔ), its two cities are crossed, and for t = 3, p = 2 no valid scheduled configuration with 4 landings has M_tmpl ≤ 8, the makespan of the plan of Example 5.10. Lean form: S.landings ≤ planLandings P, and ∀ c, S.cost c ≤ planCost c P, with S bound before c. Recorded on 2026-11-29 as the aligned conjecture, stated under (AΔ), which implies (T) (Lemma 1.9); its statement on the front is Corollary 5.13(b)."
+status       = "math.machine-checked"
+lean         = "ZenoFront.schedulableDomination_aligned, ZenoFront.schedulableDomination_template_aligned, ZenoFront.Shuttle.net_not_aligned, ZenoFront.Shuttle.lt_tmpl, ZenoFront.Shuttle.not_schedDominated"
+lean_partial = "ZenoFront.Feasible.exists_legSys, ZenoFront.LegSys.OK.exists_normal, ZenoFront.hub_times, ZenoFront.LegSys.OK.pair_flown, ZenoFront.LegSys.OK.pay_inj, ZenoFront.LegSys.OK.exists_pax_pair, ZenoFront.PairSys.OK.exists_sched"
+paper        = "Theorem 5.12, doc/theory/exact-front.md §5; long form doc/theory/aligned-conjecture.md; revision 2 of the note stated it as an open question (§6.4, last paragraph)"
+created      = "2026-11-29"
+
+[claims.cor-aligned-front]
+label        = "Corollary 5.13"
+kind         = "corollary"
+statement    = "Corollary 5.13 (aligned instances: role loads, the front, a family of objectives): Assume (T), an aligned instance and p ≤ t. (a) Every feasible plan with makespan M gives a role configuration with 2t − p landings, taken among the central landings of the plan (so of cost at most the plan's, for every cost function), and every λ_k ≤ M. (b) With 𝒦_S and 𝒦 as in Corollary 5.6, 𝓕 = Min 𝒦_S = Min 𝒦, and a list is the Pareto front of the feasible plans iff it is the Pareto front of 𝒦_S; hence two central tables that satisfy (T), for the same hub durations and costs, give the same front. (c) Every feasible plan gives one valid scheduled configuration with the properties (1)–(3) of Corollary 5.11, whose template is a feasible plan with its landings and makespan M_tmpl(S)."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.exists_roleConfig_aligned, ZenoFront.minimal_achievable_iff_schedPoints_aligned, ZenoFront.isParetoFront_achievable_iff_schedPoints_aligned, ZenoFront.minimal_achievable_iff_configPoints_aligned, ZenoFront.minimal_achievable_congr_aligned, ZenoFront.schedulableDomination_family_aligned"
+lean_partial = "ZenoFront.SchedDominated, ZenoFront.schedDominated_of_aligned"
+paper        = "Corollary 5.13, doc/theory/exact-front.md §5"
+created      = "2026-11-29"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================
@@ -694,12 +732,7 @@ created   = "2026-11-24"
 # Open conjectures: open problems, not results of the note
 # ===========================================================================
 
-[claims.conj-aligned]
-kind      = "conjecture"
-statement = "Aligned conjecture: in a non-symmetric clique instance whose flight times satisfy the triangle inequality, if no two cities are ranked in opposite order by the two hubs (no x, y with d_x < d_y and d̄_y < d̄_x), then every feasible plan is weakly dominated by a feasible plan without central flights, so the front is that of the instance without its central flights, which Corollary 5.6 describes. With a crossed pair the statement fails (Example 5.10)."
-status    = "math.conjectured"
-paper     = "open problem; revision 2 of the note stated it as an open question (§6.4, last paragraph)"
-created   = "2026-11-29"
+# None. The aligned conjecture (conj-aligned) is proved: it is Theorem 5.12, in section 5 above.
 
 # ===========================================================================
 # Archive: results of revision 2 removed or merged in revision 3
@@ -1066,5 +1099,5 @@ status    = "sci.supported"
 tests     = ["conj-aligned"]
 code      = "experiments/E11_aligned_conjecture/run.py"
 results   = "experiments/results/E11_aligned_conjecture"
-paper     = "the aligned conjecture (open problem); compare Example 5.10, doc/theory/exact-front.md §5"
+paper     = "the aligned conjecture, since proved as Theorem 5.12 and Corollary 5.13, doc/theory/exact-front.md §5; compare Example 5.10"
 created   = "2026-11-29"
