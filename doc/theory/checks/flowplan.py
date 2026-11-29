@@ -20,6 +20,9 @@ usage: python3 flowplan.py xval <checks dir> <trials> <seed>
        python3 flowplan.py ex413 [highs|cpsat]
        Example 4.7 (central flights violating (AΔ)), solved and simulated; with
        cpsat, also E(19) and E(20) from the independent model of cpsat_check.py.
+       python3 flowplan.py presolve
+       The model on which HiGHS 1.16 with presolve answers "infeasible" although a plan of
+       cost 18 exists: `min_cost` must return that plan.
 """
 import random
 import subprocess
@@ -77,11 +80,17 @@ def min_cost(dW, dE, c, D, t, p, M, time_limit=600, arc_cost=None, backend="high
     # One backend per process: HiGHS 1.16 segfaulted after OR-Tools 9.15 had run in the same process.
     if backend == "cpsat":
         return _solve_cpsat(dW, dE, c, D, t, p, M, time_limit)
-    for presolve in ("choose", "off"):  # HiGHS 1.16 reports a solve error on some trivial models
+    # HiGHS 1.16 with presolve reports a solve error on some trivial models, and can report a feasible
+    # model infeasible (for instance dW = (2, 3, 6), dE = (1, 5, 6), c = (6, 6, 0), no central flights,
+    # t = 2, p = 1, M = 9, which has a plan of cost 18). So a plan is returned as soon as one is found,
+    # and "infeasible" only when the run without presolve says so too.
+    for presolve in ("choose", "off"):
         try:
-            return _solve_highs(dW, dE, c, D, t, p, M, time_limit, presolve, arc_cost)
+            found = _solve_highs(dW, dE, c, D, t, p, M, time_limit, presolve, arc_cost)
         except SolveError:
             continue
+        if found is not None or presolve == "off":
+            return found
     raise RuntimeError("HiGHS failed")
 
 
@@ -320,9 +329,22 @@ def example413(backend):
         print("E(19) and E(20) by the CP-SAT model of cpsat_check.py:", level_cost(d, c, t, p, 19), level_cost(d, c, t, p, 20))
 
 
+def false_infeasible():
+    """The model that HiGHS 1.16 with presolve calls infeasible: `min_cost` must find its plan of cost 18."""
+    dW, dE, c = [2, 3, 6], [1, 5, 6], [6, 6, 0]
+    none = [[0] * 3 for _ in range(3)]
+    found = min_cost(dW, dE, c, none, 2, 1, 9)
+    assert found is not None and found[0] == 18, found
+    assert simulate(dW, dE, c, none, 2, 1, found[1], found[2]) == (18, 9)
+    assert min_cost(dW, dE, c, none, 2, 1, 8) is None
+    print("flowplan: cost 18 at makespan 9 on the model HiGHS presolve calls infeasible; no plan at makespan 8")
+
+
 if __name__ == "__main__":
     if len(sys.argv) >= 5 and sys.argv[1] == "xval":
         xval(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    elif len(sys.argv) >= 2 and sys.argv[1] == "presolve":
+        false_infeasible()
     elif len(sys.argv) >= 2 and sys.argv[1] == "ex413":
         example413(sys.argv[2] if len(sys.argv) > 2 else "highs")
     else:
