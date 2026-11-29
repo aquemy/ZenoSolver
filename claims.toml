@@ -352,6 +352,13 @@ status    = "math.disproved"
 paper     = "Conj 6.7, doc/theory/exact-front.md §6.4"
 created   = "2026-11-23"
 
+[claims.conj-aligned]
+kind      = "conjecture"
+statement = "Aligned conjecture: in a non-symmetric clique instance whose flight times satisfy (AΔ), if no two cities are ranked in opposite order by the two hubs (no x, y with d_x < d_y and d̄_y < d̄_x), then every feasible plan is weakly dominated by a feasible plan without central flights, so the front is that of the instance without its central flights (role configurations with their least makespans, Corollary 6.10)."
+status    = "math.conjectured"
+paper     = "doc/theory/exact-front.md §6.4, last paragraph (stated there as an open question)"
+created   = "2026-11-29"
+
 [claims.lem-6-8]
 kind      = "lemma"
 statement = "Lemma 6.8 (event order): (a) a plan is event-ordered iff its next-leg relation has no cycle; (b) in a simple plan with clean journeys, a cycle passes through a central city with d_x = d̄_x = 0; (c) templates of role configurations and the plans of Theorem 4.1 are event-ordered."
