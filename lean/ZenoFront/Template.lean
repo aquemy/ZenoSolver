@@ -35,10 +35,11 @@ journey per passenger, plus empty legs (`pax_of_units`).
 ## Main results
 
 * `Sched.tmplPlan_spec` (**Lemma 5.5, achievability**): for every valid scheduled configuration
-  with `2t − p` landings, the template is a feasible plan of cost `c(S)` and makespan exactly
-  `M_tmpl = S.tmpl d d̄`. No assumption on the durations (zero durations included) and none on
-  central flights (the template flies none) is needed; `p ≤ t` follows from the hypotheses
-  (`Sched.Valid.count_eq`).
+  with `2t − p` landings, the template is a feasible plan whose central landings are the
+  landings of `S` (`Sched.planLandings_tmplPlan`), so of cost `c(S)` for every cost function,
+  and of makespan exactly `M_tmpl = S.tmpl d d̄`. No assumption on the durations (zero durations
+  included) and none on central flights (the template flies none) is needed; `p ≤ t` follows
+  from the hypotheses (`Sched.Valid.count_eq`).
 * `Sched.exists_plan`: the same, as an existence statement.
 -/
 
@@ -652,6 +653,14 @@ theorem landCost_tmplPlan (c : Fin n → ℕ) (k : Fin p) :
     S.landCost_pickPart, landCost_tCrossLegs, S.sum_crossList, ZenoFront.cost]
   ring
 
+/-- **The central landings of the template** are the landings of the configuration: the cities
+of its drop-offs, pick-ups and crossings. In Lean this is `landCost_tmplPlan` for every cost
+function (`eq_of_forall_cost_eq`). -/
+theorem planLandings_tmplPlan : planLandings (S.tmplPlan (t := t) d db) = S.landings :=
+  eq_of_forall_cost_eq fun c => by
+    rw [← planCost_eq_cost_planLandings, ← S.cost_eq_cost_landings]
+    simp only [planCost, landCost_tmplPlan, Sched.cost]
+
 /-! ### Lemma 5.5 -/
 
 variable {S}
@@ -706,13 +715,14 @@ theorem Valid.slot_bijective (hv : S.Valid) : Function.Bijective hv.slot := by
     exact hv.count.symm
 
 /-- **Lemma 5.5 (template), achievability.** For every valid scheduled configuration with
-`2t − p` landings, the template is a feasible plan whose cost is the configuration's and whose
-makespan is the closed form `M_tmpl`. Nothing is assumed on the durations (zero durations
-included) or on the central flights, which the template does not use. -/
-theorem tmplPlan_spec {N : Network n} (c : Fin n → ℕ) (hv : S.Valid)
-    (hsize : S.size = 2 * t - p) :
+`2t − p` landings, the template is a feasible plan whose central landings are exactly the
+landings of the configuration, so whose cost is the configuration's for every cost function,
+and whose makespan is the closed form `M_tmpl`. Nothing is assumed on the durations (zero
+durations included) or on the central flights, which the template does not use. -/
+theorem tmplPlan_spec {N : Network n} (hv : S.Valid) (hsize : S.size = 2 * t - p) :
     Feasible N (S.tmplPlan (t := t) N.d N.dbar) ∧
-      planCost c (S.tmplPlan (t := t) N.d N.dbar) = S.cost c ∧
+      planLandings (S.tmplPlan (t := t) N.d N.dbar) = S.landings ∧
+      (∀ c : Fin n → ℕ, planCost c (S.tmplPlan (t := t) N.d N.dbar) = S.cost c) ∧
       planMakespan (S.tmplPlan (t := t) N.d N.dbar) = S.tmpl N.d N.dbar := by
   classical
   obtain ⟨hcount, -⟩ := hv.count_eq hsize
@@ -801,7 +811,8 @@ theorem tmplPlan_spec {N : Network n} (c : Fin n → ℕ) (hv : S.Valid)
     · obtain ⟨k, -, hk⟩ := Multiset.mem_sum.mp hu
       exact tCrossUnits_time N.d N.dbar _ _ _ _ u (Multiset.mem_coe.mp hk)
   refine ⟨⟨fun k => ⟨fun ℓ hℓ => ?_, (hchain k).1, (hchain k).2.1⟩, fun π =>
-    pax_of_units N.d N.dbar U _ (fun ℓ hℓ => ?_) hlegs hids htime π⟩, ?_, ?_⟩
+    pax_of_units N.d N.dbar U _ (fun ℓ hℓ => ?_) hlegs hids htime π⟩,
+    S.planLandings_tmplPlan N.d N.dbar, fun c => ?_, ?_⟩
   · simp only [hP, tmplPlan, crossPart, List.mem_append] at hℓ
     rcases hℓ with (hℓ | hℓ) | hℓ
     · exact S.flies_dropPart k ℓ hℓ
@@ -822,11 +833,12 @@ theorem tmplPlan_spec {N : Network n} (c : Fin n → ℕ) (hv : S.Valid)
       (g := fun v => univ.sup fun l => S.term N.d N.dbar v l)
 
 /-- **Lemma 5.5, existence form.** Every valid scheduled configuration with `2t − p` landings
-has a feasible plan of the same cost whose makespan is `M_tmpl`. -/
-theorem exists_plan {N : Network n} (c : Fin n → ℕ) (hv : S.Valid) (hsize : S.size = 2 * t - p) :
-    ∃ P : Plan n t p, Feasible N P ∧ planCost c P = S.cost c ∧
-      planMakespan P = S.tmpl N.d N.dbar :=
-  ⟨_, tmplPlan_spec c hv hsize⟩
+has a feasible plan with the same landings, so of the same cost for every cost function, whose
+makespan is `M_tmpl`. -/
+theorem exists_plan {N : Network n} (hv : S.Valid) (hsize : S.size = 2 * t - p) :
+    ∃ P : Plan n t p, Feasible N P ∧ planLandings P = S.landings ∧
+      (∀ c : Fin n → ℕ, planCost c P = S.cost c) ∧ planMakespan P = S.tmpl N.d N.dbar :=
+  ⟨_, tmplPlan_spec hv hsize⟩
 
 end Sched
 

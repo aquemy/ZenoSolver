@@ -392,9 +392,9 @@ theorem forestGapBound_le_hub {dc : Fin C.n → Fin C.n → ℕ} (hS : C.dbar = 
     C.forestGapBound C.table M ≤ (planCost C.c P : WithTop ℕ) := by
   unfold forestGapBound
   split_ifs
-  · obtain ⟨X, hX, hsize, hload, hcost⟩ := hP.exists_admissible_hub (c := C.c) hS hL hpt
+  · obtain ⟨X, hX, hsize, hload, -, hcost⟩ := hP.exists_admissible_hub hS hL hpt
     refine (forestBoundAt_le_totalCost (scaledDurations C.d) C.c hp hpt hX hsize fun k => ?_).trans
-      (WithTop.coe_le_coe.mpr hcost)
+      (WithTop.coe_le_coe.mpr (hcost C.c))
     apply load_scaled_le_of_load_le
     have := (hload k).1.trans (hload k).2
     change 2 * load C.d (X k) ≤ planMakespan P at this

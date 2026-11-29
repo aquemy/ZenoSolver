@@ -1,13 +1,14 @@
 ---
 title: "Evaluate a planner"
 subtitle: "Score a multi-objective planner against the exact Pareto fronts"
-description: "Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, impossible points."
+description: "Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, IGD+, impossible points."
 ---
 
 <!-- The sample output below is bench/tools/score_front.py run on tests/score/example.pddl (the
      homepage example) and three runs: runs/a = tests/score/plan-20-14.ipc plus the points
      "4 20" and "36 8"; runs/b.txt = "6 20, 20 14, 24 12, 40 8"; runs/c.txt = "3 20, 36 8".
-     Rerun it when the script's output changes. -->
+     Rerun it when the script's output changes. The hypervolumes quoted for --ref 1.5 come from the
+     same runs; tests/score checks that runs/a and runs/b swap places. -->
 
 MultiZenoTravel was designed as a benchmark for multi-objective temporal planners
 [[KSV+13](#ref-KSV13-eval)]. Here its fronts are known exactly, so a planner's output can be scored against the
@@ -71,19 +72,21 @@ On the homepage example (3 central cities, 3 passengers, 2 planes; front (4, 20)
 ```text
 $ bench/tools/score_front.py example.pddl runs/a runs/b.txt runs/c.txt --floor-makespan
 score_front: runs/c.txt: no plan achieves cost 3, makespan 20: check the plan with VAL, and how its makespan was measured
-run         points  found     hv      eps  impossible
-runs/a           3    3/6  0.8154  0.1875           0
-runs/b.txt       4    2/6  0.8252  0.1875           0
-runs/c.txt       2    1/6  0.2836  1.0000           1
+run         points  found     hv     eps    igd+  impossible
+runs/a           3    3/6  0.8154  0.1875  0.0903           0
+runs/b.txt       4    2/6  0.8252  0.1875  0.0903           0
+runs/c.txt       2    1/6  0.2836  1.0000  0.4583           1
 ```
 
 - `runs/a` is a plan for (20, 14) and the two ends of the front: three exact points.
 - `runs/b.txt` finds two exact points, (20, 14) and (24, 12), and two dominated ones, (6, 20) and
-  (40, 8). It finds fewer exact points than `runs/a` but covers more of the front, so its
-  hypervolume is higher. The indicators measure different things; report them all.
+  (40, 8). By `eps` and `igd+`, which need no reference point, it ties with `runs/a`. The
+  hypervolume ranks it first with the default reference point, and second with `--ref 1.5`, which
+  gives the ends of the front more weight: 0.8994 against 0.9057. Report all the indicators, and
+  the reference point with the hypervolume.
 - `runs/c.txt` claims (3, 20), which is cheaper than the cheapest plan. No plan achieves it, so
   either the plan is invalid or its cost or makespan was counted another way. The point is left
-  out of `hv` and `eps`, and the exit status is 1.
+  out of `hv`, `eps` and `igd+`, and the exit status is 1.
 
 `--json` prints one JSON object per run, to collect scores over a suite:
 
@@ -103,9 +106,9 @@ found
 
 impossible
 : The points of $A$ that no point of $F$ weakly dominates. Since $F$ is exact, no plan achieves
-  them. Hypervolume and $\varepsilon$ are computed without them.
+  them. Hypervolume, $\varepsilon$ and IGD^+^ are computed without them.
 
-Both other indicators work on normalized objectives. Cost and makespan are mapped to $[0, 1]$ by
+The other three indicators work on normalized objectives. Cost and makespan are mapped to $[0, 1]$ by
 the ideal and nadir points of $F$:
 $$
 \hat c = \frac{c - c_{\min}(F)}{c_{\max}(F) - c_{\min}(F)},
@@ -127,12 +130,29 @@ eps
   $$
   It is 0 exactly when $A$ contains $F$, and infinite for an empty run.
 
-The reference point follows Ishibuchi et al. [[IISN18](#ref-IISN18-eval)]. For $|F|$ points evenly
-spread on a line, $\rho = 1 + 1/(|F| - 1)$ makes the volume that only an end of the front dominates
-equal to the volume that only a point between them dominates. A reference point at the nadir itself
-would give the two ends no volume of their own.
-`--ref` sets another $\rho$; state it with the results, since hypervolumes computed with different
-reference points cannot be compared.
+igd+
+: IGD^+^ [[IMTN15](#ref-IMTN15-eval)]: the mean distance from a point of $F$ to the nearest point
+  of $A$, counting in each objective only how much worse the point of $A$ is,
+  $$
+  \mathrm{IGD}^+(A, F) = \frac{1}{|F|} \sum_{f \in F} \min_{a \in A}
+  \sqrt{\max(\hat a_c - \hat f_c, 0)^2 + \max(\hat a_M - \hat f_M, 0)^2}.
+  $$
+  Counting only the shortfalls makes it weakly Pareto compliant: if every point of a run $B$ is
+  weakly dominated by a point of a run $A$, then $\mathrm{IGD}^+(A, F) \le \mathrm{IGD}^+(B, F)$.
+  The plain IGD, with the Euclidean distance, lacks this property. It is 0 exactly when $A$
+  contains $F$, and infinite for an empty run.
+
+The reference point adapts Ishibuchi et al. [[IISN18](#ref-IISN18-eval)], who set
+$\rho = 1 + 1/(n - 1)$ for sets of $n$ solutions; here $n = |F|$, the number of points a perfect
+run returns. For $|F|$ points evenly spread on a line, the volume that only an end of the front
+dominates then equals the volume that only a point between them dominates. The fronts of
+MultiZenoTravel are not evenly spread, and on them the points weigh differently. A reference point
+at the nadir itself would give the two ends no volume of their own.
+
+The reference point never changes which run is best: `hv` is 1 exactly when $A$ contains $F$,
+whatever $\rho$. It changes how partial runs rank, as `runs/a` and `runs/b.txt` show above. `--ref`
+sets another $\rho$; state it with the results, since hypervolumes computed with different reference
+points cannot be compared. `eps` and `igd+` need no reference point.
 
 ## Makespans of PDDL plans {#makespan}
 
@@ -162,4 +182,9 @@ Springer, 2013.
 specify a reference point in hypervolume calculation for fair performance comparison.
 *Evolutionary Computation*, 26(3):411–440, 2018.
 [doi:10.1162/evco_a_00226](https://doi.org/10.1162/evco_a_00226).
+
+[IMTN15]{#ref-IMTN15-eval} Hisao Ishibuchi, Hiroyuki Masuda, Yuki Tanigaki, and Yusuke Nojima.
+Modified distance calculation in generational distance and inverted generational distance. In
+*International Conference on Evolutionary Multi-Criterion Optimization*, LNCS 9019, pages 110–125.
+Springer, 2015. [doi:10.1007/978-3-319-15892-1_8](https://doi.org/10.1007/978-3-319-15892-1_8).
 :::

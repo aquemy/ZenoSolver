@@ -20,7 +20,9 @@ Passengers must still reach `C_G`.
 by an admissible partition: some admissible `X_1, …, X_p` has `Σ_k |X_k| = 2t − p`,
 `2 δ(X_k) ≤ M′` for every plane and `c(X) ≤ C` (`FeasibleAnywhere.exists_admissible_hub`; under
 (A1) `FeasibleAnywhere.exists_admissible`, under (AΔ) `FeasibleAnywhere.exists_admissible_ATri`).
-Conversely every feasible plan is a plan of the variant (`Feasible.anywhere`).
+The landings of `X` are a sub-multiset of the central landings of the plan, so `X` does not
+depend on the cost function. Conversely every feasible plan is a plan of the variant
+(`Feasible.anywhere`).
 
 The proof cuts every route after its last leg on a passenger's chain (`cutTri`). If that leg
 lands in a central city `b` at time `a`, an empty flight `b → C_G` leaving at `a` is appended.
@@ -34,6 +36,7 @@ that are not idle then end in `C_G` with every chain intact, and Theorem 4.4 fro
 
 * `ZenoFront.FeasibleAnywhere`, `ZenoFront.achievableAnywhere`: the variant and its points.
 * `ZenoFront.FeasibleAnywhere.exists_admissible_hub`: **Theorem 4.5**, converse direction.
+* `ZenoFront.FeasibleAnywhere.exists_admissible_hub_family`: **Corollary 4.9** for the variant.
 * `ZenoFront.Cert.check_sound_anywhere_hub`: if `check` accepts a certificate (format v1), its
   points are the Pareto front of the variant too, for every table `dc` satisfying the triangles
   through a hub; with `Cert.check_sound_hub`, the two fronts are equal on every certified
@@ -348,13 +351,15 @@ end cutTri
 
 /-! ### Adding the idle planes -/
 
-/-- **Lemma 4.2 (AP)** from `q` to `p` planes, `q ≤ p ≤ t`. -/
-theorem Admissible.addPlanes_le {q : ℕ} (d c : Fin n → ℕ) {X : Groups n q} (hX : Admissible X)
+/-- **Lemma 4.2 (AP)** from `q` to `p` planes, `q ≤ p ≤ t`: the landings of the new grouping are
+a sub-multiset of the old ones, so it costs no more for every cost function. -/
+theorem Admissible.addPlanes_le {q : ℕ} (d : Fin n → ℕ) {X : Groups n q} (hX : Admissible X)
     (hqp : q ≤ p) (hpt : p ≤ t) (hsize : size X = 2 * t - q) :
-    ∃ Y : Groups n p, Admissible Y ∧ size Y = 2 * t - p ∧ totalCost c Y ≤ totalCost c X ∧
+    ∃ Y : Groups n p, Admissible Y ∧ size Y = 2 * t - p ∧ landings Y ≤ landings X ∧
+      (∀ c : Fin n → ℕ, totalCost c Y ≤ totalCost c X) ∧
       ∀ T, (∀ k, load d (X k) ≤ T) → ∀ k, load d (Y k) ≤ T := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hqp
-  exact hX.addPlanes d c m hsize hpt
+  exact hX.addPlanes d m hsize hpt
 
 /-! ### Theorem 4.5 -/
 
@@ -379,12 +384,14 @@ open Classical in
 /-- **Theorem 4.5 (bridge B3), converse direction.** Under (S) and the triangles through a hub,
 with `p ≤ t`, every plan whose planes may end anywhere is weakly dominated by an admissible
 partition: some admissible `X_1, …, X_p` has `Σ_k |X_k| = 2t − p`, `2 δ(X_k) ≤` the makespan
-(the last arrival) for every plane, and total cost at most the plan's cost. -/
+(the last arrival) for every plane, and landings that are a sub-multiset of the central landings
+of the plan. Hence its total cost is at most the plan's cost for every cost function, with the
+same `X`: cutting the routes and adding the idle planes (Lemma 4.2) add no landing. -/
 theorem FeasibleAnywhere.exists_admissible_hub {N : Network n} (hS : N.dbar = N.d)
-    (hL : N.ATriHub) (c : Fin n → ℕ) {P : Plan n t p} (hP : FeasibleAnywhere N P)
-    (hpt : p ≤ t) :
+    (hL : N.ATriHub) {P : Plan n t p} (hP : FeasibleAnywhere N P) (hpt : p ≤ t) :
     ∃ X : Groups n p, Admissible X ∧ size X = 2 * t - p ∧
-      (∀ k, 2 * load N.d (X k) ≤ planMakespan P) ∧ totalCost c X ≤ planCost c P := by
+      (∀ k, 2 * load N.d (X k) ≤ planMakespan P) ∧ landings X ≤ planLandings P ∧
+      ∀ c : Fin n → ℕ, totalCost c X ≤ planCost c P := by
   have hmemP : ∀ ℓ ∈ allLegs P, ∃ k, ℓ ∈ P k := fun ℓ h => by
     obtain ⟨k, -, hk⟩ := List.mem_flatMap.mp h
     exact ⟨k, hk⟩
@@ -442,12 +449,12 @@ theorem FeasibleAnywhere.exists_admissible_hub {N : Network n} (hS : N.dbar = N.
       obtain ⟨k, hk⟩ := hkept π ℓ hℓ
       exact ⟨hmem'' k ℓ hk, (hchm π ℓ hℓ).2⟩⟩
   have hqp : Q.card ≤ p := by simpa using Q.card_le_univ
-  obtain ⟨X, hX, hXsize, hXload, hXcost⟩ :=
-    exists_admissible_of_chains hS hL c hplanes hch'' (hqp.trans hpt)
+  obtain ⟨X, hX, hXsize, hXload, -, hXcost⟩ :=
+    exists_admissible_of_chains hS hL hplanes hch'' (hqp.trans hpt)
   have hXload' : ∀ i, 2 * load N.d (X i) ≤ planMakespan P := fun i =>
     (hXload i).trans (((hplanes i).durSum_le_planMakespan).trans
       (Finset.sup_le fun i _ => hend' _))
-  have hcost : planCost c P'' ≤ planCost c P := by
+  have hcost : ∀ c : Fin n → ℕ, planCost c P'' ≤ planCost c P := fun c => by
     calc planCost c P'' = ∑ k : Q, landCostSum c (P' k) :=
           e.sum_comp fun k : Q => landCostSum c (P' k)
       _ = ∑ k ∈ Q, landCostSum c (P' k) := Finset.sum_coe_sort Q fun k => landCostSum c (P' k)
@@ -456,24 +463,52 @@ theorem FeasibleAnywhere.exists_admissible_hub {N : Network n} (hS : N.dbar = N.
       _ ≤ ∑ k, landCostSum c (P k) := Finset.sum_le_sum_of_subset (subset_univ Q)
       _ = planCost c P := rfl
   -- Lemma 4.2 (AP), once per idle plane.
-  obtain ⟨Y, hY, hYsize, hYcost, hYload⟩ := hX.addPlanes_le N.d c hqp hpt hXsize
-  refine ⟨Y, hY, hYsize, fun k => ?_, hYcost.trans (hXcost.trans hcost)⟩
-  have := hYload (planMakespan P / 2) (fun i => by have := hXload' i; omega) k
-  omega
+  obtain ⟨Y, hY, hYsize, -, hYcost, hYload⟩ := hX.addPlanes_le N.d hqp hpt hXsize
+  have hYP : ∀ c : Fin n → ℕ, totalCost c Y ≤ planCost c P := fun c =>
+    (hYcost c).trans ((hXcost c).trans (hcost c))
+  refine ⟨Y, hY, hYsize, fun k => ?_, ?_, hYP⟩
+  · have := hYload (planMakespan P / 2) (fun i => by have := hXload' i; omega) k
+    omega
+  · -- A grouping that costs at most the plan for every cost function lands among its landings.
+    refine le_planLandings_iff_forall_cost_le.mpr fun c => ?_
+    rw [← totalCost_eq_cost_landings]
+    exact hYP c
 
 /-- **Theorem 4.5, converse direction, under (A1).** -/
 theorem FeasibleAnywhere.exists_admissible {N : Network n} (hS : N.dbar = N.d) (hA1 : N.A1)
-    (c : Fin n → ℕ) {P : Plan n t p} (hP : FeasibleAnywhere N P) (hpt : p ≤ t) :
+    {P : Plan n t p} (hP : FeasibleAnywhere N P) (hpt : p ≤ t) :
     ∃ X : Groups n p, Admissible X ∧ size X = 2 * t - p ∧
-      (∀ k, 2 * load N.d (X k) ≤ planMakespan P) ∧ totalCost c X ≤ planCost c P :=
-  hP.exists_admissible_hub hS hA1.hub c hpt
+      (∀ k, 2 * load N.d (X k) ≤ planMakespan P) ∧ landings X ≤ planLandings P ∧
+      ∀ c : Fin n → ℕ, totalCost c X ≤ planCost c P :=
+  hP.exists_admissible_hub hS hA1.hub hpt
 
 /-- **Theorem 4.5, converse direction, under (AΔ).** -/
 theorem FeasibleAnywhere.exists_admissible_ATri {N : Network n} (hS : N.dbar = N.d)
-    (hA : N.ATri) (c : Fin n → ℕ) {P : Plan n t p} (hP : FeasibleAnywhere N P) (hpt : p ≤ t) :
+    (hA : N.ATri) {P : Plan n t p} (hP : FeasibleAnywhere N P) (hpt : p ≤ t) :
     ∃ X : Groups n p, Admissible X ∧ size X = 2 * t - p ∧
-      (∀ k, 2 * load N.d (X k) ≤ planMakespan P) ∧ totalCost c X ≤ planCost c P :=
-  hP.exists_admissible_hub hS hA.hub c hpt
+      (∀ k, 2 * load N.d (X k) ≤ planMakespan P) ∧ landings X ≤ planLandings P ∧
+      ∀ c : Fin n → ℕ, totalCost c X ≤ planCost c P :=
+  hP.exists_admissible_hub hS hA.hub hpt
+
+/-- **Corollary 4.9 (family of objectives), for planes ending anywhere.** Under (S) and the
+triangles through a hub, with `p ≤ t`, every plan whose planes may end anywhere gives ONE
+admissible `X_1, …, X_p` with `Σ_k |X_k| = 2t − p` and `2 δ(X_k) ≤` the makespan for every plane
+such that, at once: `c(X) ≤ c(P)` for every cost function `c`; `X` uses every city at most as
+often as the plan lands there; and every city of `X` is a city the plan lands in, so the largest
+weight of a city of `X` is at most the largest weight of a city the plan lands in, for every
+weight `w`. All follow from `landings X ≤ planLandings P`
+(`FeasibleAnywhere.exists_admissible_hub`). -/
+theorem FeasibleAnywhere.exists_admissible_hub_family {N : Network n} (hS : N.dbar = N.d)
+    (hL : N.ATriHub) {P : Plan n t p} (hP : FeasibleAnywhere N P) (hpt : p ≤ t) :
+    ∃ X : Groups n p, Admissible X ∧ size X = 2 * t - p ∧
+      (∀ k, 2 * load N.d (X k) ≤ planMakespan P) ∧
+      (∀ c : Fin n → ℕ, totalCost c X ≤ planCost c P) ∧
+      (∀ i : Fin n, (landings X).count i ≤ (planLandings P).count i) ∧
+      (∀ i ∈ landings X, i ∈ planLandings P) ∧
+      ∀ w : Fin n → ℕ, ((landings X).map w).sup ≤ ((planLandings P).map w).sup := by
+  obtain ⟨X, hX, hsize, hload, hsub, hcost⟩ := hP.exists_admissible_hub hS hL hpt
+  exact ⟨X, hX, hsize, hload, hcost, count_le_of_le_planLandings hsub,
+    fun _ hi => mem_planLandings_of_le hsub hi, sup_le_of_le_planLandings hsub⟩
 
 /-! ### Fronts -/
 
@@ -572,8 +607,8 @@ theorem check_sound_anywhere_hub (h : C.check = true) (dc : Fin C.n → Fin C.n 
   refine ⟨fun x hx => achievable_subset_achievableAnywhere _ _ _ _ (hF.achieved x hx),
     fun y hy => ?_, hF.antichain⟩
   obtain ⟨P, hP, rfl⟩ := hy
-  obtain ⟨X, hX, hsize, hload, hcost⟩ := hP.exists_admissible_hub hS hL C.c hpt
-  exact C.exists_le_of_admissible h hX hsize hload hcost
+  obtain ⟨X, hX, hsize, hload, -, hcost⟩ := hP.exists_admissible_hub hS hL hpt
+  exact C.exists_le_of_admissible h hX hsize hload (hcost C.c)
 
 /-- **Soundness for planes ending anywhere, under (A1).** -/
 theorem check_sound_anywhere (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)

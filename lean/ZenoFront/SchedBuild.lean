@@ -21,13 +21,16 @@ are its drop-offs, its linked `B̄` visits its pick-ups, and crossings are taken
 `Ā` visits. The matching sends each pick-up to the drop-off it is linked to.
 
 * `toSched_valid`: the configuration is valid.
-* `toSched_cost_le`: its cost is at most the landing cost of the legs.
+* `toSched_cost_le`: its cost is at most the landing cost of the legs, for every cost function.
+* `toSched_landings_le`: so its landings are a sub-multiset of the central landings of the legs
+  (`le_iff_forall_cost_le`): distinct visits have distinct entry legs.
 * `toSched_tmpl_le` (**Step 5**): its closed form (Lemma 5.5) is at most any bound `M` on the
   arrival times. A plane flies its earlier drop-offs before the linked one, so
   `Pre_u(j) + d_x ≤ a(B)`; after `e(B̄)` it flies to `C_G` and its later pick-ups by `M`, so
   `e(B̄) + d̄_x + Suf_v(l) ≤ M`; and `a(B) ≤ e(B̄)`. Role loads are at most the flight times.
 * `exists_sched_of` (**Steps 3–6**): with the hand-offs ordered as Step 2 leaves them, the links
-  of `exists_links` and the shrinking of Step 6 give a valid configuration with `2t − p` landings.
+  of `exists_links` and the shrinking of Step 6 give a valid configuration with `2t − p` landings,
+  taken among the central landings of the legs. It does not depend on the cost function.
 -/
 
 @[expose] public section
@@ -37,6 +40,13 @@ namespace ZenoFront
 open Finset
 
 variable {n t p : ℕ} {K : Type}
+
+/-- A scheduled configuration whose landings are a sub-multiset of the central landings of a plan
+(on any number of planes) costs at most the plan, for every cost function. -/
+theorem Sched.cost_le_planCost_of_landings_le {q : ℕ} {S : Sched n p} {P : Plan n t q}
+    (h : S.landings ≤ planLandings P) (c : Fin n → ℕ) : S.cost c ≤ planCost c P := by
+  rw [S.cost_eq_cost_landings]
+  exact cost_le_planCost_of_le_planLandings h c
 
 /-- The central city of a location, `x₀` at a hub. -/
 def Loc.cityOr (x₀ : Fin n) : Loc n → Fin n
@@ -501,7 +511,8 @@ theorem allK_landCost (c : Fin n → ℕ) :
   exact map_sum (Multiset.sumAddMonoidHom.comp (Multiset.mapAddMonoidHom
     fun ℓ : KLeg n t K => landCost c ℓ.leg)) (fun k => (legsOf (R k) : Multiset _)) univ
 
-/-- **The cost** of the configuration is at most the landing cost of the legs. -/
+/-- **The cost** of the configuration is at most the landing cost of the legs, for every cost
+function `c`: the configuration does not depend on `c`. -/
 theorem toSched_cost_le {Cr : Fin p → Multiset (Fin n)} (hCr : ∀ k, Cr k ≤ crossCities x₀ R k)
     (c : Fin n → ℕ) :
     (toSched Λ x₀ Cr).cost c ≤ ((allK R).map fun ℓ => landCost c ℓ.leg).sum := by
@@ -517,6 +528,17 @@ theorem toSched_cost_le {Cr : Fin p → Multiset (Fin n)} (hCr : ∀ k, Cr k ≤
   simp only [Function.comp_def, dropNodes, pickNodes]
   simp only [crossNodes] at h₁
   omega
+
+/-- **The landings** of the configuration are a sub-multiset of the central landings of the
+legs: its drop-offs, pick-ups and crossings are distinct visits, each entered by its own leg,
+which lands in the visit's city. In Lean this is `toSched_cost_le` for every cost function
+(`le_iff_forall_cost_le`). -/
+theorem toSched_landings_le {Cr : Fin p → Multiset (Fin n)}
+    (hCr : ∀ k, Cr k ≤ crossCities x₀ R k) :
+    (toSched Λ x₀ Cr).landings ≤ kLandings (allK R) :=
+  le_iff_forall_cost_le.mpr fun c => by
+    rw [← Sched.cost_eq_cost_landings, cost_kLandings]
+    exact toSched_cost_le hloc x₀ hty hCr c
 
 /-- **Step 5: the closed form** of the configuration (Lemma 5.5) is at most any bound `M` on the
 arrival times: role loads are at most the flight times, and each link's term is at most
@@ -654,17 +676,19 @@ theorem card_crossNodes (hpar : ∀ k, (R k).countP Visit.isA = (R k).countP Vis
 
 /-- **Steps 3–6 of Theorem 5.3**, on any visits of the planes with what the steps need
 (`PlanesOK`). Take visits in which every passenger's hand-off is ordered in time (as Step 2 leaves
-them), and `p ≤ t`. Then some valid scheduled configuration has `2t − p` landings, cost at most
-the landing cost of the legs, and closed form at most `M`. -/
+them), and `p ≤ t`. Then some valid scheduled configuration has `2t − p` landings, which are a
+sub-multiset of the central landings of the legs, and closed form at most `M`. Hence its cost
+is at most the landing cost of the legs for every cost function, with the same configuration. -/
 theorem exists_sched_of {M : ℕ} (hP : PlanesOK N M R) {ℓα ℓβ : Fin t → KLeg n t K}
     (hpax : PaxEnds ℓα ℓβ)
     (hord : ∀ π, ∃ (u : Fin p) (i : Fin (R u).length) (v : Fin p) (j : Fin (R v).length),
       (R u)[i].1 = ℓα π ∧ (R v)[j].2 = ℓβ π ∧
       ((⟨u, i⟩ : (k : Fin p) × Fin (R k).length) ≠ ⟨v, j⟩ →
         (R u)[i].2.leg.dep ≤ (R v)[j].1.leg.arr))
-    (hpt : p ≤ t) (x₀ : Fin n) (c : Fin n → ℕ) :
-    ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧
-      S.cost c ≤ ((allK R).map fun ℓ => landCost c ℓ.leg).sum ∧ S.tmpl N.d N.dbar ≤ M := by
+    (hpt : p ≤ t) (x₀ : Fin n) :
+    ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧ S.landings ≤ kLandings (allK R) ∧
+      (∀ c : Fin n → ℕ, S.cost c ≤ ((allK R).map fun ℓ => landCost c ℓ.leg).sum) ∧
+      S.tmpl N.d N.dbar ≤ M := by
   classical
   have hR := hP.loc
   choose u i v j hi hj hle using hord
@@ -773,7 +797,8 @@ theorem exists_sched_of {M : ℕ} (hP : PlanesOK N M R) {ℓα ℓβ : Fin t →
   obtain ⟨Λ, hΛ, Cr, hCr, hodd, hsize⟩ := hshrink
   obtain ⟨hok, hty, htime⟩ := hLinks Λ hΛ
   exact ⟨toSched Λ x₀ Cr, toSched_valid Λ x₀ hok hodd, (toSched_size Λ x₀ hok).trans hsize,
-    toSched_cost_le hR x₀ hty hCr c, toSched_tmpl_le hR x₀ hty hCr hok htime hP⟩
+    toSched_landings_le hR x₀ hty hCr, toSched_cost_le hR x₀ hty hCr,
+    toSched_tmpl_le hR x₀ hty hCr hok htime hP⟩
 
 end Steps
 

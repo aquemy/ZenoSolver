@@ -105,6 +105,45 @@ theorem cost_mono (c : Fin n → ℕ) {Y Z : Multiset (Fin n)} (h : Y ≤ Z) :
   obtain ⟨W, rfl⟩ := Multiset.le_iff_exists_add.mp h
   simp
 
+/-! ### Sub-multisets and families of objectives
+
+`Y ≤ Z` says that `Y` uses every city at most as often as `Z` does. This holds exactly when `Y`
+costs at most `Z` for every cost function (`le_iff_forall_cost_le`), and it bounds every objective
+of the max type (`sup_map_le_of_le`). The converses of the note export it for the landings of the
+object they build (Theorems 4.4 and 5.3), so one object serves all these objectives
+(Corollaries 4.9 and 5.11). -/
+
+/-- The number of copies of a city is the cost for the indicator of that city. -/
+theorem count_eq_cost (i : Fin n) (Y : Multiset (Fin n)) :
+    Y.count i = cost (fun j => if j = i then 1 else 0) Y := by
+  induction Y using Multiset.induction_on with
+  | empty => simp
+  | cons a Y ih =>
+    rw [Multiset.count_cons, cost_cons, ih, add_comm]
+    simp only [eq_comm]
+
+/-- **Sub-multisets and additive costs.** `Y` uses every city at most as often as `Z` iff `Y`
+costs at most `Z` for every cost function: for the indicator of a city, the cost is the number
+of copies of the city. -/
+theorem le_iff_forall_cost_le {Y Z : Multiset (Fin n)} :
+    Y ≤ Z ↔ ∀ c : Fin n → ℕ, cost c Y ≤ cost c Z :=
+  ⟨fun h c => cost_mono c h, fun h => Multiset.le_iff_count.mpr fun i => by
+    rw [count_eq_cost, count_eq_cost]
+    exact h _⟩
+
+/-- Two multisets of landings with the same cost for every cost function are equal. -/
+theorem eq_of_forall_cost_eq {Y Z : Multiset (Fin n)}
+    (h : ∀ c : Fin n → ℕ, cost c Y = cost c Z) : Y = Z :=
+  le_antisymm (le_iff_forall_cost_le.mpr fun c => (h c).le)
+    (le_iff_forall_cost_le.mpr fun c => (h c).ge)
+
+/-- **Sub-multisets and max-type objectives.** If `Y` uses every city at most as often as `Z`,
+every city of `Y` is a city of `Z`, so the supremum over `Y` of any weight of the cities is at
+most the supremum over `Z`. -/
+theorem sup_map_le_of_le {β : Type*} [SemilatticeSup β] [OrderBot β] (w : Fin n → β)
+    {Y Z : Multiset (Fin n)} (h : Y ≤ Z) : (Y.map w).sup ≤ (Z.map w).sup :=
+  Multiset.sup_mono (Multiset.map_subset_map (Multiset.subset_of_le h))
+
 /-- All landings of a grouping, `X = X_1 + ⋯ + X_p`. -/
 def landings (X : Groups n p) : Multiset (Fin n) := ∑ k, X k
 
@@ -127,6 +166,17 @@ theorem totalCost_eq_cost_landings (c : Fin n → ℕ) (X : Groups n p) :
   induction (Finset.univ : Finset (Fin p)) using Finset.induction_on with
   | empty => simp
   | insert a s ha ih => simp [Finset.sum_insert ha, ih]
+
+/-- A grouping whose landings are a sub-multiset of the landings of another grouping, on any
+number of planes, costs no more for every cost function, and conversely. -/
+theorem landings_le_iff_forall_totalCost_le {q : ℕ} {X : Groups n p} {Y : Groups n q} :
+    landings X ≤ landings Y ↔ ∀ c : Fin n → ℕ, totalCost c X ≤ totalCost c Y := by
+  simp only [totalCost_eq_cost_landings]
+  exact le_iff_forall_cost_le
+
+theorem totalCost_le_of_landings_le {q : ℕ} {X : Groups n p} {Y : Groups n q}
+    (h : landings X ≤ landings Y) (c : Fin n → ℕ) : totalCost c X ≤ totalCost c Y :=
+  landings_le_iff_forall_totalCost_le.mp h c
 
 theorem maxLoad_le_iff (d : Fin n → ℕ) (X : Groups n p) (T : ℕ) :
     maxLoad d X ≤ T ↔ ∀ k, load d (X k) ≤ T := by

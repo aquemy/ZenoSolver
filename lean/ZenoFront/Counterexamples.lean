@@ -891,7 +891,8 @@ most the plan's and closed form at most its makespan. -/
 theorem cost_ge_of_makespan_le (dc : Fin 2 → Fin 2 → ℕ) (hA : (⟨d, db, dc⟩ : Network 2).A1NS)
     {P : Plan 2 7 4} (hP : Feasible ⟨d, db, dc⟩ P) (hM : planMakespan P ≤ 73) :
     18 ≤ planCost c P := by
-  obtain ⟨S, hS, hsize, hcost, htmpl⟩ := schedulableDomination_all c (by decide) hA hP
+  obtain ⟨S, hS, hsize, -, hcost', htmpl⟩ := schedulableDomination_all (by decide) hA hP
+  have hcost := hcost' c
   by_contra hlt
   have := tmpl_gt_of_cost_lt S hS hsize (by omega)
   change S.tmpl d db ≤ planMakespan P at htmpl

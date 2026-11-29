@@ -926,6 +926,14 @@ theorem Admissible.exists_plan {N : Network n} (hS : N.dbar = N.d) {p : ℕ} (hp
         (maxLoad_le_iff _ _ _).mpr fun k => by have := hk k; omega
       omega
 
+/-- **Theorem 4.1, the landings of the plan.** A plan whose planes land exactly at the groups of
+`X`, up to relabelling the planes (as the plan of `Admissible.exists_plan` does), has the
+landings of `X` as its central landings. -/
+theorem planLandings_eq_landings_of_map_eq {p : ℕ} {P : Plan n t p} {X : Groups n p}
+    (h : univ.val.map (fun k => routeLandings (P k)) = univ.val.map X) :
+    planLandings P = landings X := by
+  rw [planLandings, landings, Finset.sum_eq_multiset_sum, Finset.sum_eq_multiset_sum, h]
+
 /-! ### Fronts -/
 
 /-- **Theorem 4.5, plan form.** Under (S) and the triangles through a hub, with `p ≤ t`, every
@@ -936,9 +944,9 @@ theorem FeasibleAnywhere.exists_feasible_le_hub {N : Network n} (hS : N.dbar = N
     (hpt : p ≤ t) :
     ∃ P' : Plan n t p, Feasible N P' ∧ planCost c P' ≤ planCost c P ∧
       planMakespan P' ≤ planMakespan P := by
-  obtain ⟨X, hX, hsize, hload, hcost⟩ := hP.exists_admissible_hub hS hL c hpt
+  obtain ⟨X, hX, hsize, hload, -, hcost⟩ := hP.exists_admissible_hub hS hL hpt
   obtain ⟨P', hP', -, hc, hm⟩ := hX.exists_plan hS hpt c hsize
-  refine ⟨P', hP', hc.le.trans hcost, hm.le.trans ?_⟩
+  refine ⟨P', hP', hc.le.trans (hcost c), hm.le.trans ?_⟩
   have : maxLoad N.d X ≤ planMakespan P / 2 :=
     (maxLoad_le_iff _ _ _).mpr fun k => by have := hload k; omega
   omega
@@ -1020,8 +1028,8 @@ theorem minimal_achievable_iff_admissiblePoints_hub {N : Network n} (hS : N.dbar
   refine minimal_iff_of_dominated (fun y hy => ?_)
     (fun y hy => ⟨y, admissiblePoints_subset_achievable hS c hpt hy, le_rfl⟩) x
   obtain ⟨P, hP, rfl⟩ := hy
-  obtain ⟨X, hX, hsize, hload, hcost⟩ := hP.exists_admissible_hub hS hL c hpt
-  exact admissiblePoint_le hX hsize (fun k => (hload k).1.trans (hload k).2) hcost
+  obtain ⟨X, hX, hsize, hload, -, hcost⟩ := hP.exists_admissible_hub hS hL hpt
+  exact admissiblePoint_le hX hsize (fun k => (hload k).1.trans (hload k).2) (hcost c)
 
 /-- **Theorem 4.5, partition form, under (A1).** -/
 theorem minimal_achievable_iff_admissiblePoints {N : Network n} (hS : N.dbar = N.d)
