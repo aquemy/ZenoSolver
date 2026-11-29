@@ -9,7 +9,7 @@ their template makespan; (A1-NS) holds there vacuously).
 
 Why this family. With a crossed pair the statement is false: on d = (1, 3), dbar = (3, 1) with a
 central flight of 2, a plane flying C_I -> 2 -> 1 -> C_G brings the makespan from 10 to 8
-(Proposition 6.7). The 2023 paper names crossed pairs as the only case in which its pairing step
+(Example 5.10). The 2023 paper names crossed pairs as the only case in which its pairing step
 fails. Two special cases of the conjecture are proved: symmetric durations, and central flights at
 least as long as a hub detour.
 
@@ -22,7 +22,7 @@ drop of R0, including the level below its first feasible one. A counterexample i
 with R < R0; its plan is re-simulated by flowplan's simulator, which shares no code with the model.
 
 Controls. The same test runs on a crossed family (d increasing, dbar decreasing, shortest central
-flights), where differences must appear, and on two fixed instances, the line of Proposition 6.7
+flights), where differences must appear, and on two fixed instances, the line of Example 5.10
 and a Euclidean map, which must both be flagged. Without them a pass would only show that the test
 sees nothing.
 
@@ -54,7 +54,7 @@ CROSSED = int(os.environ.get("ZS_E11_CROSSED", 2000))
 DMAX, CMAX, TIME_LIMIT = 12, 9, 120
 INFEASIBLE = 10**9
 
-LINE = {"family": "control", "name": "line (Proposition 6.7)", "d": [1, 3], "db": [3, 1], "c": [6, 1],
+LINE = {"family": "control", "name": "line (Example 5.10)", "d": [1, 3], "db": [3, 1], "c": [6, 1],
         "D": [[0, 2], [2, 0]], "t": 3, "p": 2, "tight": True}
 MAP = {"family": "control", "name": "map, cities at (5, 12) and (35, 12), hubs 40 apart", "d": [13, 37],
        "db": [37, 13], "c": [1, 1], "D": [[0, 30], [30, 0]], "t": 3, "p": 2, "tight": False}
