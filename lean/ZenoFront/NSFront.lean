@@ -20,13 +20,18 @@ and pick-ups and a link matching. The two halves:
 * every feasible plan is weakly dominated by such a point (Theorem 5.3,
   `schedulableDomination_all`).
 
-No event order and no hypothesis on zero durations is needed. Forgetting orders and matchings,
+No event order and no hypothesis on zero durations is needed. The corollaries use (A1-NS) only
+through the conclusion of Theorem 5.3, `SchedDominated`: each is stated once under it
+(`SchedDominated.minimal_achievable_iff_schedPoints` and the like) and instantiated with
+(A1-NS) here and with the hub triangles (T) and alignment in AlignedDomination.lean. Forgetting
+orders and matchings,
 the front is also `Min 𝒦` for the note's `𝒦`, the points `(c(cfg), m(cfg))` of the role
 configurations, `m(cfg)` their least makespan: every role configuration has an order and a
 matching (`RoleConfig.exists_sched`), so `m(cfg)` is attained.
 
 ## Main results
 
+* `SchedDominated`, `schedDominated_of_A1NS`: the conclusion of Theorem 5.3 as a hypothesis.
 * `schedPoints`: the points `(c(S), M_tmpl(S))`.
 * `minimal_achievable_iff_schedPoints` (**Corollary 5.6**): the minimal achievable points are
   the minimal points of `schedPoints`.
@@ -81,13 +86,53 @@ theorem schedPoints_subset_achievable (N : Network n) (c : Fin n → ℕ) :
   obtain ⟨hP, -, hc, hm⟩ := S.tmplPlan_spec (t := t) (N := N) hv hsize
   exact ⟨_, hP, by rw [hc c, hm]⟩
 
+/-- **Schedulable domination**, the conclusion of Theorem 5.3, as a property of a network and of
+the numbers of passengers and planes: every feasible plan gives a valid scheduled configuration
+with `2t − p` landings, taken among the central landings of the plan (so of cost at most the
+plan's for every cost function), and closed form at most its makespan. Theorem 5.3 proves it
+under (A1-NS) (`schedDominated_of_A1NS`), and its aligned form under the hub triangles (T) for
+an aligned instance (`schedDominated_of_aligned`, AlignedDomination.lean). Corollaries 5.4, 5.6
+and 5.11 use (A1-NS) only through it, so they are stated once, under `SchedDominated`. -/
+def SchedDominated (N : Network n) (t p : ℕ) : Prop :=
+  ∀ ⦃P : Plan n t p⦄, Feasible N P → ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧
+    S.landings ≤ planLandings P ∧ (∀ c : Fin n → ℕ, S.cost c ≤ planCost c P) ∧
+    S.tmpl N.d N.dbar ≤ planMakespan P
+
+/-- Theorem 5.3: schedulable domination holds under (A1-NS), with `p ≤ t`. -/
+theorem schedDominated_of_A1NS {N : Network n} (hA : N.A1NS) (hpt : p ≤ t) :
+    SchedDominated N t p :=
+  fun _ hP => schedulableDomination_all hpt hA hP
+
+/-- Under schedulable domination, every feasible plan is weakly dominated by a point of
+`schedPoints`. -/
+theorem SchedDominated.achievable_dominated {N : Network n} (hD : SchedDominated N t p)
+    (c : Fin n → ℕ) : ∀ y ∈ achievable N c t p, ∃ x ∈ schedPoints N c t p, x ≤ y := by
+  rintro y ⟨P, hP, rfl⟩
+  obtain ⟨S, hv, hsize, -, hcost, htmpl⟩ := hD hP
+  exact ⟨_, ⟨S, hv, hsize, rfl⟩, Prod.le_def.mpr ⟨hcost c, htmpl⟩⟩
+
+/-- **Corollary 5.6 under schedulable domination.** The minimal (cost, makespan) points of the
+feasible plans are the minimal points `(c(S), M_tmpl(S))` of the valid scheduled configurations
+with `2t − p` landings. -/
+theorem SchedDominated.minimal_achievable_iff_schedPoints {N : Network n}
+    (hD : SchedDominated N t p) (c : Fin n → ℕ) (x : ℕ × ℕ) :
+    Minimal (· ∈ achievable N c t p) x ↔ Minimal (· ∈ schedPoints N c t p) x :=
+  (minimal_iff_of_subset_of_dominated (schedPoints_subset_achievable N c)
+    (hD.achievable_dominated c) x).symm
+
+/-- **Corollary 5.6 under schedulable domination, Pareto-front form.** A list of points is the
+Pareto front of the feasible plans iff it is the Pareto front of `schedPoints`. -/
+theorem SchedDominated.isParetoFront_achievable_iff_schedPoints {N : Network n}
+    (hD : SchedDominated N t p) (c : Fin n → ℕ) (F : List (ℕ × ℕ)) :
+    IsParetoFront (achievable N c t p) F ↔ IsParetoFront (schedPoints N c t p) F :=
+  (isParetoFront_iff_of_subset_of_dominated (schedPoints_subset_achievable N c)
+    (hD.achievable_dominated c) F).symm
+
 /-- Under (A1-NS), with `p ≤ t`, every feasible plan is weakly dominated by a point of
 `schedPoints` (Theorem 5.3). -/
 theorem achievable_dominated_schedPoints {N : Network n} (hA : N.A1NS) (c : Fin n → ℕ)
-    (hpt : p ≤ t) : ∀ y ∈ achievable N c t p, ∃ x ∈ schedPoints N c t p, x ≤ y := by
-  rintro y ⟨P, hP, rfl⟩
-  obtain ⟨S, hv, hsize, -, hcost, htmpl⟩ := schedulableDomination_all hpt hA hP
-  exact ⟨_, ⟨S, hv, hsize, rfl⟩, Prod.le_def.mpr ⟨hcost c, htmpl⟩⟩
+    (hpt : p ≤ t) : ∀ y ∈ achievable N c t p, ∃ x ∈ schedPoints N c t p, x ≤ y :=
+  (schedDominated_of_A1NS hA hpt).achievable_dominated c
 
 /-- **Corollary 5.6 (non-symmetric front), for all plans.** Under (A1-NS), with `p ≤ t`, the
 minimal (cost, makespan) points of the feasible plans are the minimal points
@@ -95,16 +140,14 @@ minimal (cost, makespan) points of the feasible plans are the minimal points
 theorem minimal_achievable_iff_schedPoints {N : Network n} (hA : N.A1NS) (c : Fin n → ℕ)
     (hpt : p ≤ t) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c t p) x ↔ Minimal (· ∈ schedPoints N c t p) x :=
-  (minimal_iff_of_subset_of_dominated (schedPoints_subset_achievable N c)
-    (achievable_dominated_schedPoints hA c hpt) x).symm
+  (schedDominated_of_A1NS hA hpt).minimal_achievable_iff_schedPoints c x
 
 /-- **Corollary 5.6, Pareto-front form.** Under (A1-NS), with `p ≤ t`, a list of points is the
 Pareto front of the feasible plans iff it is the Pareto front of `schedPoints`. -/
 theorem isParetoFront_achievable_iff_schedPoints {N : Network n} (hA : N.A1NS)
     (c : Fin n → ℕ) (hpt : p ≤ t) (F : List (ℕ × ℕ)) :
     IsParetoFront (achievable N c t p) F ↔ IsParetoFront (schedPoints N c t p) F :=
-  (isParetoFront_iff_of_subset_of_dominated (schedPoints_subset_achievable N c)
-    (achievable_dominated_schedPoints hA c hpt) F).symm
+  (schedDominated_of_A1NS hA hpt).isParetoFront_achievable_iff_schedPoints c F
 
 namespace Sched
 
@@ -274,6 +317,14 @@ theorem minimal_schedPoints_iff_configPoints (N : Network n) (c : Fin n → ℕ)
     exact ⟨_, ⟨S, hv, by rw [hS.size_eq, hsize], rfl⟩,
       Prod.le_def.mpr ⟨(hS.cost_eq c).le, hm.le⟩⟩
 
+/-- **Corollary 5.6 under schedulable domination, as in the note.** The front of the feasible
+plans is `Min 𝒦`, with `𝒦` the points `(c(cfg), m(cfg))` of the role configurations on the `p`
+planes with passenger count `t`. -/
+theorem SchedDominated.minimal_achievable_iff_configPoints {N : Network n}
+    (hD : SchedDominated N t p) (c : Fin n → ℕ) (x : ℕ × ℕ) :
+    Minimal (· ∈ achievable N c t p) x ↔ Minimal (· ∈ configPoints N c t p) x :=
+  (hD.minimal_achievable_iff_schedPoints c x).trans (minimal_schedPoints_iff_configPoints N c x)
+
 /-- **Corollary 5.6 (non-symmetric front), as in the note.** Under (A1-NS), with `p ≤ t`, the
 front of the feasible plans is `Min 𝒦`, with `𝒦` the points `(c(cfg), m(cfg))` of the role
 configurations on the `p` planes with passenger count `t`, `m(cfg)` the least `M_tmpl` over
@@ -281,7 +332,7 @@ their orders and link matchings. -/
 theorem minimal_achievable_iff_configPoints {N : Network n} (hA : N.A1NS) (c : Fin n → ℕ)
     (hpt : p ≤ t) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c t p) x ↔ Minimal (· ∈ configPoints N c t p) x :=
-  (minimal_achievable_iff_schedPoints hA c hpt x).trans (minimal_schedPoints_iff_configPoints N c x)
+  (schedDominated_of_A1NS hA hpt).minimal_achievable_iff_configPoints c x
 
 /-! ### Corollary 5.4 from Theorem 5.3 -/
 
@@ -289,6 +340,24 @@ theorem minimal_achievable_iff_configPoints {N : Network n} (hA : N.A1NS) (c : F
 theorem Sched.load_le_tmpl (S : Sched n p) (d db : Fin n → ℕ) (k : Fin p) :
     S.load d db k ≤ S.tmpl d db :=
   (Finset.le_sup (f := fun k => S.load d db k) (Finset.mem_univ k)).trans (le_max_left _ _)
+
+/-- **Corollary 5.4 under schedulable domination.** Every feasible plan gives a role
+configuration on the `p` planes with `2t − p` landings, taken among the central landings of the
+plan (so of cost at most the plan's, for every cost function), and every role load at most the
+makespan: the role configuration of the scheduled configuration, whose role loads are at most
+its closed form. -/
+theorem SchedDominated.exists_roleConfig {N : Network n} (hD : SchedDominated N t p)
+    {P : Plan n t p} (hP : Feasible N P) :
+    ∃ cfg : RoleConfig n p, size cfg.groups = 2 * t - p ∧
+      landings cfg.groups ≤ planLandings P ∧
+      (∀ c : Fin n → ℕ, totalCost c cfg.groups ≤ planCost c P) ∧
+      ∀ k, cfg.roleLoad N k ≤ planMakespan P := by
+  obtain ⟨S, hv, hsize, hsub, hcost, htmpl⟩ := hD hP
+  have hS := Sched.schedules_toRoleConfig hv
+  refine ⟨S.toRoleConfig hv, by rw [← hS.size_eq, hsize], by rw [← hS.landings_eq]; exact hsub,
+    fun c => by rw [← hS.cost_eq c]; exact hcost c, fun k => ?_⟩
+  rw [← hS.load_eq N k]
+  exact (S.load_le_tmpl N.d N.dbar k).trans htmpl
 
 /-- **Corollary 5.4 as a corollary of Theorem 5.3.** Under (A1-NS), with `p ≤ t`, every feasible
 plan gives a role configuration on the `p` planes with `2t − p` landings, taken among the
@@ -300,15 +369,27 @@ theorem Feasible.exists_roleConfig_of_domination {N : Network n} (hA : N.A1NS)
     ∃ cfg : RoleConfig n p, size cfg.groups = 2 * t - p ∧
       landings cfg.groups ≤ planLandings P ∧
       (∀ c : Fin n → ℕ, totalCost c cfg.groups ≤ planCost c P) ∧
-      ∀ k, cfg.roleLoad N k ≤ planMakespan P := by
-  obtain ⟨S, hv, hsize, hsub, hcost, htmpl⟩ := schedulableDomination_all hpt hA hP
-  have hS := Sched.schedules_toRoleConfig hv
-  refine ⟨S.toRoleConfig hv, by rw [← hS.size_eq, hsize], by rw [← hS.landings_eq]; exact hsub,
-    fun c => by rw [← hS.cost_eq c]; exact hcost c, fun k => ?_⟩
-  rw [← hS.load_eq N k]
-  exact (S.load_le_tmpl N.d N.dbar k).trans htmpl
+      ∀ k, cfg.roleLoad N k ≤ planMakespan P :=
+  (schedDominated_of_A1NS hA hpt).exists_roleConfig hP
 
 /-! ### Theorem 5.3 with the template plan -/
+
+/-- **Theorem 5.3 with the template plan, under schedulable domination.** Every feasible plan
+is weakly dominated by a valid scheduled configuration with `2t − p` landings, whose landings
+are a sub-multiset of the central landings of the plan. Its template is a feasible plan with
+exactly the landings of the configuration, so of the same cost, and of makespan at most the
+plan's (Lemma 5.5). -/
+theorem SchedDominated.template {N : Network n} (hD : SchedDominated N t p) {P : Plan n t p}
+    (hP : Feasible N P) :
+    ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧ S.landings ≤ planLandings P ∧
+      (∀ c : Fin n → ℕ, S.cost c ≤ planCost c P) ∧
+      Feasible N (S.tmplPlan (t := t) N.d N.dbar) ∧
+      planLandings (S.tmplPlan (t := t) N.d N.dbar) = S.landings ∧
+      (∀ c : Fin n → ℕ, planCost c (S.tmplPlan (t := t) N.d N.dbar) = S.cost c) ∧
+      planMakespan (S.tmplPlan (t := t) N.d N.dbar) ≤ planMakespan P := by
+  obtain ⟨S, hv, hsize, hsub, hcost, htmpl⟩ := hD hP
+  obtain ⟨hT, hl, hc, hm⟩ := S.tmplPlan_spec (t := t) (N := N) hv hsize
+  exact ⟨S, hv, hsize, hsub, hcost, hT, hl, hc, hm ▸ htmpl⟩
 
 /-- **Theorem 5.3 (schedulable domination), as in the note.** Under (A1-NS), with `p ≤ t`, every
 feasible plan is weakly dominated by a valid scheduled configuration with `2t − p` landings
@@ -326,12 +407,30 @@ theorem schedulableDomination_template {N : Network n} (hA : N.A1NS) (hpt : p �
       Feasible N (S.tmplPlan (t := t) N.d N.dbar) ∧
       planLandings (S.tmplPlan (t := t) N.d N.dbar) = S.landings ∧
       (∀ c : Fin n → ℕ, planCost c (S.tmplPlan (t := t) N.d N.dbar) = S.cost c) ∧
-      planMakespan (S.tmplPlan (t := t) N.d N.dbar) ≤ planMakespan P := by
-  obtain ⟨S, hv, hsize, hsub, hcost, htmpl⟩ := schedulableDomination_all hpt hA hP
-  obtain ⟨hT, hl, hc, hm⟩ := S.tmplPlan_spec (t := t) (N := N) hv hsize
-  exact ⟨S, hv, hsize, hsub, hcost, hT, hl, hc, hm ▸ htmpl⟩
+      planMakespan (S.tmplPlan (t := t) N.d N.dbar) ≤ planMakespan P :=
+  (schedDominated_of_A1NS hA hpt).template hP
 
 /-! ### Corollary 5.11: one scheduled configuration for a family of objectives -/
+
+/-- **Corollary 5.11 under schedulable domination.** Every feasible plan gives ONE valid
+scheduled configuration `S` with `2t − p` landings and `M_tmpl(S)` at most the plan's makespan
+that costs at most the plan for every cost function, uses every city at most as often as the
+plan lands there, and bounds every max-type objective; its template is a feasible plan with the
+landings of `S` and makespan `M_tmpl(S)`. -/
+theorem SchedDominated.family {N : Network n} (hD : SchedDominated N t p) {P : Plan n t p}
+    (hP : Feasible N P) :
+    ∃ S : Sched n p, S.Valid ∧ S.size = 2 * t - p ∧ S.tmpl N.d N.dbar ≤ planMakespan P ∧
+      (∀ c : Fin n → ℕ, S.cost c ≤ planCost c P) ∧
+      (∀ i : Fin n, S.landings.count i ≤ (planLandings P).count i) ∧
+      (∀ i ∈ S.landings, i ∈ planLandings P) ∧
+      (∀ w : Fin n → ℕ, (S.landings.map w).sup ≤ ((planLandings P).map w).sup) ∧
+      Feasible N (S.tmplPlan (t := t) N.d N.dbar) ∧
+      planLandings (S.tmplPlan (t := t) N.d N.dbar) = S.landings ∧
+      planMakespan (S.tmplPlan (t := t) N.d N.dbar) = S.tmpl N.d N.dbar := by
+  obtain ⟨S, hv, hsize, hsub, hcost, htmpl⟩ := hD hP
+  obtain ⟨hT, hl, -, hm⟩ := S.tmplPlan_spec (t := t) (N := N) hv hsize
+  exact ⟨S, hv, hsize, htmpl, hcost, count_le_of_le_planLandings hsub,
+    fun _ hi => mem_planLandings_of_le hsub hi, sup_le_of_le_planLandings hsub, hT, hl, hm⟩
 
 /-- **Corollary 5.11 (family of objectives).** Under (A1-NS), with `p ≤ t`, every feasible plan
 gives ONE valid scheduled configuration `S` with `2t − p` landings and `M_tmpl(S)` at most the
@@ -357,10 +456,7 @@ theorem schedulableDomination_family {N : Network n} (hA : N.A1NS) (hpt : p ≤ 
       (∀ w : Fin n → ℕ, (S.landings.map w).sup ≤ ((planLandings P).map w).sup) ∧
       Feasible N (S.tmplPlan (t := t) N.d N.dbar) ∧
       planLandings (S.tmplPlan (t := t) N.d N.dbar) = S.landings ∧
-      planMakespan (S.tmplPlan (t := t) N.d N.dbar) = S.tmpl N.d N.dbar := by
-  obtain ⟨S, hv, hsize, hsub, hcost, htmpl⟩ := schedulableDomination_all hpt hA hP
-  obtain ⟨hT, hl, -, hm⟩ := S.tmplPlan_spec (t := t) (N := N) hv hsize
-  exact ⟨S, hv, hsize, htmpl, hcost, count_le_of_le_planLandings hsub,
-    fun _ hi => mem_planLandings_of_le hsub hi, sup_le_of_le_planLandings hsub, hT, hl, hm⟩
+      planMakespan (S.tmplPlan (t := t) N.d N.dbar) = S.tmpl N.d N.dbar :=
+  (schedDominated_of_A1NS hA hpt).family hP
 
 end ZenoFront
