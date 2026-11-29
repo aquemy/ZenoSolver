@@ -219,6 +219,18 @@ $$\bar d_x \le \bar d_y \quad\text{or}\quad d_y \le d_x.$$
 (T) says nothing on the triangles between three central cities, on $d_c(i, j) \le d_i + d_j$, or on the
 symmetry of $d_c$. It is used in §5 only (Theorem 5.12).
 
+**Lemma 1.9 (aligned instances and (T)).** (a) (AΔ) implies (T). (b) Under (S), (H) implies (T), and
+every instance is aligned. (c) An instance is aligned iff no pair of central cities is crossed.
+
+*Lean:* `Network.ATri.hub2`, `Network.ATriHub.hub2`, `Network.aligned_of_sym`,
+`Network.aligned_iff_no_crossed` (Aligned.lean).
+
+*Proof.* (a) The first two inequalities are (H), by Lemma 1.5. The last two are (AΔ) for $(a, x, b) =
+(C_G, i, j)$ and $(a, x, b) = (i, j, C_G)$; in both $a \ne b$ and the three flights exist. (b) Under (S)
+the last two inequalities are the first two, and for all $x, y$ one of $d_x \le d_y$ and $d_y \le d_x$
+holds. (c) "$\bar d_x \le \bar d_y$ or $d_y \le d_x$" is the negation of "$d_x < d_y$ and $\bar d_y <
+\bar d_x$". $\square$
+
 ## 2. Admissible partitions
 
 **Definition 2.1 (admissible partition).** Let $X_1, \dots, X_p$ be a partition of $X$. A *parity

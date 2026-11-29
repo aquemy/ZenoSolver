@@ -133,6 +133,15 @@ lean      = "ZenoFront.Network.ATriHub2, ZenoFront.Network.Aligned"
 paper     = "Definition 1.8, doc/theory/exact-front.md §1.6"
 created   = "2026-11-29"
 
+[claims.lem-aligned-hub]
+label     = "Lemma 1.9"
+kind      = "lemma"
+statement = "Lemma 1.9 (aligned instances and (T)): (a) (AΔ) implies (T). (b) Under (S), (H) implies (T), and every instance is aligned. (c) An instance is aligned iff no pair of central cities is crossed."
+status    = "math.machine-checked"
+lean      = "ZenoFront.Network.ATri.hub2, ZenoFront.Network.ATriHub.hub2, ZenoFront.Network.aligned_of_sym, ZenoFront.Network.aligned_iff_no_crossed"
+paper     = "Lemma 1.9, doc/theory/exact-front.md §1.6"
+created   = "2026-11-29"
+
 # ===========================================================================
 # 2. Admissible partitions
 # ===========================================================================

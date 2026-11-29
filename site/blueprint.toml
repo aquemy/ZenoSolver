@@ -76,6 +76,11 @@ lean = ["ZenoFront.Network.ATriHub2", "ZenoFront.Network.Aligned"]
 
 [[node]]
 section = "model"
+label = "Lemma 1.9"
+lean = ["ZenoFront.Network.ATri.hub2", "ZenoFront.Network.ATriHub.hub2", "ZenoFront.Network.aligned_of_sym", "ZenoFront.Network.aligned_iff_no_crossed"]
+
+[[node]]
+section = "model"
 label = "Notation"
 kind = "notation"
 lean = ["ZenoFront.Instance.s", "ZenoFront.Groups", "ZenoFront.size", "ZenoFront.load", "ZenoFront.cost", "ZenoFront.totalCost", "ZenoFront.Network.emin", "ZenoFront.oneplane", "ZenoFront.minOf"]
