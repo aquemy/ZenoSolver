@@ -40,9 +40,11 @@
 #   created       the date the note first stated the claim
 #
 # The CI gate site/check_ledger.py (Lean workflow) checks that every claim without `removed`, other
-# than an experiment, is math.machine-checked or math.disproved, that every machine-checked claim
-# names its `lean`, and that every name in `lean` and `lean_partial` of such a claim exists in Lean
-# with no axiom beyond propext, Classical.choice and Quot.sound.
+# than an experiment or an open conjecture, is math.machine-checked or math.disproved, that every
+# machine-checked claim names its `lean`, and that every name in `lean` and `lean_partial` of such a
+# claim exists in Lean with no axiom beyond propext, Classical.choice and Quot.sound. An open
+# conjecture (kind "conjecture", status math.conjectured, no `label`) is an open problem: it is not a
+# result of the note, and the note may state it only as an open question.
 #
 # Sources: the note doc/theory/exact-front.md; A. Quemy, M. Schoenauer, "True Pareto Fronts for
 # Multi-Objective AI Planning Instances", EvoCOP 2015, LNCS 9026 (hal-01109777); A. Quemy,
@@ -669,6 +671,17 @@ paper     = "arXiv:2304.14659 §2.4; refuted by Example 5.9, doc/theory/exact-fr
 created   = "2026-11-24"
 
 # ===========================================================================
+# Open conjectures: open problems, not results of the note
+# ===========================================================================
+
+[claims.conj-aligned]
+kind      = "conjecture"
+statement = "Aligned conjecture: in a non-symmetric clique instance whose flight times satisfy the triangle inequality, if no two cities are ranked in opposite order by the two hubs (no x, y with d_x < d_y and d̄_y < d̄_x), then every feasible plan is weakly dominated by a feasible plan without central flights, so the front is that of the instance without its central flights, which Corollary 5.6 describes. With a crossed pair the statement fails (Example 5.10)."
+status    = "math.conjectured"
+paper     = "open problem; revision 2 of the note stated it as an open question (§6.4, last paragraph)"
+created   = "2026-11-29"
+
+# ===========================================================================
 # Archive: results of revision 2 removed or merged in revision 3
 # ===========================================================================
 
@@ -1025,3 +1038,13 @@ code      = "experiments/E10_greedy_density/run.py"
 results   = "experiments/results/E10_greedy_density"
 paper     = "Proposition 4.8, doc/theory/exact-front.md §4; EvoCOP 2015 Alg. 1"
 created   = "2026-11-24"
+
+[claims.exp-e11-aligned-conjecture]
+kind      = "experiment"
+statement = "E11 (aligned conjecture, search for counterexamples): on 20,000 random non-symmetric clique instances within the triangle inequality whose hubs rank the cities alike (n in 2..4, p in 2..3, t ≤ 6, durations ≤ 12), 18,724 of them outside the proved cases, the least cost of a plan is the same with and without central flights at each of the 84,955 levels compared (0 counterexamples; flow model of flowplan.py, 439,256 models solved, none unresolved). The same test flags 403 of 2,000 crossed instances (20.2%, 95% Wilson [18.5%, 22.0%]) and both fixed controls. Evidence on tiny instances, not a proof."
+status    = "sci.supported"
+tests     = ["conj-aligned"]
+code      = "experiments/E11_aligned_conjecture/run.py"
+results   = "experiments/results/E11_aligned_conjecture"
+paper     = "the aligned conjecture (open problem); compare Example 5.10, doc/theory/exact-front.md §5"
+created   = "2026-11-29"

@@ -1,6 +1,6 @@
 # Seeded validation campaign
 
-Ten experiments that test the statements of `doc/theory/exact-front.md` against references written independently of the solver. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
+Eleven experiments that test the statements of `doc/theory/exact-front.md` against references written independently of the solver. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
 
 - `summary.json`: the verdict (`passed`, `criterion`, `metrics`, `sizes`, `hypothesis`, `explanation`), the claim slugs it `tests` and `refutes`, and the figures;
 - `manifest.json`: provenance (git sha, time, runtime, host, versions, sha256 of every binary used);
@@ -34,5 +34,6 @@ The programs of `doc/theory/checks` are compiled into `build/checks/bin`, and E1
 | E8 certificates | `thm-9-1` | corpus, fresh certificates, 7 kinds of mutants; `zeno check` and Lean `zeno-check` | no checker accepts a false front, a plan the simulator rejects, or a missing assumption |
 | E9 linear family (archived: revision 3 removed §10) | `thm-10-1` | closed form of Theorem 10.1 of revision 2 | zeno's front = the closed form; no certificate needs the forest bound |
 | E10 greedy density | `paper-greedy-optimal` (refuted), `claim-5` | EvoCOP 2015 Algorithm 1 reimplemented (`E10_greedy_density/greedy.cpp`), validated on the golden instances | the reimplementation fails exactly on `lpt-counterexample` and `n3t5p2-C1D4r10`; reports the share of exact fronts by n, t, p, and the linear family separately |
+| E11 aligned conjecture | `conj-aligned` | flow model of `checks/flowplan.py` (HiGHS), with and without central flights; crossed instances and two fixed counterexamples as controls | 0 aligned instances whose front central flights change; both fixed controls and some crossed instance flagged |
 
-A pass on a search (E6, and E10 on the linear family) is evidence on the sampled instances, not a proof.
+A pass on a search (E6, E11, and E10 on the linear family) is evidence on the sampled instances, not a proof.
