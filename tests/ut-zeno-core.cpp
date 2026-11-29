@@ -458,6 +458,20 @@ void testBalancedRoles(std::mt19937& rng, int trials)
             {
                 const zeno::BalancedRoles pruned(r, G, T, 2'000'000, 50'000'000, target);
                 check(pruned.complete() && pruned.value() == std::min(full.value(), target), "pruned search agrees: " + where);
+                // The fast path (switch role-dp): the same value, with and without a target.
+                const zeno::BalancedRoles fast(r, G, T, 2'000'000, 50'000'000, target, nullptr, true);
+                check(fast.complete() && fast.value() == std::min(full.value(), target), "fast pruned search agrees: " + where);
+            }
+            {
+                const zeno::BalancedRoles fast(r, G, T, 2'000'000, 50'000'000, zeno::kInfCost, nullptr, true);
+                check(fast.complete() && fast.value() == full.value(), "fast search agrees: " + where);
+                const zeno::RoleConfig fc = fast.reconstruct();
+                zeno::Cost fcost = 0;
+                for(std::size_t k = 0; k < fc.drops.size(); ++k)
+                    for(const auto* part : {&fc.drops[k], &fc.picks[k], &fc.crossings[k]})
+                        for(int x : *part)
+                            fcost += r.c[static_cast<std::size_t>(x)];
+                check(fcost == full.value(), "fast reconstruction costs the optimum: " + where);
             }
             const zeno::RoleConfig config = full.reconstruct();
             std::vector<int> balance(static_cast<std::size_t>(r.n()), 0);

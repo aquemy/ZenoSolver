@@ -16,10 +16,83 @@ namespace
 {
 std::size_t at(int v) { return static_cast<std::size_t>(v); }
 
+/// State index of BalancedRoles' fast path: open addressing with linear
+/// probing over the packed keys, which never reach the sentinel ~0 (their
+/// span is checked to stay below 2^126).
+class FlatIndex
+{
+public:
+    explicit FlatIndex(std::size_t expected) { grow(std::max<std::size_t>(16, 2 * expected)); }
+
+    /// The value stored for `key`, after storing `value` if it was absent.
+    std::pair<std::size_t, bool> tryEmplace(RoleKey key, std::size_t value)
+    {
+        if(2 * (size_ + 1) > keys_.size())
+            grow(2 * keys_.size());
+        for(std::size_t h = slot(key);; h = (h + 1) & mask_)
+        {
+            if(keys_[h] == key)
+                return {values_[h], false};
+            if(keys_[h] == kEmpty)
+            {
+                keys_[h] = key;
+                values_[h] = value;
+                ++size_;
+                return {value, true};
+            }
+        }
+    }
+
+    [[nodiscard]] const std::size_t* find(RoleKey key) const
+    {
+        for(std::size_t h = slot(key);; h = (h + 1) & mask_)
+        {
+            if(keys_[h] == key)
+                return &values_[h];
+            if(keys_[h] == kEmpty)
+                return nullptr;
+        }
+    }
+
+private:
+    static constexpr RoleKey kEmpty = ~RoleKey{0};
+
+    [[nodiscard]] std::size_t slot(RoleKey key) const noexcept
+    {
+        // SplitMix64's finaliser on the two halves.
+        std::uint64_t x = static_cast<std::uint64_t>(key) ^ (static_cast<std::uint64_t>(key >> 64) * 0x9e3779b97f4a7c15ull);
+        x ^= x >> 30;
+        x *= 0xbf58476d1ce4e5b9ull;
+        x ^= x >> 27;
+        x *= 0x94d049bb133111ebull;
+        x ^= x >> 31;
+        return static_cast<std::size_t>(x) & mask_;
+    }
+
+    void grow(std::size_t capacity)
+    {
+        std::size_t c = 16;
+        while(c < capacity)
+            c *= 2;
+        std::vector<RoleKey> oldKeys(c, kEmpty);
+        std::vector<std::size_t> oldValues(c, 0);
+        std::swap(oldKeys, keys_);
+        std::swap(oldValues, values_);
+        mask_ = c - 1;
+        size_ = 0;
+        for(std::size_t i = 0; i < oldKeys.size(); ++i)
+            if(oldKeys[i] != kEmpty)
+                tryEmplace(oldKeys[i], oldValues[i]);
+    }
+
+    std::vector<RoleKey> keys_;
+    std::vector<std::size_t> values_;
+    std::size_t mask_ = 0, size_ = 0;
+};
 } // namespace
 
 BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill, Time T, std::size_t stateLimit, std::size_t workLimit,
-                             Cost target, const std::vector<std::vector<Cost>>* remaining)
+                             Cost target, const std::vector<std::vector<Cost>>* remaining, bool fast)
     : r_(r)
     , fill_(fill)
     , T_(T)
@@ -52,6 +125,10 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
     enumerate(0, links, 0, 0);
     if(!complete_)
         return;
+    // Fast path: options by increasing cost, so the loop over them can stop
+    // at the first one that cannot beat the target.
+    if(fast)
+        std::ranges::stable_sort(options_, {}, &Option::cost);
 
     // Layers over planes: state (imbalance, landings so far), packed into one
     // 128-bit key = landings + (s + 1) * sum_i (v_i + links) * B^i with
@@ -100,6 +177,34 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
             return std::hash<std::uint64_t>{}(lo ^ (hi * 0x9e3779b97f4a7c15ull));
         }
     };
+    // Fast path: each option's nonzero cities, and an index of the options by
+    // their imbalance alone (key sum_i (delta_i + links) B^i), so the last plane,
+    // which must cancel the imbalance, is found by one lookup.
+    std::vector<std::vector<std::pair<int, int>>> support(fast ? options_.size() : 0);
+    FlatIndex byDelta(fast ? options_.size() : 0);
+    std::vector<Key> unit(at(n));
+    {
+        Key u = 1;
+        for(int i = 0; i < n; ++i)
+        {
+            unit[at(i)] = u;
+            u *= B;
+        }
+    }
+    if(fast)
+        for(std::size_t o = 0; o < options_.size(); ++o)
+        {
+            Key dk = 0;
+            for(int i = 0; i < n; ++i)
+            {
+                const int d = options_[o].delta[at(i)];
+                if(d != 0)
+                    support[o].emplace_back(i, d);
+                dk += static_cast<Key>(d + links) * unit[at(i)];
+            }
+            byDelta.tryEmplace(dk, o);
+        }
+    const Cost cmin = *std::ranges::min_element(r.c);
 
     keys_.assign(at(r.p + 1), {});
     layers_.assign(at(r.p + 1), {});
@@ -110,6 +215,7 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
     for(int k = 1; k <= r.p; ++k)
     {
         std::unordered_map<Key, std::size_t, KeyHash> index;
+        FlatIndex flat(fast ? layers_[at(k - 1)].size() : 0);
         auto& keys = keys_[at(k)];
         auto& layer = layers_[at(k)];
         const auto& prevKeys = keys_[at(k - 1)];
@@ -121,29 +227,45 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
             const Key key = prevKeys[st];
             const int j = static_cast<int>(key % static_cast<Key>(s + 1));
             Key rest = key / static_cast<Key>(s + 1);
+            int normV = 0;
             for(int i = 0; i < n; ++i)
             {
                 v[at(i)] = static_cast<int>(rest % B) - links;
+                normV += v[at(i)] < 0 ? -v[at(i)] : v[at(i)];
                 rest /= B;
             }
-            work += options_.size();
-            if(work > workLimit)
+            if(!fast)
             {
-                complete_ = false;
-                return;
+                // As before the fast path: every option counts, checked before the state.
+                work += options_.size();
+                if(work > workLimit)
+                {
+                    complete_ = false;
+                    return;
+                }
             }
-            for(std::size_t o = 0; o < options_.size(); ++o)
-            {
+            // Plane k takes option o: the new imbalance, then an odd number of crossings.
+            const auto tryOption = [&](std::size_t o) -> bool {
                 const Option& opt = options_[o];
                 int norm = 0;
-                for(int i = 0; i < n; ++i)
+                if(fast)
                 {
-                    const int x = v[at(i)] + opt.delta[at(i)];
-                    norm += x < 0 ? -x : x;
+                    norm = normV;
+                    for(const auto& [i, d] : support[o])
+                    {
+                        const int before = v[at(i)], after = before + d;
+                        norm += (after < 0 ? -after : after) - (before < 0 ? -before : before);
+                    }
                 }
+                else
+                    for(int i = 0; i < n; ++i)
+                    {
+                        const int x = v[at(i)] + opt.delta[at(i)];
+                        norm += x < 0 ? -x : x;
+                    }
                 // At most t - p links in all, and the last state must be 0.
                 if(norm > links || (planesLeft == 0 && norm != 0))
-                    continue;
+                    return true;
                 const Key moved = key + up[o] - down[o];
                 for(int cr = 1; j + opt.landings + cr + planesLeft <= s && cr <= fill.maxLandings(); cr += 2)
                 {
@@ -158,7 +280,10 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
                        (cost >= target || (remaining && addCost(cost, (*remaining)[at(planesLeft)][at(s - landings)]) >= target)))
                         continue;
                     const Key next = moved + static_cast<Key>(landings - j);
-                    const auto [it, fresh] = index.try_emplace(next, layer.size());
+                    const auto [where, fresh] = fast ? flat.tryEmplace(next, layer.size()) : [&] {
+                        const auto [it, inserted] = index.try_emplace(next, layer.size());
+                        return std::pair<std::size_t, bool>(it->second, inserted);
+                    }();
                     if(fresh)
                     {
                         keys.push_back(next);
@@ -166,12 +291,38 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
                         if(++states > stateLimit)
                         {
                             complete_ = false;
-                            return;
+                            return false;
                         }
                     }
-                    else if(cost < layer[it->second].cost)
-                        layer[it->second] = {cost, static_cast<int>(o), cr, st};
+                    else if(cost < layer[where].cost)
+                        layer[where] = {cost, static_cast<int>(o), cr, st};
                 }
+                return true;
+            };
+            if(fast && planesLeft == 0)
+            {
+                // The last plane cancels the imbalance: delta = -v.
+                Key need = 0;
+                for(int i = 0; i < n; ++i)
+                    need += static_cast<Key>(-v[at(i)] + links) * unit[at(i)];
+                ++work;
+                if(const std::size_t* o = byDelta.find(need); o && !tryOption(*o))
+                    return;
+                continue;
+            }
+            for(std::size_t o = 0; o < options_.size(); ++o)
+            {
+                // Options by increasing cost: none after this one beats the target.
+                if(fast && !isInf(target) && prev[st].cost + options_[o].cost + cmin >= target)
+                    break;
+                work += fast ? 1 : 0;
+                if(!tryOption(o))
+                    return;
+            }
+            if(fast && work > workLimit)
+            {
+                complete_ = false;
+                return;
             }
         }
     }

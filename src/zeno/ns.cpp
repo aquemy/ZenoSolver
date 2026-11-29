@@ -258,7 +258,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             const Time T = wanted[k];
             const auto remaining = remainingPlanesBound(r, roles, T);
             const auto it = target.find(T);
-            const BalancedRoles program(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining);
+            const BalancedRoles program(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining,
+                                        options.switches.roleDp);
             Balanced& b = computed[k];
             b.complete = program.complete();
             b.value = program.value();
