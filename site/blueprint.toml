@@ -164,7 +164,9 @@ intro = '''
 Under (S) and the hub triangles (H) (§4): Theorem 4.1 flies every admissible partition, Theorem 4.4
 reduces every plan to one, and together they give the front (Theorem 4.5). Example 4.6 shows a
 Pareto-optimal plan with more than $2t - p$ landings, Example 4.7 that (H) cannot be dropped, and
-Proposition 4.8 that the greedies of the 2015 and 2023 papers are not exact.
+Proposition 4.8 that the greedies of the 2015 and 2023 papers are not exact. The partition of Theorem
+4.4 lands among the central landings of the plan, so it serves a family of objectives at once
+(Corollary 4.9).
 '''
 
 [[node]]
@@ -206,6 +208,11 @@ lean = ["ZenoFront.Ex413.net", "ZenoFront.Ex413.plan", "ZenoFront.Ex413.usedGrap
 section = "symmetric"
 label = "Proposition 4.8"
 lean = ["ZenoFront.Greedy.minIdxs", "ZenoFront.Greedy.evocopLoadsAll", "ZenoFront.Greedy.evocopMakespansAll", "ZenoFront.Greedy.arxivLoadsAll", "ZenoFront.Greedy.arxivMakespansAll", "ZenoFront.Greedy.evocop_misses_lpt", "ZenoFront.Greedy.arxiv_misses_lpt", "ZenoFront.Greedy.evocop_lpt_noP3", "ZenoFront.Greedy.evocop_lpt_ppp", "ZenoFront.Greedy.p3First_front", "ZenoFront.Greedy.arxiv_misses_p3First", "ZenoFront.Greedy.evocop_reaches_p3First", "ZenoFront.Examples.lptCounterexample_front"]
+
+[[node]]
+section = "symmetric"
+label = "Corollary 4.9"
+lean = ["ZenoFront.Feasible.exists_admissible_hub_family", "ZenoFront.FeasibleAnywhere.exists_admissible_hub_family", "ZenoFront.planLandings", "ZenoFront.mem_planLandings", "ZenoFront.count_planLandings", "ZenoFront.cost_le_planCost_of_le_planLandings", "ZenoFront.le_planLandings_iff_forall_cost_le", "ZenoFront.count_le_of_le_planLandings", "ZenoFront.mem_planLandings_of_le", "ZenoFront.sup_le_of_le_planLandings", "ZenoFront.count_eq_cost", "ZenoFront.le_iff_forall_cost_le", "ZenoFront.sup_map_le_of_le"]
 
 [[section]]
 id = "nonsymmetric"

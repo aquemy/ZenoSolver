@@ -335,6 +335,16 @@ lean      = "ZenoFront.Greedy.evocop_misses_lpt, ZenoFront.Greedy.arxiv_misses_l
 paper     = "Proposition 4.8, doc/theory/exact-front.md §4; EvoCOP 2015 Alg. 1; arXiv:2304.14659 §3.2"
 created   = "2026-11-23"
 
+[claims.cor-family-partition]
+label        = "Corollary 4.9"
+kind         = "corollary"
+statement    = "Corollary 4.9 (family of objectives): Assume (S), (H) and p ≤ t. Let a feasible plan have makespan M, flight times F_k and central landings 𝓛 (the multiset of Theorem 4.4). Then one admissible partition X_1, …, X_p with |X| = 2t − p and 2δ(X_k) ≤ F_k ≤ M for every plane satisfies all of: (1) additive costs: c(X) ≤ c(𝓛) for every cost function c on the cities; (2) quotas: X(i) ≤ 𝓛(i) for every city i; (3) max-type objectives: every city of X is a city the plan lands in, so max_{i ∈ X} w_i ≤ max_{i ∈ 𝓛} w_i for every weight w on the cities with values in ℕ (a maximum over no city is 0). For multisets Y and Z of central cities, Y ≤ Z iff c(Y) ≤ c(Z) for every cost function c; so (1), for one X and every c, says exactly that X ≤ 𝓛. The same holds for a plan whose planes end anywhere, of makespan M′, with 2δ(X_k) ≤ M′ in place of 2δ(X_k) ≤ F_k ≤ M. Lean form: 𝓛 is planLandings P and X is landings X; X(i) ≤ 𝓛(i) is stated with Multiset.count, and the maximum is the Multiset.sup of the weights of the landings."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.exists_admissible_hub_family, ZenoFront.FeasibleAnywhere.exists_admissible_hub_family, ZenoFront.le_iff_forall_cost_le, ZenoFront.le_planLandings_iff_forall_cost_le"
+lean_partial = "ZenoFront.cost_le_planCost_of_le_planLandings, ZenoFront.count_le_of_le_planLandings, ZenoFront.mem_planLandings_of_le, ZenoFront.sup_le_of_le_planLandings, ZenoFront.count_eq_cost, ZenoFront.sup_map_le_of_le, ZenoFront.mem_planLandings, ZenoFront.count_planLandings"
+paper        = "Corollary 4.9, doc/theory/exact-front.md §4"
+created      = "2026-11-29"
+
 # ===========================================================================
 # 5. Non-symmetric front
 # ===========================================================================

@@ -37,7 +37,8 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 * §2 Admissible partitions: parity matrices, and their integer, disjoint and link-forest forms.
 * §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$ and two lower bounds.
 * §4 Symmetric front: achievability, the converse under (S) and (H), the front (H1); an optimal plan
-  with extra landings, why (H) is needed, and why the papers' greedies are not exact.
+  with extra landings, why (H) is needed, and why the papers' greedies are not exact; one partition for
+  a family of objectives.
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
   the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
@@ -706,6 +707,45 @@ kernel, so by Theorem 8.2 they hold for every central table: in (a) the front is
 14), (30, 18)$. The greedies are defined in Lean as above, each returning the list of its outcomes over
 every sequence of tie-breaking choices. The statements about them are finite computations over the PPPs
 of the stated cost and their sets $\beta$, decided by the kernel. $\square$
+
+### One partition for a family of objectives
+
+**Corollary 4.9 (family of objectives).** Assume (S), (H) and $p \le t$. Let a feasible plan have
+makespan $M$, flight times $F_k$ and central landings $\mathcal L$ (the multiset of Theorem 4.4). Then
+one admissible partition $X_1, \dots, X_p$ with $|X| = 2t - p$ and $2\delta(X_k) \le F_k \le M$ for
+every plane satisfies all of the following.
+
+1. *Additive costs.* $c(X) \le c(\mathcal L)$ for every cost function $c$ on the cities.
+2. *Quotas.* $X(i) \le \mathcal L(i)$ for every city $i$: the partition uses $i$ at most as often as
+   the plan lands in $i$.
+3. *Max-type objectives.* Every city of $X$ is a city the plan lands in, so $\max_{i \in X} w_i \le
+   \max_{i \in \mathcal L} w_i$ for every weight $w$ on the cities with values in $\mathbb N$ (a maximum
+   over no city is 0).
+
+For multisets $Y$ and $Z$ of central cities, $Y \le Z$ iff $c(Y) \le c(Z)$ for every cost function
+$c$; so (1), which holds for one $X$ and every $c$, says exactly that $X \le \mathcal L$. The same
+holds for a plan whose planes end anywhere, of makespan $M'$, with $2\delta(X_k) \le M'$ in place of
+$2\delta(X_k) \le F_k \le M$.
+
+*Lean:* `Feasible.exists_admissible_hub_family` (ConverseTri.lean);
+`FeasibleAnywhere.exists_admissible_hub_family` (Bridge.lean); `planLandings`, `mem_planLandings`,
+`count_planLandings`, `cost_le_planCost_of_le_planLandings`, `le_planLandings_iff_forall_cost_le`,
+`count_le_of_le_planLandings`, `mem_planLandings_of_le`, `sup_le_of_le_planLandings` (Converse.lean);
+`count_eq_cost`, `le_iff_forall_cost_le`, `sup_map_le_of_le` (Model.lean).
+
+*Proof.* Take the partition of Theorem 4.4, so $X \le \mathcal L$. For multisets $Y \le Z$: $c(Y) \le
+c(Z)$, since $Z = Y + W$ for some $W$ and costs are natural numbers; $Y(i) \le Z(i)$; and a city of $Y$
+is a city of $Z$, so a maximum over the cities of $Y$ is one over some cities of $Z$. Conversely, if
+$c(Y) \le c(Z)$ for every $c$, take for $c$ the indicator of a city $i$: then $c(Y) = Y(i)$ and $c(Z) =
+Z(i)$, so $Y(i) \le Z(i)$ for every $i$, that is $Y \le Z$. For a plan of the variant, the proof of
+Theorem 4.5 cuts every route after a leg and may append a leg to $C_G$, which adds no central landing;
+Theorem 4.4 gives a partition of landings of the cut plan, and Lemma 4.2 adds the other planes without
+adding a landing. $\square$
+
+By Theorem 4.1, this $X$ is flown by a feasible plan whose central landings are exactly $X$ and whose
+makespan is $2\max_k \delta(X_k) \le M$. So the given plan is matched by a plan of Theorem 4.1 that is
+no later and no worse for every objective of (1)–(3). The front of Theorem 4.5 is for one cost function;
+no front for several objectives at once is defined here.
 
 ## 5. Non-symmetric front
 
