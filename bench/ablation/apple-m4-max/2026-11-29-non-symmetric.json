@@ -1,0 +1,7931 @@
+{
+ "manifest": {
+  "date": "2026-11-29T22:01:29+01:00",
+  "commit": "369b388",
+  "machine": "apple-m4-max-shared",
+  "platform": "Darwin arm64",
+  "cpus": 16,
+  "executable": "zeno-7f56979",
+  "args": "--refine-seconds 30",
+  "repetitions": 2,
+  "timeout_s": 180.0,
+  "variants": {
+   "off": "all=off",
+   "role-dp": "all=off,role-dp=on",
+   "schedule-search": "all=off,schedule-search=on",
+   "gap-search": "all=off,gap-search=on",
+   "on": "all=on",
+   "default": ""
+  },
+  "reference": "off"
+ },
+ "results": [
+  {
+   "suite": "sweep-ns-t",
+   "instance": "NS-t4",
+   "arguments": "-n 5 -t 4 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.08072695850569289,
+     "wall_min": 0.0174076670082286,
+     "wall_max": 0.14404625000315718,
+     "cpu_median": 0.041841500000000004,
+     "peak_rss_mib": 6.1875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 147,
+      "states": 1497,
+      "relaxations": 11874,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.010915,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 12,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 17,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 16,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 17
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.019391354013350792,
+     "wall_min": 0.01588608301244676,
+     "wall_max": 0.022896625014254823,
+     "cpu_median": 0.0425375,
+     "peak_rss_mib": 6.28125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 147,
+      "states": 1497,
+      "relaxations": 11874,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0156639,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 12,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 17,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 16,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 17
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.01956539550155867,
+     "wall_min": 0.01658945801318623,
+     "wall_max": 0.022541332989931107,
+     "cpu_median": 0.039234,
+     "peak_rss_mib": 6.203125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 147,
+      "states": 1497,
+      "relaxations": 11874,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0178935,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 12,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 17,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 16,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 17
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.01681897899834439,
+     "wall_min": 0.015163750009378418,
+     "wall_max": 0.018474207987310365,
+     "cpu_median": 0.037947499999999995,
+     "peak_rss_mib": 6.265625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 147,
+      "states": 1497,
+      "relaxations": 11874,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.01093,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 12,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 17,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 16,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 17
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.024891458000638522,
+     "wall_min": 0.02405558299506083,
+     "wall_max": 0.025727333006216213,
+     "cpu_median": 0.0413785,
+     "peak_rss_mib": 5.8125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 147,
+      "states": 1497,
+      "relaxations": 11874,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0129552,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 12,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 17,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 16,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 17
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.021299250001902692,
+     "wall_min": 0.02098179198219441,
+     "wall_max": 0.021616708021610975,
+     "cpu_median": 0.0375655,
+     "peak_rss_mib": 6.234375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 147,
+      "states": 1497,
+      "relaxations": 11874,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.011646,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 12,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 17,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 16,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 17
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-t",
+   "instance": "NS-t6",
+   "arguments": "-n 5 -t 6 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.05960079199576285,
+     "wall_min": 0.05572220898466185,
+     "wall_max": 0.06347937500686385,
+     "cpu_median": 0.2564605,
+     "peak_rss_mib": 13.296875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 226,
+      "states": 7922,
+      "relaxations": 110420,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0504447,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 26,
+       "lagrangian": 5
+      },
+      "ns": {
+       "achieved": 32,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 31,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 32
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.05747018700640183,
+     "wall_min": 0.05201295801089145,
+     "wall_max": 0.0629274160019122,
+     "cpu_median": 0.24787599999999999,
+     "peak_rss_mib": 14.171875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 226,
+      "states": 7922,
+      "relaxations": 110420,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0552089,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 26,
+       "lagrangian": 5
+      },
+      "ns": {
+       "achieved": 32,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 31,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 32
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.06754031250602566,
+     "wall_min": 0.06566854202537797,
+     "wall_max": 0.06941208298667334,
+     "cpu_median": 0.25824899999999995,
+     "peak_rss_mib": 15.515625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 226,
+      "states": 7922,
+      "relaxations": 110420,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.061524,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 26,
+       "lagrangian": 5
+      },
+      "ns": {
+       "achieved": 32,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 31,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 32
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.057864562011673115,
+     "wall_min": 0.0540813330153469,
+     "wall_max": 0.06164779100799933,
+     "cpu_median": 0.25242200000000004,
+     "peak_rss_mib": 13.75,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 226,
+      "states": 7922,
+      "relaxations": 110420,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0575219,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 26,
+       "lagrangian": 5
+      },
+      "ns": {
+       "achieved": 32,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 31,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 32
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.06296545850636903,
+     "wall_min": 0.0592041670170147,
+     "wall_max": 0.06672674999572337,
+     "cpu_median": 0.2375665,
+     "peak_rss_mib": 14.609375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 226,
+      "states": 7922,
+      "relaxations": 110420,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0461623,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 26,
+       "lagrangian": 5
+      },
+      "ns": {
+       "achieved": 32,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 31,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 32
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.06571727099071722,
+     "wall_min": 0.05468779199873097,
+     "wall_max": 0.07674674998270348,
+     "cpu_median": 0.252012,
+     "peak_rss_mib": 13.921875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 226,
+      "states": 7922,
+      "relaxations": 110420,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0506187,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 26,
+       "lagrangian": 5
+      },
+      "ns": {
+       "achieved": 32,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 31,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 32
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-t",
+   "instance": "NS-t8",
+   "arguments": "-n 5 -t 8 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.6611480629944708,
+     "wall_min": 0.6567756669828668,
+     "wall_max": 0.6655204590060748,
+     "cpu_median": 3.2700760000000004,
+     "peak_rss_mib": 41.046875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.65917,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.44561645849898923,
+     "wall_min": 0.37271387499640696,
+     "wall_max": 0.5185190420015715,
+     "cpu_median": 2.1723505000000003,
+     "peak_rss_mib": 42.34375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.506847,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.7159878750098869,
+     "wall_min": 0.6800950840115547,
+     "wall_max": 0.7518806660082191,
+     "cpu_median": 3.2472635,
+     "peak_rss_mib": 40.84375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.744871,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.712946458501392,
+     "wall_min": 0.6998016670113429,
+     "wall_max": 0.7260912499914411,
+     "cpu_median": 3.2863409999999997,
+     "peak_rss_mib": 40.265625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.7173,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.4296497289906256,
+     "wall_min": 0.4028117079869844,
+     "wall_max": 0.4564877499942668,
+     "cpu_median": 2.1548315000000002,
+     "peak_rss_mib": 38.125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.451193,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.4339115829934599,
+     "wall_min": 0.3949497079884168,
+     "wall_max": 0.472873457998503,
+     "cpu_median": 2.1934885,
+     "peak_rss_mib": 39.875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.466532,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-t",
+   "instance": "NS-t10",
+   "arguments": "-n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 31.04118864600605,
+     "wall_min": 30.876731541997287,
+     "wall_max": 31.20564575001481,
+     "cpu_median": 113.2040315,
+     "peak_rss_mib": 272.984375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 663,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 31.195,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 32,
+       "lagrangian": 6,
+       "open": 53,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 94,
+       "fastest_certified": true,
+       "gaps_certified": 40,
+       "gaps": 93,
+       "exact": false,
+       "uncertified": [
+        [
+         1700,
+         1769
+        ],
+        [
+         1769,
+         1789
+        ],
+        [
+         1789,
+         1809
+        ],
+        [
+         1809,
+         1818
+        ],
+        [
+         1818,
+         1820
+        ],
+        [
+         1820,
+         1858
+        ],
+        [
+         1858,
+         1900
+        ],
+        [
+         1900,
+         1940
+        ],
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2049
+        ],
+        [
+         2049,
+         2058
+        ],
+        [
+         2060,
+         2140
+        ],
+        [
+         2140,
+         2180
+        ],
+        [
+         2180,
+         2229
+        ],
+        [
+         2229,
+         2249
+        ],
+        [
+         2249,
+         2258
+        ],
+        [
+         2258,
+         2289
+        ],
+        [
+         2289,
+         2298
+        ],
+        [
+         2298,
+         2300
+        ],
+        [
+         2300,
+         2309
+        ],
+        [
+         2309,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2378,
+         2380
+        ],
+        [
+         2380,
+         2420
+        ],
+        [
+         2420,
+         2460
+        ],
+        [
+         2460,
+         2500
+        ],
+        [
+         2500,
+         2578
+        ],
+        [
+         2578,
+         2580
+        ],
+        [
+         2580,
+         2609
+        ],
+        [
+         2609,
+         2618
+        ],
+        [
+         2618,
+         2620
+        ],
+        [
+         2620,
+         2700
+        ],
+        [
+         2700,
+         2740
+        ],
+        [
+         2740,
+         2789
+        ],
+        [
+         2789,
+         2809
+        ],
+        [
+         2809,
+         2818
+        ],
+        [
+         2818,
+         2858
+        ],
+        [
+         2858,
+         2898
+        ],
+        [
+         2898,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2938,
+         2940
+        ],
+        [
+         2940,
+         2980
+        ],
+        [
+         2980,
+         3020
+        ],
+        [
+         3020,
+         3060
+        ],
+        [
+         3060,
+         3140
+        ],
+        [
+         3140,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3229
+        ],
+        [
+         3229,
+         3289
+        ],
+        [
+         3289,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 94
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 5.810593020985834,
+     "wall_min": 5.747689207986696,
+     "wall_max": 5.873496833984973,
+     "cpu_median": 22.957995500000003,
+     "peak_rss_mib": 178.171875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 631,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 5.86339,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 89,
+       "lagrangian": 7,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 99,
+       "fastest_certified": true,
+       "gaps_certified": 98,
+       "gaps": 98,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 99
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 30.889560624505975,
+     "wall_min": 30.885756666015368,
+     "wall_max": 30.893364582996583,
+     "cpu_median": 121.4537605,
+     "peak_rss_mib": 263.5625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 663,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.872,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 32,
+       "lagrangian": 6,
+       "open": 53,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 94,
+       "fastest_certified": true,
+       "gaps_certified": 40,
+       "gaps": 93,
+       "exact": false,
+       "uncertified": [
+        [
+         1700,
+         1769
+        ],
+        [
+         1769,
+         1789
+        ],
+        [
+         1789,
+         1809
+        ],
+        [
+         1809,
+         1818
+        ],
+        [
+         1818,
+         1820
+        ],
+        [
+         1820,
+         1858
+        ],
+        [
+         1858,
+         1900
+        ],
+        [
+         1900,
+         1940
+        ],
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2049
+        ],
+        [
+         2049,
+         2058
+        ],
+        [
+         2060,
+         2140
+        ],
+        [
+         2140,
+         2180
+        ],
+        [
+         2180,
+         2229
+        ],
+        [
+         2229,
+         2249
+        ],
+        [
+         2249,
+         2258
+        ],
+        [
+         2258,
+         2289
+        ],
+        [
+         2289,
+         2298
+        ],
+        [
+         2298,
+         2300
+        ],
+        [
+         2300,
+         2309
+        ],
+        [
+         2309,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2378,
+         2380
+        ],
+        [
+         2380,
+         2420
+        ],
+        [
+         2420,
+         2460
+        ],
+        [
+         2460,
+         2500
+        ],
+        [
+         2500,
+         2578
+        ],
+        [
+         2578,
+         2580
+        ],
+        [
+         2580,
+         2609
+        ],
+        [
+         2609,
+         2618
+        ],
+        [
+         2618,
+         2620
+        ],
+        [
+         2620,
+         2700
+        ],
+        [
+         2700,
+         2740
+        ],
+        [
+         2740,
+         2789
+        ],
+        [
+         2789,
+         2809
+        ],
+        [
+         2809,
+         2818
+        ],
+        [
+         2818,
+         2858
+        ],
+        [
+         2858,
+         2898
+        ],
+        [
+         2898,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2938,
+         2940
+        ],
+        [
+         2940,
+         2980
+        ],
+        [
+         2980,
+         3020
+        ],
+        [
+         3020,
+         3060
+        ],
+        [
+         3060,
+         3140
+        ],
+        [
+         3140,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3229
+        ],
+        [
+         3229,
+         3289
+        ],
+        [
+         3289,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 94
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "unstable front across repetitions",
+     "repetitions": 2,
+     "wall_median": 30.138980271018227,
+     "wall_min": 30.118467417021748,
+     "wall_max": 30.159493125014706,
+     "cpu_median": 123.08390299999999,
+     "peak_rss_mib": 438.515625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 663,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.1435,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 32,
+       "lagrangian": 6,
+       "open": 47,
+       "roles": 2,
+       "search": 8
+      },
+      "ns": {
+       "achieved": 96,
+       "fastest_certified": true,
+       "gaps_certified": 48,
+       "gaps": 95,
+       "exact": false,
+       "uncertified": [
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2049
+        ],
+        [
+         2049,
+         2058
+        ],
+        [
+         2060,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2180
+        ],
+        [
+         2180,
+         2229
+        ],
+        [
+         2229,
+         2249
+        ],
+        [
+         2249,
+         2258
+        ],
+        [
+         2258,
+         2278
+        ],
+        [
+         2278,
+         2298
+        ],
+        [
+         2298,
+         2300
+        ],
+        [
+         2300,
+         2309
+        ],
+        [
+         2309,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2378,
+         2380
+        ],
+        [
+         2380,
+         2418
+        ],
+        [
+         2418,
+         2420
+        ],
+        [
+         2420,
+         2460
+        ],
+        [
+         2460,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2580
+        ],
+        [
+         2580,
+         2609
+        ],
+        [
+         2609,
+         2618
+        ],
+        [
+         2618,
+         2620
+        ],
+        [
+         2620,
+         2700
+        ],
+        [
+         2700,
+         2740
+        ],
+        [
+         2740,
+         2789
+        ],
+        [
+         2789,
+         2809
+        ],
+        [
+         2809,
+         2818
+        ],
+        [
+         2818,
+         2858
+        ],
+        [
+         2858,
+         2898
+        ],
+        [
+         2898,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2938,
+         2940
+        ],
+        [
+         2940,
+         2980
+        ],
+        [
+         2980,
+         3020
+        ],
+        [
+         3020,
+         3060
+        ],
+        [
+         3060,
+         3140
+        ],
+        [
+         3140,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3229
+        ],
+        [
+         3229,
+         3289
+        ],
+        [
+         3289,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 96
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 6.950467375005246,
+     "wall_min": 6.468317124992609,
+     "wall_max": 7.432617625017883,
+     "cpu_median": 22.8745985,
+     "peak_rss_mib": 178.046875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 631,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 6.45278,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 89,
+       "lagrangian": 7,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 99,
+       "fastest_certified": true,
+       "gaps_certified": 98,
+       "gaps": 98,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 99
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 6.255204458502703,
+     "wall_min": 5.857675375009421,
+     "wall_max": 6.652733541995985,
+     "cpu_median": 22.655057,
+     "peak_rss_mib": 182.046875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 631,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 5.84914,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 89,
+       "lagrangian": 7,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 99,
+       "fastest_certified": true,
+       "gaps_certified": 98,
+       "gaps": 98,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 99
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-t",
+   "instance": "NS-t12",
+   "arguments": "-n 5 -t 12 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 30.636649291496724,
+     "wall_min": 30.55347770798835,
+     "wall_max": 30.719820875005098,
+     "cpu_median": 125.32687250000001,
+     "peak_rss_mib": 266.984375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 827,
+      "states": 110012,
+      "relaxations": 3061187,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.5423,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 11,
+       "lagrangian": 2,
+       "open": 98,
+       "roles": 3
+      },
+      "ns": {
+       "achieved": 115,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 114,
+       "exact": false,
+       "uncertified": [
+        [
+         1260,
+         1338
+        ],
+        [
+         1338,
+         1349
+        ],
+        [
+         1349,
+         1409
+        ],
+        [
+         1409,
+         1429
+        ],
+        [
+         1429,
+         1460
+        ],
+        [
+         1460,
+         1509
+        ],
+        [
+         1509,
+         1569
+        ],
+        [
+         1569,
+         1580
+        ],
+        [
+         1580,
+         1618
+        ],
+        [
+         1618,
+         1620
+        ],
+        [
+         1620,
+         1660
+        ],
+        [
+         1660,
+         1700
+        ],
+        [
+         1700,
+         1740
+        ],
+        [
+         1740,
+         1769
+        ],
+        [
+         1769,
+         1809
+        ],
+        [
+         1809,
+         1820
+        ],
+        [
+         1820,
+         1898
+        ],
+        [
+         1898,
+         1900
+        ],
+        [
+         1900,
+         1938
+        ],
+        [
+         1938,
+         1940
+        ],
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2020
+        ],
+        [
+         2020,
+         2069
+        ],
+        [
+         2069,
+         2129
+        ],
+        [
+         2129,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2178
+        ],
+        [
+         2178,
+         2180
+        ],
+        [
+         2180,
+         2220
+        ],
+        [
+         2220,
+         2260
+        ],
+        [
+         2260,
+         2300
+        ],
+        [
+         2300,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2380,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2498
+        ],
+        [
+         2498,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2589
+        ],
+        [
+         2589,
+         2620
+        ],
+        [
+         2620,
+         2629
+        ],
+        [
+         2629,
+         2689
+        ],
+        [
+         2689,
+         2698
+        ],
+        [
+         2698,
+         2700
+        ],
+        [
+         2700,
+         2738
+        ],
+        [
+         2738,
+         2780
+        ],
+        [
+         2780,
+         2820
+        ],
+        [
+         2820,
+         2860
+        ],
+        [
+         2860,
+         2869
+        ],
+        [
+         2869,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2940,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3058
+        ],
+        [
+         3058,
+         3060
+        ],
+        [
+         3060,
+         3109
+        ],
+        [
+         3109,
+         3129
+        ],
+        [
+         3129,
+         3138
+        ],
+        [
+         3138,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3189
+        ],
+        [
+         3189,
+         3249
+        ],
+        [
+         3249,
+         3258
+        ],
+        [
+         3258,
+         3260
+        ],
+        [
+         3260,
+         3298
+        ],
+        [
+         3298,
+         3340
+        ],
+        [
+         3340,
+         3380
+        ],
+        [
+         3380,
+         3429
+        ],
+        [
+         3429,
+         3460
+        ],
+        [
+         3460,
+         3489
+        ],
+        [
+         3489,
+         3498
+        ],
+        [
+         3500,
+         3618
+        ],
+        [
+         3618,
+         3620
+        ],
+        [
+         3620,
+         3669
+        ],
+        [
+         3669,
+         3689
+        ],
+        [
+         3689,
+         3698
+        ],
+        [
+         3698,
+         3729
+        ],
+        [
+         3729,
+         3740
+        ],
+        [
+         3740,
+         3749
+        ],
+        [
+         3749,
+         3809
+        ],
+        [
+         3809,
+         3818
+        ],
+        [
+         3818,
+         3820
+        ],
+        [
+         3820,
+         3858
+        ],
+        [
+         3858,
+         3909
+        ],
+        [
+         3909,
+         3938
+        ],
+        [
+         3938,
+         3940
+        ],
+        [
+         3940,
+         3989
+        ],
+        [
+         3989,
+         4049
+        ],
+        [
+         4049,
+         4060
+        ],
+        [
+         4060,
+         4178
+        ],
+        [
+         4178,
+         4229
+        ],
+        [
+         4229,
+         4300
+        ],
+        [
+         4300,
+         4309
+        ],
+        [
+         4309,
+         4369
+        ],
+        [
+         4369,
+         4380
+        ],
+        [
+         4380,
+         4498
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 115
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 34.613438417,
+     "wall_min": 34.42537149999407,
+     "wall_max": 34.801505334005924,
+     "cpu_median": 191.294028,
+     "peak_rss_mib": 770.484375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 809,
+      "states": 110012,
+      "relaxations": 3061187,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 34.403,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 2,
+       "open": 70,
+       "roles": 3
+      },
+      "ns": {
+       "achieved": 123,
+       "fastest_certified": true,
+       "gaps_certified": 52,
+       "gaps": 122,
+       "exact": false,
+       "uncertified": [
+        [
+         1980,
+         2020
+        ],
+        [
+         2020,
+         2069
+        ],
+        [
+         2069,
+         2129
+        ],
+        [
+         2129,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2178
+        ],
+        [
+         2178,
+         2180
+        ],
+        [
+         2180,
+         2220
+        ],
+        [
+         2220,
+         2260
+        ],
+        [
+         2260,
+         2300
+        ],
+        [
+         2300,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2380,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2498
+        ],
+        [
+         2498,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2589
+        ],
+        [
+         2589,
+         2620
+        ],
+        [
+         2620,
+         2629
+        ],
+        [
+         2629,
+         2689
+        ],
+        [
+         2689,
+         2698
+        ],
+        [
+         2698,
+         2700
+        ],
+        [
+         2700,
+         2738
+        ],
+        [
+         2738,
+         2780
+        ],
+        [
+         2780,
+         2820
+        ],
+        [
+         2820,
+         2860
+        ],
+        [
+         2860,
+         2869
+        ],
+        [
+         2869,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2940,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3058
+        ],
+        [
+         3058,
+         3060
+        ],
+        [
+         3060,
+         3109
+        ],
+        [
+         3109,
+         3129
+        ],
+        [
+         3129,
+         3138
+        ],
+        [
+         3138,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3189
+        ],
+        [
+         3189,
+         3249
+        ],
+        [
+         3249,
+         3258
+        ],
+        [
+         3258,
+         3260
+        ],
+        [
+         3260,
+         3298
+        ],
+        [
+         3298,
+         3340
+        ],
+        [
+         3340,
+         3380
+        ],
+        [
+         3380,
+         3429
+        ],
+        [
+         3429,
+         3460
+        ],
+        [
+         3460,
+         3489
+        ],
+        [
+         3489,
+         3498
+        ],
+        [
+         3500,
+         3618
+        ],
+        [
+         3618,
+         3620
+        ],
+        [
+         3620,
+         3669
+        ],
+        [
+         3669,
+         3689
+        ],
+        [
+         3689,
+         3698
+        ],
+        [
+         3698,
+         3729
+        ],
+        [
+         3729,
+         3740
+        ],
+        [
+         3740,
+         3749
+        ],
+        [
+         3749,
+         3809
+        ],
+        [
+         3809,
+         3818
+        ],
+        [
+         3818,
+         3820
+        ],
+        [
+         3820,
+         3858
+        ],
+        [
+         3858,
+         3909
+        ],
+        [
+         3909,
+         3938
+        ],
+        [
+         3938,
+         3940
+        ],
+        [
+         3940,
+         3989
+        ],
+        [
+         3989,
+         4049
+        ],
+        [
+         4049,
+         4060
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 123
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 31.277947417009273,
+     "wall_min": 31.185691834019963,
+     "wall_max": 31.370202999998583,
+     "cpu_median": 140.20763699999998,
+     "peak_rss_mib": 229.21875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 827,
+      "states": 110012,
+      "relaxations": 3061187,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 31.1508,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 11,
+       "lagrangian": 2,
+       "open": 98,
+       "roles": 3
+      },
+      "ns": {
+       "achieved": 115,
+       "fastest_certified": true,
+       "gaps_certified": 16,
+       "gaps": 114,
+       "exact": false,
+       "uncertified": [
+        [
+         1260,
+         1338
+        ],
+        [
+         1338,
+         1349
+        ],
+        [
+         1349,
+         1409
+        ],
+        [
+         1409,
+         1429
+        ],
+        [
+         1429,
+         1460
+        ],
+        [
+         1460,
+         1509
+        ],
+        [
+         1509,
+         1569
+        ],
+        [
+         1569,
+         1580
+        ],
+        [
+         1580,
+         1618
+        ],
+        [
+         1618,
+         1620
+        ],
+        [
+         1620,
+         1660
+        ],
+        [
+         1660,
+         1700
+        ],
+        [
+         1700,
+         1740
+        ],
+        [
+         1740,
+         1769
+        ],
+        [
+         1769,
+         1809
+        ],
+        [
+         1809,
+         1820
+        ],
+        [
+         1820,
+         1898
+        ],
+        [
+         1898,
+         1900
+        ],
+        [
+         1900,
+         1938
+        ],
+        [
+         1938,
+         1940
+        ],
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2020
+        ],
+        [
+         2020,
+         2069
+        ],
+        [
+         2069,
+         2129
+        ],
+        [
+         2129,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2178
+        ],
+        [
+         2178,
+         2180
+        ],
+        [
+         2180,
+         2220
+        ],
+        [
+         2220,
+         2260
+        ],
+        [
+         2260,
+         2300
+        ],
+        [
+         2300,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2380,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2498
+        ],
+        [
+         2498,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2589
+        ],
+        [
+         2589,
+         2620
+        ],
+        [
+         2620,
+         2629
+        ],
+        [
+         2629,
+         2689
+        ],
+        [
+         2689,
+         2698
+        ],
+        [
+         2698,
+         2700
+        ],
+        [
+         2700,
+         2738
+        ],
+        [
+         2738,
+         2780
+        ],
+        [
+         2780,
+         2820
+        ],
+        [
+         2820,
+         2860
+        ],
+        [
+         2860,
+         2869
+        ],
+        [
+         2869,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2940,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3058
+        ],
+        [
+         3058,
+         3060
+        ],
+        [
+         3060,
+         3109
+        ],
+        [
+         3109,
+         3129
+        ],
+        [
+         3129,
+         3138
+        ],
+        [
+         3138,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3189
+        ],
+        [
+         3189,
+         3249
+        ],
+        [
+         3249,
+         3258
+        ],
+        [
+         3258,
+         3260
+        ],
+        [
+         3260,
+         3298
+        ],
+        [
+         3298,
+         3340
+        ],
+        [
+         3340,
+         3380
+        ],
+        [
+         3380,
+         3429
+        ],
+        [
+         3429,
+         3460
+        ],
+        [
+         3460,
+         3489
+        ],
+        [
+         3489,
+         3498
+        ],
+        [
+         3500,
+         3618
+        ],
+        [
+         3618,
+         3620
+        ],
+        [
+         3620,
+         3669
+        ],
+        [
+         3669,
+         3689
+        ],
+        [
+         3689,
+         3698
+        ],
+        [
+         3698,
+         3729
+        ],
+        [
+         3729,
+         3740
+        ],
+        [
+         3740,
+         3749
+        ],
+        [
+         3749,
+         3809
+        ],
+        [
+         3809,
+         3818
+        ],
+        [
+         3818,
+         3820
+        ],
+        [
+         3820,
+         3858
+        ],
+        [
+         3858,
+         3909
+        ],
+        [
+         3909,
+         3938
+        ],
+        [
+         3938,
+         3940
+        ],
+        [
+         3940,
+         3989
+        ],
+        [
+         3989,
+         4049
+        ],
+        [
+         4049,
+         4060
+        ],
+        [
+         4060,
+         4178
+        ],
+        [
+         4178,
+         4229
+        ],
+        [
+         4229,
+         4300
+        ],
+        [
+         4300,
+         4309
+        ],
+        [
+         4309,
+         4369
+        ],
+        [
+         4369,
+         4380
+        ],
+        [
+         4380,
+         4498
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 115
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 30.11803272900579,
+     "wall_min": 30.096789083007025,
+     "wall_max": 30.139276375004556,
+     "cpu_median": 128.76237450000002,
+     "peak_rss_mib": 583.625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 827,
+      "states": 110012,
+      "relaxations": 3061187,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.1103,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 11,
+       "lagrangian": 2,
+       "open": 95,
+       "roles": 3,
+       "search": 3
+      },
+      "ns": {
+       "achieved": 115,
+       "fastest_certified": true,
+       "gaps_certified": 19,
+       "gaps": 114,
+       "exact": false,
+       "uncertified": [
+        [
+         1409,
+         1429
+        ],
+        [
+         1429,
+         1460
+        ],
+        [
+         1460,
+         1509
+        ],
+        [
+         1509,
+         1569
+        ],
+        [
+         1569,
+         1580
+        ],
+        [
+         1580,
+         1618
+        ],
+        [
+         1618,
+         1620
+        ],
+        [
+         1620,
+         1660
+        ],
+        [
+         1660,
+         1700
+        ],
+        [
+         1700,
+         1740
+        ],
+        [
+         1740,
+         1769
+        ],
+        [
+         1769,
+         1809
+        ],
+        [
+         1809,
+         1820
+        ],
+        [
+         1820,
+         1898
+        ],
+        [
+         1898,
+         1900
+        ],
+        [
+         1900,
+         1938
+        ],
+        [
+         1938,
+         1940
+        ],
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2020
+        ],
+        [
+         2020,
+         2069
+        ],
+        [
+         2069,
+         2129
+        ],
+        [
+         2129,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2178
+        ],
+        [
+         2178,
+         2180
+        ],
+        [
+         2180,
+         2220
+        ],
+        [
+         2220,
+         2260
+        ],
+        [
+         2260,
+         2300
+        ],
+        [
+         2300,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2380,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2498
+        ],
+        [
+         2498,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2589
+        ],
+        [
+         2589,
+         2620
+        ],
+        [
+         2620,
+         2629
+        ],
+        [
+         2629,
+         2689
+        ],
+        [
+         2689,
+         2698
+        ],
+        [
+         2698,
+         2700
+        ],
+        [
+         2700,
+         2738
+        ],
+        [
+         2738,
+         2780
+        ],
+        [
+         2780,
+         2820
+        ],
+        [
+         2820,
+         2860
+        ],
+        [
+         2860,
+         2869
+        ],
+        [
+         2869,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2940,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3058
+        ],
+        [
+         3058,
+         3060
+        ],
+        [
+         3060,
+         3109
+        ],
+        [
+         3109,
+         3129
+        ],
+        [
+         3129,
+         3138
+        ],
+        [
+         3138,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3189
+        ],
+        [
+         3189,
+         3249
+        ],
+        [
+         3249,
+         3258
+        ],
+        [
+         3258,
+         3260
+        ],
+        [
+         3260,
+         3298
+        ],
+        [
+         3298,
+         3340
+        ],
+        [
+         3340,
+         3380
+        ],
+        [
+         3380,
+         3429
+        ],
+        [
+         3429,
+         3460
+        ],
+        [
+         3460,
+         3489
+        ],
+        [
+         3489,
+         3498
+        ],
+        [
+         3500,
+         3618
+        ],
+        [
+         3618,
+         3620
+        ],
+        [
+         3620,
+         3669
+        ],
+        [
+         3669,
+         3689
+        ],
+        [
+         3689,
+         3698
+        ],
+        [
+         3698,
+         3729
+        ],
+        [
+         3729,
+         3740
+        ],
+        [
+         3740,
+         3749
+        ],
+        [
+         3749,
+         3809
+        ],
+        [
+         3809,
+         3818
+        ],
+        [
+         3818,
+         3820
+        ],
+        [
+         3820,
+         3858
+        ],
+        [
+         3858,
+         3909
+        ],
+        [
+         3909,
+         3938
+        ],
+        [
+         3938,
+         3940
+        ],
+        [
+         3940,
+         3989
+        ],
+        [
+         3989,
+         4049
+        ],
+        [
+         4049,
+         4060
+        ],
+        [
+         4060,
+         4178
+        ],
+        [
+         4178,
+         4229
+        ],
+        [
+         4229,
+         4300
+        ],
+        [
+         4300,
+         4309
+        ],
+        [
+         4309,
+         4369
+        ],
+        [
+         4369,
+         4380
+        ],
+        [
+         4380,
+         4498
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 115
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "unstable front across repetitions",
+     "repetitions": 2,
+     "wall_median": 31.33191658348369,
+     "wall_min": 30.937051708984654,
+     "wall_max": 31.726781457982725,
+     "cpu_median": 116.22751650000001,
+     "peak_rss_mib": 472.1875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 736,
+      "states": 110012,
+      "relaxations": 3061187,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.9237,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 44,
+       "lagrangian": 2,
+       "open": 72,
+       "roles": 3
+      },
+      "ns": {
+       "achieved": 122,
+       "fastest_certified": true,
+       "gaps_certified": 49,
+       "gaps": 121,
+       "exact": false,
+       "uncertified": [
+        [
+         1980,
+         2020
+        ],
+        [
+         2020,
+         2069
+        ],
+        [
+         2069,
+         2129
+        ],
+        [
+         2129,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2178
+        ],
+        [
+         2178,
+         2180
+        ],
+        [
+         2180,
+         2220
+        ],
+        [
+         2220,
+         2260
+        ],
+        [
+         2260,
+         2300
+        ],
+        [
+         2300,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2380,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2498
+        ],
+        [
+         2498,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2589
+        ],
+        [
+         2589,
+         2620
+        ],
+        [
+         2620,
+         2629
+        ],
+        [
+         2629,
+         2689
+        ],
+        [
+         2689,
+         2698
+        ],
+        [
+         2698,
+         2700
+        ],
+        [
+         2700,
+         2738
+        ],
+        [
+         2738,
+         2780
+        ],
+        [
+         2780,
+         2820
+        ],
+        [
+         2820,
+         2860
+        ],
+        [
+         2860,
+         2869
+        ],
+        [
+         2869,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2940,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3058
+        ],
+        [
+         3058,
+         3060
+        ],
+        [
+         3060,
+         3109
+        ],
+        [
+         3109,
+         3129
+        ],
+        [
+         3129,
+         3138
+        ],
+        [
+         3138,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3189
+        ],
+        [
+         3189,
+         3249
+        ],
+        [
+         3249,
+         3258
+        ],
+        [
+         3258,
+         3260
+        ],
+        [
+         3260,
+         3298
+        ],
+        [
+         3298,
+         3340
+        ],
+        [
+         3340,
+         3380
+        ],
+        [
+         3380,
+         3429
+        ],
+        [
+         3429,
+         3460
+        ],
+        [
+         3460,
+         3489
+        ],
+        [
+         3489,
+         3498
+        ],
+        [
+         3500,
+         3618
+        ],
+        [
+         3618,
+         3620
+        ],
+        [
+         3620,
+         3669
+        ],
+        [
+         3669,
+         3689
+        ],
+        [
+         3689,
+         3698
+        ],
+        [
+         3698,
+         3729
+        ],
+        [
+         3729,
+         3740
+        ],
+        [
+         3740,
+         3749
+        ],
+        [
+         3749,
+         3809
+        ],
+        [
+         3809,
+         3818
+        ],
+        [
+         3818,
+         3820
+        ],
+        [
+         3820,
+         3858
+        ],
+        [
+         3858,
+         3909
+        ],
+        [
+         3909,
+         3938
+        ],
+        [
+         3938,
+         3940
+        ],
+        [
+         3940,
+         3989
+        ],
+        [
+         3989,
+         4049
+        ],
+        [
+         4049,
+         4060
+        ],
+        [
+         4229,
+         4260
+        ],
+        [
+         4380,
+         4458
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 122
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 30.135132833500393,
+     "wall_min": 30.132071917003486,
+     "wall_max": 30.1381937499973,
+     "cpu_median": 130.2310265,
+     "peak_rss_mib": 1161.3125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 809,
+      "states": 110012,
+      "relaxations": 3061187,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.1014,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 2,
+       "open": 70,
+       "roles": 3
+      },
+      "ns": {
+       "achieved": 123,
+       "fastest_certified": true,
+       "gaps_certified": 52,
+       "gaps": 122,
+       "exact": false,
+       "uncertified": [
+        [
+         1980,
+         2020
+        ],
+        [
+         2020,
+         2069
+        ],
+        [
+         2069,
+         2129
+        ],
+        [
+         2129,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2178
+        ],
+        [
+         2178,
+         2180
+        ],
+        [
+         2180,
+         2220
+        ],
+        [
+         2220,
+         2260
+        ],
+        [
+         2260,
+         2300
+        ],
+        [
+         2300,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2380,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2498
+        ],
+        [
+         2498,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2589
+        ],
+        [
+         2589,
+         2620
+        ],
+        [
+         2620,
+         2629
+        ],
+        [
+         2629,
+         2689
+        ],
+        [
+         2689,
+         2698
+        ],
+        [
+         2698,
+         2700
+        ],
+        [
+         2700,
+         2738
+        ],
+        [
+         2738,
+         2780
+        ],
+        [
+         2780,
+         2820
+        ],
+        [
+         2820,
+         2860
+        ],
+        [
+         2860,
+         2869
+        ],
+        [
+         2869,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2940,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3058
+        ],
+        [
+         3058,
+         3060
+        ],
+        [
+         3060,
+         3109
+        ],
+        [
+         3109,
+         3129
+        ],
+        [
+         3129,
+         3138
+        ],
+        [
+         3138,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3189
+        ],
+        [
+         3189,
+         3249
+        ],
+        [
+         3249,
+         3258
+        ],
+        [
+         3258,
+         3260
+        ],
+        [
+         3260,
+         3298
+        ],
+        [
+         3298,
+         3340
+        ],
+        [
+         3340,
+         3380
+        ],
+        [
+         3380,
+         3429
+        ],
+        [
+         3429,
+         3460
+        ],
+        [
+         3460,
+         3489
+        ],
+        [
+         3489,
+         3498
+        ],
+        [
+         3500,
+         3618
+        ],
+        [
+         3618,
+         3620
+        ],
+        [
+         3620,
+         3669
+        ],
+        [
+         3669,
+         3689
+        ],
+        [
+         3689,
+         3698
+        ],
+        [
+         3698,
+         3729
+        ],
+        [
+         3729,
+         3740
+        ],
+        [
+         3740,
+         3749
+        ],
+        [
+         3749,
+         3809
+        ],
+        [
+         3809,
+         3818
+        ],
+        [
+         3818,
+         3820
+        ],
+        [
+         3820,
+         3858
+        ],
+        [
+         3858,
+         3909
+        ],
+        [
+         3909,
+         3938
+        ],
+        [
+         3938,
+         3940
+        ],
+        [
+         3940,
+         3989
+        ],
+        [
+         3989,
+         4049
+        ],
+        [
+         4049,
+         4060
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 123
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-p",
+   "instance": "NS-p2",
+   "arguments": "-n 5 -t 10 -p 2 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 42.36795452098886,
+     "wall_min": 42.360853499994846,
+     "wall_max": 42.375055541982874,
+     "cpu_median": 139.601832,
+     "peak_rss_mib": 1263.21875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 771,
+      "states": 41363,
+      "relaxations": 399670,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 42.36,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 27,
+       "lagrangian": 2,
+       "open": 59,
+       "roles": 12
+      },
+      "ns": {
+       "achieved": 101,
+       "fastest_certified": true,
+       "gaps_certified": 41,
+       "gaps": 100,
+       "exact": false,
+       "uncertified": [
+        [
+         2020,
+         2109
+        ],
+        [
+         2109,
+         2180
+        ],
+        [
+         2180,
+         2258
+        ],
+        [
+         2300,
+         2389
+        ],
+        [
+         2389,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2538
+        ],
+        [
+         2580,
+         2669
+        ],
+        [
+         2669,
+         2738
+        ],
+        [
+         2738,
+         2740
+        ],
+        [
+         2740,
+         2818
+        ],
+        [
+         2860,
+         2949
+        ],
+        [
+         2949,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3098
+        ],
+        [
+         3140,
+         3229
+        ],
+        [
+         3229,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ],
+        [
+         3300,
+         3378
+        ],
+        [
+         3420,
+         3509
+        ],
+        [
+         3509,
+         3578
+        ],
+        [
+         3578,
+         3580
+        ],
+        [
+         3580,
+         3658
+        ],
+        [
+         3700,
+         3809
+        ],
+        [
+         3809,
+         3820
+        ],
+        [
+         3820,
+         3869
+        ],
+        [
+         3869,
+         3889
+        ],
+        [
+         3889,
+         3938
+        ],
+        [
+         3938,
+         4009
+        ],
+        [
+         4009,
+         4018
+        ],
+        [
+         4018,
+         4020
+        ],
+        [
+         4020,
+         4069
+        ],
+        [
+         4069,
+         4138
+        ],
+        [
+         4138,
+         4140
+        ],
+        [
+         4140,
+         4220
+        ],
+        [
+         4260,
+         4369
+        ],
+        [
+         4369,
+         4380
+        ],
+        [
+         4380,
+         4429
+        ],
+        [
+         4429,
+         4449
+        ],
+        [
+         4449,
+         4498
+        ],
+        [
+         4498,
+         4569
+        ],
+        [
+         4569,
+         4578
+        ],
+        [
+         4578,
+         4580
+        ],
+        [
+         4580,
+         4629
+        ],
+        [
+         4629,
+         4698
+        ],
+        [
+         4698,
+         4700
+        ],
+        [
+         4700,
+         4809
+        ],
+        [
+         4809,
+         4818
+        ],
+        [
+         4820,
+         4938
+        ],
+        [
+         4938,
+         4940
+        ],
+        [
+         4940,
+         4989
+        ],
+        [
+         4989,
+         5009
+        ],
+        [
+         5009,
+         5060
+        ],
+        [
+         5060,
+         5129
+        ],
+        [
+         5129,
+         5140
+        ],
+        [
+         5140,
+         5229
+        ],
+        [
+         5229,
+         5258
+        ],
+        [
+         5258,
+         5309
+        ],
+        [
+         5309,
+         5338
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 101
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 2.1774297505035065,
+     "wall_min": 2.100249834009446,
+     "wall_max": 2.254609666997567,
+     "cpu_median": 9.2576555,
+     "peak_rss_mib": 155.1875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 722,
+      "states": 41363,
+      "relaxations": 399670,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 2.09086,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 75,
+       "lagrangian": 2,
+       "roles": 14
+      },
+      "ns": {
+       "achieved": 92,
+       "fastest_certified": true,
+       "gaps_certified": 91,
+       "gaps": 91,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 92
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 42.46663943749445,
+     "wall_min": 41.868267415993614,
+     "wall_max": 43.065011458995286,
+     "cpu_median": 125.1762305,
+     "peak_rss_mib": 1079.96875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 771,
+      "states": 41363,
+      "relaxations": 399670,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 41.84,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 27,
+       "lagrangian": 2,
+       "open": 59,
+       "roles": 12
+      },
+      "ns": {
+       "achieved": 101,
+       "fastest_certified": true,
+       "gaps_certified": 41,
+       "gaps": 100,
+       "exact": false,
+       "uncertified": [
+        [
+         2020,
+         2109
+        ],
+        [
+         2109,
+         2180
+        ],
+        [
+         2180,
+         2258
+        ],
+        [
+         2300,
+         2389
+        ],
+        [
+         2389,
+         2458
+        ],
+        [
+         2458,
+         2460
+        ],
+        [
+         2460,
+         2538
+        ],
+        [
+         2580,
+         2669
+        ],
+        [
+         2669,
+         2738
+        ],
+        [
+         2738,
+         2740
+        ],
+        [
+         2740,
+         2818
+        ],
+        [
+         2860,
+         2949
+        ],
+        [
+         2949,
+         3018
+        ],
+        [
+         3018,
+         3020
+        ],
+        [
+         3020,
+         3098
+        ],
+        [
+         3140,
+         3229
+        ],
+        [
+         3229,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ],
+        [
+         3300,
+         3378
+        ],
+        [
+         3420,
+         3509
+        ],
+        [
+         3509,
+         3578
+        ],
+        [
+         3578,
+         3580
+        ],
+        [
+         3580,
+         3658
+        ],
+        [
+         3700,
+         3809
+        ],
+        [
+         3809,
+         3820
+        ],
+        [
+         3820,
+         3869
+        ],
+        [
+         3869,
+         3889
+        ],
+        [
+         3889,
+         3938
+        ],
+        [
+         3938,
+         4009
+        ],
+        [
+         4009,
+         4018
+        ],
+        [
+         4018,
+         4020
+        ],
+        [
+         4020,
+         4069
+        ],
+        [
+         4069,
+         4138
+        ],
+        [
+         4138,
+         4140
+        ],
+        [
+         4140,
+         4220
+        ],
+        [
+         4260,
+         4369
+        ],
+        [
+         4369,
+         4380
+        ],
+        [
+         4380,
+         4429
+        ],
+        [
+         4429,
+         4449
+        ],
+        [
+         4449,
+         4498
+        ],
+        [
+         4498,
+         4569
+        ],
+        [
+         4569,
+         4578
+        ],
+        [
+         4578,
+         4580
+        ],
+        [
+         4580,
+         4629
+        ],
+        [
+         4629,
+         4698
+        ],
+        [
+         4698,
+         4700
+        ],
+        [
+         4700,
+         4809
+        ],
+        [
+         4809,
+         4818
+        ],
+        [
+         4820,
+         4938
+        ],
+        [
+         4938,
+         4940
+        ],
+        [
+         4940,
+         4989
+        ],
+        [
+         4989,
+         5009
+        ],
+        [
+         5009,
+         5060
+        ],
+        [
+         5060,
+         5129
+        ],
+        [
+         5129,
+         5140
+        ],
+        [
+         5140,
+         5229
+        ],
+        [
+         5229,
+         5258
+        ],
+        [
+         5258,
+         5309
+        ],
+        [
+         5309,
+         5338
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 101
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "unstable front across repetitions",
+     "repetitions": 2,
+     "wall_median": 31.871986521000508,
+     "wall_min": 31.851479625009233,
+     "wall_max": 31.892493416991783,
+     "cpu_median": 98.359114,
+     "peak_rss_mib": 3601.203125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 810,
+      "states": 41363,
+      "relaxations": 399670,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 31.819,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 27,
+       "lagrangian": 2,
+       "open": 3,
+       "roles": 14,
+       "search": 45
+      },
+      "ns": {
+       "achieved": 92,
+       "fastest_certified": true,
+       "gaps_certified": 88,
+       "gaps": 91,
+       "exact": false,
+       "uncertified": [
+        [
+         4700,
+         4778
+        ],
+        [
+         5100,
+         5189
+        ],
+        [
+         5258,
+         5260
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 92
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 2.515403729514219,
+     "wall_min": 2.4437169170123525,
+     "wall_max": 2.5870905420160852,
+     "cpu_median": 9.1973075,
+     "peak_rss_mib": 149.78125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 722,
+      "states": 41363,
+      "relaxations": 399670,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 2.40917,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 75,
+       "lagrangian": 2,
+       "roles": 14
+      },
+      "ns": {
+       "achieved": 92,
+       "fastest_certified": true,
+       "gaps_certified": 91,
+       "gaps": 91,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 92
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 2.3818327710032463,
+     "wall_min": 2.3651114589883946,
+     "wall_max": 2.398554083018098,
+     "cpu_median": 9.1294215,
+     "peak_rss_mib": 150.234375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 722,
+      "states": 41363,
+      "relaxations": 399670,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 2.35218,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 75,
+       "lagrangian": 2,
+       "roles": 14
+      },
+      "ns": {
+       "achieved": 92,
+       "fastest_certified": true,
+       "gaps_certified": 91,
+       "gaps": 91,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 92
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-p",
+   "instance": "NS-p3",
+   "arguments": "-n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 31.289119749999372,
+     "wall_min": 30.90138699999079,
+     "wall_max": 31.676852500007953,
+     "cpu_median": 128.0446735,
+     "peak_rss_mib": 268.984375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 663,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 31.6671,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 32,
+       "lagrangian": 6,
+       "open": 53,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 94,
+       "fastest_certified": true,
+       "gaps_certified": 40,
+       "gaps": 93,
+       "exact": false,
+       "uncertified": [
+        [
+         1700,
+         1769
+        ],
+        [
+         1769,
+         1789
+        ],
+        [
+         1789,
+         1809
+        ],
+        [
+         1809,
+         1818
+        ],
+        [
+         1818,
+         1820
+        ],
+        [
+         1820,
+         1858
+        ],
+        [
+         1858,
+         1900
+        ],
+        [
+         1900,
+         1940
+        ],
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2049
+        ],
+        [
+         2049,
+         2058
+        ],
+        [
+         2060,
+         2140
+        ],
+        [
+         2140,
+         2180
+        ],
+        [
+         2180,
+         2229
+        ],
+        [
+         2229,
+         2249
+        ],
+        [
+         2249,
+         2258
+        ],
+        [
+         2258,
+         2289
+        ],
+        [
+         2289,
+         2298
+        ],
+        [
+         2298,
+         2300
+        ],
+        [
+         2300,
+         2309
+        ],
+        [
+         2309,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2378,
+         2380
+        ],
+        [
+         2380,
+         2420
+        ],
+        [
+         2420,
+         2460
+        ],
+        [
+         2460,
+         2500
+        ],
+        [
+         2500,
+         2578
+        ],
+        [
+         2578,
+         2580
+        ],
+        [
+         2580,
+         2609
+        ],
+        [
+         2609,
+         2618
+        ],
+        [
+         2618,
+         2620
+        ],
+        [
+         2620,
+         2700
+        ],
+        [
+         2700,
+         2740
+        ],
+        [
+         2740,
+         2789
+        ],
+        [
+         2789,
+         2809
+        ],
+        [
+         2809,
+         2818
+        ],
+        [
+         2818,
+         2858
+        ],
+        [
+         2858,
+         2898
+        ],
+        [
+         2898,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2938,
+         2940
+        ],
+        [
+         2940,
+         2980
+        ],
+        [
+         2980,
+         3020
+        ],
+        [
+         3020,
+         3060
+        ],
+        [
+         3060,
+         3140
+        ],
+        [
+         3140,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3229
+        ],
+        [
+         3229,
+         3289
+        ],
+        [
+         3289,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 94
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 6.234473062504549,
+     "wall_min": 6.1597469999978784,
+     "wall_max": 6.309199125011219,
+     "cpu_median": 23.2972795,
+     "peak_rss_mib": 185.71875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 631,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 6.15002,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 89,
+       "lagrangian": 7,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 99,
+       "fastest_certified": true,
+       "gaps_certified": 98,
+       "gaps": 98,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 99
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 31.46484427098767,
+     "wall_min": 30.981158124981448,
+     "wall_max": 31.94853041699389,
+     "cpu_median": 119.27349550000001,
+     "peak_rss_mib": 274.921875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 663,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.9667,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 32,
+       "lagrangian": 6,
+       "open": 53,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 94,
+       "fastest_certified": true,
+       "gaps_certified": 40,
+       "gaps": 93,
+       "exact": false,
+       "uncertified": [
+        [
+         1700,
+         1769
+        ],
+        [
+         1769,
+         1789
+        ],
+        [
+         1789,
+         1809
+        ],
+        [
+         1809,
+         1818
+        ],
+        [
+         1818,
+         1820
+        ],
+        [
+         1820,
+         1858
+        ],
+        [
+         1858,
+         1900
+        ],
+        [
+         1900,
+         1940
+        ],
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2049
+        ],
+        [
+         2049,
+         2058
+        ],
+        [
+         2060,
+         2140
+        ],
+        [
+         2140,
+         2180
+        ],
+        [
+         2180,
+         2229
+        ],
+        [
+         2229,
+         2249
+        ],
+        [
+         2249,
+         2258
+        ],
+        [
+         2258,
+         2289
+        ],
+        [
+         2289,
+         2298
+        ],
+        [
+         2298,
+         2300
+        ],
+        [
+         2300,
+         2309
+        ],
+        [
+         2309,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2378,
+         2380
+        ],
+        [
+         2380,
+         2420
+        ],
+        [
+         2420,
+         2460
+        ],
+        [
+         2460,
+         2500
+        ],
+        [
+         2500,
+         2578
+        ],
+        [
+         2578,
+         2580
+        ],
+        [
+         2580,
+         2609
+        ],
+        [
+         2609,
+         2618
+        ],
+        [
+         2618,
+         2620
+        ],
+        [
+         2620,
+         2700
+        ],
+        [
+         2700,
+         2740
+        ],
+        [
+         2740,
+         2789
+        ],
+        [
+         2789,
+         2809
+        ],
+        [
+         2809,
+         2818
+        ],
+        [
+         2818,
+         2858
+        ],
+        [
+         2858,
+         2898
+        ],
+        [
+         2898,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2938,
+         2940
+        ],
+        [
+         2940,
+         2980
+        ],
+        [
+         2980,
+         3020
+        ],
+        [
+         3020,
+         3060
+        ],
+        [
+         3060,
+         3140
+        ],
+        [
+         3140,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3229
+        ],
+        [
+         3229,
+         3289
+        ],
+        [
+         3289,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 94
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "unstable front across repetitions",
+     "repetitions": 2,
+     "wall_median": 30.20336962500005,
+     "wall_min": 30.1338780829974,
+     "wall_max": 30.272861167002702,
+     "cpu_median": 121.72249,
+     "peak_rss_mib": 406.921875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 663,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.2587,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 32,
+       "lagrangian": 6,
+       "open": 47,
+       "roles": 2,
+       "search": 8
+      },
+      "ns": {
+       "achieved": 96,
+       "fastest_certified": true,
+       "gaps_certified": 48,
+       "gaps": 95,
+       "exact": false,
+       "uncertified": [
+        [
+         1940,
+         1980
+        ],
+        [
+         1980,
+         2049
+        ],
+        [
+         2049,
+         2058
+        ],
+        [
+         2060,
+         2138
+        ],
+        [
+         2138,
+         2140
+        ],
+        [
+         2140,
+         2180
+        ],
+        [
+         2180,
+         2229
+        ],
+        [
+         2229,
+         2249
+        ],
+        [
+         2249,
+         2258
+        ],
+        [
+         2258,
+         2278
+        ],
+        [
+         2278,
+         2298
+        ],
+        [
+         2298,
+         2300
+        ],
+        [
+         2300,
+         2309
+        ],
+        [
+         2309,
+         2369
+        ],
+        [
+         2369,
+         2378
+        ],
+        [
+         2378,
+         2380
+        ],
+        [
+         2380,
+         2418
+        ],
+        [
+         2418,
+         2420
+        ],
+        [
+         2420,
+         2460
+        ],
+        [
+         2460,
+         2500
+        ],
+        [
+         2500,
+         2540
+        ],
+        [
+         2540,
+         2580
+        ],
+        [
+         2580,
+         2609
+        ],
+        [
+         2609,
+         2618
+        ],
+        [
+         2618,
+         2620
+        ],
+        [
+         2620,
+         2700
+        ],
+        [
+         2700,
+         2740
+        ],
+        [
+         2740,
+         2789
+        ],
+        [
+         2789,
+         2809
+        ],
+        [
+         2809,
+         2818
+        ],
+        [
+         2818,
+         2858
+        ],
+        [
+         2858,
+         2898
+        ],
+        [
+         2898,
+         2900
+        ],
+        [
+         2900,
+         2929
+        ],
+        [
+         2929,
+         2938
+        ],
+        [
+         2938,
+         2940
+        ],
+        [
+         2940,
+         2980
+        ],
+        [
+         2980,
+         3020
+        ],
+        [
+         3020,
+         3060
+        ],
+        [
+         3060,
+         3140
+        ],
+        [
+         3140,
+         3169
+        ],
+        [
+         3169,
+         3178
+        ],
+        [
+         3178,
+         3180
+        ],
+        [
+         3180,
+         3229
+        ],
+        [
+         3229,
+         3289
+        ],
+        [
+         3289,
+         3298
+        ],
+        [
+         3298,
+         3300
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 96
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 6.7020464164961595,
+     "wall_min": 6.585851540992735,
+     "wall_max": 6.818241291999584,
+     "cpu_median": 22.606090000000002,
+     "peak_rss_mib": 177.359375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 631,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 6.57624,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 89,
+       "lagrangian": 7,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 99,
+       "fastest_certified": true,
+       "gaps_certified": 98,
+       "gaps": 98,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 99
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 6.1432814375148155,
+     "wall_min": 5.6997203750070184,
+     "wall_max": 6.5868425000226125,
+     "cpu_median": 22.826639,
+     "peak_rss_mib": 180.78125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 631,
+      "states": 68109,
+      "relaxations": 1566283,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 5.69303,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 89,
+       "lagrangian": 7,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 99,
+       "fastest_certified": true,
+       "gaps_certified": 98,
+       "gaps": 98,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 99
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-p",
+   "instance": "NS-p4",
+   "arguments": "-n 5 -t 10 -p 4 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 4.722158437492908,
+     "wall_min": 4.468767249985831,
+     "wall_max": 4.975549624999985,
+     "cpu_median": 13.980811,
+     "peak_rss_mib": 61.25,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 521,
+      "states": 70939,
+      "relaxations": 1859658,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 4.9689,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 77,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 82,
+       "fastest_certified": true,
+       "gaps_certified": 81,
+       "gaps": 81,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 82
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 2.0756377290090313,
+     "wall_min": 2.0356064999941736,
+     "wall_max": 2.115668958023889,
+     "cpu_median": 8.2632175,
+     "peak_rss_mib": 82.671875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 520,
+      "states": 70939,
+      "relaxations": 1859658,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 2.10871,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 77,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 82,
+       "fastest_certified": true,
+       "gaps_certified": 81,
+       "gaps": 81,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 82
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 3.1971525415137876,
+     "wall_min": 3.1924372500216123,
+     "wall_max": 3.201867833005963,
+     "cpu_median": 14.052153,
+     "peak_rss_mib": 59.953125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 521,
+      "states": 70939,
+      "relaxations": 1859658,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 3.19431,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 77,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 82,
+       "fastest_certified": true,
+       "gaps_certified": 81,
+       "gaps": 81,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 82
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 4.032362562473281,
+     "wall_min": 3.9403554999735206,
+     "wall_max": 4.124369624973042,
+     "cpu_median": 13.883585,
+     "peak_rss_mib": 62.484375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 521,
+      "states": 70939,
+      "relaxations": 1859658,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 3.93292,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 77,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 82,
+       "fastest_certified": true,
+       "gaps_certified": 81,
+       "gaps": 81,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 82
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 2.404057958512567,
+     "wall_min": 2.2992892500187736,
+     "wall_max": 2.5088266670063604,
+     "cpu_median": 8.373598000000001,
+     "peak_rss_mib": 81.71875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 520,
+      "states": 70939,
+      "relaxations": 1859658,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 2.49632,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 77,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 82,
+       "fastest_certified": true,
+       "gaps_certified": 81,
+       "gaps": 81,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 82
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 1.7442346664902288,
+     "wall_min": 1.6580617079744115,
+     "wall_max": 1.8304076250060461,
+     "cpu_median": 8.358030500000002,
+     "peak_rss_mib": 83.84375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 520,
+      "states": 70939,
+      "relaxations": 1859658,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 1.82447,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 77,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 82,
+       "fastest_certified": true,
+       "gaps_certified": 81,
+       "gaps": 81,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 82
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-p",
+   "instance": "NS-p6",
+   "arguments": "-n 5 -t 10 -p 6 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 17.715456354504568,
+     "wall_min": 17.497050417005084,
+     "wall_max": 17.93386229200405,
+     "cpu_median": 15.6690605,
+     "peak_rss_mib": 19.96875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 238,
+      "states": 19914,
+      "relaxations": 511132,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 17.4906,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 18,
+       "lagrangian": 6,
+       "search": 2
+      },
+      "ns": {
+       "achieved": 27,
+       "fastest_certified": true,
+       "gaps_certified": 26,
+       "gaps": 26,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 27
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 18.886298541998258,
+     "wall_min": 17.833521916996688,
+     "wall_max": 19.939075166999828,
+     "cpu_median": 15.602684,
+     "peak_rss_mib": 19.84375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 238,
+      "states": 19914,
+      "relaxations": 511132,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 17.826,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 18,
+       "lagrangian": 6,
+       "search": 2
+      },
+      "ns": {
+       "achieved": 27,
+       "fastest_certified": true,
+       "gaps_certified": 26,
+       "gaps": 26,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 27
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 18.504619958504918,
+     "wall_min": 16.740172417019494,
+     "wall_max": 20.269067499990342,
+     "cpu_median": 15.7038235,
+     "peak_rss_mib": 18.421875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 238,
+      "states": 19914,
+      "relaxations": 511132,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 20.2628,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 18,
+       "lagrangian": 6,
+       "search": 2
+      },
+      "ns": {
+       "achieved": 27,
+       "fastest_certified": true,
+       "gaps_certified": 26,
+       "gaps": 26,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 27
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 8.26274143748742,
+     "wall_min": 7.880766666989075,
+     "wall_max": 8.644716207985766,
+     "cpu_median": 8.463804,
+     "peak_rss_mib": 17.578125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 238,
+      "states": 19914,
+      "relaxations": 511132,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 8.63835,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 18,
+       "lagrangian": 6,
+       "search": 2
+      },
+      "ns": {
+       "achieved": 27,
+       "fastest_certified": true,
+       "gaps_certified": 26,
+       "gaps": 26,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 27
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 12.355088249998516,
+     "wall_min": 12.295595917006722,
+     "wall_max": 12.414580582990311,
+     "cpu_median": 8.853379499999999,
+     "peak_rss_mib": 19.65625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 238,
+      "states": 19914,
+      "relaxations": 511132,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 12.2862,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 18,
+       "lagrangian": 6,
+       "search": 2
+      },
+      "ns": {
+       "achieved": 27,
+       "fastest_certified": true,
+       "gaps_certified": 26,
+       "gaps": 26,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 27
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 7.928178457979811,
+     "wall_min": 7.5803155829780735,
+     "wall_max": 8.27604133298155,
+     "cpu_median": 8.4632085,
+     "peak_rss_mib": 21.5,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 238,
+      "states": 19914,
+      "relaxations": 511132,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 8.26916,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 18,
+       "lagrangian": 6,
+       "search": 2
+      },
+      "ns": {
+       "achieved": 27,
+       "fastest_certified": true,
+       "gaps_certified": 26,
+       "gaps": 26,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 27
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-n",
+   "instance": "NS-n3",
+   "arguments": "-n 3 -t 8 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.10052714550693054,
+     "wall_min": 0.09416983302799053,
+     "wall_max": 0.10688445798587054,
+     "cpu_median": 0.3850135,
+     "peak_rss_mib": 21.203125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 235,
+      "states": 10239,
+      "relaxations": 173627,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0870438,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 31,
+       "lagrangian": 1
+      },
+      "ns": {
+       "achieved": 33,
+       "fastest_certified": true,
+       "gaps_certified": 32,
+       "gaps": 32,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 33
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.08135599999513943,
+     "wall_min": 0.0802633749844972,
+     "wall_max": 0.08244862500578165,
+     "cpu_median": 0.346431,
+     "peak_rss_mib": 19.484375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 234,
+      "states": 10239,
+      "relaxations": 173627,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0755545,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 31,
+       "lagrangian": 1
+      },
+      "ns": {
+       "achieved": 33,
+       "fastest_certified": true,
+       "gaps_certified": 32,
+       "gaps": 32,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 33
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.10630477100494318,
+     "wall_min": 0.10555054200813174,
+     "wall_max": 0.10705900000175461,
+     "cpu_median": 0.39153849999999996,
+     "peak_rss_mib": 18.859375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 235,
+      "states": 10239,
+      "relaxations": 173627,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.100301,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 31,
+       "lagrangian": 1
+      },
+      "ns": {
+       "achieved": 33,
+       "fastest_certified": true,
+       "gaps_certified": 32,
+       "gaps": 32,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 33
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.09528554200369399,
+     "wall_min": 0.07855183401261456,
+     "wall_max": 0.11201924999477342,
+     "cpu_median": 0.364126,
+     "peak_rss_mib": 18.640625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 235,
+      "states": 10239,
+      "relaxations": 173627,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0732354,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 31,
+       "lagrangian": 1
+      },
+      "ns": {
+       "achieved": 33,
+       "fastest_certified": true,
+       "gaps_certified": 32,
+       "gaps": 32,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 33
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.08702335400448646,
+     "wall_min": 0.07633291601086967,
+     "wall_max": 0.09771379199810326,
+     "cpu_median": 0.3458115,
+     "peak_rss_mib": 20.65625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 234,
+      "states": 10239,
+      "relaxations": 173627,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0687418,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 31,
+       "lagrangian": 1
+      },
+      "ns": {
+       "achieved": 33,
+       "fastest_certified": true,
+       "gaps_certified": 32,
+       "gaps": 32,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 33
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.09668087550380733,
+     "wall_min": 0.07715929200639948,
+     "wall_max": 0.11620245900121517,
+     "cpu_median": 0.357306,
+     "peak_rss_mib": 20.84375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 234,
+      "states": 10239,
+      "relaxations": 173627,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.0714215,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 31,
+       "lagrangian": 1
+      },
+      "ns": {
+       "achieved": 33,
+       "fastest_certified": true,
+       "gaps_certified": 32,
+       "gaps": 32,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 33
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-n",
+   "instance": "NS-n4",
+   "arguments": "-n 4 -t 8 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.20709318749140948,
+     "wall_min": 0.20593787499819882,
+     "wall_max": 0.20824849998462014,
+     "cpu_median": 1.0186695,
+     "peak_rss_mib": 28.359375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 354,
+      "states": 20952,
+      "relaxations": 357006,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.203211,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 3
+      },
+      "ns": {
+       "achieved": 51,
+       "fastest_certified": true,
+       "gaps_certified": 50,
+       "gaps": 50,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 51
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.18189029200584628,
+     "wall_min": 0.16500970898778178,
+     "wall_max": 0.19877087502391078,
+     "cpu_median": 0.869965,
+     "peak_rss_mib": 28.953125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 354,
+      "states": 20952,
+      "relaxations": 357006,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.156869,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 3
+      },
+      "ns": {
+       "achieved": 51,
+       "fastest_certified": true,
+       "gaps_certified": 50,
+       "gaps": 50,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 51
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.1739147289918037,
+     "wall_min": 0.162039916991489,
+     "wall_max": 0.18578954099211842,
+     "cpu_median": 0.9937255,
+     "peak_rss_mib": 27.9375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 354,
+      "states": 20952,
+      "relaxations": 357006,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.156315,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 3
+      },
+      "ns": {
+       "achieved": 51,
+       "fastest_certified": true,
+       "gaps_certified": 50,
+       "gaps": 50,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 51
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.22125170849903952,
+     "wall_min": 0.20502562500769272,
+     "wall_max": 0.23747779199038632,
+     "cpu_median": 1.0295869999999998,
+     "peak_rss_mib": 28.34375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 354,
+      "states": 20952,
+      "relaxations": 357006,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.229056,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 3
+      },
+      "ns": {
+       "achieved": 51,
+       "fastest_certified": true,
+       "gaps_certified": 50,
+       "gaps": 50,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 51
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.16597014549188316,
+     "wall_min": 0.16242020798381418,
+     "wall_max": 0.16952008299995214,
+     "cpu_median": 0.8515634999999999,
+     "peak_rss_mib": 27.15625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 354,
+      "states": 20952,
+      "relaxations": 357006,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.164439,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 3
+      },
+      "ns": {
+       "achieved": 51,
+       "fastest_certified": true,
+       "gaps_certified": 50,
+       "gaps": 50,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 51
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.17493950048810802,
+     "wall_min": 0.17398008398595266,
+     "wall_max": 0.1758989169902634,
+     "cpu_median": 0.8802939999999999,
+     "peak_rss_mib": 28.140625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 354,
+      "states": 20952,
+      "relaxations": 357006,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.167012,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 47,
+       "lagrangian": 3
+      },
+      "ns": {
+       "achieved": 51,
+       "fastest_certified": true,
+       "gaps_certified": 50,
+       "gaps": 50,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 51
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-n",
+   "instance": "NS-n5",
+   "arguments": "-n 5 -t 8 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.7829400420014281,
+     "wall_min": 0.7343540840083733,
+     "wall_max": 0.8315259999944828,
+     "cpu_median": 3.454899,
+     "peak_rss_mib": 42.46875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.82306,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.4293911254935665,
+     "wall_min": 0.4247845840000082,
+     "wall_max": 0.43399766698712483,
+     "cpu_median": 2.2720190000000002,
+     "peak_rss_mib": 40.96875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.427567,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.7726936245016987,
+     "wall_min": 0.7525168329884764,
+     "wall_max": 0.7928704160149209,
+     "cpu_median": 3.530573,
+     "peak_rss_mib": 40.921875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.784266,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.7887225629965542,
+     "wall_min": 0.7829706670017913,
+     "wall_max": 0.7944744589913171,
+     "cpu_median": 3.4629975,
+     "peak_rss_mib": 39.703125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.776148,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.5744129790109582,
+     "wall_min": 0.5600242080108728,
+     "wall_max": 0.5888017500110436,
+     "cpu_median": 2.270543,
+     "peak_rss_mib": 39.546875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.581615,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 0.4643098124943208,
+     "wall_min": 0.4424656670016702,
+     "wall_max": 0.48615395798697136,
+     "cpu_median": 2.2753514999999997,
+     "peak_rss_mib": 42.65625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 458,
+      "states": 32346,
+      "relaxations": 589539,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 0.475341,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 72
+      },
+      "ns": {
+       "achieved": 73,
+       "fastest_certified": true,
+       "gaps_certified": 72,
+       "gaps": 72,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 73
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-n",
+   "instance": "NS-n6",
+   "arguments": "-n 6 -t 8 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 4.678786708507687,
+     "wall_min": 4.505110084020998,
+     "wall_max": 4.852463332994375,
+     "cpu_median": 12.024889,
+     "peak_rss_mib": 60.84375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 541,
+      "states": 44425,
+      "relaxations": 869343,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 4.84333,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 84,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 89,
+       "fastest_certified": true,
+       "gaps_certified": 88,
+       "gaps": 88,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 89
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 2.118732145492686,
+     "wall_min": 2.0361500830040313,
+     "wall_max": 2.2013142079813406,
+     "cpu_median": 5.7153635,
+     "peak_rss_mib": 76.21875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 542,
+      "states": 44425,
+      "relaxations": 869343,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 2.1909,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 84,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 89,
+       "fastest_certified": true,
+       "gaps_certified": 88,
+       "gaps": 88,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 89
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 4.512738666991936,
+     "wall_min": 4.465793416980887,
+     "wall_max": 4.559683917002985,
+     "cpu_median": 12.0220535,
+     "peak_rss_mib": 59.1875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 541,
+      "states": 44425,
+      "relaxations": 869343,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 4.54918,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 84,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 89,
+       "fastest_certified": true,
+       "gaps_certified": 88,
+       "gaps": 88,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 89
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 3.5813473540038103,
+     "wall_min": 3.3410857080016285,
+     "wall_max": 3.821609000005992,
+     "cpu_median": 12.000996,
+     "peak_rss_mib": 57.984375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 541,
+      "states": 44425,
+      "relaxations": 869343,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 3.81528,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 84,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 89,
+       "fastest_certified": true,
+       "gaps_certified": 88,
+       "gaps": 88,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 89
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 1.4687322084937477,
+     "wall_min": 1.4585530420008581,
+     "wall_max": 1.4789113749866374,
+     "cpu_median": 5.6935755,
+     "peak_rss_mib": 71.4375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 542,
+      "states": 44425,
+      "relaxations": 869343,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 1.46571,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 84,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 89,
+       "fastest_certified": true,
+       "gaps_certified": 88,
+       "gaps": 88,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 89
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 1.0984434584970586,
+     "wall_min": 0.9977833750017453,
+     "wall_max": 1.199103541992372,
+     "cpu_median": 5.7450685,
+     "peak_rss_mib": 71.890625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 542,
+      "states": 44425,
+      "relaxations": 869343,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 1.19332,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 84,
+       "lagrangian": 4
+      },
+      "ns": {
+       "achieved": 89,
+       "fastest_certified": true,
+       "gaps_certified": 88,
+       "gaps": 88,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "identical",
+     "front_size": 89
+    }
+   }
+  },
+  {
+   "suite": "sweep-ns-n",
+   "instance": "NS-n8",
+   "arguments": "-n 8 -t 8 -p 3 -C 2 -E 1 -W 3 -r 100",
+   "variants": {
+    "off": {
+     "switches": "all=off",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 32.37895087551442,
+     "wall_min": 32.36216741701355,
+     "wall_max": 32.39573433401529,
+     "cpu_median": 92.00283400000001,
+     "peak_rss_mib": 224.390625,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 712,
+      "states": 65518,
+      "relaxations": 1555247,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 32.3514,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 28,
+       "lagrangian": 2,
+       "open": 61,
+       "roles": 1
+      },
+      "ns": {
+       "achieved": 93,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 92,
+       "exact": false,
+       "uncertified": [
+        [
+         1407,
+         1516
+        ],
+        [
+         1516,
+         1576
+        ],
+        [
+         1576,
+         1607
+        ],
+        [
+         1607,
+         1645
+        ],
+        [
+         1645,
+         1700
+        ],
+        [
+         1700,
+         1790
+        ],
+        [
+         1790,
+         1821
+        ],
+        [
+         1821,
+         1838
+        ],
+        [
+         1838,
+         1845
+        ],
+        [
+         1845,
+         1869
+        ],
+        [
+         1869,
+         1900
+        ],
+        [
+         1900,
+         1922
+        ],
+        [
+         1922,
+         2001
+        ],
+        [
+         2001,
+         2021
+        ],
+        [
+         2021,
+         2035
+        ],
+        [
+         2035,
+         2069
+        ],
+        [
+         2069,
+         2100
+        ],
+        [
+         2100,
+         2114
+        ],
+        [
+         2114,
+         2167
+        ],
+        [
+         2167,
+         2201
+        ],
+        [
+         2201,
+         2260
+        ],
+        [
+         2260,
+         2286
+        ],
+        [
+         2286,
+         2314
+        ],
+        [
+         2314,
+         2409
+        ],
+        [
+         2409,
+         2423
+        ],
+        [
+         2423,
+         2460
+        ],
+        [
+         2460,
+         2483
+        ],
+        [
+         2483,
+         2494
+        ],
+        [
+         2494,
+         2528
+        ],
+        [
+         2528,
+         2607
+        ],
+        [
+         2607,
+         2697
+        ],
+        [
+         2697,
+         2728
+        ],
+        [
+         2728,
+         2745
+        ],
+        [
+         2745,
+         2752
+        ],
+        [
+         2752,
+         2793
+        ],
+        [
+         2793,
+         2807
+        ],
+        [
+         2807,
+         2829
+        ],
+        [
+         2829,
+         2908
+        ],
+        [
+         2908,
+         2942
+        ],
+        [
+         2942,
+         2976
+        ],
+        [
+         2976,
+         3021
+        ],
+        [
+         3021,
+         3074
+        ],
+        [
+         3074,
+         3108
+        ],
+        [
+         3108,
+         3193
+        ],
+        [
+         3193,
+         3207
+        ],
+        [
+         3207,
+         3221
+        ],
+        [
+         3221,
+         3300
+        ],
+        [
+         3300,
+         3322
+        ],
+        [
+         3322,
+         3390
+        ],
+        [
+         3390,
+         3407
+        ],
+        [
+         3407,
+         3409
+        ],
+        [
+         3409,
+         3435
+        ],
+        [
+         3435,
+         3469
+        ],
+        [
+         3469,
+         3500
+        ],
+        [
+         3500,
+         3621
+        ],
+        [
+         3621,
+         3635
+        ],
+        [
+         3635,
+         3714
+        ],
+        [
+         3714,
+         3736
+        ],
+        [
+         3736,
+         3849
+        ],
+        [
+         3849,
+         3883
+        ],
+        [
+         3883,
+         4023
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 93
+    },
+    "role-dp": {
+     "switches": "all=off,role-dp=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 12.18214091649861,
+     "wall_min": 11.410552917019231,
+     "wall_max": 12.95372891597799,
+     "cpu_median": 26.159666,
+     "peak_rss_mib": 211.546875,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 658,
+      "states": 65518,
+      "relaxations": 1555247,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 11.4025,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 92,
+       "lagrangian": 2,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 97,
+       "fastest_certified": true,
+       "gaps_certified": 96,
+       "gaps": 96,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 97
+    },
+    "schedule-search": {
+     "switches": "all=off,schedule-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 31.415993875009008,
+     "wall_min": 30.885559874994215,
+     "wall_max": 31.9464278750238,
+     "cpu_median": 114.25771549999999,
+     "peak_rss_mib": 220.28125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 712,
+      "states": 65518,
+      "relaxations": 1555247,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 31.9327,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 28,
+       "lagrangian": 2,
+       "open": 61,
+       "roles": 1
+      },
+      "ns": {
+       "achieved": 93,
+       "fastest_certified": true,
+       "gaps_certified": 31,
+       "gaps": 92,
+       "exact": false,
+       "uncertified": [
+        [
+         1407,
+         1516
+        ],
+        [
+         1516,
+         1576
+        ],
+        [
+         1576,
+         1607
+        ],
+        [
+         1607,
+         1645
+        ],
+        [
+         1645,
+         1700
+        ],
+        [
+         1700,
+         1790
+        ],
+        [
+         1790,
+         1821
+        ],
+        [
+         1821,
+         1838
+        ],
+        [
+         1838,
+         1845
+        ],
+        [
+         1845,
+         1869
+        ],
+        [
+         1869,
+         1900
+        ],
+        [
+         1900,
+         1922
+        ],
+        [
+         1922,
+         2001
+        ],
+        [
+         2001,
+         2021
+        ],
+        [
+         2021,
+         2035
+        ],
+        [
+         2035,
+         2069
+        ],
+        [
+         2069,
+         2100
+        ],
+        [
+         2100,
+         2114
+        ],
+        [
+         2114,
+         2167
+        ],
+        [
+         2167,
+         2201
+        ],
+        [
+         2201,
+         2260
+        ],
+        [
+         2260,
+         2286
+        ],
+        [
+         2286,
+         2314
+        ],
+        [
+         2314,
+         2409
+        ],
+        [
+         2409,
+         2423
+        ],
+        [
+         2423,
+         2460
+        ],
+        [
+         2460,
+         2483
+        ],
+        [
+         2483,
+         2494
+        ],
+        [
+         2494,
+         2528
+        ],
+        [
+         2528,
+         2607
+        ],
+        [
+         2607,
+         2697
+        ],
+        [
+         2697,
+         2728
+        ],
+        [
+         2728,
+         2745
+        ],
+        [
+         2745,
+         2752
+        ],
+        [
+         2752,
+         2793
+        ],
+        [
+         2793,
+         2807
+        ],
+        [
+         2807,
+         2829
+        ],
+        [
+         2829,
+         2908
+        ],
+        [
+         2908,
+         2942
+        ],
+        [
+         2942,
+         2976
+        ],
+        [
+         2976,
+         3021
+        ],
+        [
+         3021,
+         3074
+        ],
+        [
+         3074,
+         3108
+        ],
+        [
+         3108,
+         3193
+        ],
+        [
+         3193,
+         3207
+        ],
+        [
+         3207,
+         3221
+        ],
+        [
+         3221,
+         3300
+        ],
+        [
+         3300,
+         3322
+        ],
+        [
+         3322,
+         3390
+        ],
+        [
+         3390,
+         3407
+        ],
+        [
+         3407,
+         3409
+        ],
+        [
+         3409,
+         3435
+        ],
+        [
+         3435,
+         3469
+        ],
+        [
+         3469,
+         3500
+        ],
+        [
+         3500,
+         3621
+        ],
+        [
+         3621,
+         3635
+        ],
+        [
+         3635,
+         3714
+        ],
+        [
+         3714,
+         3736
+        ],
+        [
+         3736,
+         3849
+        ],
+        [
+         3849,
+         3883
+        ],
+        [
+         3883,
+         4023
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 93
+    },
+    "gap-search": {
+     "switches": "all=off,gap-search=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 30.38100310449954,
+     "wall_min": 30.377901166997617,
+     "wall_max": 30.384105042001465,
+     "cpu_median": 136.84899000000001,
+     "peak_rss_mib": 481.0,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 712,
+      "states": 65518,
+      "relaxations": 1555247,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 30.3627,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 28,
+       "lagrangian": 2,
+       "open": 44,
+       "roles": 1,
+       "search": 17
+      },
+      "ns": {
+       "achieved": 93,
+       "fastest_certified": true,
+       "gaps_certified": 48,
+       "gaps": 92,
+       "exact": false,
+       "uncertified": [
+        [
+         2100,
+         2114
+        ],
+        [
+         2114,
+         2167
+        ],
+        [
+         2167,
+         2201
+        ],
+        [
+         2201,
+         2260
+        ],
+        [
+         2260,
+         2286
+        ],
+        [
+         2286,
+         2314
+        ],
+        [
+         2314,
+         2409
+        ],
+        [
+         2409,
+         2423
+        ],
+        [
+         2423,
+         2460
+        ],
+        [
+         2460,
+         2483
+        ],
+        [
+         2483,
+         2494
+        ],
+        [
+         2494,
+         2528
+        ],
+        [
+         2528,
+         2607
+        ],
+        [
+         2607,
+         2697
+        ],
+        [
+         2697,
+         2728
+        ],
+        [
+         2728,
+         2745
+        ],
+        [
+         2745,
+         2752
+        ],
+        [
+         2752,
+         2793
+        ],
+        [
+         2793,
+         2807
+        ],
+        [
+         2807,
+         2829
+        ],
+        [
+         2829,
+         2908
+        ],
+        [
+         2908,
+         2942
+        ],
+        [
+         2942,
+         2976
+        ],
+        [
+         2976,
+         3021
+        ],
+        [
+         3021,
+         3074
+        ],
+        [
+         3074,
+         3108
+        ],
+        [
+         3108,
+         3193
+        ],
+        [
+         3193,
+         3207
+        ],
+        [
+         3207,
+         3221
+        ],
+        [
+         3221,
+         3300
+        ],
+        [
+         3300,
+         3322
+        ],
+        [
+         3322,
+         3390
+        ],
+        [
+         3390,
+         3407
+        ],
+        [
+         3407,
+         3409
+        ],
+        [
+         3409,
+         3435
+        ],
+        [
+         3435,
+         3469
+        ],
+        [
+         3469,
+         3500
+        ],
+        [
+         3500,
+         3621
+        ],
+        [
+         3621,
+         3635
+        ],
+        [
+         3635,
+         3714
+        ],
+        [
+         3714,
+         3736
+        ],
+        [
+         3736,
+         3849
+        ],
+        [
+         3849,
+         3883
+        ],
+        [
+         3883,
+         4023
+        ]
+       ]
+      }
+     },
+     "certificate": "bracket",
+     "certificate_detail": "",
+     "optimality": "consistent",
+     "front_size": 93
+    },
+    "on": {
+     "switches": "all=on",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 7.724610207995283,
+     "wall_min": 7.373575000005076,
+     "wall_max": 8.075645415985491,
+     "cpu_median": 24.5953125,
+     "peak_rss_mib": 206.28125,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 658,
+      "states": 65518,
+      "relaxations": 1555247,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 8.06579,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 92,
+       "lagrangian": 2,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 97,
+       "fastest_certified": true,
+       "gaps_certified": 96,
+       "gaps": 96,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 97
+    },
+    "default": {
+     "switches": "",
+     "status": "ok",
+     "repetitions": 2,
+     "wall_median": 8.857413500008988,
+     "wall_min": 8.791163959016558,
+     "wall_max": 8.923663041001419,
+     "cpu_median": 24.3501565,
+     "peak_rss_mib": 198.59375,
+     "stats": {
+      "bracket": 0,
+      "pairs": 0,
+      "chains": 0,
+      "monotone": 0,
+      "exact_calls": 658,
+      "states": 65518,
+      "relaxations": 1555247,
+      "s_table": 0.0,
+      "s_bracket": 0.0,
+      "s_chains": 0.0,
+      "s_exact": 8.91415,
+      "s_plans": 0.0,
+      "gap_proofs": {
+       "balanced": 92,
+       "lagrangian": 2,
+       "roles": 2
+      },
+      "ns": {
+       "achieved": 97,
+       "fastest_certified": true,
+       "gaps_certified": 96,
+       "gaps": 96,
+       "exact": true,
+       "uncertified": []
+      }
+     },
+     "certificate": "accepted",
+     "certificate_detail": "certificate accepted, assuming A1-NS",
+     "optimality": "consistent",
+     "front_size": 97
+    }
+   }
+  }
+ ]
+}
