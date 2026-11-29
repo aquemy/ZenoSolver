@@ -19,6 +19,7 @@ const std::vector<Entry>& registry()
         {"forest-prune", &Switches::forestPrune},
         {"forest-merge", &Switches::forestMerge},
         {"thread-pool", &Switches::threadPool},
+        {"step-functions", &Switches::stepFunctions},
     };
     return entries;
 }

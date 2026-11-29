@@ -25,6 +25,10 @@ struct Switches
     /// of creating threads at every call (zeno/parallel.hpp). Process-wide:
     /// solveFront and solveBracket apply it when they start.
     bool threadPool = true;
+    /// step-functions: the symmetric solver computes the bounds L and U (pairs)
+    /// at every level at once, as step functions of T (zeno/step_function.hpp),
+    /// and runs per-level programs only where they differ.
+    bool stepFunctions = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.

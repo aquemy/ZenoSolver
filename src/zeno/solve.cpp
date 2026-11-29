@@ -4,10 +4,12 @@
 #include <zeno/one_plane.hpp>
 #include <zeno/parallel.hpp>
 #include <zeno/reduce.hpp>
+#include <zeno/step_function.hpp>
 
 #include <algorithm>
 #include <chrono>
 #include <mutex>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -66,7 +68,24 @@ public:
         , levels_(r.lowestLevel(), sweep_ ? r.highestLevel() : r.lowestLevel())
         , G_(build(r, options.table, stats))
         , switches_(options.switches)
-    {}
+    {
+        if(switches_.stepFunctions)
+        {
+            // L and U at every level at once; the per-level programs then run
+            // only where they differ.
+            const auto start = Clock::now();
+            LevelStats work[2];
+            std::vector<StepFunction> f(2);
+            parallelFor(2, threads_, [&](std::size_t k) {
+                f[k] = k == 0 ? relaxedFunction(r_, G_, r_.highestLevel(), &work[0]) : forestFunction(r_, G_, r_.highestLevel(), 2, &work[1]);
+            });
+            lowerFn_ = std::move(f[0]);
+            upperFn_ = std::move(f[1]);
+            addWork(work[0]);
+            addWork(work[1]);
+            stats_.secondsBracket += secondsSince(start);
+        }
+    }
 
     /// Plans for the front points, from the smallest tree bound that reaches E.
     std::vector<Plan> plans(const Instance& instance, const Front& front)
@@ -129,8 +148,8 @@ private:
     {
         LevelStats work;
         // U first: every later program is pruned with the best upper bound so far.
-        Cost U = forestCost(r_, G_, T, 2, &work, tuning(kInfCost));
-        const Cost L = relaxedCost(r_, G_, T, &work, tuning(U));
+        Cost U = upperFn_ ? (*upperFn_)(T) : forestCost(r_, G_, T, 2, &work, tuning(kInfCost));
+        const Cost L = lowerFn_ ? (*lowerFn_)(T) : relaxedCost(r_, G_, T, &work, tuning(U));
         Cost value = U;
         how = L == U ? LevelSource::Bracket : LevelSource::Pairs;
         if(L != U && r_.maxTree() >= 3)
@@ -207,8 +226,8 @@ private:
         parallelFor(levels_.size(), threads_, [&](std::size_t i) {
             LevelStats work;
             const Time T = levels_.level(i);
-            levels_.upper[i] = forestCost(r_, G_, T, 2, &work, tuning(kInfCost));
-            levels_.lower[i] = relaxedCost(r_, G_, T, &work, tuning(levels_.upper[i]));
+            levels_.upper[i] = upperFn_ ? (*upperFn_)(T) : forestCost(r_, G_, T, 2, &work, tuning(kInfCost));
+            levels_.lower[i] = lowerFn_ ? (*lowerFn_)(T) : relaxedCost(r_, G_, T, &work, tuning(levels_.upper[i]));
             if(levels_.lower[i] > levels_.upper[i])
                 throw std::logic_error("solveFront: L > U at level " + std::to_string(T));
             if(levels_.lower[i] == levels_.upper[i])
@@ -222,7 +241,7 @@ private:
             stats_.closedByBracket += levels_.source[i] == LevelSource::Bracket;
             stats_.closedByPairs += levels_.source[i] == LevelSource::Pairs;
         }
-        stats_.secondsBracket = secondsSince(start);
+        stats_.secondsBracket += secondsSince(start);
     }
 
     // U3 on the open levels; exact when trees need at most 3 planes.
@@ -334,6 +353,7 @@ private:
     Levels levels_;
     OnePlaneTable G_;
     Switches switches_;
+    std::optional<StepFunction> lowerFn_, upperFn_; ///< L and U at every level (step-functions)
 };
 } // namespace
 
