@@ -33,6 +33,13 @@ struct Switches
     /// bracket takes its fast path: a flat state index, options by cost with a
     /// stop at the target, sparse norms, the last plane by lookup.
     bool roleDp = true;
+    /// schedule-search: the exact schedule search of a role configuration
+    /// (exactSchedule) builds only valid matchings, with symmetry and
+    /// availability cuts.
+    bool scheduleSearch = true;
+    /// gap-search: the exact search of a gap (searchGap) uses sparse norms, the
+    /// last plane by lookup, and a balance bound.
+    bool gapSearch = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.

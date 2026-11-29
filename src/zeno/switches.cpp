@@ -21,6 +21,8 @@ const std::vector<Entry>& registry()
         {"thread-pool", &Switches::threadPool},
         {"step-functions", &Switches::stepFunctions},
         {"role-dp", &Switches::roleDp},
+        {"schedule-search", &Switches::scheduleSearch},
+        {"gap-search", &Switches::gapSearch},
     };
     return entries;
 }

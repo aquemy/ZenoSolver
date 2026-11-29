@@ -47,8 +47,13 @@ struct ExactSchedule
 /// optimal for fixed orders and matching, so with `complete` the absence of
 /// a result proves that the configuration's least makespan is >= below.
 /// Gives up (complete = false) after `budget` steps or at `deadline`.
+///
+/// With `fast` (switch schedule-search), the matchings are built pick-up by
+/// pick-up over valid drop-offs only, with interchangeable pick-ups (one
+/// plane, one city) in a fixed order, and branches cut where a passenger is
+/// available too late to finish before `below`: the same answer, less work.
 [[nodiscard]] ExactSchedule exactSchedule(const Instance& instance, const ReducedInstance& r, const RoleConfig& config, Time below,
-                                          std::size_t budget = 2'000'000, Deadline deadline = Deadline::max());
+                                          std::size_t budget = 2'000'000, Deadline deadline = Deadline::max(), bool fast = false);
 
 struct GapSearch
 {
@@ -72,7 +77,14 @@ struct GapSearch
 /// Closed is a proof under (A1-NS) for every feasible plan, also when a city
 /// has d = dbar = 0 (Theorem 5.3; Corollary 5.6).
 /// Stops (Incomplete) after `budget` steps or at `deadline`.
+///
+/// With `fast` (switch gap-search): each option's imbalance updated over its
+/// nonzero cities, the last plane among the options that cancel the
+/// imbalance only, and a balance bound (the planes still to come cancel the
+/// imbalance v city by city, |v_i| landings at c_i, the rest at c_min or more)
+/// that prunes before the configuration is complete. `fastSchedule` passes the
+/// switch schedule-search to exactSchedule. The outcome is the same.
 [[nodiscard]] GapSearch searchGap(const Instance& instance, const ReducedInstance& r, const OnePlaneTable& fill, const RoleRelaxation& roles,
                                   Time T, Cost costBelow, Time makespanBelow, std::size_t budget = 20'000'000,
-                                  Deadline deadline = Deadline::max());
+                                  Deadline deadline = Deadline::max(), bool fast = false, bool fastSchedule = false);
 } // namespace zeno

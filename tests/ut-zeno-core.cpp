@@ -11,6 +11,7 @@
 #include <zeno/one_plane.hpp>
 #include <zeno/reduce.hpp>
 #include <zeno/solve.hpp>
+#include <zeno/ns_search.hpp>
 #include <zeno/step_function.hpp>
 
 #include "oracle/bruteForce.hpp"
@@ -606,6 +607,50 @@ void testBracketCertificates(std::mt19937& rng, int trials)
     std::cout << "ut-zeno-core: " << written << " non-symmetric certificates checked\n";
 }
 
+// The fast paths of the exact searches (switches gap-search and
+// schedule-search) give the same outcome as the original ones: at every gap
+// of random non-symmetric brackets, closed stays closed and found stays found.
+void testSearchFastPaths(std::mt19937& rng, int trials)
+{
+    int compared = 0;
+    for(int trial = 0; trial < trials; ++trial)
+    {
+        zeno::Instance in = randomInstance(rng, 3, 6, 3, 9);
+        std::uniform_int_distribution<int> value(0, 12);
+        for(auto& v : in.dbar)
+            v = value(rng);
+        if(in.symmetric())
+            continue;
+        zeno::SolveOptions off;
+        off.switches = {};
+        zeno::applySwitches(off.switches, "all=off");
+        const auto bracket = zeno::solveBracket(in, off);
+        const auto r = zeno::reduce(in);
+        zeno::Time maxLevel = 0;
+        for(const auto& point : bracket.upper)
+            maxLevel = std::max(maxLevel, point.makespan / r.makespanPerLevel + 1);
+        const zeno::OnePlaneTable fill(r.fill, r.c, r.maxGroup(), maxLevel);
+        const zeno::RoleRelaxation roles(r, maxLevel);
+        for(std::size_t i = 0; i + 1 < bracket.upper.size(); ++i)
+        {
+            const zeno::Time T = (bracket.upper[i + 1].makespan - 1) / r.makespanPerLevel;
+            const zeno::Cost below = bracket.upper[i].cost;
+            const zeno::Time makespanBelow = bracket.upper[i + 1].makespan;
+            const auto slow = zeno::searchGap(in, r, fill, roles, T, below, makespanBelow, 2'000'000);
+            if(slow.outcome == zeno::GapSearch::Outcome::Incomplete)
+                continue;
+            for(auto [fastGap, fastSchedule] : {std::pair{true, false}, std::pair{false, true}, std::pair{true, true}})
+            {
+                const auto fast = zeno::searchGap(in, r, fill, roles, T, below, makespanBelow, 2'000'000, zeno::Deadline::max(), fastGap, fastSchedule);
+                check(fast.outcome == slow.outcome, "fast gap search (" + std::to_string(fastGap) + std::to_string(fastSchedule) +
+                                                        ") agrees: " + describe(in) + " gap " + std::to_string(i));
+            }
+            ++compared;
+        }
+    }
+    std::cout << "ut-zeno-core: " << compared << " gaps searched with and without the fast paths\n";
+}
+
 // Proposition 5.7 of the theory note: harmful waiting. The role-load bound
 // stays below the true front in two gaps; only the exhaustive search over role
 // configurations (Corollary 5.6) closes them. The bracket must equal the
@@ -897,6 +942,7 @@ int main(int argc, char** argv)
     testBracketSymmetric(rng, trials, sizes);
     testBracketNonSymmetric(rng, trials / 4);
     testBalancedRoles(rng, trials / 4);
+    testSearchFastPaths(rng, trials / 8);
     testMetamorphic(rng, trials, sizes);
     testBracketCertificates(rng, trials / 4);
     testHarmfulWaiting();
