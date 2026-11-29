@@ -140,14 +140,10 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
             return {k.tau + dtau, k.cost + dcost, b, qc, jc, static_cast<int>(i)};
         }
     };
-    struct Head
-    {
-        KidStep step;
-        std::size_t run, index;
-    };
     std::vector<KidStep> candidates;
     std::vector<Run> runs;
-    std::vector<Head> heap;
+    std::vector<KidStep> pool, next;
+    std::vector<std::pair<std::size_t, std::size_t>> spans, nextSpans;
     for(int q = 1; q <= Q; ++q)
     {
         // A plane with q - 1 descendants: its children plus an odd filler.
@@ -228,29 +224,54 @@ ForestProgram::ForestProgram(const ReducedInstance& r, const OnePlaneTable& G, T
             std::uint64_t examined = 0;
             if(tuning.merge)
             {
-                // Heap merge of the runs by (tau, cost): O(N log R).
-                heap.clear();
-                for(std::size_t k = 0; k < runs.size(); ++k)
-                    heap.push_back({runs[k].first(0), k, 0});
-                const auto later = [](const Head& x, const Head& y) {
-                    return x.step.tau != y.step.tau ? x.step.tau > y.step.tau : x.step.cost > y.step.cost;
-                };
-                std::ranges::make_heap(heap, later);
-                while(!heap.empty())
+                // Tournament merge of the runs, Nemhauser-Ullmann style: two
+                // staircases merge in linear time and drop their dominated
+                // points at once, so the lists shrink as they go up.
+                pool.clear();
+                spans.clear();
+                for(const Run& run : runs)
                 {
-                    std::ranges::pop_heap(heap, later);
-                    Head& h = heap.back();
-                    keep(h.step);
-                    ++examined;
-                    const Run& run = runs[h.run];
-                    if(++h.index < run.before->size() && (*run.before)[h.index].tau + run.dtau <= T)
+                    const std::size_t from = pool.size();
+                    for(std::size_t i = 0; i < run.before->size() && (*run.before)[i].tau + run.dtau <= T; ++i)
                     {
-                        h.step = run.first(h.index);
-                        std::ranges::push_heap(heap, later);
+                        const KidStep k = run.first(i);
+                        ++examined;
+                        if(!prune.drop(k.cost, j))
+                            pool.push_back(k);
                     }
-                    else
-                        heap.pop_back();
+                    if(pool.size() > from)
+                        spans.emplace_back(from, pool.size());
                 }
+                while(spans.size() > 1)
+                {
+                    next.clear();
+                    nextSpans.clear();
+                    for(std::size_t k = 0; k < spans.size(); k += 2)
+                    {
+                        const std::size_t from = next.size();
+                        if(k + 1 == spans.size())
+                            next.insert(next.end(), pool.begin() + static_cast<std::ptrdiff_t>(spans[k].first),
+                                        pool.begin() + static_cast<std::ptrdiff_t>(spans[k].second));
+                        else
+                        {
+                            auto [a, ae] = spans[k];
+                            auto [b, be] = spans[k + 1];
+                            while(a < ae || b < be)
+                            {
+                                const bool takeA = b == be || (a < ae && (pool[a].tau != pool[b].tau ? pool[a].tau < pool[b].tau : pool[a].cost < pool[b].cost));
+                                const KidStep& c = takeA ? pool[a++] : pool[b++];
+                                if(next.size() == from || c.cost < next.back().cost)
+                                    next.push_back(c);
+                            }
+                        }
+                        nextSpans.emplace_back(from, next.size());
+                    }
+                    std::swap(pool, next);
+                    std::swap(spans, nextSpans);
+                }
+                if(!spans.empty())
+                    for(std::size_t i = spans[0].first; i < spans[0].second; ++i)
+                        keep(pool[i]);
             }
             else
             {

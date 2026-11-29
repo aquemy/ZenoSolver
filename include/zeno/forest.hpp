@@ -46,9 +46,12 @@ struct LinkForest
 /// something above `bound` (possibly +infinity) otherwise, so a caller that
 /// holds an upper bound B on the value it wants loses nothing by passing it.
 ///
-/// merge: ForestProgram combines the children staircases, each already sorted
-/// by tau, with a heap (O(N log R) for N candidates in R staircases) instead
-/// of sorting all candidates (O(N log N)).
+/// merge: ForestProgram combines its R children runs, each already a staircase
+/// sorted by tau, by a tournament of pairwise merges that drop dominated
+/// points at once (Nemhauser-Ullmann): at most O(N log R) for N candidates,
+/// and far less when most candidates are dominated, instead of sorting all of
+/// them (O(N log N)). A heap merge of the runs was tried and gave nothing: the
+/// runs are short, so R is close to N.
 struct ForestTuning
 {
     Cost bound = kInfCost;
