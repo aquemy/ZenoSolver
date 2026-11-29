@@ -47,3 +47,4 @@ public import ZenoFront.RationalPlans
 public import ZenoFront.Complexity
 public import ZenoFront.Counterexamples
 public import ZenoFront.Graph
+public import ZenoFront.Aligned
