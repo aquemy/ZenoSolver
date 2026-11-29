@@ -1319,15 +1319,19 @@ Table&nbsp;2: <span class="math inline">\(E\)</span> on the example instance, co
 <p>For non-symmetric instances the format has a version 2, whose gap kinds rest on the results of the <a href="#sec-nonsymmetric">non-symmetric section</a>: <code>relaxed</code>, the relaxation of Lemma 3.5 with the weight <span class="math inline">\(e\)</span>; <code>roles</code>, <code>lagrangian</code> and <code>balanced</code>, lower bounds on the role configurations (<a href="../proofs.html#node-proposition-8-3" title="Theory note, §8">Proposition 8.3</a> <span class="badge ok">machine-checked</span>, <a href="../proofs.html#node-proposition-8-4" title="Theory note, §8">Proposition 8.4</a> <span class="badge ok">machine-checked</span>, <a href="../proofs.html#node-proposition-8-5" title="Theory note, §8">Proposition 8.5</a> <span class="badge ok">machine-checked</span>); and <code>search</code>, for the gaps that waiting leaves open (<a href="../proofs.html#node-proposition-8-6" title="Theory note, §8">Proposition 8.6</a> <span class="badge ok">machine-checked</span>). The <a href="../solver/certificates.html">certificate format</a> page describes the files.</p>
 <section id="sec-verification" class="level4">
 <h4 class="anchored" data-anchor-id="sec-verification">Verification</h4>
-<p>A certificate moves the trust from the solver to the checker, and the checker to a theorem. Two checkers implement the obligations: <code>zeno check</code>, in C++, and <code>zeno-check</code>, compiled from Lean. Both print the assumptions a certificate relied on, among (S), (A1) or (AΔ), and (A1-NS).</p>
+<p>A certificate moves the trust from the solver to the checker, and the checker to a theorem. Two checkers implement the obligations: <code>zeno check</code>, in C++, and <code>zeno-check</code>, compiled from Lean. Both print the assumptions a certificate relied on, among (S), (A1) or (AΔ), (A1-NS), and (T) for aligned durations, a property of the durations that both test on the certificate.</p>
 <p><strong>The Lean checker.</strong> Its soundness is a theorem for each version of the format.</p>
 <div class="statement">
 <p><a href="../proofs.html#node-theorem-8-2" title="Theory note, §8">Theorem 8.2</a> <span class="badge ok">machine-checked</span> <strong>Version 1 checker.</strong> If <code>Cert.check</code> accepts a certificate of format version 1, its points are the Pareto front of the feasible plans of its instance for every table of flights between central cities satisfying (H), and for every table if all its gaps are <code>relaxed</code>. The same holds for the plans with rational or real times (Lemma 1.3) and, for every table satisfying (H), for the plans whose planes end anywhere.</p>
 </div>
 <p>In Lean, these are <code>Cert.check_sound_hub</code>, <code>Cert.check_sound_relaxed</code>, <code>Cert.check_sound_rat_hub</code> and <code>Cert.check_sound_anywhere_hub</code>, with the corollaries <code>Cert.check_sound_A1</code> under (A1) and <code>Cert.check_sound_ATri</code> under (AΔ).</p>
 <div class="statement">
-<p><a href="../proofs.html#node-theorem-8-7" title="Theory note, §8">Theorem 8.7</a> <span class="badge ok">machine-checked</span> <strong>Version 2 checker.</strong> If <code>Cert2.check</code> accepts a certificate of format version 2, its points are the Pareto front of the feasible plans of its instance, for every table of flights between central cities that satisfies (A1-NS) if the certificate lists (A1-NS), and for every table otherwise.</p>
+<p><a href="../proofs.html#node-theorem-8-7" title="Theory note, §8">Theorem 8.7</a> <span class="badge ok">machine-checked</span> <strong>Version 2 checker.</strong> If <code>Cert2.check</code> accepts a certificate of format version 2 that does not list <code>T+AL</code>, its points are the Pareto front of the feasible plans of its instance, for every table of flights between central cities that satisfies (A1-NS) if the certificate lists (A1-NS), and for every table otherwise.</p>
 </div>
+<div class="statement">
+<p><a href="../proofs.html#node-theorem-8-8" title="Theory note, §8">Theorem 8.8</a> <span class="badge ok">machine-checked</span> <strong>Version 2 checker, aligned certificates.</strong> If <code>Cert2.check</code> accepts a certificate of format version 2 that lists <code>T+AL</code>, its durations are aligned, and its points are the Pareto front of the feasible plans of its instance for every table of flights between central cities that satisfies the hub triangles (T), in particular the triangle inequality.</p>
+</div>
+<p>A certificate does not contain the flights between central cities, so (A1-NS) and (T) are assumptions on them. It does contain the durations to the hubs, so alignment is tested: a certificate that lists <code>T+AL</code> with a crossed pair of cities is rejected.</p>
 <p>On the 66 certificates the C++ solver writes for the benchmark suite, up to 3.9 MB and 240,000 legs, the compiled Lean checker accepts every one, in 33 ms at the median and 2.3 s at most.</p>
 <p><strong>The verified solver.</strong> <code>zeno-front</code> is a solver of its own, written in Lean, with a proof that its output is the Pareto front.</p>
 <div class="statement">
@@ -2015,11 +2019,16 @@ Table&nbsp;6: Status of the Pareto front by setting.
 <td>bracket, then search over configurations (<a href="../proofs.html#node-theorem-8-7" title="Theory note, §8">Theorem 8.7</a>)</td>
 </tr>
 <tr class="even">
-<td>Non-symmetric, (AΔ) only</td>
+<td>Non-symmetric and aligned, under (T), in particular under (AΔ)</td>
+<td>by scheduled configurations (<a href="../proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a>, <a href="../proofs.html#node-corollary-5-13" title="Theory note, §5">Corollary 5.13</a>)</td>
+<td>bracket, then search over configurations (<a href="../proofs.html#node-theorem-8-8" title="Theory note, §8">Theorem 8.8</a>)</td>
+</tr>
+<tr class="odd">
+<td>Non-symmetric, (AΔ) only, with a crossed pair</td>
 <td>not by the shuttle construction of the 2023 version (<a href="../proofs.html#node-example-5-10" title="Theory note, §5">Example 5.10</a>); open</td>
 <td>where the lower bound <span class="math inline">\(L\)</span> meets the plans found (<a href="../proofs.html#node-theorem-8-7" title="Theory note, §8">Theorem 8.7</a>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>General graphs</td>
 <td>not by the reduction of the 2023 version (<a href="../proofs.html#node-example-5-9" title="Theory note, §5">Example 5.9</a>); open</td>
 <td>open</td>
