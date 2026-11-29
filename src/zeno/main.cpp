@@ -16,6 +16,7 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <optional>
 #include <ranges>
 #include <stdexcept>
@@ -61,6 +62,11 @@ Solver (front):
                        from->to[depart,arrive] with the passenger carried (pK)
   --certificate FILE   write a certificate of the front to FILE
   --stats              print solver statistics on stderr
+  --refine-seconds S   non-symmetric instances: stop refining open gaps after
+                       S seconds (default 30); they stay open, with their bounds
+  --switches LIST      turn algorithmic optimisations on or off, for ablation
+                       benchmarks: name=on|off,... (all=off: every one off).
+                       Each is exact: the front does not change
   -h, --help           this help
 )";
 
@@ -252,7 +258,17 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         zeno::writeCertificate(out, zeno::makeBracketCertificate(instance, result));
     }
     if(stats)
+    {
         printStats(result.stats);
+        // How the gaps were closed, for the ablation benchmarks.
+        std::map<std::string, std::size_t> byProof;
+        for(auto proof : result.gapProof)
+            ++byProof[proof == zeno::GapProof::Open ? "open" : proofName(proof)];
+        std::cerr << "gap proofs:";
+        for(const auto& [name, count] : byProof)
+            std::cerr << " " << name << " " << count;
+        std::cerr << "\n";
+    }
     return 0;
 }
 
@@ -272,6 +288,14 @@ int runFront(const std::vector<std::string>& args)
         else if(*v != "auto")
             throw std::invalid_argument("--levels takes auto, sweep or search");
     }
+    if(auto v = takeValue(rest, "--refine-seconds"))
+    {
+        options.refineSeconds = std::stod(*v);
+        if(!(options.refineSeconds >= 0))
+            throw std::invalid_argument("--refine-seconds takes a non-negative number of seconds");
+    }
+    if(auto v = takeValue(rest, "--switches"))
+        zeno::applySwitches(options.switches, *v);
     const auto certificate = takeValue(rest, "--certificate");
     const bool plans = takeFlag(rest, "--plans");
     const bool stats = takeFlag(rest, "--stats");
