@@ -44,7 +44,9 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
 check     verify a front certificate (doc/certificate-format.md) and print
           the assumptions it relied on (S; A1|AD: central flights satisfy
           (A1) or (AΔ), as for the Lean checker, Cert.check_sound_A1 and
-          Cert.check_sound_ATri; A1-NS)
+          Cert.check_sound_ATri; A1-NS; T+AL: central flights satisfy the
+          hub triangles (T), for aligned durations, which the checker tests,
+          Cert2.check_sound_aligned)
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -209,15 +211,50 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         shown.plans = result.plans;
         printPlans(shown, instance.n());
     }
-    // Every bound but lemma R needs (A1-NS) (Corollary 5.4), which a central-flight
-    // table may violate. (AΔ) alone is not enough: short central flights can beat
+    // Every bound but lemma R needs every plan to be weakly dominated by a
+    // scheduled configuration. Two routes prove it: (A1-NS) (Theorem 5.3,
+    // Corollary 5.4), or the hub triangles (T) for aligned durations (Theorem
+    // 5.12). A central-flight table may give neither. (AΔ) alone is not
+    // enough: with a crossed pair of cities, short central flights can beat
     // every role configuration (Example 5.10 of the theory note).
-    const bool a1ns = zeno::checkFlights(instance).a1ns;
-    const auto proved = [&](zeno::GapProof proof) { return proof == zeno::GapProof::Relaxed || (a1ns && proof != zeno::GapProof::Open); };
+    const zeno::FlightAssumptions flights = zeno::checkFlights(instance);
+    const zeno::Alignment& alignment = flights.alignment;
+    const bool dominated = flights.schedDominated();
+    const char* const route = flights.a1ns ? "A1-NS" : zeno::kAlignedRoute; // read when `dominated`
+    const char* const needs = "(A1-NS), or (T) and aligned durations";
+    const auto proved = [&](zeno::GapProof proof) { return proof == zeno::GapProof::Relaxed || (dominated && proof != zeno::GapProof::Open); };
+    const auto city = [](int i) { return "c" + std::to_string(i + 1); };
+    if(alignment.aligned)
+        std::cerr << "hub durations are aligned: C_I and C_G rank no two cities in opposite orders\n";
+    else
+    {
+        const auto x = static_cast<std::size_t>(alignment.x), y = static_cast<std::size_t>(alignment.y);
+        std::cerr << "hub durations are not aligned: " << alignment.crossedPairs << (alignment.crossedPairs == 1 ? " crossed pair" : " crossed pairs")
+                  << " of cities, for example " << city(alignment.x) << " and " << city(alignment.y) << " (d " << instance.d[x] << " < "
+                  << instance.d[y] << ", dbar " << instance.dbar[x] << " > " << instance.dbar[y] << ")\n";
+    }
     if(instance.central)
-        std::cerr << (a1ns ? "central flights satisfy (A1-NS)\n"
-                           : "warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R "
-                             "counts below (under (AΔ) alone, short central flights can beat role configurations: Example 5.10)\n");
+    {
+        if(flights.a1ns)
+            std::cerr << "central flights satisfy (A1-NS)\n";
+        else if(flights.alignedRoute())
+            std::cerr << "central flights violate (A1-NS) but satisfy the hub triangles (T), and the durations are aligned: the bounds below "
+                         "hold by Theorem 5.12\n";
+        else
+        {
+            std::cerr << "warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R "
+                         "counts below (under (AΔ) alone, short central flights can beat role configurations: Example 5.10). Theorem 5.12 "
+                         "does not apply either: ";
+            if(!flights.hubTriangles)
+                std::cerr << "the central flight between " << city(flights.shortI) << " and " << city(flights.shortJ) << " ("
+                          << instance.centralFlight(flights.shortI, flights.shortJ) << ") violates the hub triangles (T)";
+            if(!flights.hubTriangles && !alignment.aligned)
+                std::cerr << ", and ";
+            if(!alignment.aligned)
+                std::cerr << "the durations are not aligned";
+            std::cerr << "\n";
+        }
+    }
     std::size_t closed = 0;
     for(auto proof : result.gapProof)
         closed += proved(proof);
@@ -226,7 +263,7 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     const bool exact = fastest && closed == result.gapProof.size();
     std::cerr << "non-symmetric instance: " << result.upper.size() << " achieved points; fastest makespan "
               << (fastest           ? "certified"
-                  : fastestReached ? "not certified (its bound needs (A1-NS))"
+                  : fastestReached ? std::string("not certified (its bound needs ") + needs + ")"
                                    : "not certified (bound " + std::to_string(result.fastestLower) + ")")
               << "; " << closed << " of " << result.gapProof.size() << " gaps certified; "
               << (exact ? "the front is exact" : "the front is a bracket");
@@ -234,18 +271,19 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     if(exact && !assumptions.empty())
     {
         std::cerr << ", assuming";
+        // BracketResult names the bounds' assumption after its first route.
         for(const auto& a : assumptions)
-            std::cerr << " " << a;
+            std::cerr << " " << (a == "A1-NS" ? route : a);
     }
     std::cerr << "\n";
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
         if(result.gapProof[i] != zeno::GapProof::Open && !proved(result.gapProof[i]))
             std::cerr << "  unproved gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
-                      << ": closed by the " << proofName(result.gapProof[i]) << " bound, which needs (A1-NS)\n";
+                      << ": closed by the " << proofName(result.gapProof[i]) << " bound, which needs " << needs << "\n";
         else if(result.gapProof[i] == zeno::GapProof::Open)
             std::cerr << "  open gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
                       << ": a plan with makespan < " << result.upper[i + 1].makespan << " costs at least " << result.gapLower[i]
-                      << (a1ns ? "" : " if (A1-NS) held") << " (achieved: " << result.upper[i].cost << "; "
+                      << (dominated ? "" : " if (A1-NS) held, or (T) with aligned durations") << " (achieved: " << result.upper[i].cost << "; "
                       << (result.openReason[i] == zeno::BracketResult::OpenReason::Unscheduled
                               ? "a cheaper balanced configuration exists, no schedule found within the gap"
                               : "the exact balanced program gave up")
@@ -268,6 +306,9 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         for(const auto& [name, count] : byProof)
             std::cerr << " " << name << " " << count;
         std::cerr << "\n";
+        const auto yesNo = [](bool b) { return b ? "yes" : "no"; };
+        std::cerr << "flights: A1-NS " << yesNo(flights.a1ns) << ", T " << yesNo(flights.hubTriangles) << ", aligned " << yesNo(alignment.aligned)
+                  << ", crossed pairs " << alignment.crossedPairs << ", route " << (dominated ? route : "none") << "\n";
     }
     return 0;
 }
@@ -343,6 +384,9 @@ int runCheck(const std::vector<std::string>& args)
     if(std::ranges::find(report.relied, std::string(zeno::kA1OrTriangle)) != report.relied.end())
         std::cout << zeno::kA1OrTriangle << ": the forest gaps hold when the central flights satisfy (A1) or (AΔ) "
                   << "(Theorem 4.4, under the hub triangles both imply); the Lean checker is proved sound under both (Cert.check_sound_A1, Cert.check_sound_ATri)\n";
+    if(std::ranges::find(report.relied, std::string(zeno::kAlignedRoute)) != report.relied.end())
+        std::cout << zeno::kAlignedRoute << ": the durations are aligned (checked); the bounds on role configurations hold when the central flights "
+                  << "satisfy the hub triangles (T) (Theorem 5.12); the Lean checker is proved sound for such tables (Cert2.check_sound_aligned)\n";
     return 0;
 }
 
