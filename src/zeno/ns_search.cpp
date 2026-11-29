@@ -107,7 +107,7 @@ Plan templatePlan(const Instance& instance, const ReducedInstance& r, const Temp
 }
 
 ExactSchedule exactSchedule(const Instance& instance, const ReducedInstance& r, const RoleConfig& config, Time below, std::size_t budget,
-                            Deadline deadline)
+                            Deadline deadline, bool fast)
 {
     ExactSchedule result;
     const Durations dur{instance, r};
@@ -206,6 +206,46 @@ ExactSchedule exactSchedule(const Instance& instance, const ReducedInstance& r, 
         }
     };
 
+    // Fast path: matching by backtracking, pick-up by pick-up, over the unused
+    // drop-offs of other planes only. Two pick-ups of one plane in one city
+    // are interchangeable (same legs; the plane orders its pick-ups by release
+    // anyway), so their drop-offs are taken in increasing order. A pick-up
+    // cannot bring its plane back before its passenger's availability plus
+    // the flight back: a branch where that reaches `below` holds no schedule.
+    std::vector<std::vector<std::pair<std::size_t, std::size_t>>> dropsAt(cities.size());
+    std::vector<std::vector<char>> used(cities.size());
+    std::function<void(std::size_t, std::size_t, std::size_t)> assign = [&](std::size_t ci, std::size_t q, std::size_t lowest) {
+        if(found || work > budget)
+            return;
+        if(ci == cities.size())
+        {
+            evaluateMatching();
+            return;
+        }
+        const auto& picksHere = picksAt[cities[ci]];
+        if(q == picksHere.size())
+        {
+            assign(ci + 1, 0, 0);
+            return;
+        }
+        const int x = cities[ci];
+        const auto [pk, pl] = picksHere[q];
+        const auto& here = dropsAt[ci];
+        for(std::size_t d = lowest; d < here.size(); ++d)
+        {
+            if(used[ci][d] || here[d].first == pk)
+                continue;
+            if(available[here[d].first][here[d].second] + dur.east(x) >= below)
+                continue;
+            used[ci][d] = 1;
+            assigned[pk][pl] = here[d];
+            const bool samePlaneNext = q + 1 < picksHere.size() && picksHere[q + 1].first == pk;
+            assign(ci, q + 1, samePlaneNext ? d + 1 : 0);
+            used[ci][d] = 0;
+            if(found || work > budget)
+                return;
+        }
+    };
     // Matching city by city: each pick-up gets a drop-off of another plane.
     std::function<void(std::size_t)> matchCity = [&](std::size_t ci) {
         if(found || work > budget)
@@ -253,7 +293,21 @@ ExactSchedule exactSchedule(const Instance& instance, const ReducedInstance& r, 
                     now += 2 * dur.west(x);
                 }
             }
-            matchCity(0);
+            if(fast)
+            {
+                for(std::size_t ci = 0; ci < cities.size(); ++ci)
+                {
+                    dropsAt[ci].clear();
+                    for(std::size_t u = 0; u < p; ++u)
+                        for(std::size_t j = 0; j < drops[u].size(); ++j)
+                            if(drops[u][j] == cities[ci])
+                                dropsAt[ci].push_back({u, j});
+                    used[ci].assign(dropsAt[ci].size(), 0);
+                }
+                assign(0, 0, 0);
+            }
+            else
+                matchCity(0);
             return;
         }
         std::ranges::sort(drops[k]);
@@ -267,7 +321,7 @@ ExactSchedule exactSchedule(const Instance& instance, const ReducedInstance& r, 
 }
 
 GapSearch searchGap(const Instance& instance, const ReducedInstance& r, const OnePlaneTable& fill, const RoleRelaxation& roles, Time T,
-                    Cost costBelow, Time makespanBelow, std::size_t budget, Deadline deadline)
+                    Cost costBelow, Time makespanBelow, std::size_t budget, Deadline deadline, bool fast, bool fastSchedule)
 {
     GapSearch result;
     const int n = r.n(), s = r.landings(), links = r.t - r.p, p = r.p;
@@ -331,10 +385,36 @@ GapSearch searchGap(const Instance& instance, const ReducedInstance& r, const On
     std::ranges::sort(options, [](const Option& a, const Option& b) { return a.cost < b.cost; });
 
     const auto remaining = remainingPlanesBound(r, roles, T);
+    // Fast path: each option's nonzero cities, the options by imbalance (for
+    // the last plane, which must cancel it), and a balance bound: the planes
+    // still to come cancel the imbalance v city by city, |v_i| landings at
+    // c_i, and their other landings cost c_min or more.
+    std::vector<int> v(at(n), 0); // imbalance of the planes chosen so far
+    const Cost cmin = *std::ranges::min_element(r.c);
+    std::vector<std::vector<std::pair<int, int>>> support(fast ? options.size() : 0);
+    std::map<std::vector<int>, std::vector<std::size_t>> byDelta;
+    if(fast)
+        for(std::size_t o = 0; o < options.size(); ++o)
+        {
+            for(int i = 0; i < n; ++i)
+                if(options[o].delta[at(i)] != 0)
+                    support[o].emplace_back(i, options[o].delta[at(i)]);
+            byDelta[options[o].delta].push_back(o);
+        }
+    const auto balanceBound = [&](int landingsLeft) {
+        int needed = 0;
+        Cost cost = 0;
+        for(int i = 0; i < n; ++i)
+        {
+            const int x = v[at(i)] < 0 ? -v[at(i)] : v[at(i)];
+            needed += x;
+            cost += r.c[at(i)] * x;
+        }
+        return needed > landingsLeft ? kInfCost : cost + static_cast<Cost>(landingsLeft - needed) * cmin;
+    };
     std::size_t work = 0;
     bool incomplete = false;
     std::vector<std::size_t> chosen;
-    std::vector<int> v(at(n), 0);
     std::function<bool(int, std::size_t, int, Cost)> dfs = [&](int k, std::size_t from, int landings, Cost cost) -> bool {
         if(++work > budget || (work % 4096 == 0 && std::chrono::steady_clock::now() >= deadline))
         {
@@ -354,7 +434,7 @@ GapSearch searchGap(const Instance& instance, const ReducedInstance& r, const On
                 config.crossings.push_back(fill.witness(options[o].crossings, options[o].crossingLoad));
             }
             ++result.configurations;
-            const ExactSchedule schedule = exactSchedule(instance, r, config, makespanBelow, budget, deadline);
+            const ExactSchedule schedule = exactSchedule(instance, r, config, makespanBelow, budget, deadline, fastSchedule);
             if(!schedule.complete)
                 incomplete = true;
             if(!schedule.best)
@@ -366,36 +446,69 @@ GapSearch searchGap(const Instance& instance, const ReducedInstance& r, const On
             result.found.emplace(FrontPoint{check.cost, check.makespan}, std::move(plan));
             return true;
         }
-        for(std::size_t o = from; o < options.size(); ++o)
-        {
+        const int planesLeft = p - k - 1;
+        // Plane k takes option o; returns {stop, hit}.
+        const auto take = [&](std::size_t o) -> std::pair<bool, bool> {
             const Option& opt = options[o];
-            if(cost + opt.cost >= costBelow)
-                break; // sorted by cost
-            const int planesLeft = p - k - 1;
             const int after = landings + opt.landings;
             if(after + planesLeft > s)
-                continue;
+                return {false, false};
             if(addCost(cost + opt.cost, remaining[at(planesLeft)][at(s - after)]) >= costBelow)
-                continue;
+                return {false, false};
             int norm = 0;
+            if(fast)
+                for(const auto& [i, d] : support[o])
+                    v[at(i)] += d;
+            else
+                for(int i = 0; i < n; ++i)
+                    v[at(i)] += opt.delta[at(i)];
             for(int i = 0; i < n; ++i)
+                norm += v[at(i)] < 0 ? -v[at(i)] : v[at(i)];
+            const bool fits = norm <= links && (planesLeft != 0 || norm == 0) &&
+                              (!fast || addCost(cost + opt.cost, balanceBound(s - after)) < costBelow);
+            bool hit = false;
+            if(fits)
             {
-                const int x = v[at(i)] + opt.delta[at(i)];
-                norm += x < 0 ? -x : x;
+                chosen.push_back(o);
+                hit = dfs(k + 1, o, after, cost + opt.cost);
+                chosen.pop_back();
             }
-            if(norm > links || (planesLeft == 0 && norm != 0))
-                continue;
+            if(fast)
+                for(const auto& [i, d] : support[o])
+                    v[at(i)] -= d;
+            else
+                for(int i = 0; i < n; ++i)
+                    v[at(i)] -= opt.delta[at(i)];
+            return {hit || (incomplete && work > budget), hit};
+        };
+        if(fast && planesLeft == 0)
+        {
+            // The last plane cancels the imbalance: only the options with delta = -v.
+            std::vector<int> need(at(n));
             for(int i = 0; i < n; ++i)
-                v[at(i)] += opt.delta[at(i)];
-            chosen.push_back(o);
-            const bool hit = dfs(k + 1, o, after, cost + opt.cost);
-            chosen.pop_back();
-            for(int i = 0; i < n; ++i)
-                v[at(i)] -= opt.delta[at(i)];
-            if(hit)
-                return true;
-            if(incomplete && work > budget)
+                need[at(i)] = -v[at(i)];
+            const auto it = byDelta.find(need);
+            if(it == byDelta.end())
                 return false;
+            for(std::size_t o : it->second)
+            {
+                if(o < from)
+                    continue; // canonical order
+                if(cost + options[o].cost >= costBelow)
+                    break; // by increasing cost
+                const auto [stop, hit] = take(o);
+                if(stop)
+                    return hit;
+            }
+            return false;
+        }
+        for(std::size_t o = from; o < options.size(); ++o)
+        {
+            if(cost + options[o].cost >= costBelow)
+                break; // sorted by cost
+            const auto [stop, hit] = take(o);
+            if(stop)
+                return hit;
         }
         return false;
     };

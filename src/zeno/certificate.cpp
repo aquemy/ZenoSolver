@@ -52,13 +52,16 @@ public:
             mu.push_back(original[at(i)]);
         return lagrangianValue(r, checked(T), mu);
     }
-    /// The exact balanced bound, or nothing when the program gives up.
+    /// The exact balanced bound, or nothing when the program gives up. It runs
+    /// the program's fast path, as the solver does by default (switch role-dp):
+    /// with the original path's limits it would give up on gaps the solver
+    /// closed. The Lean checker recomputes the bound independently.
     std::optional<Cost> balanced(Time T, Cost target) const
     {
         if(T < 0)
             return kInfCost;
         const auto remaining = remainingPlanesBound(r, roles_, checked(T));
-        const BalancedRoles program(r, fill_, T, 2'000'000, 50'000'000, target, &remaining);
+        const BalancedRoles program(r, fill_, T, 2'000'000, 50'000'000, target, &remaining, true);
         if(!program.complete())
             return std::nullopt;
         return program.value();

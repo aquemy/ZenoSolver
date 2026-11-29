@@ -49,9 +49,15 @@ public:
     /// remaining[q][j] (a lower bound on q more planes with j more landings)
     /// reaches the target. value() is then the optimum if it is below the
     /// target, and the target itself otherwise (a lower bound).
+    ///
+    /// With `fast` (switch role-dp), the same optimum with less work: a flat
+    /// open-addressing state index, options by increasing cost (the loop stops
+    /// at the first that cannot beat the target), each option's imbalance
+    /// norm updated over its nonzero cities only, and the last plane, which
+    /// must cancel the imbalance, found by one lookup.
     BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill, Time T, std::size_t stateLimit = 2'000'000,
                   std::size_t workLimit = 50'000'000, Cost target = kInfCost,
-                  const std::vector<std::vector<Cost>>* remaining = nullptr);
+                  const std::vector<std::vector<Cost>>* remaining = nullptr, bool fast = false);
 
     [[nodiscard]] bool complete() const noexcept { return complete_; }
     [[nodiscard]] Cost value() const noexcept { return value_; }

@@ -258,7 +258,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             const Time T = wanted[k];
             const auto remaining = remainingPlanesBound(r, roles, T);
             const auto it = target.find(T);
-            const BalancedRoles program(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining);
+            const BalancedRoles program(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining,
+                                        options.switches.roleDp);
             Balanced& b = computed[k];
             b.complete = program.complete();
             b.value = program.value();
@@ -338,7 +339,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 const auto [i, T] = todo[k];
                 const Cost below = i == fastest ? kInfCost : result.upper[i].cost;
                 const Time makespanBelow = i == fastest ? result.upper.front().makespan : result.upper[i + 1].makespan;
-                outcomes[k] = searchGap(instance, r, Gfill, roles, T, below, makespanBelow, options.searchWork, refineUntil);
+                outcomes[k] = searchGap(instance, r, Gfill, roles, T, below, makespanBelow, options.searchWork, refineUntil,
+                                        options.switches.gapSearch, options.switches.scheduleSearch);
             });
             for(std::size_t k = 0; k < todo.size(); ++k)
             {
