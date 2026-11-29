@@ -35,7 +35,7 @@ What it verifies:
 | Version | Gap kinds | Fastest point | Soundness theorem |
 |---|---|---|---|
 | 1 (symmetric) | `relaxed`, `forest` | closed form $2 d_{\min} \lceil s/p \rceil$ | [`Cert.check_sound`](../proofs.qmd#node-theorem-8-2): if `check` accepts, the listed points are exactly the Pareto front of every feasible plan, for every table of central flights satisfying (A1), or every table if all gaps are `relaxed`. `Cert.check_sound_rat` extends it to plans with rational times, `Cert.check_sound_anywhere` to planes ending anywhere (PDDL without plane goals). |
-| 2 (non-symmetric) | `relaxed`, `roles`, `lagrangian`, `balanced`, `search` | `closed`, `relaxed`, `roles`, `balanced`, `search` | [`Cert2.check_sound`](../proofs.qmd#node-theorem-8-7): the same for every feasible plan; under (A1-NS) when a kind other than `relaxed` is used. `search` rests on `schedulableDomination_all`, the Lean form of [Theorem 5.3](../proofs.qmd#node-theorem-5-3) for every plan. |
+| 2 (non-symmetric) | `relaxed`, `roles`, `lagrangian`, `balanced`, `search` | `closed`, `relaxed`, `roles`, `balanced`, `search` | [`Cert2.check_sound`](../proofs.qmd#node-theorem-8-7): the same for every feasible plan; under (A1-NS) when a kind other than `relaxed` is used. For a certificate that lists `T+AL` instead, [`Cert2.check_sound_aligned`](../proofs.qmd#node-theorem-8-8): under the hub triangles (T), the checker having tested that the durations are aligned. `search` rests on `schedulableDomination_all`, the Lean form of [Theorem 5.3](../proofs.qmd#node-theorem-5-3) for every plan. |
 
 For `forest` gaps the Lean checker computes $E$ with the σ-DP over the non-dominated cities, or with
 the tree DP when it estimates that cheaper (`useTreeDP`); it proves only the lower-bound direction,
@@ -87,7 +87,9 @@ What a verdict of `zeno-check`, or a front of `zeno-front`, relies on:
    [§1.5](../proofs.qmd#node-definition-1-6)). Plans may fly central-to-central legs of any duration `dc`,
    wait anywhere and hand passengers over anywhere; planes must end in $C_G$ in `Cert.check_sound`
    (`Cert.check_sound_anywhere` lifts this for version 1); `forest` gaps assume (A1) on `dc`, and
-   the version 2 kinds other than `relaxed` assume (A1-NS).
+   the version 2 kinds other than `relaxed` assume (A1-NS), or the hub triangles (T) when the
+   certificate lists `T+AL`. Alignment is not assumed: `Cert2.check` tests it on the durations
+   (`Cert2.aligned`, `Cert2.aligned_iff`).
 3. **The parser.** `parseAnyCert` and the `main` of `ZenoCheck.lean` / `ZenoFrontMain.lean` are
    outside the verified statement: the theorems are about the parsed values, so a parser bug could
    make the checker verify a different front than the file's. The parser only translates numbers and
