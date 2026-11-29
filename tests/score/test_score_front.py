@@ -36,6 +36,10 @@ FRONT = [(4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36, 8)]
 # dominates 0.84625 and its two ends (4, 20) and (36, 8) dominate 0.2 + 0.24 = 0.44.
 HV_FRONT = 0.84625
 HV_ENDS = 0.44
+# Normalized, the front is (0, 1), (5/16, 2/3), (1/2, 1/2), (5/8, 1/3), (13/16, 1/6), (1, 0). From
+# the ends, a front point f is 1 - f_M away from (0, 1) and 1 - f_c from (1, 0), so IGD+ is
+# (0 + 1/3 + 1/2 + 3/8 + 3/16 + 0) / 6 = 67/288.
+IGD_ENDS = 67 / 288
 
 
 def run_main(*argv):
@@ -80,6 +84,7 @@ class Score(unittest.TestCase):
         self.assertEqual((s["found"], s["front"], s["impossible"]), (6, 6, []))
         self.assertAlmostEqual(s["hv"], 1.0)
         self.assertAlmostEqual(s["eps"], 0.0)
+        self.assertAlmostEqual(s["igd_plus"], 0.0)
         self.assertAlmostEqual(s["ref"], 1.2)
 
     def test_the_two_ends(self):
@@ -88,6 +93,12 @@ class Score(unittest.TestCase):
         self.assertAlmostEqual(s["hv"], HV_ENDS / HV_FRONT)
         # (20, 14) is (0.5, 0.5) normalized; either end is 0.5 away from it.
         self.assertAlmostEqual(s["eps"], 0.5)
+        self.assertAlmostEqual(s["igd_plus"], IGD_ENDS)
+
+    def test_igd_plus_counts_only_where_the_point_is_worse(self):
+        self.assertAlmostEqual(sf.igd_plus([(0, 0)], [(0.3, -0.5)]), 0.3)
+        self.assertAlmostEqual(sf.igd_plus([(0, 0)], [(0.3, 0.4)]), 0.5)
+        self.assertAlmostEqual(sf.igd_plus([(0, 0), (1, 1)], [(0.3, 0.4), (-1, -1)]), 0.0)
 
     def test_dominated_points_add_nothing(self):
         alone = sf.score(FRONT, [(20, 14)])
@@ -95,11 +106,21 @@ class Score(unittest.TestCase):
         self.assertEqual((padded["points"], padded["found"]), (4, 1))
         self.assertAlmostEqual(padded["hv"], alone["hv"])
         self.assertAlmostEqual(padded["eps"], alone["eps"])
+        self.assertAlmostEqual(padded["igd_plus"], alone["igd_plus"])
 
     def test_impossible_points_are_reported_and_left_out(self):
         s = sf.score(FRONT, [(3, 20), (36, 8)])
         self.assertEqual(s["impossible"], [[3, 20]])
-        self.assertAlmostEqual(s["hv"], sf.score(FRONT, [(36, 8)])["hv"])
+        alone = sf.score(FRONT, [(36, 8)])
+        self.assertAlmostEqual(s["hv"], alone["hv"])
+        self.assertAlmostEqual(s["igd_plus"], alone["igd_plus"])
+
+    def test_the_reference_point_changes_the_ranking_of_partial_runs(self):
+        # The page's runs a and b: b ranks first at the default r = 1.2, a at r = 1.5.
+        a = [(20, 14), (4, 20), (36, 8)]
+        b = [(6, 20), (20, 14), (24, 12), (40, 8)]
+        self.assertGreater(sf.score(FRONT, b)["hv"], sf.score(FRONT, a)["hv"])
+        self.assertGreater(sf.score(FRONT, a, ref_coord=1.5)["hv"], sf.score(FRONT, b, ref_coord=1.5)["hv"])
 
     def test_points_beyond_the_reference_add_nothing(self):
         # (52, 8) is at normalized cost 1.5, beyond r = 1.2.
@@ -114,6 +135,7 @@ class Score(unittest.TestCase):
         s = sf.score(FRONT, [])
         self.assertEqual(s["hv"], 0.0)
         self.assertEqual(s["eps"], math.inf)
+        self.assertEqual(s["igd_plus"], math.inf)
 
     def test_front_of_one_point(self):
         s = sf.score([(5, 7)], [(5, 7)])

@@ -7,6 +7,8 @@
 | [Lemma 1.5 (hub triangles)](#node-lemma-1-5) | [machine-checked]{.badge .ok} | §1.4 | `lem-hub-triangles` |
 | [Definition 1.6 (fronts)](#node-definition-1-6) | [Lean definition]{.badge .ok} | §1.5 | `def-front` |
 | [Lemma 1.7 (dominating sets)](#node-lemma-1-7) | [machine-checked]{.badge .ok} | §1.5 | `lem-1-1` |
+| [Definition 1.8 (the hub triangles (T), aligned instances)](#node-definition-1-8) | [Lean definition]{.badge .ok} | §1.6 | `def-aligned` |
+| [Lemma 1.9 (aligned instances and (T))](#node-lemma-1-9) | [machine-checked]{.badge .ok} | §1.6 | `lem-aligned-hub` |
 | [Notation](#node-notation) | [Lean definition]{.badge .ok} | §1.5 |  |
 | [Definition 2.1 (admissible partition)](#node-definition-2-1) | [Lean definition]{.badge .ok} | §2 | `def-2-2` |
 | [Lemma 2.2 (integer form)](#node-lemma-2-2) | [machine-checked]{.badge .ok} | §2 | `lem-2-3` |
@@ -29,6 +31,7 @@
 | [Example 4.6 (an optimal plan with extra landings)](#node-example-4-6) | [machine-checked]{.badge .ok} | §4 | `claim-prop-i-landings` |
 | [Example 4.7 ((H) cannot be dropped)](#node-example-4-7) | [machine-checked]{.badge .ok} | §4 | `claim-4-13` |
 | [Proposition 4.8 (the papers' greedies are not exact)](#node-proposition-4-8) | [machine-checked]{.badge .ok} | §4 | `claim-5` |
+| [Corollary 4.9 (family of objectives)](#node-corollary-4-9) | [machine-checked]{.badge .ok} | §4 | `cor-family-partition` |
 | [Definition 5.1 (role configuration)](#node-definition-5-1) | [Lean definition]{.badge .ok} | §5 | `def-4-2` |
 | [Definition 5.2 (scheduled configuration, template value)](#node-definition-5-2) | [Lean definition]{.badge .ok} | §5 | `def-scheduled-config` |
 | [Theorem 5.3 (schedulable domination)](#node-theorem-5-3) | [machine-checked]{.badge .ok} | §5 | `thm-6-9` |
@@ -39,6 +42,9 @@
 | [Definition 5.8 (flight graphs, the reduction)](#node-definition-5-8) | [Lean definition]{.badge .ok} | §5 | `def-flight-graph` |
 | [Example 5.9 (the reduction misses the front)](#node-example-5-9) | [machine-checked]{.badge .ok} | §5 | `claim-6-11` |
 | [Example 5.10 (the shuttle construction misses the front)](#node-example-5-10) | [machine-checked]{.badge .ok} | §5 | `prop-6-7` |
+| [Corollary 5.11 (family of objectives)](#node-corollary-5-11) | [machine-checked]{.badge .ok} | §5 | `cor-family-sched` |
+| [Theorem 5.12 (schedulable domination, aligned instances)](#node-theorem-5-12) | [machine-checked]{.badge .ok} | §5 | `conj-aligned` |
+| [Corollary 5.13 (aligned instances: role loads, the front, a family of objectives)](#node-corollary-5-13) | [machine-checked]{.badge .ok} | §5 | `cor-aligned-front` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |

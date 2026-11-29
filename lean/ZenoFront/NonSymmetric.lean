@@ -241,6 +241,14 @@ theorem Feasible.split {P : Plan n t p} (hP : Feasible N P) :
   · obtain ⟨ℓ, -, -, h, -⟩ := mem_flatMap_split hA (hP.planes k).flies hm
     exact h
 
+/-- **Step 1 adds no central landing.** Under (A1-NS), the plan with every central flight split
+has the same central landings as the plan: a split flight passes through a hub. In Lean this is
+the equality of the costs for every cost function (`Feasible.split`,
+`planLandings_eq_of_planCost_eq`). -/
+theorem Feasible.planLandings_split {P : Plan n t p} (hP : Feasible N P) :
+    planLandings (splitPlan N P) = planLandings P :=
+  planLandings_eq_of_planCost_eq (hP.split hA).2.1
+
 end Split
 
 /-! ### Role loads -/

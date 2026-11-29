@@ -11,8 +11,10 @@ public import ZenoFront.Shrink
 
 **Lemma 4.2 (AP).** An admissible grouping of `q` planes with `2t − q` landings, `t ≥ q + 1`,
 becomes an admissible grouping of `q + 1` planes with `2t − q − 1` landings, of no larger cost
-and no larger largest load. This is the step of bridge B3 (Theorem 4.5) that gives the idle
-planes of a plan whose planes may end anywhere a group of their own.
+and no larger largest load. Its landings are a sub-multiset of the old ones, so the new grouping
+does not depend on the cost function and costs no more for every cost function. This is the
+step of bridge B3 (Theorem 4.5) that gives the idle planes of a plan whose planes may end
+anywhere a group of their own.
 
 The proof reuses the shrinking step (`IsParityWitness.exists_shrink_step`): it removes two
 landings, either two free landings of one plane or the two copies of a linked city. One of the
@@ -43,12 +45,14 @@ theorem totalCost_snoc (c : Fin n → ℕ) (X : Groups n q) (Y : Multiset (Fin n
   simp [totalCost, Fin.sum_univ_castSucc]
 
 /-- **Lemma 4.2 (AP), general form.** An admissible grouping of `q` planes with at least `q + 2`
-landings gives an admissible grouping of `q + 1` planes with one landing less, no larger cost,
-and loads bounded by every bound on the old loads. -/
+landings gives an admissible grouping of `q + 1` planes with one landing less, landings that are
+a sub-multiset of the old ones, so no larger cost for every cost function, and loads bounded by
+every bound on the old loads. -/
 theorem Admissible.addPlane {X : Groups n q} (hX : Admissible X) (hq : q + 2 ≤ size X)
-    (d c : Fin n → ℕ) :
-    ∃ Y : Groups n (q + 1), Admissible Y ∧ size Y + 1 = size X ∧
-      totalCost c Y ≤ totalCost c X ∧ ∀ T, (∀ k, load d (X k) ≤ T) → ∀ k, load d (Y k) ≤ T := by
+    (d : Fin n → ℕ) :
+    ∃ Y : Groups n (q + 1), Admissible Y ∧ size Y + 1 = size X ∧ landings Y ≤ landings X ∧
+      (∀ c : Fin n → ℕ, totalCost c Y ≤ totalCost c X) ∧
+      ∀ T, (∀ k, load d (X k) ≤ T) → ∀ k, load d (Y k) ≤ T := by
   classical
   obtain ⟨h, hw⟩ := hX
   obtain ⟨Y, h', hw', hle, hsize⟩ := hw.exists_shrink_step (s := size X - 2) (by omega) (by omega)
@@ -80,11 +84,8 @@ theorem Admissible.addPlane {X : Groups n q} (hX : Admissible X) (hq : q + 2 ≤
       rw [Finset.card_filter] at this ⊢
       rw [Fin.sum_univ_castSucc]
       simpa [hh''] using this
-  refine ⟨Y', ⟨h'', hw''⟩, ?_, ?_, ?_⟩
-  · rw [hY', size_snoc]
-    simp only [Multiset.card_singleton]
-    omega
-  · rw [hY', totalCost_snoc]
+  have hcost : ∀ c : Fin n → ℕ, totalCost c Y' ≤ totalCost c X := fun c => by
+    rw [hY', totalCost_snoc]
     have hk : ∀ k, cost c (Y k) ≤ cost c (X k) := fun k => cost_mono c (hle k)
     have h₀ : cost c (Y k₀) + cost c {y} ≤ cost c (X k₀) := by
       rw [← cost_add]; exact cost_mono c hcons
@@ -92,6 +93,10 @@ theorem Admissible.addPlane {X : Groups n q} (hX : Admissible X) (hq : q + 2 ≤
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k₀),
       ← Finset.add_sum_erase _ (fun k => cost c (X k)) (Finset.mem_univ k₀)]
     have := Finset.sum_le_sum fun k (_ : k ∈ univ.erase k₀) => hk k
+    omega
+  refine ⟨Y', ⟨h'', hw''⟩, ?_, landings_le_iff_forall_totalCost_le.mpr hcost, hcost, ?_⟩
+  · rw [hY', size_snoc]
+    simp only [Multiset.card_singleton]
     omega
   · intro T hT k
     refine Fin.lastCases ?_ (fun j => ?_) k
@@ -101,24 +106,28 @@ theorem Admissible.addPlane {X : Groups n q} (hX : Admissible X) (hq : q + 2 ≤
     · simpa [hY'] using (load_mono d (hle j)).trans (hT j)
 
 /-- **Lemma 4.2 (AP), as in the note**: with `Σ_k |X_k| = 2t − q` and `t ≥ q + 1`, the new
-grouping has `2t − q − 1` landings. -/
+grouping has `2t − q − 1` landings, among the old ones. -/
 theorem Admissible.addPlane_of_size {t : ℕ} {X : Groups n q} (hX : Admissible X)
-    (hsize : size X = 2 * t - q) (ht : q + 1 ≤ t) (d c : Fin n → ℕ) :
+    (hsize : size X = 2 * t - q) (ht : q + 1 ≤ t) (d : Fin n → ℕ) :
     ∃ Y : Groups n (q + 1), Admissible Y ∧ size Y = 2 * t - (q + 1) ∧
-      totalCost c Y ≤ totalCost c X ∧ ∀ T, (∀ k, load d (X k) ≤ T) → ∀ k, load d (Y k) ≤ T := by
-  obtain ⟨Y, hY, hs, hc, hl⟩ := hX.addPlane (by omega) d c
-  exact ⟨Y, hY, by omega, hc, hl⟩
+      landings Y ≤ landings X ∧ (∀ c : Fin n → ℕ, totalCost c Y ≤ totalCost c X) ∧
+      ∀ T, (∀ k, load d (X k) ≤ T) → ∀ k, load d (Y k) ≤ T := by
+  obtain ⟨Y, hY, hs, hsub, hc, hl⟩ := hX.addPlane (by omega) d
+  exact ⟨Y, hY, by omega, hsub, hc, hl⟩
 
 /-- **Lemma 4.2 applied `m` times**: from `q` planes to `q + m ≤ t` planes, `2t − (q + m)`
-landings, no larger cost and no larger largest load. -/
-theorem Admissible.addPlanes {t : ℕ} (d c : Fin n → ℕ) : ∀ (m : ℕ) {X : Groups n q},
+landings among the old ones, so no larger cost for every cost function, and no larger largest
+load. -/
+theorem Admissible.addPlanes {t : ℕ} (d : Fin n → ℕ) : ∀ (m : ℕ) {X : Groups n q},
     Admissible X → size X = 2 * t - q → q + m ≤ t →
     ∃ Y : Groups n (q + m), Admissible Y ∧ size Y = 2 * t - (q + m) ∧
-      totalCost c Y ≤ totalCost c X ∧ ∀ T, (∀ k, load d (X k) ≤ T) → ∀ k, load d (Y k) ≤ T
-  | 0, X, hX, hsize, _ => ⟨X, hX, hsize, le_rfl, fun _ hT => hT⟩
+      landings Y ≤ landings X ∧ (∀ c : Fin n → ℕ, totalCost c Y ≤ totalCost c X) ∧
+      ∀ T, (∀ k, load d (X k) ≤ T) → ∀ k, load d (Y k) ≤ T
+  | 0, X, hX, hsize, _ => ⟨X, hX, hsize, le_rfl, fun _ => le_rfl, fun _ hT => hT⟩
   | m + 1, X, hX, hsize, hm => by
-    obtain ⟨Y, hY, hYs, hYc, hYl⟩ := Admissible.addPlanes d c m hX hsize (by omega)
-    obtain ⟨Z, hZ, hZs, hZc, hZl⟩ := hY.addPlane_of_size hYs (by omega) d c
-    exact ⟨Z, hZ, hZs, hZc.trans hYc, fun T hT => hZl T (hYl T hT)⟩
+    obtain ⟨Y, hY, hYs, hYsub, hYc, hYl⟩ := Admissible.addPlanes d m hX hsize (by omega)
+    obtain ⟨Z, hZ, hZs, hZsub, hZc, hZl⟩ := hY.addPlane_of_size hYs (by omega) d
+    exact ⟨Z, hZ, hZs, hZsub.trans hYsub, fun c => (hZc c).trans (hYc c),
+      fun T hT => hZl T (hYl T hT)⟩
 
 end ZenoFront

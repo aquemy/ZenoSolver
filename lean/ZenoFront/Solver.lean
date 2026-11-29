@@ -444,7 +444,8 @@ theorem solveFront_isParetoFront_hub {N : Network n} (hS : N.dbar = N.d) (hL : N
   · exact ((minimal_achievable_iff_admissiblePoints_hub hS hL c hpt x).mpr
       ((mem_solveFront_iff N c hp hpt x).mp hx)).prop
   · obtain ⟨P, hP, rfl⟩ := hy
-    obtain ⟨X, hX, hsize, hload, hcost⟩ := hP.exists_admissible_hub hS hL c hpt
+    obtain ⟨X, hX, hsize, hload, -, hcost'⟩ := hP.exists_admissible_hub hS hL hpt
+    have hcost := hcost' c
     set T := planMakespan P / 2 with hTdef
     have hXT : ∀ k, load N.d (X k) ≤ T := fun k => by
       have := (hload k).1.trans (hload k).2
