@@ -47,3 +47,8 @@ public import ZenoFront.RationalPlans
 public import ZenoFront.Complexity
 public import ZenoFront.Counterexamples
 public import ZenoFront.Graph
+public import ZenoFront.Aligned
+public import ZenoFront.PartialInj
+public import ZenoFront.LegSystem
+public import ZenoFront.NormalForm
+public import ZenoFront.HubTimes
