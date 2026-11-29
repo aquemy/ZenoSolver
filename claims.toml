@@ -468,6 +468,16 @@ lean_partial = "ZenoFront.cost_le_planCost_of_le_planLandings, ZenoFront.count_l
 paper        = "Corollary 5.11, doc/theory/exact-front.md §5"
 created      = "2026-11-29"
 
+[claims.conj-aligned]
+label        = "Theorem 5.12"
+kind         = "theorem"
+statement    = "Theorem 5.12 (schedulable domination, aligned instances; the aligned conjecture, proved): Assume (T), an aligned instance (Definition 1.8) and p ≤ t. Every feasible plan with cost C and makespan M gives a valid scheduled configuration S with |S| = 2t − p, c(S) ≤ C and M_tmpl(S) ≤ M, whose landings form a sub-multiset of the multiset 𝓛 of the plan's central landings (as in Theorem 5.3). So S does not depend on the costs, and c(S) ≤ c(𝓛), the plan's cost, for every cost function c. The template of S (Lemma 5.5) is then a feasible plan with exactly the landings of S, of cost c(S) and makespan M_tmpl(S) ≤ M. With a crossed pair the conclusion can fail under (AΔ): the instance of Example 5.10 satisfies (AΔ), its two cities are crossed, and for t = 3, p = 2 no valid scheduled configuration with 4 landings has M_tmpl ≤ 8, the makespan of the plan of Example 5.10. Lean form: S.landings ≤ planLandings P, and ∀ c, S.cost c ≤ planCost c P, with S bound before c. Recorded on 2026-11-29 as the aligned conjecture, stated under (AΔ), which implies (T) (Lemma 1.9); its statement on the front is Corollary 5.13(b)."
+status       = "math.machine-checked"
+lean         = "ZenoFront.schedulableDomination_aligned, ZenoFront.schedulableDomination_template_aligned, ZenoFront.Shuttle.net_not_aligned, ZenoFront.Shuttle.lt_tmpl, ZenoFront.Shuttle.not_schedDominated"
+lean_partial = "ZenoFront.Feasible.exists_legSys, ZenoFront.LegSys.OK.exists_normal, ZenoFront.hub_times, ZenoFront.LegSys.OK.pair_flown, ZenoFront.LegSys.OK.pay_inj, ZenoFront.LegSys.OK.exists_pax_pair, ZenoFront.PairSys.OK.exists_sched"
+paper        = "Theorem 5.12, doc/theory/exact-front.md §5; long form doc/theory/aligned-conjecture.md; revision 2 of the note stated it as an open question (§6.4, last paragraph)"
+created      = "2026-11-29"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================
@@ -711,13 +721,6 @@ created   = "2026-11-24"
 # ===========================================================================
 # Open conjectures: open problems, not results of the note
 # ===========================================================================
-
-[claims.conj-aligned]
-kind      = "conjecture"
-statement = "Aligned conjecture: in a non-symmetric clique instance whose flight times satisfy the triangle inequality, if no two cities are ranked in opposite order by the two hubs (no x, y with d_x < d_y and d̄_y < d̄_x), then every feasible plan is weakly dominated by a feasible plan without central flights, so the front is that of the instance without its central flights, which Corollary 5.6 describes. With a crossed pair the statement fails (Example 5.10)."
-status    = "math.conjectured"
-paper     = "open problem; revision 2 of the note stated it as an open question (§6.4, last paragraph)"
-created   = "2026-11-29"
 
 # ===========================================================================
 # Archive: results of revision 2 removed or merged in revision 3

@@ -291,6 +291,11 @@ section = "nonsymmetric"
 label = "Corollary 5.11"
 lean = ["ZenoFront.schedulableDomination_family", "ZenoFront.Sched.landings", "ZenoFront.Sched.cost_eq_cost_landings", "ZenoFront.planLandings", "ZenoFront.cost_le_planCost_of_le_planLandings", "ZenoFront.count_le_of_le_planLandings", "ZenoFront.mem_planLandings_of_le", "ZenoFront.sup_le_of_le_planLandings", "ZenoFront.Sched.cost_le_planCost_of_landings_le"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.12"
+lean = ["ZenoFront.schedulableDomination_aligned", "ZenoFront.schedulableDomination_template_aligned", "ZenoFront.Shuttle.net_not_aligned", "ZenoFront.Shuttle.lt_tmpl", "ZenoFront.Shuttle.not_schedDominated", "ZenoFront.LegSys", "ZenoFront.LegSys.OK", "ZenoFront.Feasible.exists_legSys", "ZenoFront.LegSys.Normal", "ZenoFront.LegSys.OK.exists_normal", "ZenoFront.hub_times", "ZenoFront.LegSys.OK.seg_bound", "ZenoFront.LegSys.OK.chain_bound", "ZenoFront.LegSys.OK.FullHead", "ZenoFront.LegSys.OK.linkR_spec", "ZenoFront.LegSys.OK.linkF_spec", "ZenoFront.LegSys.OK.mate", "ZenoFront.LegSys.OK.pair_flown", "ZenoFront.LegSys.OK.pay_inj", "ZenoFront.LegSys.OK.exists_pax_pair", "ZenoFront.PairSys.OK.exists_sched"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"
