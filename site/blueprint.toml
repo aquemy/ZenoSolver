@@ -30,8 +30,8 @@ id = "model"
 title = "Model"
 intro = '''
 The instances, the plans, the rounding of rational and real times, the assumptions on central
-flights and the Pareto front, as fixed in §1 of the note. These definitions are the trusted
-interface of the formalization: every theorem below is about them.
+flights, the Pareto front and aligned instances, as fixed in §1 of the note. These definitions are
+the trusted interface of the formalization: every theorem below is about them.
 '''
 
 [[node]]
@@ -233,7 +233,9 @@ a scheduled configuration (Theorem 5.3), whose template is a feasible plan (Lemm
 front is that of the scheduled configurations (Corollary 5.6). Proposition 5.7 shows that role loads
 alone do not give the front, and Examples 5.9 and 5.10 that two constructions of arXiv:2304.14659
 miss it. The configuration of Theorem 5.3 lands among the central landings of the plan, so it serves
-a family of objectives at once (Corollary 5.11).
+a family of objectives at once (Corollary 5.11). For an aligned instance, in which no two cities are
+ranked in opposite orders by the two hubs, all of this holds under the hub triangles (T), in
+particular under (AΔ), instead of (A1-NS) (Theorem 5.12, Corollary 5.13).
 '''
 
 [[node]]
@@ -453,6 +455,18 @@ M_{\rm tmpl}(S))$ of the valid scheduled configurations with $2t - p$ landings.'
 with = [
   { label = "Theorem 5.3", name = "schedulable domination" },
   { label = "Lemma 5.5", name = "template plans" },
+]
+
+[[main]]
+label = "Theorem 5.12"
+name = "Schedulable domination for aligned instances"
+text = '''Under the hub triangles (T), which the triangle inequality (AΔ) implies, if no two cities are
+ranked in opposite orders by the two hubs, every feasible plan is weakly dominated by a valid
+scheduled configuration whose landings are taken among the plan's. So the front is that of the
+scheduled configurations, as in Corollary 5.6: central flights do not change it.'''
+with = [
+  { label = "Definition 1.8", name = "the hub triangles (T), aligned instances" },
+  { label = "Corollary 5.13", name = "role loads, the front, a family of objectives" },
 ]
 
 [[main]]

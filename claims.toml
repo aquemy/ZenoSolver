@@ -732,6 +732,8 @@ created   = "2026-11-24"
 # Open conjectures: open problems, not results of the note
 # ===========================================================================
 
+# None. The aligned conjecture (conj-aligned) is proved: it is Theorem 5.12, in section 5 above.
+
 # ===========================================================================
 # Archive: results of revision 2 removed or merged in revision 3
 # ===========================================================================
@@ -1097,5 +1099,5 @@ status    = "sci.supported"
 tests     = ["conj-aligned"]
 code      = "experiments/E11_aligned_conjecture/run.py"
 results   = "experiments/results/E11_aligned_conjecture"
-paper     = "the aligned conjecture (open problem); compare Example 5.10, doc/theory/exact-front.md §5"
+paper     = "the aligned conjecture, since proved as Theorem 5.12 and Corollary 5.13, doc/theory/exact-front.md §5; compare Example 5.10"
 created   = "2026-11-29"
