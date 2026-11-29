@@ -87,10 +87,12 @@ add_library(zeno_core STATIC
     src/zeno/ns.cpp
     src/zeno/ns_search.cpp
     src/zeno/one_plane.cpp
+    src/zeno/parallel.cpp
     src/zeno/plan.cpp
     src/zeno/reduce.cpp
     src/zeno/roles.cpp
     src/zeno/solve.cpp
+    src/zeno/step_function.cpp
     src/zeno/switches.cpp)
 add_library(zeno::core ALIAS zeno_core)
 target_include_directories(zeno_core PUBLIC ${PROJECT_SOURCE_DIR}/include)

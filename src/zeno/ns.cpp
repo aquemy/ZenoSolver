@@ -58,6 +58,7 @@ std::vector<std::string> BracketResult::assumptions() const
 BracketResult solveBracket(const Instance& instance, const SolveOptions& options)
 {
     instance.validate();
+    setThreadPool(options.switches.threadPool);
     const auto start = std::chrono::steady_clock::now();
     const unsigned threads = workerCount(options.threads);
     // Two orientations of a link forest: every plane picks up at most once

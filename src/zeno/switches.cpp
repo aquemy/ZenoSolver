@@ -15,7 +15,12 @@ struct Entry
 /// One entry per field of Switches, in declaration order.
 const std::vector<Entry>& registry()
 {
-    static const std::vector<Entry> entries{};
+    static const std::vector<Entry> entries{
+        {"forest-prune", &Switches::forestPrune},
+        {"forest-merge", &Switches::forestMerge},
+        {"thread-pool", &Switches::threadPool},
+        {"step-functions", &Switches::stepFunctions},
+    };
     return entries;
 }
 

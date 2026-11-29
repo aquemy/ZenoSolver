@@ -4,10 +4,12 @@
 #include <zeno/one_plane.hpp>
 #include <zeno/parallel.hpp>
 #include <zeno/reduce.hpp>
+#include <zeno/step_function.hpp>
 
 #include <algorithm>
 #include <chrono>
 #include <mutex>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -65,7 +67,21 @@ public:
                  (options.levels == LevelStrategy::Automatic && r.highestLevel() - r.lowestLevel() + 1 <= kSweepLevels))
         , levels_(r.lowestLevel(), sweep_ ? r.highestLevel() : r.lowestLevel())
         , G_(build(r, options.table, stats))
-    {}
+        , switches_(options.switches)
+    {
+        if(switches_.stepFunctions)
+        {
+            // L and U at every level at once; the per-level programs then run
+            // only where they differ.
+            const auto start = Clock::now();
+            LevelStats work;
+            const Time lo = r_.lowestLevel(), hi = r_.highestLevel();
+            upperFn_ = forestFunction(r_, G_, lo, hi, 2, threads_, &work);
+            lowerFn_ = relaxedFunction(r_, G_, lo, hi, threads_, &work, switches_.forestPrune ? &*upperFn_ : nullptr);
+            addWork(work);
+            stats_.secondsBracket += secondsSince(start);
+        }
+    }
 
     /// Plans for the front points, from the smallest tree bound that reaches E.
     std::vector<Plan> plans(const Instance& instance, const Front& front)
@@ -81,7 +97,8 @@ public:
             bounds.push_back(r_.maxTree());
             for(int q : bounds)
             {
-                const ForestProgram program(r_, G_, T, q);
+                // Pruning at the point's cost keeps every structure of that cost.
+                const ForestProgram program(r_, G_, T, q, nullptr, tuning(front[i].cost));
                 if(program.value() != front[i].cost)
                     continue;
                 out[i] = buildPlan(instance, r_, program.reconstruct());
@@ -126,18 +143,19 @@ private:
     Cost valueAt(Time T, LevelSource& how)
     {
         LevelStats work;
-        const Cost L = relaxedCost(r_, G_, T, &work);
-        Cost U = forestCost(r_, G_, T, 2, &work);
+        // U first: every later program is pruned with the best upper bound so far.
+        Cost U = upperFn_ ? (*upperFn_)(T) : forestCost(r_, G_, T, 2, &work, tuning(kInfCost));
+        const Cost L = lowerFn_ ? (*lowerFn_)(T) : relaxedCost(r_, G_, T, &work, tuning(U));
         Cost value = U;
         how = L == U ? LevelSource::Bracket : LevelSource::Pairs;
         if(L != U && r_.maxTree() >= 3)
         {
-            U = std::min(U, forestCost(r_, G_, T, 3, &work));
+            U = std::min(U, forestCost(r_, G_, T, 3, &work, tuning(U)));
             value = U;
             how = LevelSource::Chains;
             if(L != U && r_.maxTree() > 3)
             {
-                value = forestCost(r_, G_, T, r_.maxTree(), &work);
+                value = forestCost(r_, G_, T, r_.maxTree(), &work, tuning(U));
                 how = LevelSource::Exact;
             }
         }
@@ -204,8 +222,8 @@ private:
         parallelFor(levels_.size(), threads_, [&](std::size_t i) {
             LevelStats work;
             const Time T = levels_.level(i);
-            levels_.lower[i] = relaxedCost(r_, G_, T, &work);
-            levels_.upper[i] = forestCost(r_, G_, T, 2, &work);
+            levels_.upper[i] = upperFn_ ? (*upperFn_)(T) : forestCost(r_, G_, T, 2, &work, tuning(kInfCost));
+            levels_.lower[i] = lowerFn_ ? (*lowerFn_)(T) : relaxedCost(r_, G_, T, &work, tuning(levels_.upper[i]));
             if(levels_.lower[i] > levels_.upper[i])
                 throw std::logic_error("solveFront: L > U at level " + std::to_string(T));
             if(levels_.lower[i] == levels_.upper[i])
@@ -219,7 +237,7 @@ private:
             stats_.closedByBracket += levels_.source[i] == LevelSource::Bracket;
             stats_.closedByPairs += levels_.source[i] == LevelSource::Pairs;
         }
-        stats_.secondsBracket = secondsSince(start);
+        stats_.secondsBracket += secondsSince(start);
     }
 
     // U3 on the open levels; exact when trees need at most 3 planes.
@@ -234,7 +252,7 @@ private:
         parallelFor(open.size(), threads_, [&](std::size_t k) {
             const std::size_t i = open[k];
             LevelStats work;
-            const Cost u3 = forestCost(r_, G_, levels_.level(i), 3, &work);
+            const Cost u3 = forestCost(r_, G_, levels_.level(i), 3, &work, tuning(levels_.upper[i]));
             levels_.upper[i] = std::min(levels_.upper[i], u3);
             if(levels_.lower[i] == levels_.upper[i] || chainsExact)
                 levels_.settle(i, levels_.upper[i], LevelSource::Chains);
@@ -252,7 +270,7 @@ private:
         parallelFor(indices.size(), threads_, [&](std::size_t k) {
             const std::size_t i = indices[k];
             LevelStats work;
-            const Cost e = forestCost(r_, G_, levels_.level(i), r_.maxTree(), &work);
+            const Cost e = forestCost(r_, G_, levels_.level(i), r_.maxTree(), &work, tuning(levels_.upper[i]));
             levels_.settle(i, e, LevelSource::Exact);
             addWork(work);
         });
@@ -316,6 +334,13 @@ private:
         return front;
     }
 
+    /// The programs' speed-ups; `bound` is an upper bound on the value sought
+    /// (ForestTuning: the value stays exact when it is at most the bound).
+    [[nodiscard]] ForestTuning tuning(Cost bound) const
+    {
+        return {switches_.forestPrune ? bound : kInfCost, switches_.forestMerge};
+    }
+
     const ReducedInstance& r_;
     unsigned threads_;
     SolveStats& stats_;
@@ -323,6 +348,8 @@ private:
     bool sweep_;
     Levels levels_;
     OnePlaneTable G_;
+    Switches switches_;
+    std::optional<StepFunction> lowerFn_, upperFn_; ///< L and U at every level (step-functions)
 };
 } // namespace
 
@@ -330,6 +357,7 @@ SolveResult solveFront(const Instance& instance, const SolveOptions& options)
 {
     if(!instance.symmetric())
         throw std::invalid_argument("solveFront: the instance is not symmetric; use solveBracket (zeno/ns.hpp)");
+    setThreadPool(options.switches.threadPool);
     const ReducedInstance r = reduce(instance);
     SolveResult result;
     result.stats.lowestLevel = r.lowestLevel();

@@ -11,6 +11,7 @@
 #include <zeno/one_plane.hpp>
 #include <zeno/reduce.hpp>
 #include <zeno/solve.hpp>
+#include <zeno/step_function.hpp>
 
 #include "oracle/bruteForce.hpp"
 #include "oracle/partitionEnum.hpp"
@@ -164,6 +165,18 @@ void testLevels(std::mt19937& rng, int trials, const Sizes& z)
         const zeno::Time hi = r.highestLevel();
         const zeno::OnePlaneTable G(r.d, r.c, r.maxGroup(), hi);
         const auto oracleE = oracle::partition::levelValues(toOracle(in), hi * r.scale);
+        // The same bounds at every level at once, as step functions (zeno/step_function.hpp).
+        const zeno::StepFunction Lf = zeno::relaxedFunction(r, G, 0, hi, trial % 2 == 0 ? 1u : 4u);
+        const zeno::StepFunction Uf = zeno::forestFunction(r, G, 0, hi, 2, trial % 2 == 0 ? 1u : 4u);
+        const zeno::StepFunction U3f = zeno::forestFunction(r, G, 0, hi, 3);
+        const zeno::StepFunction Ef = zeno::forestFunction(r, G, 0, hi, r.maxTree(), 4);
+        // Restricted to [lo, hi]: the same values there.
+        const zeno::Time lo = r.lowestLevel();
+        const zeno::StepFunction Lr = zeno::relaxedFunction(r, G, lo, hi);
+        const zeno::StepFunction Er = zeno::forestFunction(r, G, lo, hi, r.maxTree());
+        const zeno::StepFunction Lb = zeno::relaxedFunction(r, G, lo, hi, 2, nullptr, &Uf);
+        for(zeno::Time T = lo; T <= hi; ++T)
+            check(Lr(T) == Lf(T) && Er(T) == Ef(T) && Lb(T) == Lf(T), "step functions on [lo, hi], and L bounded by U: " + describe(in) + " T=" + std::to_string(T));
         for(zeno::Time T = 0; T <= hi; ++T)
         {
             const zeno::Cost L = zeno::relaxedCost(r, G, T);
@@ -177,6 +190,31 @@ void testLevels(std::mt19937& rng, int trials, const Sizes& z)
             check(L <= E && E <= U3 && U3 <= U, "bracket order L <= E <= U3 <= U: " + where);
             check(E == want, "E(T) = oracle (" + std::to_string(E) + " vs " + std::to_string(want) + "): " + where);
             check(all == E, "trees beyond maxTree planes are useless: " + where);
+            check(Lf(T) == L, "relaxedFunction = relaxedCost (" + std::to_string(Lf(T)) + " vs " + std::to_string(L) + "): " + where);
+            check(Uf(T) == U, "forestFunction(2) = U (" + std::to_string(Uf(T)) + " vs " + std::to_string(U) + "): " + where);
+            check(U3f(T) == U3, "forestFunction(3) = U3: " + where);
+            check(Ef(T) == E, "forestFunction(maxTree) = E (" + std::to_string(Ef(T)) + " vs " + std::to_string(E) + "): " + where);
+
+            // ForestTuning: a bound at or above the value leaves it unchanged,
+            // one below it gives something above the bound; merging the
+            // staircases instead of sorting them changes nothing.
+            for(bool merge : {false, true})
+            {
+                const std::string how = merge ? " (merge)" : " (sort)";
+                check(zeno::forestCost(r, G, T, r.maxTree(), nullptr, {zeno::kInfCost, merge}) == E, "merge = sort" + how + ": " + where);
+                for(zeno::Cost bound : {E, U3, U})
+                {
+                    if(zeno::isInf(bound))
+                        continue;
+                    const zeno::ForestTuning tuning{bound, merge};
+                    check(zeno::forestCost(r, G, T, r.maxTree(), nullptr, tuning) == E, "pruned E at bound " + std::to_string(bound) + how + ": " + where);
+                    check(zeno::relaxedCost(r, G, T, nullptr, tuning) == L, "pruned L at bound " + std::to_string(bound) + how + ": " + where);
+                    if(U3 <= bound)
+                        check(zeno::forestCost(r, G, T, 3, nullptr, tuning) == U3, "pruned U3 at bound " + std::to_string(bound) + how + ": " + where);
+                }
+                if(!zeno::isInf(E) && E > 0)
+                    check(zeno::forestCost(r, G, T, r.maxTree(), nullptr, {E - 1, merge}) > E - 1, "a bound below E gives a value above it" + how + ": " + where);
+            }
         }
     }
 }
