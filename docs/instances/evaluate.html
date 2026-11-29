@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, impossible points.">
+<meta name="description" content="Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, IGD+, impossible points.">
 
 <title>Evaluate a planner – ZenoSolver</title>
 <style>
@@ -479,7 +479,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, impossible points.
+    Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, IGD+, impossible points.
   </div>
 </div>
 
@@ -499,7 +499,8 @@ window.Quarto = {
 <!-- The sample output below is bench/tools/score_front.py run on tests/score/example.pddl (the
      homepage example) and three runs: runs/a = tests/score/plan-20-14.ipc plus the points
      "4 20" and "36 8"; runs/b.txt = "6 20, 20 14, 24 12, 40 8"; runs/c.txt = "3 20, 36 8".
-     Rerun it when the script's output changes. -->
+     Rerun it when the script's output changes. The hypervolumes quoted for --ref 1.5 come from the
+     same runs; tests/score checks that runs/a and runs/b swap places. -->
 <p>MultiZenoTravel was designed as a benchmark for multi-objective temporal planners [<a href="#ref-KSV13-eval">KSV+13</a>]. Here its fronts are known exactly, so a planner’s output can be scored against the true front rather than the best front any planner found. Three steps: write the problems, run the planner, score its runs with <code>bench/tools/score_front.py</code>.</p>
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">1. Write the problems</h2>
@@ -534,14 +535,14 @@ window.Quarto = {
 <p>On the homepage example (3 central cities, 3 passengers, 2 planes; front (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36, 8)), three runs score as follows:</p>
 <pre class="text"><code>$ bench/tools/score_front.py example.pddl runs/a runs/b.txt runs/c.txt --floor-makespan
 score_front: runs/c.txt: no plan achieves cost 3, makespan 20: check the plan with VAL, and how its makespan was measured
-run         points  found     hv      eps  impossible
-runs/a           3    3/6  0.8154  0.1875           0
-runs/b.txt       4    2/6  0.8252  0.1875           0
-runs/c.txt       2    1/6  0.2836  1.0000           1</code></pre>
+run         points  found     hv     eps    igd+  impossible
+runs/a           3    3/6  0.8154  0.1875  0.0903           0
+runs/b.txt       4    2/6  0.8252  0.1875  0.0903           0
+runs/c.txt       2    1/6  0.2836  1.0000  0.4583           1</code></pre>
 <ul>
 <li><code>runs/a</code> is a plan for (20, 14) and the two ends of the front: three exact points.</li>
-<li><code>runs/b.txt</code> finds two exact points, (20, 14) and (24, 12), and two dominated ones, (6, 20) and (40, 8). It finds fewer exact points than <code>runs/a</code> but covers more of the front, so its hypervolume is higher. The indicators measure different things; report them all.</li>
-<li><code>runs/c.txt</code> claims (3, 20), which is cheaper than the cheapest plan. No plan achieves it, so either the plan is invalid or its cost or makespan was counted another way. The point is left out of <code>hv</code> and <code>eps</code>, and the exit status is 1.</li>
+<li><code>runs/b.txt</code> finds two exact points, (20, 14) and (24, 12), and two dominated ones, (6, 20) and (40, 8). By <code>eps</code> and <code>igd+</code>, which need no reference point, it ties with <code>runs/a</code>. The hypervolume ranks it first with the default reference point, and second with <code>--ref 1.5</code>, which gives the ends of the front more weight: 0.8994 against 0.9057. Report all the indicators, and the reference point with the hypervolume.</li>
+<li><code>runs/c.txt</code> claims (3, 20), which is cheaper than the cheapest plan. No plan achieves it, so either the plan is invalid or its cost or makespan was counted another way. The point is left out of <code>hv</code>, <code>eps</code> and <code>igd+</code>, and the exit status is 1.</li>
 </ul>
 <p><code>--json</code> prints one JSON object per run, to collect scores over a suite:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> problems/<span class="pp">*</span>.pddl<span class="kw">;</span> <span class="cf">do</span></span>
@@ -559,10 +560,10 @@ The number of points of <span class="math inline">\(F\)</span> that the run reac
 </dd>
 <dt>impossible</dt>
 <dd>
-The points of <span class="math inline">\(A\)</span> that no point of <span class="math inline">\(F\)</span> weakly dominates. Since <span class="math inline">\(F\)</span> is exact, no plan achieves them. Hypervolume and <span class="math inline">\(\varepsilon\)</span> are computed without them.
+The points of <span class="math inline">\(A\)</span> that no point of <span class="math inline">\(F\)</span> weakly dominates. Since <span class="math inline">\(F\)</span> is exact, no plan achieves them. Hypervolume, <span class="math inline">\(\varepsilon\)</span> and IGD<sup>+</sup> are computed without them.
 </dd>
 </dl>
-<p>Both other indicators work on normalized objectives. Cost and makespan are mapped to <span class="math inline">\([0, 1]\)</span> by the ideal and nadir points of <span class="math inline">\(F\)</span>: <span class="math display">\[
+<p>The other three indicators work on normalized objectives. Cost and makespan are mapped to <span class="math inline">\([0, 1]\)</span> by the ideal and nadir points of <span class="math inline">\(F\)</span>: <span class="math display">\[
 \hat c = \frac{c - c_{\min}(F)}{c_{\max}(F) - c_{\min}(F)},
 \qquad
 \hat M = \frac{M - M_{\min}(F)}{M_{\max}(F) - M_{\min}(F)},
@@ -578,8 +579,16 @@ The additive <span class="math inline">\(\varepsilon\)</span> indicator: the sma
   I_{\varepsilon+}(A, F) = \max_{f \in F} \min_{a \in A} \max\bigl(\hat a_c - \hat f_c,\ \hat a_M - \hat f_M\bigr).
   \]</span> It is 0 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>, and infinite for an empty run.
 </dd>
+<dt>igd+</dt>
+<dd>
+IGD<sup>+</sup> [<a href="#ref-IMTN15-eval">IMTN15</a>]: the mean distance from a point of <span class="math inline">\(F\)</span> to the nearest point of <span class="math inline">\(A\)</span>, counting in each objective only how much worse the point of <span class="math inline">\(A\)</span> is, <span class="math display">\[
+  \mathrm{IGD}^+(A, F) = \frac{1}{|F|} \sum_{f \in F} \min_{a \in A}
+  \sqrt{\max(\hat a_c - \hat f_c, 0)^2 + \max(\hat a_M - \hat f_M, 0)^2}.
+  \]</span> Counting only the shortfalls makes it weakly Pareto compliant: if every point of a run <span class="math inline">\(B\)</span> is weakly dominated by a point of a run <span class="math inline">\(A\)</span>, then <span class="math inline">\(\mathrm{IGD}^+(A, F) \le \mathrm{IGD}^+(B, F)\)</span>. The plain IGD, with the Euclidean distance, lacks this property. It is 0 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>, and infinite for an empty run.
+</dd>
 </dl>
-<p>The reference point follows Ishibuchi et al.&nbsp;[<a href="#ref-IISN18-eval">IISN18</a>]. For <span class="math inline">\(|F|\)</span> points evenly spread on a line, <span class="math inline">\(\rho = 1 + 1/(|F| - 1)\)</span> makes the volume that only an end of the front dominates equal to the volume that only a point between them dominates. A reference point at the nadir itself would give the two ends no volume of their own. <code>--ref</code> sets another <span class="math inline">\(\rho\)</span>; state it with the results, since hypervolumes computed with different reference points cannot be compared.</p>
+<p>The reference point adapts Ishibuchi et al.&nbsp;[<a href="#ref-IISN18-eval">IISN18</a>], who set <span class="math inline">\(\rho = 1 + 1/(n - 1)\)</span> for sets of <span class="math inline">\(n\)</span> solutions; here <span class="math inline">\(n = |F|\)</span>, the number of points a perfect run returns. For <span class="math inline">\(|F|\)</span> points evenly spread on a line, the volume that only an end of the front dominates then equals the volume that only a point between them dominates. The fronts of MultiZenoTravel are not evenly spread, and on them the points weigh differently. A reference point at the nadir itself would give the two ends no volume of their own.</p>
+<p>The reference point never changes which run is best: <code>hv</code> is 1 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>, whatever <span class="math inline">\(\rho\)</span>. It changes how partial runs rank, as <code>runs/a</code> and <code>runs/b.txt</code> show above. <code>--ref</code> sets another <span class="math inline">\(\rho\)</span>; state it with the results, since hypervolumes computed with different reference points cannot be compared. <code>eps</code> and <code>igd+</code> need no reference point.</p>
 </section>
 <section id="makespan" class="level2">
 <h2 class="anchored" data-anchor-id="makespan">Makespans of PDDL plans</h2>
@@ -594,6 +603,7 @@ The additive <span class="math inline">\(\varepsilon\)</span> indicator: the sma
 <div class="zs-refs">
 <p><span id="ref-KSV13-eval">KSV+13</span> Mostepha Redouane Khouadjia, Marc Schoenauer, Vincent Vidal, Johann Dreo, and Pierre Savéant. Multi-objective AI planning: Evaluating DaE-YAHSP on a tunable benchmark. In <em>International Conference on Evolutionary Multi-Criterion Optimization</em>, pages 36–50. Springer, 2013.</p>
 <p><span id="ref-IISN18-eval">IISN18</span> Hisao Ishibuchi, Ryo Imada, Yu Setoguchi, and Yusuke Nojima. How to specify a reference point in hypervolume calculation for fair performance comparison. <em>Evolutionary Computation</em>, 26(3):411–440, 2018. <a href="https://doi.org/10.1162/evco_a_00226">doi:10.1162/evco_a_00226</a>.</p>
+<p><span id="ref-IMTN15-eval">IMTN15</span> Hisao Ishibuchi, Hiroyuki Masuda, Yuki Tanigaki, and Yusuke Nojima. Modified distance calculation in generational distance and inverted generational distance. In <em>International Conference on Evolutionary Multi-Criterion Optimization</em>, LNCS 9019, pages 110–125. Springer, 2015. <a href="https://doi.org/10.1007/978-3-319-15892-1_8">doi:10.1007/978-3-319-15892-1_8</a>.</p>
 </div>
 
 
