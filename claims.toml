@@ -684,6 +684,16 @@ lean_partial = "ZenoFront.Cert2.check"
 paper        = "Theorem 8.7, doc/theory/exact-front.md §8"
 created      = "2026-11-25"
 
+[claims.thm-checker-v2-aligned]
+label        = "Theorem 8.8"
+kind         = "theorem"
+statement    = "Theorem 8.8 (v2 checker, aligned certificates, H3): Let `Cert2.check` accept a certificate of format v2. (a) If the certificate lists `T+AL`, its durations are aligned; so a certificate that lists `T+AL` and has a crossed pair of cities is rejected. (b) If the certificate lists `T+AL`, its points are the Pareto front of the feasible plans of its instance for every central table that satisfies (T), in particular for every central table that satisfies (AΔ). (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if the certificate lists `A1-NS` or `T+AL`: every feasible plan gives a valid scheduled configuration S with |S| = 2t − p, landings that form a sub-multiset of the central landings of the plan, and M_tmpl(S) at most the plan's makespan. In particular they are the front for every central table that satisfies (A1-NS); and for every central table that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists `T+AL`. Lean form: the conclusion of Theorem 5.3 is `SchedDominated`, which also states ∀ c, S.cost c ≤ planCost c P; the checker's test is the Boolean `Cert2.aligned`, which decides `Network.Aligned` for every central table (`Cert2.aligned_iff`); a certificate lists `T+AL` when `C.assumptions.contains \"T+AL\" = true`."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Cert2.aligned_of_check, ZenoFront.Cert2.check_eq_false_of_crossed, ZenoFront.Cert2.check_sound_aligned, ZenoFront.Cert2.check_sound_aligned_ATri, ZenoFront.Cert2.check_sound_of_schedDominated, ZenoFront.Cert2.check_sound_A1NS, ZenoFront.Cert2.check_sound_listed"
+lean_partial = "ZenoFront.Cert2.aligned, ZenoFront.Cert2.aligned_iff, ZenoFront.Cert2.schedAssumed, ZenoFront.Cert2.network_aligned_of_check"
+paper        = "Theorem 8.8, doc/theory/exact-front.md §8"
+created      = "2026-11-29"
+
 # ===========================================================================
 # Refuted claims: of the 2015/2023 papers, and of revision 2 of the note
 # ===========================================================================

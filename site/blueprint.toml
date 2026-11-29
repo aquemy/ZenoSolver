@@ -388,7 +388,9 @@ title = "Certificates"
 intro = '''
 A certificate lists one plan per point and one lower bound per gap, and four obligations imply that
 the list is the front (§8, Theorem 8.1). The Lean checkers of formats v1 and v2 are proved sound
-(Theorems 8.2 and 8.7), with one proposition per bound kind of format v2.
+(Theorems 8.2 and 8.7), with one proposition per bound kind of format v2. A v2 certificate may rest
+on Theorem 5.12 instead of (A1-NS): it lists `T+AL`, the checker tests that its durations are
+aligned, and it is sound for every central table that satisfies the hub triangles (T) (Theorem 8.8).
 '''
 
 [[node]]
@@ -425,6 +427,11 @@ lean = ["ZenoFront.SearchData", "ZenoFront.SearchData.opts", "ZenoFront.SearchDa
 section = "certificates"
 label = "Theorem 8.7"
 lean = ["ZenoFront.Cert2", "ZenoFront.Cert2.check", "ZenoFront.Cert2.fastestOK", "ZenoFront.Cert2.relaxedWith_le", "ZenoFront.Cert2.exists_repConfig", "ZenoFront.Cert2.rolesWith_le", "ZenoFront.Cert2.lagWith_le", "ZenoFront.Cert2.balWith_le", "ZenoFront.Cert2.searchWith_le", "ZenoFront.Cert2.check_sound"]
+
+[[node]]
+section = "certificates"
+label = "Theorem 8.8"
+lean = ["ZenoFront.Cert2.aligned", "ZenoFront.Cert2.aligned_iff", "ZenoFront.Cert2.schedAssumed", "ZenoFront.Cert2.aligned_of_check", "ZenoFront.Cert2.check_eq_false_of_crossed", "ZenoFront.Cert2.check_sound_of_schedDominated", "ZenoFront.Cert2.check_sound_A1NS", "ZenoFront.Cert2.network_aligned_of_check", "ZenoFront.Cert2.check_sound_aligned", "ZenoFront.Cert2.check_sound_aligned_ATri", "ZenoFront.Cert2.check_sound_listed"]
 
 
 # The main results, shown first on the page: the four headline theorems of §0 of the note, and the
@@ -493,3 +500,14 @@ name = "The v2 checker is sound (H3)"
 text = '''For non-symmetric instances, a format v2 certificate that `Cert2.check` accepts and that does not
 list `T+AL` lists exactly the Pareto front, for every central table satisfying (A1-NS) when the
 certificate lists it, and for every table otherwise.'''
+
+[[main]]
+label = "Theorem 8.8"
+name = "The v2 checker on aligned certificates (H3)"
+text = '''A format v2 certificate that lists `T+AL` and that `Cert2.check` accepts has aligned durations,
+which the checker tests, and lists exactly the Pareto front for every central table satisfying the
+hub triangles (T), in particular the triangle inequality (AΔ).'''
+with = [
+  { label = "Theorem 5.12", name = "schedulable domination for aligned instances" },
+  { label = "Theorem 8.7", name = "the v2 checker under (A1-NS)" },
+]

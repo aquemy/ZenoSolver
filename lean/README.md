@@ -119,7 +119,10 @@ Timings on an Apple-silicon laptop (M4 Max), for the compiled checker
   * version 2: `roles` gaps without `A1-NS`, `S` listed for non-symmetric durations, a missing
     point closed by no `roles` bound, `lagrangian` multipliers at which the bound is too weak,
     the Proposition 5.7 instance without its point (14, 74), where the search finds a cheaper
-    schedule, an unknown assumption (`EO`).
+    schedule, an unknown assumption (`EO`);
+  * version 2, `T+AL`: three accepted certificates with `T+AL` in place of `A1-NS`, whose
+    durations have a crossed pair of cities (`v2-aligned-crossed-*`), one of them with `relaxed`
+    bounds only, and half of the token (`T`), which is an unknown assumption.
 
 The `v2-*` certificates are version 2 certificates of non-symmetric instances (`relaxed`,
 `roles`, `lagrangian`, `balanced` and `search` bounds; `v2-search-prop65.cert` is the
@@ -161,7 +164,8 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Simulate.lean` | Computable plan check (mirrors `src/zeno/plan.cpp`) | `legOK`, `planeOK`, `pickLeg`, `follow`, `paxOK`, `planOK` |
 | `ZenoFront/Checker.lean` | Pareto fronts, certificates, `check`, soundness | `achievable`, `IsParetoFront`, `Cert`, `Cert.check`, `Cert.check_sound_hub` |
 | `ZenoFront/RationalPlans.lean` | Plans with times in any `FloorRing` (`ℚ`, `ℝ`), rounding down (Lemma 1.3), soundness against them | `QPlan`, `QFeasible`, `floorPlan`, `Cert.check_sound_rat_hub` |
-| `ZenoFront/CheckerV2.lean` | Format v2 (non-symmetric): certificates, `check`, soundness | `Kind2`, `Cert2`, `Cert2.check`, `Cert2.check_sound` |
+| `ZenoFront/CheckerV2.lean` | Format v2 (non-symmetric): certificates, `check` and its test of alignment, soundness under schedulable domination and under (A1-NS) | `Kind2`, `Cert2`, `Cert2.check`, `Cert2.aligned`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`, `Cert2.check_sound` |
+| `ZenoFront/CheckerAligned.lean` | Format v2 certificates that list `T+AL` (Theorem 8.8): soundness under the hub triangles (T) | `Cert2.check_sound_aligned`, `Cert2.check_sound_aligned_ATri`, `Cert2.check_sound_listed` |
 | `ZenoFront/NonSymmetric.lean` | (A1-NS), splitting central flights, role loads | `Network.A1NS`, `Feasible.split`, `RoleConfig.roleLoad` |
 | `ZenoFront/RoleBound.lean` | The `roles` bound (role relaxation), memoised | `roleLayers`, `rolesBoundAt`, `rolesBoundAt_le_totalCost` |
 | `ZenoFront/LagrangianBound.lean` | The `lagrangian` bound at given multipliers; representatives of cities | `LagData`, `LagData.value_le_totalCost`, `domRep3`, `RoleConfig.map` |
@@ -563,11 +567,27 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
 * `domRep3`, `RoleConfig.map`: configurations are mapped to representatives no slower to either
   hub and no more expensive. These are cities the C++ reduction keeps, and the level scale is
   their gcd, as in the C++ checker.
-* `Cert2.check_sound` (**soundness, format v2**): if `Cert2.check` accepts, the listed points
-  are exactly the Pareto front of every feasible plan. This holds for every table of central
-  flights satisfying (A1-NS) when the certificate lists it (`Cert2.check_sound_A1NS`), and for
-  every table otherwise (`Cert2.check_sound_of_not_A1NS`), with or without a city of
-  `d = d̄ = 0`.
+* `Cert2.check_sound` (**soundness, format v2**, Theorem 8.7): if `Cert2.check` accepts a
+  certificate that does not list `T+AL`, the listed points are exactly the Pareto front of every
+  feasible plan. This holds for every table of central flights satisfying (A1-NS) when the
+  certificate lists it, and for every table otherwise (`Cert2.check_sound_of_not_A1NS`), with or
+  without a city of `d = d̄ = 0`. `Cert2.check_sound_A1NS`: for every table satisfying (A1-NS),
+  whatever the certificate lists.
+* `Cert2.check_sound_of_schedDominated`: the same conclusion for every table under which every
+  feasible plan is dominated by a scheduled configuration (`SchedDominated`) when the certificate
+  lists `A1-NS` or `T+AL`. The `roles`, `lagrangian`, `balanced` and `search` bounds
+  (`Cert2.rolesWith_le`, `Cert2.lagWith_le`, `Cert2.balWith_le`, `Cert2.searchWith_le`) are
+  stated once, under it; the theorems above and below are its instances.
+* `Cert2.check_sound_aligned` (**soundness on aligned certificates**, Theorem 8.8,
+  `CheckerAligned.lean`): if `Cert2.check` accepts a certificate that lists `T+AL`, the listed
+  points are exactly the Pareto front of every feasible plan, for every table of central flights
+  satisfying the hub triangles (T) (`Network.ATriHub2`), in particular (AΔ)
+  (`Cert2.check_sound_aligned_ATri`). The table may violate (A1-NS). Alignment is not assumed:
+  `Cert2.check` computes it from the durations (`Cert2.aligned`, `Cert2.aligned_iff`), and a
+  certificate that lists `T+AL` with a crossed pair of cities is rejected
+  (`Cert2.aligned_of_check`, `Cert2.check_eq_false_of_crossed`). `Cert2.check_sound_listed`: for
+  any accepted certificate, the points are the front for every table that satisfies (A1-NS) if
+  `A1-NS` is listed and (T) if `T+AL` is listed.
 
   The kinds it verifies:
   * gaps: `relaxed`, `roles`, `lagrangian`, `balanced` and `search`;
@@ -611,7 +631,7 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   central table, among those that satisfy (T). Alignment cannot be dropped: the instance of
   Example 5.10 satisfies (AΔ), is not aligned (`Shuttle.net_not_aligned`), and its plan of
   makespan 8 is dominated by no scheduled configuration (`Shuttle.not_schedDominated`). The
-  checker `Cert2.check_sound` is still stated under (A1-NS) only.
+  checker accepts the assumption (T) for aligned durations: `Cert2.check_sound_aligned` above.
 * `Cert2.searchWith_le` (**`search`**): Theorem 5.3, the configuration mapped to representatives
   (`Sched.map`, `Sched.mul_tmpl_map_le`), and the completeness of the search
   (`SearchData.closed_sound`): a closed search below `M` with cost bound `C'` rules out every
@@ -725,9 +745,13 @@ among them.
   * With `forest` gaps, the theorem assumes (A1) on `dc` (`dc i j ≥ d i + d j`, including
     `i = j`). Every PDDL file the generator emits satisfies it. `Cert.check_sound_ATri` assumes
     (AΔ) instead (`dur(a, b) ≤ dur(a, x) + dur(x, b)` for `a ≠ b`).
-  * Version 2: with `roles` or `lagrangian` bounds, which need `A1-NS` listed,
-    `Cert2.check_sound` assumes (A1-NS) on `dc` (`dc i j ≥ min(d_i + d_j, d̄_i + d̄_j)`).
-    Otherwise it holds for every `dc`. Plans must end in `C_G` here: bridge B3 is done for format v1 only.
+  * Version 2: with `roles`, `lagrangian`, `balanced` or `search` bounds, which need `A1-NS` or
+    `T+AL` listed, `Cert2.check_sound` assumes (A1-NS) on `dc`
+    (`dc i j ≥ min(d_i + d_j, d̄_i + d̄_j)`), and `Cert2.check_sound_aligned` the hub triangles
+    (T) on `dc` (`d_j ≤ d_i + dc i j`, `d_i ≤ dc i j + d_j`, and the same with `d̄`, for all `i`,
+    `j`), the durations being aligned, which is tested. With neither token the soundness holds
+    for every `dc`. Plans must end in `C_G` here: bridge B3 is done for format v1 only, and
+    Theorem 5.12 does not cover planes that end anywhere.
 * **Parser.** `parseAnyCert` and `ZenoCheck.lean` are **outside the verified statement**.
   `Cert.check_sound` and `Cert2.check_sound` are about the parsed values, so a parser bug could make the checker verify a
   different front than the file's. The parser only translates numbers and `1`-based indices; it
@@ -825,7 +849,8 @@ needed for soundness: the plan of every listed point is checked by simulation.
 - [x] The aligned conjecture: Theorem 5.3 and Corollaries 5.4, 5.6 and 5.11 under the hub
       triangles (T), in particular (AΔ), for instances without a crossed pair of cities
       (`schedulableDomination_aligned`, Theorem 5.12 and Corollary 5.13).
-- [ ] Format v2 for aligned instances: alignment is a property of the hub durations, which a
-      certificate contains, so `Cert2.check_sound` could accept the assumption (T) (or (AΔ)) of
-      the central table instead of `A1-NS` for them.
+- [x] Format v2 for aligned instances: alignment is a property of the hub durations, which a
+      certificate contains, so `Cert2.check` tests it, and a certificate may list `T+AL`, the
+      assumption (T) on the central table, instead of `A1-NS` (`Cert2.check_sound_aligned`,
+      Theorem 8.8).
 - [ ] Simulation with waiting.
