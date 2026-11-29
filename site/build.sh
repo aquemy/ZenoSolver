@@ -68,9 +68,11 @@ EOF
 for f in blueprint.pdf graph/claimgraph-viewer.html graph/history-timeline.html instances/fronts.json; do
     test -f "$root/docs/$f" || { echo "build: docs/$f is missing" >&2; exit 1; }
 done
+# The claim-graph viewer is one file that grows with every knowledge commit (about 54 KiB each), so
+# the budget leaves room for it: 16 MiB.
 size_kb=$(du -sk "$root/docs" | cut -f1)
-if (( size_kb > 10240 )); then
-    echo "build: docs/ is ${size_kb} KiB, above the 10 MiB budget" >&2
+if (( size_kb > 16384 )); then
+    echo "build: docs/ is ${size_kb} KiB, above the 16 MiB budget" >&2
     exit 1
 fi
 echo "site: docs/ is ready ($(find "$root/docs" -type f | wc -l | tr -d ' ') files, ${size_kb} KiB)"
