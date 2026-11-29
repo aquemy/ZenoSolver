@@ -124,6 +124,15 @@ lean      = "ZenoFront.minimal_iff_of_dominated, ZenoFront.minimal_iff_of_subset
 paper     = "Lemma 1.7, doc/theory/exact-front.md §1.5"
 created   = "2026-11-23"
 
+[claims.def-aligned]
+label     = "Definition 1.8"
+kind      = "definition"
+statement = "Definition 1.8 (the hub triangles (T), aligned instances): (T) is, for all central i, j: d_j ≤ d_i + dc(i, j), d_i ≤ dc(i, j) + d_j, d̄_j ≤ d̄_i + dc(i, j) and d̄_i ≤ dc(i, j) + d̄_j, that is, (H) for the durations to C_I and for the durations to C_G. Central cities x, y are crossed if d_x < d_y and d̄_y < d̄_x. An instance is aligned if, for all central x, y, d̄_x ≤ d̄_y or d_y ≤ d_x."
+status    = "math.machine-checked"
+lean      = "ZenoFront.Network.ATriHub2, ZenoFront.Network.Aligned"
+paper     = "Definition 1.8, doc/theory/exact-front.md §1.6"
+created   = "2026-11-29"
+
 # ===========================================================================
 # 2. Admissible partitions
 # ===========================================================================

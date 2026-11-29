@@ -38,7 +38,7 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 #88, #89 and #90 are merged. Each name exists in one of them.
 
 * §1 Model: instances, plans, the rounding of rational and real times, the assumptions on central
-  flights, fronts.
+  flights, fronts, aligned instances.
 * §2 Admissible partitions: parity matrices, and their integer, disjoint and link-forest forms.
 * §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$ and two lower bounds.
 * §4 Symmetric front: achievability, the converse under (S) and (H), the front (H1); an optimal plan
@@ -202,6 +202,22 @@ family $X_1, \dots, X_p$ of groups, possibly empty, with $\sum_k X_k = X$; its *
 $\delta(X_k)$. For a weight $w$ on the cities, $G_w[m][T]$ is the least $c(Y)$ over the multisets $Y$
 with $|Y| = m$ and $w(Y) \le T$ ($\infty$ if there is none), and $G = G_d$. $d_{\min}$, $d_{\max}$ and
 $c_{\min}$ are the least and largest durations and the least cost.
+
+### 1.6 Aligned instances
+
+**Definition 1.8 (the hub triangles (T), aligned instances).** (T) is the conjunction, for all central
+cities $i, j$, of
+$$d_j \le d_i + d_c(i, j),\qquad d_i \le d_c(i, j) + d_j,\qquad \bar d_j \le \bar d_i + d_c(i, j),\qquad
+\bar d_i \le d_c(i, j) + \bar d_j,$$
+that is, (H) for the durations to $C_I$ and for the durations to $C_G$. Central cities $x, y$ are
+*crossed* if $d_x < d_y$ and $\bar d_y < \bar d_x$: the two hubs rank them in opposite orders. An
+instance is *aligned* if, for all central cities $x, y$,
+$$\bar d_x \le \bar d_y \quad\text{or}\quad d_y \le d_x.$$
+
+*Lean:* `Network.ATriHub2`, `Network.Aligned` (Aligned.lean).
+
+(T) says nothing on the triangles between three central cities, on $d_c(i, j) \le d_i + d_j$, or on the
+symmetry of $d_c$. It is used in §5 only (Theorem 5.12).
 
 ## 2. Admissible partitions
 

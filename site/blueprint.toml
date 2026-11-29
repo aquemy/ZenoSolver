@@ -71,6 +71,11 @@ lean = ["ZenoFront.minimal_iff_of_dominated", "ZenoFront.minimal_iff_of_subset_o
 
 [[node]]
 section = "model"
+label = "Definition 1.8"
+lean = ["ZenoFront.Network.ATriHub2", "ZenoFront.Network.Aligned"]
+
+[[node]]
+section = "model"
 label = "Notation"
 kind = "notation"
 lean = ["ZenoFront.Instance.s", "ZenoFront.Groups", "ZenoFront.size", "ZenoFront.load", "ZenoFront.cost", "ZenoFront.totalCost", "ZenoFront.Network.emin", "ZenoFront.oneplane", "ZenoFront.minOf"]
