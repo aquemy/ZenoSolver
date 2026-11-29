@@ -171,3 +171,5 @@
 | 169 | 2026-11-25 | [`6034782`](https://github.com/aquemy/ZenoSolver/commit/603478225744f27aa39fcde7f60320a2b6fecbf1) | formalize(lean): Proposition 7.9, dominance in the symmetric case | `ZenoFront.Admissible.map_dominated` |
 | 170 | 2026-11-25 | [`5604189`](https://github.com/aquemy/ZenoSolver/commit/5604189bca677f9ec1054af19653fc1a408029d3) | formalize(lean): Proposition 7.3, the bracket L ≤ E ≤ U₂ | `ZenoFront.relaxedBoundAt_le_minCost` |
 | 171 | 2026-11-25 | [`7a3be0f`](https://github.com/aquemy/ZenoSolver/commit/7a3be0f2a859b0ead29e3b08ee74234693df9569) | formalize(lean): Definition 5.8, flight graphs and the reduction, new claim def-flight-graph | `ZenoFront.FlightGraph` |
+| 172 | 2026-11-29 | [`11c664e`](https://github.com/aquemy/ZenoSolver/commit/11c664eb9d6919de7bb47c54c4b3cb97a38dc58b) | conjecture(theory): the aligned conjecture | `conj-aligned` |
+| 173 | 2026-11-29 | [`d9eeeff`](https://github.com/aquemy/ZenoSolver/commit/d9eeeff8f581bb11368079df6dcb08a976283d7b) | experiment(e11): central flights never change the front of an aligned instance, search | `e11` |
