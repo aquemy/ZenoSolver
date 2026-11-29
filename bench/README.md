@@ -20,6 +20,14 @@ bench/tools/run_suite.py --exe build/bench/zeno \
     --timeout 30 --repetitions 3 --machine apple-m4-max --out zeno.json
 ```
 
+Ablation of the algorithmic optimisations: each one alone against all of them off, over the one-parameter sweeps, with the optimality of every variant checked:
+
+```sh
+bench/tools/ablation.py --exe build/release/zeno \
+    --suite bench/instances/sweep-sym-t.txt --suite bench/instances/sweep-sym-p.txt --suite bench/instances/sweep-sym-n.txt \
+    --item <switch> --item <switch> --repetitions 3 --timeout 120 --out ablation.json --summary ablation.md
+```
+
 Compare two result files, failing on a regression above 10% in time or memory, or on a changed front size:
 
 ```sh
@@ -40,6 +48,7 @@ Both tools read and write the JSON schema of Google Benchmark, so `tools/compare
 | `tools/run_suite.py` | Times an executable over suites: median wall and CPU time, peak RSS of the child, front size, status (`ok`, `timeout`, `error`). |
 | `tools/check_regression.py` | Regression gate between two result files. |
 | `tools/score_front.py` | Scores a planner's runs (`cost makespan` lines or IPC plans) against the exact front of a `zeno pddl` problem: points found, hypervolume ratio, additive epsilon, impossible points. Tests: `tests/score`. See the website's *Evaluate a planner* page. |
+| `tools/ablation.py` | Times each algorithmic optimisation (`zeno --switches`, `include/zeno/switches.hpp`) alone against all of them off, over suites, with repetitions (median, minimum, maximum wall time, CPU time, peak RSS, the `--stats` counters). Checks every variant: the same front as the reference (symmetric), or brackets that never contradict each other (non-symmetric, when not both exact), and a certificate that `zeno check` accepts. Writes JSON with a manifest and a Markdown summary with speed-ups. |
 | `tools/time_checker.py` | Times a certificate checker (`zeno check`, or the Lean `zeno-check`) over `*.cert` files: time, peak RSS, size, verdict. |
 | `baselines/<solver>/<machine>/*.json` | Committed reference results. |
 
@@ -77,6 +86,8 @@ The suite runner reports `peak_rss_mib` and `front_size` per instance.
 | `families` | The generator families (log, sqrt, identity, power of two, staircase, mixed) on n=10 t=8 p=3. |
 | `adversarial` | The LPT counterexample, clustered, near-equal and multiple durations, a 3-Partition gadget. |
 | `scaling-n`, `-t`, `-p`, `-D`, `-distinct` | One parameter swept at a time: cities, passengers, planes, duration magnitude, number of distinct durations. |
+| `sweep-sym-t`, `-p`, `-n` | Ablation sweeps where the exact link-forest DP runs: family F (the EvoCOP 2015 generator with `-j 2.9 -l 2.9 -r 100`; centre n=10 t=40 p=6, about 1 s) and family G (log costs, square-root durations, `-r 1000`; centre n=20 t=60 p=8). The largest points take 6 to 16 s with every switch off. |
+| `sweep-ns-t`, `-p`, `-n` | Ablation sweeps of the non-symmetric bracket (square-root costs, log and identity durations, `-r 100`; centre n=5 t=8 p=3, exact in 0.4 s). Larger points reach the refinement limit with open gaps, so the measure there is the number of gaps certified within `--refine-seconds`. |
 
 ## Baselines
 

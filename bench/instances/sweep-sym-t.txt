@@ -1,0 +1,10 @@
+# Ablation sweep in t (symmetric). Family F: the EvoCOP 2015 generator (5 (i div 2) + 0.1 (i mod 2), -j 2.9 -l 2.9, x100), n=10 p=6;
+# family G: log costs, square-root durations, x1000, n=20 p=8. bench/tools/ablation.py
+F-t10|-n 10 -t 10 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-t20|-n 10 -t 20 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-t40|-n 10 -t 40 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-t60|-n 10 -t 60 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+F-t80|-n 10 -t 80 -p 6 -C 5 -D 5 -r 100 -j 2.9 -l 2.9
+G-t30|-n 20 -t 30 -p 8 -C 1 -D 2 -r 1000
+G-t60|-n 20 -t 60 -p 8 -C 1 -D 2 -r 1000
+G-t120|-n 20 -t 120 -p 8 -C 1 -D 2 -r 1000
