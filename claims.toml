@@ -272,7 +272,7 @@ created      = "2026-11-23"
 [claims.lem-4-6]
 label        = "Lemma 4.2"
 kind         = "lemma"
-statement    = "Lemma 4.2 (adding a plane): An admissible partition of q planes with 2t − q landings, t ≥ q + 1, gives an admissible partition of q + 1 planes with 2t − q − 1 landings, no larger cost, and loads bounded by every bound on the old loads. Repeating, it gives one of p planes for every q ≤ p ≤ t."
+statement    = "Lemma 4.2 (adding a plane): An admissible partition of q planes with 2t − q landings, t ≥ q + 1, gives an admissible partition of q + 1 planes with 2t − q − 1 landings, taken among the old ones (a sub-multiset, so of no larger cost for every cost function), and loads bounded by every bound on the old loads. Repeating, it gives one of p planes for every q ≤ p ≤ t."
 status       = "math.machine-checked"
 lean         = "ZenoFront.Admissible.addPlane_of_size, ZenoFront.Admissible.addPlanes_le"
 lean_partial = "ZenoFront.Admissible.addPlane, ZenoFront.Admissible.addPlanes"

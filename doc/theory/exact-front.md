@@ -452,9 +452,9 @@ pick-up linked to its drop-off, which leaves no earlier than the drop-off arrive
 central flight, every route ends in $C_G$, and the central landings of plane $k$ are its group. $\square$
 
 **Lemma 4.2 (adding a plane).** An admissible partition of $q$ planes with $2t - q$ landings, $t \ge q +
-1$, gives an admissible partition of $q + 1$ planes with $2t - q - 1$ landings, no larger cost, and
-loads bounded by every bound on the old loads. Repeating, it gives one of $p$ planes for every $q \le p
-\le t$.
+1$, gives an admissible partition of $q + 1$ planes with $2t - q - 1$ landings, taken among the old
+ones (a sub-multiset, so of no larger cost for every cost function), and loads bounded by every bound
+on the old loads. Repeating, it gives one of $p$ planes for every $q \le p \le t$.
 
 *Lean:* `Admissible.addPlane`, `Admissible.addPlane_of_size`, `Admissible.addPlanes` (AddPlane.lean);
 `Admissible.addPlanes_le` (Bridge.lean).
@@ -470,7 +470,8 @@ the cost drops by $c_{y'}$.
 for planes $u \ne v$, by (h3). Remove one copy of $i$ from $X_u$ and from $X_v$ and remove $i$ from
 $\eta_u$ and $\eta_v$, and give the new plane $\{i\}$ with $\eta = \emptyset$. The rows and the sizes of
 $u$ and $v$ drop by one, the column of $i$ by two, $d_i \le \delta(X_u)$, and the cost drops by $c_i$.
-$\square$
+In both cases the new plane takes one of the two removed landings, so the new landings are among the
+old ones. $\square$
 
 **Lemma 4.3 (shrinking).** If $X$ is admissible with at least $s$ landings, $p \le s$ and $s \equiv p
 \pmod 2$, some admissible $Y$ with $Y_k \le X_k$ for every $k$ has exactly $s$ landings. In particular two
