@@ -51,6 +51,7 @@ Both tools read and write the JSON schema of Google Benchmark, so `tools/compare
 | `tools/ablation.py` | Times each algorithmic optimisation (`zeno --switches`, `include/zeno/switches.hpp`) alone against all of them off, over suites, with repetitions (median, minimum, maximum wall time, CPU time, peak RSS, the `--stats` counters). Checks every variant: the same front as the reference (symmetric), or brackets that never contradict each other (non-symmetric, when not both exact), and a certificate that `zeno check` accepts. Writes JSON with a manifest and a Markdown summary with speed-ups. |
 | `tools/time_checker.py` | Times a certificate checker (`zeno check`, or the Lean `zeno-check`) over `*.cert` files: time, peak RSS, size, verdict. |
 | `baselines/<solver>/<machine>/*.json` | Committed reference results. |
+| `ablation/<machine>/` | Ablation runs of the optimisation switches (`tools/ablation.py`), with their summaries; `ablation/README.md` reads them. |
 
 ## Component benchmarks
 
