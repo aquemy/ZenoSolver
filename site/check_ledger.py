@@ -6,8 +6,10 @@
 
 Run by the Lean workflow after the axiom audit. Standard library only. It fails (exit 1) unless
 
-1. every claim without `removed`, other than an experiment (`exp-*`), is math.machine-checked or
-   math.disproved: the note keeps no result that is not machine-checked;
+1. every claim without `removed`, other than an experiment (`exp-*`) or an open conjecture, is
+   math.machine-checked or math.disproved: the note keeps no result that is not machine-checked.
+   An open conjecture has kind "conjecture", status math.conjectured and no `label`: it is an open
+   problem, not a result of the note;
 2. every such machine-checked claim names its Lean declarations (`lean`);
 3. the kept claims are exactly the numbered results of doc/theory/exact-front.md: every `label` is
    the label of one numbered result, no two claims share a label, and every numbered result has a
@@ -105,6 +107,12 @@ def note_labels() -> list[str]:
             if (m := RESULT.match(line))]
 
 
+def is_open_conjecture(claim: Claim) -> bool:
+    """An open problem: a conjecture still at math.conjectured that is not a result of the note."""
+    return (text_of(claim, "kind") == "conjecture" and text_of(claim, "status") == "math.conjectured"
+            and text_of(claim, "label") is None)
+
+
 def static_checks(claims: Claims) -> list[str]:
     errors: list[str] = []
     active = {slug: c for slug, c in claims.items() if "removed" not in c}
@@ -112,6 +120,8 @@ def static_checks(claims: Claims) -> list[str]:
         if slug.startswith("exp-"):
             continue
         status = text_of(c, "status")
+        if is_open_conjecture(c):
+            continue
         if status not in ACCEPTED:
             errors.append(f"{slug}: status {status}; a kept claim must be math.machine-checked or "
                           + "math.disproved (or archived with `removed`)")
