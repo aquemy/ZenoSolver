@@ -28,7 +28,9 @@ NSFront.lean).
   ordered in time, keeping loops of zero-time visits on the side.
 * Steps 3–6 (`exists_sched_of`, SchedBuild.lean) run on the planes' visits, with every loop
   attached to one plane (`withLoops`): its drop-offs first and its other visits last. They weigh
-  nothing, so the drop-offs' prefix bound and the pick-ups' suffix bound hold (`planesOK_withLoops`).
+  nothing, so the drop-offs' prefix bound and the pick-ups' suffix bound hold (`planesOK_withLoops`,
+  an instance of `planesOK_withZero`, which the aligned form of the theorem uses too,
+  PairSched.lean).
 -/
 
 @[expose] public section
@@ -174,114 +176,78 @@ theorem SufOK.append_zero {M : ℕ} {L Y : List (Visit n t K)} (hL : SufOK M L)
       List.nil_append, sum_w_eq_zero fun v hv => hYw v (List.mem_of_mem_drop hv), add_zero]
     exact hYM _ (List.getElem_mem hm')
 
-/-! ### Loops attached to one plane -/
+/-! ### Zero-time visits attached to one plane -/
 
-/-- The visits of all loops. -/
-def loopVisits (Q : List (ℕ × List (Visit n t K))) : List (Visit n t K) := Q.flatMap (·.2)
-
-/-- The planes' visits for Steps 3–6: the routes, with the visits of every loop attached to plane
-`k₀`, its drop-offs before the route and its other visits after it. -/
-def withLoops (R : Fin p → List (Visit n t K)) (Q : List (ℕ × List (Visit n t K))) (k₀ : Fin p) :
+/-- The planes' visits for Steps 3–6: the routes, with zero-time visits `Z` attached to plane
+`k₀`, the drop-offs of `Z` before the route and its other visits after it. -/
+def withZero (R : Fin p → List (Visit n t K)) (Z : List (Visit n t K)) (k₀ : Fin p) :
     Fin p → List (Visit n t K) :=
-  Function.update R k₀
-    ((loopVisits Q).filter Visit.isB ++ R k₀ ++ (loopVisits Q).filter fun v => !v.isB)
+  Function.update R k₀ (Z.filter Visit.isB ++ R k₀ ++ Z.filter fun v => !v.isB)
 
-theorem mem_loopVisits {Q : List (ℕ × List (Visit n t K))} {v : Visit n t K} :
-    v ∈ loopVisits Q ↔ ∃ q ∈ Q, v ∈ q.2 := by
-  simp [loopVisits]
-
-theorem legsOf_loopVisits : ∀ Q : List (ℕ × List (Visit n t K)),
-    (legsOf (loopVisits Q) : Multiset (KLeg n t K)) =
-      (Q.map fun q => (legsOf q.2 : Multiset (KLeg n t K))).sum
-  | [] => rfl
-  | q :: Q => by
-    simp only [loopVisits, List.flatMap_cons, legsOf_append, ← Multiset.coe_add, List.map_cons,
-      List.sum_cons]
-    rw [← legsOf_loopVisits Q]
-    rfl
-
-theorem allK_withLoops (R : Fin p → List (Visit n t K)) (Q : List (ℕ × List (Visit n t K)))
-    (k₀ : Fin p) : allK (withLoops R Q k₀) = tLegs R Q := by
+theorem allK_withZero (R : Fin p → List (Visit n t K)) (Z : List (Visit n t K)) (k₀ : Fin p) :
+    allK (withZero R Z k₀) = allK R + (legsOf Z : Multiset (KLeg n t K)) := by
   have h := sum_update_one R (fun L => (legsOf L : Multiset (KLeg n t K))) k₀
-    ((loopVisits Q).filter Visit.isB ++ R k₀ ++ (loopVisits Q).filter fun v => !v.isB)
-  have hperm : ((loopVisits Q).filter Visit.isB ++ (loopVisits Q).filter fun v => !v.isB).Perm
-      (loopVisits Q) := List.filter_append_perm _ _
-  have e : (legsOf ((loopVisits Q).filter Visit.isB ++ R k₀ ++
-      (loopVisits Q).filter fun v => !v.isB) : Multiset (KLeg n t K)) =
-      (legsOf (R k₀) : Multiset _) + (legsOf (loopVisits Q) : Multiset _) := by
-    have hp : (legsOf ((loopVisits Q).filter Visit.isB ++ (loopVisits Q).filter fun v => !v.isB) :
-        Multiset (KLeg n t K)) = legsOf (loopVisits Q) :=
+    (Z.filter Visit.isB ++ R k₀ ++ Z.filter fun v => !v.isB)
+  have hperm : (Z.filter Visit.isB ++ Z.filter fun v => !v.isB).Perm Z :=
+    List.filter_append_perm _ _
+  have e : (legsOf (Z.filter Visit.isB ++ R k₀ ++ Z.filter fun v => !v.isB) :
+      Multiset (KLeg n t K)) = (legsOf (R k₀) : Multiset _) + (legsOf Z : Multiset _) := by
+    have hp : (legsOf (Z.filter Visit.isB ++ Z.filter fun v => !v.isB) :
+        Multiset (KLeg n t K)) = legsOf Z :=
       Multiset.coe_eq_coe.mpr (by unfold legsOf; exact hperm.flatMap_right _)
     simp only [legsOf_append, ← Multiset.coe_add] at hp ⊢
     rw [← hp]
     ac_rfl
-  change allK (withLoops R Q k₀) + _ = allK R + _ at h
-  rw [e, ← add_assoc, legsOf_loopVisits] at h
-  unfold tLegs
+  change allK (withZero R Z k₀) + _ = allK R + _ at h
+  rw [e, ← add_assoc] at h
   exact add_right_cancel (h.trans (add_right_comm _ _ _))
 
-theorem inV_iff_withLoops {R : Fin p → List (Visit n t K)} {Q : List (ℕ × List (Visit n t K))}
-    {k₀ : Fin p} {w : Visit n t K} : InV R Q w ↔ ∃ k, w ∈ withLoops R Q k₀ k := by
+/-- The visits of the planes, with `Z` attached, are the visits of the routes and those of `Z`. -/
+theorem mem_withZero {R : Fin p → List (Visit n t K)} {Z : List (Visit n t K)} {k₀ : Fin p}
+    {w : Visit n t K} : (∃ k, w ∈ withZero R Z k₀ k) ↔ (∃ k, w ∈ R k) ∨ w ∈ Z := by
   constructor
-  · rintro (⟨k, hk⟩ | ⟨q, hq, hw⟩)
-    · by_cases h : k = k₀
-      · subst h
-        exact ⟨k, by simp [withLoops, hk]⟩
-      · exact ⟨k, by rw [withLoops, Function.update_of_ne h]; exact hk⟩
-    · have hl : w ∈ loopVisits Q := mem_loopVisits.mpr ⟨q, hq, hw⟩
-      refine ⟨k₀, ?_⟩
-      simp only [withLoops, Function.update_self, List.mem_append, List.mem_filter]
-      by_cases hb : w.isB = true
-      · exact Or.inl (Or.inl ⟨hl, hb⟩)
-      · exact Or.inr ⟨hl, by simpa using hb⟩
   · rintro ⟨k, hk⟩
     by_cases h : k = k₀
     · subst h
-      simp only [withLoops, Function.update_self, List.mem_append, List.mem_filter] at hk
+      simp only [withZero, Function.update_self, List.mem_append, List.mem_filter] at hk
       rcases hk with (⟨hl, -⟩ | hk) | ⟨hl, -⟩
-      · exact Or.inr (mem_loopVisits.mp hl)
+      · exact Or.inr hl
       · exact Or.inl ⟨k, hk⟩
-      · exact Or.inr (mem_loopVisits.mp hl)
-    · rw [withLoops, Function.update_of_ne h] at hk
+      · exact Or.inr hl
+    · rw [withZero, Function.update_of_ne h] at hk
       exact Or.inl ⟨k, hk⟩
+  · rintro (⟨k, hk⟩ | hl)
+    · by_cases h : k = k₀
+      · subst h
+        exact ⟨k, by simp [withZero, hk]⟩
+      · exact ⟨k, by rw [withZero, Function.update_of_ne h]; exact hk⟩
+    · refine ⟨k₀, ?_⟩
+      simp only [withZero, Function.update_self, List.mem_append, List.mem_filter]
+      by_cases hb : w.isB = true
+      · exact Or.inl (Or.inl ⟨hl, hb⟩)
+      · exact Or.inr ⟨hl, by simpa using hb⟩
 
-theorem countP_isA_loopVisits {N : Network n} : ∀ {Q : List (ℕ × List (Visit n t K))},
-    (∀ q ∈ Q, TLoop N q.1 q.2) →
-    (loopVisits Q).countP Visit.isA = (loopVisits Q).countP Visit.isAbar
-  | [], _ => rfl
-  | q :: Q, hQ => by
-    have h₁ := (hQ q List.mem_cons_self).countP_isA
-    have h₂ := countP_isA_loopVisits (Q := Q) fun q' hq' => hQ q' (List.mem_cons_of_mem _ hq')
-    simp only [loopVisits, List.flatMap_cons, List.countP_append] at h₂ ⊢
-    omega
-
-/-- **The planes' visits satisfy what Steps 3–6 need.** -/
-theorem planesOK_withLoops {N : Network n} {R : Fin p → List (Visit n t K)}
-    {Q : List (ℕ × List (Visit n t K))} (hR : ∀ k, TRoute N (R k)) (hQ : ∀ q ∈ Q, TLoop N q.1 q.2)
-    {M : ℕ} (hM : ∀ ℓ ∈ tLegs R Q, ℓ.leg.arr ≤ M) (k₀ : Fin p) :
-    PlanesOK N M (withLoops R Q k₀) := by
-  have hloop : ∀ v ∈ loopVisits Q, LocOK N v ∧ v.w = 0 ∧ v.2.leg.arr ≤ M := fun v hv => by
-    obtain ⟨q, hq, hvq⟩ := mem_loopVisits.mp hv
-    obtain ⟨-, hat, h, hc, -⟩ := hQ q hq
-    refine ⟨hc.loc v hvq, Visit.w_of_atTime (hat v hvq), hM _ ?_⟩
-    unfold tLegs
-    rw [← legsOf_loopVisits]
-    refine Multiset.mem_add.mpr (Or.inr ?_)
-    simp only [Multiset.mem_coe, legsOf, List.mem_flatMap]
-    exact ⟨v, hv, by simp⟩
-  have hexit : ∀ k, ∀ v ∈ R k, v.2.leg.arr ≤ M := fun k v hv =>
-    hM _ (Multiset.mem_add.mpr (Or.inl (mem_allK.mpr ⟨k, v, hv, Or.inr rfl⟩)))
+/-- **The planes' visits satisfy what Steps 3–6 need**, with visits `Z` attached to one plane:
+routes ordered by time, and visits `Z` that weigh nothing, end by `M` and cross the hubs as often
+one way as the other. The drop-offs of `Z` come first and its other visits last, so the
+drop-offs' prefix bound and the pick-ups' suffix bound hold. -/
+theorem planesOK_withZero {N : Network n} {R : Fin p → List (Visit n t K)}
+    (hR : ∀ k, TRoute N (R k)) {M : ℕ} {Z : List (Visit n t K)}
+    (hloop : ∀ v ∈ Z, LocOK N v ∧ v.w = 0 ∧ v.2.leg.arr ≤ M)
+    (hZA : Z.countP Visit.isA = Z.countP Visit.isAbar)
+    (hexit : ∀ k, ∀ v ∈ R k, v.2.leg.arr ≤ M) (k₀ : Fin p) :
+    PlanesOK N M (withZero R Z k₀) := by
   have hpre : ∀ k, PreOK (R k) := fun k m hm _ _ => by
     simpa using (hR k).1.time_le_dep m hm
   have hsuf : ∀ k, SufOK M (R k) := fun k m hm _ _ => (hR k).1.arr_add_le (hexit k) m hm
-  set X := (loopVisits Q).filter Visit.isB
-  set Y := (loopVisits Q).filter fun v => !v.isB
-  have hX : ∀ v ∈ X, v ∈ loopVisits Q ∧ v.isB = true := fun v hv => List.mem_filter.mp hv
-  have hY : ∀ v ∈ Y, v ∈ loopVisits Q ∧ v.isB = false := fun v hv => by
+  set X := Z.filter Visit.isB
+  set Y := Z.filter fun v => !v.isB
+  have hX : ∀ v ∈ X, v ∈ Z ∧ v.isB = true := fun v hv => List.mem_filter.mp hv
+  have hY : ∀ v ∈ Y, v ∈ Z ∧ v.isB = false := fun v hv => by
     simpa using List.mem_filter.mp hv
-  have hk₀ : withLoops R Q k₀ k₀ = X ++ R k₀ ++ Y := by simp [withLoops, X, Y]
-  have hk : ∀ k, k ≠ k₀ → withLoops R Q k₀ k = R k := fun k h => by
-    rw [withLoops, Function.update_of_ne h]
+  have hk₀ : withZero R Z k₀ k₀ = X ++ R k₀ ++ Y := by simp [withZero, X, Y]
+  have hk : ∀ k, k ≠ k₀ → withZero R Z k₀ k = R k := fun k h => by
+    rw [withZero, Function.update_of_ne h]
   refine ⟨fun k v hv => ?_, fun k => ?_, fun k => ?_, fun k => ?_, fun k => ?_⟩
   · by_cases h : k = k₀
     · subst h
@@ -322,7 +288,6 @@ theorem planesOK_withLoops {N : Network n} {R : Fin p → List (Visit n t K)}
   · by_cases h : k = k₀
     · subst h
       rw [hk₀]
-      have hl := countP_isA_loopVisits hQ
       have hr := (hR k).countP_isA
       have hXA : X.countP Visit.isA = 0 := List.countP_eq_zero.mpr fun v hv => by
         have := (hX v hv).2
@@ -332,7 +297,7 @@ theorem planesOK_withLoops {N : Network n} {R : Fin p → List (Visit n t K)}
         have := (hX v hv).2
         simp only [Visit.isB, Bool.and_eq_true] at this
         simp [Visit.isAbar, this.1]
-      have hYA : Y.countP Visit.isA = (loopVisits Q).countP Visit.isA := by
+      have hYA : Y.countP Visit.isA = Z.countP Visit.isA := by
         rw [List.countP_filter]
         refine List.countP_congr fun v _ => ?_
         simp only [Visit.isA, Visit.isB, Bool.and_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true]
@@ -342,7 +307,7 @@ theorem planesOK_withLoops {N : Network n} {R : Fin p → List (Visit n t K)}
           refine ⟨h, ?_⟩
           have := h.2
           simp_all
-      have hYAb : Y.countP Visit.isAbar = (loopVisits Q).countP Visit.isAbar := by
+      have hYAb : Y.countP Visit.isAbar = Z.countP Visit.isAbar := by
         rw [List.countP_filter]
         refine List.countP_congr fun v _ => ?_
         simp only [Visit.isAbar, Visit.isB, Bool.and_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true]
@@ -356,6 +321,74 @@ theorem planesOK_withLoops {N : Network n} {R : Fin p → List (Visit n t K)}
       omega
     · rw [hk k h]
       exact (hR k).countP_isA
+
+/-! ### Loops attached to one plane -/
+
+/-- The visits of all loops. -/
+def loopVisits (Q : List (ℕ × List (Visit n t K))) : List (Visit n t K) := Q.flatMap (·.2)
+
+/-- The planes' visits for Steps 3–6: the routes, with the visits of every loop attached to plane
+`k₀`, its drop-offs before the route and its other visits after it. -/
+def withLoops (R : Fin p → List (Visit n t K)) (Q : List (ℕ × List (Visit n t K))) (k₀ : Fin p) :
+    Fin p → List (Visit n t K) :=
+  Function.update R k₀
+    ((loopVisits Q).filter Visit.isB ++ R k₀ ++ (loopVisits Q).filter fun v => !v.isB)
+
+theorem withLoops_eq_withZero (R : Fin p → List (Visit n t K))
+    (Q : List (ℕ × List (Visit n t K))) (k₀ : Fin p) :
+    withLoops R Q k₀ = withZero R (loopVisits Q) k₀ := rfl
+
+theorem mem_loopVisits {Q : List (ℕ × List (Visit n t K))} {v : Visit n t K} :
+    v ∈ loopVisits Q ↔ ∃ q ∈ Q, v ∈ q.2 := by
+  simp [loopVisits]
+
+theorem legsOf_loopVisits : ∀ Q : List (ℕ × List (Visit n t K)),
+    (legsOf (loopVisits Q) : Multiset (KLeg n t K)) =
+      (Q.map fun q => (legsOf q.2 : Multiset (KLeg n t K))).sum
+  | [] => rfl
+  | q :: Q => by
+    simp only [loopVisits, List.flatMap_cons, legsOf_append, ← Multiset.coe_add, List.map_cons,
+      List.sum_cons]
+    rw [← legsOf_loopVisits Q]
+    rfl
+
+theorem allK_withLoops (R : Fin p → List (Visit n t K)) (Q : List (ℕ × List (Visit n t K)))
+    (k₀ : Fin p) : allK (withLoops R Q k₀) = tLegs R Q := by
+  rw [withLoops_eq_withZero, allK_withZero, legsOf_loopVisits]
+  rfl
+
+theorem inV_iff_withLoops {R : Fin p → List (Visit n t K)} {Q : List (ℕ × List (Visit n t K))}
+    {k₀ : Fin p} {w : Visit n t K} : InV R Q w ↔ ∃ k, w ∈ withLoops R Q k₀ k := by
+  rw [withLoops_eq_withZero, mem_withZero]
+  exact or_congr Iff.rfl mem_loopVisits.symm
+
+theorem countP_isA_loopVisits {N : Network n} : ∀ {Q : List (ℕ × List (Visit n t K))},
+    (∀ q ∈ Q, TLoop N q.1 q.2) →
+    (loopVisits Q).countP Visit.isA = (loopVisits Q).countP Visit.isAbar
+  | [], _ => rfl
+  | q :: Q, hQ => by
+    have h₁ := (hQ q List.mem_cons_self).countP_isA
+    have h₂ := countP_isA_loopVisits (Q := Q) fun q' hq' => hQ q' (List.mem_cons_of_mem _ hq')
+    simp only [loopVisits, List.flatMap_cons, List.countP_append] at h₂ ⊢
+    omega
+
+/-- **The planes' visits satisfy what Steps 3–6 need.** -/
+theorem planesOK_withLoops {N : Network n} {R : Fin p → List (Visit n t K)}
+    {Q : List (ℕ × List (Visit n t K))} (hR : ∀ k, TRoute N (R k)) (hQ : ∀ q ∈ Q, TLoop N q.1 q.2)
+    {M : ℕ} (hM : ∀ ℓ ∈ tLegs R Q, ℓ.leg.arr ≤ M) (k₀ : Fin p) :
+    PlanesOK N M (withLoops R Q k₀) := by
+  have hloop : ∀ v ∈ loopVisits Q, LocOK N v ∧ v.w = 0 ∧ v.2.leg.arr ≤ M := fun v hv => by
+    obtain ⟨q, hq, hvq⟩ := mem_loopVisits.mp hv
+    obtain ⟨-, hat, h, hc, -⟩ := hQ q hq
+    refine ⟨hc.loc v hvq, Visit.w_of_atTime (hat v hvq), hM _ ?_⟩
+    unfold tLegs
+    rw [← legsOf_loopVisits]
+    refine Multiset.mem_add.mpr (Or.inr ?_)
+    simp only [Multiset.mem_coe, legsOf, List.mem_flatMap]
+    exact ⟨v, hv, by simp⟩
+  have hexit : ∀ k, ∀ v ∈ R k, v.2.leg.arr ≤ M := fun k v hv =>
+    hM _ (Multiset.mem_add.mpr (Or.inl (mem_allK.mpr ⟨k, v, hv, Or.inr rfl⟩)))
+  exact planesOK_withZero hR hloop (countP_isA_loopVisits hQ) hexit k₀
 
 theorem mem_tLegs {R : Fin p → List (Visit n t K)} {Q : List (ℕ × List (Visit n t K))}
     {ℓ : KLeg n t K} (h : ℓ ∈ tLegs R Q) : ∃ w, InV R Q w ∧ (ℓ = w.1 ∨ ℓ = w.2) := by
