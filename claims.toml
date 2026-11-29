@@ -1111,3 +1111,13 @@ code      = "experiments/E11_aligned_conjecture/run.py"
 results   = "experiments/results/E11_aligned_conjecture"
 paper     = "the aligned conjecture, since proved as Theorem 5.12 and Corollary 5.13, doc/theory/exact-front.md §5; compare Example 5.10"
 created   = "2026-11-29"
+
+[claims.exp-e12-aligned-fronts]
+kind      = "experiment"
+statement = "E12 (aligned fronts, end to end): of 200 random aligned non-symmetric instances whose central tables satisfy the triangle inequality and violate (A1-NS) (n in 2..4, p ≤ 3, t ≤ 5, durations ≤ 9), zeno closes its bracket with a bound other than lemma R on 185. On each of these it reports the front exact assuming T+AL, its certificate lists T+AL, the C++ and Lean checkers accept it and reject it without its token (185 of 185) and with two cities crossed (169 of 169), and the front equals the front of all plans, central flights included, computed by the flow model of flowplan.py with CP-SAT (625 front points, 2,215 models solved, none unresolved; 0 differences). The other 15 are closed by lemma R alone, with no assumption. On the instance of Example 5.10, whose two cities are crossed, zeno reports a bracket and writes no certificate, both checkers reject a T+AL certificate of its durations, and the flow model finds the point (15, 8), which zeno's only point (4, 10) does not dominate. Evidence on tiny instances; Theorems 5.12 and 8.8 are proved in Lean."
+status    = "sci.supported"
+tests     = ["thm-checker-v2-aligned", "conj-aligned", "cor-aligned-front"]
+code      = "experiments/E12_aligned_fronts/run.py"
+results   = "experiments/results/E12_aligned_fronts"
+paper     = "Theorems 5.12 and 8.8, doc/theory/exact-front.md §5 and §8; Example 5.10"
+created   = "2026-11-29"
