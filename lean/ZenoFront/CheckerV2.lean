@@ -173,6 +173,11 @@ def lagWith (dR dbR : Fin C.n → ℕ) (mu : List ℤ) (M : ℕ) : WithTop ℕ :
   if C.assumptions.contains "A1-NS" then toNatTop ((C.lagData dR dbR mu M).value C.p C.s)
   else 0
 
+/-- The cost of the last point faster than `M` (`⊤` if there is none): a `search` or `balanced`
+gap below the point of makespan `M` rules out plans cheaper than it. -/
+def prevCost (M : ℕ) : WithTop ℕ :=
+  ((C.front.filter fun x => x.2 < M).getLast?.map fun x => (x.1 : WithTop ℕ)).getD ⊤
+
 /-- The `balanced` program at the level of `M`, on scaled durations `dR`, `dbR`, with the crossing
 table `F` (columns `0, …, p · TmaxR`). -/
 def balData (dR dbR : Fin C.n → ℕ) (F : Array (Array (WithTop ℕ))) (M : ℕ) : BalData C.n :=
@@ -180,18 +185,16 @@ def balData (dR dbR : Fin C.n → ℕ) (F : Array (Array (WithTop ℕ))) (M : �
     (M - 1) / C.rolesScale, C.t - C.p, C.s⟩
 
 /-- The `balanced` bound below a point of makespan `M`; `0` (no bound) unless assumption `A1-NS`
-is listed, or above the highest level. -/
+is listed, or above the highest level. The program is pruned at the previous point's cost `t`
+(`prevCost`, `⊤` below the fastest point): a gap only needs to know that no configuration is
+cheaper than `t`, so the bound is the pruned value capped at `t`. -/
 def balWith (dR dbR : Fin C.n → ℕ) : ℕ → WithTop ℕ :=
   if C.assumptions.contains "A1-NS" then
     let TmaxR := C.maxLevel C.rolesScale
     let F := oneplaneTable (fillW dR dbR) C.c (C.p * TmaxR) C.s
-    fun M => if (M - 1) / C.rolesScale ≤ TmaxR then (C.balData dR dbR F M).value C.p else 0
+    fun M => if (M - 1) / C.rolesScale ≤ TmaxR then
+      min ((C.balData dR dbR F M).valueBelow (C.prevCost M) C.p) (C.prevCost M) else 0
   else fun _ => 0
-
-/-- The cost of the last point faster than `M` (`⊤` if there is none): a `search` gap below the
-point of makespan `M` rules out plans cheaper than it. -/
-def prevCost (M : ℕ) : WithTop ℕ :=
-  ((C.front.filter fun x => x.2 < M).getLast?.map fun x => (x.1 : WithTop ℕ)).getD ⊤
 
 /-- The exhaustive search below a point of makespan `M`, for plans of cost below `cost`, on the
 scaled durations `dR`, `dbR` of the representatives. -/
@@ -410,12 +413,16 @@ theorem balWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.contai
     · obtain ⟨cfg, hsize, hcost, -, hload⟩ := C.exists_repConfig (hA hlist) hpt hP hM
       have hTmax : C.maxLevel C.rolesScale ≤ C.p * C.maxLevel C.rolesScale :=
         Nat.le_mul_of_pos_left _ hp
-      refine ((C.balData C.dR C.dbR _ M).value_le_totalCost C.dR C.dbR dc rfl rfl
-        (by simp only [balData, s]; omega) (fun r τ Y hY hr hτ hYl => ?_) cfg hsize hload).trans
-        (WithTop.coe_le_coe.mpr hcost)
-      simp only [balData] at hr hτ ⊢
-      rw [oneplaneTable_getD (fillW C.dR C.dbR) C.c hr (by omega)]
-      exact oneplane_le_cost hY hYl
+      refine le_trans ?_ (WithTop.coe_le_coe.mpr hcost)
+      -- A configuration cheaper than the target survives the pruning; otherwise the cap suffices.
+      by_cases hlt : (totalCost C.c cfg.groups : WithTop ℕ) < C.prevCost M
+      · refine (min_le_left _ _).trans ((C.balData C.dR C.dbR _ M).valueBelow_le_totalCost C.dR C.dbR
+          dc rfl rfl (by simp only [balData, s]; omega) (fun r τ Y hY hr hτ hYl => ?_) cfg hsize hload
+          _ hlt)
+        simp only [balData] at hr hτ ⊢
+        rw [oneplaneTable_getD (fillW C.dR C.dbR) C.c hr (by omega)]
+        exact oneplane_le_cost hY hYl
+      · exact (min_le_right _ _).trans (not_lt.mp hlt)
     · exact zero_le
   · exact zero_le
 
