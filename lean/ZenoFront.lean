@@ -52,3 +52,4 @@ public import ZenoFront.PartialInj
 public import ZenoFront.LegSystem
 public import ZenoFront.NormalForm
 public import ZenoFront.HubTimes
+public import ZenoFront.PairSched
