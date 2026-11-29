@@ -66,7 +66,7 @@ public:
         , sweep_(options.levels == LevelStrategy::Sweep ||
                  (options.levels == LevelStrategy::Automatic && r.highestLevel() - r.lowestLevel() + 1 <= kSweepLevels))
         , levels_(r.lowestLevel(), sweep_ ? r.highestLevel() : r.lowestLevel())
-        , G_(build(r, options.table, stats))
+        , G_(build(r, options.table, options.switches.tableMerge, stats))
         , switches_(options.switches)
     {
         if(switches_.stepFunctions)
@@ -199,10 +199,10 @@ private:
         }
     }
 
-    static OnePlaneTable build(const ReducedInstance& r, OnePlaneTable::Layout layout, SolveStats& stats)
+    static OnePlaneTable build(const ReducedInstance& r, OnePlaneTable::Layout layout, bool merge, SolveStats& stats)
     {
         const auto start = Clock::now();
-        OnePlaneTable G(r.fill, r.c, r.maxGroup(), r.highestLevel(), layout);
+        OnePlaneTable G(r.fill, r.c, r.maxGroup(), r.highestLevel(), layout, merge);
         stats.secondsTable = secondsSince(start);
         return G;
     }
