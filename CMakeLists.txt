@@ -87,6 +87,7 @@ add_library(zeno_core STATIC
     src/zeno/ns.cpp
     src/zeno/ns_search.cpp
     src/zeno/one_plane.cpp
+    src/zeno/parallel.cpp
     src/zeno/plan.cpp
     src/zeno/reduce.cpp
     src/zeno/roles.cpp

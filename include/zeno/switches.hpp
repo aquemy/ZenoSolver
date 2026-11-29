@@ -21,6 +21,10 @@ struct Switches
     /// tournament of pairwise merges instead of sorting the candidates
     /// (ForestTuning::merge).
     bool forestMerge = true;
+    /// thread-pool: parallelFor runs on a persistent pool of workers instead
+    /// of creating threads at every call (zeno/parallel.hpp). Process-wide:
+    /// solveFront and solveBracket apply it when they start.
+    bool threadPool = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.
