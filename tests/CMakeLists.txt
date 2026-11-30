@@ -9,6 +9,13 @@ target_include_directories(ut-zeno-core PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME ut-zeno-core COMMAND ut-zeno-core)
 set_tests_properties(ut-zeno-core PROPERTIES TIMEOUT 600)
 
+# The aligned route (Theorem 5.12): aligned durations, the hub triangles (T),
+# and certificates that list T+AL.
+add_executable(ut-aligned ut-aligned.cpp)
+target_link_libraries(ut-aligned PRIVATE zeno::core zeno_build_settings)
+add_test(NAME ut-aligned COMMAND ut-aligned)
+set_tests_properties(ut-aligned PROPERTIES TIMEOUT 600)
+
 # The PDDL writer against the domain file.
 add_executable(ut-pddl ut-pddl.cpp)
 target_link_libraries(ut-pddl PRIVATE zeno::core zeno_build_settings)
@@ -112,6 +119,45 @@ add_test(NAME metric/certificate
             -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
 set_tests_properties(metric/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
     PASS_REGULAR_EXPRESSION "certificate accepted, assuming S A1\\|AD")
+
+######################################################################################
+### The aligned route (Theorem 5.12), at the command line
+######################################################################################
+#
+# aligned/aligned.dat: d = (1, 3), dbar = (2, 5), aligned, with a central flight of 3 that
+# satisfies the hub triangles (T) and violates (A1-NS). aligned/example-5-10.dat: Example 5.10
+# of the theory note, whose two cities are crossed. aligned/short-flight.dat: the aligned
+# durations with a central flight of 2, which violates (T).
+
+set(ZS_ALIGNED_DIR ${CMAKE_CURRENT_SOURCE_DIR}/aligned)
+
+# The solver names the route, reports the front as exact, and the certificate lists T+AL.
+add_test(NAME aligned/report
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/aligned.dat|--stats" -DCODE=0
+            "-DEXPECT=hub durations are aligned@central flights violate (A1-NS) but satisfy the hub triangles (T), and the durations are aligned@4 of 4 gaps certified; the front is exact, assuming T+AL@flights: A1-NS no, T yes, aligned yes, crossed pairs 0, route T+AL"
+            "-DREJECT=warning@unproved"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME aligned/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/aligned.dat"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/aligned.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(aligned/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T\\+AL")
+
+# Crossed durations: the pair is named, nothing but lemma R counts, and no certificate is written.
+add_test(NAME aligned/crossed
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/example-5-10.dat|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/example-5-10.cert" -DCODE=1
+            "-DEXPECT=hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 < 3, dbar 3 > 1)@warning: central flights violate (A1-NS)@Theorem 5.12 does not apply either: the durations are not aligned@fastest makespan not certified@the front is a bracket@no certificate: @and the durations are not aligned"
+            "-DREJECT=the front is exact@violates the hub triangles"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+# Aligned durations, but a central flight shorter than (T) allows: the flight is named.
+add_test(NAME aligned/short-flight
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/short-flight.dat|--stats" -DCODE=0
+            "-DEXPECT=hub durations are aligned@Theorem 5.12 does not apply either: the central flight between c1 and c2 (2) violates the hub triangles (T)@0 of 4 gaps certified; the front is a bracket@unproved gap between makespans 7 and 9: closed by the roles bound, which needs (A1-NS), or (T) and aligned durations@flights: A1-NS no, T no, aligned yes, crossed pairs 0, route none"
+            "-DREJECT=the front is exact@durations are not aligned"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
 ######################################################################################
 ### The planner scorer (bench/tools/score_front.py)

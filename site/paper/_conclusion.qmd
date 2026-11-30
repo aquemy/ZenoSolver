@@ -54,7 +54,8 @@ claim.
 | (S) and (H), so (S) and (A1), or (S) and (AΔ) | by admissible partitions ({{< node "Theorem 4.4" badge=false >}}, {{< node "Theorem 4.5" badge=false >}}) | yes, pseudo-polynomial ({{< node "Theorem 7.3" badge=false >}}), by a verified solver ({{< node "Theorem 6.9" badge=false >}}) |
 | (S) only | no, a plan can beat every admissible partition ({{< node "Example 4.7" badge=false >}}) | where the lower bound $L$ meets the plans found ({{< node "Theorem 8.2" badge=false >}}) |
 | Non-symmetric, (A1-NS) | by scheduled configurations ({{< node "Corollary 5.6" badge=false >}}) | bracket, then search over configurations ({{< node "Theorem 8.7" badge=false >}}) |
-| Non-symmetric, (AΔ) only | not by the shuttle construction of the 2023 version ({{< node "Example 5.10" badge=false >}}); open | where the lower bound $L$ meets the plans found ({{< node "Theorem 8.7" badge=false >}}) |
+| Non-symmetric and aligned, under (T), in particular under (AΔ) | by scheduled configurations ({{< node "Theorem 5.12" badge=false >}}, {{< node "Corollary 5.13" badge=false >}}) | bracket, then search over configurations ({{< node "Theorem 8.8" badge=false >}}) |
+| Non-symmetric, (AΔ) only, with a crossed pair | not by the shuttle construction of the 2023 version ({{< node "Example 5.10" badge=false >}}); open | where the lower bound $L$ meets the plans found ({{< node "Theorem 8.7" badge=false >}}) |
 | General graphs | not by the reduction of the 2023 version ({{< node "Example 5.9" badge=false >}}); open | open |
 
 : Status of the Pareto front by setting. {#tbl-status}

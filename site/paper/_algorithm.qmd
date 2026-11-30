@@ -295,7 +295,8 @@ and `search`, for the gaps that waiting leaves open ({{< node "Proposition 8.6" 
 
 A certificate moves the trust from the solver to the checker, and the checker to a theorem.
 Two checkers implement the obligations: `zeno check`, in C++, and `zeno-check`, compiled from
-Lean. Both print the assumptions a certificate relied on, among (S), (A1) or (AΔ), and (A1-NS).
+Lean. Both print the assumptions a certificate relied on, among (S), (A1) or (AΔ), (A1-NS), and
+(T) for aligned durations, a property of the durations that both test on the certificate.
 
 **The Lean checker.** Its soundness is a theorem for each version of the format.
 
@@ -313,10 +314,21 @@ and `Cert.check_sound_anywhere_hub`, with the corollaries `Cert.check_sound_A1` 
 
 ::: {.statement}
 {{< node "Theorem 8.7" >}} **Version 2 checker.** If `Cert2.check` accepts a certificate of format
-version 2, its points are the Pareto front of the feasible plans of its instance, for every table
-of flights between central cities that satisfies (A1-NS) if the certificate lists (A1-NS), and for
-every table otherwise.
+version 2 that does not list `T+AL`, its points are the Pareto front of the feasible plans of its
+instance, for every table of flights between central cities that satisfies (A1-NS) if the
+certificate lists (A1-NS), and for every table otherwise.
 :::
+
+::: {.statement}
+{{< node "Theorem 8.8" >}} **Version 2 checker, aligned certificates.** If `Cert2.check` accepts a
+certificate of format version 2 that lists `T+AL`, its durations are aligned, and its points are
+the Pareto front of the feasible plans of its instance for every table of flights between central
+cities that satisfies the hub triangles (T), in particular the triangle inequality.
+:::
+
+A certificate does not contain the flights between central cities, so (A1-NS) and (T) are
+assumptions on them. It does contain the durations to the hubs, so alignment is tested: a
+certificate that lists `T+AL` with a crossed pair of cities is rejected.
 
 On the 66 certificates the C++ solver writes for the benchmark suite, up to 3.9 MB and 240,000
 legs, the compiled Lean checker accepts every one, in 33 ms at the median and 2.3 s at most.

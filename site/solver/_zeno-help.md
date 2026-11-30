@@ -18,7 +18,9 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
 check     verify a front certificate (doc/certificate-format.md) and print
           the assumptions it relied on (S; A1|AD: central flights satisfy
           (A1) or (AΔ), as for the Lean checker, Cert.check_sound_A1 and
-          Cert.check_sound_ATri; A1-NS)
+          Cert.check_sound_ATri; A1-NS; T+AL: central flights satisfy the
+          hub triangles (T), for aligned durations, which the checker tests,
+          Cert2.check_sound_aligned)
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -85,5 +87,10 @@ Solver (front):
                        from->to[depart,arrive] with the passenger carried (pK)
   --certificate FILE   write a certificate of the front to FILE
   --stats              print solver statistics on stderr
+  --refine-seconds S   non-symmetric instances: stop refining open gaps after
+                       S seconds (default 30); they stay open, with their bounds
+  --switches LIST      turn algorithmic optimisations on or off, for ablation
+                       benchmarks: name=on|off,... (all=off: every one off).
+                       Each is exact: the front does not change
   -h, --help           this help
 ```

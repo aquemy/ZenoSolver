@@ -1,0 +1,17 @@
+# corrupted: d = (2, 3, 5), dbar = (2, 5, 3), t = p = 1, closed by lemma R alone, with T+AL listed. Cities 2
+# and 3 are crossed (d 3 < 5, dbar 5 > 3): T+AL states aligned durations, so it is rejected though no bound uses it
+zeno-certificate 2
+instance 3 1 1
+d 2 3 5
+dbar 2 5 3
+c 1 5 5
+assume T+AL
+front 1
+1 4
+fastest relaxed
+plan 1 1
+plane 1 2
+0 1 0 2 1
+1 4 2 4 1
+lower-bounds 0
+end

@@ -75,7 +75,8 @@ struct GapSearch
 /// Pareto points of the crossing table (cheaper and shorter crossings never
 /// hurt a template), pruned with the role relaxation on the remaining planes.
 /// Closed is a proof under (A1-NS) for every feasible plan, also when a city
-/// has d = dbar = 0 (Theorem 5.3; Corollary 5.6).
+/// has d = dbar = 0 (Theorem 5.3; Corollary 5.6), and under the hub triangles
+/// (T) for aligned durations (Theorem 5.12, Corollary 5.13).
 /// Stops (Incomplete) after `budget` steps or at `deadline`.
 ///
 /// With `fast` (switch gap-search): each option's imbalance updated over its

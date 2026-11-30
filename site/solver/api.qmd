@@ -167,22 +167,38 @@ for it, and `addCost(a, b)` is saturating addition.
   cost of every plan with makespan below `upper[i + 1].makespan`, and `gapProof[i]` says how;
   `fastestLower` and `fastestProof` rule out faster plans. `exact()` is true when the fastest
   makespan is certified and every gap closed; `assumptions()` lists `"A1-NS"` when a closed gap
-  needs it. For an open gap, `openReason[i]` is `Incomplete` (a limit was reached) or
+  needs a bound other than `Relaxed`. The bracket does not read the central flights:
+  `checkFlights(instance).schedDominated()` (`zeno/flights.hpp`) tells whether those bounds hold
+  for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, `openReason[i]` is `Incomplete` (a limit was reached) or
   `Unscheduled` (a cheaper balanced configuration exists, but no schedule found fits the gap).
 
 `GapProof`
 : `Relaxed` (lemma R with role weight $\min(2d, 2\bar d)$: no assumption on central flights),
   `Roles` (role relaxation), `Lagrangian` (Lagrangian relaxation of the per-city balance),
   `Balanced` (the cheapest balanced role configuration), `Search` (exhaustive search over role
-  configurations with exact schedules). All but `Relaxed` need (A1-NS): `Roles`, `Lagrangian`
-  and `Balanced` through [Corollary 5.4](../proofs.qmd#node-corollary-5-4), `Search` through
-  [Theorem 5.3](../proofs.qmd#node-theorem-5-3), which covers every plan. `Open` marks a gap that
-  no bound closes.
+  configurations with exact schedules). All but `Relaxed` need (A1-NS), or the hub triangles (T)
+  with aligned durations: `Roles`, `Lagrangian` and `Balanced` through
+  [Corollary 5.4](../proofs.qmd#node-corollary-5-4), `Search` through
+  [Theorem 5.3](../proofs.qmd#node-theorem-5-3), which covers every plan, and all four through
+  [Theorem 5.12](../proofs.qmd#node-theorem-5-12) in the aligned case. `Open` marks a gap that no
+  bound closes.
+
+### Central flights: `zeno/flights.hpp`
+
+`checkFlights(instance) -> FlightAssumptions`
+: Which assumptions the central flights satisfy, in exact integer arithmetic: `a1`, `triangle`
+  (AΔ), `a1ns`, `hubTriangles` (T), with a flight that violates (T) in `shortI`, `shortJ`, and
+  `alignment`. `exactSymmetric()` is (A1) or (AΔ); `alignedRoute()` is (T) with aligned
+  durations; `schedDominated()` is (A1-NS) or `alignedRoute()`.
+
+`checkAlignment(d, dbar) -> Alignment`
+: Whether the durations are aligned, in $O(n \log n)$: `aligned`, the number `crossedPairs` of
+  pairs of cities with $d_x < d_y$ and $\bar d_y < \bar d_x$, and one such pair `x`, `y`.
 
 ### Certificates: `zeno/certificate.hpp`
 
 `Certificate`
-: `version` (1 or 2), the `instance`, `assumptions` (`"S"`, `"A1"`, `"A1-NS"`), the `front` by
+: `version` (1 or 2), the `instance`, `assumptions` (`"S"`, `"A1"`, `"A1-NS"`, `"T+AL"`), the `front` by
   increasing makespan, one plan per point, one `GapBound` per gap, Lagrangian `multipliers` (v2),
   and the `fastest` bound (v2). [Format](certificates.qmd).
 
@@ -192,7 +208,9 @@ for it, and `addCost(a, b)` is saturating addition.
 
 `makeBracketCertificate(instance, bracket)`
 : The version 2 certificate of an exact bracket (requires `exact()` and `SolveOptions::plans`);
-  throws `std::invalid_argument` otherwise.
+  throws `std::invalid_argument` otherwise. When a bound other than `Relaxed` is used it lists
+  `"A1-NS"` if the central flights satisfy (A1-NS), `"T+AL"` (`kAlignedRoute`) if they violate it
+  but satisfy (T) and the durations are aligned, and throws if neither holds.
 
 `writeCertificate(out, certificate)`, `readCertificate(in)`
 : Text I/O. The reader throws `std::runtime_error` with the line number on a syntax error, and
@@ -200,7 +218,9 @@ for it, and `addCost(a, b)` is saturating addition.
 
 `checkCertificate(certificate) -> CertificateCheck`
 : The reference checker: `ok`, every failed obligation in `errors`, and in `relied` the
-  assumptions the accepted obligations needed. It uses the library's own dynamic programs for the
+  assumptions the accepted obligations needed. It tests what a certificate lets it test: `"S"`
+  listed for non-symmetric durations and `"T+AL"` listed for durations that are not aligned are
+  rejected. It uses the library's own dynamic programs for the
   gap bounds, so it is a consistency check, not an independent proof; the Lean checker is the
   independent one ([Lean tools](lean.qmd)).
 

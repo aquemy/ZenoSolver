@@ -22,6 +22,9 @@
 :   A format v1 certificate that `Cert.check` accepts lists exactly the Pareto front, for every central table satisfying (H), and for every table if all its gaps are `relaxed`.
 
 **The v2 checker is sound (H3)** · [Theorem 8.7](#node-theorem-8-7) [machine-checked]{.badge .ok}
-:   For non-symmetric instances, a format v2 certificate that `Cert2.check` accepts lists exactly the Pareto front, for every central table satisfying (A1-NS) when the certificate lists it, and for every table otherwise.
+:   For non-symmetric instances, a format v2 certificate that `Cert2.check` accepts and that does not list `T+AL` lists exactly the Pareto front, for every central table satisfying (A1-NS) when the certificate lists it, and for every table otherwise.
+
+**The v2 checker on aligned certificates (H3)** · [Theorem 8.8](#node-theorem-8-8) [machine-checked]{.badge .ok}
+:   A format v2 certificate that lists `T+AL` and that `Cert2.check` accepts has aligned durations, which the checker tests, and lists exactly the Pareto front for every central table satisfying the hub triangles (T), in particular the triangle inequality (AΔ). With [Theorem 5.12](#node-theorem-5-12) [machine-checked]{.badge .ok} (schedulable domination for aligned instances) and [Theorem 8.7](#node-theorem-8-7) [machine-checked]{.badge .ok} (the v2 checker under (A1-NS)).
 
 :::

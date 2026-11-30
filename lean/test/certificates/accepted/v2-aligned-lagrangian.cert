@@ -1,0 +1,43 @@
+# an aligned instance whose central flights satisfy (T) and violate (A1-NS) (lean/test/instances/v2al-lag.dat):
+# zeno lists T+AL, the checker tests that no pair of cities is crossed (Cert2.check_sound_aligned, Theorem 8.8)
+zeno-certificate 2
+instance 4 4 3
+d 4 4 7 7
+dbar 1 3 6 6
+c 8 0 7 14
+assume T+AL
+front 2
+8 13
+0 15
+fastest balanced
+plan 1 3
+plane 1 2
+0 2 0 4 1
+2 5 4 7 1
+plane 2 4
+0 2 0 4 2
+2 0 4 8 0
+0 1 8 12 3
+1 5 12 13 3
+plane 3 4
+0 2 0 4 4
+2 5 4 7 4
+5 2 7 10 0
+2 5 10 13 2
+plan 2 3
+plane 1 2
+0 2 0 4 1
+2 5 4 7 1
+plane 2 4
+0 2 0 4 2
+2 0 4 8 0
+0 2 8 12 3
+2 5 12 15 3
+plane 3 4
+0 2 0 4 4
+2 5 4 7 4
+5 2 7 10 0
+2 5 10 13 2
+lower-bounds 1
+1 lagrangian 0 -4 0 0
+end

@@ -10,9 +10,12 @@ import ZenoFront.Parse
   `ZenoFront.Cert.check_sound_hub`, the listed points of a v1 certificate are then the exact
   Pareto front of the instance: for every table of central flight durations if all gaps are
   `relaxed`, and for every table satisfying the triangles through a hub otherwise, in particular
-  (A1) (`Cert.check_sound`) and (AΔ) (`Cert.check_sound_ATri`). By `ZenoFront.Cert2.check_sound`,
-  those of a v2 certificate are the exact front of every feasible plan, for every table
-  (satisfying (A1-NS) when the certificate lists it);
+  (A1) (`Cert.check_sound`) and (AΔ) (`Cert.check_sound_ATri`). Those of a v2 certificate are
+  the exact front of every feasible plan: for every table if the certificate lists neither
+  `A1-NS` nor `T+AL`, and for every table satisfying (A1-NS) if it lists `A1-NS`
+  (`ZenoFront.Cert2.check_sound`, `ZenoFront.Cert2.check_sound_A1NS`); for every table satisfying
+  the hub triangles (T) if it lists `T+AL`, in which case the checker has tested that the
+  durations are aligned (`ZenoFront.Cert2.check_sound_aligned`);
 * `rejected: <reason>` (exit code 1) when the certificate is malformed or an obligation fails.
 
 Only the `accepted` verdict is backed by the theorem; the reasons are diagnostics recomputed
@@ -84,10 +87,20 @@ def reasons (C : Cert) : Array String := Id.run do
           errs := errs.push s!"gap {i + 1}: the relaxed bound {showBound b} is below the cost {x.1}"
   return errs
 
+/-- A crossed pair of cities, if any: `d x < d y` and `d̄ y < d̄ x`. -/
+def crossedPair (C : Cert2) : Option (Fin C.n × Fin C.n) :=
+  (List.finRange C.n).findSome? fun x =>
+    ((List.finRange C.n).find? fun y => C.d x < C.d y && C.dbar y < C.dbar x).map fun y => (x, y)
+
 /-- The failed obligations of a v2 certificate. -/
 def reasons2 (C : Cert2) : Array String := Id.run do
   let mut errs : Array String := #[]
-  if !C.headerOK then
+  if C.assumptions.contains "T+AL" && !C.aligned then
+    errs := errs.push (match crossedPair C with
+      | some (x, y) => s!"assumption T+AL listed for crossed durations: cities {x.val + 1} and \
+          {y.val + 1} have d {C.d x} < {C.d y} and dbar {C.dbar x} > {C.dbar y}"
+      | none => "assumption T+AL listed for crossed durations")
+  else if !C.headerOK then
     errs := errs.push "the header needs 1 ≤ n, 1 ≤ p ≤ t, and assumption S only for symmetric \
       durations"
   if C.front.isEmpty then
@@ -113,30 +126,31 @@ def reasons2 (C : Cert2) : Array String := Id.run do
       (C.lagWith (fun i => dArr.getD i 0) (fun i => dbArr.getD i 0))
       (C.balWith (fun i => dArr.getD i 0) (fun i => dbArr.getD i 0))
       (C.searchWith (fun i => dArr.getD i 0) (fun i => dbArr.getD i 0))
-    let a1ns := C.assumptions.contains "A1-NS"
+    let sched := C.schedAssumed
+    let needs := "needs assumption A1-NS or T+AL"
     if !C.fastestOK bound then
       errs := errs.push (match C.fastest with
         | .closed => "fastest point: the closed form needs symmetric durations and makespan \
             2 * d_min * ceil(s / p)"
         | .relaxed => "fastest point: the relaxed bound does not rule out faster plans"
-        | .roles | .balanced => if a1ns then
+        | .roles | .balanced => if sched then
               s!"fastest point: the {C.fastest.name} bound does not rule out faster plans"
-            else s!"fastest point: the {C.fastest.name} bound needs assumption A1-NS"
-        | .search => if !a1ns then "fastest point: the search bound needs assumption A1-NS"
+            else s!"fastest point: the {C.fastest.name} bound {needs}"
+        | .search => if !sched then s!"fastest point: the search bound {needs}"
             else "fastest point: the exhaustive search finds a faster schedule"
         | k => s!"fastest point: the {k.name} bound is not verified by the Lean checker")
     for (((x, y), g), i) in ((C.front.zip C.front.tail).zip C.gaps).zipIdx do
       match g with
       | .relaxed | .roles | .lagrangian _ | .balanced =>
-        if g != .relaxed && !a1ns then
-          errs := errs.push s!"gap {i + 1}: the {g.name} bound needs assumption A1-NS"
+        if g != .relaxed && !sched then
+          errs := errs.push s!"gap {i + 1}: the {g.name} bound {needs}"
         else
           let b := bound g y.2
           if !decide ((x.1 : WithTop ℕ) ≤ b) then
             errs := errs.push s!"gap {i + 1}: the {g.name} bound {showBound b} is below the \
               cost {x.1}"
       | .search =>
-        if !a1ns then errs := errs.push s!"gap {i + 1}: the search bound needs assumption A1-NS"
+        if !sched then errs := errs.push s!"gap {i + 1}: the search bound {needs}"
         else if !decide ((x.1 : WithTop ℕ) ≤ bound .search y.2) then
           errs := errs.push s!"gap {i + 1}: the exhaustive search finds a schedule cheaper than \
             {x.1} and faster than {y.2}"
@@ -159,12 +173,23 @@ def main (args : List String) : IO UInt32 := do
       let lag := (C.gaps.filter fun g => g.name == "lagrangian").length
       let bal := (C.gaps.filter (· = .balanced)).length
       let srch := (C.gaps.filter (· = .search)).length
-      let scope := if C.assumptions.contains "A1-NS" then
+      let a1ns := C.assumptions.contains "A1-NS"
+      let al := C.assumptions.contains "T+AL"
+      -- `T+AL`: the checker has tested that the durations are aligned (`Cert2.aligned`).
+      let tables := if a1ns && al then "satisfying A1-NS, or the hub triangles (T) (T+AL: the \
+            durations are aligned)"
+        else if al then "satisfying the hub triangles (T) (T+AL: the durations are aligned)"
+        else "satisfying A1-NS"
+      let scope := if C.schedAssumed then
           s!"{roles} roles, {lag} lagrangian, {bal} balanced and {srch} search gap(s), the others \
-            relaxed: for every central flight table satisfying A1-NS"
+            relaxed: for every central flight table {tables}"
         else "all gaps relaxed: for every central flight table"
+      let thm := if a1ns && al then
+          "ZenoFront.Cert2.check_sound_A1NS, ZenoFront.Cert2.check_sound_aligned"
+        else if al then "ZenoFront.Cert2.check_sound_aligned"
+        else "ZenoFront.Cert2.check_sound"
       IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
-        plans (version 2, fastest {C.fastest.name}, {scope}; ZenoFront.Cert2.check_sound)"
+        plans (version 2, fastest {C.fastest.name}, {scope}; {thm})"
       return 0
     IO.println s!"rejected: {(reasons2 C).getD 0 "an obligation fails"}"
     return 1

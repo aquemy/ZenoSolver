@@ -446,5 +446,12 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Theorem 8.8": {
+"anchor": "node-theorem-8-8",
+"title": "Theorem 8.8 (v2 checker, aligned certificates, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }
