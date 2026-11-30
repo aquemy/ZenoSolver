@@ -33,6 +33,9 @@ the cost of every such configuration (`BalData.value_le_totalCost`).
   coordinates shifted by `links` in base `2 · links + 1`), so a layer maps numbers to numbers, and
   every option's cost, landings and crossings are computed once (`balOpts`). A packed state decodes
   to itself because its coordinates are bounded by its norm (`unpack_packKey`).
+* Only the balanced state of the last layer is read, so that layer is never built: from a state
+  `(v, j)` the last plane has imbalance `−v` and `s − j − |v|` crossings, one lookup of `G`
+  (`lastMove`, `valueBelow_le_planes`).
 -/
 
 @[expose] public section
@@ -312,12 +315,31 @@ def layersBelow (t : WithTop ℕ) (opts : List BalOpt) : ℕ → Std.HashMap ℕ
   | 0 => (∅ : Std.HashMap ℕ ℕ).insert (D.packKey (zeroVec n) 0) 0
   | q + 1 => D.stepBelow t opts (layersBelow t opts q)
 
+/-- The cost of a last plane from the packed state `k` of cost `c`. The last plane must bring the
+imbalance back to zero and the landings to `s`: its imbalance is `−v` and it crosses
+`s − j − |v|` times, so one lookup of `G` replaces a pass over the options. `⊤` when that plane is
+not an option of the program. -/
+def lastMove (k c : ℕ) : WithTop ℕ :=
+  let δ := (unpackVec D.links n (k / (D.s + 1))).map (- ·)
+  let j := k % (D.s + 1)
+  let w := D.optLoad δ
+  let r := D.s - j - optSize (n := n) δ
+  if j + optSize (n := n) δ ≤ D.s ∧ w ≤ D.T ∧ r % 2 = 1 then
+    match D.G r (D.T - w) with
+    | some g => ((c + D.optCost δ + g : ℕ) : WithTop ℕ)
+    | none => ⊤
+  else ⊤
+
 /-- The value of the program pruned at `t` for `p` planes: at most the cost of every balanced
-configuration cheaper than `t` (`BalData.valueBelow_le_totalCost`), `⊤` when none is. -/
-def valueBelow (t : WithTop ℕ) (p : ℕ) : WithTop ℕ :=
-  match (D.layersBelow t D.balOpts p)[D.packKey (zeroVec n) D.s]? with
-  | some c => (c : WithTop ℕ)
-  | none => ⊤
+configuration cheaper than `t` (`BalData.valueBelow_le_totalCost`), `⊤` when none is. The last
+layer is never built: only its balanced state is read, and each state of the layer before reaches
+it by one move (`lastMove`). -/
+def valueBelow (t : WithTop ℕ) : ℕ → WithTop ℕ
+  | 0 =>
+    match (D.layersBelow t D.balOpts 0)[D.packKey (zeroVec n) D.s]? with
+    | some c => (c : WithTop ℕ)
+    | none => ⊤
+  | p + 1 => (D.layersBelow t D.balOpts p).fold (init := ⊤) fun best k c => min best (D.lastMove k c)
 
 end BalData
 
@@ -878,6 +900,90 @@ theorem BalData.value_le_totalCost (D : BalData n) (dR dbR : Fin n → ℕ)
 
 /-- **The `balanced` program pruned at `t` is a lower bound** on the cost of every balanced role
 configuration cheaper than `t`, under the hypotheses of `BalData.value_le_totalCost`. -/
+theorem foldl_min_le_init {α : Type} (f : α → WithTop ℕ) :
+    ∀ (L : List α) (b : WithTop ℕ), L.foldl (fun b y => min b (f y)) b ≤ b
+  | [], _ => le_rfl
+  | y :: L, b => (foldl_min_le_init f L (min b (f y))).trans (min_le_left _ _)
+
+theorem foldl_min_le_mem {α : Type} (f : α → WithTop ℕ) :
+    ∀ (L : List α) (b : WithTop ℕ) {x : α}, x ∈ L → L.foldl (fun b y => min b (f y)) b ≤ f x
+  | y :: L, b, x, h => by
+    rcases List.mem_cons.mp h with rfl | h
+    · exact (foldl_min_le_init f L _).trans (min_le_right _ _)
+    · exact foldl_min_le_mem f L _ h
+
+/-- **The pruned program with its last plane by lookup is a lower bound** on every list of planes
+that are options, keep every prefix within the norm bound, land `s` times and balance, and cost
+less than `t`. -/
+theorem BalData.valueBelow_le_planes (D : BalData n) (t : WithTop ℕ) (ps : List (PlaneOpt n))
+    (hps : ∀ x ∈ ps, D.PlaneOK x)
+    (hnorm : ∀ q ≤ ps.length, vecNorm (List.ofFn (BalData.sumδ (ps.take q))) ≤ D.links)
+    (hJ : BalData.sumJ ps = D.s) (hzero : BalData.sumδ ps = fun _ => 0)
+    (ht : (((ps.map PlaneOpt.cost).sum : ℕ) : WithTop ℕ) < t) :
+    ∀ p, ps.length = p → D.valueBelow t p ≤ (((ps.map PlaneOpt.cost).sum : ℕ) : WithTop ℕ)
+  | 0, hlen => by
+    have hnil : ps = [] := List.eq_nil_of_length_eq_zero hlen
+    have hs : D.s = 0 := by rw [← hJ, hnil]; simp [BalData.sumJ]
+    simp [BalData.valueBelow, BalData.layersBelow, hs]
+  | p + 1, hlen => by
+    obtain ⟨c', hc', hle⟩ := D.layersBelow_dominate t ps hps hnorm hJ.le ht p (by omega)
+    set x := ps[p]'(by omega) with hx
+    have htake : ps.take (p + 1) = ps.take p ++ [x] := List.take_succ_eq_append_getElem (by omega)
+    have htk : ps.take (p + 1) = ps := by rw [← hlen, List.take_length]
+    have hsplit : ps = ps.take p ++ [x] := htk.symm.trans htake
+    obtain ⟨hopt, hr, hG, hcost⟩ := hps x (List.getElem_mem _)
+    obtain ⟨g, hg⟩ := WithTop.ne_top_iff_exists.mp hG
+    rw [← hg] at hcost
+    have hcost' : D.optCost (List.ofFn x.δ) + g ≤ x.cost := by
+      have h : ((D.optCost (List.ofFn x.δ) + g : ℕ) : WithTop ℕ) ≤ (x.cost : WithTop ℕ) := hcost
+      exact WithTop.coe_le_coe.mp h
+    have hJp : BalData.sumJ (ps.take p) + optSize (n := n) (List.ofFn x.δ) + x.r = D.s := by
+      rw [← hJ]
+      conv_rhs => rw [hsplit]
+      simp only [BalData.sumJ, List.map_append, List.sum_append, List.map_cons, List.map_nil,
+        List.sum_cons, List.sum_nil]
+      omega
+    have hdec := D.unpack_packKey (v := List.ofFn (BalData.sumδ (ps.take p)))
+      (j := BalData.sumJ (ps.take p)) (by simp) (hnorm p (by omega)) (by omega)
+    -- The last plane's imbalance is minus the prefix's.
+    have hδ : (List.ofFn (BalData.sumδ (ps.take p))).map (- ·) = List.ofFn x.δ := by
+      rw [List.map_ofFn]
+      congr 1
+      funext i
+      have h0 := congrFun hzero i
+      conv_lhs at h0 => rw [hsplit]
+      simp only [BalData.sumδ, List.map_append, List.sum_append, List.map_cons, List.map_nil,
+        List.sum_cons, List.sum_nil, add_zero] at h0
+      simp only [Function.comp_apply, BalData.sumδ]
+      omega
+    have hload : D.optLoad (List.ofFn x.δ) ≤ D.T := by
+      have := (List.mem_filter.mp hopt).2
+      simpa using this
+    have hodd : x.r % 2 = 1 := by
+      obtain ⟨k, -, hk⟩ := List.mem_map.mp hr
+      omega
+    have hlast : D.lastMove (D.packKey (List.ofFn (BalData.sumδ (ps.take p)))
+        (BalData.sumJ (ps.take p))) c' = ((c' + D.optCost (List.ofFn x.δ) + g : ℕ) : WithTop ℕ) := by
+      unfold BalData.lastMove
+      simp only [hdec.1, hdec.2, hδ]
+      have hr' : D.s - BalData.sumJ (ps.take p) - optSize (n := n) (List.ofFn x.δ) = x.r := by
+        omega
+      rw [hr', ite_eq_left ⟨by omega, hload, hodd⟩, ← hg]
+    have htot : (ps.map PlaneOpt.cost).sum = ((ps.take p).map PlaneOpt.cost).sum + x.cost := by
+      conv_lhs => rw [hsplit]
+      simp
+    simp only [BalData.valueBelow, Std.HashMap.fold_eq_foldl_toList]
+    refine (foldl_min_le_mem (fun y : ℕ × ℕ => D.lastMove y.1 y.2) _ ⊤
+      (Std.HashMap.mem_toList_iff_getElem?_eq_some.mpr hc')).trans ?_
+    show D.lastMove _ c' ≤ _
+    rw [hlast]
+    have hfin : c' + D.optCost (List.ofFn x.δ) + g ≤ (ps.map PlaneOpt.cost).sum := by
+      rw [htot]
+      omega
+    exact WithTop.coe_le_coe.mpr hfin
+
+/-- **The `balanced` program pruned at `t` is a lower bound** on the cost of every balanced role
+configuration cheaper than `t`, under the hypotheses of `BalData.value_le_totalCost`. -/
 theorem BalData.valueBelow_le_totalCost (D : BalData n) (dR dbR : Fin n → ℕ)
     (dc : Fin n → Fin n → ℕ) (hdW : D.dW = fun i => 2 * dR i)
     (hpW : D.pW = fun i => 2 * dbR i) (hlinks : D.s ≤ 2 * D.links + p)
@@ -888,20 +994,11 @@ theorem BalData.valueBelow_le_totalCost (D : BalData n) (dR dbR : Fin n → ℕ)
     (ht : (totalCost D.c cfg.groups : WithTop ℕ) < t) :
     D.valueBelow t p ≤ (totalCost D.c cfg.groups : WithTop ℕ) := by
   obtain ⟨hok, hnorm, hJ⟩ := D.planeOpts_facts dR dbR dc hdW hpW hlinks hG cfg hsize hload
-  set ps := cfg.planeOpts D.c with hps
-  have hlen : ps.length = p := by simp [hps, RoleConfig.planeOpts]
-  have htot : (ps.map PlaneOpt.cost).sum = totalCost D.c cfg.groups := by
-    simp only [hps, RoleConfig.planeOpts, List.map_ofFn, List.sum_ofFn, Function.comp_def,
-      totalCost]
-  obtain ⟨c', hc', hle⟩ := D.layersBelow_dominate t ps hok hnorm hJ.le (by rw [htot]; exact ht)
-    p (by omega)
-  have htk : ps.take p = ps := by rw [← hlen, List.take_length]
-  rw [htk] at hc' hle
-  rw [hJ, cfg.sumδ_planeOpts] at hc'
-  have hz : (List.ofFn fun _ : Fin n => (0 : ℤ)) = zeroVec n := rfl
-  rw [hz] at hc'
-  unfold BalData.valueBelow
-  rw [hc']
-  exact WithTop.coe_le_coe.mpr (hle.trans htot.le)
+  have hlen : (cfg.planeOpts D.c).length = p := by simp [RoleConfig.planeOpts]
+  have htot : ((cfg.planeOpts D.c).map PlaneOpt.cost).sum = totalCost D.c cfg.groups := by
+    simp only [RoleConfig.planeOpts, List.map_ofFn, List.sum_ofFn, Function.comp_def, totalCost]
+  have h := D.valueBelow_le_planes t (cfg.planeOpts D.c) hok hnorm hJ (cfg.sumδ_planeOpts D.c)
+    (by rw [htot]; exact ht) p hlen
+  rwa [htot] at h
 
 end ZenoFront
