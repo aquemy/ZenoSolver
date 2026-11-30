@@ -345,7 +345,7 @@ ul.task-list li input[type="checkbox"] {
   <h1 class="home-title" id="home-title">A multi-objective planning benchmark with exact, <span class="nobr">proven</span> Pareto fronts.</h1>
   <div class="home-copy">
     <p class="home-lede"><strong>MultiZenoTravel</strong>: planes carry passengers from C<sub>I</sub> to C<sub>G</sub> through central cities. Every landing has a price, and the cheap cities are the far ones, so each plan trades its <strong>cost</strong> against its <strong>makespan</strong>. The best trade-offs form the Pareto front.</p>
-    <p class="home-lede"><strong>ZenoSolver</strong> computes that front exactly. For symmetric durations, the front theorem and a solver are proved in Lean 4, and every front of the benchmark suite carries a certificate accepted by a checker proved sound in Lean 4.</p>
+    <p class="home-lede"><strong>ZenoSolver</strong> computes that front exactly. Lean 4 proves what the front is for symmetric durations and for two classes of non-symmetric ones, under <a href="problem.html#proved">conditions on the flights</a>. It also proves a solver for the symmetric case, and a certificate checker that accepts the fronts of all 66 test and timing instances.</p>
   </div>
 
   <div class="home-demo" id="home-demo" data-zs-plans="problem/plans.json" data-featured="20">
@@ -446,8 +446,8 @@ ul.task-list li input[type="checkbox"] {
   <ul class="home-routes">
     <li><a class="route" href="problem.html">
       <span class="route-name">Problem<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">The model, a plan played step by step with its cost and makespan, and why the problem is hard.</span>
-      <span class="route-fact">model · plans · parity</span>
+      <span class="route-text">The model, a plan played step by step with its cost and makespan, why the problem is hard, and what is proved.</span>
+      <span class="route-fact">model · plans · what is proved</span>
     </a></li>
     <li><a class="route" href="paper/index.html">
       <span class="route-name">Paper<span class="arrow" aria-hidden="true">→</span></span>
@@ -456,7 +456,7 @@ ul.task-list li input[type="checkbox"] {
     </a></li>
     <li><a class="route" href="instances/index.html">
       <span class="route-name">Instances<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">The benchmark suites with their fronts plotted, the PDDL problems, and how to score a planner against the exact fronts.</span>
+      <span class="route-text">The test and timing suites with their fronts plotted, the PDDL problems, and how to score a planner against the exact fronts.</span>
       <span class="route-fact">66 suite instances</span>
     </a></li>
     <li><a class="route" href="solver/install.html">
@@ -468,7 +468,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 <section aria-labelledby="home-suites">
-  <h2 class="home-section" id="home-suites">The 66 benchmark-suite instances</h2>
+  <h2 class="home-section" id="home-suites">The 66 test and timing instances</h2>
   <svg class="waffle-defs" aria-hidden="true" focusable="false">
     <defs>
       <pattern id="hw-on" width="11" height="11" patternunits="userSpaceOnUse"><rect class="on" width="9" height="9" rx="1.5"></rect></pattern>

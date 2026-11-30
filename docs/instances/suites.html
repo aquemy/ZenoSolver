@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Benchmark and golden suites – ZenoSolver</title>
+<title>Test and timing suites – ZenoSolver</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -386,7 +386,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../instances/suites.html">Benchmark and golden suites</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../instances/suites.html">Test and timing suites</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -431,7 +431,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../instances/suites.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Benchmark and golden suites</span></a>
+ <span class="menu-text">Test and timing suites</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -456,7 +456,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#bench" id="toc-bench" class="nav-link active" data-scroll-target="#bench">Benchmark suites</a>
+  <li><a href="#bench" id="toc-bench" class="nav-link active" data-scroll-target="#bench">Test and timing suites</a>
   <ul class="collapse">
   <li><a href="#suite-quick" id="toc-suite-quick" class="nav-link" data-scroll-target="#suite-quick"><code>quick</code></a></li>
   <li><a href="#suite-paper-table1" id="toc-suite-paper-table1" class="nav-link" data-scroll-target="#suite-paper-table1"><code>paper-table1</code></a></li>
@@ -480,8 +480,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Benchmark and golden suites</h1>
-<p class="subtitle lead">The 66 benchmark instances, the 27 golden instances, and the Lean test sets</p>
+<h1 class="title">Test and timing suites</h1>
+<p class="subtitle lead">The 66 test and timing instances, the 27 golden instances, and the Lean test sets</p>
 </div>
 
 
@@ -499,8 +499,9 @@ window.Quarto = {
 
 
 <section id="bench" class="level2">
-<h2 class="anchored" data-anchor-id="bench">Benchmark suites</h2>
-<p><code>bench/instances/*.txt</code> hold the instances that every solver is timed on. One instance per line, <code>name|arguments</code>, where the arguments are <code>zeno</code> instance options and <code>@DATA@</code> stands for <code>bench/instances/data/</code> (data files in the <a href="../instances/model.html#data-files">2-line format</a>). Lines starting with <code>#</code> are comments.</p>
+<h2 class="anchored" data-anchor-id="bench">Test and timing suites</h2>
+<p><code>bench/instances/*.txt</code> hold the instances that every solver is tested and timed on. They were built to test and time exact solvers, not designed as a benchmark for planners. For a planner, start with the <a href="#golden">golden instances</a> (<a href="../instances/evaluate.html">Evaluate a planner</a>).</p>
+<p>One instance per line, <code>name|arguments</code>, where the arguments are <code>zeno</code> instance options and <code>@DATA@</code> stands for <code>bench/instances/data/</code> (data files in the <a href="../instances/model.html#data-files">2-line format</a>). Lines starting with <code>#</code> are comments.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
