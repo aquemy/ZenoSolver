@@ -60,3 +60,4 @@ public import ZenoFront.AlignedDomination
 public import ZenoFront.CheckerAligned
 public import ZenoFront.WorkBound
 public import ZenoFront.PriceBound
+public import ZenoFront.PriceCheck

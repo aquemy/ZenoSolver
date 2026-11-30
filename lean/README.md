@@ -166,8 +166,9 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Simulate.lean` | Computable plan check (mirrors `src/zeno/plan.cpp`) | `legOK`, `planeOK`, `pickLeg`, `follow`, `paxOK`, `planOK` |
 | `ZenoFront/Checker.lean` | Pareto fronts, certificates, `check`, soundness | `achievable`, `IsParetoFront`, `Cert`, `Cert.check`, `Cert.check_sound_hub` |
 | `ZenoFront/RationalPlans.lean` | Plans with times in any `FloorRing` (`ℚ`, `ℝ`), rounding down (Lemma 1.3), soundness against them | `QPlan`, `QFeasible`, `floorPlan`, `Cert.check_sound_rat_hub` |
-| `ZenoFront/CheckerV2.lean` | Format v2 (non-symmetric): certificates, `check` and its test of alignment, soundness under schedulable domination and under (A1-NS), and with `fastest work` under the hub triangles (Theorem 8.9) | `Kind2`, `Cert2`, `Cert2.check`, `Cert2.aligned`, `Cert2.check_sound_of_workBounded`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`, `Cert2.check_sound`, `Cert2.check_sound_work` |
-| `ZenoFront/CheckerAligned.lean` | Format v2 certificates that list `T+AL` (Theorem 8.8): soundness under the hub triangles (T) | `Cert2.check_sound_aligned`, `Cert2.check_sound_aligned_ATri`, `Cert2.check_sound_listed` |
+| `ZenoFront/PriceCheck.lean` | Checking the price bound in a certificate: the dynamic programs (untrusted) on the least table that (T) allows, the Boolean checks proved to imply a walk bound and a route bound, the cost bound and the infeasibility check of a use, and the tables on which they hold (Theorem 8.10(b)) | `Network.PriceBounded`, `Network.ATriHub2.priceBounded`, `SchedDominated.priceBounded`, `walkBoundOK_spec`, `routeBoundOK_spec`, `priceRun`, `priceCostBound_le`, `lt_makespan_of_priceFastOK` |
+| `ZenoFront/CheckerV2.lean` | Format v2 (non-symmetric): certificates, `check` and its test of alignment, soundness under schedulable domination and under (A1-NS), with `fastest work` under the hub triangles (Theorem 8.9), and with `price` (Theorem 8.10) | `Kind2`, `Cert2`, `Cert2.check`, `Cert2.aligned`, `Cert2.check_sound_of_workBounded`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`, `Cert2.check_sound`, `Cert2.check_sound_work`, `Cert2.priceWith_le`, `Cert2.price_of_check` |
+| `ZenoFront/CheckerAligned.lean` | Format v2 certificates that list `T+AL` (Theorem 8.8): soundness under the hub triangles (T); every certificate, in particular one that uses `price`, under (T) (Theorem 8.10(c)) | `Cert2.check_sound_aligned`, `Cert2.check_sound_aligned_ATri`, `Cert2.check_sound_listed`, `Cert2.check_sound_price` |
 | `ZenoFront/NonSymmetric.lean` | (A1-NS), splitting central flights, role loads | `Network.A1NS`, `Feasible.split`, `RoleConfig.roleLoad` |
 | `ZenoFront/RoleBound.lean` | The `roles` bound (role relaxation), memoised | `roleLayers`, `rolesBoundAt`, `rolesBoundAt_le_totalCost` |
 | `ZenoFront/LagrangianBound.lean` | The `lagrangian` bound at given multipliers; representatives of cities | `LagData`, `LagData.value_le_totalCost`, `domRep3`, `RoleConfig.map` |
@@ -336,6 +337,16 @@ duration `δ` with `τ + δ ≤ M`. A route bound (`Network.IsRouteBound N μ ρ
 * `Feasible.lt_makespan_of_price`: with the weights `−μ`, `p · v + t · ρ C_G > 0` proves that every
   feasible plan has makespan above `M`; `Feasible.walkBound_ne_top`, `Feasible.lt_makespan_of_top`:
   if `p ≥ 1` and `V M C_G = ⊤`, likewise.
+* `PriceCheck.lean` (**the price bound in certificates**, Theorem 8.10(b)): a certificate gives a
+  level, a denominator and prices; the checker computes `V` and `ρ` on `Network.triLower` by dynamic
+  programs that are not proved (`walkTable`, `routeTable`), and checks their output one inequality at
+  a time with `walkBoundOK` and `routeBoundOK`, proved to imply `IsWalkBound` and `IsRouteBound`
+  (`walkBoundOK_spec`, `routeBoundOK_spec`, `priceRun_spec`). `Network.PriceBounded N t p`: bounds of
+  `N.triLower` bound the cost of every feasible plan of `N`; it holds under (T)
+  (`Network.ATriHub2.priceBounded`) and under schedulable domination
+  (`SchedDominated.priceBounded`, through the template plan, which flies hub flights only).
+  `priceCostBound_le`: the cost bound of a use is a lower bound there; `lt_makespan_of_priceFastOK`:
+  an accepted infeasibility check rules out every plan of makespan at most the level.
 * `Shuttle.cost_ge_of_makespan_le`, `Shuttle.front_point` (`Counterexamples.lean`): on the instance
   of Example 5.10, every plan of makespan at most 9 costs at least 15 for every table under (T), and
   `(15, 8)` is a point of the front.
@@ -646,8 +657,10 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   `Cert2.check_sound_A1NS`: for every table satisfying (A1-NS), whatever the certificate lists.
 * `Cert2.check_sound_of_workBounded`: the same conclusion for every table under which every
   feasible plan is dominated by a scheduled configuration (`SchedDominated`) when the certificate
-  lists `A1-NS` or `T+AL`, and under which the work bound holds (`WorkBounded`) when its
-  `fastest` kind is `work` and it lists `T` or `T+AL` (`Cert2.triAssumed`). The `roles`,
+  lists `A1-NS` or `T+AL`, under which the work bound holds (`WorkBounded`) when its
+  `fastest` kind is `work` and it lists `T` or `T+AL` (`Cert2.triAssumed`), and on which the price
+  bound of the least table holds (`Network.PriceBounded`) when it uses `price` (`Cert2.usesPrice`)
+  and lists `T` or `T+AL`. The `roles`,
   `lagrangian`, `balanced` and `search` bounds (`Cert2.rolesWith_le`, `Cert2.lagWith_le`,
   `Cert2.balWith_le`, `Cert2.searchWith_le`) are stated once, under `SchedDominated`; the
   theorems above and below are instances. `Cert2.check_sound_of_schedDominated`: the same with
@@ -655,9 +668,16 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
 * `Cert2.check_sound_work` (**the work bound in certificates**, Theorem 8.9): if `Cert2.check`
   accepts a certificate that lists neither `A1-NS` nor `T+AL`, the listed points are exactly the
   Pareto front of every feasible plan for every table satisfying the hub triangles through `C_I`
-  or through `C_G` (`Cert2.check_sound_work_hub2`: in particular (T)). The only bound of such a
-  certificate that reads the table is `fastest work`: its first makespan is
-  `workBound d d̄ t p`, and `T` or `T+AL` is listed (`Cert2.work_of_check`).
+  or through `C_G`, and (T) if the certificate uses `price` (`Cert2.check_sound_work_hub2`: in
+  particular (T)). The only bounds of such a certificate that read the table are `fastest work`,
+  whose first makespan is `workBound d d̄ t p`, with `T` or `T+AL` listed (`Cert2.work_of_check`),
+  and `price`.
+* `Cert2.check_sound_price` (**the price bound in certificates**, Theorem 8.10, `CheckerAligned.lean`):
+  if `Cert2.check` accepts a certificate, the listed points are exactly the Pareto front of every
+  feasible plan for every table satisfying (T), and (A1-NS) if `A1-NS` is listed. A `price` gap
+  needs `T` or `T+AL` (`Cert2.price_of_check`), and so does `fastest price` with a first makespan
+  other than 0, whose level is then `M_1 − 1` (`Cert2.fastest_price_of_check`); its bound is a lower
+  bound on every `Network.PriceBounded` table (`Cert2.priceWith_le`).
 * `Cert2.check_sound_aligned` (**soundness on aligned certificates**, Theorem 8.8,
   `CheckerAligned.lean`): if `Cert2.check` accepts a certificate that lists `T+AL`, the listed
   points are exactly the Pareto front of every feasible plan, for every table of central flights
@@ -670,9 +690,9 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   `A1-NS` is listed and (T) if `T+AL` or `T` is listed.
 
   The kinds it verifies:
-  * gaps: `relaxed`, `roles`, `lagrangian`, `balanced` and `search`;
-  * fastest point: `closed`, `relaxed`, `roles`, `balanced`, `search` and `work`, and any first
-    point of makespan 0.
+  * gaps: `relaxed`, `roles`, `lagrangian`, `balanced`, `search` and `price`;
+  * fastest point: `closed`, `relaxed`, `roles`, `balanced`, `search`, `work` and `price`, and any
+    first point of makespan 0.
 
   It rejects `forest`.
 * `schedulableDomination_all` (**Theorem 5.3**): under (A1-NS), with `p ≤ t`, every feasible
@@ -831,7 +851,9 @@ among them.
     (T) on `dc` (`d_j ≤ d_i + dc i j`, `d_i ≤ dc i j + d_j`, and the same with `d̄`, for all `i`,
     `j`), the durations being aligned, which is tested. With `fastest work`, which needs `T` or
     `T+AL` listed, the theorems assume (T) on `dc` (`Cert2.check_sound_work`: the triangles
-    through one hub suffice); nothing about the durations is tested for `T`. With none of the
+    through one hub suffice); with `price`, which needs `T` or `T+AL` too, they assume (T)
+    (`Cert2.check_sound_price`, or (A1-NS) by `Cert2.check_sound_A1NS`); nothing about the
+    durations is tested for `T`. With none of the
     three tokens the soundness holds for every `dc`. Plans must end in `C_G` here: bridge B3 is done for format v1 only, and
     Theorem 5.12 does not cover planes that end anywhere.
 * **Parser.** `parseAnyCert` and `ZenoCheck.lean` are **outside the verified statement**.
@@ -938,4 +960,7 @@ needed for soundness: the plan of every listed point is checked by simulation.
 - [x] `fastest work`: the work bound of Proposition 3.7 on the fastest point, under the token
       `T` (the hub triangles (T), without alignment) or `T+AL` (`Cert2.check_sound_work`,
       Theorem 8.9), also for instances with a crossed pair of cities.
+- [x] `price`: the price bound of Proposition 3.8 on gaps and on the fastest point, checked on the
+      least table that (T) allows, under `T` or `T+AL` (`Cert2.check_sound_price`, Theorem 8.10),
+      also for instances with a crossed pair of cities.
 - [ ] Simulation with waiting.

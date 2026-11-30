@@ -31,3 +31,5 @@ v2al-lag|-n 4 -t 4 -p 3 -d @DATA@/v2al-lag.dat
 v2al-search|-n 3 -t 5 -p 3 -d @DATA@/v2al-search.dat
 v2w-crossed|-n 3 -t 3 -p 2 -d @DATA@/v2w-crossed.dat
 v2w-one|-n 2 -t 4 -p 2 -d @DATA@/v2w-one.dat
+v2p-crossed|-n 3 -t 3 -p 2 -d @DATA@/v2p-crossed.dat
+v2p-fast|-n 3 -t 5 -p 3 -d @DATA@/v2p-fast.dat

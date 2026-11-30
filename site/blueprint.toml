@@ -405,7 +405,9 @@ on Theorem 5.12 instead of (A1-NS): it lists `T+AL`, the checker tests that its 
 aligned, and it is sound for every central table that satisfies the hub triangles (T) (Theorem 8.8).
 Its fastest point may rest on the work bound of Proposition 3.7: the kind `fastest work` under the
 token `T`, the hub triangles (T) without alignment, also for durations with a crossed pair of cities
-(Theorem 8.9).
+(Theorem 8.9). Gaps and the fastest point may rest on the price bound of Proposition 3.8: the kind
+`price` under `T` or `T+AL`, whose walk and route bounds the checker computes on the least central
+table that (T) allows and checks one inequality at a time (Theorem 8.10).
 '''
 
 [[node]]
@@ -452,6 +454,11 @@ lean = ["ZenoFront.Cert2.aligned", "ZenoFront.Cert2.aligned_iff", "ZenoFront.Cer
 section = "certificates"
 label = "Theorem 8.9"
 lean = ["ZenoFront.WorkBounded", "ZenoFront.workBounded_of_hub", "ZenoFront.Network.ATriHub2.workBounded", "ZenoFront.SchedDominated.workBounded", "ZenoFront.Cert2.triAssumed", "ZenoFront.Cert2.work_of_check", "ZenoFront.Cert2.check_sound_of_workBounded", "ZenoFront.Cert2.check_sound_work", "ZenoFront.Cert2.check_sound_work_hub2"]
+
+[[node]]
+section = "certificates"
+label = "Theorem 8.10"
+lean = ["ZenoFront.Network.PriceBounded", "ZenoFront.Network.ATriHub2.priceBounded", "ZenoFront.SchedDominated.priceBounded", "ZenoFront.walkBoundOK", "ZenoFront.walkBoundOK_spec", "ZenoFront.routeBoundOK", "ZenoFront.routeBoundOK_spec", "ZenoFront.walkTable", "ZenoFront.routeTable", "ZenoFront.priceRun", "ZenoFront.priceRun_spec", "ZenoFront.priceCostBound", "ZenoFront.priceCostBound_le", "ZenoFront.priceFastOK", "ZenoFront.lt_makespan_of_priceFastOK", "ZenoFront.Cert2.priceWith", "ZenoFront.Cert2.usesPrice", "ZenoFront.Cert2.priceWith_le", "ZenoFront.Cert2.pos_of_gapsOK", "ZenoFront.Cert2.price_of_check", "ZenoFront.Cert2.fastest_price_of_check", "ZenoFront.Cert2.check_sound_price"]
 
 
 # The main results, shown first on the page: the four headline theorems of §0 of the note, and the

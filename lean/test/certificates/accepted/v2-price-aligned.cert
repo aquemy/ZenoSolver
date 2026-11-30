@@ -1,0 +1,131 @@
+# lean/test/instances/v2al-search.dat (aligned, (T), not (A1-NS)) under T+AL, with the fastest point and gaps 1
+# and 5 resting on the price bound in place of zeno's roles and balanced bounds (Cert2.check_sound_aligned).
+zeno-certificate 2
+instance 3 5 3
+d 1 6 13
+dbar 2 13 15
+c 15 2 2
+assume T+AL
+front 6
+105 7
+79 19
+66 23
+53 31
+40 41
+14 45
+fastest price 6 6 5 0 2 1 0 3 1 1 4 1 2 4 1 3 4 1
+plan 1 3
+plane 1 6
+0 1 0 1 1
+1 0 1 2 0
+0 1 2 3 2
+1 0 3 4 0
+0 1 4 5 3
+1 4 5 7 3
+plane 2 4
+0 1 0 1 4
+1 4 1 3 4
+4 1 3 5 0
+1 4 5 7 1
+plane 3 4
+0 1 0 1 5
+1 4 1 3 5
+4 1 3 5 0
+1 4 5 7 2
+plan 2 3
+plane 1 2
+0 2 0 6 1
+2 4 6 19 1
+plane 2 2
+0 2 0 6 2
+2 4 6 19 2
+plane 3 10
+0 1 0 1 3
+1 4 1 3 3
+4 1 3 5 0
+1 0 5 6 0
+0 1 6 7 4
+1 4 7 9 4
+4 1 9 11 0
+1 0 11 12 0
+0 1 12 13 5
+1 4 13 15 5
+plan 3 3
+plane 1 6
+0 1 0 1 1
+1 0 1 2 0
+0 1 2 3 2
+1 0 3 4 0
+0 2 4 10 3
+2 4 10 23 3
+plane 2 4
+0 2 0 6 4
+2 4 6 19 4
+4 1 19 21 0
+1 4 21 23 1
+plane 3 4
+0 2 0 6 5
+2 4 6 19 5
+4 1 19 21 0
+1 4 21 23 2
+plan 4 3
+plane 1 6
+0 2 0 6 1
+2 0 6 12 0
+0 2 12 18 2
+2 0 18 24 0
+0 1 24 25 3
+1 4 25 27 3
+plane 2 4
+0 1 0 1 4
+1 4 1 3 4
+4 2 3 16 0
+2 4 16 29 1
+plane 3 4
+0 1 0 1 5
+1 4 1 3 5
+4 2 3 16 0
+2 4 18 31 2
+plan 5 3
+plane 1 2
+0 2 0 6 1
+2 4 6 19 1
+plane 2 6
+0 1 0 1 2
+1 4 1 3 2
+4 2 3 16 0
+2 0 16 22 0
+0 2 22 28 3
+2 4 28 41 3
+plane 3 6
+0 1 0 1 4
+1 4 1 3 4
+4 2 3 16 0
+2 0 16 22 0
+0 2 22 28 5
+2 4 28 41 5
+plan 6 3
+plane 1 6
+0 2 0 6 1
+2 0 6 12 0
+0 2 12 18 2
+2 0 18 24 0
+0 2 24 30 3
+2 4 30 43 3
+plane 2 4
+0 2 0 6 4
+2 4 6 19 4
+4 2 19 32 0
+2 4 32 45 1
+plane 3 4
+0 2 0 6 5
+2 4 6 19 5
+4 2 19 32 0
+2 4 32 45 2
+lower-bounds 5
+1 price 18 1 10 0 1 15 0 2 2 0 3 11 1 3 3 1 4 15 2 1 13 2 3 9 2 4 28 3 1 4 3 4 19
+2 roles
+3 search
+4 balanced
+5 price 44 1 10 0 1 6 0 2 2 0 3 4 1 3 1 1 4 11 2 1 4 2 3 3 2 4 15 3 1 2 3 4 13
+end

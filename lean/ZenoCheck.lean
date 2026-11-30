@@ -16,8 +16,8 @@ import ZenoFront.Parse
   (`ZenoFront.Cert2.check_sound`, `ZenoFront.Cert2.check_sound_A1NS`); for every table satisfying
   the hub triangles (T) if it lists `T+AL`, in which case the checker has tested that the
   durations are aligned (`ZenoFront.Cert2.check_sound_aligned`); and for every table satisfying
-  the hub triangles (T) if it lists `T` alone, the token of `fastest work`
-  (`ZenoFront.Cert2.check_sound_work`);
+  the hub triangles (T) if it lists `T` alone, the token of `fastest work` and of `price`
+  (`ZenoFront.Cert2.check_sound_work`, `ZenoFront.Cert2.check_sound_price`);
 * `rejected: <reason>` (exit code 1) when the certificate is malformed or an obligation fails.
 
 Only the `accepted` verdict is backed by the theorem; the reasons are diagnostics recomputed
@@ -143,6 +143,15 @@ def reasons2 (C : Cert2) : Array String := Id.run do
         | .work => if !C.triAssumed then "fastest point: the work bound needs assumption T or T+AL"
             else s!"fastest point: the work bound {workBound C.d C.dbar C.t C.p} is not the \
               fastest makespan {(C.front.head?.map (·.2)).getD 0}"
+        | .price level q prices =>
+          let first := (C.front.head?.map (·.2)).getD 0
+          if !C.triAssumed then "fastest point: the price bound needs assumption T or T+AL"
+          else if level + 1 != first then
+            s!"fastest point: the price bound is at level {level}, not M_1 - 1 = {first - 1}"
+          else if q = 0 then "fastest point: the price bound needs a denominator q ≥ 1"
+          else if !(priceRun C.priceNet (fun _ => 0) q level (C.priceMu prices)).ok then
+            "fastest point: the price bound does not verify (a walk or route inequality fails)"
+          else "fastest point: the price bound does not rule out faster plans"
         | k => s!"fastest point: the {k.name} bound is not verified by the Lean checker")
     for (((x, y), g), i) in ((C.front.zip C.front.tail).zip C.gaps).zipIdx do
       match g with
@@ -159,6 +168,21 @@ def reasons2 (C : Cert2) : Array String := Id.run do
         else if !decide ((x.1 : WithTop ℕ) ≤ bound .search y.2) then
           errs := errs.push s!"gap {i + 1}: the exhaustive search finds a schedule cheaper than \
             {x.1} and faster than {y.2}"
+      | .price level q prices =>
+        if !C.triAssumed then
+          errs := errs.push s!"gap {i + 1}: the price bound needs assumption T or T+AL"
+        else if level + 1 != y.2 then
+          errs := errs.push s!"gap {i + 1}: the price bound is at level {level}, not \
+            M_(i+1) - 1 = {y.2 - 1}"
+        else if q = 0 then
+          errs := errs.push s!"gap {i + 1}: the price bound needs a denominator q ≥ 1"
+        else if !(priceRun C.priceNet C.c q level (C.priceMu prices)).ok then
+          errs := errs.push s!"gap {i + 1}: the price bound does not verify (a walk or route \
+            inequality fails)"
+        else
+          let b := bound g y.2
+          if !decide ((x.1 : WithTop ℕ) ≤ b) then
+            errs := errs.push s!"gap {i + 1}: the price bound {showBound b} is below the cost {x.1}"
       | k => errs := errs.push s!"gap {i + 1}: the {k.name} bound is not verified by the Lean \
           checker"
   return errs
@@ -187,18 +211,27 @@ def main (args : List String) : IO UInt32 := do
             durations are aligned)"
         else if al then "satisfying the hub triangles (T) (T+AL: the durations are aligned)"
         else "satisfying A1-NS"
+      let pr := (C.gaps.filter Kind2.isPrice).length
       let scope := if C.schedAssumed then
-          s!"{roles} roles, {lag} lagrangian, {bal} balanced and {srch} search gap(s), the others \
-            relaxed: for every central flight table {tables}"
-        else if tri then "all gaps relaxed: for every central flight table satisfying the hub \
+          if pr = 0 then
+            s!"{roles} roles, {lag} lagrangian, {bal} balanced and {srch} search gap(s), the \
+              others relaxed: for every central flight table {tables}"
+          else
+            s!"{roles} roles, {lag} lagrangian, {bal} balanced, {srch} search and {pr} price \
+              gap(s), the others relaxed: for every central flight table {tables}"
+        else if tri then
+          if pr = 0 then "all gaps relaxed: for every central flight table satisfying the hub \
             triangles (T)"
+          else s!"{pr} price gap(s), the others relaxed: for every central flight table \
+            satisfying the hub triangles (T)"
         else "all gaps relaxed: for every central flight table"
       -- `A1-NS` and `T`: (A1-NS) alone suffices (`check_sound_A1NS`), as the bounds and the work
       -- bound hold under schedulable domination.
       let thm := if a1ns && al then
           "ZenoFront.Cert2.check_sound_A1NS, ZenoFront.Cert2.check_sound_aligned"
         else if al then "ZenoFront.Cert2.check_sound_aligned"
-        else if tri then "ZenoFront.Cert2.check_sound_work"
+        else if tri then
+          if C.usesPrice then "ZenoFront.Cert2.check_sound_price" else "ZenoFront.Cert2.check_sound_work"
         else if a1ns && C.assumptions.contains "T" then "ZenoFront.Cert2.check_sound_A1NS"
         else "ZenoFront.Cert2.check_sound"
       IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
