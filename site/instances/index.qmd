@@ -1,6 +1,6 @@
 ---
 title: "Instances"
-description: "Every instance of the test and benchmark suites, with its exact Pareto front plotted."
+description: "Every instance of the test and timing suites, with its exact Pareto front plotted."
 css: ../styles/instances.css
 ---
 
@@ -17,7 +17,7 @@ suite does and gives the arguments zeno runs, from which any front can be recomp
 build/release/zeno -n 10 -t 8 -p 3 -C 3 -D 3
 ```
 
-The instances come from the regression tests (the golden instances), the benchmark suites, and a
+The instances come from the regression tests (the golden instances), the test and timing suites, and a
 few metric instances whose cities are random points in the plane or on a sphere. How they are
 built is documented on the sub-pages:
 
@@ -26,7 +26,8 @@ built is documented on the sub-pages:
 - [Model and data files](model.qmd): what an instance is, and the 2-line and 3-line data files.
 - [Generator](generator.qmd): the families `-C`, `-D`, `-E`, `-W`, and the scale options.
 - [PDDL](pddl.qmd): the domain file and the problems `zeno pddl` writes.
-- [Benchmark and golden suites](suites.qmd): the suite files and what each one measures.
+- [Test and timing suites](suites.qmd): the suite files, the golden instances, and what each one
+  measures.
 - [Instances with known fronts](known-fronts.qmd): closed forms and fronts checked by an
   exhaustive oracle.
 - [Size guidance](sizing.qmd): how large an instance zeno solves, and what drives the time.

@@ -21,7 +21,7 @@ $\kappa = \lceil (2t-p)/p \rceil$ ([known fronts](known-fronts.qmd#linear)).
 Writing PDDL: `zeno pddl` with $n = 1000$ takes 0.36 s and writes 46 MB; the file is quadratic in
 $n$ ([PDDL](pddl.qmd#size)).
 
-Every one of the 66 [benchmark suite](suites.qmd#bench) instances is solved in at most 61 ms
+Every one of the 66 [test and timing](suites.qmd#bench) instances is solved in at most 61 ms
 ([results](../results.qmd)).
 
 ## What drives the time
