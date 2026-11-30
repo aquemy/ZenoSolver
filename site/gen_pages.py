@@ -5,7 +5,7 @@
 
 * `site/_results-*.md`: the figures of the results page, computed from the committed baselines
   (`bench/baselines/*/apple-m4-max/*.json`) and, for the aligned experiments, from
-  `experiments/results/E1[123]_*/summary.json`, never typed by hand;
+  `experiments/results/E1[1-4]_*/summary.json`, never typed by hand;
 * `site/solver/_zeno-help.md`: the output of `zeno --help`, when a built `zeno` is found (the
   committed copy is kept otherwise);
 * `site/solver/_certificate-format.md`: `doc/certificate-format.md` without its title;
@@ -311,6 +311,36 @@ def work_bound_experiment() -> None:
     (SITE / "_results-work.md").write_text("\n".join(rows) + "\n")
 
 
+def price_bound_experiment() -> None:
+    """E14, the price bound, from its summary.json (never typed by hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E14_price_bound" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E14_price_bound did not pass its criterion; the results page says it did")
+    m = s["metrics"]
+    crossed, aligned = m["by_family"]["crossed"], m["by_family"]["aligned"]
+    certs, t = m["price_certificates"], m["timing"]["crossed"]
+    rows = ["| Question | Instances | Result |", "|---|--:|---|",
+            f"| Does a certified bound ever exceed the least cost of all plans, central flights included? | "
+            f"{m['resolved']:,} ({m['gap_levels_checked']:,} gap levels, {m['fastest_levels_checked']:,} "
+            f"fastest levels) | {m['instances_with_violation']:,} instances with a violation |",
+            f"| Gaps of crossed instances that `zeno` certifies | {crossed['gaps']:,} gaps of "
+            f"{crossed['instances']:,} instances | {crossed['gaps_certified_before']:,} without the price "
+            f"bound, {crossed['gaps_certified_after']:,} with it |",
+            f"| Crossed instances whose fastest point `zeno` certifies | {crossed['instances']:,} | "
+            f"{crossed['fastest_certified_before']:,} without, {crossed['fastest_certified_after']:,} with it |",
+            f"| Crossed instances whose front `zeno` reports exact | {crossed['instances']:,} | "
+            f"{crossed['exact_before']:,} without, {crossed['exact_after']:,} with it |",
+            f"| Aligned instances whose front `zeno` reports exact | {aligned['instances']:,} | "
+            f"{aligned['exact_before']:,} without, {aligned['exact_after']:,} with it |",
+            f"| Certificates with price bounds | {certs['written']:,} written | "
+            f"{certs['accepted_by_both_checkers']:,} accepted by both checkers |",
+            f"| Median time of `zeno` on the crossed instances | {crossed['instances']:,} | "
+            f"{seconds(1000 * t['median_before_s'])} without, {seconds(1000 * t['median_after_s'])} with it |",
+            "",
+            f"{m['unresolved']:,} of the {m['instances_drawn']:,} instances are left unresolved."]
+    (SITE / "_results-price.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -351,6 +381,7 @@ def main() -> None:
     results()
     aligned_experiments()
     work_bound_experiment()
+    price_bound_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()
