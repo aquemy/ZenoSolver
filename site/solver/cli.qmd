@@ -5,7 +5,7 @@ subtitle: "The four commands of zeno and every option"
 
 ```text
 zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
-     [--stats-json FILE] [--refine-seconds S] [--switches LIST]
+     [--stats-json FILE] [--refine-seconds S] [--switches LIST] [--no-handover]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]
@@ -167,6 +167,31 @@ gap" or "the exact balanced program gave up" (a limit of `SolveOptions` was reac
 
   Here plane 1 drops passenger 1 in city 2 and returns empty, and plane 2 picks that passenger
   up on its way back to $C_G$.
+
+`--no-handover`
+: Print instead the front of the plans without hand-over, in which no passenger changes plane
+  ([Theorem 5.17](../proofs.qmd#node-theorem-5-17)). It is the set of breakpoints of
+  $E_{\rm odd}(T)$, the least cost of a partition of $2t - p$ landings into $p$ groups of odd
+  sizes in which every group weighs at most $T$, a landing at $x$ weighing $d_x + \bar d_x$; the
+  levels are makespans. Any durations are accepted, symmetric or not. The front is exact when the
+  central flights satisfy the hub triangles through $C_I$, (H), or (A1-NS); with a central-flight
+  table stderr says which holds, or warns. With one plane it is the whole front. With `--plans`,
+  every point gets a plan in which every plane flies its group as crossings
+  `CI->x->CG` (carrying a new passenger) and `CG->x->CI` (empty), checked by simulation and
+  free of hand-overs. `--stats` prints the range of levels and the number evaluated. It writes no
+  certificate and no statistics file. `zeno-front --no-handover` computes the same front with a
+  proof ([Lean tools](lean.qmd#zeno-front)); comparing it with the full front tells whether an
+  instance needs a hand-over.
+
+  ```text
+  $ zeno -n 2 -t 3 -p 2 -d ex.dat --no-handover     # ex.dat: "1 2" then "5 1"
+  4 12
+  8 10
+  12 8
+  16 6
+  ```
+
+  The full front of this instance is `4 8`, `12 6`, `20 4`: it needs a hand-over.
 
 `--certificate FILE`
 : Write a certificate of the front to `FILE` ([format](certificates.qmd)): version 1 for

@@ -35,6 +35,7 @@ lake build zeno-check     # the compiled checker (first build compiles Mathlib's
 lake exe zeno-check FILE  # check a certificate
 lake build zeno-front     # the verified solver
 lake exe zeno-front FILE  # the front of the instance in FILE's header (a certificate)
+lake exe zeno-front --no-handover FILE  # the front of its plans without hand-over
 bash test/run.sh          # check the test certificates against their expected verdicts
 ```
 
@@ -55,6 +56,15 @@ front of `zeno-front` must equal that of `zeno front`.
 
 ```sh
 bash lean/test/front.sh build/release/zeno lean/.lake/build/bin/zeno-front "$(mktemp -d)" \
+  "tests/golden/instances.txt|tests/golden/data" "bench/instances/quick.txt|bench/instances/data" \
+  "lean/test/front-regimes.list|bench/instances/data"
+```
+
+The front without hand-over against the C++ one, on the same instances and on 200 seeded random
+ones, symmetric and not:
+
+```sh
+bash lean/test/front-nh.sh build/release/zeno lean/.lake/build/bin/zeno-front "$(mktemp -d)" 200 \
   "tests/golden/instances.txt|tests/golden/data" "bench/instances/quick.txt|bench/instances/data" \
   "lean/test/front-regimes.list|bench/instances/data"
 ```
@@ -160,6 +170,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/PairBound.lean` | The bracket `L(T) ≤ E(T) ≤ U₂(T)`: the pairs bound (forests of single planes and linked pairs), attained | `pairsBoundAt`, `minCost_le_pairsBoundAt`, `minCost_eq_of_bracket` |
 | `ZenoFront/Breakpoints.lean` | The breakpoints of a non-increasing function: the scan of every level, and interval splitting, proved equal | `scanFront`, `splitFront`, `breakpoints_eq_scanFront` |
 | `ZenoFront/Solver.lean` | `E(T)`, the exactness of the σ-DP, the front from the breakpoints of `E` (Proposition 6.3), the verified solver | `minCost`, `sigmaBoundAt_eq_minCost`, `minimal_achievable_iff_minCost_hub`, `solveFront`, `solveFront_isParetoFront_hub` |
+| `ZenoFront/NoHandover.lean` | Plans without hand-over (§5, Definition 5.14 to Corollary 5.18; §6, Proposition 6.10 and Theorem 6.11): the crossing bound and the returns (Lemma 5.15), the converse to odd partitions under (H) or (A1-NS), for the variant too, achievability by crossings, the front, one plane, `E_odd` and its DP over odd groups, the verified solver `solveFrontNH` | `NoHandover`, `Network.wcross`, `oddPoints`, `exists_cross_landing`, `exists_returns`, `FeasibleAnywhere.exists_oddPartition_hub`, `exists_noHandover_plan`, `minimal_achievableNH_iff_oddPoints_hub`, `minCostOdd`, `oddCost_eq_minCostOdd`, `solveFrontNH`, `solveFrontNH_isParetoFront_hub` |
 | `ZenoFront/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -531,6 +542,33 @@ cites (`_ATri` for (AΔ)).
   minimal admissible points. `lake exe zeno-front FILE` prints it by increasing cost, as
   `zeno front` does. CI requires the two to agree on the golden instances, the quick suite and
   three regimes (`test/front.sh`).
+
+**Plans without hand-over (`NoHandover.lean`)**
+
+* `NoHandover P`: no passenger is carried by legs of two planes. `Network.wcross`: `w x = d x + d̄ x`.
+  `oddPoints`: the points `(c(X), max_k w(X_k))` of the partitions into `p` groups of odd sizes with
+  `2t − p` landings; `achievableNH`, `achievableAnywhereNH`: the points of the feasible plans, and of
+  the plans of the variant, without hand-over.
+* `exists_cross_landing` (**Lemma 5.15(a)**): a route from `C_I` reaching `C_G`, whose central legs
+  satisfy the first half of (H), lands in some `y` with `w y` at most its flight time.
+  `exists_returns` (**Lemma 5.15(b)**): a multiset of legs with at most as many departures as
+  arrivals at every central city and `k` more arrivals than departures at `C_I`, whose central legs
+  satisfy the second half of (H), lands in `k` cities of total weight at most its flight time
+  (strong induction, with virtual legs to `C_I`).
+* `FeasibleAnywhere.exists_oddPartition_hub`, `FeasibleAnywhere.exists_oddPartition_A1NS`
+  (**Theorem 5.16**, and `Feasible.*` for feasible plans): with `p ≤ t`, a plan without hand-over
+  gives an odd partition of `2t − p` of its landings with every weight at most its makespan. Per
+  plane (`exists_plane_group`): one landing per passenger, `m − 1` returns among the empty legs;
+  then `exists_odd_fill` gives the planes that carry nobody a landing. Under (A1-NS) the central
+  flights are split first (`FeasibleAnywhere.split`, `NoHandover.split`).
+* `exists_noHandover_plan` (**Theorem 5.17(a)**): the template of Lemma 5.5 with crossings only
+  (`oddSched`) flies every odd partition without hand-over, with its landings and makespan
+  `max_k w(X_k)`. `minimal_achievableNH_iff_oddPoints_hub` and the `Anywhere`, `A1NS` variants
+  (**Theorem 5.17(b)**); `minimal_achievable_iff_oddPoints_one_hub` (**Corollary 5.18**).
+* `minCostOdd` (`E_odd`), `oddCost_eq_minCostOdd`, `oddBoundAt_eq_minCostOdd`, `minimal_oddPoints_iff`
+  (**Proposition 6.10**); `solveFrontNH`, `solveFrontNH_isParetoFront_odd` (no assumption),
+  `solveFrontNH_isParetoFront_hub` and its variants (**Theorem 6.11**). `lake exe zeno-front
+  --no-handover FILE` prints it; CI compares it with `zeno front --no-handover` (`test/front-nh.sh`).
 
 **Forest bound (`AdmissibleBound.lean`)**
 
