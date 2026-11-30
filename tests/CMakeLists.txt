@@ -28,6 +28,7 @@ set_tests_properties(ut-work PROPERTIES TIMEOUT 600)
 # with the kind `price`.
 add_executable(ut-price ut-price.cpp)
 target_link_libraries(ut-price PRIVATE zeno::core zeno_build_settings)
+target_compile_definitions(ut-price PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOURCE_DIR}/lean/test/certificates")
 add_test(NAME ut-price COMMAND ut-price)
 set_tests_properties(ut-price PROPERTIES TIMEOUT 600)
 

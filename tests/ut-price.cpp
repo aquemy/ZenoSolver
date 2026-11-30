@@ -9,6 +9,8 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <limits>
 #include <optional>
@@ -368,6 +370,33 @@ void testBracket()
     check(!zeno::checkCertificate(bad).ok, "T+AL is rejected for crossed durations");
 }
 
+/// The verdicts of the reference checker on the Lean test certificates that use `price`: the
+/// accepted ones must be accepted, the rejected ones rejected (by the reader or the checker).
+void testLeanCertificates()
+{
+    int seen = 0;
+    for(const char* dir : {"accepted", "rejected"})
+        for(const auto& entry : std::filesystem::directory_iterator(std::filesystem::path(ZS_LEAN_CERTIFICATES) / dir))
+        {
+            const std::string name = entry.path().filename().string();
+            if(!name.starts_with("v2-price-"))
+                continue;
+            ++seen;
+            std::ifstream file(entry.path());
+            bool ok = false;
+            try
+            {
+                ok = zeno::checkCertificate(zeno::readCertificate(file)).ok;
+            }
+            catch(const std::runtime_error&)
+            {
+                ok = false;
+            }
+            check(ok == (std::string(dir) == "accepted"), std::string(dir) + "/" + name + ": the reference checker disagrees");
+        }
+    check(seen >= 10, "the Lean test certificates with price are found: " + std::to_string(seen));
+}
+
 void testSizeCap()
 {
     const zeno::Instance in = example510();
@@ -389,6 +418,7 @@ int main()
         testRejections();
         testRandom();
         testBracket();
+        testLeanCertificates();
         testSizeCap();
     }
     catch(const std::exception& e)
