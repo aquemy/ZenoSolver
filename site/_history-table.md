@@ -191,3 +191,4 @@
 | 189 | 2026-11-30 | [`450da58`](https://github.com/aquemy/ZenoSolver/commit/450da58319c026cd40d7fc6fa9b4ab8766fe6fea) | experiment(e11): the aligned search with two independent solvers, every instance resolved | `e11` |
 | 190 | 2026-11-30 | [`e1b61b9`](https://github.com/aquemy/ZenoSolver/commit/e1b61b91e464d0e55b7083890b8b94cbbbce4ad8) | result~(bench): the Lean checker on packed balanced states | `bench` |
 | 191 | 2026-11-30 | [`93b207e`](https://github.com/aquemy/ZenoSolver/commit/93b207e6db90012ba966784693f484eefaada353) | formalize(lean): Proposition 3.7, the work bound on the makespan, new claim prop-work-bound | `ZenoFront.Feasible.work_bound_div` |
+| 192 | 2026-11-30 | [`961b111`](https://github.com/aquemy/ZenoSolver/commit/961b111bd8cb7aa5872de70b80ea2ced7cd2bd6c) | result~(bench): the Lean checker with the last plane by lookup | `bench` |
