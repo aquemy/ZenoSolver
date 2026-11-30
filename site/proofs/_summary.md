@@ -23,6 +23,7 @@
 | [Lemma 3.4 (segment durations)](#node-lemma-3-4) | [machine-checked]{.badge .ok} | §3 | `lem-3-3` |
 | [Lemma 3.5 (relaxation)](#node-lemma-3-5) | [machine-checked]{.badge .ok} | §3 | `lem-3-4` |
 | [Proposition 3.6 (lower bounds)](#node-proposition-3-6) | [machine-checked]{.badge .ok} | §3 | `prop-7-10` |
+| [Proposition 3.7 (work bound)](#node-proposition-3-7) | [machine-checked]{.badge .ok} | §3 | `prop-work-bound` |
 | [Theorem 4.1 (achievability)](#node-theorem-4-1) | [machine-checked]{.badge .ok} | §4 | `thm-4-1` |
 | [Lemma 4.2 (adding a plane)](#node-lemma-4-2) | [machine-checked]{.badge .ok} | §4 | `lem-4-6` |
 | [Lemma 4.3 (shrinking)](#node-lemma-4-3) | [machine-checked]{.badge .ok} | §4 | `lem-4-11` |

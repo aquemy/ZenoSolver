@@ -160,6 +160,13 @@
 "class": "ok",
 "where": "§3"
 },
+"Proposition 3.7": {
+"anchor": "node-proposition-3-7",
+"title": "Proposition 3.7 (work bound)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§3"
+},
 "Theorem 4.1": {
 "anchor": "node-theorem-4-1",
 "title": "Theorem 4.1 (achievability)",

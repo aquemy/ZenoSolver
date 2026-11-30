@@ -143,6 +143,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/OnePlane.lean` | One-plane table `G[m][T]`: specification and memoised table | `oneplane`, `oneplaneTable` |
 | `ZenoFront/Plan.lean` | Locations, legs, plans, flight network (with arbitrary central flights `dc`), feasibility, cost, makespan | `Loc`, `Leg`, `Plan`, `Network`, `Flies`, `IsRoute`, `Feasible`, `planCost`, `planMakespan` |
 | `ZenoFront/PlanBounds.lean` | Counting, segments, trimming, Lemma R | `hubArrivals`, `ciDepartures`, `cgArrivals` |
+| `ZenoFront/WorkBound.lean` | The work bound (Proposition 3.7): a lower bound on the makespan of every feasible plan from a potential on the flight network, for any central table; the potentials given by the hub triangles through `C_I` or through `C_G` | `Network.IsPotential`, `Feasible.work_bound`, `Feasible.work_bound_div`, `Feasible.work_bound_ceil`, `Network.ATriHub.isPotential`, `Network.ATriHubGoal.isPotential`, `workBound`, `Feasible.workBound_le_makespan`, `FeasibleAnywhere.work_bound` |
 | `ZenoFront/Relaxation.lean` | The relaxation `L(T)`, memoised, and gcd scaling | `relaxCost`, `relaxRow`, `relaxedBoundAt`, `durationScale`, `scaledDurations` |
 | `ZenoFront/Shrink.lean` | Shrinking an admissible partition to `s` landings (SH, partition form); merging cities | `Admissible.exists_shrink`, `Admissible.map` |
 | `ZenoFront/AddPlane.lean` | Adding a plane (Lemma 4.2, AP) | `Admissible.addPlane`, `Admissible.addPlanes` |
@@ -268,6 +269,39 @@ Every statement holds for every feasible plan, for any table `dc` of central fli
 * `Feasible.exists_relaxation` (**Lemma R**): under (S), with `p ≤ t`, a feasible plan yields
   `p` non-empty groups of total size `s = 2t − p`. Each satisfies `2 δ(Y_k) ≤ makespan`, and
   `Σ c(Y_k) ≤ cost`.
+
+**The work bound (`WorkBound.lean`, Proposition 3.7)**
+
+A potential of a network (`Network.IsPotential N φ Φ`) gives `0` to `C_I`, `φ i` to city `i` and
+`Φ` to `C_G`, and changes by at most a flight's duration along every flight, in both directions:
+`φ i ≤ d i`, `Φ ≤ φ i + d̄ i`, `φ i ≤ Φ + d̄ i`, and `φ i ≤ φ j + dc i j` and `φ j ≤ φ i + dc i j`
+for every ordered pair (the table `dc` is directed). Nothing else is assumed on `dc`.
+
+* `locPot_add_riseSum`: along a route from `x`, the potential of `x` plus the rises of the legs
+  is the potential of the route's end plus their falls.
+* `Network.IsPotential.legRise_add_legFall_le`: a flight lasts at least the change of the
+  potential between its ends.
+* `sum_paxLegs_le`: summed over the passengers, a quantity on the legs carrying each of them is
+  at most its sum over all legs (a leg carries one passenger).
+* `Feasible.work_bound_div`: `t · Φ ≤ p · ⌊(M + Φ) / 2⌋` for every feasible plan of makespan `M`.
+  The passengers need a total rise of `t · Φ`, and a plane, which ends in `C_G` within `M`, rises
+  by at most `⌊(M + Φ) / 2⌋`.
+* `Feasible.work_bound` (**Proposition 3.7**): `2 t Φ ≤ p (M + Φ)`, that is `p M ≥ (2t − p) Φ`;
+  `Feasible.work_bound_ceil`: `⌈(2t − p) Φ / p⌉ ≤ M`, as `((2 * t - p) * Φ + p - 1) / p`.
+* `Network.ATriHub.isPotential`: under the hub triangles through `C_I` (the note's (H)),
+  `φ i = min(d i, Φ)` is a potential for every `Φ` that is at most every `d i + d̄ i`.
+  `Network.ATriHubGoal.isPotential`: under the triangles through `C_G` (`Network.ATriHubGoal`, the
+  second half of (T)), `φ i = Φ − min(d̄ i, Φ)` is one. So `Feasible.work_bound_hub`,
+  `Feasible.work_bound_goal` and, under (T), `Feasible.work_bound_hub2`.
+* `workBound d dbar t p = ⌈(2t − p) · min_i (d i + d̄ i) / p⌉`, the bound computed from the hub
+  durations, and `Feasible.workBound_le_makespan`: it is at most the makespan of every feasible
+  plan under the hub triangles through `C_I` or through `C_G`.
+* `FeasibleAnywhere.work_bound`, `FeasibleAnywhere.work_bound_div`,
+  `FeasibleAnywhere.work_bound_ceil`: the same for planes that may end anywhere, for a potential
+  with `φ i ≤ Φ` for every city; `FeasibleAnywhere.work_bound_hub`,
+  `FeasibleAnywhere.work_bound_goal`, `FeasibleAnywhere.workBound_le_makespan`.
+* `Shuttle.makespan_ge`, `Shuttle.fastest_makespan` (`Counterexamples.lean`): on the instance of
+  Example 5.10 the bound is 8, the makespan of the example's plan, so 8 is its fastest makespan.
 
 **Relaxation (`Relaxation.lean`)**
 

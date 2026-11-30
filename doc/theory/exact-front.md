@@ -24,7 +24,10 @@ Corollary 5.13, at the end of §5, prove the aligned conjecture, which revision 
 question: Theorem 5.3 and its corollaries hold for an aligned instance under the hub triangles (T), in
 particular under (AΔ). Theorem 8.8, at the end of §8, states what the v2 checker accepts for aligned
 instances: a certificate may list the assumption `T+AL` in place of `A1-NS`, and Theorem 8.7 is now
-stated for the certificates that do not list it. No result is renumbered.
+stated for the certificates that do not list it. Proposition 3.7, at the end of §3, is the work bound: a
+lower bound on the makespan of every plan from a potential on the flights, for every central table, and,
+under the hub triangles through either hub, the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$. No
+result is renumbered.
 
 ## 0. Status
 
@@ -36,6 +39,7 @@ stated for the certificates that do not list it. No result is renumbered.
 | H4, non-symmetric front | Corollary 5.6 | (A1-NS), $p \le t$ | `minimal_achievable_iff_schedPoints`, `minimal_achievable_iff_configPoints` |
 | H4 for aligned instances | Theorem 5.12, Corollary 5.13 | (T), aligned, $p \le t$ | `schedulableDomination_aligned`, `minimal_achievable_iff_schedPoints_aligned`, `minimal_achievable_iff_configPoints_aligned` |
 | H3 for aligned instances | Theorem 8.8 | (T) when `T+AL` is listed (v2); the checker tests alignment | `Cert2.check_sound_aligned`, `Cert2.aligned_of_check` |
+| Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -47,7 +51,8 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 * §1 Model: instances, plans, the rounding of rational and real times, the assumptions on central
   flights, fronts, aligned instances.
 * §2 Admissible partitions: parity matrices, and their integer, disjoint and link-forest forms.
-* §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$ and two lower bounds.
+* §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$, two lower bounds and
+  the work bound.
 * §4 Symmetric front: achievability, the converse under (S) and (H), the front (H1); an optimal plan
   with extra landings, why (H) is needed, and why the papers' greedies are not exact; one partition for
   a family of objectives.
@@ -459,6 +464,73 @@ Under (S) and $1 \le p$, every feasible plan has makespan at least $2d_{\min}\lc
 *Proof.* The groups of Lemma 3.5 have $s$ landings in all, each costing at least $c_{\min}$. Under
 (S), some $Y_k$ has at least $\lceil s/p\rceil$ landings, each of duration at least $d_{\min}$, and
 $2\delta(Y_k) \le M$. $\square$
+
+**Proposition 3.7 (work bound).** A *potential* is a family of natural numbers $\varphi_1, \dots,
+\varphi_n$ and $\Phi$ such that, for all central cities $i, j$,
+$$\varphi_i \le d_i,\qquad \Phi \le \varphi_i + \bar d_i,\qquad \varphi_i \le \Phi + \bar d_i,\qquad
+\varphi_i \le \varphi_j + d_c(i, j),\qquad \varphi_j \le \varphi_i + d_c(i, j).$$
+With the value $0$ in $C_I$, $\varphi_i$ in $i$ and $\Phi$ in $C_G$, it changes by at most the duration of
+the flight along every flight, in both directions. Nothing else is assumed on central flights.
+
+(a) For every potential, every feasible plan with makespan $M$ satisfies $t\,\Phi \le p\,\lfloor (M +
+\Phi)/2\rfloor$. Hence $2t\,\Phi \le p\,(M + \Phi)$ and, if $1 \le p \le t$, $M \ge \lceil s\,\Phi/p\rceil$.
+The same holds for every plan whose planes end anywhere if moreover $\varphi_i \le \Phi$ for all $i$.
+For every potential, $\Phi$ is at most the total duration of every list of flights that forms a route
+from $C_I$ ending in $C_G$.
+
+(b) Let $\Phi \le d_i + \bar d_i$ for all $i$. Under (H), $\varphi_i = \min(d_i, \Phi)$ and $\Phi$ form a
+potential. Under (H) for the durations to $C_G$, that is $\bar d_j \le \bar d_i + d_c(i, j)$ and $\bar d_i
+\le d_c(i, j) + \bar d_j$ for all central $i, j$, so do $\varphi_i = \Phi - \min(\bar d_i, \Phi)$ and
+$\Phi$. Both have $\varphi_i \le \Phi$. So under either assumption, in particular under (T), every
+feasible plan and every plan whose planes end anywhere satisfies $2t\,\Phi \le p\,(M + \Phi)$, and, if
+$1 \le p \le t$, has makespan at least
+$$W = \Big\lceil \frac{s\,\min_i (d_i + \bar d_i)}{p} \Big\rceil .$$
+
+(c) On the instance of Example 5.10, $W = 8$, the makespan of the plan of that example: no feasible plan
+of that instance is faster than 8.
+
+*Lean:* `Network.IsPotential`, `locPot`, `legRise`, `legFall`, `locPot_add_riseSum`,
+`Network.IsPotential.legRise_add_legFall_le`, `Network.IsPotential.le_durSum`, `sum_paxLegs_le`,
+`work_bound_div_of_routes`,
+`Feasible.work_bound_div`, `Feasible.work_bound`, `Feasible.work_bound_ceil`,
+`FeasibleAnywhere.work_bound_div`, `FeasibleAnywhere.work_bound`, `FeasibleAnywhere.work_bound_ceil`,
+`Network.ATriHubGoal`, `Network.ATriHub.isPotential`, `Network.ATriHubGoal.isPotential`,
+`Feasible.work_bound_hub`, `Feasible.work_bound_goal`, `Feasible.work_bound_hub2`,
+`FeasibleAnywhere.work_bound_hub`, `FeasibleAnywhere.work_bound_goal`, `workBound`,
+`Feasible.workBound_le_makespan`, `FeasibleAnywhere.workBound_le_makespan` (WorkBound.lean);
+`Shuttle.makespan_ge`, `Shuttle.fastest_makespan` (Counterexamples.lean).
+
+*Proof.* (a) Write $\psi$ for the potential of a location. Along a leg from $a$ to $b$ it *rises* by
+$\max(\psi(b) - \psi(a), 0)$ and *falls* by $\max(\psi(a) - \psi(b), 0)$. One of the two is $0$, and
+their sum is at most the duration of the leg: the leg is a flight, no flight joins the two hubs, and the
+five inequalities bound the change of $\psi$ along the flights between $C_I$ and $i$, between $i$ and
+$C_G$, and from $i$ to $j$. Along a route from $x$ that ends in $y$, $\psi(x)$ plus the rises is $\psi(y)$
+plus the falls, by induction on the legs. The legs that carry a passenger form, in some order, a route
+from $C_I$ that ends in $C_G$, so they rise by at least $\Phi$ in all. A leg carries at most one
+passenger, so the legs of the plan rise by at least $t\,\Phi$ in all. The legs of plane $k$ form a route
+from $C_I$ that ends in $C_G$, or, in the variant, in a location of potential at most $\Phi$: their
+rises $R_k$ and falls $B_k$ satisfy $R_k \le \Phi + B_k$. They are flown one after the other from time
+0, so $R_k + B_k \le F_k \le M$. Hence $2R_k \le M + \Phi$, $R_k \le \lfloor (M + \Phi)/2\rfloor$, and
+$t\,\Phi \le \sum_k R_k \le p\,\lfloor (M + \Phi)/2\rfloor$. Doubling gives $2t\,\Phi \le p\,(M + \Phi)$,
+that is $s\,\Phi \le p\,M$, so $M \ge \lceil s\,\Phi/p\rceil$ when $p \ge 1$. Last, a route of flights
+from $C_I$ that ends in $C_G$ rises by at least $\Phi$, and its rises are at most its durations.
+
+(b) Let $\varphi_i = \min(d_i, \Phi)$. Then $\varphi_i \le d_i$, $\varphi_i \le \Phi$, and $\Phi \le
+\varphi_i + \bar d_i$ since $\Phi \le d_i + \bar d_i$. For $\varphi_i \le \varphi_j + d_c(i, j)$: if $\Phi
+\le d_j$ the right side is at least $\Phi$; otherwise it is $d_j + d_c(i, j) \ge d_i$, by (H). The last
+inequality is symmetric, with the other half of (H). Let now $\varphi_i = \Phi - \min(\bar d_i, \Phi)$.
+Then $\varphi_i \le \Phi$, $\Phi \le \varphi_i + \bar d_i$, and $\varphi_i \le d_i$ since $\Phi \le d_i +
+\bar d_i$; and $\varphi_i$ and $\varphi_j$ differ by at most $|\bar d_i - \bar d_j| \le d_c(i, j)$, by (H)
+for the durations to $C_G$. (T) is the conjunction of the two assumptions (Definition 1.8). Then (a)
+applies with $\Phi = \min_i (d_i + \bar d_i)$.
+
+(c) The instance satisfies (AΔ), hence (H) (Lemma 1.5); $\min_i (d_i + \bar d_i) = 4$, $s = 4$ and $p =
+2$, so $W = 8$, and the plan of Example 5.10 is feasible with makespan 8. $\square$
+
+In (a), a larger $\Phi$ gives a stronger bound, and no potential has a $\Phi$ above the length of the
+shortest route from $C_I$ to $C_G$. The first inequality of (a) rounds down per plane, before the sum
+over the planes. Under (A1-NS), or under (T) for aligned durations, the bounds of §5 hold as well; (b)
+needs neither, and applies to the instance of Example 5.10, whose two cities are crossed.
 
 ## 4. Symmetric front
 
@@ -1943,6 +2015,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Corollaries 4.9 and 5.11 (family of objectives), added to revision 3 |
 | the open question at the end of §6.4 (aligned instances) | Definition 1.8, Lemma 1.9, Theorem 5.12 and Corollary 5.13, added to revision 3 |
 | — | Theorem 8.8 (v2 checker, aligned certificates), added to revision 3 |
+| — | Proposition 3.7 (work bound), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

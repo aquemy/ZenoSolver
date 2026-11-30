@@ -134,7 +134,9 @@ id = "counting"
 title = "Counting and bounds"
 intro = '''
 Chains, counting and segment durations (§3). They hold for every plan, and give the relaxation
-$L$ and the two lower bounds that the checkers use without any assumption on central flights.
+$L$ and the two lower bounds that the checkers use without any assumption on central flights. The
+work bound (Proposition 3.7) bounds the makespan from a potential on the flights, for every central
+table.
 '''
 
 [[node]]
@@ -166,6 +168,11 @@ lean = ["ZenoFront.Network.emin", "ZenoFront.Network.emin_eq_of_sym", "ZenoFront
 section = "counting"
 label = "Proposition 3.6"
 lean = ["ZenoFront.minOf", "ZenoFront.exists_ceil_le_card", "ZenoFront.Feasible.minOf_le_cost_emin", "ZenoFront.Feasible.minOf_le_cost", "ZenoFront.Feasible.minOf_le_makespan"]
+
+[[node]]
+section = "counting"
+label = "Proposition 3.7"
+lean = ["ZenoFront.Network.IsPotential", "ZenoFront.locPot", "ZenoFront.legRise", "ZenoFront.legFall", "ZenoFront.locPot_add_riseSum", "ZenoFront.Network.IsPotential.legRise_add_legFall_le", "ZenoFront.Network.IsPotential.le_durSum", "ZenoFront.sum_paxLegs_le", "ZenoFront.work_bound_div_of_routes", "ZenoFront.Feasible.work_bound_div", "ZenoFront.Feasible.work_bound", "ZenoFront.Feasible.work_bound_ceil", "ZenoFront.FeasibleAnywhere.work_bound_div", "ZenoFront.FeasibleAnywhere.work_bound", "ZenoFront.FeasibleAnywhere.work_bound_ceil", "ZenoFront.Network.ATriHubGoal", "ZenoFront.Network.ATriHub.isPotential", "ZenoFront.Network.ATriHubGoal.isPotential", "ZenoFront.Feasible.work_bound_hub", "ZenoFront.Feasible.work_bound_goal", "ZenoFront.Feasible.work_bound_hub2", "ZenoFront.FeasibleAnywhere.work_bound_hub", "ZenoFront.FeasibleAnywhere.work_bound_goal", "ZenoFront.workBound", "ZenoFront.Feasible.workBound_le_makespan", "ZenoFront.FeasibleAnywhere.workBound_le_makespan", "ZenoFront.Shuttle.makespan_ge", "ZenoFront.Shuttle.fastest_makespan"]
 
 [[section]]
 id = "symmetric"

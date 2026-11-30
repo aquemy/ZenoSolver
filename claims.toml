@@ -273,6 +273,16 @@ lean_partial = "ZenoFront.minOf, ZenoFront.Feasible.minOf_le_cost"
 paper        = "Proposition 3.6, doc/theory/exact-front.md §3"
 created      = "2026-11-23"
 
+[claims.prop-work-bound]
+label        = "Proposition 3.7"
+kind         = "proposition"
+statement    = "Proposition 3.7 (work bound): A potential is a family of natural numbers φ_1, …, φ_n and Φ such that, for all central i, j: φ_i ≤ d_i, Φ ≤ φ_i + d̄_i, φ_i ≤ Φ + d̄_i, φ_i ≤ φ_j + dc(i, j) and φ_j ≤ φ_i + dc(i, j); with the value 0 in C_I, φ_i in i and Φ in C_G it changes by at most the flight's duration along every flight, in both directions. Nothing else is assumed on central flights. (a) For every potential, every feasible plan with makespan M satisfies t·Φ ≤ p·⌊(M + Φ)/2⌋; hence 2t·Φ ≤ p·(M + Φ) and, if 1 ≤ p ≤ t, M ≥ ⌈s·Φ/p⌉. The same holds for every plan whose planes end anywhere if moreover φ_i ≤ Φ for all i. For every potential, Φ is at most the total duration of every list of flights that forms a route from C_I ending in C_G. (b) Let Φ ≤ d_i + d̄_i for all i. Under (H), φ_i = min(d_i, Φ) and Φ form a potential; under (H) for the durations to C_G (d̄_j ≤ d̄_i + dc(i, j) and d̄_i ≤ dc(i, j) + d̄_j for all central i, j), so do φ_i = Φ − min(d̄_i, Φ) and Φ; both have φ_i ≤ Φ. So under either assumption, in particular under (T), every feasible plan and every plan whose planes end anywhere satisfies 2t·Φ ≤ p·(M + Φ) and, if 1 ≤ p ≤ t, has makespan at least W = ⌈s·min_i(d_i + d̄_i)/p⌉. (c) On the instance of Example 5.10, W = 8, the makespan of the plan of that example: no feasible plan of that instance is faster than 8. Lean form: the bounds are stated additively; ⌈s·Φ/p⌉ is ((2t − p)·Φ + p − 1)/p in ℕ, for all t and p (truncated subtraction and division), and W is `workBound d d̄ t p`, with `minOf` (0 if n = 0) for the minimum."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.work_bound_div, ZenoFront.Feasible.work_bound, ZenoFront.Feasible.work_bound_ceil, ZenoFront.FeasibleAnywhere.work_bound_div, ZenoFront.FeasibleAnywhere.work_bound, ZenoFront.FeasibleAnywhere.work_bound_ceil, ZenoFront.Network.IsPotential.le_durSum, ZenoFront.Network.ATriHub.isPotential, ZenoFront.Network.ATriHubGoal.isPotential, ZenoFront.Feasible.work_bound_hub, ZenoFront.Feasible.work_bound_goal, ZenoFront.Feasible.work_bound_hub2, ZenoFront.FeasibleAnywhere.work_bound_hub, ZenoFront.FeasibleAnywhere.work_bound_goal, ZenoFront.Feasible.workBound_le_makespan, ZenoFront.FeasibleAnywhere.workBound_le_makespan, ZenoFront.Shuttle.makespan_ge, ZenoFront.Shuttle.fastest_makespan"
+lean_partial = "ZenoFront.Network.IsPotential, ZenoFront.locPot, ZenoFront.legRise, ZenoFront.legFall, ZenoFront.locPot_add_riseSum, ZenoFront.Network.IsPotential.legRise_add_legFall_le, ZenoFront.sum_paxLegs_le, ZenoFront.work_bound_div_of_routes, ZenoFront.Network.ATriHubGoal, ZenoFront.workBound"
+paper        = "Proposition 3.7, doc/theory/exact-front.md §3"
+created      = "2026-11-30"
+
 # ===========================================================================
 # 4. Symmetric front
 # ===========================================================================
