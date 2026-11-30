@@ -187,3 +187,4 @@
 | 185 | 2026-11-29 | [`c1f9d25`](https://github.com/aquemy/ZenoSolver/commit/c1f9d259f96e1c16b76ca51a0c82d5acc37a7c7e) | formalize(lean): Theorem 8.7, the v2 checker under schedulable domination | `ZenoFront.Cert2.check_sound` |
 | 186 | 2026-11-29 | [`a44b7e2`](https://github.com/aquemy/ZenoSolver/commit/a44b7e281c81f9b0c744d56997c7514f737158b4) | formalize(lean): Theorem 8.8, the v2 checker accepts aligned certificates, new claim thm-checker-v2-aligned | `ZenoFront.Cert2.aligned_of_check` |
 | 187 | 2026-11-29 | [`f4c8500`](https://github.com/aquemy/ZenoSolver/commit/f4c85009dbe52b8023e238f9e68240a6d32c86a5) | experiment(e12): the fronts zeno certifies by Theorem 5.12 are the fronts of all plans | `e12` |
+| 188 | 2026-11-30 | [`450da58`](https://github.com/aquemy/ZenoSolver/commit/450da58319c026cd40d7fc6fa9b4ab8766fe6fea) | experiment(e11): the aligned search with two independent solvers, every instance resolved | `e11` |
