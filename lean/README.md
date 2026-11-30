@@ -144,6 +144,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Plan.lean` | Locations, legs, plans, flight network (with arbitrary central flights `dc`), feasibility, cost, makespan | `Loc`, `Leg`, `Plan`, `Network`, `Flies`, `IsRoute`, `Feasible`, `planCost`, `planMakespan` |
 | `ZenoFront/PlanBounds.lean` | Counting, segments, trimming, Lemma R | `hubArrivals`, `ciDepartures`, `cgArrivals` |
 | `ZenoFront/WorkBound.lean` | The work bound (Proposition 3.7): a lower bound on the makespan of every feasible plan from a potential on the flight network, for any central table; the potentials given by the hub triangles through `C_I` or through `C_G` | `Network.IsPotential`, `Feasible.work_bound`, `Feasible.work_bound_div`, `Feasible.work_bound_ceil`, `Network.ATriHub.isPotential`, `Network.ATriHubGoal.isPotential`, `workBound`, `Feasible.workBound_le_makespan`, `FeasibleAnywhere.work_bound`, `WorkBounded`, `SchedDominated.workBounded` |
+| `ZenoFront/PriceBound.lean` | The price bound (Proposition 3.8): a lower bound on the cost of every feasible plan of makespan at most `M` from prices on the flights, through a walk bound (time-expanded, `WithTop ℤ`) and a route bound checked by local inequalities, for any central table; monotonicity in the durations and the least table that (T) allows; infeasibility from prices or from reachability | `Network.IsWalkBound`, `Network.IsRouteBound`, `Feasible.price_bound`, `Feasible.price_bound_ceil`, `Network.IsWalkBound.mono`, `Network.triLower`, `Feasible.price_bound_hub2`, `Feasible.lt_makespan_of_price`, `Feasible.lt_makespan_of_top` |
 | `ZenoFront/Relaxation.lean` | The relaxation `L(T)`, memoised, and gcd scaling | `relaxCost`, `relaxRow`, `relaxedBoundAt`, `durationScale`, `scaledDurations` |
 | `ZenoFront/Shrink.lean` | Shrinking an admissible partition to `s` landings (SH, partition form); merging cities | `Admissible.exists_shrink`, `Admissible.map` |
 | `ZenoFront/AddPlane.lean` | Adding a plane (Lemma 4.2, AP) | `Admissible.addPlane`, `Admissible.addPlanes` |
@@ -308,6 +309,36 @@ for every ordered pair (the table `dc` is directed). Nothing else is assumed on 
   the configuration of Corollary 5.4 add up to the crossing weights `d + d̄` of its `2t − p`
   landings, each at least `min_i (d i + d̄ i)`, and each load is at most the makespan. This is
   what the certificate kind `fastest work` uses (`CheckerV2.lean`).
+
+**The price bound (`PriceBound.lean`, Proposition 3.8)**
+
+Prices `μ a b ∈ ℕ` on the flights and a denominator `q` give the weight `q · c(b) − μ a b ∈ ℤ` of a
+flight `a → b` (`priceWeight`; `c(b)` is `locCost`, `0` at a hub). A walk bound up to `M`
+(`Network.IsWalkBound N M w V`, `V : ℕ → Loc n → WithTop ℤ`) has `V 0 C_I ≤ 0`,
+`V (τ + 1) x ≤ V τ x` for `τ < M`, and `V (τ + δ) b ≤ V τ a + w a b` for every flight `a → b` of
+duration `δ` with `τ + δ ≤ M`. A route bound (`Network.IsRouteBound N μ ρ`) has `ρ C_I ≤ 0` and
+`ρ b ≤ ρ a + μ a b` for every flight. These are local inequalities: a checker may compute `V` and
+`ρ` by any method and verify them. Nothing is assumed on `dc`; flights may last `0`.
+
+* `Network.IsWalkBound.route_le`, `Network.IsWalkBound.le_planeSum`: along a route the walk bound at
+  the end is at most the walk bound at the start plus the weights; the legs of a feasible plane that
+  ends by `M` weigh at least `V M C_G`.
+* `Network.IsRouteBound.route_le`, `Feasible.route_bound_le`: the prices of all the legs of a
+  feasible plan are at least `t · ρ C_G` (with `sum_paxLegs_le`).
+* `Feasible.price_bound` (**Proposition 3.8**): for every `v ≤ V M C_G`, every feasible plan of
+  makespan at most `M` has `p · v + t · ρ C_G ≤ q · cost`; `Feasible.price_bound_ceil`:
+  `(p · v + t · ρ C_G + q − 1) / q ≤ cost` in `ℤ` for `q ≥ 1`.
+* `Network.IsWalkBound.mono`, `Network.IsWalkBound.of_dc_le`: a walk bound of a network with
+  shorter flights is a walk bound; `Network.IsRouteBound.of_network`: route bounds depend only on
+  which pairs are flights. `Network.triLower`, `Network.aTriHub2_iff_triLower_le`,
+  `Network.triLower_aTriHub2`: the least table that (T) allows, `max(|d i − d j|, |d̄ i − d̄ j|)`;
+  `Feasible.price_bound_hub2`: bounds verified on it hold for every table under (T).
+* `Feasible.lt_makespan_of_price`: with the weights `−μ`, `p · v + t · ρ C_G > 0` proves that every
+  feasible plan has makespan above `M`; `Feasible.walkBound_ne_top`, `Feasible.lt_makespan_of_top`:
+  if `p ≥ 1` and `V M C_G = ⊤`, likewise.
+* `Shuttle.cost_ge_of_makespan_le`, `Shuttle.front_point` (`Counterexamples.lean`): on the instance
+  of Example 5.10, every plan of makespan at most 9 costs at least 15 for every table under (T), and
+  `(15, 8)` is a point of the front.
 
 **Relaxation (`Relaxation.lean`)**
 
