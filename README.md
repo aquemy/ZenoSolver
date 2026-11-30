@@ -172,6 +172,7 @@ The certificate of a metric instance with `--hubs same` lists `A1` for its `fore
 - `city0` is the initial city C_I, `city1`…`cityN` are the central cities, `city(N+1)` is the goal city C_G.
 - Every person and every plane starts in C_I, and must end in C_G.
 - `fly` takes `timeTerre` time units; landing in a city adds its `citythreat` to the total cost (0 for C_I and C_G).
+- `fly` requires `(route ?from ?to)`. The problem has one `route` fact for every pair of cities with a `timeTerre` value, and no other: there is no flight between C_I and C_G, nor from a city to itself. Without it, a planner that reads an undefined `timeTerre` as 0 could fly such a pair in no time.
 - C_I–i flights last d_i, i–C_G flights last dbar_i (equal to d_i for symmetric instances). A flight between two central cities i and j lasts as the instance's central-flight table says (`--metric`, or the `central` block of a data file). Without a table, it lasts max(d_i, dbar_i) + max(d_j, dbar_j) + 100, so it is never faster than going through C_I or C_G (A1).
 - A plane carries one person at a time. `board` and `debark` are instantaneous: with the ε-separation of PDDL 2.1 a planner's makespan exceeds ZenoSolver's by at most ε per action on the critical path.
 - The trailing comments list the durations, the costs, the central-flight table if there is one and, for symmetric instances, the Pareto front (makespan, cost). The front is left out, with a warning, when the table satisfies neither (A1) nor (AΔ) and the relaxation L does not certify every gap.

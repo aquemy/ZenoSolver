@@ -12,27 +12,45 @@
          
 ; city1
          (= (timeTerre city0 city1) 2)
+         (route city0 city1)
          (= (timeTerre city1 city0) 2)
+         (route city1 city0)
          (= (timeTerre city4 city1) 2)
+         (route city4 city1)
          (= (timeTerre city1 city4) 2)
+         (route city1 city4)
          (= (timeTerre city1 city2) 105)
+         (route city1 city2)
          (= (timeTerre city1 city3) 107)
+         (route city1 city3)
          
 ; city2
          (= (timeTerre city0 city2) 3)
+         (route city0 city2)
          (= (timeTerre city2 city0) 3)
+         (route city2 city0)
          (= (timeTerre city4 city2) 3)
+         (route city4 city2)
          (= (timeTerre city2 city4) 3)
+         (route city2 city4)
          (= (timeTerre city2 city1) 105)
+         (route city2 city1)
          (= (timeTerre city2 city3) 108)
+         (route city2 city3)
          
 ; city3
          (= (timeTerre city0 city3) 5)
+         (route city0 city3)
          (= (timeTerre city3 city0) 5)
+         (route city3 city0)
          (= (timeTerre city4 city3) 5)
+         (route city4 city3)
          (= (timeTerre city3 city4) 5)
+         (route city3 city4)
          (= (timeTerre city3 city1) 107)
+         (route city3 city1)
          (= (timeTerre city3 city2) 108)
+         (route city3 city2)
          
 ; plane init
          (at plane1 city0)

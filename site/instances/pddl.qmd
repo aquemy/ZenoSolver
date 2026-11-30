@@ -15,8 +15,15 @@ stands in the repository:
 
 {{< include _pddl-domain.md >}}
 
-- `fly` lasts `(timeTerre ?from ?to)`. Its only condition is that the plane is at `?from` at the
-  start, and it adds `(citythreat ?to)` to `total-cost` when it lands.
+- `fly` lasts `(timeTerre ?from ?to)`. Its conditions, both at the start, are that the plane is
+  at `?from` and that `(route ?from ?to)` holds. It adds `(citythreat ?to)` to `total-cost` when it
+  lands.
+- `route` is a static predicate: it holds for the pairs of cities joined by a flight, which are
+  the pairs with a `timeTerre` value. There is no flight between $C_I$ and $C_G$, nor from a city
+  to itself, and `timeTerre` is undefined there. Without `route`, a planner that reads an
+  undefined fluent as 0 can fly from $C_I$ to $C_G$ in no time. A numeric condition such as
+  `(> (timeTerre ?from ?to) 0)` would not do, since a flight may last 0 and several planners do
+  not support numeric conditions.
 - `board` and `debark` are instantaneous, and `(libre ?a)` holds while plane `?a` is empty, which
   enforces capacity one.
 - The metric minimises `total-time` and `total-cost` together.
@@ -39,6 +46,8 @@ $p = 1$ (durations $(2, 1)$, costs $(1, 2)$):
   cities. Central flights are never faster than through a hub, so every problem satisfies (A1)
   when symmetric and (A1-NS) otherwise. They are written for every pair, so the file is quadratic
   in $n$.
+- Every `timeTerre` line is followed by the `(route a b)` fact of the same pair, and there is no
+  other `route` fact.
 - Every person and every plane starts in $C_I$, and the goal puts all of them in $C_G$.
 - The trailing comments list the durations (both sides when non-symmetric), the costs, and, for a
   symmetric instance without `--no-front`, the Pareto front as `makespan cost` lines. Note the
@@ -67,7 +76,8 @@ Whether PDDL planners and VAL accept zero-duration actions is not checked.
 
 ## Size
 
-The writer is quadratic in $n$, because of the central flights: about $2n^2$ `timeTerre` lines.
-On an Apple M4 Max, a problem with $n = 1000$ is written in 0.36 s and takes 46 MB. Without
+The writer is quadratic in $n$, because of the central flights: about $n^2$ `timeTerre` lines and
+as many `route` facts. On an Apple M4 Max, a problem with $n = 1000$ is written in 0.46 s and
+takes 78 MB. Without
 `--no-front`, `zeno pddl` also solves the instance first, which adds its solve time
 ([size guidance](sizing.qmd)).

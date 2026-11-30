@@ -15,6 +15,7 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <utility>
 
 namespace
 {
@@ -353,6 +354,22 @@ int main()
     check(body.find("(= (timeTerre city1 city3) 108)") != std::string::npos, "central flight city1 -> city3");
     check(body.find("timeTerre city0 city4") == std::string::npos, "no direct flight C_I -> C_G");
 
+    // Routes: one fact per flight duration, for the same pair, and fly requires it.
+    {
+        const std::regex duration(R"(\(= \(timeTerre (city\d+) (city\d+)\) )"), route(R"(\(route (city\d+) (city\d+)\))");
+        const auto pairs = [&](const std::regex& re) {
+            std::multiset<std::pair<std::string, std::string>> found;
+            for(std::sregex_iterator it(body.begin(), body.end(), re), end; it != end; ++it)
+                found.emplace((*it)[1], (*it)[2]);
+            return found;
+        };
+        const auto routes = pairs(route);
+        check(routes == pairs(duration), "one route per flight duration");
+        check(routes.size() == 18, "4n hub routes and n(n-1) central routes");
+        check(!routes.contains({"city0", "city4"}) && !routes.contains({"city4", "city0"}), "no route between C_I and C_G");
+        check(std::ranges::none_of(routes, [](const auto& r) { return r.first == r.second; }), "no route from a city to itself");
+    }
+
     // Trailing comments: labels match their values, front as "makespan cost".
     check(commentAfter(problem, "Durations") == "; 2 4 6 ", "durations comment");
     check(commentAfter(problem, "Costs") == "; 30 20 10 ", "costs comment");
@@ -363,10 +380,11 @@ int main()
     check(balanced(domain), "domain parentheses are balanced");
     check(domain.find("(domain multi-zeno-travel)") != std::string::npos, "domain name");
     check(body.find("(:domain  multi-zeno-travel)") != std::string::npos, "problem refers to the domain");
-    const std::regex used(R"(\((at|libre|citythreat|timeTerre|total-cost|in)[ )])");
+    const std::regex used(R"(\((at|libre|route|citythreat|timeTerre|total-cost|in)[ )])");
     const std::set<std::string> declared = matches(domain, used);
     for(const auto& symbol : matches(body, used))
         check(declared.contains(symbol), "domain declares " + symbol);
+    check(domain.find("(at start (route ?from ?to))") != std::string::npos, "fly requires a route");
 
     // Non-symmetric durations: C_I legs use d, C_G legs use dbar, central
     // flights max(d_i, dbar_i) + max(d_j, dbar_j) + 100.

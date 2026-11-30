@@ -90,6 +90,9 @@ Solver (front):
                        from->to[depart,arrive] with the passenger carried (pK)
   --certificate FILE   write a certificate of the front to FILE
   --stats              print solver statistics on stderr
+  --stats-json FILE    write the statistics, the front and one record per gap
+                       (the bound that closes it and the bounds computed) to
+                       FILE as one JSON object (doc/stats-json.md)
   --refine-seconds S   non-symmetric instances: stop refining open gaps after
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
