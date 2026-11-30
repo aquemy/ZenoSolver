@@ -11,6 +11,7 @@ public import ZenoFront.TriSegments
 public import ZenoFront.CheckerV2
 public import ZenoFront.DominationAll
 public import ZenoFront.RoleBound
+public import ZenoFront.WorkBound
 public import Mathlib.Order.WellFoundedSet
 public import Mathlib.Order.WellQuasiOrder
 
@@ -111,7 +112,9 @@ The instance is `d = (1, 3)`, `d̄ = (3, 1)`, a central flight of duration 2, `c
 `p = 2`; (AΔ) holds. It has a feasible plan of cost 15 and makespan 8 (`Shuttle.plan_feasible`), so
 its front has a point of makespan at most 8 (`Shuttle.front_le`). Every configuration of the
 augmented instance has a plane that flies at least 10, in both readings (`Shuttle.load_ge`). So the
-construction's front is not the instance's front (`Shuttle.shuttle_misses`).
+construction's front is not the instance's front (`Shuttle.shuttle_misses`). The work bound of
+Proposition 3.7 is 8 on this instance (`Shuttle.makespan_ge`), so 8 is its fastest makespan
+(`Shuttle.fastest_makespan`).
 
 ## Proposition I holds only in the front sense
 
@@ -131,6 +134,8 @@ with 9 central landings, more than `2t − p = 7`, attains it (`PropI.plan9_pare
 * `ZenoFront.Ex611.reduced_front`, `ZenoFront.Ex611.fronts_differ`: Example 5.9.
 * `ZenoFront.PropI.plan9_pareto`: a Pareto-optimal plan with more than `2t − p` landings.
 * `ZenoFront.Shuttle.shuttle_misses`: Example 5.10.
+* `ZenoFront.Shuttle.fastest_makespan`: the fastest makespan of the instance of Example 5.10 is 8,
+  by the work bound (Proposition 3.7).
 -/
 
 @[expose] public section
@@ -1367,6 +1372,24 @@ theorem shuttle_misses (shuttle : Bool) :
   have h₁ := points_ge shuttle y ((h y).mp hmin).prop
   have h₂ := (Prod.le_def.mp hy).2
   omega
+
+/-! #### The work bound on the instance -/
+
+/-- **The work bound on Example 5.10** (Proposition 3.7): every feasible plan has makespan at
+least `8 = ⌈(2 · 3 − 2) · 4 / 2⌉`, where `4 = min_i (d_i + d̄_i)`, in every network with these hub
+durations whose central flights satisfy the hub triangles through `C_I` or through `C_G`. -/
+theorem makespan_ge {dc' : Fin 2 → Fin 2 → ℕ}
+    (h : (⟨d, db, dc'⟩ : Network 2).ATriHub ∨ (⟨d, db, dc'⟩ : Network 2).ATriHubGoal)
+    {P : Plan 2 3 2} (hP : Feasible ⟨d, db, dc'⟩ P) : 8 ≤ planMakespan P := by
+  have h₁ := hP.workBound_le_makespan h
+  have e : workBound d db 3 2 = 8 := by decide +kernel
+  rwa [e] at h₁
+
+/-- **The fastest makespan of Example 5.10 is 8**: the plan of the example has makespan 8, and
+by the work bound no feasible plan is faster. -/
+theorem fastest_makespan : (∃ P : Plan 2 3 2, Feasible net P ∧ planMakespan P = 8) ∧
+    ∀ P : Plan 2 3 2, Feasible net P → 8 ≤ planMakespan P :=
+  ⟨⟨plan, plan_feasible dc rfl, plan_makespan⟩, fun _ hP => makespan_ge (.inl net_ATri.hub) hP⟩
 
 end Shuttle
 

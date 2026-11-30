@@ -58,3 +58,4 @@ public import ZenoFront.Repair
 public import ZenoFront.Payment
 public import ZenoFront.AlignedDomination
 public import ZenoFront.CheckerAligned
+public import ZenoFront.WorkBound
