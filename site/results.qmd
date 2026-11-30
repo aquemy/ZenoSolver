@@ -56,6 +56,19 @@ of them aligned and half with a crossed pair. Its numbers come from
 On aligned instances the other bounds already certify the fastest point. On crossed instances,
 where only the relaxation and $W$ hold, $W$ is what certifies it.
 
+## The price bound {#price}
+
+{{< node "Proposition 3.8" >}} bounds from below the cost of every plan within a makespan, with
+prices on the flights. `zeno` verifies the prices on the least central table that the hub
+triangles (T) allow, so the bound holds for every central table under (T)
+({{< node "Theorem 8.10" >}} for certificates). It searches for such prices on the gaps and the
+fastest point that its other bounds leave open. Experiment E14 compares the result with the least
+cost of all plans, central flights included (the flow model, solved by CP-SAT), on tiny random
+non-symmetric instances whose central flights satisfy (T) ($n \le 4$, $t \le 5$), half aligned and
+half with a crossed pair. Its numbers come from `experiments/results/E14_price_bound/summary.json`:
+
+{{< include _results-price.md >}}
+
 ## The test and timing suites
 
 The 66 instances of [`bench/instances`](instances/suites.qmd#bench), with a timeout per instance:

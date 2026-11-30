@@ -198,8 +198,9 @@ makespan 8 ({{< node "Theorem 5.12" >}}). On that instance zeno, whose plans do 
 flights, prints only (4, 10), names the crossed pair, and reports a bracket rather than a front. It
 also proves that no plan is faster than 8, with the work bound of {{< node "Proposition 3.7" >}},
 which needs no assumption on the central flights; the plan through the central flight reaches that
-bound. On other crossed instances the work bound certifies the fastest point, and the bracket can
-close into an exact front ([E13](results.qmd#work)).
+bound. On other crossed instances, the work bound and, when the central flights satisfy (T), the
+price bound of {{< node "Proposition 3.8" >}} certify the fastest point and close gaps, and the
+bracket can close into an exact front ([E13](results.qmd#work), [E14](results.qmd#price)).
 
 Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
 Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}}).
