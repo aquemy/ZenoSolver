@@ -32,6 +32,13 @@ target_compile_definitions(ut-price PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOUR
 add_test(NAME ut-price COMMAND ut-price)
 set_tests_properties(ut-price PROPERTIES TIMEOUT 600)
 
+# The front without hand-over (Theorems 5.17 and 6.11): against an enumeration
+# of the odd partitions, with checked plans that fly crossings only.
+add_executable(ut-no-handover ut-no-handover.cpp)
+target_link_libraries(ut-no-handover PRIVATE zeno::core zeno_build_settings)
+add_test(NAME ut-no-handover COMMAND ut-no-handover)
+set_tests_properties(ut-no-handover PROPERTIES TIMEOUT 600)
+
 # The statistics of zeno --stats-json: L per gap against the enumeration oracle,
 # and the bounds recorded per gap of non-symmetric brackets.
 add_executable(ut-stats ut-stats.cpp)

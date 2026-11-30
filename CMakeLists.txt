@@ -85,6 +85,7 @@ add_library(zeno_core STATIC
     src/zeno/legacy_input.cpp
     src/zeno/metric.cpp
     src/zeno/ns.cpp
+    src/zeno/no_handover.cpp
     src/zeno/ns_search.cpp
     src/zeno/one_plane.cpp
     src/zeno/parallel.cpp
