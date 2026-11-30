@@ -120,6 +120,7 @@ import json
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -615,7 +616,7 @@ def draw(spec_path: Path, out: Path, zeno: str | None, timeout: float, workers: 
     write_tsv(out / "index.tsv", INDEX_COLUMNS, rows)
     pool: Json = {"tool": "bench/tools/pool.py", "version": VERSION, "spec": raw,
                   "spec_sha256": hashlib.sha256(compact(raw).encode()).hexdigest(),
-                  "zeno_sha256": sha256_file(Path(zeno)) if zeno else None}
+                  "zeno_sha256": sha256_file(Path(shutil.which(zeno) or zeno)) if zeno else None}
     _ = (out / "pool.json").write_text(json.dumps(pool, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     counts = {rs.name: rs.draws for rs in regimes}
     print(f"pool: {len(rows)} instances in {out} ({', '.join(f'{k} {v}' for k, v in counts.items())})", file=sys.stderr)
