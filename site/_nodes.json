@@ -167,6 +167,13 @@
 "class": "ok",
 "where": "§3"
 },
+"Proposition 3.8": {
+"anchor": "node-proposition-3-8",
+"title": "Proposition 3.8 (price bound)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§3"
+},
 "Theorem 4.1": {
 "anchor": "node-theorem-4-1",
 "title": "Theorem 4.1 (achievability)",
