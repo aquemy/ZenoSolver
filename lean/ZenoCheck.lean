@@ -11,11 +11,13 @@ import ZenoFront.Parse
   Pareto front of the instance: for every table of central flight durations if all gaps are
   `relaxed`, and for every table satisfying the triangles through a hub otherwise, in particular
   (A1) (`Cert.check_sound`) and (AΔ) (`Cert.check_sound_ATri`). Those of a v2 certificate are
-  the exact front of every feasible plan: for every table if the certificate lists neither
-  `A1-NS` nor `T+AL`, and for every table satisfying (A1-NS) if it lists `A1-NS`
+  the exact front of every feasible plan: for every table if the certificate lists none of
+  `A1-NS`, `T+AL` and `T`, and for every table satisfying (A1-NS) if it lists `A1-NS`
   (`ZenoFront.Cert2.check_sound`, `ZenoFront.Cert2.check_sound_A1NS`); for every table satisfying
   the hub triangles (T) if it lists `T+AL`, in which case the checker has tested that the
-  durations are aligned (`ZenoFront.Cert2.check_sound_aligned`);
+  durations are aligned (`ZenoFront.Cert2.check_sound_aligned`); and for every table satisfying
+  the hub triangles (T) if it lists `T` alone, the token of `fastest work`
+  (`ZenoFront.Cert2.check_sound_work`);
 * `rejected: <reason>` (exit code 1) when the certificate is malformed or an obligation fails.
 
 Only the `accepted` verdict is backed by the theorem; the reasons are diagnostics recomputed
@@ -138,6 +140,9 @@ def reasons2 (C : Cert2) : Array String := Id.run do
             else s!"fastest point: the {C.fastest.name} bound {needs}"
         | .search => if !sched then s!"fastest point: the search bound {needs}"
             else "fastest point: the exhaustive search finds a faster schedule"
+        | .work => if !C.triAssumed then "fastest point: the work bound needs assumption T or T+AL"
+            else s!"fastest point: the work bound {workBound C.d C.dbar C.t C.p} is not the \
+              fastest makespan {(C.front.head?.map (·.2)).getD 0}"
         | k => s!"fastest point: the {k.name} bound is not verified by the Lean checker")
     for (((x, y), g), i) in ((C.front.zip C.front.tail).zip C.gaps).zipIdx do
       match g with
@@ -175,6 +180,8 @@ def main (args : List String) : IO UInt32 := do
       let srch := (C.gaps.filter (· = .search)).length
       let a1ns := C.assumptions.contains "A1-NS"
       let al := C.assumptions.contains "T+AL"
+      -- `T` alone: the hub triangles, which only `fastest work` uses.
+      let tri := C.assumptions.contains "T" && !C.schedAssumed
       -- `T+AL`: the checker has tested that the durations are aligned (`Cert2.aligned`).
       let tables := if a1ns && al then "satisfying A1-NS, or the hub triangles (T) (T+AL: the \
             durations are aligned)"
@@ -183,10 +190,16 @@ def main (args : List String) : IO UInt32 := do
       let scope := if C.schedAssumed then
           s!"{roles} roles, {lag} lagrangian, {bal} balanced and {srch} search gap(s), the others \
             relaxed: for every central flight table {tables}"
+        else if tri then "all gaps relaxed: for every central flight table satisfying the hub \
+            triangles (T)"
         else "all gaps relaxed: for every central flight table"
+      -- `A1-NS` and `T`: (A1-NS) alone suffices (`check_sound_A1NS`), as the bounds and the work
+      -- bound hold under schedulable domination.
       let thm := if a1ns && al then
           "ZenoFront.Cert2.check_sound_A1NS, ZenoFront.Cert2.check_sound_aligned"
         else if al then "ZenoFront.Cert2.check_sound_aligned"
+        else if tri then "ZenoFront.Cert2.check_sound_work"
+        else if a1ns && C.assumptions.contains "T" then "ZenoFront.Cert2.check_sound_A1NS"
         else "ZenoFront.Cert2.check_sound"
       IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
         plans (version 2, fastest {C.fastest.name}, {scope}; {thm})"

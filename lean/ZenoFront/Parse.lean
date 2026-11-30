@@ -13,8 +13,8 @@ Reads the text format of `doc/certificate-format.md` into a `Cert` (v1) or a `Ce
 mirroring `readCertificate`
 in `src/zeno/certificate.cpp`: blank lines and lines starting with `#` are ignored, tokens are
 separated by white space, numbers are non-negative integers, plans, planes and gaps are listed
-in order, and nothing may follow `end`. An assumption other than `S`, `A1`, `A1|AD`, `A1-NS` and
-`T+AL` is rejected.
+in order, and nothing may follow `end`. An assumption other than `S`, `A1`, `A1|AD`, `A1-NS`,
+`T+AL` and `T` is rejected.
 
 The parser is **not** part of the verified statement: `Cert.check_sound` is about the `Cert`
 value. A wrong parser could make the checker verify a different front than the file's. It is
@@ -130,6 +130,7 @@ def kind2 (num : ℕ) : String → ParseM Kind2
   | "roles" => pure .roles
   | "balanced" => pure .balanced
   | "search" => pure .search
+  | "work" => pure .work
   | other => throw s!"certificate, line {num}: unknown bound '{other}'"
 
 /-- One v2 gap: `i <kind>`, or `i lagrangian mu_1 … mu_n`. -/
@@ -149,6 +150,7 @@ def gap2 (n : ℕ) (i : ℕ) : ParseM Kind2 := do
       throw s!"certificate, line {num}: unexpected values after '{name}'"
     match ← kind2 num name with
     | .closed => throw s!"certificate, line {num}: unknown lower bound 'closed'"
+    | .work => throw s!"certificate, line {num}: unknown lower bound 'work'"
     | k => return k
 
 /-- A parsed certificate of either version. -/
@@ -157,7 +159,7 @@ inductive AnyCert where
   | v2 (C : Cert2)
 
 /-- The assumptions a certificate may list (`doc/certificate-format.md`). -/
-def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS", "T+AL"]
+def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS", "T+AL", "T"]
 
 /-- A whole certificate. -/
 def anyCert : ParseM AnyCert := do

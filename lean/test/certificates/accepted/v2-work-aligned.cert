@@ -1,0 +1,29 @@
+# d = (1, 3), dbar = (2, 5), t = p = 2: aligned. zeno's certificate (fastest roles, assume A1-NS) with the fastest
+# point given by the work bound W = 3 under T+AL, which states (T); the roles gap needs T+AL too.
+zeno-certificate 2
+instance 2 2 2
+d 1 3
+dbar 2 5
+c 6 1
+assume T+AL
+front 2
+12 3
+2 8
+fastest work
+plan 1 2
+plane 1 2
+0 1 0 1 1
+1 3 1 3 1
+plane 2 2
+0 1 0 1 2
+1 3 1 3 2
+plan 2 2
+plane 1 2
+0 2 0 3 1
+2 3 3 8 1
+plane 2 2
+0 2 0 3 2
+2 3 3 8 2
+lower-bounds 1
+1 roles
+end

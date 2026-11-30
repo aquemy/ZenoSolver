@@ -11,6 +11,7 @@ public import ZenoFront.SchedMap
 public import ZenoFront.DominationAll
 public import ZenoFront.NSFront
 public import ZenoFront.Aligned
+public import ZenoFront.WorkBound
 
 /-!
 # The checker for certificate format v2 (non-symmetric instances)
@@ -35,7 +36,13 @@ This file verifies:
 * `search` (gaps and fastest point), under schedulable domination: the exhaustive search over
   scheduled configurations of cost below the previous point's (`SearchData.closed_sound`), on the
   representatives, at the gap's level;
-* `fastest closed` for symmetric durations, as in v1.
+* `fastest closed` for symmetric durations, as in v1;
+* `fastest work`, when the certificate lists `T` or `T+AL` (`Cert2.triAssumed`): the first
+  makespan must be the work bound `W = ⌈(2t − p) · min_i (d_i + d̄_i) / p⌉` of Proposition 3.7,
+  recomputed from the hub durations (`workBound`). It rules out faster plans on every network on
+  which the work bound holds (`WorkBounded`, WorkBound.lean): under the hub triangles (T), the
+  assumption that both tokens state on the central table, and under schedulable domination.
+  `T` is the hub triangles without alignment; it gives no bound to the kinds above.
 
 The other v2 kind (`forest`) is parsed but given no bound, so a certificate that uses it is
 rejected.
@@ -63,14 +70,24 @@ bounds when it lists one of two assumptions (`Cert2.schedAssumed`):
   decides.
 * `ZenoFront.Cert2.relaxedWith_le`: the relaxed bound is a lower bound on the cost of every
   feasible plan faster than the gap's upper point, for any durations and central flights.
-* `ZenoFront.Cert2.check_sound_of_schedDominated`: if `check` accepts, the listed points are
+* `ZenoFront.Cert2.check_sound_of_workBounded`: if `check` accepts, the listed points are
   exactly the Pareto front of every feasible plan, for **every** table of central flight
   durations under which schedulable domination holds when the certificate lists `A1-NS` or
-  `T+AL`, and for every table when it lists neither.
+  `T+AL`, and the work bound holds when its `fastest` kind is `work`.
+* `ZenoFront.Cert2.check_sound_of_schedDominated`: so for every table under which schedulable
+  domination holds when the certificate lists `A1-NS` or `T+AL`, and which satisfies the hub
+  triangles (T) when it lists `T`; for every table when it lists none of the three.
 * `ZenoFront.Cert2.check_sound_A1NS`: so for every table satisfying (A1-NS), whatever the
   certificate lists.
 * `ZenoFront.Cert2.check_sound`: for a certificate that does not list `T+AL`, for every table
-  satisfying (A1-NS) when the certificate lists it, with or without a city of `d = d̄ = 0`.
+  satisfying (A1-NS) when the certificate lists `A1-NS` and (T) when it lists `T`, with or
+  without a city of `d = d̄ = 0`.
+* `ZenoFront.Cert2.check_sound_work`: for a certificate that lists neither `A1-NS` nor `T+AL`,
+  whose only bound that reads the central table is then `fastest work`: for every table
+  satisfying the hub triangles through `C_I` or through `C_G`.
+* `ZenoFront.Cert2.check_sound_work_hub2`: in particular for every table satisfying (T).
+* `ZenoFront.Cert2.work_of_check`: an accepted certificate with `fastest work` and a first
+  makespan other than `0` lists `T` or `T+AL`, and its first makespan is `W`.
 * `ZenoFront.Cert2.aligned_of_check`, `ZenoFront.Cert2.check_eq_false_of_crossed`: an accepted
   certificate that lists `T+AL` has aligned durations; one with a crossed pair of cities is
   rejected.
@@ -83,8 +100,8 @@ namespace ZenoFront
 open Finset
 
 /-- The bound kinds of format v2: for the fastest point (`closed`, `relaxed`, `roles`,
-`balanced`, `search`) and for the gaps (`relaxed`, `forest`, `roles`, `lagrangian` with one
-multiplier per city, `balanced`, `search`). -/
+`balanced`, `search`, `work`) and for the gaps (`relaxed`, `forest`, `roles`, `lagrangian` with
+one multiplier per city, `balanced`, `search`). -/
 inductive Kind2 where
   | closed
   | relaxed
@@ -93,6 +110,7 @@ inductive Kind2 where
   | lagrangian (mu : List ℤ)
   | balanced
   | search
+  | work
   deriving DecidableEq, Repr
 
 /-- The name of a kind, as in the file. -/
@@ -104,6 +122,7 @@ def Kind2.name : Kind2 → String
   | .lagrangian _ => "lagrangian"
   | .balanced => "balanced"
   | .search => "search"
+  | .work => "work"
 
 /-- A parsed certificate of format v2. -/
 structure Cert2 where
@@ -150,6 +169,11 @@ scheduled configuration (`SchedDominated`): `A1-NS` (Theorem 5.3) or `T+AL` (The
 hub triangles (T), for aligned durations). The `roles`, `lagrangian`, `balanced` and `search`
 bounds are given only then. -/
 def schedAssumed : Bool := C.assumptions.contains "A1-NS" || C.assumptions.contains "T+AL"
+
+/-- Whether the certificate lists an assumption that states the hub triangles (T) on the central
+table: `T`, or `T+AL` ((T), for aligned durations). The `work` bound on the fastest point is
+given only then. `T` alone asks nothing of the durations, so the checker has nothing to test. -/
+def triAssumed : Bool := C.assumptions.contains "T" || C.assumptions.contains "T+AL"
 
 /-- The header: `1 ≤ n`, `1 ≤ p ≤ t`, assumption `S` listed only for symmetric durations, and
 assumption `T+AL` listed only for aligned durations. -/
@@ -271,7 +295,8 @@ def boundWith (scale Tmax : ℕ) (table : Array (Array (WithTop ℕ))) (rolesB :
 
 /-- Obligation 2: nothing is faster than the first point. `closed` is v1's closed form
 (symmetric durations only); `relaxed` requires the relaxed bound at the first point's level to be
-infinite. -/
+infinite; `work` requires the first makespan to be the work bound `W` of Proposition 3.7
+(`workBound`, computed from the hub durations), and `T` or `T+AL` to be listed. -/
 def fastestOK (bound : Kind2 → ℕ → WithTop ℕ) : Bool :=
   match C.front.head? with
   | none => false
@@ -283,6 +308,7 @@ def fastestOK (bound : Kind2 → ℕ → WithTop ℕ) : Bool :=
     | .roles => decide (bound .roles x.2 = ⊤)
     | .balanced => decide (bound .balanced x.2 = ⊤)
     | .search => decide (bound .search x.2 = ⊤)
+    | .work => C.triAssumed && decide (x.2 = workBound C.d C.dbar C.t C.p)
     | _ => false
 
 /-- Obligations 2 and 3, with the scale, the top level and the one-plane table computed once. -/
@@ -539,17 +565,35 @@ theorem check_eq_false_of_crossed (hAL : C.assumptions.contains "T+AL" = true) {
   simp only [aligned, decide_eq_true_eq] at hal
   rcases hal x y with h' | h' <;> omega
 
-/-- **Soundness of the v2 checker under schedulable domination.** If `check` accepts a
-certificate, its points are exactly the Pareto front of every feasible plan, for every table
-`dc` of central flight durations under which every feasible plan is dominated by a scheduled
-configuration (`SchedDominated`) if the certificate lists `A1-NS` or `T+AL`, and for **every**
-table otherwise. The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced`
-and `search` bounds schedulable domination, and `fastest closed` (S), which the checker tests.
-Theorem 5.3 gives schedulable domination under (A1-NS) (`check_sound_A1NS`), and Theorem 5.12
-under the hub triangles (T) for the aligned durations of a certificate that lists `T+AL`
-(`check_sound_aligned`, CheckerAligned.lean). -/
-theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
-    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) :
+/-- **The `work` kind.** An accepted certificate whose `fastest` kind is `work` and whose first
+makespan is not `0` lists `T` or `T+AL`, and its first makespan is the work bound `W`. -/
+theorem work_of_check (h : C.check = true) (hw : C.fastest = .work) :
+    ∀ x ∈ C.front.head?, x.2 = 0 ∨
+      (C.triAssumed = true ∧ x.2 = workBound C.d C.dbar C.t C.p) := by
+  intro x hx
+  simp only [check, Bool.and_eq_true] at h
+  obtain ⟨-, hbounds⟩ := h
+  rw [boundsCheck_eq, Bool.and_eq_true] at hbounds
+  obtain ⟨hfast, -⟩ := hbounds
+  rw [Option.mem_def] at hx
+  simp only [fastestOK, hx, hw, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hfast
+  exact hfast
+
+/-- **Soundness of the v2 checker, in terms of what its bounds use of the central table.** If
+`check` accepts a certificate, its points are exactly the Pareto front of every feasible plan,
+for every table `dc` of central flight durations such that
+
+* every feasible plan is dominated by a scheduled configuration (`SchedDominated`), if the
+  certificate lists `A1-NS` or `T+AL`;
+* the work bound holds (`WorkBounded`: every feasible plan has makespan at least `W`), if the
+  `fastest` kind is `work` and the certificate lists `T` or `T+AL`.
+
+The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search`
+bounds schedulable domination, `fastest closed` (S), which the checker tests, and `fastest work`
+the work bound. -/
+theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
+    (hW : C.fastest = .work → C.triAssumed = true → WorkBounded (C.network dc) C.t C.p) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
   simp only [check, Bool.and_eq_true] at h
   obtain ⟨⟨⟨⟨hhead, hmono⟩, hplans⟩, hlast⟩, hbounds⟩ := h
@@ -623,6 +667,11 @@ theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin
         have := hbound .search hP x.2 hlt
         rw [hfast] at this
         exact absurd this (by simp)
+      | work =>
+        rw [hk] at hfast
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hfast
+        rw [hfast.2]
+        exact hW hk hfast.1 hP
       | _ => rw [hk] at hfast; simp at hfast
     · simp only [lastOK] at hlast
       rw [Option.mem_def] at hx
@@ -635,11 +684,36 @@ theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin
     · exact absurd (Prod.le_def.mp hle).1 (not_le.mpr hab.2)
     · exact absurd (Prod.le_def.mp hle).2 (not_le.mpr hab.1)
 
+/-- **Soundness of the v2 checker under schedulable domination.** If `check` accepts a
+certificate, its points are exactly the Pareto front of every feasible plan, for every table
+`dc` of central flight durations under which every feasible plan is dominated by a scheduled
+configuration (`SchedDominated`) if the certificate lists `A1-NS` or `T+AL`, and which satisfies
+the hub triangles (T) if the certificate lists `T`; so for **every** table if it lists none of
+the three. The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and
+`search` bounds schedulable domination, and `fastest closed` (S), which the checker tests.
+`fastest work` needs the work bound of Proposition 3.7, which holds under (T), and under
+schedulable domination (`SchedDominated.workBounded`): so a certificate that lists `T+AL` and
+not `T` needs no hypothesis for it. Theorem 5.3 gives schedulable domination under (A1-NS)
+(`check_sound_A1NS`), and Theorem 5.12 under the hub triangles (T) for the aligned durations of
+a certificate that lists `T+AL` (`check_sound_aligned`, CheckerAligned.lean). -/
+theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
+    (hT : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
+  refine C.check_sound_of_workBounded h dc hD fun _ htri => ?_
+  by_cases hlist : C.assumptions.contains "T" = true
+  · exact (hT hlist).workBounded
+  · have hAL : C.assumptions.contains "T+AL" = true := by
+      rw [triAssumed, Bool.or_eq_true] at htri
+      exact htri.resolve_left hlist
+    exact (hD (by rw [schedAssumed, hAL, Bool.or_true])).workBounded
+
 /-- **Soundness under (A1-NS)**, whatever the certificate lists: Theorem 5.3 gives schedulable
-domination. -/
+domination, under which the work bound holds as well. -/
 theorem check_sound_A1NS (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hA : (C.network dc).A1NS) : IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
-  C.check_sound_of_schedDominated h dc fun _ => schedDominated_of_A1NS hA (C.le_of_check h)
+  C.check_sound_of_workBounded h dc (fun _ => schedDominated_of_A1NS hA (C.le_of_check h))
+    fun _ _ => (schedDominated_of_A1NS hA (C.le_of_check h)).workBounded
 
 /-- A certificate that does not list `T+AL` gets the bounds on scheduled configurations only if
 it lists `A1-NS`. -/
@@ -650,30 +724,60 @@ theorem contains_of_schedAssumed (hno : C.assumptions.contains "T+AL" = false)
 
 /-- **Soundness of the v2 checker, for a certificate that does not list `T+AL`.** If `check`
 accepts such a certificate, its points are exactly the Pareto front of every feasible plan, for
-every table `dc` of central flight durations that satisfies (A1-NS) if the certificate lists it,
-and for **every** table otherwise. The `relaxed` bounds need no assumption, the `roles`,
-`lagrangian`, `balanced` and `search` bounds (A1-NS), and `fastest closed` (S), which the checker
-tests. For a certificate that lists `T+AL`: `check_sound_aligned` (CheckerAligned.lean). -/
+every table `dc` of central flight durations that satisfies (A1-NS) if the certificate lists
+`A1-NS` and the hub triangles (T) if it lists `T`; so for **every** table if it lists neither.
+The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search`
+bounds (A1-NS), `fastest closed` (S), which the checker tests, and `fastest work` (T) (or
+(A1-NS), `check_sound_A1NS`). For a certificate that lists `T+AL`: `check_sound_aligned`
+(CheckerAligned.lean). -/
 theorem check_sound (h : C.check = true) (hno : C.assumptions.contains "T+AL" = false)
     (dc : Fin C.n → Fin C.n → ℕ)
-    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS) :
+    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS)
+    (hT : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
-  C.check_sound_of_schedDominated h dc fun hs =>
-    schedDominated_of_A1NS (hA (C.contains_of_schedAssumed hno hs)) (C.le_of_check h)
+  C.check_sound_of_schedDominated h dc (fun hs =>
+    schedDominated_of_A1NS (hA (C.contains_of_schedAssumed hno hs)) (C.le_of_check h)) hT
 
-/-- **Soundness without assumption**, when the certificate lists neither (A1-NS) nor `T+AL`. -/
+/-- **Soundness without assumption**, when the certificate lists none of `A1-NS`, `T+AL` and
+`T`. -/
 theorem check_sound_of_not_A1NS (h : C.check = true)
     (hno : C.assumptions.contains "A1-NS" = false)
-    (hnoT : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ) :
+    (hnoT : C.assumptions.contains "T+AL" = false)
+    (hnoW : C.assumptions.contains "T" = false) (dc : Fin C.n → Fin C.n → ℕ) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
-  C.check_sound h hnoT dc fun h' => absurd (hno ▸ h') (by decide)
+  C.check_sound h hnoT dc (fun h' => absurd (hno ▸ h') (by decide))
+    fun h' => absurd (hnoW ▸ h') (by decide)
 
 /-- **Soundness, minimal-elements form**, for a certificate that does not list `T+AL`. -/
 theorem check_sound_minimal (h : C.check = true) (hno : C.assumptions.contains "T+AL" = false)
     (dc : Fin C.n → Fin C.n → ℕ)
-    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS) (x : ℕ × ℕ) :
+    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS)
+    (hT : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) (x : ℕ × ℕ) :
     x ∈ C.front ↔ Minimal (· ∈ achievable (C.network dc) C.c C.t C.p) x :=
-  (C.check_sound h hno dc hA).mem_iff_minimal x
+  (C.check_sound h hno dc hA hT).mem_iff_minimal x
+
+/-- **Soundness of the v2 checker for the certificates that rest on the work bound alone.** If
+`check` accepts a certificate that lists neither `A1-NS` nor `T+AL`, its points are exactly the
+Pareto front of every feasible plan, for every table `dc` of central flight durations that
+satisfies the hub triangles through `C_I` or through `C_G`; in particular for every table that
+satisfies (T), the assumption `T` states. Without `A1-NS` or `T+AL` the kinds `roles`,
+`lagrangian`, `balanced` and `search` give the bound `0`, so the only bound that uses the central
+table is `fastest work`, through the work bound of Proposition 3.7. -/
+theorem check_sound_work (h : C.check = true) (hA : C.assumptions.contains "A1-NS" = false)
+    (hAL : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ)
+    (hT : (C.network dc).ATriHub ∨ (C.network dc).ATriHubGoal) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
+  C.check_sound_of_workBounded h dc
+    (fun hs => absurd hs (by rw [schedAssumed, hA, hAL]; decide))
+    fun _ _ => workBounded_of_hub hT
+
+/-- **Theorem 8.9(b) under (T)**, the assumption `T` states: (T) contains the hub triangles
+through `C_I`. -/
+theorem check_sound_work_hub2 (h : C.check = true) (hA : C.assumptions.contains "A1-NS" = false)
+    (hAL : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ)
+    (hT : (C.network dc).ATriHub2) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
+  C.check_sound_work h hA hAL dc (.inl hT.1)
 
 end Cert2
 
