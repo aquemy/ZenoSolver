@@ -1,13 +1,13 @@
 {
   "claim": "exp-e11-aligned-conjecture",
-  "criterion": "on aligned instances within the triangle inequality, the least cost at every makespan is the same with and without central flights (0 counterexamples); both fixed crossed controls and at least one random crossed instance are flagged; a search on tiny instances, not a proof",
+  "criterion": "on aligned instances within the triangle inequality, the least cost at every makespan is the same with and without central flights (0 counterexamples); both fixed crossed controls and at least one random crossed instance are flagged; HiGHS and CP-SAT agree on every instance; a search on tiny instances, not a proof",
   "experiment": "E11_aligned_conjecture",
-  "explanation": "20,000 aligned instances compared at 84,955 levels, 18,724 of them outside the proved cases (not symmetric, some central flight shorter than a hub detour): 0 counterexamples. On the crossed control, central flights change 403 of 2000 fronts, and 2 of 2 fixed controls are flagged, so the test can see a difference. Evidence on tiny instances, not a proof.",
+  "explanation": "20,000 aligned instances compared at 84,955 levels, 18,724 of them outside the proved cases (not symmetric, some central flight shorter than a hub detour): 0 counterexamples. On the crossed control, central flights change 403 of 2000 fronts, and 2 of 2 fixed controls are flagged, so the test can see a difference. HiGHS and CP-SAT disagree on 0 instances; 46 instance solves needed the second pass, and 0 instances stay unresolved. A check on tiny instances of a statement that Lean proves (Theorem 5.12), and a measurement on crossed instances.",
   "figures": [
     "E11_aligned_conjecture/aligned_conjecture.png",
     "E11_aligned_conjecture/aligned_conjecture.svg"
   ],
-  "hypothesis": "Aligned conjecture: in a non-symmetric clique instance within the triangle inequality, if no pair of cities is ranked in opposite order by the two hubs, central flights do not change the front.",
+  "hypothesis": "Theorem 5.12 (the aligned conjecture until 29 November 2026, now machine-checked): in a non-symmetric clique instance within the triangle inequality, if no pair of cities is ranked in opposite order by the two hubs, central flights do not change the front.",
   "metrics": {
     "aligned_compared": 20000,
     "aligned_counterexamples": 0,
@@ -44,6 +44,193 @@
         ]
       }
     },
+    "by_family_and_size": {
+      "aligned n=2 t=3 p=2": [
+        1394,
+        0,
+        0
+      ],
+      "aligned n=2 t=4 p=2": [
+        1431,
+        0,
+        0
+      ],
+      "aligned n=2 t=4 p=3": [
+        1434,
+        0,
+        0
+      ],
+      "aligned n=2 t=5 p=2": [
+        1409,
+        0,
+        0
+      ],
+      "aligned n=2 t=5 p=3": [
+        1470,
+        0,
+        0
+      ],
+      "aligned n=2 t=6 p=3": [
+        1407,
+        0,
+        0
+      ],
+      "aligned n=3 t=3 p=2": [
+        1303,
+        0,
+        0
+      ],
+      "aligned n=3 t=4 p=2": [
+        1313,
+        0,
+        0
+      ],
+      "aligned n=3 t=4 p=3": [
+        1294,
+        0,
+        0
+      ],
+      "aligned n=3 t=5 p=2": [
+        1287,
+        0,
+        0
+      ],
+      "aligned n=3 t=5 p=3": [
+        1347,
+        0,
+        0
+      ],
+      "aligned n=3 t=6 p=3": [
+        1293,
+        0,
+        0
+      ],
+      "aligned n=4 t=3 p=2": [
+        576,
+        0,
+        0
+      ],
+      "aligned n=4 t=4 p=2": [
+        604,
+        0,
+        0
+      ],
+      "aligned n=4 t=4 p=3": [
+        578,
+        0,
+        0
+      ],
+      "aligned n=4 t=5 p=2": [
+        636,
+        0,
+        0
+      ],
+      "aligned n=4 t=5 p=3": [
+        636,
+        0,
+        0
+      ],
+      "aligned n=4 t=6 p=3": [
+        588,
+        0,
+        0
+      ],
+      "crossed n=2 t=3 p=2": [
+        101,
+        25,
+        0
+      ],
+      "crossed n=2 t=4 p=2": [
+        121,
+        0,
+        0
+      ],
+      "crossed n=2 t=4 p=3": [
+        66,
+        67,
+        0
+      ],
+      "crossed n=2 t=5 p=2": [
+        125,
+        5,
+        0
+      ],
+      "crossed n=2 t=5 p=3": [
+        132,
+        10,
+        0
+      ],
+      "crossed n=2 t=6 p=3": [
+        107,
+        0,
+        0
+      ],
+      "crossed n=3 t=3 p=2": [
+        98,
+        48,
+        0
+      ],
+      "crossed n=3 t=4 p=2": [
+        148,
+        0,
+        0
+      ],
+      "crossed n=3 t=4 p=3": [
+        28,
+        117,
+        0
+      ],
+      "crossed n=3 t=5 p=2": [
+        119,
+        10,
+        0
+      ],
+      "crossed n=3 t=5 p=3": [
+        105,
+        21,
+        0
+      ],
+      "crossed n=3 t=6 p=3": [
+        151,
+        0,
+        0
+      ],
+      "crossed n=4 t=3 p=2": [
+        36,
+        25,
+        0
+      ],
+      "crossed n=4 t=4 p=2": [
+        70,
+        0,
+        0
+      ],
+      "crossed n=4 t=4 p=3": [
+        16,
+        58,
+        0
+      ],
+      "crossed n=4 t=5 p=2": [
+        55,
+        8,
+        0
+      ],
+      "crossed n=4 t=5 p=3": [
+        50,
+        9,
+        0
+      ],
+      "crossed n=4 t=6 p=3": [
+        69,
+        0,
+        0
+      ]
+    },
+    "by_family_and_size_columns": [
+      "equal",
+      "changed",
+      "unresolved or disagreeing"
+    ],
     "control_list": [
       {
         "D": [
@@ -1170,8 +1357,17 @@
       }
     ],
     "crossed_unresolved": 0,
-    "flow_models_solved": 439256,
-    "unresolved_examples": []
+    "disagreement_examples": [],
+    "first_pass_unresolved_kinds": {
+      "RuntimeError: CP-SAT did not finish": 46
+    },
+    "flow_models_solved": 878512,
+    "instances_file": "E11_aligned_conjecture/instances.csv",
+    "instances_sha256": "f507de4926ca42ff0e9e20e71f698ae45ec5d77fca8af8f0608b9bc32400830e",
+    "retried_with_long_limit": 46,
+    "solver_disagreements": 0,
+    "unresolved_examples": [],
+    "unresolved_kinds": {}
   },
   "passed": true,
   "refutes": [],
@@ -1179,7 +1375,8 @@
   "sizes": {
     "aligned": "20,000 random non-symmetric instances with d and dbar sorted alike, n in 2..4, p in 2..3, t in p+1..min(p+3, 6), d and dbar in [1,12], c in [0,9]; central flights the shortest the triangle inequality allows (half) or uniform up to the shorter hub detour, closed under shortest paths",
     "crossed": "2,000 instances drawn the same way with dbar sorted in the opposite order and the shortest central flights",
-    "reference": "flow model of flowplan.py (HiGHS), time limit 120 s per model"
+    "limits": "first pass 120 s per model on one thread, 14 processes; an instance left unresolved is solved again with 1800 s per model (CP-SAT on 8 threads), 2 processes",
+    "reference": "flow model of flowplan.py, solved independently by HiGHS (infeasibility confirmed without presolve) and by CP-SAT on one thread, time limit 120 s per model; an instance counts only if the two agree on every value"
   },
   "tests": [
     "conj-aligned"

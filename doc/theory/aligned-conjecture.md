@@ -581,8 +581,10 @@ and without central flights on 20,000 aligned instances and finds no difference.
 of HiGHS, and the review (§11) found that `flowplan.min_cost` can report "infeasible" for a feasible
 model (HiGHS 1.16.0 with presolve; for instance $d = (2, 3, 6)$, $\bar d = (1, 5, 6)$, $c = (6, 6, 0)$, no
 central flights, $t = 2$, $p = 1$, $M = 9$, where presolve `off` returns a plan of cost 18 that
-`flowplan.simulate` accepts). This cannot affect the runs above, where an "infeasible" only skips a draw,
-but it weakens E11 until `min_cost` cross-checks infeasibility; it is not fixed here.
+`flowplan.simulate` accepts). This cannot affect the runs above, where an "infeasible" only skips a draw.
+It did weaken E11 as first run. Since then `min_cost` answers "no plan" only when presolve on and off agree,
+and E11 solves every instance a second time with CP-SAT and counts it only if the two solvers agree: the
+re-run finds the same result, no counterexample on 20,000 aligned instances and no disagreement.
 
 ## 10. Lean plan
 
@@ -753,5 +755,5 @@ comparison of the exact fronts with and without central flights, with infeasibil
   table satisfies (T) and violates (A1-NS), its certificate lists `T+AL`, and the Lean checker and
   `zeno check` test the alignment and assume (T) (Theorem 8.8 of the note, `Cert2.check_sound_aligned`).
   Experiment E12 compares the fronts certified this way with the fronts of all plans.
-* **E11's oracle.** `flowplan.min_cost` should accept "infeasible" only when presolve on and off agree,
-  and E11 should be re-run with it.
+* **E11's oracle.** Done: `flowplan.min_cost` accepts "infeasible" only when presolve on and off agree, and
+  E11 was re-run with HiGHS and CP-SAT side by side (no counterexample, no disagreement, none unresolved).
