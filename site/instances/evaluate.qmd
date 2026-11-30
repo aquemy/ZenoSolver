@@ -19,12 +19,12 @@ planner, score its runs with `bench/tools/score_front.py`.
 
 `zeno pddl` writes an instance as a PDDL 2.1 problem for the domain `pddl/multi-zeno-travel.pddl`,
 and for a symmetric instance it lists the exact front in the problem's trailing comments
-([PDDL](pddl.qmd)). Every instance of the golden and benchmark [suites](suites.qmd) is symmetric.
+([PDDL](pddl.qmd)).
 
-A sensible order for planners is the 27 golden instances first: they are tiny ($t \le 5$), and
-their fronts are also confirmed by a brute-force oracle. Then `paper-table1`: $n = t$ and $p = 2$,
-the sizes of the original papers' Table 1. The other suites are sized for exact solvers, and go up
-to $n = 200$ cities and $t = 60$ passengers.
+Start with the 27 golden instances, as a smoke test: they are tiny ($t \le 5$), all symmetric, and
+their fronts are also confirmed by a brute-force oracle. The other instance files in the repository
+are the solver's [test and timing suites](suites.qmd), built to test and time exact solvers; they
+are not a designed benchmark. `zeno pddl` writes any instance the same way, from its options.
 
 ```bash
 # From the repository root, after building zeno (Solver > Install).
@@ -33,23 +33,29 @@ grep -v '^#' tests/golden/instances.txt | while IFS='|' read -r name args; do
   [ -n "$name" ] || continue
   build/release/zeno pddl ${args//@DATA@/tests/golden/data} -O "problems/golden-$name.pddl"
 done
-grep -v '^#' bench/instances/paper-table1.txt | while IFS='|' read -r name args; do
-  [ -n "$name" ] || continue
-  build/release/zeno pddl ${args//@DATA@/bench/instances/data} -O "problems/$name.pddl"
-done
 ```
 
-That writes the 35 problems in well under a second. The loops are bash; under zsh, run them with
+That writes the 27 problems in well under a second. The loop is bash; under zsh, run it with
 `bash`.
 
 ## 2. Run the planner {#run}
 
-The domain is PDDL 2.1 level 3, with durative actions and numeric fluents. Its metric minimises
-`total-time` and `total-cost` together. Keep the output of each run apart: a directory per run
-holding its plans in the IPC format (`0.001: (fly plane1 city0 city1) [2.000]`), or a file of
-`cost makespan` lines.
+The domain is PDDL 2.1 level 3, with durative actions and numeric fluents. The problem's metric,
+`(:metric (and (minimize (total-time)) (minimize (total-cost))))`, names both objectives, but
+PDDL 2.1 allows a single metric expression, so a single-objective planner needs it replaced:
 
-Validate the plans with [VAL](https://github.com/KCL-Planning/VAL). The scorer reads the cost and
+- by a weighted sum, `(:metric minimize (+ (* 2 (total-time)) (total-cost)))`, one planner call
+  per weight. Even an optimal planner then reaches only the front points on its convex hull;
+- or by a bound on one objective, adding `(<= (total-cost) 20)` to the goal and minimizing
+  `(total-time)`, one planner call per bound. This can reach every point of the front, if the
+  planner supports numeric goals.
+
+Keep the output of each run apart: a directory per run holding its plans in the IPC format
+(`0.001: (fly plane1 city0 city1) [2.000]`), or a file of `cost makespan` lines. The plans of all
+the weights or bounds of one run go in the same directory, which the scorer reads as one front.
+
+Validate the plans with [VAL](https://github.com/KCL-Planning/VAL), with `-t` set to the separation
+the planner leaves between dependent actions ([below](#makespan)). The scorer reads the cost and
 the makespan of a plan; it does not check that the plan is valid.
 
 ## 3. Score the runs {#score}
@@ -67,7 +73,8 @@ output of `zeno front`. Each further argument is one run, scored on its own:
 - a directory, whose files are pooled into one run.
 
 On the homepage example (3 central cities, 3 passengers, 2 planes; front (4, 20), (14, 16),
-(20, 14), (24, 12), (30, 10), (36, 8)), three runs score as follows:
+(20, 14), (24, 12), (30, 10), (36, 8)), three runs written by hand to illustrate the indicators,
+not produced by a planner, score as follows:
 
 ```text
 $ bench/tools/score_front.py example.pddl runs/a runs/b.txt runs/c.txt --floor-makespan
@@ -160,7 +167,10 @@ Durations are integers, and boarding and debarking take no time in the model, so
 is an integer. PDDL 2.1 planners separate dependent actions by a small $\varepsilon$, so a plan with
 $k$ actions on its critical path reports $M + k\varepsilon$. `--floor-makespan` rounds makespans
 down, which recovers $M$ while $k\varepsilon < 1$. Without it, such a plan never reaches a point of
-the front exactly. The [PDDL page](pddl.qmd#semantics) gives the semantics in more detail.
+the front exactly. The separation depends on the planner and its settings, so check $k\varepsilon < 1$
+on the longest plans before flooring: with $\varepsilon = 0.01$, a critical path of 100 actions
+already adds 1 to the makespan. The [PDDL page](pddl.qmd#semantics) gives the semantics in more
+detail.
 
 ## What the fronts guarantee {#guarantee}
 
