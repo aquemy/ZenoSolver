@@ -118,13 +118,13 @@ gives those runs and the commands to repeat them.
 
 Each set is timed when its baseline is recorded. The Lean checker became faster after 24 November
 (#118, #120 and #123, on the balanced bound), so the rows recorded that day overstate its time on
-certificates with balanced gaps.
+certificates with balanced gaps. The last two rows time one large non-symmetric certificate,
+written by `zeno -n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100 --certificate`, on a machine shared with
+other jobs; those timings have not been repeated on an idle machine.
 
 The `rejected/` certificates of the test set are corrupted on purpose, so their rejection is the
-expected verdict. The one rejected random version 2 certificate is the
-{{< node "Proposition 5.7" >}} instance (`v2-random/prop65`); `bench/README.md`
-notes that it needs the `search` kind. The certificate `zeno` writes today for that instance closes
-two gaps with `search`, and `zeno-check` accepts it ([Lean tools](solver/lean.qmd#zeno-check)).
+expected verdict. Outside the test set, a rejection means the checker could not verify a bound that
+`zeno` used when the baseline was recorded; the notes under the table name any such certificate.
 
 ## Component benchmarks and CI {#ci}
 

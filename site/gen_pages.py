@@ -56,6 +56,20 @@ def suite_args() -> dict[str, str]:
     return out
 
 
+def certificate_summary(rel: str) -> str:
+    """'99 points; gaps: 89 balanced, 7 lagrangian, 2 roles', read from a version 2 certificate."""
+    lines = (ROOT / rel).read_text().splitlines()
+    points = next(int(line.split()[1]) for line in lines if line.startswith("front "))
+    start = next(i for i, line in enumerate(lines) if line.startswith("lower-bounds"))
+    kinds: dict[str, int] = {}
+    for line in lines[start + 1:]:
+        if line.strip() == "end":
+            break
+        kinds[line.split()[1]] = kinds.get(line.split()[1], 0) + 1
+    gaps = ", ".join(f"{k_n} {k}" for k, k_n in sorted(kinds.items(), key=lambda kv: -kv[1]))
+    return f"{points} points; gaps: {gaps}"
+
+
 def results() -> None:
     _, zeno = load("zeno", "zeno")
     zctx = load("zeno", "zeno")[0]
@@ -132,6 +146,10 @@ def results() -> None:
         # A slowest certificate whose instance is also in a more recent test set: show its time there.
         tag = slow["name"].rsplit("/", 1)[-1]
         same = [x for x in tests if x["name"].endswith(("/" + tag, "-" + tag))]
+        rejected = [x["name"] for x in b if x.get("verdict") != "accepted"]
+        if name != sets[0][0] and rejected:
+            listed = ", ".join(f"`{r}`" for r in rejected)
+            notes.append(f"Rejected in the set of {what} (recorded {ctx['date'][:10]}): {listed}.")
         if name != sets[0][0] and same and tctx["date"] > ctx["date"]:
             notes.append(f"The instance of `{slow['name']}` is also the test certificate `{same[0]['name']}`: "
                          f"recorded on {tctx['date'][:10]}, the checker takes {seconds(same[0]['real_time'])} on it.")
@@ -140,7 +158,17 @@ def results() -> None:
     out.append(f"| C++ `zeno check`, test certificates | {len(cpp)} | {verdicts(cpp)} | "
                f"{seconds(statistics.median(x['real_time'] for x in cpp))} | "
                f"{seconds(slow['real_time'])} (`{slow['name']}`) | {cctx['date'][:10]} |")
-    out += [""] + notes if notes else []
+    # One large certificate, timed by both checkers (bench/certificates).
+    for solver, name, label in [("lean", "zeno-check-balanced", "Lean `zeno-check`"),
+                                ("zeno", "zeno-check-cpp-balanced", "C++ `zeno check`")]:
+        ctx, b = load(solver, name)
+        for x in b:
+            cert = f"bench/{x['name']}.cert"
+            out.append(f"| {label}, `{cert}` ({certificate_summary(cert)}) | 1 | {verdicts([x])} | "
+                       f"{seconds(x['real_time'])} | {seconds(x['real_time'])}, median of {x['repetitions']} runs | "
+                       f"{ctx['date'][:10]} |")
+    for note in notes:
+        out += ["", note]
     (SITE / "_results-checker.md").write_text("\n".join(out) + "\n")
 
     # time against the level range: -n 10 -t 8 -p 3 -C 2 -D 2 -r R (bm-core)
