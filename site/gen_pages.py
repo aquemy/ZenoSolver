@@ -5,7 +5,7 @@
 
 * `site/_results-*.md`: the figures of the results page, computed from the committed baselines
   (`bench/baselines/*/apple-m4-max/*.json`) and, for the aligned experiments, from
-  `experiments/results/E11_*/summary.json` and `E12_*/summary.json`, never typed by hand;
+  `experiments/results/E1[123]_*/summary.json`, never typed by hand;
 * `site/solver/_zeno-help.md`: the output of `zeno --help`, when a built `zeno` is found (the
   committed copy is kept otherwise);
 * `site/solver/_certificate-format.md`: `doc/certificate-format.md` without its title;
@@ -284,6 +284,33 @@ def aligned_experiments() -> None:
     (SITE / "_results-aligned.md").write_text("\n".join(rows) + "\n")
 
 
+def work_bound_experiment() -> None:
+    """E13, the work bound, from its summary.json (never typed by hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E13_work_bound" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E13_work_bound did not pass its criterion; the results page says it did")
+    m = s["metrics"]
+    crossed, before_after = m["by_family"]["crossed"], m["crossed_bracket"]
+    exact = crossed["front_exact_now_not_before"]
+    lo, hi = exact["wilson95"]
+    certs = m["work_certificates"]
+    rows = ["| Question | Instances | Result |", "|---|--:|---|",
+            f"| Does W ever exceed the fastest makespan of all plans? | {m['resolved']:,} | "
+            f"{m['violations']:,} times |",
+            f"| Crossed instances whose fastest point `zeno` certifies | {before_after['instances']:,} | "
+            f"{before_after['before']['closed']:,} without W, {before_after['after']['closed']:,} with it |",
+            f"| Crossed instances whose front becomes exact only with W | {exact['of']:,} | "
+            f"{exact['count']:,} ({percent(exact['share'])}, 95% interval {percent(lo)} to {percent(hi)}) |",
+            f"| Aligned instances whose fastest point `zeno` certifies | "
+            f"{m['by_family']['aligned']['instances']:,} | "
+            f"{m['by_family']['aligned']['certified_before']['count']:,} without W |",
+            f"| Certificates with a `work` bound | {certs['written']:,} written | "
+            f"{certs['accepted_by_both_checkers']:,} accepted by both checkers |",
+            "",
+            f"{m['unresolved']:,} of the {m['instances_drawn']:,} instances are left unresolved."]
+    (SITE / "_results-work.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -323,6 +350,7 @@ def main() -> None:
     (SITE / "instances").mkdir(exist_ok=True)
     results()
     aligned_experiments()
+    work_bound_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()
