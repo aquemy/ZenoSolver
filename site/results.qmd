@@ -3,8 +3,9 @@ title: "Results"
 subtitle: "Correctness checks and timings, computed from the committed baselines"
 ---
 
-Every number on this page is computed from the JSON baselines committed under `bench/baselines/`
-when the site is built (`site/gen_pages.py`). None is typed by hand.
+Every number on this page is computed when the site is built (`site/gen_pages.py`), from the JSON
+baselines committed under `bench/baselines/` and the experiment summaries under
+`experiments/results/`. None is typed by hand.
 
 {{< include _results-meta.md >}}
 
@@ -23,7 +24,24 @@ when the site is built (`site/gen_pages.py`). None is typed by hand.
 - **Certificates.** CI writes certificates for the golden and random instances with `zeno` and has
   both checkers verify them. The Lean checker accepts the certificates of all 66 suite instances.
 
-## The benchmark suites
+## Aligned instances {#aligned}
+
+On an aligned instance whose central flights satisfy the hub triangles (T), central flights do not
+change the front ({{< node "Theorem 5.12" >}}, [what is proved](problem.qmd#proved)). Two
+experiments compare `zeno` and the theorem with an independent flow model of all plans, central
+flights included, solved by HiGHS and CP-SAT, on tiny random non-symmetric instances ($n \le 4$,
+$t \le 6$). Their numbers come from `experiments/results/E11_aligned_conjecture/summary.json` and
+`E12_aligned_fronts/summary.json`:
+
+{{< include _results-aligned.md >}}
+
+On aligned instances, E11 checks the flow model against a theorem that Lean proves; it is not
+evidence for a conjecture. The crossed control is a measurement, and it shows that the test can see
+a difference: on these tiny instances, central flights change about one front in five. It is not a
+rate for larger instances. E12 checks the front `zeno` certifies under `T+AL` against the front of
+all plans, central flights included.
+
+## The test and timing suites
 
 The 66 instances of [`bench/instances`](instances/suites.qmd#bench), with a timeout per instance:
 
