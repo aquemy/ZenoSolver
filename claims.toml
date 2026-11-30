@@ -1171,3 +1171,13 @@ code      = "experiments/E13_work_bound/run.py"
 results   = "experiments/results/E13_work_bound"
 paper     = "Proposition 3.7 and Theorem 8.9, doc/theory/exact-front.md §3 and §8; Example 5.10"
 created   = "2026-11-30"
+
+[claims.exp-e14-price-bound]
+kind      = "experiment"
+statement = "E14 (the price bound in the solver against all plans): on 300 random non-symmetric instances whose central tables satisfy (T), 150 aligned and 150 with a crossed pair (n in 2..4, p ≤ 3, t ≤ 5, durations ≤ 9, half of the tables the least that (T) allows), no price bound that zeno reports, and none that its search (zeno::searchPrices) finds with the least cost plus one as target, exceeds the least cost of a plan within the level computed by the flow model of flowplan.py with CP-SAT, central flights included; no fastest point is certified by prices and no infeasibility proof is found where a plan exists (0 violations over 211 gap levels and 42 fastest levels; no model unresolved). On the aligned instances the other bounds already certified everything. On the crossed instances, with the switch price-bound off then on, the certified gaps rise from 19 to 184 of 230 (165 of the 211 uncertified before, 78.2%, 95% Wilson [72.2%, 83.2%]), the certified fastest points from 108 to 141 of 150 (33 of 42, [64.1%, 88.3%]), and the exact fronts from 67 to 122 (55 more, 36.7%, [29.4%, 44.6%]); their 55 certificates use `price`, list T, and are accepted by both checkers. Of the 46 gaps still open, 6 are open because zeno's plans are worse than the truth and 40 because the bound falls short (5 of them reached with 5000 iterations instead of 1000); of the 9 fastest points still open, 7 and 2. zeno's median wall time is 2.0 ms with and without (total 0.629 s and 0.651 s); the price phase takes 0.035 s in all, at most 1.9 ms on one instance. On Example 5.10 the fastest point stays uncertified (a plan of makespan 8 and cost 15 exists), and the search reaches 15 at level 9 but not 16. On Proposition 5.7 with a central flight of 16 the front is exact without the price search; the price bound reaches the least cost at 3 of its 8 gap levels, not at the gap opened by harmful waiting (level 73, least cost 18). Evidence on tiny instances; Proposition 3.8 and Theorem 8.10 are proved in Lean."
+status    = "sci.supported"
+tests     = ["prop-price-bound", "thm-checker-v2-price"]
+code      = "experiments/E14_price_bound/run.py"
+results   = "experiments/results/E14_price_bound"
+paper     = "Proposition 3.8 and Theorem 8.10, doc/theory/exact-front.md §3 and §8; Example 5.10; Proposition 5.7"
+created   = "2026-11-30"
