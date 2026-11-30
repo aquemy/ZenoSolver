@@ -3,7 +3,7 @@
     python3 -m unittest discover -s tests/score
 
 The fixtures are the homepage example (n = 3, t = 3, p = 2, site/problem/example.dat):
-example.pddl is `zeno pddl -n 3 -t 3 -p 2 -d site/problem/example.dat`, plan-20-14.ipc the plan
+example.pddl is `zeno pddl -n 3 -t 3 -p 2 -d site/problem/example.dat`, plan-20-14.ipc a plan
 of cost 20 and makespan 14 that `zeno --plans` prints, written as a PDDL 2.1 planner would, with
 epsilon separations, and incomplete.ipc a plan that delivers nobody. With ZENO set to a zeno
 binary (CTest sets it), zeno's own front is also scored end to end.
@@ -144,6 +144,50 @@ class Score(unittest.TestCase):
 
 
 class Plans(unittest.TestCase):
+    def test_the_sample_plan_is_valid(self):
+        # The page shows this plan, so it must be valid. A small stand-in for VAL: replay it against
+        # the domain (board and debark instantaneous, fly durative) and reject two events at the
+        # same time stamp that touch the same plane or person, or two landings (both increase
+        # total-cost), which PDDL 2.1 forbids.
+        def touched(kind, args):
+            return {a for a in args if a.startswith(("plane", "person"))} | ({"total-cost"} if kind == "land" else set())
+
+        events = []
+        with open(PLAN, encoding="utf-8") as f:
+            for m in (sf.PLAN_ACTION.match(line) for line in f):
+                if m:
+                    name, *args = m.group(2).split()
+                    t = float(m.group(1))
+                    if name == "fly":
+                        end = t + sf.Problem(EXAMPLE).duration[(args[1], args[2])]
+                        events += [(t, "takeoff", args), (end, "land", args)]
+                    else:
+                        events.append((t, name, args))
+        events.sort(key=lambda e: e[0])
+        for i, (t1, k1, a1) in enumerate(events):
+            for t2, k2, a2 in events[i + 1:]:
+                if t2 - t1 > 1e-6:
+                    break
+                self.assertFalse(touched(k1, a1) & touched(k2, a2), f"simultaneous at {t1}: {k1} {a1}, {k2} {a2}")
+        at: dict[str, str | None] = {x: "city0" for x in ("plane1", "plane2", "person1", "person2", "person3")}
+        load = {}
+        for t, kind, args in events:
+            if kind == "takeoff":
+                self.assertEqual(at[args[0]], args[1], f"{t}: fly {args}")
+                at[args[0]] = None
+            elif kind == "land":
+                at[args[0]] = args[2]
+            elif kind == "board":
+                person, plane, city = args
+                self.assertTrue(at[person] == at[plane] == city and plane not in load, f"{t}: board {args}")
+                at[person], load[plane] = None, person
+            else:
+                person, plane, city = args
+                self.assertTrue(load.get(plane) == person and at[plane] == city, f"{t}: debark {args}")
+                at[person] = city
+                del load[plane]
+        self.assertTrue(all(c == "city4" for c in at.values()), at)
+
     def test_ipc_plan_cost_and_makespan(self):
         problem = sf.Problem(EXAMPLE)
         self.assertEqual(sf.read_run(PLAN, problem), [(20, 14.008)])
