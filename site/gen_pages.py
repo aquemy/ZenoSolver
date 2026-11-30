@@ -146,6 +146,10 @@ def results() -> None:
         # A slowest certificate whose instance is also in a more recent test set: show its time there.
         tag = slow["name"].rsplit("/", 1)[-1]
         same = [x for x in tests if x["name"].endswith(("/" + tag, "-" + tag))]
+        rejected = [x["name"] for x in b if x.get("verdict") != "accepted"]
+        if name != sets[0][0] and rejected:
+            listed = ", ".join(f"`{r}`" for r in rejected)
+            notes.append(f"Rejected in the set of {what} (recorded {ctx['date'][:10]}): {listed}.")
         if name != sets[0][0] and same and tctx["date"] > ctx["date"]:
             notes.append(f"The instance of `{slow['name']}` is also the test certificate `{same[0]['name']}`: "
                          f"recorded on {tctx['date'][:10]}, the checker takes {seconds(same[0]['real_time'])} on it.")
@@ -163,7 +167,8 @@ def results() -> None:
             out.append(f"| {label}, `{cert}` ({certificate_summary(cert)}) | 1 | {verdicts([x])} | "
                        f"{seconds(x['real_time'])} | {seconds(x['real_time'])}, median of {x['repetitions']} runs | "
                        f"{ctx['date'][:10]} |")
-    out += [""] + notes if notes else []
+    for note in notes:
+        out += ["", note]
     (SITE / "_results-checker.md").write_text("\n".join(out) + "\n")
 
     # time against the level range: -n 10 -t 8 -p 3 -C 2 -D 2 -r R (bm-core)
