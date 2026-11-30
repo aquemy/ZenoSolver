@@ -1,0 +1,35 @@
+{
+  "comment": "A small example of a pool spec for bench/tools/pool.py: three instances per regime, every cost association. Not the suite's pool.",
+  "regimes": {
+    "sym-a1": {
+      "seed": 1, "draws": 3,
+      "n": [3, 6], "t": [2, 6], "p": [1, 3],
+      "durations": [1, 30], "costs": [0, 40],
+      "associations": ["anti", "independent", "correlated"]
+    },
+    "sym-metric": {
+      "seed": 2, "draws": 3,
+      "n": [3, 6], "t": [2, 6], "p": [1, 3],
+      "side": 30, "costs": [0, 40],
+      "associations": ["anti", "independent", "correlated"]
+    },
+    "ns-a1ns": {
+      "seed": 3, "draws": 3,
+      "n": [2, 5], "t": [2, 5], "p": [1, 3],
+      "durations": [1, 20], "costs": [0, 40],
+      "associations": ["anti", "independent", "correlated"]
+    },
+    "ns-aligned": {
+      "seed": 4, "draws": 3,
+      "n": [2, 4], "t": [2, 5], "p": [1, 3],
+      "durations": [1, 9], "costs": [0, 9], "tight": 0.5,
+      "associations": ["anti", "independent", "correlated"]
+    },
+    "ns-crossed": {
+      "seed": 5, "draws": 3,
+      "n": [2, 4], "t": [2, 5], "p": [1, 3],
+      "durations": [1, 9], "costs": [0, 9], "tight": 0.5,
+      "associations": ["anti", "independent", "correlated"]
+    }
+  }
+}

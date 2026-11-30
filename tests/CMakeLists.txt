@@ -212,5 +212,11 @@ if(Python3_Interpreter_FOUND)
         add_test(NAME describe-front
                  COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/describe -v)
         set_tests_properties(describe-front PROPERTIES ENVIRONMENT "ZENO=$<TARGET_FILE:zeno>")
+
+        # The seeded instance pool (bench/tools/pool.py): the example spec drawn twice gives the same
+        # files, every regime is confirmed by zeno, E12's construction is unchanged.
+        add_test(NAME instance-pool
+                 COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/pool -v)
+        set_tests_properties(instance-pool PROPERTIES ENVIRONMENT "ZENO=$<TARGET_FILE:zeno>" TIMEOUT 600)
     endif()
 endif()
