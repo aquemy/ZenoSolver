@@ -48,6 +48,7 @@ Both tools read and write the JSON schema of Google Benchmark, so `tools/compare
 | `tools/run_suite.py` | Times an executable over suites: median wall and CPU time, peak RSS of the child, front size, status (`ok`, `timeout`, `error`). |
 | `tools/check_regression.py` | Regression gate between two result files. |
 | `tools/score_front.py` | Scores a planner's runs (`cost makespan` lines or IPC plans) against the exact front of a `zeno pddl` problem: points found, hypervolume ratio, additive epsilon, IGD+, impossible points. Tests: `tests/score`. See the website's *Evaluate a planner* page. |
+| `tools/describe_front.py` | Describes an instance and its exact front with the descriptors defined in [Front and instance descriptors](#front-and-instance-descriptors), as JSON, in exact arithmetic. Tests: `tests/describe`. |
 | `tools/ablation.py` | Times each algorithmic optimisation (`zeno --switches`, `include/zeno/switches.hpp`) alone against all of them off, over suites, with repetitions (median, minimum, maximum wall time, CPU time, peak RSS, the `--stats` counters). Checks every variant: the same front as the reference (symmetric), or brackets that never contradict each other (non-symmetric, when not both exact), and a certificate that `zeno check` accepts. Writes JSON with a manifest and a Markdown summary with speed-ups. |
 | `tools/time_checker.py` | Times a certificate checker (`zeno check`, or the Lean `zeno-check`) over `*.cert` files: time, peak RSS, size, verdict. |
 | `baselines/<solver>/<machine>/*.json` | Committed reference results. |
@@ -104,6 +105,69 @@ The suite runner reports `peak_rss_mib` and `front_size` per instance.
 - **Nightly**: runs everything on the runner named by the repository variable `ZS_BENCH_RUNNER` (default `ubuntu-24.04`; set it to a self-hosted machine for stable numbers) and fails on a regression above `ZS_BENCH_THRESHOLD` (default 25%, with a 5 ms noise floor `ZS_BENCH_MIN_DELTA_MS`; use 10% on a dedicated runner). `ZS_BENCH_MACHINE` names the baseline directory to compare with; `baselines/zeno/ci-ubuntu-24.04` holds the baselines of GitHub's runner.
 
 To create or refresh the CI baselines, download the `benchmarks` artifact of a run on `master` and commit its files under `baselines/<solver>/<machine>/`.
+
+## Front and instance descriptors
+
+`tools/describe_front.py` writes, for an instance and its exact Pareto front, the descriptors below as one JSON object. Python 3.11 or later, standard library only.
+
+```sh
+# zeno builds the instance and computes the front
+bench/tools/describe_front.py --zeno build/release/zeno -n 3 -t 3 -p 2 -d site/problem/example.dat
+# a front already computed: `cost makespan` lines, or a `zeno pddl` problem file
+bench/tools/describe_front.py --front example.front -- -n 3 -t 3 -p 2 -d site/problem/example.dat
+```
+
+The instance is given by zeno's instance options. With `--zeno`, it is the data file that `zeno generate` writes from them, so generator options work too; without, only `-n -t -p -d` are read (zeno's defaults n = 3, t = 3, p = 2). Without `--front`, the tool runs `zeno --stats` and records in `source.verdict` whether zeno reports the front as `exact`, a `bracket` (non-symmetric, gaps not all certified) or `unproved` (symmetric, central flights satisfying neither (A1) nor (AΔ)); on a bracket the descriptors describe the achieved points, and a warning says so.
+
+**Arithmetic.** Everything that classifies or compares points is exact, in integers and rationals (`fractions.Fraction`). Exact rationals are JSON strings `"p/q"`; a key ending in `_float` is the float of the exact value beside it. Spearman's rho is a float and decides nothing.
+
+### The front (`front`)
+
+The input F is a set of k points (cost, makespan), pairwise incomparable: a point weakly dominated by another is an input error, and repeated lines count once. f₁, …, f_k are its points by increasing cost, hence decreasing makespan (`points`).
+
+| Key | Definition |
+|---|---|
+| `cardinality` | k. |
+| `ideal`, `nadir` | The componentwise minimum and maximum over F: ideal = (cost of f₁, makespan of f_k), nadir = (cost of f_k, makespan of f₁). |
+| `range` | nadir − ideal, per objective. |
+
+**Supported points** (`front.supported`, and `front.classes` per point). A point f ∈ F is *supported* iff some strictly positive weights w₁, w₂ > 0 make f a minimiser of w₁·cost + w₂·makespan over F; equivalently, f lies on the boundary of the lower-left convex hull conv(F) + ℝ²₊. Each point falls in exactly one class:
+
+| Class | Definition |
+|---|---|
+| `extreme` | Supported and a vertex of conv(F) + ℝ²₊: the unique minimiser of some strictly positive weighted sum. f₁ and f_k are extreme. |
+| `non_extreme` | Supported, not a vertex: it lies inside a hull edge and minimises only the weighted sum normal to that edge, as do the edge's two ends. |
+| `unsupported` | Not supported: strictly above the hull; no positive weighted sum finds it. |
+
+`supported` = `extreme` + `non_extreme`; `unsupported_share` = `unsupported` / k. The hull is Andrew's monotone chain over F by increasing cost, keeping strict turns only, with exact cross products; each of its edges has a negative slope, so its normal is strictly positive. The tests compare the classes with two brute-force computations on random small fronts: a grid of rational weights large enough to contain every hull normal and a weight inside every vertex's cone, and the segments between the other points.
+
+### The shape (`shape`)
+
+Null when k = 1 or a range is 0. The points are normalised by the ideal and the nadir, x = (cost − ideal cost) / cost range, y = (makespan − ideal makespan) / makespan range, so f₁ = (0, 1), f_k = (1, 0) and x₁ < … < x_k.
+
+| Key | Definition |
+|---|---|
+| `hypervolume` | The area of the part of [0, 1]² that some normalised point weakly dominates (reference point (1, 1)): Σ_{i<k} (x_{i+1} − x_i)(1 − y_i). |
+| `convexity_index` | κ = A − ½, where A = Σ_{i<k} (x_{i+1} − x_i)(1 − (y_i + y_{i+1})/2) is the hypervolume (reference (1, 1)) of the polyline joining consecutive normalised points. Convention: the straight segment from (0, 1) to (1, 0) has A = ½, so collinear points give κ = 0; κ > 0 when the polyline bulges toward the ideal (0, 0) (a convex front), κ < 0 when it bulges toward the nadir (a concave front); −½ < κ < ½. It uses the polyline, not the point set: the staircase of the points (`hypervolume`) is lower than A by ½ Σ_{i<k} (x_{i+1} − x_i)(y_i − y_{i+1}), which would put collinear points below 0. |
+| `hull_convexity_index` | κ_H = A_H − ½, the same for the polyline through the extreme points only, the boundary of the lower-left hull. κ_H ≥ max(κ, 0), with κ_H = κ iff every point is supported; κ_H − κ is the area between the hull and the front's polyline, the size of the front's non-convex parts. |
+| `knee_strength` | max_i (1 − x_i − y_i): the largest distance of a normalised point to the chord x + y = 1 through f₁ and f_k, on the ideal's side, divided by the ideal's distance 1/√2 (the knee measure of Das, *Structural Optimization* 18, 1999). In [0, 1); 0 when no point lies on the ideal's side of the chord (a straight or concave front). `knee_point` is the point attaining it (the cheapest if several), null when the strength is 0. |
+| `largest_gap_squared`, `largest_gap_float`, `largest_gap_at` | The largest Euclidean distance between consecutive normalised points, √((x_{i+1} − x_i)² + (y_{i+1} − y_i)²): its exact square, its float, and its two points. |
+| `large_gaps` | The number of i < k whose distance exceeds τ = G·√2/(k − 1), where √2/(k − 1) is the distance between consecutive points of k points evenly spaced on the chord and G is `--gap-factor` (default 2, recorded in `gap_factor`; τ in `gap_threshold_float`). Compared exactly: squared distance > 2G²/(k − 1)². |
+
+### The instance (`instance`)
+
+Over the n central cities, with durations d to C_I and d̄ to C_G and landing costs c, as zeno builds them.
+
+| Key | Definition |
+|---|---|
+| `n`, `t`, `p`, `s` | As given; s = 2t − p, the least number of landings of a plan. |
+| `symmetric` | d = d̄ (zeno's test, `Instance::symmetric`). |
+| `central_table` | Whether the data file has a `central` block; without one, zeno's default table satisfies (A1) and (A1-NS). |
+| `kendall_tau_b`, `kendall` | Kendall's τ_b between c and d + d̄ over the n cities (Kendall, *Biometrika* 33, 1945): (n_c − n_d)/√((n₀ − n₁)(n₀ − n₂)), with n₀ = n(n − 1)/2 pairs, n_c concordant and n_d discordant pairs (tied in neither variable), n₁ the pairs tied in c, n₂ the pairs tied in d + d̄. Negative when the dearer cities are the faster ones, as in zeno's generator. Null when n < 2 or a variable is constant. τ_b is irrational in general: `kendall` holds the integers, so its sign and every comparison are exact through `kendall.numerator` = n_c − n_d and `kendall.denominator_squared` = (n₀ − n₁)(n₀ − n₂). |
+| `spearman_rho` | Spearman's ρ between c and d + d̄: Pearson's correlation of their ranks, with average ranks for ties. A float, for information. Null as above. |
+| `crossed_pairs` | The pairs {x, y} of cities with d_x < d_y and d̄_y < d̄_x (Definition 1.8 of `doc/theory/exact-front.md`); 0 when symmetric. zeno's `flights:` line reports the same count. |
+| `dominated_cities` | The cities x for which another city y is no slower to either hub and no dearer (d_y ≤ d_x, d̄_y ≤ d̄_x, c_y ≤ c_x) and either differs from x or is identical to x with a smaller index. Counted, not dropped. The count is n minus zeno's `cities` statistic, since zeno's dominance reduction keeps the other cities. |
+| `duplicate_cities` | Among those, the cities identical (same d, d̄ and c) to a city of smaller index. |
 
 ## Profiling
 
