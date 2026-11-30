@@ -416,6 +416,7 @@ window.Quarto = {
   <ul>
   <li><a href="#correctness" id="toc-correctness" class="nav-link active" data-scroll-target="#correctness">Correctness</a></li>
   <li><a href="#aligned" id="toc-aligned" class="nav-link" data-scroll-target="#aligned">Aligned instances</a></li>
+  <li><a href="#work" id="toc-work" class="nav-link" data-scroll-target="#work">The work bound</a></li>
   <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
   <li><a href="#per-instance" id="toc-per-instance" class="nav-link" data-scroll-target="#per-instance">Per instance</a></li>
@@ -504,6 +505,53 @@ window.Quarto = {
 </table>
 <p>The two solvers of E11 disagree on 0 instances, and 0 instances of E11 and 0 of E12 are left unresolved.</p>
 <p>On aligned instances, E11 checks the flow model against a theorem that Lean proves; it is not evidence for a conjecture. The crossed control is a measurement, and it shows that the test can see a difference: on these tiny instances, central flights change about one front in five. It is not a rate for larger instances. E12 checks the front <code>zeno</code> certifies under <code>T+AL</code> against the front of all plans, central flights included.</p>
+</section>
+<section id="work" class="level2">
+<h2 class="anchored" data-anchor-id="work">The work bound</h2>
+<p><a href="./proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span> bounds the makespan of every plan from below, with no assumption on the central flights: no plan is faster than <span class="math inline">\(W = \lceil (2t - p)\Phi / p \rceil\)</span>, where <span class="math inline">\(\Phi\)</span> is the shortest route from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span>. Experiment E13 compares the <span class="math inline">\(W\)</span> that <code>zeno</code> reports with the fastest makespan of all plans, central flights included (the flow model, solved by CP-SAT), on tiny random non-symmetric instances within the triangle inequality (<span class="math inline">\(n \le 4\)</span>, <span class="math inline">\(t \le 5\)</span>), half of them aligned and half with a crossed pair. Its numbers come from <code>experiments/results/E13_work_bound/summary.json</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th style="text-align: right;">Instances</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does W ever exceed the fastest makespan of all plans?</td>
+<td style="text-align: right;">300</td>
+<td>0 times</td>
+</tr>
+<tr class="even">
+<td>Crossed instances whose fastest point <code>zeno</code> certifies</td>
+<td style="text-align: right;">150</td>
+<td>7 without W, 101 with it</td>
+</tr>
+<tr class="odd">
+<td>Crossed instances whose front becomes exact only with W</td>
+<td style="text-align: right;">150</td>
+<td>55 (36.7%, 95% interval 29.4% to 44.6%)</td>
+</tr>
+<tr class="even">
+<td>Aligned instances whose fastest point <code>zeno</code> certifies</td>
+<td style="text-align: right;">150</td>
+<td>150 without W</td>
+</tr>
+<tr class="odd">
+<td>Certificates with a <code>work</code> bound</td>
+<td style="text-align: right;">55 written</td>
+<td>55 accepted by both checkers</td>
+</tr>
+</tbody>
+</table>
+<p>0 of the 300 instances are left unresolved.</p>
+<p>On aligned instances the other bounds already certify the fastest point. On crossed instances, where only the relaxation and <span class="math inline">\(W\)</span> hold, <span class="math inline">\(W\)</span> is what certifies it.</p>
 </section>
 <section id="the-test-and-timing-suites" class="level2">
 <h2 class="anchored" data-anchor-id="the-test-and-timing-suites">The test and timing suites</h2>
