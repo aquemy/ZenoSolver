@@ -120,18 +120,27 @@ def results() -> None:
             text += " (each as expected)" if not wrong else f" ({len(wrong)} unexpected)"
         return text
 
-    out = ["| Set | Certificates | Verdicts | Median | Slowest |", "|---|--:|---|--:|---|"]
+    out = ["| Set | Certificates | Verdicts | Median | Slowest | Recorded |", "|---|--:|---|--:|---|---|"]
+    notes = []
+    tctx, tests = load("lean", sets[0][0])
     for name, what in sets:
-        _, b = load("lean", name)
+        ctx, b = load("lean", name)
         slow = max(b, key=lambda x: x["real_time"])
         out.append(f"| Lean `zeno-check`, {what} | {len(b)} | {verdicts(b)} | "
                    f"{seconds(statistics.median(x['real_time'] for x in b))} | "
-                   f"{seconds(slow['real_time'])} (`{slow['name']}`) |")
-    _, cpp = load("zeno", "zeno-check-cpp")
+                   f"{seconds(slow['real_time'])} (`{slow['name']}`) | {ctx['date'][:10]} |")
+        # A slowest certificate whose instance is also in a more recent test set: show its time there.
+        tag = slow["name"].rsplit("/", 1)[-1]
+        same = [x for x in tests if x["name"].endswith(("/" + tag, "-" + tag))]
+        if name != sets[0][0] and same and tctx["date"] > ctx["date"]:
+            notes.append(f"The instance of `{slow['name']}` is also the test certificate `{same[0]['name']}`: "
+                         f"recorded on {tctx['date'][:10]}, the checker takes {seconds(same[0]['real_time'])} on it.")
+    cctx, cpp = load("zeno", "zeno-check-cpp")
     slow = max(cpp, key=lambda x: x["real_time"])
     out.append(f"| C++ `zeno check`, test certificates | {len(cpp)} | {verdicts(cpp)} | "
                f"{seconds(statistics.median(x['real_time'] for x in cpp))} | "
-               f"{seconds(slow['real_time'])} (`{slow['name']}`) |")
+               f"{seconds(slow['real_time'])} (`{slow['name']}`) | {cctx['date'][:10]} |")
+    out += [""] + notes if notes else []
     (SITE / "_results-checker.md").write_text("\n".join(out) + "\n")
 
     # time against the level range: -n 10 -t 8 -p 3 -C 2 -D 2 -r R (bm-core)
