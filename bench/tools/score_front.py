@@ -30,8 +30,10 @@ For each run the script prints:
               hv, eps and igd+, and the exit status is 1.
 
 Normalization: cost and makespan are mapped to [0, 1] by the ideal and nadir points of the exact
-front (a range of 0, for a front of one point, counts as 1). The hypervolume reference point is
-(r, r) with r = 1 + 1/(|F| - 1), and r = 2 for |F| = 1. This adapts Ishibuchi et al., "How to
+front. A front of one point has no range: each objective is then divided by the optimum's own
+value (by 1 when it is 0), so that eps 0.25 means 25% above the optimum; the JSON field `scale`
+says which ("range" or "relative"). The hypervolume reference point is (r, r) with
+r = 1 + 1/(|F| - 1), and r = 1 for |F| = 1, twice the optimum. This adapts Ishibuchi et al., "How to
 specify a reference point in hypervolume calculation for fair performance comparison",
 Evolutionary Computation 26(3), 2018, who set r = 1 + 1/(n - 1) for solution sets of n points;
 here n is |F|, the number of points a perfect run returns. For |F| points evenly spread on a line,
@@ -199,8 +201,12 @@ def igd_plus(front, points):
 def score(front, points, ref_coord=None):
     cmin, cmax = min(c for c, _ in front), max(c for c, _ in front)
     mmin, mmax = min(m for _, m in front), max(m for _, m in front)
-    rc = (cmax - cmin) or 1
-    rm = (mmax - mmin) or 1
+    if len(front) > 1:
+        # The front's own extent; both ranges are positive, since its points are non-dominated.
+        scale, rc, rm = "range", cmax - cmin, mmax - mmin
+    else:
+        # One point has no extent: measure relative to the optimum itself (1 when it is 0).
+        scale, rc, rm = "relative", cmin or 1, mmin or 1
 
     def norm(p):
         return ((p[0] - cmin) / rc, (p[1] - mmin) / rm)
@@ -211,7 +217,7 @@ def score(front, points, ref_coord=None):
     impossible = [p for p in points if not achievable(p)]
     valid = [p for p in points if achievable(p)]
     found = sum(1 for f in front if any(abs(f[0] - p[0]) <= EPS and abs(f[1] - p[1]) <= EPS for p in valid))
-    r = ref_coord if ref_coord is not None else (1 + 1 / (len(front) - 1) if len(front) > 1 else 2.0)
+    r = ref_coord if ref_coord is not None else (1 + 1 / (len(front) - 1) if len(front) > 1 else 1.0)
     nf = [norm(f) for f in front]
     nv = [norm(p) for p in valid]
     hv = hypervolume(nv, (r, r)) / hypervolume(nf, (r, r))
@@ -225,6 +231,7 @@ def score(front, points, ref_coord=None):
         "igd_plus": igd_plus(nf, nv),
         "impossible": [list(p) for p in impossible],
         "ref": r,
+        "scale": scale,
     }
 
 
@@ -261,6 +268,8 @@ def main(argv=None):
             found = f"{r['found']}/{r['front']}"
             print(f"{r['run']:<{width}}  {r['points']:>6}  {found:>5}  {r['hv']:.4f}  {r['eps']:>6.4f}  {r['igd_plus']:>6.4f}  "
                   f"{len(r['impossible']):>10}")
+        if results and results[0]["scale"] == "relative":
+            print("(one-point front: hv, eps and igd+ are relative to the optimum, not to the front's range)")
     for r in results:
         for c, m in r["impossible"]:
             print(f"score_front: {r['run']}: no plan achieves cost {c}, makespan {m}: "

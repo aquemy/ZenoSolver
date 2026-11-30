@@ -139,8 +139,30 @@ class Score(unittest.TestCase):
 
     def test_front_of_one_point(self):
         s = sf.score([(5, 7)], [(5, 7)])
-        self.assertEqual(s["found"], 1)
+        self.assertEqual((s["found"], s["scale"]), (1, "relative"))
         self.assertAlmostEqual(s["hv"], 1.0)
+        self.assertAlmostEqual(s["eps"], 0.0)
+
+    def test_one_point_front_is_relative_to_the_optimum(self):
+        # (66, 51) against the optimum (40, 30): 26/40 = 0.65 dearer, 21/30 = 0.7 slower.
+        far = sf.score([(40, 30)], [(66, 51)])
+        self.assertAlmostEqual(far["eps"], 0.7)
+        self.assertAlmostEqual(far["igd_plus"], (0.65 ** 2 + 0.7 ** 2) ** 0.5)
+        # The reference point is twice the optimum: (50, 30) is 0.25 dearer, so it keeps 0.75 of it.
+        near = sf.score([(40, 30)], [(50, 30)])
+        self.assertAlmostEqual(near["ref"], 1.0)
+        self.assertAlmostEqual(near["hv"], 0.75)
+        self.assertAlmostEqual(near["eps"], 0.25)
+        # Twice the optimum or worse in an objective adds no volume.
+        self.assertAlmostEqual(sf.score([(40, 30)], [(80, 30)])["hv"], 0.0)
+
+    def test_one_point_front_with_a_zero_optimum(self):
+        # Zero cost has no relative scale: that objective falls back to raw units.
+        s = sf.score([(0, 6)], [(2, 6)])
+        self.assertAlmostEqual(s["eps"], 2.0)
+
+    def test_several_points_use_the_range(self):
+        self.assertEqual(sf.score(FRONT, FRONT)["scale"], "range")
 
 
 class Plans(unittest.TestCase):

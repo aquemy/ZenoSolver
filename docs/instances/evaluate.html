@@ -550,6 +550,7 @@ runs/c.txt       2    1/6  0.2836  1.0000  0.4583           1</code></pre>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">name</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$p</span><span class="st">"</span> .pddl<span class="va">)</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">bench/tools/score_front.py</span> <span class="st">"</span><span class="va">$p</span><span class="st">"</span> runs/<span class="st">"</span><span class="va">$name</span><span class="st">"</span>/<span class="pp">*</span> <span class="at">--floor-makespan</span> <span class="at">--json</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&gt;</span> scores.jsonl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Summarise a suite with medians as well as means: one instance far from its front can dominate a mean. Instances whose front has a single point are scored relative to that point (below); the JSON field <code>scale</code> says so.</p>
 </section>
 <section id="indicators" class="level2">
 <h2 class="anchored" data-anchor-id="indicators">The indicators</h2>
@@ -568,11 +569,11 @@ The points of <span class="math inline">\(A\)</span> that no point of <span clas
 \hat c = \frac{c - c_{\min}(F)}{c_{\max}(F) - c_{\min}(F)},
 \qquad
 \hat M = \frac{M - M_{\min}(F)}{M_{\max}(F) - M_{\min}(F)},
-\]</span> and a range of 0 (a front of one point) counts as 1.</p>
+\]</span> A front of one point <span class="math inline">\((c^*, M^*)\)</span> has no range: each objective is then measured relative to the optimum, <span class="math inline">\(\hat c = (c - c^*)/c^*\)</span> and <span class="math inline">\(\hat M = (M - M^*)/M^*\)</span> (with a divisor of 1 when the optimum is 0), so that <span class="math inline">\(\varepsilon = 0.25\)</span> means 25% above it. The table says so, and the JSON field <code>scale</code> is <code>relative</code> instead of <code>range</code>.</p>
 <dl>
 <dt>hv</dt>
 <dd>
-The hypervolume of <span class="math inline">\(A\)</span> over that of <span class="math inline">\(F\)</span>, with the reference point <span class="math inline">\((\rho, \rho)\)</span>: <span class="math inline">\(\mathrm{HV}(A) / \mathrm{HV}(F)\)</span>, where <span class="math inline">\(\rho = 1 + 1/(|F| - 1)\)</span>, and <span class="math inline">\(\rho = 2\)</span> when <span class="math inline">\(|F| = 1\)</span>. It is 1 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>. Points beyond the reference point add no volume.
+The hypervolume of <span class="math inline">\(A\)</span> over that of <span class="math inline">\(F\)</span>, with the reference point <span class="math inline">\((\rho, \rho)\)</span>: <span class="math inline">\(\mathrm{HV}(A) / \mathrm{HV}(F)\)</span>, where <span class="math inline">\(\rho = 1 + 1/(|F| - 1)\)</span>, and <span class="math inline">\(\rho = 1\)</span>, twice the optimum, when <span class="math inline">\(|F| = 1\)</span>. It is 1 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>. Points beyond the reference point add no volume.
 </dd>
 <dt>eps</dt>
 <dd>
