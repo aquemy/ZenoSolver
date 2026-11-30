@@ -34,7 +34,12 @@ Proposition 3.8 is the price bound: a lower bound on the cost of every plan of m
 prices on the flights, by inequalities that a checker verifies one flight at a time. Theorem 8.10, at
 the end of §8, states what the v2 checker accepts with it: the kind `price`, for gaps and for the
 fastest point, under `T` or `T+AL`, checked on the least central table that (T) allows; Theorem 8.9 now
-says what it asks of a table when a certificate uses `price`. No result is renumbered.
+says what it asks of a table when a certificate uses `price`. Definition 5.14 to Corollary 5.18, at
+the end of §5, give the front of the plans without hand-over, in which no passenger changes plane: for
+any durations, under the hub triangles through $C_I$ (H) alone or under (A1-NS), it is the front of the
+partitions into groups of odd sizes, with the weight $d_x + \bar d_x$ per landing; with one plane it is
+the whole front. Proposition 6.10 and Theorem 6.11, at the end of §6, compute it with a verified
+function. No result is renumbered.
 
 ## 0. Status
 
@@ -50,6 +55,7 @@ says what it asks of a table when a certificate uses `price`. No result is renum
 | Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
 | H3 with the price bound | Theorem 8.10 | (T), and (A1-NS) when `A1-NS` is listed (v2); a certificate that uses `price` lists `T` or `T+AL` | `Cert2.check_sound_price`, `Cert2.price_of_check` |
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
+| Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -68,9 +74,11 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
   a family of objectives.
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
   the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front; one
-  scheduled configuration for a family of objectives; aligned instances.
+  scheduled configuration for a family of objectives; aligned instances; the front of the plans without
+  hand-over.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
-  dynamic programs, the verified solver (H2).
+  dynamic programs, the verified solver (H2); the function $E_{\rm odd}$ and a verified solver for the
+  front without hand-over.
 * §7 Complexity: two reductions to $M(X) \le 2T$ and the step count of the link-forest DP.
 * §8 Certificates: formats v1 and v2 and their checkers (H3).
 
@@ -1574,6 +1582,148 @@ change the front: it is the front of the scheduled configurations, which read th
 For certificates, Theorem 8.8 is the counterpart of Theorem 8.7: the v2 checker accepts the assumption
 (T) in place of (A1-NS) when the durations are aligned, which it tests.
 
+### Plans without hand-over
+
+A passenger *changes plane* if two different planes carry it. The results below give the front of the
+plans in which no passenger does, for any durations, under (H) alone or under (A1-NS): it is the front
+of the partitions into groups of odd sizes, and §6 computes it (Proposition 6.10, Theorem 6.11).
+
+**Definition 5.14 (plans without hand-over, odd partitions).** A plan has *no hand-over* if no
+passenger is carried by legs of two different planes: whenever a leg of plane $k$ and a leg of plane
+$k'$ carry the same passenger, $k = k'$. The *crossing weight* of a central city $x$ is $w_x = d_x +
+\bar d_x$, and $w(Y) = \sum_{x \in Y} w_x$. An *odd partition* is a partition $X_1, \dots, X_p$ (§1.5)
+in which every $|X_k|$ is odd; its *point* is $(c(X), \max_k w(X_k))$. $\mathcal O$ is the set of the
+points of the odd partitions with $|X| = 2t - p$. $\mathcal A_{\rm nh}$ and $\mathcal A'_{\rm nh}$ are
+the sets of the points of the feasible plans without hand-over and of the plans of the variant
+(Definition 1.2) without hand-over, and $\mathcal F_{\rm nh} = \mathrm{Min}\,\mathcal A_{\rm nh}$.
+
+*Lean:* `NoHandover`, `Network.wcross`, `oddPoints`, `achievableNH`, `achievableAnywhereNH`,
+`noHandover_of_one`, `achievableNH_one`, `Network.wcross_of_sym` (NoHandover.lean).
+
+With one plane, every plan has no hand-over (`noHandover_of_one`). Under (S), $w = 2d$
+(`Network.wcross_of_sym`), so the point of an odd partition is its point in $\mathcal P$ (Theorem 4.5);
+an odd partition is admissible, with the empty parity matrix, and a partition whose groups share no
+city is admissible iff it is odd (Lemma 2.3).
+
+**Lemma 5.15 (crossing bound, returns).** Nothing is assumed on the durations, which may be 0.
+
+(a) Let a list of legs, each a flight, form a route from $C_I$ that arrives in $C_G$ at some leg, and
+let every central leg $i \to j$ of it satisfy $d_j \le d_i + d_c(i, j)$. Then it lands in a central
+city $y$ with $w_y$ at most the sum of the durations of its legs.
+
+(b) Let $E$ be a finite multiset of legs, each a flight, such that every central leg $i \to j$ of $E$
+satisfies $d_i \le d_c(i, j) + d_j$, every central city has at most as many departures as arrivals
+among the legs of $E$, and $C_I$ has at least $k$ more arrivals than departures. Then some sub-multiset
+$Y$ of the central landings of $E$ (one copy of city $i$ for every leg of $E$ that lands in $i$) has
+$|Y| = k$ and $w(Y)$ at most the sum of the durations of the legs of $E$.
+
+*Lean:* `exists_cross_landing`, `exists_cross_landing_aux`, `exists_returns`, `exists_returns_aux`,
+`legLand`, `mLand`, `mDur`, `routeLandings_eq_mLand`, `durSum_eq_mDur` (NoHandover.lean).
+
+*Proof.* (a) Generalise to a route from a location $a$ that is $C_I$, or a central city $x$ with
+$d_x \le B$ for a budget $B$: some $y$, a landing of the route or $a$ itself, has $w_y \le B$ plus the
+durations of its legs. By induction on the legs; let the first leg go from $a$ to $b$. If $b = C_G$,
+then $a$ is a central city $x$, as no flight joins the hubs, and the leg lasts $\bar d_x$: take $y = x$.
+If $b = C_I$, restart from $C_I$ with budget 0 on the rest of the route, which still arrives in $C_G$.
+If $b$ is a central city $z$, continue from $z$ with budget $B$ plus the duration of the leg, which is
+at least $d_z$: it is $d_z$ from $C_I$, and $d_c(x, z) \ge d_z - d_x$ from a central $x$. The lemma is
+the case $a = C_I$, $B = 0$.
+
+(b) Generalise with a multiset $V$ of *virtual legs* $(z, D)$ from a central city $z$ to $C_I$, of
+duration $D \ge d_z$: if every central city has at most as many departures, the virtual legs from it
+included, as arrivals, and $C_I$ at least $k$ more arrivals, the virtual legs included, than departures,
+some $Y$ with $|Y| = k$ among the central landings of $E$ has $w(Y)$ at most the durations of $E$ plus
+those of $V$. By strong induction on $|E|$. If $k = 0$, take $Y = \emptyset$. If $V$ is empty, some leg
+of $E$ arrives in $C_I$, from a central city $z$, and lasts $d_z$: remove it and add the virtual leg
+$(z, d_z)$. Otherwise take a virtual leg $(z, D)$; some leg $e$ of $E$ arrives in $z$, and we remove it.
+If $e$ comes from $C_G$, it lasts $\bar d_z$ and lands in $z$: drop $(z, D)$, apply the induction with
+$k - 1$ and add $z$ to $Y$, as $w_z \le \bar d_z + D$. If $e$ comes from $C_I$, drop $(z, D)$ and keep $k$.
+If $e$ comes from a central city $z'$, replace $(z, D)$ by $(z', D + d_c(z', z))$, a virtual leg since
+$d_{z'} \le d_c(z', z) + d_z$. In every case the counts of departures and arrivals keep their
+inequalities. The lemma is the case $V = \emptyset$. $\square$
+
+In (a) the chosen city is the last landing before the first arrival in $C_G$; in (b) it is the first
+landing of a sequence of legs from $C_G$ to $C_I$. The two parts use the two halves of (H).
+
+**Theorem 5.16 (converse without hand-over).** Assume $p \le t$, and (H) or (A1-NS). Every plan of the
+variant without hand-over, in particular every feasible plan without hand-over, with makespan $M$, gives
+an odd partition $X_1, \dots, X_p$ with $|X| = 2t - p$, $X \le \mathcal L$, the multiset of the plan's
+central landings (so $c(X)$ is at most the plan's cost for every cost function $c$), and $w(X_k) \le M$
+for every plane $k$.
+
+*Lean:* `FeasibleAnywhere.exists_oddPartition_hub`, `Feasible.exists_oddPartition_hub`,
+`FeasibleAnywhere.exists_oddPartition_A1NS`, `Feasible.exists_oddPartition_A1NS`,
+`FeasibleAnywhere.exists_oddPartition_of_hubLegs`, `HubLegs`, `exists_plane_group`, `carried`,
+`sum_card_carried`, `coe_paxLegs_of_noHandover`, `eq_filter_none_add_sum_carried`,
+`countP_src_add_final`, `exists_odd_fill`, `NoHandover.split`, `hubLegs_split`,
+`FeasibleAnywhere.split` (NoHandover.lean).
+
+*Proof.* Under (A1-NS), first split every central leg $a \to b$ into $a \to h \to b$ through a hub, as in
+Step 1 of Theorem 5.3. Each new leg carries the passenger of the leg it replaces, on the same plane, so
+the plan keeps no hand-over; it stays a plan of the variant (feasible if it was), with the same central
+landings and a makespan no larger, and it has no central leg. So from now on every central leg of the
+plan satisfies (H).
+
+*One plane.* Let plane $k$ carry the $m_k$ passengers of a set $S_k$. Without hand-over, the legs
+carrying a passenger $\pi \in S_k$ are legs of plane $k$; let $E$ be the legs of plane $k$ that carry
+nobody. Along a route from $a$ that ends at $b$, every location $v$ has $\#\{\text{departures}\} + [v =
+b] = \#\{\text{arrivals}\} + [v = a]$, by induction on the legs. Applied to the route of plane $k$, from
+$C_I$ to its last location $f$, and to the legs of each $\pi \in S_k$, a route from $C_I$ to $C_G$ in
+some order, it gives: every central city has at most as many departures as arrivals in $E$ (one more
+arrival at $f$ if $f$ is central), and $C_I$ has $m_k - 1 + [f = C_I]$ more arrivals than departures in
+$E$. If $m_k \ge 1$, Lemma 5.15(a) on the legs of each $\pi \in S_k$ gives a landing $y_\pi$ with $w_{y_\pi}$
+at most their durations, and Lemma 5.15(b) on $E$ gives $m_k - 1$ landings with weights at most the
+durations of $E$. These $2m_k - 1$ landings are distinct landings of plane $k$, and their weights sum to
+at most its flight time, which is at most its end time, hence at most $M$. If $m_k = 0$, the group is
+empty. Every passenger rides at least one leg, so exactly one plane, and $\sum_k m_k = t$.
+
+*Planes carrying nobody.* While some $m_j = 0$: as $\sum_k m_k = t \ge p$, some $m_i \ge 2$, so plane $i$
+has at least 3 landings; remove two of them, $a$ and $b$, give $\{a\}$ to plane $j$, and set $m_i := m_i
+- 1$, $m_j := 1$. The sum of the $m_k$ stays $t$, the groups stay among the old landings, and every new
+group is a sub-multiset of an old one, so its weight stays at most $M$. At the end every group has $2m_k
+- 1$ landings, an odd number, and $|X| = 2t - p$. $\square$
+
+The landings of plane $k$ are those of its legs, so the per-plane bound $w(X_k) \le F_k$ holds for the
+planes that keep their group; a plane that received a landing has only $w(X_k) \le M$.
+
+**Theorem 5.17 (front without hand-over).** (a) For every central table and all durations, every odd
+partition $X$ with $|X| = 2t - p$ is flown by a feasible plan without hand-over whose central landings
+are exactly $X$, of cost $c(X)$ and makespan $\max_k w(X_k)$: every plane flies its group as crossings,
+$C_I \to x \to C_G$ carrying a new passenger and $C_G \to x \to C_I$ empty, alternately, from time 0
+without waiting. (b) Assume $p \le t$, and (H) or (A1-NS). Then
+$$\mathcal F_{\rm nh} = \mathrm{Min}\,\mathcal A'_{\rm nh} = \mathrm{Min}\,\mathcal O.$$
+
+*Lean:* `exists_noHandover_plan`, `oddSched`, `oddSched_valid`, `oddSched_size`, `oddSched_landings`,
+`oddSched_tmpl`, `noHandover_tmplPlan_oddSched`, `oddPoints_subset_achievableNH`,
+`achievableNH_subset_anywhere`, `minimal_achievableNH_iff_oddPoints_hub`,
+`minimal_achievableAnywhereNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`,
+`minimal_achievableAnywhereNH_iff_oddPoints_A1NS` (NoHandover.lean).
+
+*Proof.* (a) The plan is the template of Lemma 5.5 for the scheduled configuration with no drop-off,
+no pick-up and the crossings $\mathrm{Cr}_k = X_k$. It is valid, as every $|X_k|$ is odd, and has $2t -
+p$ landings. Its role loads are $\delta(X_k) + \bar\delta(X_k) = w(X_k)$ and it has no link, so its
+template value is $\max_k w(X_k)$. Every passenger rides the two legs of one crossing, which are legs of
+one plane. (b) By (a), $\mathcal O \subseteq \mathcal A_{\rm nh} \subseteq \mathcal A'_{\rm nh}$, a
+feasible plan being a plan of the variant; by Theorem 5.16, every point of $\mathcal A'_{\rm nh}$ is
+weakly dominated by a point of $\mathcal O$. Lemma 1.7(a) applies to both inclusions. $\square$
+
+So without hand-over the front reads the hub durations through $w$ only: neither alignment, nor (T),
+nor symmetry is needed, and central flights do not change it under (H) or (A1-NS).
+
+**Corollary 5.18 (one plane).** Assume (H) and $p = 1 \le t$. Then $\mathcal F = \mathrm{Min}\,\mathcal
+O$: the front of all the feasible plans is the set of the minimal points of $(c(X), w(X))$ over the
+multisets $X$ of $2t - 1$ central landings. This holds whether the instance is aligned or not.
+
+*Lean:* `minimal_achievable_iff_oddPoints_one_hub`, `achievableNH_one`, `noHandover_of_one`
+(NoHandover.lean).
+
+*Proof.* With one plane every plan has no hand-over, so $\mathcal A = \mathcal A_{\rm nh}$, and Theorem
+5.17(b) applies. $\square$
+
+Corollaries 5.6 and 5.13 give the front of one plane under (A1-NS), or under (T) for aligned
+durations. Corollary 5.18 needs neither: the instance of Example 5.10 satisfies (AΔ), hence (H)
+(Lemma 1.5), and its two cities are crossed.
+
 ## 6. Algorithm
 
 The solver and the checkers work at *levels* $T \in \mathbb N$, bounds on the loads $\delta(X_k)$, with
@@ -1758,6 +1908,63 @@ is listed, and it weakly dominates $(C, M)$. $\square$
 
 `lake exe zeno-front` runs this solver. The C++ solver `zeno` is not verified; its fronts are checked
 through certificates (§8).
+
+**Proposition 6.10 (the function $E_{\rm odd}$).** Let $E_{\rm odd}(T)$ be the least cost of an
+odd partition of $2t - p$ landings into $p$ groups with every $w(X_k) \le T$ ($\infty$ if there is
+none), and $G_w$ the one-plane table of Lemma 6.1 for the weight $w$. Let $\mathrm{Odd}_0(u) = 0$ if
+$u = 0$ and $\infty$ otherwise, and $\mathrm{Odd}_{j+1}(u) = \min_r \big(G_w[r][T] + \mathrm{Odd}_j(u
+- r)\big)$ over the odd $r \le u$ ($\infty$ over none).
+
+(a) $\mathrm{Odd}_p(2t - p) = E_{\rm odd}(T)$, and the memoised rows over the table of Lemma 6.1 with
+columns $0, \dots, T_{\max}$ agree with it at every level $T \le T_{\max}$.
+
+(b) $E_{\rm odd}$ is non-increasing and attained when finite; a level $T$ at which it drops has $T \le
+(2t - p) \max_x w_x$.
+
+(c) $(C, M) \in \mathrm{Min}\,\mathcal O$ iff $E_{\rm odd}(M) = C$ and $E_{\rm odd}(T') > C$ for every
+$T' < M$. Hence, under (H) or (A1-NS) with $p \le t$, $(C, M) \in \mathcal F_{\rm nh}$ iff $E_{\rm
+odd}(M) = C$ and $E_{\rm odd}(T') > C$ for every $T' < M$. The levels are makespans: there is no factor
+2.
+
+*Lean:* `oddCost`, `oddCost_congr`, `oddCost_le`, `oddCost_attained`, `oddCost_eq_minCostOdd`,
+`minCostOdd`, `minCostOdd_le`, `minCostOdd_attained`, `minCostOdd_antitone`, `minCostOdd_le_coe_iff`,
+`oddNextRow`, `oddRow`, `oddRow_getD`, `oddBoundAt`, `oddBoundAt_eq_minCostOdd`, `breakpoint_le_odd`,
+`minimal_oddPoints_iff`, `minimal_achievableNH_iff_minCostOdd_hub`,
+`minimal_achievableNH_iff_minCostOdd_A1NS` (NoHandover.lean).
+
+*Proof.* (a) The groups of an odd partition are independent: the parity matrix is empty. A group of
+$r$ landings with weight at most $T$ costs at least $G_w[r][T]$ (Lemma 6.1), and the sizes of the groups
+are odd and sum to $2t - p$, so the partition costs at least $\mathrm{Odd}_p(2t - p)$. Conversely, a
+finite value of the DP is a sum of entries $G_w[r_k][T]$ over odd $r_k$ summing to $2t - p$, each
+attained by a multiset of $r_k$ cities of weight at most $T$ (Lemma 6.1): an odd partition. The rows
+compute the same recursion. (b) As in Lemma 6.2, with $w$ in place of $d$. (c) As in Proposition 6.3,
+with the level $M$ in place of $2T$; then Theorem 5.17(b). $\square$
+
+**Theorem 6.11 (verified solver without hand-over).** For all durations, `solveFrontNH (d + d̄) c t p`
+is the Pareto front of $\mathcal O$. If $p \le t$, and (H) or (A1-NS), it is the Pareto front of the
+feasible plans without hand-over and of the plans of the variant without hand-over; if (H) holds and $p =
+1 \le t$, it is the Pareto front of all the feasible plans. The solver lists, by increasing makespan,
+the points $(E_{\rm odd}(T), T)$ at which $E_{\rm odd}$ drops, found by splitting intervals of the levels
+$0, \dots, (2t - p) \max_x w_x$; at each level it evaluates $E_{\rm odd}$ by the DP of Proposition 6.10
+on the one-plane table for $w$, computed once.
+
+*Lean:* `solveFrontNH`, `solveFrontNH_eq`, `mem_solveFrontNH_iff`, `solveFrontNH_isParetoFront_odd`,
+`solveFrontNH_isParetoFront_hub`, `solveFrontNH_isParetoFront_anywhere_hub`,
+`solveFrontNH_isParetoFront_A1NS`, `solveFrontNH_isParetoFront_anywhere_A1NS`,
+`solveFrontNH_isParetoFront_one_hub` (NoHandover.lean); `breakpoints_eq_scanFront`, `mem_scanFront`,
+`scanFront_pairwise` (Breakpoints.lean).
+
+*Proof.* As in Theorem 6.9: splitting intervals finds the breakpoints of $E_{\rm odd}$, by (a) and (b) of
+Proposition 6.10, which are the points of $\mathrm{Min}\,\mathcal O$ by (c); they increase in makespan
+and decrease in cost. A point of $\mathcal O$ with weights at most $T$ is dominated by the breakpoint at
+the least level $T_1 \le T$ with $E_{\rm odd}(T_1) \le E_{\rm odd}(T)$. A Pareto front of $\mathcal O$ is
+one of $\mathcal A_{\rm nh}$ and of $\mathcal A'_{\rm nh}$, since $\mathcal O$ is included in both and
+dominates both (Theorems 5.16 and 5.17). With one plane, $\mathcal A = \mathcal A_{\rm nh}$. $\square$
+
+`lake exe zeno-front --no-handover` runs this solver, and `zeno front --no-handover` computes the same
+front in C++. Under (S) and (H) with $1 \le p \le t$, Theorems 6.9 and 6.11 list $\mathcal F$ and
+$\mathcal F_{\rm nh}$ exactly (Lemma 1.7(b)), so comparing the two lists decides whether the front
+needs a hand-over.
 
 ## 7. Complexity
 
