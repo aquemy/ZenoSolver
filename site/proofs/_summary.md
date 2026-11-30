@@ -66,3 +66,4 @@
 | [Proposition 8.6 (`search` bound)](#node-proposition-8-6) | [machine-checked]{.badge .ok} | §8 | `prop-search-complete` |
 | [Theorem 8.7 (v2 checker, H3)](#node-theorem-8-7) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2` |
 | [Theorem 8.8 (v2 checker, aligned certificates, H3)](#node-theorem-8-8) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-aligned` |
+| [Theorem 8.9 (v2 checker, the work bound, H3)](#node-theorem-8-9) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-work` |

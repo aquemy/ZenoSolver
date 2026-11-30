@@ -14,13 +14,16 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           stderr says which holds, or warns that the front may not be exact
           (Example 4.7). For non-symmetric instances: achieved points
           (simulated plans) and, on stderr, which gaps a lower bound
-          certifies
+          certifies, and the work bound on the fastest makespan
+          (Proposition 3.7), which holds whatever the central flights
 check     verify a front certificate (doc/certificate-format.md) and print
           the assumptions it relied on (S; A1|AD: central flights satisfy
           (A1) or (AΔ), as for the Lean checker, Cert.check_sound_A1 and
           Cert.check_sound_ATri; A1-NS; T+AL: central flights satisfy the
           hub triangles (T), for aligned durations, which the checker tests,
-          Cert2.check_sound_aligned)
+          Cert2.check_sound_aligned; T: central flights satisfy the hub
+          triangles (T), for the work bound on the fastest point,
+          Cert2.check_sound_work)
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
