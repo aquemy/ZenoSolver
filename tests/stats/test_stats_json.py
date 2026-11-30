@@ -181,8 +181,13 @@ class StatsJson(unittest.TestCase):
             self.assertEqual(data["fastest"]["kind"], cert["fastest"], args)
             self.assertTrue(data["certified"], args)
             route = data["flights"]["route"]
-            if any(kind != "relaxed" for kind in cert["kinds"] + [cert["fastest"]]):
+            # Lemma R needs no assumption and the work bound only the hub triangles (token T);
+            # every other kind needs the route that gives schedulable domination.
+            if any(kind not in ("relaxed", "work") for kind in cert["kinds"] + [cert["fastest"]]):
                 self.assertIn(route, cert["assume"], args)
+            if cert["fastest"] == "work":
+                self.assertIn("T", cert["assume"], args)
+                self.assertTrue(data["fastest"]["work_bound"]["certifies"], args)
         return data, run
 
     # (2) Non-symmetric: the kinds agree with the version 2 certificate.

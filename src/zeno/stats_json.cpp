@@ -288,8 +288,17 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     const FlightAssumptions flights = checkFlights(instance);
     const bool dominated = flights.schedDominated();
     const auto proved = [&](GapProof proof) { return proof == GapProof::Relaxed || (dominated && proof != GapProof::Open); };
-    const bool fastestReached = result.fastestLower == result.upper.front().makespan;
-    const bool fastest = fastestReached && proved(result.fastestProof);
+    // The fastest point, as zeno's stderr report decides it (runBracket): by
+    // the bracket's bound when it reaches the fastest plan and holds for these
+    // flights, or by the work bound W (Proposition 3.7), which needs no
+    // assumption. The lower bound is the larger of the two that hold.
+    const Time fastestMakespan = result.upper.front().makespan;
+    const bool fastestReached = result.fastestLower == fastestMakespan;
+    const bool fastestByBounds = fastestReached && proved(result.fastestProof);
+    const bool fastestByWork = result.fastestByWork();
+    const bool fastest = fastestByBounds || fastestByWork;
+    const Time bracketBound = proved(result.fastestProof) ? result.fastestLower : result.fastestRelaxed;
+    const Time fastestBound = std::max(bracketBound, result.work.bound);
 
     Json::Object byProof;
     for(GapProof proof : {GapProof::Open, GapProof::Relaxed, GapProof::Roles, GapProof::Lagrangian, GapProof::Balanced, GapProof::Search})
@@ -341,10 +350,20 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     }
     o.emplace_back("certified", fastest && uncertified.empty());
     o.emplace_back("uncertified_gaps", std::move(uncertified));
-    o.emplace_back("fastest", Json::Object{{"makespan", result.upper.front().makespan},
-                                           {"lower_bound", result.fastestLower},
-                                           {"kind", fastestReached ? proofName(result.fastestProof) : "open"},
-                                           {"certified", fastest}});
+    o.emplace_back("fastest", Json::Object{{"makespan", fastestMakespan},
+                                           {"lower_bound", fastestBound},
+                                           {"kind", fastestByBounds ? std::string(proofName(result.fastestProof))
+                                                    : fastestByWork ? std::string("work")
+                                                                    : std::string("open")},
+                                           {"certified", fastest},
+                                           {"bracket_bound", bracketBound},
+                                           {"lemma_r", result.fastestRelaxed},
+                                           {"work_bound", Json::Object{{"phi", result.work.phi},
+                                                                       {"hub_phi", result.work.hubPhi},
+                                                                       {"bound", result.work.bound},
+                                                                       {"hub_bound", result.work.hubBound},
+                                                                       {"certifies", fastestByWork},
+                                                                       {"needed", fastestByWork && !fastestByBounds}}}});
     o.emplace_back("gaps", std::move(records));
     Json(std::move(o)).write(out);
     out << "\n";
