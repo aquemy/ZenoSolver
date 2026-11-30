@@ -5,7 +5,7 @@ subtitle: "The four commands of zeno and every option"
 
 ```text
 zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
-     [--refine-seconds S] [--switches LIST]
+     [--stats-json FILE] [--refine-seconds S] [--switches LIST]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]
@@ -188,6 +188,17 @@ gap" or "the exact balanced program gave up" (a limit of `SolveOptions` was reac
   fastest makespan ($\Phi$ and $W$ of {{< node "Proposition 3.7" >}}, the one-city $\Phi$ and $W$
   that a certificate can state under (T), lemma R, the bracket's bound and the larger of them), the
   fastest makespan achieved, and whether $W$ certifies it.
+
+`--stats-json FILE`
+: Write the same statistics to `FILE` as one JSON object, with the front, whether it is
+  certified, and one record per gap: the bound that closes it and every bound computed for it.
+  For symmetric instances each gap also gives the relaxation $L$ at its level and whether it lies
+  below the front there (the gap then needs the forest bound); for non-symmetric ones, the
+  relaxed, roles, Lagrangian and balanced bounds and the search, and the flights facts. The schema
+  and what each field establishes are in
+  [`doc/stats-json.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/stats-json.md).
+  Standard output carries the front, so `-` is refused. The option changes neither the output
+  nor the certificate.
 
 `--refine-seconds S`
 : Non-symmetric instances: stop refining the open gaps of the bracket after `S` seconds

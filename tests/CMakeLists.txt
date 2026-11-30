@@ -23,6 +23,14 @@ target_link_libraries(ut-work PRIVATE zeno::core zeno_build_settings)
 add_test(NAME ut-work COMMAND ut-work)
 set_tests_properties(ut-work PROPERTIES TIMEOUT 600)
 
+# The statistics of zeno --stats-json: L per gap against the enumeration oracle,
+# and the bounds recorded per gap of non-symmetric brackets.
+add_executable(ut-stats ut-stats.cpp)
+target_link_libraries(ut-stats PRIVATE zeno::core zeno_build_settings)
+target_include_directories(ut-stats PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME ut-stats COMMAND ut-stats)
+set_tests_properties(ut-stats PROPERTIES TIMEOUT 600)
+
 # The PDDL writer against the domain file.
 add_executable(ut-pddl ut-pddl.cpp)
 target_link_libraries(ut-pddl PRIVATE zeno::core zeno_build_settings)
@@ -219,4 +227,10 @@ if(Python3_Interpreter_FOUND)
                  COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/pool -v)
         set_tests_properties(instance-pool PROPERTIES ENVIRONMENT "ZENO=$<TARGET_FILE:zeno>" TIMEOUT 600)
     endif()
+
+    # zeno --stats-json end to end: the per-gap records against the certificates and the
+    # stderr report, and the default output unchanged by the option (doc/stats-json.md).
+    add_test(NAME stats-json
+             COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/stats -v)
+    set_tests_properties(stats-json PROPERTIES ENVIRONMENT "ZENO=$<TARGET_FILE:zeno>" TIMEOUT 600)
 endif()

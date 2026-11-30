@@ -2,10 +2,12 @@
 
 #include <zeno/flights.hpp>
 #include <zeno/instance.hpp>
+#include <zeno/ns_search.hpp>
 #include <zeno/plan.hpp>
 #include <zeno/solve.hpp>
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -31,6 +33,44 @@ enum class GapProof : std::uint8_t
                ///< plan, also with cities where d = dbar = 0)
     Balanced,  ///< the cheapest balanced role configuration (BalancedRoles): needs
                ///< Corollary 5.4 (assumption A1-NS)
+};
+
+/// Every lower bound the bracket computed at a gap's level T = (upper[i +
+/// 1].makespan - 1) / g, for statistics (zeno --stats-json, doc/stats-json.md).
+/// Costs are kInfCost when no configuration fits. Every bound but `relaxed`
+/// needs the assumption that GapProof names. Lagrangian and balanced bounds are
+/// cached per level, so they may have been computed for an earlier left end of
+/// the gap: `target` is the cost they were computed against.
+struct GapBounds
+{
+    Cost relaxed = 0; ///< lemma R (always computed)
+    Cost roles = 0;   ///< role relaxation (always computed)
+    struct Lagrangian
+    {
+        Cost target = 0;           ///< the subgradient search stops once it reaches this cost
+        std::optional<Cost> value; ///< best bound found; nothing when the dense knapsack exceeded its cell limit
+    };
+    std::optional<Lagrangian> lagrangian; ///< nothing: not attempted at this level
+    struct Balanced
+    {
+        Cost target = kInfCost; ///< pruning target of BalancedRoles
+        bool complete = false;  ///< false: the program gave up (state or work limit)
+        /// With `complete`: the cheapest balanced role configuration if it is
+        /// below `target` (or `target` is infinite), and `target` otherwise.
+        Cost value = kInfCost;
+        /// The makespan of the heuristic schedule (scheduleRoles) of an optimal
+        /// configuration of finite cost; nothing when none was found or tried.
+        std::optional<Time> scheduledMakespan;
+        /// `value` is the optimum, not just a lower bound.
+        [[nodiscard]] bool exact() const noexcept { return complete && (value < target || isInf(target)); }
+    };
+    std::optional<Balanced> balanced; ///< nothing: not attempted at this level
+    struct Search
+    {
+        GapSearch::Outcome outcome = GapSearch::Outcome::Incomplete;
+        std::size_t configurations = 0; ///< role configurations scheduled
+    };
+    std::optional<Search> search; ///< nothing: not attempted for this gap (same cost and right end)
 };
 
 /// A certified bracket of the Pareto front of a (non-symmetric) instance.
@@ -69,6 +109,7 @@ struct BracketResult
     /// or the heuristic scheduler missed one). Empty for closed gaps.
     enum class OpenReason : std::uint8_t { None, Incomplete, Unscheduled };
     std::vector<OpenReason> openReason;
+    std::vector<GapBounds> gapBounds; ///< per gap: every bound computed
     [[nodiscard]] bool exact() const;
     /// Assumptions the closed gaps rely on: "A1-NS" for every bound but lemma R.
     /// The bounds of the bracket other than the work bound do not read the

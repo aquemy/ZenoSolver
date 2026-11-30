@@ -6,6 +6,7 @@
 #include <zeno/ns_search.hpp>
 #include <zeno/roles.hpp>
 #include <zeno/one_plane.hpp>
+#include <zeno/parallel.hpp>
 #include <zeno/reduce.hpp>
 
 #include <algorithm>
@@ -210,6 +211,54 @@ std::vector<GapBound> symmetricGaps(const Instance& instance, const Front& front
         const Time T = bounds.level(front[i + 1].makespan);
         gaps.push_back(bounds.relaxed(T) >= front[i].cost ? GapBound::Relaxed : GapBound::Forest);
     }
+    return gaps;
+}
+
+std::vector<SymmetricGapStats> symmetricGapStats(const Instance& instance, const Front& front, unsigned threads)
+{
+    if(!instance.symmetric())
+        throw std::invalid_argument("symmetricGapStats: the instance is not symmetric");
+    if(front.size() < 2)
+        return {};
+    // The table of LevelBounds::relaxed, the certificate's `relaxed` bound, alone.
+    const ReducedInstance r = reduce(instance);
+    const Time perLevel = r.makespanPerLevel;
+    for(const FrontPoint& point : front)
+        if(point.makespan % perLevel != 0)
+            throw std::invalid_argument("symmetricGapStats: a front makespan is not a whole level");
+    const OnePlaneTable low(r.low, r.c, r.maxGroup(), front.back().makespan / perLevel - 1);
+    std::vector<SymmetricGapStats> gaps(front.size() - 1);
+    parallelFor(gaps.size(), threads, [&](std::size_t i) {
+        SymmetricGapStats& g = gaps[i];
+        const Cost cost = front[i].cost;
+        // L at a level of the gap. L <= E = cost there, so pruning at the cost
+        // leaves the value exact (ForestTuning); the unpruned program is the
+        // fallback should the front not be E's.
+        const auto L = [&](Time T) {
+            const Cost v = relaxedCost(r, low, T, nullptr, {cost, false});
+            return v <= cost ? v : relaxedCost(r, low, T);
+        };
+        const Time first = front[i].makespan / perLevel;
+        g.level = front[i + 1].makespan / perLevel - 1; // (M_{i+1} - 1) / 2g, as the certificate
+        g.levels = g.level - first + 1;
+        g.relaxation = L(g.level);
+        // The same test as symmetricGaps.
+        g.kind = g.relaxation >= cost ? GapBound::Relaxed : GapBound::Forest;
+        if(g.kind == GapBound::Forest)
+        {
+            // L is non-increasing: the smallest level of the gap with L < cost.
+            Time lo = first, hi = g.level;
+            while(lo < hi)
+            {
+                const Time mid = lo + (hi - lo) / 2;
+                if(L(mid) < cost)
+                    hi = mid;
+                else
+                    lo = mid + 1;
+            }
+            g.levelsBelow = g.level - lo + 1;
+        }
+    });
     return gaps;
 }
 

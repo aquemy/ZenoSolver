@@ -92,6 +92,7 @@ add_library(zeno_core STATIC
     src/zeno/reduce.cpp
     src/zeno/roles.cpp
     src/zeno/solve.cpp
+    src/zeno/stats_json.cpp
     src/zeno/step_function.cpp
     src/zeno/switches.cpp)
 add_library(zeno::core ALIAS zeno_core)
@@ -99,7 +100,18 @@ target_include_directories(zeno_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
 find_package(Threads REQUIRED)
 target_link_libraries(zeno_core PUBLIC Threads::Threads PRIVATE zeno_build_settings)
 
+# The commit of the sources, which zeno --stats-json reports: checked at every
+# build, and the header rewritten only when it changes.
+set(ZS_GENERATED_DIR ${PROJECT_BINARY_DIR}/generated)
+add_custom_target(zeno_commit
+    COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${PROJECT_SOURCE_DIR} -DOUTPUT=${ZS_GENERATED_DIR}/zeno/commit.hpp
+            -P ${PROJECT_SOURCE_DIR}/cmake/commit.cmake
+    BYPRODUCTS ${ZS_GENERATED_DIR}/zeno/commit.hpp
+    VERBATIM)
+
 add_executable(zeno src/zeno/main.cpp)
+add_dependencies(zeno zeno_commit)
+target_include_directories(zeno PRIVATE ${ZS_GENERATED_DIR})
 target_link_libraries(zeno PRIVATE zeno::core zeno_build_settings)
 
 ######################################################################################
