@@ -5,6 +5,7 @@ subtitle: "The four commands of zeno and every option"
 
 ```text
 zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
+     [--refine-seconds S] [--switches LIST]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]
@@ -175,6 +176,18 @@ gap" or "the exact balanced program gave up" (a limit of `SolveOptions` was reac
   - `seconds`: time in the one-plane table, the bracket, the chains bound, the exact DP and the
     plans.
 
+`--refine-seconds S`
+: Non-symmetric instances: stop refining the open gaps of the bracket after `S` seconds
+  (default 30). The gaps left open keep their proved lower bounds ([limits](#limits)).
+
+`--switches LIST`
+: Turn algorithmic optimisations on or off, for ablation: `name=on|off,...`, applied left to
+  right, where `all` sets every switch. Each switch is exact: the front does not change, only the
+  time. The symmetric solver has `forest-prune`, `forest-merge`, `step-functions`, `table-merge` and
+  `thread-pool`, the non-symmetric bracket `role-dp`, `schedule-search` and `gap-search`
+  (`include/zeno/switches.hpp`). All are on by default but `thread-pool`. Their measured effect is
+  on the [results page](../results.qmd#ablation).
+
 ## `check`: verify a certificate {#check}
 
 ```sh
@@ -227,8 +240,8 @@ output back with `-d` gives the same instance.
 ## Limits of the non-symmetric bracket {#limits}
 
 The non-symmetric bracket stops some of its searches at limits set in `zeno::SolveOptions`
-(`include/zeno/solve.hpp`). The command line uses the defaults; the [library](api.qmd) can change
-them.
+(`include/zeno/solve.hpp`). The command line sets `refineSeconds` with `--refine-seconds` and uses
+the defaults for the others; the [library](api.qmd) can change all of them.
 
 | Field | Default | Limits |
 |---|---|---|

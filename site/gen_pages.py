@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import statistics
 import subprocess
@@ -274,6 +275,37 @@ def aligned_experiments() -> None:
     (SITE / "_results-aligned.md").write_text("\n".join(rows) + "\n")
 
 
+def ablation() -> None:
+    """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
+    the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
+    with every switch off, as bench/ablation/README.md computes it."""
+    folder = ROOT / "bench" / "ablation" / MACHINE
+
+    def speedups(results: list[dict], base: str, variant: str, key: str) -> list[tuple[float, str]]:
+        return [(r["variants"][base][key] / r["variants"][variant][key], r["instance"]) for r in results
+                if r["variants"][base]["status"] == "ok" and r["variants"][variant]["status"] == "ok"
+                and r["variants"]["off"]["wall_median"] >= 0.5]
+
+    def row(name: str, results: list[dict], base: str, variant: str) -> str:
+        wall, cpu = (speedups(results, base, variant, k) for k in ("wall_median", "cpu_median"))
+        gmean = lambda xs: math.exp(sum(math.log(x) for x, _ in xs) / len(xs))
+        top, where = max(wall)
+        return f"| {name} | {len(wall)} | {gmean(wall):.2f}x | {gmean(cpu):.2f}x | {top:.1f}x (`{where}`) |"
+
+    sym = json.loads((folder / "2026-11-29-symmetric.json").read_text())
+    tm = json.loads((folder / "2026-11-29-table-merge.json").read_text())
+    rows = ["| Switch | Instances | Wall | CPU | Largest, wall |", "|---|--:|--:|--:|---|"]
+    for v in sym["manifest"]["variants"]:
+        if v != "off":
+            rows.append(row("every switch on" if v == "on" else f"`{v}` alone", sym["results"], "off", v))
+    rows.append(row("`table-merge`, as shipped with against without", tm["results"],
+                    "default-without-table-merge", "default"))
+    dates = sorted({m["manifest"]["date"][:10] for m in (sym, tm)})
+    rows += ["", f"Recorded {', '.join(dates)} on an Apple M4 Max shared with other jobs. "
+             f"Source: `bench/ablation/{MACHINE}/`."]
+    (SITE / "_results-ablation.md").write_text("\n".join(rows) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--zeno", type=Path, help="path of a built zeno (default: build/*/zeno)")
@@ -282,6 +314,7 @@ def main() -> None:
     (SITE / "instances").mkdir(exist_ok=True)
     results()
     aligned_experiments()
+    ablation()
     zeno_help(a.zeno)
     certificate_format()
     suites()
