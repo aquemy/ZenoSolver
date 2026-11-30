@@ -27,6 +27,12 @@ the cost of every such configuration (`BalData.value_le_totalCost`).
 * The layers are hash maps from states to the least cost found; the invariant is that a layer
   holds every prefix state of the configuration at a cost no larger than the prefix's
   (`layers_dominate`).
+* The checker runs the program pruned at the gap's target `t` (`valueBelow`): only states cheaper
+  than `t` are kept, which loses no configuration cheaper than `t` (`layersBelow_dominate`). There
+  a state is packed into one number (`packKey`: the landings as the lowest digit, then the
+  coordinates shifted by `links` in base `2 · links + 1`), so a layer maps numbers to numbers, and
+  every option's cost, landings and crossings are computed once (`balOpts`). A packed state decodes
+  to itself because its coordinates are bounded by its norm (`unpack_packKey`).
 -/
 
 @[expose] public section
@@ -106,11 +112,96 @@ structure BalData (n : ℕ) where
 abbrev BKey := List ℤ × ℕ
 
 /-- Insert a state, keeping the smaller cost. -/
-def insertMin (m : Std.HashMap BKey (WithTop ℕ)) (k : BKey) (c : WithTop ℕ) :
-    Std.HashMap BKey (WithTop ℕ) :=
+@[inline] def insertMin {κ β : Type} [BEq κ] [Hashable κ] [LinearOrder β] (m : Std.HashMap κ β)
+    (k : κ) (c : β) : Std.HashMap κ β :=
   match m[k]? with
   | some c₀ => if c < c₀ then m.insert k c else m
   | none => m.insert k c
+
+/-! ### States packed into one number -/
+
+/-- A vector whose coordinates lie in `[-L, L]`, as the number whose digits in base `2L + 1`
+(lowest first) are the coordinates shifted by `L`. -/
+def packVec (L : ℕ) : List ℤ → ℕ
+  | [] => 0
+  | x :: l => (x + L).toNat + (2 * L + 1) * packVec L l
+
+/-- The first `k` digits of `m` in base `2L + 1`, shifted back by `L`: the inverse of `packVec`
+(`unpackVec_packVec`). -/
+def unpackVec (L : ℕ) : ℕ → ℕ → List ℤ
+  | 0, _ => []
+  | k + 1, m => (((m % (2 * L + 1) : ℕ) : ℤ) - L) :: unpackVec L k (m / (2 * L + 1))
+
+theorem natAbs_le_vecNorm : ∀ {l : List ℤ} {x : ℤ}, x ∈ l → x.natAbs ≤ vecNorm l
+  | y :: l, x, h => by
+    have ih : x ∈ l → x.natAbs ≤ vecNorm l := natAbs_le_vecNorm
+    simp only [vecNorm, List.map_cons, List.sum_cons] at ih ⊢
+    rcases List.mem_cons.mp h with rfl | h
+    · omega
+    · have := ih h
+      omega
+
+theorem unpackVec_packVec (L : ℕ) : ∀ (l : List ℤ), (∀ x ∈ l, x.natAbs ≤ L) →
+    unpackVec L l.length (packVec L l) = l
+  | [], _ => rfl
+  | x :: l, h => by
+    have hx := h x List.mem_cons_self
+    have hl := unpackVec_packVec L l fun y hy => h y (List.mem_cons_of_mem _ hy)
+    have hb : -(L : ℤ) ≤ x ∧ x ≤ L := by
+      rcases Int.natAbs_eq x with e | e <;> constructor <;> omega
+    have hd : (x + L).toNat < 2 * L + 1 := by omega
+    simp only [List.length_cons, packVec, unpackVec]
+    rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hd,
+      Nat.add_mul_div_left _ _ (by omega : 0 < 2 * L + 1), Nat.div_eq_of_lt hd, zero_add, hl]
+    congr 1
+    omega
+
+/-- `vecNorm (List.zipWith (· + ·) v δ)`, without building the sum (`normAdd_eq`). -/
+def normAdd : List ℤ → List ℤ → ℕ
+  | x :: v, y :: δ => (x + y).natAbs + normAdd v δ
+  | _, _ => 0
+
+/-- `packVec L (List.zipWith (· + ·) v δ)`, without building the sum (`packAdd_eq`). -/
+def packAdd (L : ℕ) : List ℤ → List ℤ → ℕ
+  | x :: v, y :: δ => (x + y + L).toNat + (2 * L + 1) * packAdd L v δ
+  | _, _ => 0
+
+theorem normAdd_eq : ∀ v δ : List ℤ, normAdd v δ = vecNorm (List.zipWith (· + ·) v δ)
+  | [], _ => by simp [normAdd, vecNorm]
+  | _ :: _, [] => by simp [normAdd, vecNorm]
+  | x :: v, y :: δ => by
+    have ih := normAdd_eq v δ
+    simp only [vecNorm] at ih
+    simp [normAdd, vecNorm, ih]
+
+theorem packAdd_eq (L : ℕ) : ∀ v δ : List ℤ, packAdd L v δ = packVec L (List.zipWith (· + ·) v δ)
+  | [], _ => by simp [packAdd, packVec]
+  | _ :: _, [] => by simp [packAdd, packVec]
+  | x :: v, y :: δ => by simp [packAdd, packVec, packAdd_eq L v δ]
+
+theorem zipWith_add_ofFn (f g : Fin n → ℤ) :
+    List.zipWith (· + ·) (List.ofFn f) (List.ofFn g) = List.ofFn fun i => f i + g i :=
+  List.ext_getElem (by simp) fun i h₁ h₂ => by simp
+
+/-- `a < t`, decided without building `(a : WithTop ℕ)`. -/
+def ltTop (a : ℕ) : WithTop ℕ → Bool
+  | none => true
+  | some b => decide (a < b)
+
+theorem ltTop_iff (a : ℕ) (t : WithTop ℕ) : ltTop a t = true ↔ (a : WithTop ℕ) < t := by
+  induction t using WithTop.recTopCoe with
+  | top => exact ⟨fun _ => WithTop.coe_lt_top a, fun _ => rfl⟩
+  | coe b =>
+    show decide (a < b) = true ↔ _
+    simp
+
+/-- An option of the program with what a step needs of it, computed once: its imbalance, its
+landing cost, its landings, and the crossings `(r, G r (T − load))` that fit beside it. -/
+structure BalOpt where
+  δ : List ℤ
+  cost : ℕ
+  size : ℕ
+  cross : List (ℕ × ℕ)
 
 namespace BalData
 
@@ -161,46 +252,82 @@ landings). -/
 def value (p : ℕ) : WithTop ℕ :=
   ((D.layers D.options p)[(zeroVec n, D.s)]?).getD ⊤
 
-/-- The successors of the states of `m` cheaper than `t`. An option is expanded only when the
-state's cost plus the option's is below `t` (its crossings only add to it), so the vector of a
-hopeless successor is never built. -/
-def candidatesBelow (t : WithTop ℕ) (opts : List (List ℤ)) (m : Std.HashMap BKey (WithTop ℕ)) :
-    List (BKey × WithTop ℕ) :=
+/-- A state `(v, j)` packed into one number: `j` is its lowest digit, in base `s + 1`, and the
+vector's packing (`packVec`) the rest. A layer is then a map from numbers to numbers: no list to
+build, hash and compare per state. -/
+def packKey (v : List ℤ) (j : ℕ) : ℕ := j + (D.s + 1) * packVec D.links v
+
+/-- The crossings that fit beside an imbalance of weight `w`: the odd `r ≤ s` with
+`G r (T − w)` finite, with that value. -/
+def crossings (w : ℕ) : List (ℕ × ℕ) :=
+  (oddUpTo D.s).filterMap fun r =>
+    match D.G r (D.T - w) with
+    | some g => some (r, g)
+    | none => none
+
+/-- The options, with their costs, landings and crossings computed once. -/
+def balOpts : List BalOpt :=
+  D.options.map fun δ => ⟨δ, D.optCost δ, optSize (n := n) δ, D.crossings (D.optLoad δ)⟩
+
+/-- The successors cheaper than `t` of the packed states of `m`. An option is expanded only when
+the state's cost plus the option's is below `t` (its crossings only add to it); the successor's
+norm and packing come from the state and the option directly (`normAdd`, `packAdd`), so no vector
+is built per successor. -/
+def candidatesBelow (t : WithTop ℕ) (opts : List BalOpt) (m : Std.HashMap ℕ ℕ) :
+    List (ℕ × ℕ) :=
   m.toList.flatMap fun x =>
-    opts.flatMap fun δ =>
-      if x.2 + (D.optCost δ : WithTop ℕ) < t then
-        let v' := List.ofFn fun i : Fin n => coord x.1.1 i + coord δ i
-        if vecNorm v' ≤ D.links then
-          (oddUpTo D.s).filterMap fun r =>
-            let j' := x.1.2 + optSize (n := n) δ + r
-            let g := D.G r (D.T - D.optLoad δ)
-            if j' ≤ D.s ∧ g ≠ ⊤ ∧ x.2 + (D.optCost δ : WithTop ℕ) + g < t then
-              some ((v', j'), x.2 + (D.optCost δ : WithTop ℕ) + g)
+    let v := unpackVec D.links n (x.1 / (D.s + 1))
+    let j := x.1 % (D.s + 1)
+    opts.flatMap fun o =>
+      if ltTop (x.2 + o.cost) t then
+        if normAdd v o.δ ≤ D.links then
+          let pv := packAdd D.links v o.δ
+          o.cross.filterMap fun y =>
+            if j + o.size + y.1 ≤ D.s ∧ ltTop (x.2 + o.cost + y.2) t then
+              some (j + o.size + y.1 + (D.s + 1) * pv, x.2 + o.cost + y.2)
             else none
         else []
       else []
 
 /-- One layer from the previous one, keeping only the states cheaper than `t`: a checker that
-only needs to know whether some configuration costs less than `t` explores far fewer states. -/
-def stepBelow (t : WithTop ℕ) (opts : List (List ℤ)) (m : Std.HashMap BKey (WithTop ℕ)) :
-    Std.HashMap BKey (WithTop ℕ) :=
-  (D.candidatesBelow t opts m).foldl (fun acc x => insertMin acc x.1 x.2) ∅
+only needs to know whether some configuration costs less than `t` explores far fewer states. The
+candidates are inserted as they are found, never listed (`stepBelow_eq`). -/
+def stepBelow (t : WithTop ℕ) (opts : List BalOpt) (m : Std.HashMap ℕ ℕ) : Std.HashMap ℕ ℕ :=
+  m.fold (init := ∅) fun acc k c =>
+    let v := unpackVec D.links n (k / (D.s + 1))
+    let j := k % (D.s + 1)
+    opts.foldl (init := acc) fun acc o =>
+      if ltTop (c + o.cost) t then
+        if normAdd v o.δ ≤ D.links then
+          let pv := packAdd D.links v o.δ
+          o.cross.foldl (init := acc) fun acc y =>
+            if j + o.size + y.1 ≤ D.s ∧ ltTop (c + o.cost + y.2) t then
+              insertMin acc (j + o.size + y.1 + (D.s + 1) * pv) (c + o.cost + y.2)
+            else acc
+        else acc
+      else acc
 
-/-- The layers `0, …, q` of the program pruned at `t`. -/
-def layersBelow (t : WithTop ℕ) (opts : List (List ℤ)) : ℕ → Std.HashMap BKey (WithTop ℕ)
-  | 0 => (∅ : Std.HashMap BKey (WithTop ℕ)).insert (zeroVec n, 0) 0
+/-- The layers `0, …, q` of the program pruned at `t`, on packed states. -/
+def layersBelow (t : WithTop ℕ) (opts : List BalOpt) : ℕ → Std.HashMap ℕ ℕ
+  | 0 => (∅ : Std.HashMap ℕ ℕ).insert (D.packKey (zeroVec n) 0) 0
   | q + 1 => D.stepBelow t opts (layersBelow t opts q)
 
 /-- The value of the program pruned at `t` for `p` planes: at most the cost of every balanced
 configuration cheaper than `t` (`BalData.valueBelow_le_totalCost`), `⊤` when none is. -/
 def valueBelow (t : WithTop ℕ) (p : ℕ) : WithTop ℕ :=
-  ((D.layersBelow t D.options p)[(zeroVec n, D.s)]?).getD ⊤
+  match (D.layersBelow t D.balOpts p)[D.packKey (zeroVec n) D.s]? with
+  | some c => (c : WithTop ℕ)
+  | none => ⊤
 
 end BalData
 
 /-! ### The layers dominate the configuration's prefixes -/
 
-theorem insertMin_self (m : Std.HashMap BKey (WithTop ℕ)) (k : BKey) (c : WithTop ℕ) :
+section InsertMin
+
+variable {κ β : Type} [BEq κ] [Hashable κ] [LawfulBEq κ] [LinearOrder β]
+
+theorem insertMin_self (m : Std.HashMap κ β) (k : κ) (c : β) :
     ∃ c', (insertMin m k c)[k]? = some c' ∧ c' ≤ c ∧ ∀ c₀, m[k]? = some c₀ → c' ≤ c₀ := by
   unfold insertMin
   cases h : m[k]? with
@@ -212,7 +339,7 @@ theorem insertMin_self (m : Std.HashMap BKey (WithTop ℕ)) (k : BKey) (c : With
         simp only [Option.some.injEq] at h₁; subst h₁; exact hc.le⟩
     · exact ⟨c₀, h, not_lt.mp hc, fun c₁ h₁ => by simp at h₁; rw [h₁]⟩
 
-theorem insertMin_other (m : Std.HashMap BKey (WithTop ℕ)) {k k' : BKey} (c : WithTop ℕ)
+theorem insertMin_other (m : Std.HashMap κ β) {k k' : κ} (c : β)
     (h : k ≠ k') : (insertMin m k c)[k']? = m[k']? := by
   unfold insertMin
   have hb : (k == k') = false := by simpa using h
@@ -225,10 +352,10 @@ theorem insertMin_other (m : Std.HashMap BKey (WithTop ℕ)) {k k' : BKey} (c : 
     · rfl
 
 /-- Folding `insertMin` keeps every inserted state, at a cost no larger. -/
-theorem foldl_insertMin : ∀ (L : List (BKey × WithTop ℕ)) (m : Std.HashMap BKey (WithTop ℕ)),
+theorem foldl_insertMin : ∀ (L : List (κ × β)) (m : Std.HashMap κ β),
     (∀ x ∈ L, ∃ c', (L.foldl (fun acc x => insertMin acc x.1 x.2) m)[x.1]? = some c' ∧
       c' ≤ x.2) ∧
-    ∀ (k : BKey) (c₀ : WithTop ℕ), m[k]? = some c₀ →
+    ∀ (k : κ) (c₀ : β), m[k]? = some c₀ →
       ∃ c', (L.foldl (fun acc x => insertMin acc x.1 x.2) m)[k]? = some c' ∧ c' ≤ c₀
   | [], m => ⟨by simp, fun k c₀ h => ⟨c₀, h, le_rfl⟩⟩
   | y :: L, m => by
@@ -246,6 +373,8 @@ theorem foldl_insertMin : ∀ (L : List (BKey × WithTop ℕ)) (m : Std.HashMap 
         obtain ⟨c'', hc'', hle'⟩ := ih₂ y.1 c' hc'
         exact ⟨c'', hc'', hle'.trans (hle c₀ hk)⟩
       · exact ih₂ k c₀ (by rw [insertMin_other m y.2 hky]; exact hk)
+
+end InsertMin
 
 /-- A plane of a configuration, as the program sees it: its imbalance, its number of crossings,
 and an upper bound on its cost. -/
@@ -361,17 +490,50 @@ theorem sum_map_sub_eq : ∀ (P : List (ℕ × ℕ)),
     push_cast
     ring
 
-/-- **The pruned layers dominate the prefixes** of every configuration cheaper than `t`: as
-`BalData.layers_dominate`, since costs only grow along a configuration, so every prefix of it is
-cheaper than `t` too and survives the pruning. -/
+/-- The fused step inserts exactly the candidates, in order. -/
+theorem BalData.stepBelow_eq (D : BalData n) (t : WithTop ℕ) (opts : List BalOpt)
+    (m : Std.HashMap ℕ ℕ) :
+    D.stepBelow t opts m =
+      (D.candidatesBelow t opts m).foldl (fun acc x => insertMin acc x.1 x.2) ∅ := by
+  simp only [BalData.stepBelow, BalData.candidatesBelow, Std.HashMap.fold_eq_foldl_toList,
+    List.foldl_flatMap]
+  congr 1
+  funext acc x
+  congr 1
+  funext acc o
+  split_ifs
+  · rw [List.foldl_filterMap]
+    congr 1
+    funext acc y
+    split_ifs <;> rfl
+  · rfl
+  · rfl
+
+/-- A packed state decodes to itself. -/
+theorem BalData.unpack_packKey (D : BalData n) {v : List ℤ} {j : ℕ} (hv : v.length = n)
+    (hb : vecNorm v ≤ D.links) (hj : j ≤ D.s) :
+    unpackVec D.links n (D.packKey v j / (D.s + 1)) = v ∧ D.packKey v j % (D.s + 1) = j := by
+  have hjs : j < D.s + 1 := Nat.lt_succ_of_le hj
+  unfold BalData.packKey
+  rw [Nat.add_mul_div_left _ _ (Nat.succ_pos _), Nat.div_eq_of_lt hjs, zero_add,
+    Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hjs]
+  refine ⟨?_, rfl⟩
+  have h := unpackVec_packVec D.links v fun x hx => (natAbs_le_vecNorm hx).trans hb
+  rwa [hv] at h
+
+/-- **The pruned layers dominate the prefixes** of every configuration cheaper than `t`: after `q`
+planes, the layer holds the prefix's packed state at a cost no larger than the prefix's, since
+costs only grow along a configuration, so every prefix of it is cheaper than `t` too and survives
+the pruning. -/
 theorem BalData.layersBelow_dominate (D : BalData n) (t : WithTop ℕ) (ps : List (PlaneOpt n))
     (hps : ∀ x ∈ ps, D.PlaneOK x)
     (hnorm : ∀ q ≤ ps.length, vecNorm (List.ofFn (BalData.sumδ (ps.take q))) ≤ D.links)
     (hj : BalData.sumJ ps ≤ D.s) (ht : (((ps.map PlaneOpt.cost).sum : ℕ) : WithTop ℕ) < t) :
-    ∀ q ≤ ps.length, ∃ c', (D.layersBelow t D.options q)[(List.ofFn (BalData.sumδ (ps.take q)),
-      BalData.sumJ (ps.take q))]? = some c' ∧ c' ≤ (((ps.take q).map PlaneOpt.cost).sum : WithTop ℕ)
+    ∀ q ≤ ps.length, ∃ c' : ℕ, (D.layersBelow t D.balOpts q)[D.packKey
+      (List.ofFn (BalData.sumδ (ps.take q))) (BalData.sumJ (ps.take q))]? = some c' ∧
+      c' ≤ ((ps.take q).map PlaneOpt.cost).sum
   | 0, _ => by
-    refine ⟨0, ?_, by simp⟩
+    refine ⟨0, ?_, Nat.zero_le _⟩
     have h0 : List.ofFn (BalData.sumδ (ps.take 0)) = zeroVec n := by
       simp only [List.take_zero, zeroVec]
       rfl
@@ -383,52 +545,66 @@ theorem BalData.layersBelow_dominate (D : BalData n) (t : WithTop ℕ) (ps : Lis
     set x := ps[q]'(by omega) with hx
     have htake : ps.take (q + 1) = ps.take q ++ [x] := List.take_succ_eq_append_getElem (by omega)
     obtain ⟨hopt, hr, hG, hcost⟩ := hps x (List.getElem_mem _)
-    have hjq : BalData.sumJ (ps.take (q + 1)) ≤ D.s := by
+    obtain ⟨g, hg⟩ := WithTop.ne_top_iff_exists.mp hG
+    rw [← hg] at hcost
+    have hcost' : D.optCost (List.ofFn x.δ) + g ≤ x.cost := by
+      have h : ((D.optCost (List.ofFn x.δ) + g : ℕ) : WithTop ℕ) ≤ (x.cost : WithTop ℕ) := hcost
+      exact WithTop.coe_le_coe.mp h
+    have hJle : ∀ q', BalData.sumJ (ps.take q') ≤ D.s := fun q' => by
       refine le_trans ?_ hj
-      have := List.take_append_drop (q + 1) ps
-      conv_rhs => rw [← this]
-      simp only [BalData.sumJ, List.map_append, List.sum_append]
-      omega
+      simp only [BalData.sumJ, List.map_take]
+      exact sum_take_le _ _
     -- The candidate's cost is at most the prefix's, hence below `t`.
-    have hcand : c' + (D.optCost (List.ofFn x.δ) : WithTop ℕ) +
-        D.G x.r (D.T - D.optLoad (List.ofFn x.δ)) ≤
-          (((ps.take (q + 1)).map PlaneOpt.cost).sum : WithTop ℕ) := by
+    have hcand : c' + D.optCost (List.ofFn x.δ) + g ≤ ((ps.take (q + 1)).map PlaneOpt.cost).sum := by
       rw [htake, List.map_append, List.sum_append, List.map_cons, List.map_nil, List.sum_cons,
-        List.sum_nil, add_zero, Nat.cast_add, add_assoc]
-      exact add_le_add hle hcost
-    have hprefix : (((ps.take (q + 1)).map PlaneOpt.cost).sum : WithTop ℕ) ≤
-        (((ps.map PlaneOpt.cost).sum : ℕ) : WithTop ℕ) := by
+        List.sum_nil, add_zero]
+      omega
+    have hprefix : ((ps.take (q + 1)).map PlaneOpt.cost).sum ≤ (ps.map PlaneOpt.cost).sum := by
       rw [List.map_take]
-      exact WithTop.coe_le_coe.mpr (sum_take_le _ _)
-    have hlt : c' + (D.optCost (List.ofFn x.δ) : WithTop ℕ) +
-        D.G x.r (D.T - D.optLoad (List.ofFn x.δ)) < t := (hcand.trans hprefix).trans_lt ht
-    have hpre : c' + (D.optCost (List.ofFn x.δ) : WithTop ℕ) < t :=
-      (le_add_right le_rfl).trans_lt hlt
-    -- The candidate built from the prefix state and plane `x` survives the pruning.
-    have hmem : ((List.ofFn (BalData.sumδ (ps.take (q + 1))), BalData.sumJ (ps.take (q + 1))),
-        c' + (D.optCost (List.ofFn x.δ) : WithTop ℕ) +
-          D.G x.r (D.T - D.optLoad (List.ofFn x.δ))) ∈ D.candidatesBelow t D.options
-          (D.layersBelow t D.options q) := by
-      simp only [BalData.candidatesBelow, List.mem_flatMap]
-      refine ⟨((List.ofFn (BalData.sumδ (ps.take q)), BalData.sumJ (ps.take q)), c'),
-        Std.HashMap.mem_toList_iff_getElem?_eq_some.mpr hc', List.ofFn x.δ, hopt, ?_⟩
-      have hv : (List.ofFn fun i : Fin n => coord (List.ofFn (BalData.sumδ (ps.take q))) i +
-          coord (List.ofFn x.δ) i) = List.ofFn (BalData.sumδ (ps.take (q + 1))) := by
-        congr 1
-        funext i
-        simp [coord_ofFn, htake, BalData.sumδ]
-      simp only [ite_eq_left hpre, hv, ite_eq_left (hnorm (q + 1) hq)]
+      exact sum_take_le _ _
+    have hlt : ((c' + D.optCost (List.ofFn x.δ) + g : ℕ) : WithTop ℕ) < t :=
+      lt_of_le_of_lt (WithTop.coe_le_coe.mpr (hcand.trans hprefix)) ht
+    have hpre : ((c' + D.optCost (List.ofFn x.δ) : ℕ) : WithTop ℕ) < t :=
+      lt_of_le_of_lt (WithTop.coe_le_coe.mpr (Nat.le_add_right _ _)) hlt
+    -- The prefix state decodes, and plane `x` extends it.
+    have hdec := D.unpack_packKey (v := List.ofFn (BalData.sumδ (ps.take q)))
+      (j := BalData.sumJ (ps.take q)) (by simp) (hnorm q (by omega)) (hJle q)
+    have hv : List.zipWith (· + ·) (List.ofFn (BalData.sumδ (ps.take q))) (List.ofFn x.δ) =
+        List.ofFn (BalData.sumδ (ps.take (q + 1))) := by
+      rw [zipWith_add_ofFn]
+      congr 1
+      funext i
+      simp [htake, BalData.sumδ]
+    have hj' : BalData.sumJ (ps.take q) + optSize (n := n) (List.ofFn x.δ) + x.r =
+        BalData.sumJ (ps.take (q + 1)) := by
+      simp only [BalData.sumJ, htake, List.map_append, List.sum_append, List.map_cons,
+        List.map_nil, List.sum_cons, List.sum_nil]
+      omega
+    have hcr : (x.r, g) ∈ D.crossings (D.optLoad (List.ofFn x.δ)) := by
+      unfold BalData.crossings
       refine List.mem_filterMap.mpr ⟨x.r, hr, ?_⟩
-      have hj' : BalData.sumJ (ps.take q) + optSize (n := n) (List.ofFn x.δ) + x.r =
-          BalData.sumJ (ps.take (q + 1)) := by
-        simp only [BalData.sumJ, htake, List.map_append, List.sum_append, List.map_cons,
-          List.map_nil, List.sum_cons, List.sum_nil]
-        omega
-      simp only [hj']
-      rw [ite_eq_left ⟨hjq, hG, hlt⟩]
-    obtain ⟨hdom, -⟩ := foldl_insertMin (D.candidatesBelow t D.options (D.layersBelow t D.options q)) ∅
+      rw [← hg]
+    -- The candidate built from the prefix state and plane `x` survives the pruning.
+    have hmem : (D.packKey (List.ofFn (BalData.sumδ (ps.take (q + 1))))
+        (BalData.sumJ (ps.take (q + 1))), c' + D.optCost (List.ofFn x.δ) + g) ∈
+          D.candidatesBelow t D.balOpts (D.layersBelow t D.balOpts q) := by
+      unfold BalData.candidatesBelow
+      refine List.mem_flatMap.mpr ⟨(D.packKey (List.ofFn (BalData.sumδ (ps.take q)))
+        (BalData.sumJ (ps.take q)), c'), Std.HashMap.mem_toList_iff_getElem?_eq_some.mpr hc', ?_⟩
+      refine List.mem_flatMap.mpr ⟨⟨List.ofFn x.δ, D.optCost (List.ofFn x.δ),
+        optSize (n := n) (List.ofFn x.δ), D.crossings (D.optLoad (List.ofFn x.δ))⟩,
+        List.mem_map.mpr ⟨_, hopt, rfl⟩, ?_⟩
+      simp only [hdec.1, hdec.2, (ltTop_iff _ _).mpr hpre, ite_true, normAdd_eq, packAdd_eq, hv,
+        ite_eq_left (hnorm (q + 1) hq)]
+      refine List.mem_filterMap.mpr ⟨(x.r, g), hcr, ?_⟩
+      dsimp only
+      rw [hj', ite_eq_left ⟨hJle (q + 1), (ltTop_iff _ _).mpr hlt⟩, BalData.packKey]
+    obtain ⟨hdom, -⟩ := foldl_insertMin (D.candidatesBelow t D.balOpts (D.layersBelow t D.balOpts q)) ∅
     obtain ⟨c₃, h₃, hle₃⟩ := hdom _ hmem
-    exact ⟨c₃, h₃, hle₃.trans hcand⟩
+    refine ⟨c₃, ?_, hle₃.trans hcand⟩
+    show (D.stepBelow t D.balOpts (D.layersBelow t D.balOpts q))[_]? = _
+    rw [D.stepBelow_eq]
+    exact h₃
 
 section Planes
 
@@ -714,19 +890,18 @@ theorem BalData.valueBelow_le_totalCost (D : BalData n) (dR dbR : Fin n → ℕ)
   obtain ⟨hok, hnorm, hJ⟩ := D.planeOpts_facts dR dbR dc hdW hpW hlinks hG cfg hsize hload
   set ps := cfg.planeOpts D.c with hps
   have hlen : ps.length = p := by simp [hps, RoleConfig.planeOpts]
-  have htot : (((ps.map PlaneOpt.cost).sum : ℕ) : WithTop ℕ) = (totalCost D.c cfg.groups : WithTop ℕ) := by
+  have htot : (ps.map PlaneOpt.cost).sum = totalCost D.c cfg.groups := by
     simp only [hps, RoleConfig.planeOpts, List.map_ofFn, List.sum_ofFn, Function.comp_def,
       totalCost]
-  obtain ⟨c', hc', hle⟩ := D.layersBelow_dominate t ps hok hnorm hJ.le (htot ▸ ht) p (by omega)
+  obtain ⟨c', hc', hle⟩ := D.layersBelow_dominate t ps hok hnorm hJ.le (by rw [htot]; exact ht)
+    p (by omega)
   have htk : ps.take p = ps := by rw [← hlen, List.take_length]
   rw [htk] at hc' hle
   rw [hJ, cfg.sumδ_planeOpts] at hc'
   have hz : (List.ofFn fun _ : Fin n => (0 : ℤ)) = zeroVec n := rfl
   rw [hz] at hc'
   unfold BalData.valueBelow
-  rw [hc', Option.getD_some]
-  refine hle.trans (le_of_eq ?_)
-  simp only [hps, RoleConfig.planeOpts, List.map_ofFn, List.sum_ofFn, Function.comp_def,
-    totalCost]
+  rw [hc']
+  exact WithTop.coe_le_coe.mpr (hle.trans htot.le)
 
 end ZenoFront
