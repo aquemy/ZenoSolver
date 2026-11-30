@@ -408,6 +408,7 @@ window.Quarto = {
   <li><a href="#splitting-the-landings-among-the-planes" id="toc-splitting-the-landings-among-the-planes" class="nav-link" data-scroll-target="#splitting-the-landings-among-the-planes">Splitting the landings among the planes</a></li>
   <li><a href="#waiting-can-cost-time" id="toc-waiting-can-cost-time" class="nav-link" data-scroll-target="#waiting-can-cost-time">Waiting can cost time</a></li>
   </ul></li>
+  <li><a href="#proved" id="toc-proved" class="nav-link" data-scroll-target="#proved">What is proved</a></li>
   </ul>
 </nav>
     </div>
@@ -442,7 +443,7 @@ window.Quarto = {
 <!-- The example instance, its front and its plans come from zeno: site/gen_problem.py writes
      site/problem/plans.json and site/_problem-example.md. The figure site/images/multizenotravel.svg
      is drawn for the same instance (site/problem/example.dat). -->
-<p>MultiZenoTravel is a planning problem with two objectives. Planes carry passengers from a start hub to a goal hub through intermediate cities. Each landing in an intermediate city has a price, and the cheap cities are the far ones. A plan is judged on its <strong>cost</strong>, the sum of its landing prices, and on its <strong>makespan</strong>, the time at which the last plane reaches the goal. No plan is best on both counts, so the answer is a <strong>Pareto front</strong>: every (cost, makespan) pair that some plan achieves and that no other plan matches or beats on both. ZenoSolver computes it exactly.</p>
+<p>MultiZenoTravel is a planning problem with two objectives. Planes carry passengers from a start hub to a goal hub through intermediate cities. Each landing in an intermediate city has a price, and the cheap cities are the far ones. A plan is judged on its <strong>cost</strong>, the sum of its landing prices, and on its <strong>makespan</strong>, the time at which the last plane reaches the goal. No plan is best on both counts, so the answer is a <strong>Pareto front</strong>: every (cost, makespan) pair that some plan achieves and that no other plan matches or beats on both. ZenoSolver computes it exactly in the settings listed under <a href="#proved">What is proved</a>, and brackets it in the others.</p>
 <section id="model" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="model">The model</h2>
 <div class="zs-figure page-columns page-full">
@@ -553,16 +554,64 @@ Front, as (cost, makespan): (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36
 </section>
 <section id="splitting-the-landings-among-the-planes" class="level3">
 <h3 class="anchored" data-anchor-id="splitting-the-landings-among-the-planes">Splitting the landings among the planes</h3>
-<p>Even for a fixed multiset of landings, the best split is a scheduling problem, and the natural greedy rule, longest landing first onto the least-loaded plane, is not exact. On the instance <code>lpt-counterexample</code> of the <a href="./instances/index.html">catalogue</a> (two cities, <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>), three landings in the <span class="math inline">\(d = 10\)</span> city and five in the <span class="math inline">\(d = 6\)</span> city split as <span class="math inline">\(\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}\)</span>: both planes fly 60, which gives the front point (260, 60). Longest first ends at 64, a makespan that the cheaper point (240, 64) already reaches (<a href="./proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>). Deciding whether a multiset can be flown within a given makespan is strongly NP-complete (<a href="./proofs.html#node-theorem-7-1" title="Theory note, §7">Theorem 7.1</a> <span class="badge ok">machine-checked</span>), so no polynomial rule of this kind is exact unless P = NP.</p>
+<p>Even for a fixed multiset of landings, the best split is a scheduling problem, and the natural greedy rule, longest landing first onto the least-loaded plane, is not exact. On the instance <code>lpt-counterexample</code> of the <a href="./instances/index.html">catalogue</a> (two cities, <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>), three landings in the <span class="math inline">\(d = 10\)</span> city and five in the <span class="math inline">\(d = 6\)</span> city split as <span class="math inline">\(\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}\)</span>: both planes fly 60, which gives the front point (260, 60). Longest first ends at 64, a makespan that the cheaper point (240, 64) already reaches (<a href="./proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>). Deciding whether a multiset can be flown within a given makespan is strongly NP-hard: <a href="./proofs.html#node-theorem-7-1" title="Theory note, §7">Theorem 7.1</a> <span class="badge ok">machine-checked</span>, proved in Lean, reduces 3-Partition to it, and 3-Partition is strongly NP-complete (Garey and Johnson, a cited result). So no polynomial rule of this kind is exact unless P = NP.</p>
 </section>
 <section id="waiting-can-cost-time" class="level3">
 <h3 class="anchored" data-anchor-id="waiting-can-cost-time">Waiting can cost time</h3>
 <p>In a symmetric instance, waiting never costs time: the plans of <a href="./proofs.html#node-theorem-4-1" title="Theory note, §4">Theorem 4.1</a> <span class="badge ok">machine-checked</span> end at the largest flight time of a plane. When the two hubs are at different distances (<span class="math inline">\(\bar d_i \ne d_i\)</span>), a plane can reach a city before the passenger it must collect. <a href="./proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span> gives an instance with two cities, <span class="math inline">\(d = (3, 19)\)</span>, <span class="math inline">\(\bar d = (3, 11)\)</span>, <span class="math inline">\(c = (5, 1)\)</span>, <span class="math inline">\(t = 7\)</span> and <span class="math inline">\(p = 4\)</span>. At cost 14 the flight times of the planes fit within 72, but the plane that collects three passengers in city 2 gets there at time 17, before the first drop-off can arrive at 19. It waits, and the plan ends at 74, which is the front point of cost 14. In this non-symmetric case zeno brackets the front between plans and lower bounds, and says on its standard error whether the two meet.</p>
+</section>
+</section>
+<section id="proved" class="level2">
+<h2 class="anchored" data-anchor-id="proved">What is proved</h2>
+<p>The two hubs rank the central cities by their durations: <span class="math inline">\(C_I\)</span> by <span class="math inline">\(d_i\)</span>, <span class="math inline">\(C_G\)</span> by <span class="math inline">\(\bar d_i\)</span>. Two cities <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are <em>crossed</em> when the hubs rank them in opposite orders, <span class="math inline">\(d_x &lt; d_y\)</span> and <span class="math inline">\(\bar d_y &lt; \bar d_x\)</span>: one is nearer <span class="math inline">\(C_I\)</span>, the other nearer <span class="math inline">\(C_G\)</span>. An instance is <em>aligned</em> when no two of its cities are crossed (<a href="./proofs.html#node-definition-1-8" title="Theory note, §1.6">Definition 1.8</a> <span class="badge ok">Lean definition</span>). Every symmetric instance is aligned, and the costs play no part.</p>
+<p>Whether the front is known exactly depends on the durations and on the flights between central cities. Three conditions on those flights matter (<a href="./proofs.html#node-definition-1-4" title="Theory note, §1.4">Definition 1.4</a> <span class="badge ok">Lean definition</span>):</p>
+<ul>
+<li><strong>(H)</strong>, the hub triangles: flying from <span class="math inline">\(C_I\)</span> to a city directly is never slower than through another central city. (A1), central flights never faster than through a hub, implies it, and so does the triangle inequality (AΔ) (<a href="./proofs.html#node-lemma-1-5" title="Theory note, §1.4">Lemma 1.5</a> <span class="badge ok">machine-checked</span>);</li>
+<li><strong>(T)</strong>: (H) for both hubs, <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span>; the triangle inequality implies it;</li>
+<li><strong>(A1-NS)</strong>: every central flight lasts at least as long as the shorter detour through a hub.</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Durations</th>
+<th>Flights between central cities</th>
+<th>Front</th>
+<th>Proved in Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>symmetric</td>
+<td>(H)</td>
+<td>exact; a solver proved in Lean computes it</td>
+<td><a href="./proofs.html#node-theorem-4-5" title="Theory note, §4">Theorem 4.5</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-6-9" title="Theory note, §6">Theorem 6.9</a> <span class="badge ok">machine-checked</span></td>
+</tr>
+<tr class="even">
+<td>non-symmetric</td>
+<td>(A1-NS)</td>
+<td>exact</td>
+<td><p><a href="./proofs.html#node-corollary-5-6" title="Theory note, §5">Corollary 5.6</a> <span class="badge ok">machine-checked</span></p></td>
+</tr>
+<tr class="odd">
+<td>non-symmetric, aligned</td>
+<td>(T)</td>
+<td>exact, whatever the central flights within (T)</td>
+<td><a href="./proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-corollary-5-13" title="Theory note, §5">Corollary 5.13</a> <span class="badge ok">machine-checked</span></td>
+</tr>
+<tr class="even">
+<td>non-symmetric, with a crossed pair</td>
+<td>some flight shorter than both detours through the hubs: (A1-NS) fails</td>
+<td>open: zeno prints a bracket</td>
+<td><p><a href="./proofs.html#node-example-5-10" title="Theory note, §5">Example 5.10</a> <span class="badge ok">machine-checked</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>The last row is open because a short flight between two crossed cities can save time that no plan through the hubs saves. In <a href="./proofs.html#node-example-5-10" title="Theory note, §5">Example 5.10</a> <span class="badge ok">machine-checked</span> (<span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), a plan of cost 15 and makespan 8 uses the central flight, and Lean proves that no configuration of the kind the theorems above use reaches makespan 8 (<a href="./proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>). On that instance zeno, whose plans do not use central flights, prints only (4, 10), names the crossed pair, and reports a bracket rather than a front.</p>
+<p>Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in Lean accept it (<a href="./proofs.html#node-theorem-8-2" title="Theory note, §8">Theorem 8.2</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-7" title="Theory note, §8">Theorem 8.7</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-8" title="Theory note, §8">Theorem 8.8</a> <span class="badge ok">machine-checked</span>). An aligned instance whose central flights violate (A1-NS) is on the <a href="./instances/known-fronts.html#checked">known fronts</a> page.</p>
 <script src="js/fronts.js"></script>
 <script src="js/plan-viewer.js"></script>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

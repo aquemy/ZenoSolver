@@ -4,11 +4,12 @@
     python3 site/gen_pages.py [--zeno build/release/zeno]
 
 * `site/_results-*.md`: the figures of the results page, computed from the committed baselines
-  (`bench/baselines/*/apple-m4-max/*.json`), never typed by hand;
+  (`bench/baselines/*/apple-m4-max/*.json`) and, for the aligned experiments, from
+  `experiments/results/E11_*/summary.json` and `E12_*/summary.json`, never typed by hand;
 * `site/solver/_zeno-help.md`: the output of `zeno --help`, when a built `zeno` is found (the
   committed copy is kept otherwise);
 * `site/solver/_certificate-format.md`: `doc/certificate-format.md` without its title;
-* `site/instances/_suites*.md`, `_golden.md`, `_table1.md`: the benchmark suites
+* `site/instances/_suites*.md`, `_golden.md`, `_table1.md`: the test and timing suites
   (`bench/instances/*.txt`), the golden instances (`tests/golden`) and the Table 1 front sizes;
 * `site/instances/_pddl-*.md`: the PDDL domain file, and a problem written by `zeno pddl`.
 """
@@ -21,6 +22,7 @@ import re
 import statistics
 import subprocess
 import tempfile
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
@@ -181,7 +183,7 @@ def comments(path: Path) -> list[str]:
 
 
 def suites() -> None:
-    """The benchmark suites and the golden instances, from their files."""
+    """The test and timing suites and the golden instances, from their files."""
     _, zeno = load("zeno", "zeno")
     sizes = {r["name"]: r.get("front_size") for r in zeno}
     out = ["| Suite | Instances | Content (from the file's header) |", "|---|--:|---|"]
@@ -239,6 +241,39 @@ def pddl(exe: Path | None) -> None:
         raise SystemExit("pages: no built zeno and no committed instances/_pddl-problem.md")
 
 
+def percent(x: float) -> str:
+    """0.2015 -> '20.2%': half up on the decimal value, as a reader rounds."""
+    return f"{(Decimal(str(x)) * 100).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)}%"
+
+
+def aligned_experiments() -> None:
+    """E11 and E12, the aligned instances, from their summary.json (never typed by hand)."""
+    def summary(name: str) -> dict:
+        s = json.loads((ROOT / "experiments" / "results" / name / "summary.json").read_text())
+        if not s.get("passed"):
+            raise SystemExit(f"pages: {name} did not pass its criterion; the results page says it did")
+        return s
+
+    m11 = summary("E11_aligned_conjecture")["metrics"]
+    m12 = summary("E12_aligned_fronts")["metrics"]
+    lo, hi = m11["crossed_changed_ci95"]
+    rows = ["| Experiment | Instances | What is compared | Result |", "|---|--:|---|---|",
+            f"| E11, aligned | {m11['aligned_compared']:,} | the least cost at each of "
+            f"{m11['aligned_levels_compared']:,} makespans, with and without central flights | "
+            f"{m11['aligned_counterexamples']:,} differ |",
+            f"| E11, crossed control | {m11['crossed_compared']:,} | the front, with and without central "
+            f"flights | {m11['crossed_changed']:,} differ ({percent(m11['crossed_changed_share'])}, 95% "
+            f"interval {percent(lo)} to {percent(hi)}) |",
+            f"| E12 | {m12['compared']:,} | `zeno`'s front, certified under `T+AL`, against the front of "
+            f"all plans | {m12['differences']:,} differ; {m12['certificates_accepted_by_both_checkers']:,} "
+            f"certificates accepted by both checkers |",
+            "",
+            f"The two solvers of E11 disagree on {m11['solver_disagreements']:,} instances, and "
+            f"{m11['aligned_unresolved'] + m11['crossed_unresolved']:,} instances of E11 and "
+            f"{m12['unresolved']:,} of E12 are left unresolved."]
+    (SITE / "_results-aligned.md").write_text("\n".join(rows) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--zeno", type=Path, help="path of a built zeno (default: build/*/zeno)")
@@ -246,6 +281,7 @@ def main() -> None:
     (SITE / "solver").mkdir(exist_ok=True)
     (SITE / "instances").mkdir(exist_ok=True)
     results()
+    aligned_experiments()
     zeno_help(a.zeno)
     certificate_format()
     suites()

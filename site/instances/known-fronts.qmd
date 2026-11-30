@@ -53,19 +53,15 @@ $$\mathcal F = \{(2(N^2 - 1) - 2T,\ 2T) : N - 1 \le T \le N(N-1)\}.$$
 Every point has cost + makespan $= 2(N^2 - 1)$. The front runs from $(2N(N-1),\ 2(N-1))$, the
 fastest, to $(2(N-1),\ 2N(N-1))$, the cheapest, and has exactly
 $$(N-1)^2 + 1 \text{ points}.$$
-`zeno` reproduces it for every $N$ up to 50 (2,402 points at $N = 50$). The benchmark suite
+`zeno` reproduces it for every $N$ up to 50 (2,402 points at $N = 50$). The timing suite
 `paper-table1` holds $N = 3, \dots, 10$:
 
 {{< include _table1.md >}}
 
 ### What the closed form does not cover
 
-- **Offset progressions** $d_i = a + bi$ with $a > 0$: $G$ need not be convex and $L < E$ occurs.
-  With $d = (5, 7, 9, 11)$, $c_i = 24 - 2d_i$, $t = 7$ and $p = 4$, $L(20) = 80 < E(20) = 84$.
-- **The other generator families** (log, sqrt, $2^i$, staircase) have no closed form. On them the
-  front needs the general algorithm, and a greedy schedule of the landings can miss points.
-  Whether such a greedy is exact on the linear family is open (revision 2 of the note conjectured
-  it); it agreed on 115 small instances.
+**Offset progressions** $d_i = a + bi$ with $a > 0$: $G$ need not be convex and $L < E$ occurs.
+With $d = (5, 7, 9, 11)$, $c_i = 24 - 2d_i$, $t = 7$ and $p = 4$, $L(20) = 80 < E(20) = 84$.
 
 ## The ends of every front {#ends}
 
@@ -97,3 +93,22 @@ certificate checks its end points against them.
   kind ({{< node "Proposition 5.7" >}}).
 - **Zero costs**, $n = 1$, $d_1 = 1$, $c_1 = 0$, $t = 5$, $p = 3$: the front is the single point
   (0, 6), and plans with more than $s$ landings also reach it ({{< node "Example 4.6" >}}).
+- **An aligned instance**, non-symmetric: $d = (4, 6, 9)$, $\bar d = (5, 7, 8)$, $c = (9, 4, 1)$,
+  $t = 4$, $p = 2$, and central flights $d_c(1, 2) = 3$, $d_c(1, 3) = 5$, $d_c(2, 3) = 3$. Every
+  central flight is shorter than both detours through the hubs, so (A1-NS) fails, but the flights
+  satisfy the hub triangles (T) and the hubs rank the cities alike. `zeno` finds 13 points, (6, 51),
+  (9, 49), (12, 47), (15, 45), (18, 43), (21, 41), (24, 39), (29, 37), (34, 35), (39, 33), (44, 31),
+  (49, 29) and (54, 27), and reports "the front is exact, assuming T+AL"
+  ({{< node "Theorem 5.12" >}}). Its certificate lists `T+AL`, `zeno check` accepts it, and the Lean
+  checker is proved sound for such certificates ({{< node "Theorem 8.8" >}}). The data file, for
+  `zeno -n 3 -t 4 -p 2 -d aligned.dat`:
+
+  ```text
+  4 6 9
+  5 7 8
+  9 4 1
+  central
+  0 3 5
+  3 0 3
+  5 3 0
+  ```

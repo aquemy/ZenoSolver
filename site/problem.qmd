@@ -13,7 +13,8 @@ hub to a goal hub through intermediate cities. Each landing in an intermediate c
 and the cheap cities are the far ones. A plan is judged on its **cost**, the sum of its landing
 prices, and on its **makespan**, the time at which the last plane reaches the goal. No plan is best
 on both counts, so the answer is a **Pareto front**: every (cost, makespan) pair that some plan
-achieves and that no other plan matches or beats on both. ZenoSolver computes it exactly.
+achieves and that no other plan matches or beats on both. ZenoSolver computes it exactly in the
+settings listed under [What is proved](#proved), and brackets it in the others.
 
 ## The model {#model}
 
@@ -149,8 +150,9 @@ $c = (40, 20)$, $t = 5$, $p = 2$), three landings in the $d = 10$ city and five 
 split as $\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}$: both planes fly 60, which gives the front point
 (260, 60). Longest first ends at 64, a makespan that the cheaper point (240, 64) already reaches
 ({{< node "Proposition 4.8" >}}). Deciding whether a multiset can be flown within a given makespan is strongly
-NP-complete ({{< node "Theorem 7.1" >}}), so no polynomial rule of this kind is exact unless
-P = NP.
+NP-hard: {{< node "Theorem 7.1" >}}, proved in Lean, reduces 3-Partition to it, and 3-Partition is
+strongly NP-complete (Garey and Johnson, a cited result). So no polynomial rule of this kind is
+exact unless P = NP.
 
 ### Waiting can cost time
 
@@ -163,6 +165,42 @@ fit within 72, but the plane that collects three passengers in city 2 gets there
 the first drop-off can arrive at 19. It waits, and the plan ends at 74, which is the front point of
 cost 14. In this non-symmetric case zeno brackets the front between plans and lower bounds, and
 says on its standard error whether the two meet.
+
+## What is proved {#proved}
+
+The two hubs rank the central cities by their durations: $C_I$ by $d_i$, $C_G$ by $\bar d_i$. Two
+cities $x$ and $y$ are *crossed* when the hubs rank them in opposite orders, $d_x < d_y$ and
+$\bar d_y < \bar d_x$: one is nearer $C_I$, the other nearer $C_G$. An instance is *aligned* when
+no two of its cities are crossed ({{< node "Definition 1.8" >}}). Every symmetric instance is
+aligned, and the costs play no part.
+
+Whether the front is known exactly depends on the durations and on the flights between central
+cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}}):
+
+- **(H)**, the hub triangles: flying from $C_I$ to a city directly is never slower than through
+  another central city. (A1), central flights never faster than through a hub, implies it, and so
+  does the triangle inequality (AΔ) ({{< node "Lemma 1.5" >}});
+- **(T)**: (H) for both hubs, $C_I$ and $C_G$; the triangle inequality implies it;
+- **(A1-NS)**: every central flight lasts at least as long as the shorter detour through a hub.
+
+| Durations | Flights between central cities | Front | Proved in Lean |
+|---|---|---|---|
+| symmetric | (H) | exact; a solver proved in Lean computes it | {{< node "Theorem 4.5" >}}, {{< node "Theorem 6.9" >}} |
+| non-symmetric | (A1-NS) | exact | {{< node "Corollary 5.6" >}} |
+| non-symmetric, aligned | (T) | exact, whatever the central flights within (T) | {{< node "Theorem 5.12" >}}, {{< node "Corollary 5.13" >}} |
+| non-symmetric, with a crossed pair | some flight shorter than both detours through the hubs: (A1-NS) fails | open: zeno prints a bracket | {{< node "Example 5.10" >}} |
+
+The last row is open because a short flight between two crossed cities can save time that no plan
+through the hubs saves. In {{< node "Example 5.10" >}} ($d = (1, 3)$, $\bar d = (3, 1)$,
+$c = (6, 1)$, $t = 3$, $p = 2$, a central flight of 2), a plan of cost 15 and makespan 8 uses the
+central flight, and Lean proves that no configuration of the kind the theorems above use reaches
+makespan 8 ({{< node "Theorem 5.12" >}}). On that instance zeno, whose plans do not use central
+flights, prints only (4, 10), names the crossed pair, and reports a bracket rather than a front.
+
+Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
+Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}}).
+An aligned instance whose central flights violate (A1-NS) is on the
+[known fronts](instances/known-fronts.qmd#checked) page.
 
 ```{=html}
 <script src="js/fronts.js"></script>

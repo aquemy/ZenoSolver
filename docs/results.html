@@ -415,7 +415,8 @@ window.Quarto = {
    
   <ul>
   <li><a href="#correctness" id="toc-correctness" class="nav-link active" data-scroll-target="#correctness">Correctness</a></li>
-  <li><a href="#the-benchmark-suites" id="toc-the-benchmark-suites" class="nav-link" data-scroll-target="#the-benchmark-suites">The benchmark suites</a>
+  <li><a href="#aligned" id="toc-aligned" class="nav-link" data-scroll-target="#aligned">Aligned instances</a></li>
+  <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
   <li><a href="#per-instance" id="toc-per-instance" class="nav-link" data-scroll-target="#per-instance">Per instance</a></li>
   </ul></li>
@@ -449,7 +450,7 @@ window.Quarto = {
 </header>
 
 
-<p>Every number on this page is computed from the JSON baselines committed under <code>bench/baselines/</code> when the site is built (<code>site/gen_pages.py</code>). None is typed by hand.</p>
+<p>Every number on this page is computed when the site is built (<code>site/gen_pages.py</code>), from the JSON baselines committed under <code>bench/baselines/</code> and the experiment summaries under <code>experiments/results/</code>. None is typed by hand.</p>
 <p>Apple M4 Max, 16 cores, macOS, Release builds; recorded 2026-11-23, 2026-11-24. Source: <code>bench/baselines/*/apple-m4-max/</code>.</p>
 <section id="correctness" class="level2">
 <h2 class="anchored" data-anchor-id="correctness">Correctness</h2>
@@ -461,8 +462,50 @@ window.Quarto = {
 <li><strong>Certificates.</strong> CI writes certificates for the golden and random instances with <code>zeno</code> and has both checkers verify them. The Lean checker accepts the certificates of all 66 suite instances.</li>
 </ul>
 </section>
-<section id="the-benchmark-suites" class="level2">
-<h2 class="anchored" data-anchor-id="the-benchmark-suites">The benchmark suites</h2>
+<section id="aligned" class="level2">
+<h2 class="anchored" data-anchor-id="aligned">Aligned instances</h2>
+<p>On an aligned instance whose central flights satisfy the hub triangles (T), central flights do not change the front (<a href="./proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>, <a href="./problem.html#proved">what is proved</a>). Two experiments compare <code>zeno</code> and the theorem with an independent flow model of all plans, central flights included, solved by HiGHS and CP-SAT, on tiny random non-symmetric instances (<span class="math inline">\(n \le 4\)</span>, <span class="math inline">\(t \le 6\)</span>). Their numbers come from <code>experiments/results/E11_aligned_conjecture/summary.json</code> and <code>E12_aligned_fronts/summary.json</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Experiment</th>
+<th style="text-align: right;">Instances</th>
+<th>What is compared</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E11, aligned</td>
+<td style="text-align: right;">20,000</td>
+<td>the least cost at each of 84,955 makespans, with and without central flights</td>
+<td>0 differ</td>
+</tr>
+<tr class="even">
+<td>E11, crossed control</td>
+<td style="text-align: right;">2,000</td>
+<td>the front, with and without central flights</td>
+<td>403 differ (20.2%, 95% interval 18.5% to 22.0%)</td>
+</tr>
+<tr class="odd">
+<td>E12</td>
+<td style="text-align: right;">185</td>
+<td><code>zeno</code>’s front, certified under <code>T+AL</code>, against the front of all plans</td>
+<td>0 differ; 185 certificates accepted by both checkers</td>
+</tr>
+</tbody>
+</table>
+<p>The two solvers of E11 disagree on 0 instances, and 0 instances of E11 and 0 of E12 are left unresolved.</p>
+<p>On aligned instances, E11 checks the flow model against a theorem that Lean proves; it is not evidence for a conjecture. The crossed control is a measurement, and it shows that the test can see a difference: on these tiny instances, central flights change about one front in five. It is not a rate for larger instances. E12 checks the front <code>zeno</code> certifies under <code>T+AL</code> against the front of all plans, central flights included.</p>
+</section>
+<section id="the-test-and-timing-suites" class="level2">
+<h2 class="anchored" data-anchor-id="the-test-and-timing-suites">The test and timing suites</h2>
 <p>The 66 instances of <a href="./instances/suites.html#bench"><code>bench/instances</code></a>, with a timeout per instance:</p>
 <table class="caption-top table">
 <colgroup>

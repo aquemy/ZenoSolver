@@ -8,7 +8,7 @@ Writes `site/instances/fronts.json`, one compact JSON file loaded by `instances/
 that js/catalogue.js fills from the JSON), so that the headings reach the table of contents:
 
 * the golden instances (`tests/golden/instances.txt`, `@DATA@` = `tests/golden/data`);
-* every benchmark suite (`bench/instances/*.txt`, `@DATA@` = `bench/instances/data`);
+* every test and timing suite (`bench/instances/*.txt`, `@DATA@` = `bench/instances/data`);
 * the metric instances of METRIC below (`zeno --metric`), one of them non-symmetric
   (`--hubs apart`), for which zeno prints achieved points and says on stderr whether they are
   the exact front or only a bracket (recorded as `exact` and `notes`).
