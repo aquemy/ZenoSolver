@@ -1,6 +1,6 @@
 # Seeded validation campaign
 
-Thirteen experiments that test the statements of `doc/theory/exact-front.md` against references written independently of the solver. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
+Fourteen experiments that test the statements of `doc/theory/exact-front.md` against references written independently of the solver. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
 
 - `summary.json`: the verdict (`passed`, `criterion`, `metrics`, `sizes`, `hypothesis`, `explanation`), the claim slugs it `tests` and `refutes`, and the figures;
 - `manifest.json`: provenance (git sha, time, runtime, host, versions, sha256 of every binary used);
@@ -12,13 +12,13 @@ Shared code is in `common.py`: instances and data files, running `zeno`, `zenoOr
 
 ```sh
 cmake --preset release && cmake --build --preset release -j   # zeno, zenoOracle (built on demand if missing)
-(cd lean && lake build zeno-check zeno-front)                  # Lean checker and solver (E3, E8, E12, E13)
+(cd lean && lake build zeno-check zeno-front)                  # Lean checker and solver (E3, E8, E12, E13, E14)
 cd experiments
 uv sync
 uv run python E1_achievability/run.py                          # any experiment; exit code 0 = pass
 ```
 
-The programs of `doc/theory/checks` are compiled into `build/checks/bin`, and E10's greedy into `build/experiments/bin`. `ZS_EXPERIMENT_WORKERS` sets the parallelism (default: cores - 2). E7 times single runs that use all cores, so run it alone.
+The programs of `doc/theory/checks` are compiled into `build/checks/bin`, and E10's greedy and E14's probe (against `build/release/libzeno_core.a`) into `build/experiments/bin`. `ZS_EXPERIMENT_WORKERS` sets the parallelism (default: cores - 2). E7 times single runs that use all cores, so run it alone.
 
 ## Experiments
 
@@ -37,5 +37,6 @@ The programs of `doc/theory/checks` are compiled into `build/checks/bin`, and E1
 | E11 aligned conjecture | `conj-aligned` | flow model of `checks/flowplan.py`, solved by HiGHS and again by CP-SAT, with and without central flights; crossed instances and two fixed counterexamples as controls | 0 aligned instances whose front central flights change; both fixed controls and some crossed instance flagged |
 | E12 aligned fronts | `thm-checker-v2-aligned`, `conj-aligned`, `cor-aligned-front` | flow model of `checks/flowplan.py` (CP-SAT) with central flights; `zeno check` and Lean `zeno-check`; Example 5.10 as a control | on aligned instances whose central flights satisfy the triangle inequality and violate (A1-NS): `zeno` reports the front exact assuming `T+AL`, both checkers accept its certificate and reject it without its token or with two cities crossed, and the front equals the front of all plans; on Example 5.10 `zeno` certifies nothing and the flow model finds the point of makespan 8 |
 | E13 work bound | `prop-work-bound`, `thm-checker-v2-work` | flow model of `checks/flowplan.py` (CP-SAT, feasibility) with central flights; `zeno check` and Lean `zeno-check`; Example 5.10 as a fixed case | on instances within the triangle inequality, half aligned and half crossed: the work bound W that `zeno` reports never exceeds the fastest makespan of all plans; every certificate with `fastest work` lists `T` or `T+AL` and both checkers accept it; on Example 5.10, W = 8, `zeno` 10, flow model 8. Reports how often W is attained, how often it certifies a fastest point the other bounds did not, and the bracket on the fastest makespan of crossed instances before and after |
+| E14 price bound | `prop-price-bound`, `thm-checker-v2-price` | flow model of `checks/flowplan.py` (CP-SAT, least cost within a level) with central flights; the price search itself (`price_probe.cpp`, linked to the solver's library); `zeno check` and Lean `zeno-check`; Example 5.10 and Proposition 5.7 as fixed cases | on instances whose central tables satisfy (T), half aligned and half crossed: no price bound that `zeno` reports, and none that the search finds at the least cost plus one, exceeds the least cost within the level; no fastest point is certified by prices where a faster plan exists; every certificate that uses `price` lists `T` or `T+AL` and both checkers accept it. Reports the gaps, fastest points and fronts certified before and after (switch `price-bound`), why the others stay open (zeno's plans or the bound), and the run time before and after |
 
-A pass on a search (E6, E11, and E10 on the linear family) or on a sample of fronts (E12, E13) is evidence on the sampled instances, not a proof.
+A pass on a search (E6, E11, and E10 on the linear family) or on a sample of fronts (E12, E13, E14) is evidence on the sampled instances, not a proof.
