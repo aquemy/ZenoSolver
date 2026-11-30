@@ -58,6 +58,7 @@ website:
   page-navigation: true
   page-footer:
     left: "ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy."
+    right: "© Hother. Text and data [CC BY 4.0](https://github.com/aquemy/ZenoSolver/blob/master/LICENSES/CC-BY-4.0.txt), code [Apache 2.0](https://github.com/aquemy/ZenoSolver/blob/master/LICENSE); exceptions in [NOTICE](https://github.com/aquemy/ZenoSolver/blob/master/NOTICE)."
   navbar:
     left:
       - text: "Problem"
