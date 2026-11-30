@@ -12,6 +12,9 @@
 #include <zeno/io.hpp>
 #include <zeno/ns.hpp>
 #include <zeno/solve.hpp>
+#include <zeno/stats_json.hpp>
+
+#include <zeno/commit.hpp> // generated at build time (cmake/commit.cmake)
 
 #include <algorithm>
 #include <fstream>
@@ -67,6 +70,9 @@ Solver (front):
                        from->to[depart,arrive] with the passenger carried (pK)
   --certificate FILE   write a certificate of the front to FILE
   --stats              print solver statistics on stderr
+  --stats-json FILE    write the statistics, the front and one record per gap
+                       (the bound that closes it and the bounds computed) to
+                       FILE as one JSON object (doc/stats-json.md)
   --refine-seconds S   non-symmetric instances: stop refining open gaps after
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
@@ -153,6 +159,29 @@ std::ofstream openOutput(const std::string& path)
     return out;
 }
 
+// --stats-json: the statistics, the front and one record per gap as JSON.
+void writeStatsFile(const std::optional<std::string>& path, const zeno::Instance& instance, const zeno::SolveResult& result, unsigned threads)
+{
+    if(!path)
+        return;
+    auto out = openOutput(*path);
+    zeno::writeStatsJson(out, instance, result, {ZS_COMMIT, ZS_COMMIT_DIRTY != 0}, threads);
+    out.close();
+    if(!out)
+        throw std::runtime_error("cannot write " + *path);
+}
+
+void writeStatsFile(const std::optional<std::string>& path, const zeno::Instance& instance, const zeno::BracketResult& result)
+{
+    if(!path)
+        return;
+    auto out = openOutput(*path);
+    zeno::writeStatsJson(out, instance, result, {ZS_COMMIT, ZS_COMMIT_DIRTY != 0});
+    out.close();
+    if(!out)
+        throw std::runtime_error("cannot write " + *path);
+}
+
 // Symmetric instances with a central-flight table: which assumption makes the
 // front exact, or a warning when neither (A1) nor (AΔ) holds.
 void reportFlights(const zeno::Instance& instance, const zeno::Front& front)
@@ -201,7 +230,8 @@ const char* proofName(zeno::GapProof proof)
 }
 
 // Non-symmetric instances: the certified bracket of zeno::solveBracket.
-int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool plans, const std::optional<std::string>& certificate, bool stats)
+int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool plans, const std::optional<std::string>& certificate, bool stats,
+               const std::optional<std::string>& statsJson)
 {
     options.plans = plans || certificate.has_value();
     const zeno::BracketResult result = zeno::solveBracket(instance, options);
@@ -315,6 +345,7 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                               ? "a cheaper balanced configuration exists, no schedule found within the gap"
                               : "the exact balanced program gave up")
                       << ")\n";
+    writeStatsFile(statsJson, instance, result);
     if(certificate)
     {
         if(std::ranges::any_of(result.gapProof, [](zeno::GapProof proof) { return proof == zeno::GapProof::Open; }))
@@ -380,18 +411,22 @@ int runFront(const std::vector<std::string>& args)
     const auto certificate = takeValue(rest, "--certificate");
     const bool plans = takeFlag(rest, "--plans");
     const bool stats = takeFlag(rest, "--stats");
+    const auto statsJson = takeValue(rest, "--stats-json");
+    if(statsJson && *statsJson == "-")
+        throw std::invalid_argument("--stats-json needs a file: standard output carries the front");
     rejectLeftovers(rest);
     options.plans = plans || certificate.has_value();
 
     const zeno::Instance instance = zeno::cli::buildInstance(parsed);
     if(!instance.symmetric())
-        return runBracket(instance, options, plans, certificate, stats);
+        return runBracket(instance, options, plans, certificate, stats, statsJson);
     const zeno::SolveResult result = zeno::solveFront(instance, options);
     for(const auto& point : std::views::reverse(result.front))
         std::cout << point.cost << " " << point.makespan << "\n";
     if(plans)
         printPlans(result, instance.n());
     reportFlights(instance, result.front);
+    writeStatsFile(statsJson, instance, result, options.threads);
     if(certificate)
     {
         auto out = openOutput(*certificate);

@@ -1,0 +1,301 @@
+"""End-to-end tests of `zeno --stats-json FILE` (doc/stats-json.md).
+
+    ZENO=build/release/zeno python3 -m unittest discover -s tests/stats
+
+CTest sets ZENO; without it the tests are skipped. They check, on the instances of the repository:
+
+- symmetric fronts: gap by gap, `relaxation_below_front` agrees with the certificate's `forest` and
+  `relaxed` kinds, on the instances whose certificates have forest gaps (lean/test/instances), a
+  metric instance, and an instance whose central flights satisfy neither (A1) nor (AΔ);
+- non-symmetric brackets: the kinds agree with the version 2 certificate (Proposition 5.7, the
+  aligned route and the other v2 instances), and an open or uncertified bracket says so;
+- the counters are those `--stats` prints in the same run;
+- the default output (stdout, stderr, certificate) is byte-identical with and without the option.
+"""
+
+import json
+import os
+import re
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+ZENO = os.environ.get("ZENO")
+INSTANCES = ROOT / "lean" / "test" / "instances"
+ALIGNED = ROOT / "tests" / "aligned"
+GOLDEN = ROOT / "tests" / "golden"
+
+# Proposition 5.7 of the theory note: d = (3, 19), dbar = (3, 11), c = (5, 1), t = 7, p = 4.
+PROP_5_7 = ["-n", "2", "-t", "7", "-p", "4", "-d", str(INSTANCES / "v2p65.dat")]
+METRIC = ["-n", "5", "-t", "7", "-p", "4", "--metric", "plane", "--seed", "5", "-r", "0.3", "--random-costs", "0,60"]
+
+
+def listed(path, data):
+    """(name, arguments) of an instance list: '<name>|<arguments>' lines, @DATA@ expanded."""
+    out = []
+    for line in path.read_text().splitlines():
+        if not line.strip() or line.startswith("#") or "|" not in line:
+            continue
+        name, args = line.split("|", 1)
+        out.append((name, args.replace("@DATA@", str(data)).split()))
+    return out
+
+
+def read_certificate(path):
+    """The front, the gap kinds, the assumptions and the fastest kind of a certificate."""
+    lines = [l.split() for l in Path(path).read_text().splitlines() if l.strip() and not l.startswith("#")]
+    front, kinds, assume, fastest = [], [], [], "closed"
+    i = 0
+    while i < len(lines):
+        words = lines[i]
+        if words[0] == "assume":
+            assume = words[1:]
+        elif words[0] == "front":
+            count = int(words[1])
+            front = [[int(c), int(m)] for c, m in lines[i + 1:i + 1 + count]]
+            i += count
+        elif words[0] == "fastest":
+            fastest = words[1]
+        elif words[0] == "lower-bounds":
+            count = int(words[1])
+            kinds = [w[1] for w in lines[i + 1:i + 1 + count]]
+            i += count
+        i += 1
+    return {"front": front, "kinds": kinds, "assume": assume, "fastest": fastest}
+
+
+@unittest.skipUnless(ZENO, "set ZENO to a zeno binary")
+class StatsJson(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def zeno(self, args, code=0):
+        run = subprocess.run([ZENO, *args], capture_output=True, timeout=300)
+        self.assertEqual(run.returncode, code, f"zeno {' '.join(args)}: {run.stderr.decode()}")
+        return run
+
+    def solve(self, args, certificate=True, code=0, extra=()):
+        """Runs zeno with --stats-json (and --certificate): (stats, certificate or None, run)."""
+        stats, cert = self.dir / "stats.json", self.dir / "front.cert"
+        for f in (stats, cert):
+            f.unlink(missing_ok=True)
+        run = self.zeno([*args, *extra, "--stats-json", str(stats), *(["--certificate", str(cert)] if certificate else [])], code)
+        data = json.loads(stats.read_text())
+        self.assertEqual(data["version"], 1)
+        return data, (read_certificate(cert) if certificate and code == 0 else None), run
+
+    def check_common(self, data, args):
+        """Fields every record has, and the gaps between consecutive front points."""
+        front, gaps = data["front"], data["gaps"]
+        self.assertEqual(len(gaps), len(front) - 1, args)
+        for k, gap in enumerate(gaps):
+            self.assertEqual(gap["makespan_interval"], [front[k]["makespan"], front[k + 1]["makespan"]], args)
+            self.assertEqual(gap["cost_to_beat"], front[k]["cost"], args)
+            self.assertEqual(gap["level"], (front[k + 1]["makespan"] - 1) // data["levels"]["makespan_per_level"], args)
+        uncertified = [k for k, gap in enumerate(gaps) if not gap["certified"]]
+        self.assertEqual(data["uncertified_gaps"], uncertified, args)
+        self.assertEqual(data["certified"], not uncertified and data["fastest"]["certified"], args)
+        n = int(args[args.index("-n") + 1])
+        t, p = int(args[args.index("-t") + 1]), int(args[args.index("-p") + 1])
+        self.assertEqual([data["instance"][k] for k in ("n", "t", "p", "s")], [n, t, p, 2 * t - p], args)
+
+    def check_symmetric(self, args):
+        data, cert, _ = self.solve(args)
+        self.check_common(data, args)
+        self.assertTrue(data["instance"]["symmetric"])
+        self.assertEqual([[pt["cost"], pt["makespan"]] for pt in data["front"]], cert["front"], args)
+        self.assertEqual(len(data["gaps"]), len(cert["kinds"]), args)
+        for k, (gap, kind) in enumerate(zip(data["gaps"], cert["kinds"])):
+            where = f"{args} gap {k + 1}"
+            self.assertEqual(gap["kind"], kind, where)
+            self.assertEqual(gap["relaxation_below_front"], kind == "forest", where)
+            self.assertEqual(gap["relaxation"] < gap["cost_to_beat"], kind == "forest", where)
+            self.assertEqual(gap["levels_relaxation_below"] > 0, kind == "forest", where)
+            self.assertLessEqual(gap["levels_relaxation_below"], gap["levels"], where)
+            self.assertTrue(gap["certified"], where)
+        self.assertEqual(data["relaxation_below_front"]["gaps"], cert["kinds"].count("forest"), args)
+        self.assertEqual(data["relaxation_below_front"]["levels"], sum(g["levels_relaxation_below"] for g in data["gaps"]), args)
+        self.assertEqual(data["gap_proofs"], {"relaxed": cert["kinds"].count("relaxed"), "forest": cert["kinds"].count("forest")}, args)
+        self.assertTrue(data["certified"], args)
+        return cert["kinds"].count("forest")
+
+    # (1) Symmetric: relaxation_below_front agrees with the certificate's forest gaps.
+    def test_symmetric_forest_gaps(self):
+        forest = 0
+        for name, args in listed(INSTANCES / "instances.list", INSTANCES):
+            if not name.startswith("v2"):
+                with self.subTest(name):
+                    forest += self.check_symmetric(args)
+        for name, args in listed(GOLDEN / "instances.txt", GOLDEN / "data"):
+            with self.subTest(name):
+                forest += self.check_symmetric(args)
+        self.assertGreaterEqual(forest, 7, "the r* instances and tree12 have forest gaps")
+
+    def test_metric_instance(self):
+        self.assertGreater(self.check_symmetric(METRIC), 0)
+        data, _, _ = self.solve(METRIC, certificate=False)
+        self.assertEqual(data["flights"], {"central_table": True, "a1": False, "triangle": True, "route": "AD"})
+
+    def test_symmetric_neither_assumption(self):
+        # r169 with central flights of 1: neither (A1) nor (AΔ). Its forest gap is not certified,
+        # as stderr says, and no certificate is written.
+        d, c = (INSTANCES / "r169.dat").read_text().split("\n")[:2]
+        n = len(d.split())
+        table = "\n".join(" ".join("0" if i == j else "1" for j in range(n)) for i in range(n))
+        data_file = self.dir / "short.dat"
+        data_file.write_text(f"{d}\n{c}\ncentral\n{table}\n")
+        args = ["-n", str(n), "-t", "7", "-p", "4", "-d", str(data_file)]
+        data, _, run = self.solve(args, certificate=False)
+        self.check_common(data, args)
+        self.assertEqual(data["flights"]["route"], "none")
+        self.assertFalse(data["certified"])
+        forest = [k for k, gap in enumerate(data["gaps"]) if gap["relaxation_below_front"]]
+        self.assertTrue(forest)
+        self.assertEqual(data["uncertified_gaps"], forest)
+        unproved = re.findall(r"unproved gap between makespans (\d+) and (\d+)", run.stderr.decode())
+        self.assertEqual([[int(a), int(b)] for a, b in unproved], [data["gaps"][k]["makespan_interval"] for k in forest])
+        self.solve(args, certificate=True, code=1)
+
+    def check_nonsymmetric(self, args, cert_expected=True):
+        data, cert, run = self.solve(args, certificate=cert_expected)
+        self.check_common(data, args)
+        self.assertFalse(data["instance"]["symmetric"])
+        for gap in data["gaps"]:
+            bounds = gap["bounds"]
+            self.assertIsNotNone(bounds["relaxed"])
+            self.assertIsNotNone(bounds["roles"])
+            if gap["kind"] == "search":
+                self.assertEqual(bounds["search"]["outcome"], "closed")
+            if gap["kind"] != "open":
+                self.assertIsNone(gap["open_reason"])
+        if cert is not None:
+            self.assertEqual([[pt["cost"], pt["makespan"]] for pt in data["front"]], cert["front"], args)
+            self.assertEqual([gap["kind"] for gap in data["gaps"]], cert["kinds"], args)
+            self.assertEqual(data["fastest"]["kind"], cert["fastest"], args)
+            self.assertTrue(data["certified"], args)
+            route = data["flights"]["route"]
+            if any(kind != "relaxed" for kind in cert["kinds"] + [cert["fastest"]]):
+                self.assertIn(route, cert["assume"], args)
+        return data, run
+
+    # (2) Non-symmetric: the kinds agree with the version 2 certificate.
+    def test_nonsymmetric_certificates(self):
+        for name, args in listed(INSTANCES / "instances.list", INSTANCES):
+            if name.startswith("v2"):
+                with self.subTest(name):
+                    self.check_nonsymmetric(args)
+        data, _ = self.check_nonsymmetric(["-n", "2", "-t", "3", "-p", "2", "-d", str(ALIGNED / "aligned.dat")])
+        self.assertEqual(data["flights"]["route"], "T+AL")
+
+    def test_proposition_5_7(self):
+        data, _ = self.check_nonsymmetric(PROP_5_7)
+        kinds = [gap["kind"] for gap in data["gaps"]]
+        self.assertEqual(kinds, ["balanced", "balanced", "balanced", "search", "balanced", "balanced", "search", "balanced"])
+        # Harmful waiting: at the two search gaps, the cheapest balanced configuration fits by its
+        # loads and costs less than the front, but no schedule of it finishes inside the gap.
+        for gap in data["gaps"]:
+            below = gap["kind"] == "search"
+            self.assertEqual(gap["balanced_below_front"], below)
+            if below:
+                balanced = gap["bounds"]["balanced"]
+                self.assertTrue(balanced["exact"])
+                self.assertLess(balanced["value"], gap["cost_to_beat"])
+                self.assertGreaterEqual(balanced["schedule_makespan"], gap["makespan_interval"][1])
+
+    def test_short_flight_uncertified(self):
+        args = ["-n", "2", "-t", "3", "-p", "2", "-d", str(ALIGNED / "short-flight.dat")]
+        data, run = self.check_nonsymmetric(args, cert_expected=False)
+        self.assertEqual(data["flights"], {"central_table": True, "a1_ns": False, "hub_triangles": False, "aligned": True, "crossed_pairs": 0,
+                                           "route": "none"})
+        self.assertFalse(data["certified"])
+        self.assertFalse(data["fastest"]["certified"])
+        unproved = re.findall(r"unproved gap between makespans (\d+) and (\d+): closed by the (\w+) bound", run.stderr.decode())
+        self.assertEqual([[int(a), int(b), kind] for a, b, kind in unproved],
+                         [[*gap["makespan_interval"], gap["kind"]] for gap in data["gaps"]])
+        self.assertEqual(data["uncertified_gaps"], list(range(len(data["gaps"]))))
+
+    # (3) Open instances: certified is false.
+    def test_crossed_instance_is_open(self):
+        args = ["-n", "2", "-t", "3", "-p", "2", "-d", str(ALIGNED / "example-5-10.dat")]
+        data, _, _ = self.solve(args, certificate=False)
+        self.check_common(data, args)
+        self.assertFalse(data["certified"])
+        self.assertFalse(data["fastest"]["certified"])
+        self.assertEqual(data["flights"]["route"], "none")
+        self.assertEqual(data["flights"]["crossed_pairs"], 1)
+        self.assertFalse(data["flights"]["aligned"])
+
+    def test_open_gaps(self):
+        # Without refinement, Proposition 5.7 keeps open gaps; stderr reports their lower bounds.
+        data, _, run = self.solve(PROP_5_7, certificate=False, extra=["--refine-seconds", "0"])
+        self.check_common(data, PROP_5_7)
+        self.assertFalse(data["certified"])
+        reported = re.findall(r"open gap between makespans (\d+) and (\d+): a plan with makespan < \d+ costs at least (\d+)", run.stderr.decode())
+        opened = [gap for gap in data["gaps"] if gap["kind"] == "open"]
+        self.assertTrue(opened)
+        self.assertEqual([[int(a), int(b), int(c)] for a, b, c in reported], [[*gap["makespan_interval"], gap["lower_bound"]] for gap in opened])
+        for gap in opened:
+            self.assertEqual(gap["open_reason"], "incomplete")
+            self.assertIsNone(gap["bounds"]["lagrangian"])
+            self.assertIsNone(gap["bounds"]["balanced"])
+            self.assertIsNone(gap["bounds"]["search"])
+            self.assertIsNone(gap["balanced_below_front"])
+
+    # The counters are those --stats prints in the same run.
+    def test_same_counters_as_stats(self):
+        for args in (PROP_5_7, ["-n", "12", "-t", "10", "-p", "4", "-d", str(INSTANCES / "tree12.dat")]):
+            with self.subTest(" ".join(args)):
+                data, _, run = self.solve(args, certificate=False, extra=["--stats"])
+                err = run.stderr.decode()
+                lv, s, w = data["levels"], data["settled"], data["work"]
+                self.assertIn(f"levels {lv['lowest']}..{lv['highest']} (x{lv['gcd']}, {lv['count']} levels), cities {data['cities']}, "
+                              f"max tree {data['q_max']}\n", err)
+                self.assertIn(f"settled: bracket {s['bracket']}, pairs {s['pairs']}, chains {s['chains']}, monotone {s['monotone']}, "
+                              f"exact {s['exact']}\n", err)
+                self.assertIn(f"work: {w['states']} states, {w['relaxations']} relaxations\n", err)
+                if not data["instance"]["symmetric"]:
+                    proofs = " ".join(f"{k} {v}" for k, v in sorted(data["gap_proofs"].items()) if v)
+                    self.assertIn(f"gap proofs: {proofs}\n", err)
+                    f = data["flights"]
+                    yes = lambda b: "yes" if b else "no"
+                    self.assertIn(f"flights: A1-NS {yes(f['a1_ns'])}, T {yes(f['hub_triangles'])}, aligned {yes(f['aligned'])}, "
+                                  f"crossed pairs {f['crossed_pairs']}, route {f['route']}\n", err)
+
+    # (4) The default output does not change.
+    def test_default_output_unchanged(self):
+        cases = listed(GOLDEN / "instances.txt", GOLDEN / "data") + listed(INSTANCES / "instances.list", INSTANCES)
+        cases += [(f.stem, ["-n", "2", "-t", "3", "-p", "2", "-d", str(f)]) for f in sorted(ALIGNED.glob("*.dat"))]
+        cases += [("metric", METRIC)]
+        for name, args in cases:
+            for extra in ([], ["--plans"]):
+                with self.subTest(name=name, extra=extra):
+                    plain = subprocess.run([ZENO, *args, *extra], capture_output=True)
+                    with_json = subprocess.run([ZENO, *args, *extra, "--stats-json", str(self.dir / "s.json")], capture_output=True)
+                    self.assertEqual(plain.returncode, with_json.returncode)
+                    self.assertEqual(plain.stdout, with_json.stdout)
+                    self.assertEqual(plain.stderr, with_json.stderr)
+                    self.assertTrue(json.loads((self.dir / "s.json").read_text()))
+            with self.subTest(name=name, certificate=True):
+                a, b = self.dir / "a.cert", self.dir / "b.cert"
+                ra = subprocess.run([ZENO, *args, "--certificate", str(a)], capture_output=True)
+                rb = subprocess.run([ZENO, *args, "--certificate", str(b), "--stats-json", str(self.dir / "s.json")], capture_output=True)
+                self.assertEqual((ra.returncode, ra.stdout, ra.stderr), (rb.returncode, rb.stdout, rb.stderr))
+                if ra.returncode == 0:
+                    self.assertEqual(a.read_bytes(), b.read_bytes())
+
+    def test_standard_output_refused(self):
+        run = subprocess.run([ZENO, "-n", "2", "-t", "3", "-p", "2", "--stats-json", "-"], capture_output=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertEqual(run.stdout, b"")
+        self.assertIn(b"--stats-json needs a file", run.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

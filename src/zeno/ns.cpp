@@ -163,14 +163,20 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         result.fastestProof = GapProof::Roles;
     }
     const auto gapLevel = [&](std::size_t i) { return (result.upper[i + 1].makespan - 1) / r.makespanPerLevel; };
+    // The two bounds of every gap, kept for result.gapBounds.
+    std::vector<Cost> gapRelaxed, gapRoles;
     const auto boundGaps = [&] {
         const std::size_t gaps = result.upper.size() - 1;
         result.gapLower.assign(gaps, 0);
         result.gapProof.assign(gaps, GapProof::Open);
         result.gapMultipliers.assign(gaps, {});
+        gapRelaxed.assign(gaps, 0);
+        gapRoles.assign(gaps, 0);
         parallelFor(gaps, threads, [&](std::size_t i) {
             const Cost relaxed = relaxedAt(gapLevel(i));
             const Cost byRoles = rolesAt(gapLevel(i));
+            gapRelaxed[i] = relaxed;
+            gapRoles[i] = byRoles;
             result.gapLower[i] = std::max(relaxed, byRoles);
             if(relaxed >= result.upper[i].cost)
                 result.gapProof[i] = GapProof::Relaxed;
@@ -191,9 +197,13 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         Cost lagrange = std::numeric_limits<Cost>::min(); ///< Lagrangian bound, when computed
         std::vector<Cost> multipliers;                     ///< and the multipliers that give it
         std::optional<std::pair<FrontPoint, Plan>> scheduled;
+        // What ran, and against which cost (result.gapBounds).
+        bool lagrangeRan = false, balancedRan = false;
+        Cost lagrangeTarget = 0, balancedTarget = kInfCost;
     };
     std::map<Time, Balanced> cache;
     std::set<std::pair<Cost, Time>> searched, closedBySearch; // gaps by (cost of the left point, makespan of the right one)
+    std::map<std::pair<Cost, Time>, GapBounds::Search> searches; // the searches that ran, by gap
     const auto balancedAt = [&](Time T) -> const Balanced& {
         return cache.at(T);
     };
@@ -255,6 +265,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             if(const auto it = target.find(wanted[k]); it != target.end())
             {
                 LagrangianBound lagrange = lagrangianRoles(r, wanted[k], it->second);
+                computed[k].lagrangeRan = true;
+                computed[k].lagrangeTarget = it->second;
                 computed[k].lagrange = lagrange.value;
                 computed[k].multipliers = std::move(lagrange.multipliers);
                 if(computed[k].lagrange >= it->second)
@@ -270,6 +282,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             const BalancedRoles program(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining,
                                         options.switches.roleDp);
             Balanced& b = computed[k];
+            b.balancedRan = true;
+            b.balancedTarget = it == target.end() ? kInfCost : it->second;
             b.complete = program.complete();
             b.value = program.value();
             if(!program.optimal() || isInf(b.value))
@@ -339,12 +353,14 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 if(result.gapProof[i] == GapProof::Open && !searched.contains({result.upper[i].cost, result.upper[i + 1].makespan}))
                     todo.emplace_back(i, gapLevel(i));
             std::vector<GapSearch> outcomes(todo.size());
+            std::vector<char> ran(todo.size(), 0);
             parallelFor(todo.size(), threads, [&](std::size_t k) {
                 if(std::chrono::steady_clock::now() >= refineUntil)
                 {
                     outcomes[k].outcome = GapSearch::Outcome::Incomplete;
                     return;
                 }
+                ran[k] = 1;
                 const auto [i, T] = todo[k];
                 const Cost below = i == fastest ? kInfCost : result.upper[i].cost;
                 const Time makespanBelow = i == fastest ? result.upper.front().makespan : result.upper[i + 1].makespan;
@@ -356,7 +372,11 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 const auto i = todo[k].first;
                 const GapSearch& g = outcomes[k];
                 if(i != fastest)
+                {
                     searched.insert({result.upper[i].cost, result.upper[i + 1].makespan});
+                    if(ran[k])
+                        searches[{result.upper[i].cost, result.upper[i + 1].makespan}] = {g.outcome, g.configurations};
+                }
                 if(g.outcome == GapSearch::Outcome::Found && std::ranges::none_of(candidates, [&](const auto& c) { return c.first == g.found->first; }))
                 {
                     candidates.push_back(*g.found);
@@ -396,6 +416,26 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             const bool complete = it != cache.end() && it->second.complete;
             result.openReason[i] = complete ? BracketResult::OpenReason::Unscheduled : BracketResult::OpenReason::Incomplete;
         }
+    // The last boundGaps() ran on the final gaps; the cache and the searches
+    // hold what the refinement computed at their levels.
+    result.gapBounds.assign(result.gapProof.size(), {});
+    for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+    {
+        GapBounds& out = result.gapBounds[i];
+        out.relaxed = gapRelaxed[i];
+        out.roles = gapRoles[i];
+        if(const auto it = cache.find(gapLevel(i)); it != cache.end())
+        {
+            const Balanced& b = it->second;
+            if(b.lagrangeRan)
+                out.lagrangian = GapBounds::Lagrangian{b.lagrangeTarget, b.lagrange == std::numeric_limits<Cost>::min() ? std::nullopt : std::optional<Cost>(b.lagrange)};
+            if(b.balancedRan)
+                out.balanced = GapBounds::Balanced{b.balancedTarget, b.complete, b.value,
+                                                   b.scheduled ? std::optional<Time>(b.scheduled->first.makespan) : std::nullopt};
+        }
+        if(const auto it = searches.find({result.upper[i].cost, result.upper[i + 1].makespan}); it != searches.end())
+            out.search = it->second;
+    }
     if(options.plans)
         for(const FrontPoint& point : result.upper)
             for(const auto& c : candidates)
