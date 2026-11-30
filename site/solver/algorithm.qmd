@@ -412,7 +412,10 @@ A dot marks the cells where $G[m][\cdot]$ drops, the only cells the staircase la
 ([`include/zeno/one_plane.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/one_plane.hpp))
 has two layouts. The dense one stores every cell; `zeno` uses it up to $2^{22}$ cells. Beyond, it stores for each $m$ only the Pareto points
 (load, cost) where $G[m][\cdot]$ drops, the dotted cells of the figure, so that memory does not
-depend on the magnitude of the durations; a lookup is then a binary search.
+depend on the magnitude of the durations; a lookup is then a binary search. Row $m$ of that layout
+comes from row $m - 1$ shifted by each city's $(d_i, c_i)$: these shifted staircases are already
+sorted by load, and a tournament of pairwise merges combines them (`table-merge`); with
+`--switches table-merge=off`, all the candidates are sorted together instead.
 
 ### Step 7. The bracket {#bracket}
 
@@ -485,8 +488,11 @@ open. Hover over a level for the groups behind each value.
 program of [step 8](#forest-dp) restricted to trees of at most $q$ planes
 ([`src/zeno/forest.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/forest.cpp)):
 with $q = 2$ it ranges over the same trees as the gadgets of $U$, and with $q = 3$ it gives a
-chains bound $U_3$ over trees of up to three planes. In sweep mode, `bracket()` computes $L$ and
-$U$ on every level in parallel, and `chains()` adds $U_3$ on the levels left open when
+chains bound $U_3$ over trees of up to three planes. By default `relaxedFunction` and
+`forestFunction` compute $L$ and $U$ once for every level, as step functions of $T$
+([`src/zeno/step_function.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/step_function.cpp));
+with `--switches step-functions=off`, `bracket()` computes them level by level, in parallel. In
+sweep mode, `bracket()` reads both on every level, and `chains()` adds $U_3$ on the levels left open when
 $q_{\max} = \min(p, t - p + 1)$, the largest tree `zeno` builds, is at least 3. Taking $U$ or $U_3$
 as exact for small $q_{\max}$ is an optimisation of the C++ solver, not a result of this page; the
 certificate of the run checks the front. Every value is checked to lie inside its bracket.
