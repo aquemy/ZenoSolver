@@ -6,6 +6,7 @@
 #include <zeno/solve.hpp>
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -50,6 +51,16 @@ enum class GapProof : std::uint8_t
 /// which needs no assumption. The fastest makespan is certified when the
 /// fastest achieved point reaches one of the two (and the first holds for the
 /// instance).
+///
+/// The price bound of Proposition 3.8 is the last resort, on a non-symmetric
+/// instance whose central flights satisfy the hub triangles (T) (switch
+/// price-bound): for every gap that no bound holding for the central flights
+/// certifies (lemma R, or a GapProof other than Open under schedulable
+/// domination), and for the fastest point when neither those bounds nor the
+/// work bound certify it, searchPrices looks for prices whose bound, verified
+/// on the least table that (T) allows, reaches the cost of the point before
+/// the gap (or shows that no plan is faster than the fastest point). It reads
+/// the central flights only through (T), and it never adds a point.
 struct BracketResult
 {
     Front upper;
@@ -69,6 +80,25 @@ struct BracketResult
     /// or the heuristic scheduler missed one). Empty for closed gaps.
     enum class OpenReason : std::uint8_t { None, Incomplete, Unscheduled };
     std::vector<OpenReason> openReason;
+    /// Per gap: prices whose bound (Proposition 3.8) reaches upper[i].cost below
+    /// upper[i + 1].makespan, when the gap needed them and the search found them.
+    std::vector<std::optional<PriceProof>> gapPrice;
+    /// Prices that prove that no plan is faster than the fastest point, when it needed them.
+    std::optional<PriceProof> fastestPrice;
+    /// What the price search did, for --stats.
+    struct PriceStats
+    {
+        bool searched = false;        ///< (T) holds, the instance is non-symmetric and the switch is on
+        int gapsTried = 0;            ///< gaps that needed a bound and were searched
+        int gapsCertified = 0;        ///< of which certified by prices
+        int gapsSkipped = 0;          ///< gaps that needed a bound, beyond the size caps
+        bool fastestTried = false;    ///< the fastest point needed a bound and was searched
+        bool fastestCertified = false;
+        bool fastestSkipped = false;
+        std::uint64_t iterations = 0; ///< supergradient iterations, over all searches
+        std::uint64_t evaluations = 0; ///< verified evaluations, over all searches
+        double seconds = 0;
+    } price;
     [[nodiscard]] bool exact() const;
     /// Assumptions the closed gaps rely on: "A1-NS" for every bound but lemma R.
     /// The bounds of the bracket other than the work bound do not read the

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <zeno/flights.hpp>
 #include <zeno/instance.hpp>
 #include <zeno/plan.hpp>
 #include <zeno/solve.hpp>
@@ -24,13 +25,16 @@ enum class GapBound
     Closed,     ///< fastest point only: the closed form 2 d_min ceil(s / p) (symmetric)
     Work,       ///< v2, fastest point only: the work bound ceil(s min_i (d_i + dbar_i) / p) of
                 ///< Proposition 3.7 (needs T or T+AL)
+    Price,      ///< v2, gaps and fastest point: the price bound of Proposition 3.8 at the
+                ///< listed level, denominator and prices, verified on the least central table
+                ///< that (T) allows (evaluatePrice; needs T or T+AL)
 };
 
 /// A front certificate. Version 1 covers symmetric instances with `relaxed`
 /// and `forest` gaps and the closed-form fastest point; version 2 adds
-/// non-symmetric instances, the kinds roles / lagrangian / balanced / search,
-/// and a `fastest` line naming the bound that rules out faster plans, which
-/// may be `work`.
+/// non-symmetric instances, the kinds roles / lagrangian / balanced / search /
+/// price, and a `fastest` line naming the bound that rules out faster plans,
+/// which may be `work` or `price`.
 struct Certificate
 {
     int version = 1;
@@ -41,6 +45,8 @@ struct Certificate
     std::vector<GapBound> gaps;           ///< gaps[i] for the gap between points i and i + 1
     std::vector<std::vector<Cost>> multipliers; ///< v2: per gap, per original city, for Lagrangian gaps
     GapBound fastest = GapBound::Closed;  ///< v2: the bound below the fastest point
+    std::vector<PriceProof> gapPrices;    ///< v2: per gap, the level, q and prices of a `price` gap (empty otherwise)
+    PriceProof fastestPrice;              ///< v2: the level, q and prices of `fastest price`
 };
 
 /// What `forest` gaps rely on: the central flights satisfy (A1) or the
@@ -73,6 +79,11 @@ inline constexpr const char* kAlignedRoute = "T+AL";
 /// name is the first half of "T+AL"; both readers compare whole tokens, so the
 /// two cannot be confused. The Lean checker reads the same token with the same
 /// meaning (Cert2.check_sound_work, Cert2.check_sound_listed).
+///
+/// The kind `price` (gaps and fastest point) relies on (T) as well: its walk and
+/// route bounds are verified on the least central table that (T) allows, and a
+/// walk bound of a network with shorter flights is one of every table under (T)
+/// (Feasible.price_bound_hub2). It needs "T" or "T+AL" (Cert2.check_sound_price).
 inline constexpr const char* kHubTriangles = "T";
 
 /// The gap kinds of a symmetric front: `relaxed` when L already reaches the
@@ -99,6 +110,10 @@ struct BracketResult;
 /// bound, its kind is `work`: the certificate lists "T" (unless it lists
 /// "T+AL") when the central flights satisfy (T), and none is written when they
 /// do not, since a checker could not recompute the bound without them.
+/// Otherwise, if prices certify it (BracketResult::fastestPrice), its kind is
+/// `price`. A gap that the bracket certified by prices (BracketResult::gapPrice)
+/// has the kind `price`; the prices are found only under (T), and the
+/// certificate then lists "T" unless it lists "T+AL".
 [[nodiscard]] Certificate makeBracketCertificate(const Instance& instance, const BracketResult& result);
 
 void writeCertificate(std::ostream& out, const Certificate& certificate);
@@ -110,6 +125,8 @@ struct CertificateCheck
     bool ok = false;
     std::vector<std::string> errors;  ///< every failed obligation
     std::vector<std::string> relied; ///< assumptions the accepted obligations needed
+    bool reliedWork = false;         ///< `fastest work` relied on T or T+AL
+    bool reliedPrice = false;        ///< a `price` bound relied on T or T+AL
 };
 
 /// Reference checker: verifies the four obligations of the format, and rejects
@@ -119,7 +136,10 @@ struct CertificateCheck
 /// "A1-NS" or "T+AL"; the report relies on "A1-NS" when it is listed, and on
 /// "T+AL" otherwise. `fastest work` needs "T" or "T+AL", and the fastest
 /// makespan must be the work bound recomputed from the durations; the report
-/// relies on "T" when it is listed, and on "T+AL" otherwise. It uses the
+/// relies on "T" when it is listed, and on "T+AL" otherwise. The kind `price`
+/// (gaps and fastest point) needs "T" or "T+AL" and the level M_{i+1} - 1 (M_1 - 1
+/// for the fastest point); the bound is evaluatePrice's, at least C_i for a gap,
+/// and an infeasibility proof for the fastest point. It uses the
 /// library's dynamic programs for the gap bounds, so it is a consistency check
 /// of the solver, not an independent proof; the Lean checker is.
 [[nodiscard]] CertificateCheck checkCertificate(const Certificate& certificate);

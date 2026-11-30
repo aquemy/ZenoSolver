@@ -3,6 +3,8 @@
 #include <zeno/instance.hpp>
 
 #include <cstdint>
+#include <optional>
+#include <string>
 #include <vector>
 
 namespace zeno
@@ -101,4 +103,135 @@ struct WorkBound
 /// Network.IsPotential and Feasible.work_bound_ceil) are checked on the
 /// potential it returns, and it throws std::logic_error if one fails.
 [[nodiscard]] WorkBound workBound(const Instance& instance);
+
+// ---------------------------------------------------------------------------
+// The price bound (Proposition 3.8 of doc/theory/exact-front.md)
+//
+// Prices mu(a, b) >= 0 on the directed flights and a denominator q >= 1 give
+// the weight q c(b) - mu(a, b) to a flight a -> b, c(b) the landing cost at b
+// (0 at a hub). A walk bound V(tau, x) (V(0, C_I) <= 0, V(tau + 1, x) <=
+// V(tau, x), V(tau + delta, b) <= V(tau, a) + w(a, b) along every flight of
+// duration delta, up to the level M) and a route bound rho (rho(C_I) <= 0,
+// rho(b) <= rho(a) + mu(a, b) along every flight) prove that every feasible
+// plan of makespan at most M costs at least ceil((p V(M, C_G) + t rho(C_G)) / q)
+// (Feasible.price_bound_ceil). With the weights -mu, a positive p V(M, C_G) +
+// t rho(C_G), or V(M, C_G) = infinity, proves that no plan has makespan at most
+// M (Feasible.lt_makespan_of_price, Feasible.lt_makespan_of_top).
+//
+// A certificate holds no central table, so the bounds are computed and
+// verified on the least table that the hub triangles (T) allow,
+// max(|d_i - d_j|, |dbar_i - dbar_j|) (Network.triLower): under (T) every
+// central flight lasts at least as long, and a walk bound of the shorter
+// network is one of the instance (Feasible.price_bound_hub2). The solver and
+// both checkers run exactly this computation (evaluatePrice).
+// ---------------------------------------------------------------------------
+
+/// A price on a directed flight: locations 0 = C_I, 1..n the central cities,
+/// n + 1 = C_G, as in the legs of a certificate.
+struct FlightPrice
+{
+    int from = 0;
+    int to = 0;
+    std::int64_t price = 0;
+    auto operator<=>(const FlightPrice&) const = default;
+};
+
+/// One use of the price bound, as a certificate states it: the level M, the
+/// denominator q and the prices of the flights (a flight not listed has price 0).
+struct PriceProof
+{
+    Time level = 0;
+    std::int64_t q = 1;
+    std::vector<FlightPrice> prices;
+    auto operator<=>(const PriceProof&) const = default;
+};
+
+/// A flight of the least central table that (T) allows (Network.triLower):
+/// every ordered pair of locations but the pairs of hubs, with the self-loop
+/// of each city (duration 0), as in Network.duration of the Lean model.
+struct PriceFlight
+{
+    int from = 0;
+    int to = 0;
+    Time duration = 0;
+};
+
+/// The flights of Network.triLower for the hub durations of an instance, by
+/// increasing (from, to).
+[[nodiscard]] std::vector<PriceFlight> triLowerFlights(const Instance& instance);
+
+/// The checker's evaluation of one use of the price bound.
+struct PriceEvaluation
+{
+    /// The prices are valid (locations in range, flights, no duplicates, q >= 1)
+    /// and the walk and route bounds computed by dynamic programming satisfy
+    /// every inequality of Network.IsWalkBound and Network.IsRouteBound.
+    bool verified = false;
+    std::string error;       ///< why not, when not verified
+    bool reachable = false;  ///< V(M, C_G) is finite
+    std::int64_t walk = 0;   ///< V(M, C_G), when reachable
+    std::int64_t route = 0;  ///< rho(C_G)
+    std::int64_t value = 0;  ///< p V(M, C_G) + t rho(C_G), when reachable
+    /// With costs: max(0, ceil(value / q)), or kInfCost when V(M, C_G) is
+    /// infinite (no plan has makespan at most M). 0 when not verified.
+    Cost bound = 0;
+    /// Without costs: verified, and V(M, C_G) infinite or value > 0.
+    bool infeasible = false;
+};
+
+/// Evaluates a price proof on Network.triLower of the instance, as both
+/// checkers do: V by dynamic programming over the times 0..level (waiting, the
+/// flights of positive duration, then n + 2 Bellman-Ford rounds over the flights
+/// of duration 0 inside the time layer), rho by n + 2 Bellman-Ford rounds, then
+/// every inequality of the walk and route bounds checked one flight and one
+/// time at a time. With `costs` the weights are q c(b) - mu(a, b) (a gap);
+/// without, -mu(a, b) (the fastest point). Exact 64-bit arithmetic: an overflow
+/// makes the evaluation unverified. O(level * (n + 2)^2).
+[[nodiscard]] PriceEvaluation evaluatePrice(const Instance& instance, const PriceProof& proof, bool costs);
+
+/// Limits of the price search of the solver (searchPrices).
+struct PriceSearchOptions
+{
+    /// Supergradient iterations at most.
+    int iterations = 1000;
+    /// Work budget of the ascent of one search, in flight relaxations of its
+    /// dynamic program ((level / g + 1) * flights per iteration, g the gcd of
+    /// the hub durations): the iterations are cut to fit, and a level that does
+    /// not fit `minIterations` iterations is skipped. Measured at 1.3 to 2 ns
+    /// per relaxation (Apple M-series, -O3), so at most about 0.2 s per search.
+    std::uint64_t work = 100'000'000;
+    int minIterations = 50;
+    /// The verified evaluations (evaluatePrice, (level + 1) * flights each,
+    /// measured at 2.5 to 4.5 ns per unit) of one search stop when they have
+    /// used this much.
+    std::uint64_t evaluationWork = 50'000'000;
+    /// A level with (level + 1) * flights above this is skipped, so that a
+    /// certificate's checks stay small: the C++ checker evaluates about 3e8
+    /// units per second and the Lean checker about 1.5e7, so a use costs the
+    /// Lean checker at most about 0.3 s.
+    std::uint64_t verifyWork = 4'000'000;
+    /// Denominators tried, in order, when the real prices reach the target.
+    std::vector<std::int64_t> denominators{1, 2, 3, 4, 6, 8, 12};
+};
+
+/// Outcome of one price search.
+struct PriceSearch
+{
+    std::optional<PriceProof> proof; ///< verified prices that reach the target, if found
+    bool skipped = false;            ///< the level is beyond the size caps: nothing was tried
+    int iterations = 0;              ///< supergradient iterations run
+    int evaluations = 0;             ///< verified evaluations (evaluatePrice) run
+};
+
+/// The solver's search for prices: projected supergradient ascent with
+/// Polyak steps on real prices of p minwalk(c - mu) + t minroute(mu) (or of
+/// p minwalk(-mu) + t minroute(mu) without a target), on Network.triLower with
+/// the times divided by the gcd of the hub durations; whenever the real value
+/// reaches the goal, the prices are scaled by each denominator, rounded, and
+/// evaluated by evaluatePrice. With a target, the proof's bound reaches it; without,
+/// the proof shows that no plan has makespan at most `level`. Prices of flights of
+/// duration 0 stay at most q c(b) (0 without a target), so that no cycle of
+/// duration 0 has negative weight. The instance must be valid.
+[[nodiscard]] PriceSearch searchPrices(const Instance& instance, Time level, std::optional<Cost> target,
+                                       const PriceSearchOptions& options = {});
 } // namespace zeno

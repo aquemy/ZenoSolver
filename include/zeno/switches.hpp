@@ -45,6 +45,12 @@ struct Switches
     /// table-merge: the one-plane table's staircase layout merges the shifted
     /// staircases of the row before instead of sorting the candidates.
     bool tableMerge = true;
+    /// price-bound: on a non-symmetric instance whose central flights satisfy
+    /// the hub triangles (T), the bracket searches prices (Proposition 3.8,
+    /// searchPrices in zeno/flights.hpp) for the gaps its other bounds leave
+    /// unproved and for an uncertified fastest point. It never changes the
+    /// points of the bracket, only which gaps are certified.
+    bool priceBound = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.

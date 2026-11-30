@@ -7,6 +7,7 @@
 // same entry point, which CTest runs on the seed corpus on every platform.
 #include <zeno/certificate.hpp>
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <sstream>
@@ -36,6 +37,19 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size
     for(const auto& point : cert.front)
         if(point.makespan > 1'000'000)
             return 0;
+    // The price bound runs dynamic programs over the times 0..level: cap their total size.
+    const auto locations = static_cast<std::uint64_t>(i.d.size()) + 2;
+    std::uint64_t priceWork = 0;
+    const auto add = [&](const zeno::PriceProof& proof) {
+        priceWork += (static_cast<std::uint64_t>(std::max<zeno::Time>(proof.level, 0)) + 1) * locations * locations;
+    };
+    if(cert.fastest == zeno::GapBound::Price)
+        add(cert.fastestPrice);
+    for(std::size_t g = 0; g < cert.gaps.size() && g < cert.gapPrices.size(); ++g)
+        if(cert.gaps[g] == zeno::GapBound::Price)
+            add(cert.gapPrices[g]);
+    if(priceWork > 20'000'000)
+        return 0;
     try
     {
         (void)zeno::checkCertificate(cert);
