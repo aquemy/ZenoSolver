@@ -68,8 +68,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
     const ReducedInstance r = reduce(instance);
     const ReducedInstance rm = reduce(mirror);
     const Time lo = r.lowestLevel(), hi = r.highestLevel();
-    const OnePlaneTable G(r.fill, r.c, r.maxGroup(), hi, options.table);
-    const OnePlaneTable Gm(rm.fill, rm.c, rm.maxGroup(), hi, options.table);
+    const OnePlaneTable G(r.fill, r.c, r.maxGroup(), hi, options.table, options.switches.tableMerge);
+    const OnePlaneTable Gm(rm.fill, rm.c, rm.maxGroup(), hi, options.table, options.switches.tableMerge);
     const int Q = r.maxTree();
 
     BracketResult result;
@@ -140,8 +140,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
     //  - balanced (Corollary 5.4, A1-NS): the cheapest balanced role
     //    configuration itself (BalancedRoles), on the gaps the others leave open.
     const Time maxLevel = std::max(hi, (result.upper.back().makespan - 1) / r.makespanPerLevel);
-    const OnePlaneTable Glow(r.low, r.c, r.maxGroup(), maxLevel, options.table);
-    const OnePlaneTable Gfill(r.fill, r.c, r.maxGroup(), maxLevel, options.table);
+    const OnePlaneTable Glow(r.low, r.c, r.maxGroup(), maxLevel, options.table, options.switches.tableMerge);
+    const OnePlaneTable Gfill(r.fill, r.c, r.maxGroup(), maxLevel, options.table, options.switches.tableMerge);
     const RoleRelaxation roles(r, maxLevel);
     const auto relaxedAt = [&](Time T) { return T < 0 ? kInfCost : relaxedCost(r, Glow, T); };
     const auto rolesAt = [&](Time T) { return roles.bound(T); };

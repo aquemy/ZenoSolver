@@ -42,6 +42,9 @@ struct Switches
     /// gap-search: the exact search of a gap (searchGap) uses sparse norms, the
     /// last plane by lookup, and a balance bound.
     bool gapSearch = true;
+    /// table-merge: the one-plane table's staircase layout merges the shifted
+    /// staircases of the row before instead of sorting the candidates.
+    bool tableMerge = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.

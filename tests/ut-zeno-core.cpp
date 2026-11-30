@@ -116,6 +116,7 @@ void testOnePlaneTable(std::mt19937& rng)
         const zeno::Time maxT = 18;
         const zeno::OnePlaneTable G(d, c, M, maxT, zeno::OnePlaneTable::Layout::Dense);
         const zeno::OnePlaneTable stairs(d, c, M, maxT, zeno::OnePlaneTable::Layout::Staircase);
+        const zeno::OnePlaneTable merged(d, c, M, maxT, zeno::OnePlaneTable::Layout::Staircase, true); // switch table-merge
         // Brute force over all multisets of size m.
         for(int m = 0; m <= M; ++m)
             for(zeno::Time T = 0; T <= maxT; ++T)
@@ -133,8 +134,9 @@ void testOnePlaneTable(std::mt19937& rng)
                 rec(0, m, 0, 0);
                 check(G(m, T) == best, "OnePlaneTable G[" + std::to_string(m) + "][" + std::to_string(T) + "]");
                 check(stairs(m, T) == best, "staircase G[" + std::to_string(m) + "][" + std::to_string(T) + "]");
+                check(merged(m, T) == best, "merged staircase G[" + std::to_string(m) + "][" + std::to_string(T) + "]");
                 if(!zeno::isInf(best))
-                    for(const auto* table : {&G, &stairs})
+                    for(const auto* table : {&G, &stairs, &merged})
                     {
                         const auto w = table->witness(m, T);
                         zeno::Time load = 0;

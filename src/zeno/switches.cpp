@@ -23,6 +23,7 @@ const std::vector<Entry>& registry()
         {"role-dp", &Switches::roleDp},
         {"schedule-search", &Switches::scheduleSearch},
         {"gap-search", &Switches::gapSearch},
+        {"table-merge", &Switches::tableMerge},
     };
     return entries;
 }

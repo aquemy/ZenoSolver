@@ -30,7 +30,12 @@ public:
     };
     static constexpr std::size_t kDenseCells = std::size_t{1} << 22;
 
-    OnePlaneTable(std::span<const Time> d, std::span<const Cost> c, int maxLandings, Time maxLevel, Layout layout = Layout::Automatic);
+    /// `merge` (switch table-merge): the staircase layout builds each row by a
+    /// tournament of pairwise merges of the n shifted staircases of the row
+    /// before (each already sorted by load), dropping dominated points at
+    /// every merge, instead of sorting all n x |row| candidates. Same table.
+    OnePlaneTable(std::span<const Time> d, std::span<const Cost> c, int maxLandings, Time maxLevel, Layout layout = Layout::Automatic,
+                  bool merge = false);
 
     /// G[m][T]; infinity for T < 0. Requires 0 <= m <= maxLandings() and T <= maxLevel().
     [[nodiscard]] Cost operator()(int m, Time level) const noexcept
@@ -67,7 +72,7 @@ private:
     [[nodiscard]] Cost stairLookup(int m, Time level) const noexcept;
     [[nodiscard]] int stairIndex(int m, Time level) const noexcept;
     void buildDense();
-    void buildStaircase();
+    void buildStaircase(bool merge);
 
     std::vector<Time> d_;
     std::vector<Cost> c_;
