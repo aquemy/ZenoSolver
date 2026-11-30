@@ -189,4 +189,5 @@
 | 187 | 2026-11-29 | [`f4c8500`](https://github.com/aquemy/ZenoSolver/commit/f4c85009dbe52b8023e238f9e68240a6d32c86a5) | experiment(e12): the fronts zeno certifies by Theorem 5.12 are the fronts of all plans | `e12` |
 | 188 | 2026-11-29 | [`08daa7d`](https://github.com/aquemy/ZenoSolver/commit/08daa7d46321176d8d81e5369d1f38fd27747196) | result~(bench): ablation of the one-plane table merge | `bench` |
 | 189 | 2026-11-30 | [`450da58`](https://github.com/aquemy/ZenoSolver/commit/450da58319c026cd40d7fc6fa9b4ab8766fe6fea) | experiment(e11): the aligned search with two independent solvers, every instance resolved | `e11` |
-| 190 | 2026-11-30 | [`93b207e`](https://github.com/aquemy/ZenoSolver/commit/93b207e6db90012ba966784693f484eefaada353) | formalize(lean): Proposition 3.7, the work bound on the makespan, new claim prop-work-bound | `ZenoFront.Feasible.work_bound_div` |
+| 190 | 2026-11-30 | [`e1b61b9`](https://github.com/aquemy/ZenoSolver/commit/e1b61b91e464d0e55b7083890b8b94cbbbce4ad8) | result~(bench): the Lean checker on packed balanced states | `bench` |
+| 191 | 2026-11-30 | [`93b207e`](https://github.com/aquemy/ZenoSolver/commit/93b207e6db90012ba966784693f484eefaada353) | formalize(lean): Proposition 3.7, the work bound on the makespan, new claim prop-work-bound | `ZenoFront.Feasible.work_bound_div` |
