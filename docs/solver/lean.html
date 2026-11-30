@@ -546,11 +546,12 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <p>Apple M4 Max, compiled checker (<code>bench/baselines/lean/apple-m4-max/</code>):</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -559,6 +560,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <th>Verdicts</th>
 <th style="text-align: right;">Median</th>
 <th>Slowest</th>
+<th>Recorded</th>
 </tr>
 </thead>
 <tbody>
@@ -568,6 +570,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <td>26 accepted, 25 rejected (each as expected)</td>
 <td style="text-align: right;">28 ms</td>
 <td>2.7 s (<code>accepted/v2-search-zero-city</code>)</td>
+<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td>Lean <code>zeno-check</code>, version 2 certificates of random non-symmetric instances</td>
@@ -575,6 +578,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <td>151 accepted, 1 rejected</td>
 <td style="text-align: right;">23 ms</td>
 <td>2.3 s (<code>v2-random/e1w2</code>)</td>
+<td>2026-11-24</td>
 </tr>
 <tr class="odd">
 <td>Lean <code>zeno-check</code>, certificates whose cities all survive the dominance merge</td>
@@ -582,6 +586,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <td>8 accepted, 0 rejected</td>
 <td style="text-align: right;">185 ms</td>
 <td>12.5 s (<code>many-cities/n40t20p8C2D2r100</code>)</td>
+<td>2026-11-24</td>
 </tr>
 <tr class="even">
 <td>C++ <code>zeno check</code>, test certificates</td>
@@ -589,9 +594,11 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <td>13 accepted, 12 rejected (each as expected)</td>
 <td style="text-align: right;">2.1 ms</td>
 <td>5.1 ms (<code>accepted/forest-r25</code>)</td>
+<td>2026-11-24</td>
 </tr>
 </tbody>
 </table>
+<p>The instance of <code>v2-random/e1w2</code> is also the test certificate <code>accepted/v2-balanced-e1w2</code>: recorded on 2026-11-30, the checker takes 96 ms on it.</p>
 <p>On the certificates that <code>zeno</code> writes for the 66 suite instances, see the <a href="../results.html">results page</a>.</p>
 
 
