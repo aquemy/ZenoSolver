@@ -106,6 +106,10 @@ for p in problems/*.pddl; do
 done > scores.jsonl
 ```
 
+Summarise a suite with medians as well as means: one instance far from its front can dominate a
+mean. Instances whose front has a single point are scored relative to that point (below); the JSON
+field `scale` says so.
+
 ## The indicators {#indicators}
 
 Let $F$ be the exact front and $A$ the points of a run, both as (cost, makespan) pairs.
@@ -124,11 +128,15 @@ $$
 \qquad
 \hat M = \frac{M - M_{\min}(F)}{M_{\max}(F) - M_{\min}(F)},
 $$
-and a range of 0 (a front of one point) counts as 1.
+A front of one point $(c^*, M^*)$ has no range: each objective is then measured relative to the
+optimum, $\hat c = (c - c^*)/c^*$ and $\hat M = (M - M^*)/M^*$ (with a divisor of 1 when the optimum
+is 0), so that $\varepsilon = 0.25$ means 25% above it. The table says so, and the JSON field
+`scale` is `relative` instead of `range`.
 
 hv
 : The hypervolume of $A$ over that of $F$, with the reference point $(\rho, \rho)$:
-  $\mathrm{HV}(A) / \mathrm{HV}(F)$, where $\rho = 1 + 1/(|F| - 1)$, and $\rho = 2$ when $|F| = 1$.
+  $\mathrm{HV}(A) / \mathrm{HV}(F)$, where $\rho = 1 + 1/(|F| - 1)$, and $\rho = 1$, twice the
+  optimum, when $|F| = 1$.
   It is 1 exactly when $A$ contains $F$. Points beyond the reference point add no volume.
 
 eps
