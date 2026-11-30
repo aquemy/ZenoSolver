@@ -205,4 +205,12 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME score-front
              COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/score -v)
     set_tests_properties(score-front PROPERTIES ENVIRONMENT "ZENO=$<TARGET_FILE:zeno>")
+
+    # The front and instance descriptors (bench/tools/describe_front.py): hand-made fronts, a
+    # brute-force check of the supported points, and the tool on zeno's own fronts. Python 3.11+.
+    if(Python3_VERSION VERSION_GREATER_EQUAL 3.11)
+        add_test(NAME describe-front
+                 COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/describe -v)
+        set_tests_properties(describe-front PROPERTIES ENVIRONMENT "ZENO=$<TARGET_FILE:zeno>")
+    endif()
 endif()
