@@ -17,7 +17,7 @@ visits of type $A$ number one more than those of type $\bar A$. On a closed walk
 back to it, they are equally many.
 
 ::: {.node-lean}
-Lean: [`TChain.countP_isA` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L827-L841), [`TRoute.countP_isA` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L843-L847), [`TLoop.countP_isA` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L849-L855)
+Lean: [`TChain.countP_isA` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L827-L841), [`TRoute.countP_isA` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L843-L847), [`TLoop.countP_isA` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L849-L855)
 :::
 
 ```{=html}
@@ -48,7 +48,7 @@ theorem TChain.countP_isA : ∀ {s : TState n} {L : List (Visit n t K)}, TChain 
   …
 ```
 
-[`lean/ZenoFront/Rewire.lean`, lines 827–841](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L827-L841){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Rewire.lean`, lines 827–841](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L827-L841){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.TRoute.countP_isA` [machine-checked]{.badge .ok}
 
@@ -57,7 +57,7 @@ theorem TRoute.countP_isA {L : List (Visit n t K)} (h : TRoute N L) :
     L.countP Visit.isA = L.countP Visit.isAbar + 1 := …
 ```
 
-[`lean/ZenoFront/Rewire.lean`, lines 843–847](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L843-L847){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Rewire.lean`, lines 843–847](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L843-L847){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.TLoop.countP_isA` [machine-checked]{.badge .ok}
 
@@ -67,7 +67,7 @@ theorem TLoop.countP_isA {τ : ℕ} {L : List (Visit n t K)} (h : TLoop N τ L) 
     L.countP Visit.isA = L.countP Visit.isAbar := …
 ```
 
-[`lean/ZenoFront/Rewire.lean`, lines 849–855](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L849-L855){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Rewire.lean`, lines 849–855](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L849-L855){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}
@@ -90,7 +90,7 @@ $C_G$. (b) If the plan has no central flight, every passenger rides a leg $C_I \
 \to C_G$ that leaves no earlier than the first one arrives.
 
 ::: {.node-lean}
-Lean: [`ToGoal` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/ConverseTri.lean#L72-L78), [`Feasible.exists_chains` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/ConverseTri.lean#L137-L151), [`FeasibleAnywhere.exists_chains` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Bridge.lean#L366-L381), [`exists_transfer_pw` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/DominationAll.lean#L46-L81)
+Lean: [`ToGoal` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/ConverseTri.lean#L72-L78), [`Feasible.exists_chains` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/ConverseTri.lean#L137-L151), [`FeasibleAnywhere.exists_chains` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L366-L381), [`exists_transfer_pw` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/DominationAll.lean#L46-L81)
 :::
 
 ```{=html}
@@ -130,7 +130,7 @@ def ToGoal : Loc n → ℕ → List (Leg n t) → Prop
       ((ℓ.dst = .cg ∧ rest = []) ∨ ((∃ y, ℓ.dst = .city y) ∧ ToGoal ℓ.dst ℓ.arr rest))
 ```
 
-[`lean/ZenoFront/ConverseTri.lean`, lines 72–78](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/ConverseTri.lean#L72-L78){.lean-src}
+[`lean/ZenoFront/ConverseTri.lean`, lines 72–78](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/ConverseTri.lean#L72-L78){.lean-src}
 
 **Lean** `ZenoFront.Feasible.exists_chains` [machine-checked]{.badge .ok}
 
@@ -141,7 +141,7 @@ theorem Feasible.exists_chains {N : Network n} {P : Plan n t p} (hP : Feasible N
       ∀ ℓ ∈ ch, ℓ ∈ allLegs P ∧ ℓ.pax = some π := …
 ```
 
-[`lean/ZenoFront/ConverseTri.lean`, lines 137–151](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/ConverseTri.lean#L137-L151){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/ConverseTri.lean`, lines 137–151](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/ConverseTri.lean#L137-L151){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.FeasibleAnywhere.exists_chains` [machine-checked]{.badge .ok}
 
@@ -153,7 +153,7 @@ theorem FeasibleAnywhere.exists_chains {N : Network n} {P : Plan n t p}
       ∀ ℓ ∈ ch, ℓ ∈ allLegs P ∧ ℓ.pax = some π := …
 ```
 
-[`lean/ZenoFront/Bridge.lean`, lines 366–381](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Bridge.lean#L366-L381){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Bridge.lean`, lines 366–381](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L366-L381){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.exists_transfer_pw` [machine-checked]{.badge .ok}
 
@@ -169,10 +169,10 @@ theorem exists_transfer_pw {N : Network n} {α : Type*} (f : α → Leg n t) (r 
   …
 ```
 
-[`lean/ZenoFront/DominationAll.lean`, lines 46–81](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/DominationAll.lean#L46-L81){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/DominationAll.lean`, lines 46–81](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/DominationAll.lean#L46-L81){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`exists_chain` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/ConverseTri.lean#L110-L135), [`ToGoal.dst_ne_ci` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Bridge.lean#L159-L171)
+Further declarations: [`exists_chain` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/ConverseTri.lean#L110-L135), [`ToGoal.dst_ne_ci` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L159-L171)
 :::
 
 
@@ -193,7 +193,7 @@ Further declarations: [`exists_chain` ↗](https://github.com/aquemy/ZenoSolver/
 arrivals (segments) of plane $k$.
 
 ::: {.node-lean}
-Lean: [`Feasible.le_sum_hubArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L153-L165)
+Lean: [`Feasible.le_sum_hubArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L153-L165)
 :::
 
 ```{=html}
@@ -229,10 +229,10 @@ theorem Feasible.le_sum_hubArrivals {N : Network n} {P : Plan n t p} (hP : Feasi
     2 * t ≤ ∑ k, hubArrivals (P k) + p := …
 ```
 
-[`lean/ZenoFront/PlanBounds.lean`, lines 153–165](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L153-L165){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PlanBounds.lean`, lines 153–165](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L153-L165){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`PlaneFeasible.ciDepartures_add_cgArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L77-L82), [`Feasible.le_ciDepartures` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L125-L137), [`Feasible.le_cgArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L139-L151), [`ciDepartures_add_cgArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L62-L75)
+Further declarations: [`PlaneFeasible.ciDepartures_add_cgArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L77-L82), [`Feasible.le_ciDepartures` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L125-L137), [`Feasible.le_cgArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L139-L151), [`ciDepartures_add_cgArrivals` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L62-L75)
 :::
 
 
@@ -261,7 +261,7 @@ $y$.
 from a hub whose legs all arrive by $M$ last at most $M$ in total.
 
 ::: {.node-lean}
-Lean: [`PlaneFeasible.exists_segments_emin` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L286-L296), [`PlaneFeasible.exists_segments_tri` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/TriSegments.lean#L279-L287), [`ToGoal.add_d_le_endTime` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Bridge.lean#L113-L135), [`Node.w_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/SchedBuild.lean#L436-L442), [`TChain.sum_w_le` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L812-L825)
+Lean: [`PlaneFeasible.exists_segments_emin` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L286-L296), [`PlaneFeasible.exists_segments_tri` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/TriSegments.lean#L279-L287), [`ToGoal.add_d_le_endTime` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L113-L135), [`Node.w_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SchedBuild.lean#L436-L442), [`TChain.sum_w_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L812-L825)
 :::
 
 ```{=html}
@@ -314,7 +314,7 @@ theorem PlaneFeasible.exists_segments_emin {N : Network n} (c : Fin n → ℕ)
       cost c Z ≤ landCostSum c legs := …
 ```
 
-[`lean/ZenoFront/PlanBounds.lean`, lines 286–296](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L286-L296){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PlanBounds.lean`, lines 286–296](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L286-L296){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.PlaneFeasible.exists_segments_tri` [machine-checked]{.badge .ok}
 
@@ -329,7 +329,7 @@ theorem PlaneFeasible.exists_segments_tri {N : Network n} (hS : N.dbar = N.d) (h
         landList γ ≠ [] ∧ ∀ y ∈ landList γ, 2 * N.d y ≤ durSum γ := …
 ```
 
-[`lean/ZenoFront/TriSegments.lean`, lines 279–287](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/TriSegments.lean#L279-L287){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/TriSegments.lean`, lines 279–287](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/TriSegments.lean#L279-L287){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.ToGoal.add_d_le_endTime` [machine-checked]{.badge .ok}
 
@@ -343,7 +343,7 @@ theorem ToGoal.add_d_le_endTime {N : Network n} (hS : N.dbar = N.d) (hL : N.ATri
   …
 ```
 
-[`lean/ZenoFront/Bridge.lean`, lines 113–135](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Bridge.lean#L113-L135){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Bridge.lean`, lines 113–135](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L113-L135){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Node.w_eq` [machine-checked]{.badge .ok}
 
@@ -353,7 +353,7 @@ theorem Node.w_eq (x : Node R) : x.vis.w =
       (if x.xI then N.d (x.city x₀) else N.dbar (x.city x₀)) := …
 ```
 
-[`lean/ZenoFront/SchedBuild.lean`, lines 436–442](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/SchedBuild.lean#L436-L442){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/SchedBuild.lean`, lines 436–442](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SchedBuild.lean#L436-L442){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.TChain.sum_w_le` [machine-checked]{.badge .ok}
 
@@ -362,10 +362,10 @@ theorem TChain.sum_w_le {M : ℕ} {s : TState n} {L : List (Visit n t K)} (h : T
     (hM : ∀ v ∈ L, v.2.leg.arr ≤ M) : (L.map Visit.w).sum ≤ M := …
 ```
 
-[`lean/ZenoFront/Rewire.lean`, lines 812–825](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Rewire.lean#L812-L825){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Rewire.lean`, lines 812–825](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Rewire.lean#L812-L825){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`PlaneFeasible.exists_segments` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L389-L394), [`segment_bound` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/TriSegments.lean#L247-L277), [`ToGoal.arr_add_d_le` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Bridge.lean#L137-L157)
+Further declarations: [`PlaneFeasible.exists_segments` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L389-L394), [`segment_bound` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/TriSegments.lean#L247-L277), [`ToGoal.arr_add_d_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L137-L157)
 :::
 
 
@@ -389,7 +389,7 @@ $L_e(T)$ is the least $\sum_k G_e[m_k][T]$ over $m_1, \dots, m_p \ge 1$ with $\s
 none). Nothing is assumed on central flights.
 
 ::: {.node-lean}
-Lean: [`Feasible.exists_relaxation_emin` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L357-L387), [`Feasible.relaxCost_le_planCost` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Relaxation.lean#L95-L109), [`Network.emin_eq_of_sym` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L195-L197)
+Lean: [`Feasible.exists_relaxation_emin` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L357-L387), [`Feasible.relaxCost_le_planCost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Relaxation.lean#L95-L109), [`Network.emin_eq_of_sym` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L195-L197)
 :::
 
 ```{=html}
@@ -430,7 +430,7 @@ theorem Feasible.exists_relaxation_emin {N : Network n} (c : Fin n → ℕ)
       (∀ k, 2 * load N.emin (Y k) ≤ planMakespan P) ∧ totalCost c Y ≤ planCost c P := …
 ```
 
-[`lean/ZenoFront/PlanBounds.lean`, lines 357–387](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L357-L387){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PlanBounds.lean`, lines 357–387](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L357-L387){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.relaxCost_le_planCost` [machine-checked]{.badge .ok}
 
@@ -446,7 +446,7 @@ theorem Feasible.relaxCost_le_planCost {N : Network n} (c : Fin n → ℕ) {P : 
       (planCost c P : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/Relaxation.lean`, lines 95–109](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Relaxation.lean#L95-L109){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Relaxation.lean`, lines 95–109](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Relaxation.lean#L95-L109){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.emin_eq_of_sym` [machine-checked]{.badge .ok}
 
@@ -454,10 +454,10 @@ theorem Feasible.relaxCost_le_planCost {N : Network n} (c : Fin n → ℕ) {P : 
 theorem Network.emin_eq_of_sym {N : Network n} (hS : N.dbar = N.d) : N.emin = N.d := …
 ```
 
-[`lean/ZenoFront/PlanBounds.lean`, lines 195–197](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L195-L197){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PlanBounds.lean`, lines 195–197](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L195-L197){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Network.emin` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L186-L188), [`exists_trim` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L300-L353), [`Feasible.exists_relaxation` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/PlanBounds.lean#L396-L403), [`relaxCost` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Relaxation.lean#L47-L51), [`relaxCost_oneplane_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Relaxation.lean#L82-L92)
+Further declarations: [`Network.emin` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L186-L188), [`exists_trim` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L300-L353), [`Feasible.exists_relaxation` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/PlanBounds.lean#L396-L403), [`relaxCost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Relaxation.lean#L47-L51), [`relaxCost_oneplane_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Relaxation.lean#L82-L92)
 :::
 
 
@@ -478,7 +478,7 @@ Further declarations: [`Network.emin` ↗](https://github.com/aquemy/ZenoSolver/
 Under (S) and $1 \le p$, every feasible plan has makespan at least $2d_{\min}\lceil s/p\rceil$.
 
 ::: {.node-lean}
-Lean: [`Feasible.minOf_le_cost_emin` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Checker.lean#L138-L145), [`Feasible.minOf_le_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Checker.lean#L113-L127)
+Lean: [`Feasible.minOf_le_cost_emin` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L138-L145), [`Feasible.minOf_le_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L113-L127)
 :::
 
 ```{=html}
@@ -511,7 +511,7 @@ theorem Feasible.minOf_le_cost_emin {N : Network n} (c : Fin n → ℕ)
     (2 * t - p) * minOf c ≤ planCost c P := …
 ```
 
-[`lean/ZenoFront/Checker.lean`, lines 138–145](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Checker.lean#L138-L145){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Checker.lean`, lines 138–145](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L138-L145){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.minOf_le_makespan` [machine-checked]{.badge .ok}
 
@@ -523,10 +523,10 @@ theorem Feasible.minOf_le_makespan {N : Network n} (hS : N.dbar = N.d) (c : Fin 
     2 * minOf N.d * ((2 * t - p + p - 1) / p) ≤ planMakespan P := …
 ```
 
-[`lean/ZenoFront/Checker.lean`, lines 113–127](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Checker.lean#L113-L127){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Checker.lean`, lines 113–127](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L113-L127){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`minOf` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Checker.lean#L83-L85), [`Feasible.minOf_le_cost` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Checker.lean#L129-L136), [`exists_ceil_le_card` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Checker.lean#L99-L111)
+Further declarations: [`minOf` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L83-L85), [`Feasible.minOf_le_cost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L129-L136), [`exists_ceil_le_card` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L99-L111)
 :::
 
 
@@ -568,7 +568,7 @@ $$W = \Big\lceil \frac{s\,\min_i (d_i + \bar d_i)}{p} \Big\rceil .$$
 of that instance is faster than 8.
 
 ::: {.node-lean}
-Lean: [`Feasible.work_bound_div` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L303-L309), [`Feasible.work_bound` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L311-L318), [`Feasible.work_bound_ceil` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L320-L324), [`FeasibleAnywhere.work_bound_div` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L338-L347), [`FeasibleAnywhere.work_bound` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L326-L336), [`FeasibleAnywhere.work_bound_ceil` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L349-L353), [`Network.IsPotential.le_durSum` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L185-L195), [`Network.ATriHub.isPotential` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L369-L376), [`Network.ATriHubGoal.isPotential` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L378-L385), [`Feasible.work_bound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L387-L392), [`Feasible.work_bound_goal` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L394-L399), [`Feasible.work_bound_hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L401-L405), [`FeasibleAnywhere.work_bound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L407-L411), [`FeasibleAnywhere.work_bound_goal` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L413-L417), [`Feasible.workBound_le_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L426-L433), [`FeasibleAnywhere.workBound_le_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L435-L441), [`Shuttle.makespan_ge` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Counterexamples.lean#L1378-L1386), [`Shuttle.fastest_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Counterexamples.lean#L1388-L1392)
+Lean: [`Feasible.work_bound_div` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L303-L309), [`Feasible.work_bound` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L311-L318), [`Feasible.work_bound_ceil` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L320-L324), [`FeasibleAnywhere.work_bound_div` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L338-L347), [`FeasibleAnywhere.work_bound` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L326-L336), [`FeasibleAnywhere.work_bound_ceil` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L349-L353), [`Network.IsPotential.le_durSum` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L185-L195), [`Network.ATriHub.isPotential` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L369-L376), [`Network.ATriHubGoal.isPotential` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L378-L385), [`Feasible.work_bound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L387-L392), [`Feasible.work_bound_goal` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L394-L399), [`Feasible.work_bound_hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L401-L405), [`FeasibleAnywhere.work_bound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L407-L411), [`FeasibleAnywhere.work_bound_goal` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L413-L417), [`Feasible.workBound_le_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L426-L433), [`FeasibleAnywhere.workBound_le_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L435-L441), [`Shuttle.makespan_ge` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Counterexamples.lean#L1378-L1386), [`Shuttle.fastest_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Counterexamples.lean#L1388-L1392)
 :::
 
 ```{=html}
@@ -653,7 +653,7 @@ theorem Feasible.work_bound_div {N : Network n} {φ : Fin n → ℕ} {Φ : ℕ}
     t * Φ ≤ p * ((planMakespan P + Φ) / 2) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 303–309](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L303-L309){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 303–309](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L303-L309){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.work_bound` [machine-checked]{.badge .ok}
 
@@ -666,7 +666,7 @@ theorem Feasible.work_bound {N : Network n} {φ : Fin n → ℕ} {Φ : ℕ}
     2 * t * Φ ≤ p * (planMakespan P + Φ) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 311–318](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L311-L318){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 311–318](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L311-L318){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.work_bound_ceil` [machine-checked]{.badge .ok}
 
@@ -677,7 +677,7 @@ theorem Feasible.work_bound_ceil {N : Network n} {φ : Fin n → ℕ} {Φ : ℕ}
     ((2 * t - p) * Φ + p - 1) / p ≤ planMakespan P := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 320–324](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L320-L324){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 320–324](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L320-L324){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.FeasibleAnywhere.work_bound_div` [machine-checked]{.badge .ok}
 
@@ -688,7 +688,7 @@ theorem FeasibleAnywhere.work_bound_div {N : Network n} {φ : Fin n → ℕ} {Φ
     (hP : FeasibleAnywhere N P) : t * Φ ≤ p * ((planMakespan P + Φ) / 2) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 338–347](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L338-L347){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 338–347](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L338-L347){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.FeasibleAnywhere.work_bound` [machine-checked]{.badge .ok}
 
@@ -700,7 +700,7 @@ theorem FeasibleAnywhere.work_bound {N : Network n} {φ : Fin n → ℕ} {Φ : �
     (hP : FeasibleAnywhere N P) : 2 * t * Φ ≤ p * (planMakespan P + Φ) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 326–336](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L326-L336){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 326–336](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L326-L336){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.FeasibleAnywhere.work_bound_ceil` [machine-checked]{.badge .ok}
 
@@ -711,7 +711,7 @@ theorem FeasibleAnywhere.work_bound_ceil {N : Network n} {φ : Fin n → ℕ} {�
     (hP : FeasibleAnywhere N P) : ((2 * t - p) * Φ + p - 1) / p ≤ planMakespan P := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 349–353](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L349-L353){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 349–353](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L349-L353){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.IsPotential.le_durSum` [machine-checked]{.badge .ok}
 
@@ -724,7 +724,7 @@ theorem Network.IsPotential.le_durSum {N : Network n} {φ : Fin n → ℕ} {Φ :
     (hroute : IsRoute .ci τ legs) (hend : finalLoc .ci legs = .cg) : Φ ≤ durSum legs := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 185–195](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L185-L195){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 185–195](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L185-L195){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.ATriHub.isPotential` [machine-checked]{.badge .ok}
 
@@ -736,7 +736,7 @@ theorem Network.ATriHub.isPotential {N : Network n} (h : N.ATriHub) {Φ : ℕ}
   …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 369–376](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L369-L376){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 369–376](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L369-L376){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.ATriHubGoal.isPotential` [machine-checked]{.badge .ok}
 
@@ -748,7 +748,7 @@ theorem Network.ATriHubGoal.isPotential {N : Network n} (h : N.ATriHubGoal) {Φ 
   …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 378–385](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L378-L385){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 378–385](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L378-L385){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.work_bound_hub` [machine-checked]{.badge .ok}
 
@@ -760,7 +760,7 @@ theorem Feasible.work_bound_hub {N : Network n} (h : N.ATriHub) {Φ : ℕ}
     2 * t * Φ ≤ p * (planMakespan P + Φ) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 387–392](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L387-L392){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 387–392](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L387-L392){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.work_bound_goal` [machine-checked]{.badge .ok}
 
@@ -772,7 +772,7 @@ theorem Feasible.work_bound_goal {N : Network n} (h : N.ATriHubGoal) {Φ : ℕ}
     2 * t * Φ ≤ p * (planMakespan P + Φ) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 394–399](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L394-L399){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 394–399](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L394-L399){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.work_bound_hub2` [machine-checked]{.badge .ok}
 
@@ -783,7 +783,7 @@ theorem Feasible.work_bound_hub2 {N : Network n} (h : N.ATriHub2) {Φ : ℕ}
     2 * t * Φ ≤ p * (planMakespan P + Φ) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 401–405](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L401-L405){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 401–405](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L401-L405){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.FeasibleAnywhere.work_bound_hub` [machine-checked]{.badge .ok}
 
@@ -794,7 +794,7 @@ theorem FeasibleAnywhere.work_bound_hub {N : Network n} (h : N.ATriHub) {Φ : �
     2 * t * Φ ≤ p * (planMakespan P + Φ) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 407–411](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L407-L411){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 407–411](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L407-L411){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.FeasibleAnywhere.work_bound_goal` [machine-checked]{.badge .ok}
 
@@ -805,7 +805,7 @@ theorem FeasibleAnywhere.work_bound_goal {N : Network n} (h : N.ATriHubGoal) {Φ
     2 * t * Φ ≤ p * (planMakespan P + Φ) := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 413–417](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L413-L417){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 413–417](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L413-L417){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.workBound_le_makespan` [machine-checked]{.badge .ok}
 
@@ -816,7 +816,7 @@ theorem Feasible.workBound_le_makespan {N : Network n} (h : N.ATriHub ∨ N.ATri
     {P : Plan n t p} (hP : Feasible N P) : workBound N.d N.dbar t p ≤ planMakespan P := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 426–433](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L426-L433){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 426–433](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L426-L433){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.FeasibleAnywhere.workBound_le_makespan` [machine-checked]{.badge .ok}
 
@@ -826,7 +826,7 @@ theorem FeasibleAnywhere.workBound_le_makespan {N : Network n} (h : N.ATriHub �
     {P : Plan n t p} (hP : FeasibleAnywhere N P) : workBound N.d N.dbar t p ≤ planMakespan P := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 435–441](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L435-L441){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 435–441](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L435-L441){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Shuttle.makespan_ge` [machine-checked]{.badge .ok}
 
@@ -839,7 +839,7 @@ theorem makespan_ge {dc' : Fin 2 → Fin 2 → ℕ}
     {P : Plan 2 3 2} (hP : Feasible ⟨d, db, dc'⟩ P) : 8 ≤ planMakespan P := …
 ```
 
-[`lean/ZenoFront/Counterexamples.lean`, lines 1378–1386](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Counterexamples.lean#L1378-L1386){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Counterexamples.lean`, lines 1378–1386](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Counterexamples.lean#L1378-L1386){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Shuttle.fastest_makespan` [machine-checked]{.badge .ok}
 
@@ -850,10 +850,10 @@ theorem fastest_makespan : (∃ P : Plan 2 3 2, Feasible net P ∧ planMakespan 
     ∀ P : Plan 2 3 2, Feasible net P → 8 ≤ planMakespan P := …
 ```
 
-[`lean/ZenoFront/Counterexamples.lean`, lines 1388–1392](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/Counterexamples.lean#L1388-L1392){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Counterexamples.lean`, lines 1388–1392](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Counterexamples.lean#L1388-L1392){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Network.IsPotential` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L80-L89), [`locPot` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L91-L95), [`legRise` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L101-L102), [`legFall` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L104-L105), [`locPot_add_riseSum` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L113-L125), [`Network.IsPotential.legRise_add_legFall_le` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L127-L172), [`sum_paxLegs_le` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L199-L216), [`work_bound_div_of_routes` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L228-L264), [`Network.ATriHubGoal` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L357-L360), [`workBound` ↗](https://github.com/aquemy/ZenoSolver/blob/5d586330de6451a52c6abf7464546f0d18c41316/lean/ZenoFront/WorkBound.lean#L421-L424)
+Further declarations: [`Network.IsPotential` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L80-L89), [`locPot` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L91-L95), [`legRise` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L101-L102), [`legFall` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L104-L105), [`locPot_add_riseSum` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L113-L125), [`Network.IsPotential.legRise_add_legFall_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L127-L172), [`sum_paxLegs_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L199-L216), [`work_bound_div_of_routes` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L228-L264), [`Network.ATriHubGoal` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L357-L360), [`workBound` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L421-L424)
 :::
 
 
