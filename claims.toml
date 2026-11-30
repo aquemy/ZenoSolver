@@ -1141,3 +1141,13 @@ code      = "experiments/E12_aligned_fronts/run.py"
 results   = "experiments/results/E12_aligned_fronts"
 paper     = "Theorems 5.12 and 8.8, doc/theory/exact-front.md §5 and §8; Example 5.10"
 created   = "2026-11-29"
+
+[claims.exp-e13-work-bound]
+kind      = "experiment"
+statement = "E13 (the work bound against all plans): on 300 random non-symmetric instances whose central tables satisfy the triangle inequality, 150 aligned and 150 with a crossed pair (n in 2..4, p ≤ 3, t ≤ 5, durations ≤ 9), the work bound W = ⌈(2t − p)·Φ/p⌉ that zeno reports, Φ the shortest route from C_I to C_G, never exceeds the fastest makespan of all plans, central flights included, computed by the flow model of flowplan.py with CP-SAT (0 violations; 780 models, none unresolved). W is that makespan on 213 of 300 instances (71.0%, 95% Wilson [65.6%, 75.8%]; 113 of 150 aligned, 100 of 150 crossed). zeno's fastest point is certified by W and was not by its other bounds on 94 instances, all crossed (62.7% of them, [54.7%, 70.0%]); 55 of these fronts become exact, and their 55 certificates have `fastest work`, list T, and are accepted by both checkers. On the crossed instances the lower bound on the fastest makespan rises from 9.55 to 18.04 on average (zeno's fastest plan: 19.04; all plans: 18.91), and the fastest point is certified on 101 of 150 instead of 7. On the 10 crossed instances where central flights beat zeno's fastest plan, W stays below the fastest makespan and nothing is certified. On Example 5.10, W = 8, zeno's fastest plan takes 10 and the flow model finds 8. Evidence on tiny instances; Proposition 3.7 and Theorem 8.9 are proved in Lean."
+status    = "sci.supported"
+tests     = ["prop-work-bound", "thm-checker-v2-work"]
+code      = "experiments/E13_work_bound/run.py"
+results   = "experiments/results/E13_work_bound"
+paper     = "Proposition 3.7 and Theorem 8.9, doc/theory/exact-front.md §3 and §8; Example 5.10"
+created   = "2026-11-30"

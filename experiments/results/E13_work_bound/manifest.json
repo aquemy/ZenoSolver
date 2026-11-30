@@ -1,0 +1,26 @@
+{
+  "binaries": {
+    "build/release/zeno": "90bd5c0585902007b0ee1e04ca7005aefbe033e6e557382675b3c14a188e4b02",
+    "lean/.lake/build/bin/zeno-check": "40956afa4c038027a7b9a8e22ca8d6c30bd160c1181c8a5b1f34a7036e0adff7"
+  },
+  "claim": "exp-e13-work-bound",
+  "cpus": 16,
+  "created_at": "2026-11-30T10:26:15+00:00",
+  "experiment": "E13_work_bound",
+  "figures": [],
+  "git_dirty": false,
+  "git_sha": "952332f105400c109ced1af7d1292001293f6bd2",
+  "host": "proofs-ws.local",
+  "passed": true,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "runtime_s": 5.6,
+  "seed": 0,
+  "versions": {
+    "cxx": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "lean": "leanprover/lean4:v4.36.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "python": "3.13.11"
+  }
+}
