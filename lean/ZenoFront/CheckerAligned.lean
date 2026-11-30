@@ -37,6 +37,9 @@ checker.
 * `ZenoFront.Cert2.check_sound_listed`: for any accepted certificate, the points are the front
   for every central table that satisfies the assumptions it lists, (A1-NS) for `A1-NS` and (T)
   for `T+AL` and for `T`.
+* `ZenoFront.Cert2.check_sound_price` (**Theorem 8.10(c)**): for any accepted certificate, in
+  particular one that uses `price`, the points are the front for every central table that
+  satisfies (T), and (A1-NS) if the certificate lists `A1-NS`.
 -/
 
 @[expose] public section
@@ -95,6 +98,19 @@ theorem check_sound_listed (h : C.check = true) (dc : Fin C.n → Fin C.n → �
   by_cases hAL : C.assumptions.contains "T+AL" = true
   · exact C.check_sound_aligned h hAL dc (hT hAL)
   · exact C.check_sound h (Bool.eq_false_iff.mpr hAL) dc hA hW
+
+/-- **Theorem 8.10(c) (v2 checker, the price bound).** If `check` accepts a certificate, its
+points are exactly the Pareto front of every feasible plan, for every table `dc` of central flight
+durations that satisfies the hub triangles (T), and (A1-NS) if the certificate lists `A1-NS`.
+A certificate that uses `price` lists `T` or `T+AL` (`price_of_check`,
+`fastest_price_of_check`); its bounds are checked on the least table that (T) allows, so they hold
+for every such table (`Network.ATriHub2.priceBounded`), and also under (A1-NS)
+(`check_sound_A1NS`). -/
+theorem check_sound_price (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+    (hT : (C.network dc).ATriHub2)
+    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
+  C.check_sound_listed h dc hA (fun _ => hT) fun _ => hT
 
 end Cert2
 

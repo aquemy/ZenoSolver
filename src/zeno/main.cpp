@@ -275,8 +275,10 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                          "hold by Theorem 5.12\n";
         else
         {
-            std::cerr << "warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R "
-                         "and the work bound (Proposition 3.7) count below (under (AΔ) alone, short central flights can beat role "
+            std::cerr << "warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R"
+                      << (flights.hubTriangles && options.switches.priceBound ? ", the work bound (Proposition 3.7) and the price bound (Proposition 3.8)"
+                                                                               : " and the work bound (Proposition 3.7)")
+                      << " count below (under (AΔ) alone, short central flights can beat role "
                          "configurations: Example 5.10). Theorem 5.12 does not apply either: ";
             if(!flights.hubTriangles)
                 std::cerr << "the central flight between " << city(flights.shortI) << " and " << city(flights.shortJ) << " ("
@@ -288,9 +290,12 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
             std::cerr << "\n";
         }
     }
+    // A gap is certified by a bound that holds for these flights, or by prices
+    // (Proposition 3.8, searched under (T) for the others).
+    const auto byPrice = [&](std::size_t i) { return i < result.gapPrice.size() && result.gapPrice[i].has_value(); };
     std::size_t closed = 0;
-    for(auto proof : result.gapProof)
-        closed += proved(proof);
+    for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+        closed += proved(result.gapProof[i]) || byPrice(i);
     // The fastest point is certified by the bound the bracket found, when that
     // bound reaches it and holds for these flights, or by the work bound W of
     // Proposition 3.7, which holds for the central flights of the instance
@@ -305,7 +310,8 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     const bool fastestReached = result.fastestLower == fastestMakespan;
     const bool fastestByBounds = fastestReached && proved(result.fastestProof);
     const bool fastestByWork = result.fastestByWork();
-    const bool fastest = fastestByBounds || fastestByWork;
+    const bool fastestByPrice = result.fastestPrice.has_value();
+    const bool fastest = fastestByBounds || fastestByWork || fastestByPrice;
     const zeno::Time bracketBound = proved(result.fastestProof) ? result.fastestLower : result.fastestRelaxed;
     const zeno::Time fastestBound = std::max(bracketBound, work.bound);
     const bool exact = fastest && closed == result.gapProof.size();
@@ -317,10 +323,23 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
               << (exact ? "the front is exact" : "the front is a bracket");
     // The assumption of the bounds that certify: the closed gaps other than
     // lemma R's, and the fastest point's bound unless W certifies it, which
-    // needs none. BracketResult names it after its first route.
+    // needs none. BracketResult names it after its first route. The price
+    // bound needs (T), "T" unless the route is "T+AL", which states it.
     const auto needsRoute = [](zeno::GapProof proof) { return proof != zeno::GapProof::Open && proof != zeno::GapProof::Relaxed; };
-    if(exact && ((!fastestByWork && needsRoute(result.fastestProof)) || std::ranges::any_of(result.gapProof, needsRoute)))
-        std::cerr << ", assuming " << route;
+    bool usesRoute = !fastestByWork && !fastestByPrice && needsRoute(result.fastestProof);
+    bool usesPrice = fastestByPrice;
+    for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+    {
+        usesRoute = usesRoute || (!byPrice(i) && needsRoute(result.gapProof[i]));
+        usesPrice = usesPrice || byPrice(i);
+    }
+    const bool routeStatesT = usesRoute && std::string_view(route) == zeno::kAlignedRoute;
+    if(exact && (usesRoute || usesPrice))
+    {
+        std::cerr << ", assuming " << (usesRoute ? route : "");
+        if(usesPrice && !routeStatesT)
+            std::cerr << (usesRoute ? " and " : "") << zeno::kHubTriangles;
+    }
     std::cerr << "\n";
     std::cerr << "  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = " << work.bound << ", where Phi = " << work.phi
               << " is the shortest route from C_I to C_G in the central flight table";
@@ -333,8 +352,23 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                   : fastestByBounds ? "the fastest plan found takes " + std::to_string(fastestMakespan) + ", so W certifies it too"
                                     : "the fastest plan found takes " + std::to_string(fastestMakespan) + ", so W certifies it")
               << "\n";
+    const auto describe = [](const zeno::PriceProof& proof) {
+        return "prices on " + std::to_string(proof.prices.size()) + (proof.prices.size() == 1 ? " flight" : " flights") + ", denominator " +
+               std::to_string(proof.q) + ", verified on the least central table that the hub triangles (T) allow";
+    };
+    if(fastestByPrice)
+        std::cerr << "  price bound (Proposition 3.8): no plan has makespan at most " << fastestMakespan - 1 << ", so the fastest plan found ("
+                  << fastestMakespan << ") is the fastest; " << describe(*result.fastestPrice) << "\n";
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
-        if(result.gapProof[i] != zeno::GapProof::Open && !proved(result.gapProof[i]))
+        if(!proved(result.gapProof[i]) && byPrice(i))
+        {
+            const zeno::PriceEvaluation e = zeno::evaluatePrice(instance, *result.gapPrice[i], true);
+            std::cerr << "  gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
+                      << " certified by the price bound (Proposition 3.8): a plan with makespan < " << result.upper[i + 1].makespan << " costs at least "
+                      << (zeno::isInf(e.bound) ? std::string("infinity") : std::to_string(e.bound)) << " (achieved: " << result.upper[i].cost << "; "
+                      << describe(*result.gapPrice[i]) << ")\n";
+        }
+        else if(result.gapProof[i] != zeno::GapProof::Open && !proved(result.gapProof[i]))
             std::cerr << "  unproved gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
                       << ": closed by the " << proofName(result.gapProof[i]) << " bound, which needs " << needs << "\n";
         else if(result.gapProof[i] == zeno::GapProof::Open)
@@ -380,6 +414,15 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         std::cerr << "work bound: Phi " << work.phi << ", W " << work.bound << ", one-city Phi " << work.hubPhi << ", one-city W " << work.hubBound
                   << ", lemma R " << result.fastestRelaxed << ", bracket " << bracketBound << ", lower " << fastestBound << ", fastest achieved "
                   << fastestMakespan << ", certifies " << yesNo(fastestByWork) << ", needed " << yesNo(fastestByWork && !fastestByBounds) << "\n";
+        // The price bound (Proposition 3.8): searched under (T) for the gaps
+        // and the fastest point that no other bound holding for these flights
+        // certifies, within the size caps of zeno::PriceSearchOptions.
+        const auto& ps = result.price;
+        std::cerr << "price bound: searched " << yesNo(ps.searched) << ", gaps tried " << ps.gapsTried << ", certified " << ps.gapsCertified
+                  << ", beyond the size caps " << ps.gapsSkipped << ", fastest tried " << yesNo(ps.fastestTried) << ", certified "
+                  << yesNo(ps.fastestCertified) << ", beyond the size caps " << yesNo(ps.fastestSkipped) << ", out of time " << ps.outOfTime
+                  << ", iterations " << ps.iterations
+                  << ", evaluations " << ps.evaluations << ", seconds " << ps.seconds << "\n";
     }
     return 0;
 }
@@ -462,10 +505,15 @@ int runCheck(const std::vector<std::string>& args)
     if(std::ranges::find(report.relied, std::string(zeno::kAlignedRoute)) != report.relied.end())
         std::cout << zeno::kAlignedRoute << ": the durations are aligned (checked); the bounds on role configurations hold when the central flights "
                   << "satisfy the hub triangles (T) (Theorem 5.12); the Lean checker is proved sound for such tables (Cert2.check_sound_aligned)\n";
-    if(std::ranges::find(report.relied, std::string(zeno::kHubTriangles)) != report.relied.end())
+    const bool reliedT = std::ranges::find(report.relied, std::string(zeno::kHubTriangles)) != report.relied.end();
+    if(reliedT && report.reliedWork)
         std::cout << zeno::kHubTriangles << ": the fastest makespan is the work bound ceil((2t - p) min(d + dbar) / p) (checked), which no plan beats "
                   << "when the central flights satisfy the hub triangles (T) (Proposition 3.7); the Lean checker is proved sound for such tables "
                   << "(Cert2.check_sound_work)\n";
+    if(report.reliedPrice)
+        std::cout << (reliedT ? zeno::kHubTriangles : zeno::kAlignedRoute)
+                  << ": the price bounds (Proposition 3.8) are verified on the least central table that the hub triangles (T) allow (checked), "
+                  << "so they hold when the central flights satisfy (T); the Lean checker is proved sound for such tables (Cert2.check_sound_price)\n";
     return 0;
 }
 

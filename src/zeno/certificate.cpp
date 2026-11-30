@@ -107,6 +107,7 @@ const char* kindName(GapBound kind)
         case GapBound::Search: return "search";
         case GapBound::Closed: return "closed";
         case GapBound::Work: return "work";
+        case GapBound::Price: return "price";
     }
     return "?";
 }
@@ -114,7 +115,7 @@ const char* kindName(GapBound kind)
 std::optional<GapBound> kindFromName(const std::string& name)
 {
     for(GapBound k : {GapBound::Relaxed, GapBound::Forest, GapBound::Roles, GapBound::Lagrangian, GapBound::Balanced, GapBound::Search, GapBound::Closed,
-                      GapBound::Work})
+                      GapBound::Work, GapBound::Price})
         if(name == kindName(k))
             return k;
     return std::nullopt;
@@ -298,6 +299,8 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
     cert.plans = result.plans;
     const ReducedInstance r = reduce(instance);
     bool needsA1 = false;
+    // The price bound (gaps certified by prices, or the fastest point) needs (T).
+    bool needsT = false;
     const auto kind = [&](GapProof proof) {
         switch(proof)
         {
@@ -312,7 +315,17 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
     };
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
     {
-        cert.gaps.push_back(kind(result.gapProof[i]));
+        // The bracket searched prices only for the gaps that its other bounds
+        // do not certify for these central flights.
+        PriceProof prices;
+        if(i < result.gapPrice.size() && result.gapPrice[i])
+        {
+            cert.gaps.push_back(GapBound::Price);
+            prices = *result.gapPrice[i];
+            needsT = true;
+        }
+        else
+            cert.gaps.push_back(kind(result.gapProof[i]));
         std::vector<Cost> mu;
         if(cert.gaps.back() == GapBound::Lagrangian)
         {
@@ -321,19 +334,20 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
                 mu[at(r.original[k])] = result.gapMultipliers[i][k];
         }
         cert.multipliers.push_back(std::move(mu));
+        cert.gapPrices.push_back(std::move(prices));
     }
     // The fastest point keeps the bound the bracket found when that bound
     // reaches it and holds for these flights (lemma R always does, the others
     // under schedulable domination). Otherwise the work bound certifies it, if
     // it reaches it: a checker recomputes that bound from min_i (d_i + dbar_i),
     // which is the shortest route between the hubs when the flights satisfy (T).
+    // Prices (Proposition 3.8) certify it when neither does.
     const bool reached = result.fastestLower == result.upper.front().makespan;
     const bool relaxedFastest = reached && result.fastestProof == GapProof::Relaxed;
-    const FlightAssumptions flights = needsA1 || !relaxedFastest ? checkFlights(instance) : FlightAssumptions{};
-    bool needsT = false;
-    if(relaxedFastest || (reached && (flights.schedDominated() || !result.fastestByWork())))
+    const FlightAssumptions flights = needsA1 || needsT || !relaxedFastest ? checkFlights(instance) : FlightAssumptions{};
+    if(relaxedFastest || (reached && flights.schedDominated()))
         cert.fastest = kind(result.fastestProof);
-    else
+    else if(result.fastestByWork())
     {
         if(!flights.hubTriangles)
             throw std::invalid_argument("no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of "
@@ -344,6 +358,16 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         cert.fastest = GapBound::Work;
         needsT = true;
     }
+    else if(result.fastestPrice)
+    {
+        cert.fastest = GapBound::Price;
+        cert.fastestPrice = *result.fastestPrice;
+        needsT = true;
+    }
+    else
+        cert.fastest = kind(result.fastestProof); // needs schedulable domination, which fails below
+    if(needsT && !flights.hubTriangles)
+        throw std::logic_error("makeBracketCertificate: prices were found for central flights that violate (T)");
     // The bounds other than lemma R and the work bound hold under (A1-NS)
     // (Theorem 5.3), and under the hub triangles (T) for aligned durations
     // (Theorem 5.12).
@@ -379,8 +403,18 @@ void writeCertificate(std::ostream& out, const Certificate& cert)
     out << "front " << cert.front.size() << "\n";
     for(const auto& point : cert.front)
         out << point.cost << " " << point.makespan << "\n";
+    const auto prices = [&](const PriceProof& proof) {
+        out << " " << proof.level << " " << proof.q << " " << proof.prices.size();
+        for(const FlightPrice& f : proof.prices)
+            out << " " << f.from << " " << f.to << " " << f.price;
+    };
     if(cert.version >= 2)
-        out << "fastest " << kindName(cert.fastest) << "\n";
+    {
+        out << "fastest " << kindName(cert.fastest);
+        if(cert.fastest == GapBound::Price)
+            prices(cert.fastestPrice);
+        out << "\n";
+    }
     for(std::size_t i = 0; i < cert.plans.size(); ++i)
     {
         out << "plan " << i + 1 << " " << cert.plans[i].planes.size() << "\n";
@@ -399,6 +433,8 @@ void writeCertificate(std::ostream& out, const Certificate& cert)
         if(cert.gaps[i] == GapBound::Lagrangian)
             for(Cost mu : cert.multipliers[i])
                 out << " " << mu;
+        if(cert.gaps[i] == GapBound::Price)
+            prices(cert.gapPrices[i]);
         out << "\n";
     }
     out << "end\n";
@@ -441,12 +477,46 @@ Certificate readCertificate(std::istream& input)
         const auto& point = lines.next("", 2);
         cert.front.push_back({lines.number(point[0]), lines.number(point[1])});
     }
+    // `price <M> <q> <k>` and k triples `<from> <to> <price>` from tokens[start]:
+    // locations 0..n+1, a flight (not two hubs), each flight at most once.
+    const auto readPrices = [&](const std::vector<std::string>& tokens, std::size_t start) {
+        PriceProof proof;
+        if(tokens.size() < start + 3)
+            lines.fail("a price bound lists '<level> <q> <k>' and k prices");
+        proof.level = lines.number(tokens[start]);
+        proof.q = lines.number(tokens[start + 1]);
+        const auto k = lines.number(tokens[start + 2]);
+        if(static_cast<std::uint64_t>(k) > (tokens.size() - start - 3) / 3 || tokens.size() != start + 3 + 3 * at(static_cast<int>(k)))
+            lines.fail("a price bound lists '<level> <q> <k>' and k prices '<from> <to> <price>'");
+        const auto goal = n + 1;
+        std::vector<std::pair<std::int64_t, std::int64_t>> seen;
+        for(std::size_t j = start + 3; j < tokens.size(); j += 3)
+        {
+            const auto from = lines.number(tokens[j]), to = lines.number(tokens[j + 1]), price = lines.number(tokens[j + 2]);
+            if(from > goal || to > goal)
+                lines.fail("unknown location in a price");
+            if((from == 0 || from == goal) && (to == 0 || to == goal))
+                lines.fail("a price names " + std::to_string(from) + " " + std::to_string(to) + ", which is not a flight");
+            seen.emplace_back(from, to);
+            proof.prices.push_back({static_cast<int>(from), static_cast<int>(to), price});
+        }
+        std::ranges::sort(seen);
+        if(std::ranges::adjacent_find(seen) != seen.end())
+            lines.fail("a flight has two prices");
+        return proof;
+    };
     if(cert.version >= 2)
     {
-        const auto& fastest = lines.next("fastest", 2);
+        const auto& fastest = lines.next("fastest", Lines::kAny);
+        if(fastest.size() < 2)
+            lines.fail("expected 2 tokens");
         const auto kind = kindFromName(fastest[1]);
         if(!kind || *kind == GapBound::Forest || *kind == GapBound::Lagrangian)
             lines.fail("unknown fastest bound '" + fastest[1] + "'");
+        if(*kind == GapBound::Price)
+            cert.fastestPrice = readPrices(fastest, 2);
+        else if(fastest.size() != 2)
+            lines.fail("expected 2 tokens");
         cert.fastest = *kind;
     }
     for(std::int64_t i = 0; i < r; ++i)
@@ -490,6 +560,7 @@ Certificate readCertificate(std::istream& input)
             lines.fail("unknown lower bound '" + gap[1] + "'");
         cert.gaps.push_back(*kind);
         std::vector<Cost> mu;
+        PriceProof prices;
         if(*kind == GapBound::Lagrangian)
         {
             if(gap.size() != at(static_cast<int>(n)) + 2)
@@ -497,9 +568,12 @@ Certificate readCertificate(std::istream& input)
             for(std::size_t k = 2; k < gap.size(); ++k)
                 mu.push_back(lines.signedNumber(gap[k]));
         }
+        else if(*kind == GapBound::Price)
+            prices = readPrices(gap, 2);
         else if(gap.size() != 2)
             lines.fail("unexpected values after '" + gap[1] + "'");
         cert.multipliers.push_back(std::move(mu));
+        cert.gapPrices.push_back(std::move(prices));
     }
     lines.next("end", 1);
     if(!lines.done())
@@ -587,7 +661,11 @@ CertificateCheck checkCertificate(const Certificate& cert)
         fail("the cheapest point's cost is not s * c_min = " + std::to_string(s * cmin));
 
     const LevelBounds bounds(in, f.back().makespan);
-    bool usedA1 = false, usedSched = false, usedTriangles = false;
+    bool usedA1 = false, usedSched = false, usedTriangles = false, usedPrice = false;
+    // The price bound (Proposition 3.8): verified on the least central table that
+    // (T) allows, so it holds for every table under (T), which "T" and "T+AL" state.
+    const bool triangles = assumed(kHubTriangles) || assumed(kAlignedRoute);
+    const std::string needsTriangles = std::string("the price bound needs assumption ") + kHubTriangles + " or " + kAlignedRoute;
     // The bounds on role and scheduled configurations need every plan to be
     // weakly dominated by a scheduled configuration: Theorem 5.3 under A1-NS
     // (every plan, also with cities where d = dbar = 0), Theorem 5.12 under
@@ -638,7 +716,8 @@ CertificateCheck checkCertificate(const Certificate& cert)
                 why = "the balanced program gave up";
                 return std::nullopt;
             case GapBound::Closed: break;
-            case GapBound::Work: break; // fastest point only, handled below
+            case GapBound::Work: break;  // fastest point only, handled below
+            case GapBound::Price: break; // handled by the callers
         }
         why = "this bound does not apply here";
         return std::nullopt;
@@ -670,6 +749,25 @@ CertificateCheck checkCertificate(const Certificate& cert)
             fail("fastest point: the work bound " + std::to_string(work) + " is not the fastest makespan " + std::to_string(f.front().makespan));
         else
             usedTriangles = true;
+    }
+    else if(cert.fastest == GapBound::Price)
+    {
+        // With the weights -mu: no plan has makespan at most M_1 - 1. Nothing
+        // is faster than a first makespan of 0, whatever the bound.
+        const Time first = f.front().makespan;
+        if(first == 0)
+        {
+        }
+        else if(!triangles)
+            fail("fastest point: " + needsTriangles);
+        else if(cert.fastestPrice.level + 1 != first)
+            fail("fastest point: the price bound is at level " + std::to_string(cert.fastestPrice.level) + ", not M_1 - 1 = " + std::to_string(first - 1));
+        else if(const PriceEvaluation e = evaluatePrice(in, cert.fastestPrice, false); !e.verified)
+            fail("fastest point: the price bound does not verify: " + e.error);
+        else if(!e.infeasible)
+            fail("fastest point: the price bound does not rule out faster plans (p V + t rho = " + std::to_string(e.value) + " is not positive)");
+        else
+            usedPrice = true;
     }
     else if(cert.fastest == GapBound::Search)
     {
@@ -706,6 +804,24 @@ CertificateCheck checkCertificate(const Certificate& cert)
             fail("gap " + std::to_string(i + 1) + ": one multiplier per city is required");
             continue;
         }
+        if(cert.gaps[i] == GapBound::Price)
+        {
+            const std::string gap = "gap " + std::to_string(i + 1) + ": ";
+            if(cert.gapPrices.size() != cert.gaps.size())
+                fail(gap + "one price list per gap is required");
+            else if(!triangles)
+                fail(gap + needsTriangles);
+            else if(cert.gapPrices[i].level + 1 != f[i + 1].makespan)
+                fail(gap + "the price bound is at level " + std::to_string(cert.gapPrices[i].level) + ", not M_{i+1} - 1 = " +
+                     std::to_string(f[i + 1].makespan - 1));
+            else if(const PriceEvaluation e = evaluatePrice(in, cert.gapPrices[i], true); !e.verified)
+                fail(gap + "the price bound does not verify: " + e.error);
+            else if(e.bound < f[i].cost)
+                fail(gap + "the price bound " + std::to_string(e.bound) + " is below the cost " + std::to_string(f[i].cost));
+            else
+                usedPrice = true;
+            continue;
+        }
         if(cert.gaps[i] == GapBound::Search)
         {
             if(!searchAllowed(why))
@@ -729,10 +845,13 @@ CertificateCheck checkCertificate(const Certificate& cert)
         report.relied.push_back(kA1OrTriangle);
     if(usedSched)
         report.relied.push_back(assumed("A1-NS") ? "A1-NS" : kAlignedRoute);
-    // The work bound relies on (T): "T" when it is listed, otherwise "T+AL",
-    // once, whether or not the bounds above relied on it already.
-    if(usedTriangles && (assumed(kHubTriangles) || std::ranges::find(report.relied, std::string(kAlignedRoute)) == report.relied.end()))
+    // The work and price bounds rely on (T): "T" when it is listed, otherwise
+    // "T+AL", once, whether or not the bounds above relied on it already.
+    if((usedTriangles || usedPrice) &&
+       (assumed(kHubTriangles) || std::ranges::find(report.relied, std::string(kAlignedRoute)) == report.relied.end()))
         report.relied.push_back(assumed(kHubTriangles) ? kHubTriangles : kAlignedRoute);
+    report.reliedWork = usedTriangles;
+    report.reliedPrice = usedPrice;
     report.ok = report.errors.empty();
     return report;
 }

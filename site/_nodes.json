@@ -474,5 +474,12 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Theorem 8.10": {
+"anchor": "node-theorem-8-10",
+"title": "Theorem 8.10 (v2 checker, the price bound, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }

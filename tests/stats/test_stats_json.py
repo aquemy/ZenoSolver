@@ -181,13 +181,24 @@ class StatsJson(unittest.TestCase):
             self.assertEqual(data["fastest"]["kind"], cert["fastest"], args)
             self.assertTrue(data["certified"], args)
             route = data["flights"]["route"]
-            # Lemma R needs no assumption and the work bound only the hub triangles (token T);
-            # every other kind needs the route that gives schedulable domination.
-            if any(kind not in ("relaxed", "work") for kind in cert["kinds"] + [cert["fastest"]]):
+            # Lemma R needs no assumption, the work and price bounds only the hub triangles (token T,
+            # or T+AL, which states them); every other kind needs the route that gives schedulable
+            # domination.
+            if any(kind not in ("relaxed", "work", "price") for kind in cert["kinds"] + [cert["fastest"]]):
                 self.assertIn(route, cert["assume"], args)
             if cert["fastest"] == "work":
                 self.assertIn("T", cert["assume"], args)
                 self.assertTrue(data["fastest"]["work_bound"]["certifies"], args)
+            if "price" in cert["kinds"] + [cert["fastest"]]:
+                self.assertTrue("T" in cert["assume"] or "T+AL" in cert["assume"], args)
+                self.assertTrue(data["flights"]["hub_triangles"], args)
+            for gap in data["gaps"]:
+                self.assertEqual(gap["price"] is not None, gap["kind"] == "price", args)
+                if gap["kind"] == "price":
+                    self.assertGreaterEqual(float(gap["price"]["bound"]), gap["cost_to_beat"], args)
+                    self.assertEqual(gap["price"]["level"], gap["makespan_interval"][1] - 1, args)
+            self.assertEqual(data["fastest"]["price"] is not None, data["fastest"]["kind"] == "price", args)
+            self.assertEqual(data["price_search"]["gaps_certified"], [g["kind"] for g in data["gaps"]].count("price"), args)
         return data, run
 
     # (2) Non-symmetric: the kinds agree with the version 2 certificate.

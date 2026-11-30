@@ -23,6 +23,15 @@ target_link_libraries(ut-work PRIVATE zeno::core zeno_build_settings)
 add_test(NAME ut-work COMMAND ut-work)
 set_tests_properties(ut-work PROPERTIES TIMEOUT 600)
 
+# The price bound (Proposition 3.8): the dynamic programs and the verification
+# of the checkers, the price search, its use in the bracket, and certificates
+# with the kind `price`.
+add_executable(ut-price ut-price.cpp)
+target_link_libraries(ut-price PRIVATE zeno::core zeno_build_settings)
+target_compile_definitions(ut-price PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOURCE_DIR}/lean/test/certificates")
+add_test(NAME ut-price COMMAND ut-price)
+set_tests_properties(ut-price PROPERTIES TIMEOUT 600)
+
 # The statistics of zeno --stats-json: L per gap against the enumeration oracle,
 # and the bounds recorded per gap of non-symmetric brackets.
 add_executable(ut-stats ut-stats.cpp)
@@ -200,6 +209,34 @@ add_test(NAME work/shortcut
             "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/work-shortcut.dat|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/work-shortcut.cert" -DCODE=1
             "-DEXPECT=fastest makespan not certified (no plan is faster than 6, and the bound that reaches 28 needs@W = ceil((2t - p) Phi / p) = 6, where Phi = 3 is the shortest route from C_I to C_G in the central flight table (through central flights; min_i (d_i + dbar_i) = 10)@no certificate: "
             "-DREJECT=the front is exact"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+######################################################################################
+### The price bound (Proposition 3.8), at the command line
+######################################################################################
+#
+# aligned/price-crossed.dat: d = (2, 1, 4), dbar = (8, 6, 6), c = (1, 6, 6), t = 3, p = 2, central
+# flights 2, 2, 3 that satisfy (T) and violate (A1-NS); cities 1 and 3 are crossed. Lemma R (4) and
+# the work bound (14) leave the fastest point (19) and the three gaps open; prices on the least table
+# that (T) allows certify all four, so the front is exact, and the certificate lists T. With the
+# switch price-bound off, the same instance is a bracket.
+
+add_test(NAME price/crossed
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/price-crossed.dat|--stats" -DCODE=0
+            "-DEXPECT=so only lemma R, the work bound (Proposition 3.7) and the price bound (Proposition 3.8) count below@fastest makespan certified; 3 of 3 gaps certified; the front is exact, assuming T@price bound (Proposition 3.8): no plan has makespan at most 18, so the fastest plan found (19) is the fastest@gap between makespans 19 and 22 certified by the price bound (Proposition 3.8): a plan with makespan < 22 costs at least 19 (achieved: 19@price bound: searched yes, gaps tried 3, certified 3, beyond the size caps 0, fastest tried yes, certified yes"
+            "-DREJECT=unproved@open gap"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME price/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/price-crossed.dat"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/price-crossed.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(price/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[^+]")
+add_test(NAME price/off
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|3|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/price-crossed.dat|--stats|--switches|price-bound=off" -DCODE=0
+            "-DEXPECT=0 of 3 gaps certified; the front is a bracket@price bound: searched no, gaps tried 0"
+            "-DREJECT=the front is exact@certified by the price bound"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
 ######################################################################################

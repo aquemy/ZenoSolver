@@ -288,15 +288,26 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     const FlightAssumptions flights = checkFlights(instance);
     const bool dominated = flights.schedDominated();
     const auto proved = [&](GapProof proof) { return proof == GapProof::Relaxed || (dominated && proof != GapProof::Open); };
+    // A gap the bracket certified by prices (Proposition 3.8, under (T)).
+    const auto byPrice = [&](std::size_t i) { return i < result.gapPrice.size() && result.gapPrice[i].has_value(); };
+    const auto priceRecord = [&](const PriceProof& proof, bool costs) {
+        const PriceEvaluation e = evaluatePrice(instance, proof, costs);
+        return Json::Object{{"level", proof.level},
+                            {"denominator", proof.q},
+                            {"prices", proof.prices.size()},
+                            {"bound", costs ? cost(e.bound) : Json()}};
+    };
     // The fastest point, as zeno's stderr report decides it (runBracket): by
     // the bracket's bound when it reaches the fastest plan and holds for these
-    // flights, or by the work bound W (Proposition 3.7), which needs no
-    // assumption. The lower bound is the larger of the two that hold.
+    // flights, by the work bound W (Proposition 3.7), which needs no
+    // assumption, or by prices. The lower bound is the larger of the two
+    // first that hold.
     const Time fastestMakespan = result.upper.front().makespan;
     const bool fastestReached = result.fastestLower == fastestMakespan;
     const bool fastestByBounds = fastestReached && proved(result.fastestProof);
     const bool fastestByWork = result.fastestByWork();
-    const bool fastest = fastestByBounds || fastestByWork;
+    const bool fastestByPrice = result.fastestPrice.has_value();
+    const bool fastest = fastestByBounds || fastestByWork || fastestByPrice;
     const Time bracketBound = proved(result.fastestProof) ? result.fastestLower : result.fastestRelaxed;
     const Time fastestBound = std::max(bracketBound, result.work.bound);
 
@@ -317,7 +328,8 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     {
         const GapBounds& g = result.gapBounds[i];
         const Cost below = result.upper[i].cost;
-        if(!proved(result.gapProof[i]))
+        const bool certified = proved(result.gapProof[i]) || byPrice(i);
+        if(!certified)
             uncertified.push_back(i);
         Json lagrangian, balanced, search;
         if(g.lagrangian)
@@ -332,13 +344,13 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
         if(g.search)
             search = Json::Object{{"outcome", outcomeName(g.search->outcome)}, {"configurations", g.search->configurations}};
         Json reason;
-        if(result.gapProof[i] == GapProof::Open)
+        if(result.gapProof[i] == GapProof::Open && !byPrice(i))
             reason = result.openReason[i] == BracketResult::OpenReason::Unscheduled ? "unscheduled" : "incomplete";
         records.push_back(Json::Object{{"makespan_interval", Json::Array{result.upper[i].makespan, result.upper[i + 1].makespan}},
                                        {"cost_to_beat", cost(below)},
                                        {"level", (result.upper[i + 1].makespan - 1) / result.stats.scale},
-                                       {"kind", proofName(result.gapProof[i])},
-                                       {"certified", proved(result.gapProof[i])},
+                                       {"kind", byPrice(i) ? "price" : proofName(result.gapProof[i])},
+                                       {"certified", certified},
                                        {"lower_bound", cost(result.gapLower[i])},
                                        {"bounds", Json::Object{{"relaxed", cost(g.relaxed)},
                                                                {"roles", cost(g.roles)},
@@ -346,15 +358,17 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                                {"balanced", std::move(balanced)},
                                                                {"search", std::move(search)}}},
                                        {"balanced_below_front", balancedBelow(g, below)},
+                                       {"price", byPrice(i) ? Json(priceRecord(*result.gapPrice[i], true)) : Json()},
                                        {"open_reason", std::move(reason)}});
     }
     o.emplace_back("certified", fastest && uncertified.empty());
     o.emplace_back("uncertified_gaps", std::move(uncertified));
     o.emplace_back("fastest", Json::Object{{"makespan", fastestMakespan},
                                            {"lower_bound", fastestBound},
-                                           {"kind", fastestByBounds ? std::string(proofName(result.fastestProof))
-                                                    : fastestByWork ? std::string("work")
-                                                                    : std::string("open")},
+                                           {"kind", fastestByBounds  ? std::string(proofName(result.fastestProof))
+                                                    : fastestByWork  ? std::string("work")
+                                                    : fastestByPrice ? std::string("price")
+                                                                     : std::string("open")},
                                            {"certified", fastest},
                                            {"bracket_bound", bracketBound},
                                            {"lemma_r", result.fastestRelaxed},
@@ -363,7 +377,20 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                                        {"bound", result.work.bound},
                                                                        {"hub_bound", result.work.hubBound},
                                                                        {"certifies", fastestByWork},
-                                                                       {"needed", fastestByWork && !fastestByBounds}}}});
+                                                                       {"needed", fastestByWork && !fastestByBounds}}},
+                                           {"price", fastestByPrice ? Json(priceRecord(*result.fastestPrice, false)) : Json()}});
+    const auto& ps = result.price;
+    o.emplace_back("price_search", Json::Object{{"searched", ps.searched},
+                                                {"gaps_tried", ps.gapsTried},
+                                                {"gaps_certified", ps.gapsCertified},
+                                                {"gaps_skipped", ps.gapsSkipped},
+                                                {"fastest_tried", ps.fastestTried},
+                                                {"fastest_certified", ps.fastestCertified},
+                                                {"fastest_skipped", ps.fastestSkipped},
+                                                {"out_of_time", ps.outOfTime},
+                                                {"iterations", ps.iterations},
+                                                {"evaluations", ps.evaluations},
+                                                {"seconds", ps.seconds}});
     o.emplace_back("gaps", std::move(records));
     Json(std::move(o)).write(out);
     out << "\n";

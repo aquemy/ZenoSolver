@@ -762,7 +762,18 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
      cost, each with every drop-off order and matching, the closed form of Definition 5.2 giving
      its template value {{< node "Proposition 8.6" >}}. It rests on Theorem 5.3, stops at
      `searchWork`, and is the kind that closes the gap of Proposition 5.7, opened by harmful
-     waiting.
+     waiting;
+   - `price`: last, under the hub triangles (T), on the gaps that no bound holding for the table
+     certifies. Prices $\mu$ on the flights and a denominator $q$: each plane pays $q$ times the
+     landing costs of its walk minus the prices of its flights, within the makespan, and each
+     passenger the prices of a route, so every plan within the level costs at least
+     $\lceil (p\,V + t\,\rho)/q\rceil$ {{< node "Proposition 3.8" >}}. `zeno` searches the prices by
+     supergradient ascent with Polyak steps towards the gap's cost (at most 1000 iterations, on the
+     times divided by the gcd of the durations), rounds them for $q \in \{1, 2, 3, 4, 6, 8, 12\}$,
+     and evaluates them on the least table that (T) allows exactly as the checkers do: $V$ by
+     dynamic programming over the times, $\rho$ by Bellman–Ford, every inequality checked. A level
+     whose program exceeds the size caps is skipped. It does not see harmful waiting: the route
+     bound drops the passengers' times.
 
    The fastest makespan has the same bounds, at the level just below the fastest point, and one
    more, the *work bound* {{< node "Proposition 3.7" >}}. Every passenger must be carried from
@@ -773,7 +784,12 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    $\Phi$ it used, and counts the fastest point as certified when the fastest plan takes $W$. On
    150 random instances with a crossed pair, within the triangle inequality, where only lemma R and
    $W$ count, the fastest point is now certified on 101 instead of 7
-   ([E13](../results.qmd#work)).
+   ([E13](../results.qmd#work)). When neither certifies it, under (T), the price bound with the
+   weights $-\mu$ may prove that no plan is faster than the fastest point. On 150 random crossed
+   instances within (T), the price bound certifies 165 of the 211 gaps and 33 of the 42 fastest
+   points left uncertified, and 55 more fronts become exact; it never exceeds the least cost of all
+   plans, and adds under 2 ms per instance
+   ([E14](https://github.com/aquemy/ZenoSolver/tree/master/experiments/results/E14_price_bound)).
 
    If the Lean checker accepts a certificate of version 2, its points are the front for every table
    of central flights satisfying (A1-NS) when the certificate lists that assumption
@@ -781,7 +797,10 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    having tested that the durations are aligned {{< node "Theorem 8.8" >}}. A certificate holds no
    central table, so its kind `fastest work` uses $\Phi = \min_i (d_i + \bar d_i)$, which is the
    shortest route under (T): it lists `T`, and is sound for every table that satisfies (T)
-   {{< node "Theorem 8.9" >}}.
+   {{< node "Theorem 8.9" >}}. Its kind `price`, for gaps and for the fastest point, carries the
+   level, the denominator and the prices; the checkers recompute the walk and route bounds on the
+   least table that (T) allows and check them, so it lists `T` (or `T+AL`) too
+   {{< node "Theorem 8.10" >}}.
 3. *Report.* The front is exact when the fastest makespan is certified and every gap is closed.
    Otherwise `zeno` lists each open gap with its proved lower bound and the reason it stays open,
    rather than print a front it cannot prove ([command line](cli.qmd#front)). The refinement of

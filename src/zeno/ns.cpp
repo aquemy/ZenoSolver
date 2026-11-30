@@ -47,8 +47,12 @@ bool BracketResult::fastestByWork() const
 
 bool BracketResult::exact() const
 {
-    return !upper.empty() && (fastestLower == upper.front().makespan || fastestByWork()) &&
-           std::ranges::none_of(gapProof, [](GapProof g) { return g == GapProof::Open; });
+    if(upper.empty() || !(fastestLower == upper.front().makespan || fastestByWork() || fastestPrice))
+        return false;
+    for(std::size_t i = 0; i < gapProof.size(); ++i)
+        if(gapProof[i] == GapProof::Open && !(i < gapPrice.size() && gapPrice[i]))
+            return false;
+    return true;
 }
 
 std::vector<std::string> BracketResult::assumptions() const
@@ -408,9 +412,75 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         // when they are unchanged: the cache answers them at once next round.
     }
 
+    // 4. The price bound (Proposition 3.8), under the hub triangles (T): for
+    // the gaps that no bound holding for these central flights certifies, and
+    // for the fastest point if neither those bounds nor the work bound do. The
+    // prices are verified on the least table that (T) allows, as a checker
+    // verifies them, so they read the central flights only through (T).
+    result.gapPrice.assign(result.gapProof.size(), std::nullopt);
+    if(options.switches.priceBound && !instance.symmetric())
+    {
+        const FlightAssumptions flights = checkFlights(instance);
+        if(flights.hubTriangles)
+        {
+            const auto priceStart = std::chrono::steady_clock::now();
+            auto& ps = result.price;
+            ps.searched = true;
+            const bool dominated = flights.schedDominated();
+            const auto proved = [&](GapProof proof) { return proof == GapProof::Relaxed || (dominated && proof != GapProof::Open); };
+            constexpr std::size_t fastest = static_cast<std::size_t>(-1);
+            std::vector<std::size_t> targets;
+            const Time first = result.upper.front().makespan;
+            if(!(result.fastestLower == first && proved(result.fastestProof)) && !result.fastestByWork() && first > 0)
+                targets.push_back(fastest);
+            for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+                if(!proved(result.gapProof[i]))
+                    targets.push_back(i);
+            // Like the refinement above, a search does not start once
+            // --refine-seconds has run out.
+            std::vector<PriceSearch> found(targets.size());
+            std::vector<char> late(targets.size(), 0);
+            parallelFor(targets.size(), threads, [&](std::size_t k) {
+                if(std::chrono::steady_clock::now() >= refineUntil)
+                {
+                    late[k] = 1;
+                    return;
+                }
+                const std::size_t i = targets[k];
+                found[k] = i == fastest ? searchPrices(instance, first - 1, std::nullopt)
+                                        : searchPrices(instance, result.upper[i + 1].makespan - 1, result.upper[i].cost);
+            });
+            for(std::size_t k = 0; k < targets.size(); ++k)
+            {
+                const std::size_t i = targets[k];
+                PriceSearch& f = found[k];
+                if(late[k])
+                {
+                    ++ps.outOfTime;
+                    continue;
+                }
+                ps.iterations += static_cast<std::uint64_t>(f.iterations);
+                ps.evaluations += static_cast<std::uint64_t>(f.evaluations);
+                if(i == fastest)
+                {
+                    ps.fastestTried = !f.skipped;
+                    ps.fastestSkipped = f.skipped;
+                    ps.fastestCertified = f.proof.has_value();
+                    result.fastestPrice = std::move(f.proof);
+                    continue;
+                }
+                ps.gapsTried += !f.skipped;
+                ps.gapsSkipped += f.skipped;
+                ps.gapsCertified += f.proof.has_value();
+                result.gapPrice[i] = std::move(f.proof);
+            }
+            ps.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - priceStart).count();
+        }
+    }
+
     result.openReason.assign(result.gapProof.size(), BracketResult::OpenReason::None);
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
-        if(result.gapProof[i] == GapProof::Open)
+        if(result.gapProof[i] == GapProof::Open && !result.gapPrice[i])
         {
             const auto it = cache.find(gapLevel(i));
             const bool complete = it != cache.end() && it->second.complete;

@@ -31,8 +31,10 @@ $\lceil s \min_i (d_i + \bar d_i)/p\rceil$. Theorem 8.9, at the end of §8, stat
 accepts with it: the kind `fastest work` under the new assumption `T`, the hub triangles (T) without
 alignment; Theorems 8.7 and 8.8 now say what they ask of a table when a certificate lists `T`.
 Proposition 3.8 is the price bound: a lower bound on the cost of every plan of makespan at most $M$ from
-prices on the flights, by inequalities that a checker verifies one flight at a time. No result is
-renumbered.
+prices on the flights, by inequalities that a checker verifies one flight at a time. Theorem 8.10, at
+the end of §8, states what the v2 checker accepts with it: the kind `price`, for gaps and for the
+fastest point, under `T` or `T+AL`, checked on the least central table that (T) allows; Theorem 8.9 now
+says what it asks of a table when a certificate uses `price`. No result is renumbered.
 
 ## 0. Status
 
@@ -46,6 +48,7 @@ renumbered.
 | H3 for aligned instances | Theorem 8.8 | (T) when `T+AL` is listed (v2); the checker tests alignment | `Cert2.check_sound_aligned`, `Cert2.aligned_of_check` |
 | H3 with the work bound | Theorem 8.9 | (T) when `T` is listed (v2); with neither `A1-NS` nor `T+AL`, (H) for the durations to $C_I$ or to $C_G$ | `Cert2.check_sound_work`, `Cert2.work_of_check` |
 | Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
+| H3 with the price bound | Theorem 8.10 | (T), and (A1-NS) when `A1-NS` is listed (v2); a certificate that uses `price` lists `T` or `T+AL` | `Cert2.check_sound_price`, `Cert2.price_of_check` |
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
@@ -635,7 +638,8 @@ does not see a passenger that waits for its plane. Lemma 3.5 keeps one landing p
 and does not use the central table; at level 9 on the instance of Example 5.10, it gives $L_e(4) = 4$:
 at least $s\,c_{\min} = 4$, and two landings in city 2 per plane have $2e(Y_k) = 4 \le 9$ and cost 2.
 The prices of (d) are the duals of a linear relaxation; `doc/theory/checks/price_bound.py` computes
-such prices and checks the bound against the least cost of a plan.
+such prices and checks the bound against the least cost of a plan. The solver searches prices by
+supergradient ascent, and a certificate states them in the kind `price` (Theorem 8.10).
 
 ## 4. Symmetric front
 
@@ -1904,8 +1908,9 @@ $d$; `S` may be listed only if $d = \bar d$, and `T+AL` only if the durations ar
 a plan of makespan below $M$ fits in level $\lfloor (M - 1)/g\rfloor$. A line `fastest <kind>` names the
 bound that rules out plans faster than $M_1$: the checker accepts $M_1 = 0$ (whatever the kind), the
 closed form of v1 (`closed`, symmetric instances only), a bound of kind `relaxed`, `roles`, `balanced`
-or `search` that is $\infty$ at the level of $M_1$, or, for `work`, $M_1 = W = \lceil s \min_i (d_i +
-\bar d_i)/p\rceil$. Obligations 1 and 4 are those of v1. The kinds:
+or `search` that is $\infty$ at the level of $M_1$, for `work`, $M_1 = W = \lceil s \min_i (d_i +
+\bar d_i)/p\rceil$, or, for `price`, an infeasibility proof of Proposition 3.8(c) at the level $M_1 -
+1$. Obligations 1 and 4 are those of v1. The kinds:
 
 * `relaxed`: the relaxation $L_e$ with the weight $2e_i = 2\min(d_i, \bar d_i)$ per landing (Lemma 3.5),
   under no assumption;
@@ -1918,6 +1923,10 @@ or `search` that is $\infty$ at the level of $M_1$, or, for `work`, $M_1 = W = \
   Proposition 3.7(b), which holds under (T), the hub triangles that both tokens state (Theorem 8.9).
   `T` is (T) without alignment, so no checker tests anything for it, and it gives no bound to the four
   kinds above;
+* `price` $M$ $q$ and prices on flights, for gaps and for the fastest point, if the certificate lists
+  `T` or `T+AL`: the price bound of Proposition 3.8 at the level $M$, which must be $M_{i+1} - 1$ for a
+  gap and $M_1 - 1$ for the fastest point, computed and checked on the least central table that (T)
+  allows (Theorem 8.10);
 * `forest` is read, but the Lean v2 checker gives it no bound, so it never accepts a `forest` gap.
 
 **Proposition 8.3 (`roles` bound).** At level $T$, the `roles` bound is the larger of (A) the plane-by-plane
@@ -2009,7 +2018,8 @@ mapped to the representatives by Proposition 6.6 and to the scaled durations by 
 by Proposition 8.6 its cost, hence $C'$, is at least the cost of the previous point, which is the bound
 of a closed search. A first point with $M_1 = 0$ needs no bound, and `closed` is Proposition 3.6. For
 `work`, `T` is listed (Theorem 8.9(a); `T+AL` is not), so (T) holds for the table and Proposition 3.7(b)
-bounds the makespan by $W = M_1$. Theorem 8.1 concludes. $\square$
+bounds the makespan by $W = M_1$. For `price`, `T` is listed as well (Theorem 8.10(a)), so (T) holds
+and Theorem 8.10(b) gives the bound. Theorem 8.1 concludes. $\square$
 
 The proof covers instances with a city of $d_x = \bar d_x = 0$, as Theorem 5.3 does.
 
@@ -2052,7 +2062,9 @@ for the scheduled configuration that `search` rules out. So it gives the front u
 which is needed only when a bound of these kinds exists, that is, when `A1-NS` or `T+AL` is listed.
 `fastest work` needs the work bound, which holds under (T) by Proposition 3.7(b) and under the
 conclusion of Theorem 5.3 by Theorem 8.9(c); so if `T` is not listed, `T+AL` is, and the conclusion of
-Theorem 5.3 holds. Theorem 5.3 gives the conclusion under (A1-NS), as $p \le t$ by the header test.
+Theorem 5.3 holds. `price` needs the price bound of the least table that (T) allows, which holds under
+(T) and under the conclusion of Theorem 5.3 (Theorem 8.10(b)), and `T` or `T+AL` is listed (Theorem
+8.10(a)). Theorem 5.3 gives the conclusion under (A1-NS), as $p \le t$ by the header test.
 (b) By (a) the instance is aligned for every central table, so Theorem 5.12 gives the conclusion of
 Theorem 5.3 under (T), and (c) applies; (AΔ) implies (T) by Lemma 1.9; (T) gives the work bound if `T`
 is listed too. For the last claim of (c): if `T+AL` is listed, (T) holds and (b) applies; otherwise this
@@ -2079,33 +2091,104 @@ certificate whose fastest point needs $W$. `zeno check` reads `T` and `work` as 
   or `T+AL`, and $M_1 = W = \lceil s \min_i (d_i + \bar d_i)/p\rceil$.
 * (b) If the certificate lists neither `A1-NS` nor `T+AL`, its points are the Pareto front of the feasible
   plans of its instance for every central table that satisfies (H) or (H) for the durations to $C_G$,
-  in particular for every central table that satisfies (T).
+  and (T) if the certificate uses the kind `price`; in particular for every central table that
+  satisfies (T).
 * (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its
   instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if
-  the certificate lists `A1-NS` or `T+AL`, and under which every feasible plan has makespan at least $W$
-  if its `fastest` kind is `work` and it lists `T` or `T+AL`. Under the conclusion of Theorem 5.3, every
-  feasible plan has makespan at least $W$.
+  the certificate lists `A1-NS` or `T+AL`, under which every feasible plan has makespan at least $W$
+  if its `fastest` kind is `work` and it lists `T` or `T+AL`, and under which the price bound of the
+  least table that (T) allows holds (Theorem 8.10(b)) if it uses `price` and lists `T` or `T+AL`. Under
+  the conclusion of Theorem 5.3, every feasible plan has makespan at least $W$.
 
 *Lean:* `WorkBounded`, `workBounded_of_hub`, `Network.ATriHub2.workBounded`, `SchedDominated.workBounded`
 (WorkBound.lean); `Cert2.triAssumed`, `Cert2.work_of_check`, `Cert2.check_sound_of_workBounded`,
 `Cert2.check_sound_work`, `Cert2.check_sound_work_hub2` (CheckerV2.lean).
 
 *Proof.* (a) Obligation (2) for `work` is that $M_1 = 0$, or that `T` or `T+AL` is listed and $M_1 =
-W$. (c) As in the proof of Theorem 8.7: the bounds other than `relaxed`, `closed` and `work` need the
-conclusion of Theorem 5.3, and they exist only if `A1-NS` or `T+AL` is listed. For `work`, a feasible
-plan has makespan at least $W = M_1$ by the hypothesis, which (a) makes available when $M_1 \ne 0$, so
-obligation (2) holds; Theorem 8.1 concludes. For the last claim: Corollary 5.4 gives a role
+W$. (c) As in the proof of Theorem 8.7: the bounds other than `relaxed`, `closed`, `work` and `price`
+need the conclusion of Theorem 5.3, and they exist only if `A1-NS` or `T+AL` is listed. For `work`, a
+feasible plan has makespan at least $W = M_1$ by the hypothesis, which (a) makes available when $M_1 \ne
+0$, so obligation (2) holds; `price` is bounded by Theorem 8.10(b) under the hypothesis, which Theorem
+8.10(a) makes available; Theorem 8.1 concludes. For the last claim: Corollary 5.4 gives a role
 configuration with $s$ landings whose role loads are at most the makespan $M$; the loads add up to the
 sum of $d_i + \bar d_i$ over the landings (Proposition 8.3, (B)), each at least $\min_i (d_i + \bar d_i)$,
 so $s \min_i (d_i + \bar d_i) \le pM$ and $M \ge W$. (b) With neither `A1-NS` nor `T+AL` listed, (c) needs
-only the work bound, which Proposition 3.7(b) gives under either family of hub triangles; (T) contains
-both (Definition 1.8). $\square$
+only the work bound, which Proposition 3.7(b) gives under either family of hub triangles, and the price
+bound if `price` is used, which holds under (T) (Theorem 8.10(b)); (T) contains both families
+(Definition 1.8). $\square$
 
 So a certificate that lists `T` and neither `A1-NS` nor `T+AL` holds for every table that satisfies (T),
 and one that lists `A1-NS` and `T` for every table that satisfies (A1-NS) (Theorem 8.8(c)). The token is
 an assumption, not a test: with a table that violates both families of hub triangles, a route through
 central flights can be shorter than every route through one city, and $W$ can then exceed the makespan
 of a feasible plan; Proposition 3.7(a) still holds, with the shorter $\Phi$.
+
+*The price bound in certificates.* A gap may name `price` $M$ $q$ with prices on flights: the
+certificate claims that every feasible plan of makespan at most $M = M_{i+1} - 1$ costs at least $C_i$
+by Proposition 3.8(a), with the denominator $q \ge 1$ and the listed prices (0 on the flights not
+listed). The fastest point may name `price` too, with the weights $-\mu$ of Proposition 3.8(c) at the
+level $M_1 - 1$. A certificate holds no central table, so the checker computes on the least table that
+(T) allows, $\max(|d_i - d_j|, |\bar d_i - \bar d_j|)$, which the hub durations determine: it computes
+$V$ by dynamic programming over the times $0, \dots, M$ (waiting, the flights of positive duration,
+then $n + 2$ rounds of Bellman–Ford over the flights of duration 0 inside each time) and $\rho$ by $n + 2$
+rounds of Bellman–Ford, then checks every inequality of a walk bound and of a route bound one at a time,
+and finally the bound: $\lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil \ge C_i$ for a gap ($V(M, C_G) =
++\infty$ closes it), $V(M, C_G) = +\infty$ or $p\,V(M, C_G) + t\,\rho(C_G) > 0$ for the fastest point.
+The dynamic programs are not trusted: only the checks are proved, and a table that fails one (for
+instance when a cycle of flights of duration 0 has negative weight) rejects the certificate. (T) is a
+property of the central table, so it is assumed: the certificate lists `T` or `T+AL`, as for `work`.
+`zeno` searches prices on the gaps and the fastest point that no other bound holding for its table
+certifies, only when its table satisfies (T), and runs exactly this computation, so a certified gap
+yields an accepted certificate. `zeno check` reads `price` as `Cert2.check` does.
+
+**Theorem 8.10 (v2 checker, the price bound, H3).** Let `Cert2.check` accept a certificate of format v2.
+
+* (a) If a gap of the certificate has the kind `price`, the certificate lists `T` or `T+AL`. If its
+  `fastest` kind is `price` and its first makespan $M_1$ is not $0$, the certificate lists `T` or
+  `T+AL`, and the level is $M_1 - 1$.
+* (b) Call a central table *price-bounded* if, for every cost function, denominator $q$, level $M$ and
+  prices, every walk bound up to $M$ and every route bound of the network with the least table that
+  (T) allows bound every feasible plan of makespan at most $M$ as in Proposition 3.8(a). Every table
+  that satisfies (T) is price-bounded, and so is every table under which the conclusion of Theorem 5.3
+  holds for the instance. On a price-bounded table, the bound that the checker computes for a `price`
+  gap below a point of makespan $M_{i+1}$ (0 unless `T` or `T+AL` is listed and the level is $M_{i+1} -
+  1$) is at most the cost of every feasible plan of makespan below $M_{i+1}$, and an accepted `fastest
+  price` at the level $M_1 - 1$ shows that every feasible plan has makespan at least $M_1$.
+* (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its
+  instance for every central table that satisfies (T), and (A1-NS) if the certificate lists `A1-NS`.
+
+*Lean:* `Network.PriceBounded`, `Network.ATriHub2.priceBounded`, `SchedDominated.priceBounded`,
+`walkBoundOK`, `walkBoundOK_spec`, `routeBoundOK`, `routeBoundOK_spec`, `walkTable`, `routeTable`,
+`priceRun`, `priceRun_spec`, `priceCostBound`, `priceCostBound_le`, `priceFastOK`,
+`lt_makespan_of_priceFastOK` (PriceCheck.lean); `Cert2.priceWith`, `Cert2.usesPrice`,
+`Cert2.priceWith_le`, `Cert2.pos_of_gapsOK`, `Cert2.price_of_check`, `Cert2.fastest_price_of_check`,
+`Cert2.check_sound_of_workBounded`, `Cert2.check_sound_work` (CheckerV2.lean);
+`Cert2.check_sound_price` (CheckerAligned.lean).
+
+*Proof.* (a) The bound of a `price` gap is 0 unless `T` or `T+AL` is listed. Obligation (3) needs it
+to be at least $C_i$, and $C_i > C_{i+1} \ge 0$ along the strictly decreasing costs, so it is positive
+and `T` or `T+AL` is listed. Obligation (2) for `price` is that $M_1 = 0$, or that `T` or `T+AL` is listed,
+the level is $M_1 - 1$ and the infeasibility check passes. (b) The checks of a walk bound and of a route
+bound imply the hypotheses of Proposition 3.8 for the tables the dynamic programs return, on the network
+with the least table; nothing about the programs is used. On a price-bounded table, a feasible plan of
+makespan at most $M$ then satisfies $p\,v + t\,\rho(C_G) \le q\,C$ for every integer $v \le V(M,
+C_G)$. If $V(M, C_G) = +\infty$, taking $v$ large contradicts it, since $p \ge 1$ by the header test, so
+there is no such plan. Otherwise $C \ge \lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil$, as $q \ge 1$; for
+a gap, a plan of makespan below $M_{i+1}$ has makespan at most $M = M_{i+1} - 1$. For the fastest point,
+with no landing cost every plan costs 0, so $p\,V(M, C_G) + t\,\rho(C_G) \le 0$ for a plan of makespan
+at most $M_1 - 1$, against the check. A table under (T) is price-bounded by Proposition 3.8(b). Under
+the conclusion of Theorem 5.3, a feasible plan gives a valid scheduled configuration with $2t - p$
+landings, cost at most the plan's and $M_{\rm tmpl}$ at most its makespan; its template plan (Lemma 5.5)
+flies hub flights only, so it is a feasible plan of the network with the least table, with that cost and
+makespan $M_{\rm tmpl}$, and Proposition 3.8(a) on that network bounds its cost, hence the plan's. (c)
+This is the last claim of Theorem 8.8(c), whose hypotheses hold: (T), which it asks when `T+AL` or `T`
+is listed, and (A1-NS) when `A1-NS` is listed. Its proof covers `price` through (b): if `T` is listed,
+(T) makes the table price-bounded; if only `T+AL` is, the conclusion of Theorem 5.3 does. $\square$
+
+So a certificate that uses `price` holds for every table that satisfies (T), and, by Theorem 8.8(c) and
+(b), one that lists `A1-NS` and `T` also for every table that satisfies (A1-NS). Theorem 8.9(b) needs
+(T) for such a certificate: the least table that (T) allows is not below a table that satisfies only
+one family of hub triangles.
 
 ## Changes from revision 2
 
@@ -2178,6 +2261,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Proposition 3.7 (work bound), added to revision 3 |
 | — | Theorem 8.9 (v2 checker, the work bound), added to revision 3 |
 | — | Proposition 3.8 (price bound), added to revision 3 |
+| — | Theorem 8.10 (v2 checker, the price bound), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

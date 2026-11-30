@@ -12,6 +12,7 @@ public import ZenoFront.DominationAll
 public import ZenoFront.NSFront
 public import ZenoFront.Aligned
 public import ZenoFront.WorkBound
+public import ZenoFront.PriceCheck
 
 /-!
 # The checker for certificate format v2 (non-symmetric instances)
@@ -43,6 +44,12 @@ This file verifies:
   which the work bound holds (`WorkBounded`, WorkBound.lean): under the hub triangles (T), the
   assumption that both tokens state on the central table, and under schedulable domination.
   `T` is the hub triangles without alignment; it gives no bound to the kinds above.
+* `price level q μ` (gaps and fastest point), when the certificate lists `T` or `T+AL`: the price
+  bound of Proposition 3.8 at the listed level (the gap's upper makespan minus one, or the first
+  makespan minus one), denominator and prices, computed and checked on the least central table that
+  (T) allows (`priceCostBound`, `priceFastOK`, PriceCheck.lean). It holds on every network where
+  the price bound of that table holds (`Network.PriceBounded`): under (T), and under schedulable
+  domination.
 
 The other v2 kind (`forest`) is parsed but given no bound, so a certificate that uses it is
 rejected.
@@ -73,7 +80,8 @@ bounds when it lists one of two assumptions (`Cert2.schedAssumed`):
 * `ZenoFront.Cert2.check_sound_of_workBounded`: if `check` accepts, the listed points are
   exactly the Pareto front of every feasible plan, for **every** table of central flight
   durations under which schedulable domination holds when the certificate lists `A1-NS` or
-  `T+AL`, and the work bound holds when its `fastest` kind is `work`.
+  `T+AL`, the work bound holds when its `fastest` kind is `work`, and the price bound of the
+  least table holds when it uses `price`.
 * `ZenoFront.Cert2.check_sound_of_schedDominated`: so for every table under which schedulable
   domination holds when the certificate lists `A1-NS` or `T+AL`, and which satisfies the hub
   triangles (T) when it lists `T`; for every table when it lists none of the three.
@@ -83,14 +91,19 @@ bounds when it lists one of two assumptions (`Cert2.schedAssumed`):
   satisfying (A1-NS) when the certificate lists `A1-NS` and (T) when it lists `T`, with or
   without a city of `d = d̄ = 0`.
 * `ZenoFront.Cert2.check_sound_work`: for a certificate that lists neither `A1-NS` nor `T+AL`,
-  whose only bound that reads the central table is then `fastest work`: for every table
-  satisfying the hub triangles through `C_I` or through `C_G`.
+  whose only bounds that read the central table are then `fastest work` and `price`: for every
+  table satisfying the hub triangles through `C_I` or through `C_G`, and (T) if it uses `price`.
 * `ZenoFront.Cert2.check_sound_work_hub2`: in particular for every table satisfying (T).
 * `ZenoFront.Cert2.work_of_check`: an accepted certificate with `fastest work` and a first
   makespan other than `0` lists `T` or `T+AL`, and its first makespan is `W`.
 * `ZenoFront.Cert2.aligned_of_check`, `ZenoFront.Cert2.check_eq_false_of_crossed`: an accepted
   certificate that lists `T+AL` has aligned durations; one with a crossed pair of cities is
   rejected.
+* `ZenoFront.Cert2.priceWith_le`: the `price` bound of a gap is a lower bound on every network
+  where the price bound of the least table holds.
+* `ZenoFront.Cert2.price_of_check`, `ZenoFront.Cert2.fastest_price_of_check`: an accepted
+  certificate with a `price` gap lists `T` or `T+AL`; one whose `fastest` kind is `price` and
+  whose first makespan `M_1` is not `0` lists `T` or `T+AL`, with level `M_1 − 1`.
 -/
 
 @[expose] public section
@@ -100,8 +113,10 @@ namespace ZenoFront
 open Finset
 
 /-- The bound kinds of format v2: for the fastest point (`closed`, `relaxed`, `roles`,
-`balanced`, `search`, `work`) and for the gaps (`relaxed`, `forest`, `roles`, `lagrangian` with
-one multiplier per city, `balanced`, `search`). -/
+`balanced`, `search`, `work`, `price`) and for the gaps (`relaxed`, `forest`, `roles`,
+`lagrangian` with one multiplier per city, `balanced`, `search`, `price`). A `price` kind holds
+its level, its denominator `q` and its prices `(from, to, price)`, locations numbered by
+`Loc.code`. -/
 inductive Kind2 where
   | closed
   | relaxed
@@ -111,6 +126,7 @@ inductive Kind2 where
   | balanced
   | search
   | work
+  | price (level q : ℕ) (prices : List (ℕ × ℕ × ℕ))
   deriving DecidableEq, Repr
 
 /-- The name of a kind, as in the file. -/
@@ -123,6 +139,12 @@ def Kind2.name : Kind2 → String
   | .balanced => "balanced"
   | .search => "search"
   | .work => "work"
+  | .price .. => "price"
+
+/-- Whether a kind is `price`. -/
+def Kind2.isPrice : Kind2 → Bool
+  | .price .. => true
+  | _ => false
 
 /-- A parsed certificate of format v2. -/
 structure Cert2 where
@@ -282,6 +304,28 @@ def searchWith (dR dbR : Fin C.n → ℕ) (M : ℕ) : WithTop ℕ :=
     if (C.searchDataWith dR dbR (C.prevCost M) M).closed then C.prevCost M else 0
   else 0
 
+/-- The network on which the `price` bounds are computed and checked: the certificate's hub
+durations and the least central table that (T) allows. It is `(C.network dc).triLower` for every
+central table `dc` (`priceNet_eq`). -/
+def priceNet : Network C.n := (C.network fun _ _ => 0).triLower
+
+theorem priceNet_eq (dc : Fin C.n → Fin C.n → ℕ) : C.priceNet = (C.network dc).triLower := rfl
+
+/-- The prices of a `price` kind, as a function of the flights. -/
+def priceMu (prices : List (ℕ × ℕ × ℕ)) : Loc C.n → Loc C.n → ℕ :=
+  priceOf (priceArray C.n prices)
+
+/-- The `price` bound below a point of makespan `M`: if the certificate lists `T` or `T+AL` and
+the level is `M − 1`, the cost bound of Proposition 3.8 computed and checked on `priceNet`
+(`priceCostBound`); `0` (no bound) otherwise. -/
+def priceWith (level q : ℕ) (prices : List (ℕ × ℕ × ℕ)) (M : ℕ) : WithTop ℕ :=
+  if C.triAssumed && level + 1 == M then
+    priceCostBound C.priceNet C.c C.t C.p q level (C.priceMu prices)
+  else 0
+
+/-- Whether the certificate uses the kind `price`, for its fastest point or for a gap. -/
+def usesPrice : Bool := C.fastest.isPrice || C.gaps.any Kind2.isPrice
+
 /-- The bound named by a kind; `0` (no bound) for the kinds this checker does not verify. -/
 def boundWith (scale Tmax : ℕ) (table : Array (Array (WithTop ℕ))) (rolesB : ℕ → WithTop ℕ)
     (lagB : List ℤ → ℕ → WithTop ℕ) (balB : ℕ → WithTop ℕ) (searchB : ℕ → WithTop ℕ) :
@@ -291,12 +335,15 @@ def boundWith (scale Tmax : ℕ) (table : Array (Array (WithTop ℕ))) (rolesB :
   | .lagrangian mu => lagB mu
   | .balanced => balB
   | .search => searchB
+  | .price level q prices => C.priceWith level q prices
   | _ => fun _ => 0
 
 /-- Obligation 2: nothing is faster than the first point. `closed` is v1's closed form
 (symmetric durations only); `relaxed` requires the relaxed bound at the first point's level to be
 infinite; `work` requires the first makespan to be the work bound `W` of Proposition 3.7
-(`workBound`, computed from the hub durations), and `T` or `T+AL` to be listed. -/
+(`workBound`, computed from the hub durations), and `T` or `T+AL` to be listed; `price` requires
+`T` or `T+AL` to be listed, the level to be the first makespan minus one, and the infeasibility
+check of Proposition 3.8 to pass on `priceNet` (`priceFastOK`). -/
 def fastestOK (bound : Kind2 → ℕ → WithTop ℕ) : Bool :=
   match C.front.head? with
   | none => false
@@ -309,6 +356,8 @@ def fastestOK (bound : Kind2 → ℕ → WithTop ℕ) : Bool :=
     | .balanced => decide (bound .balanced x.2 = ⊤)
     | .search => decide (bound .search x.2 = ⊤)
     | .work => C.triAssumed && decide (x.2 = workBound C.d C.dbar C.t C.p)
+    | .price level q prices => C.triAssumed && decide (level + 1 = x.2) &&
+        priceFastOK C.priceNet C.t C.p q level (C.priceMu prices)
     | _ => false
 
 /-- Obligations 2 and 3, with the scale, the top level and the one-plane table computed once. -/
@@ -579,6 +628,70 @@ theorem work_of_check (h : C.check = true) (hw : C.fastest = .work) :
   simp only [fastestOK, hx, hw, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hfast
   exact hfast
 
+/-- **The `price` bound is a lower bound** on every network where the price bound of the least
+table holds (`Network.PriceBounded`: under (T), and under schedulable domination): a feasible
+plan with makespan below `M` costs at least the bound below `M`. -/
+theorem priceWith_le {dc : Fin C.n → Fin C.n → ℕ}
+    (hPr : C.triAssumed = true → (C.network dc).PriceBounded C.t C.p) (hp : 0 < C.p)
+    (level q : ℕ) (prices : List (ℕ × ℕ × ℕ)) {P : Plan C.n C.t C.p}
+    (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
+    C.priceWith level q prices M ≤ (planCost C.c P : WithTop ℕ) := by
+  unfold priceWith
+  split_ifs with hif
+  · simp only [Bool.and_eq_true, beq_iff_eq] at hif
+    rw [C.priceNet_eq dc]
+    exact priceCostBound_le (hPr hif.1) hp hP (by omega)
+  · exact zero_le
+
+/-- Along a strictly monotone list accepted by `gapsOK`, every bound named for a gap is positive
+at the makespan of the gap's upper point: it is at least the cost of the point before, which
+exceeds the cost of the point after. -/
+theorem pos_of_gapsOK {κ : Type} (bound : κ → ℕ → WithTop ℕ) :
+    ∀ (F : List (ℕ × ℕ)) (gs : List κ), gapsOK bound F gs = true → strictlyMonotone F = true →
+      ∀ g ∈ gs, ∃ M, 0 < bound g M
+  | [], _, h, _ => by simp [gapsOK] at h
+  | [_], [], _, _ => by simp
+  | [_], _ :: _, h, _ => by simp [gapsOK] at h
+  | _ :: _ :: _, [], h, _ => by simp [gapsOK] at h
+  | x :: z :: rest, g :: gs, h, hm => by
+    simp only [gapsOK, Bool.and_eq_true, decide_eq_true_eq] at h
+    simp only [strictlyMonotone, Bool.and_eq_true, decide_eq_true_eq] at hm
+    intro g' hg'
+    rcases List.mem_cons.mp hg' with rfl | hg'
+    · refine ⟨z.2, lt_of_lt_of_le ?_ h.1⟩
+      have : 0 < x.1 := by omega
+      exact_mod_cast this
+    · exact pos_of_gapsOK bound (z :: rest) gs h.2 hm.2 g' hg'
+
+/-- **The `price` kind needs (T), gaps.** An accepted certificate with a `price` gap lists `T` or
+`T+AL`: otherwise the gap's bound is `0`, below the cost of the point before the gap. -/
+theorem price_of_check (h : C.check = true) {level q : ℕ} {prices : List (ℕ × ℕ × ℕ)}
+    (hg : Kind2.price level q prices ∈ C.gaps) : C.triAssumed = true := by
+  simp only [check, Bool.and_eq_true] at h
+  obtain ⟨⟨⟨⟨-, hmono⟩, -⟩, -⟩, hbounds⟩ := h
+  rw [boundsCheck_eq, Bool.and_eq_true] at hbounds
+  obtain ⟨M, hM⟩ := pos_of_gapsOK C.bound C.front C.gaps hbounds.2 hmono _ hg
+  by_contra hno
+  rw [Bool.not_eq_true] at hno
+  simp [bound, boundWith, priceWith, hno] at hM
+
+/-- **The `price` kind needs (T), fastest point.** An accepted certificate whose `fastest` kind is
+`price` and whose first makespan `M_1` is not `0` lists `T` or `T+AL`, and its level is
+`M_1 − 1`. -/
+theorem fastest_price_of_check (h : C.check = true) {level q : ℕ}
+    {prices : List (ℕ × ℕ × ℕ)} (hk : C.fastest = .price level q prices) :
+    ∀ x ∈ C.front.head?, x.2 = 0 ∨ (C.triAssumed = true ∧ level + 1 = x.2) := by
+  intro x hx
+  simp only [check, Bool.and_eq_true] at h
+  obtain ⟨-, hbounds⟩ := h
+  rw [boundsCheck_eq, Bool.and_eq_true] at hbounds
+  obtain ⟨hfast, -⟩ := hbounds
+  rw [Option.mem_def] at hx
+  simp only [fastestOK, hx, hk, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hfast
+  rcases hfast with h0 | ⟨⟨ht, hl⟩, -⟩
+  · exact .inl h0
+  · exact .inr ⟨ht, hl⟩
+
 /-- **Soundness of the v2 checker, in terms of what its bounds use of the central table.** If
 `check` accepts a certificate, its points are exactly the Pareto front of every feasible plan,
 for every table `dc` of central flight durations such that
@@ -586,14 +699,17 @@ for every table `dc` of central flight durations such that
 * every feasible plan is dominated by a scheduled configuration (`SchedDominated`), if the
   certificate lists `A1-NS` or `T+AL`;
 * the work bound holds (`WorkBounded`: every feasible plan has makespan at least `W`), if the
-  `fastest` kind is `work` and the certificate lists `T` or `T+AL`.
+  `fastest` kind is `work` and the certificate lists `T` or `T+AL`;
+* the price bound of the least table that (T) allows holds (`Network.PriceBounded`), if the
+  certificate uses `price` and lists `T` or `T+AL`.
 
 The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search`
-bounds schedulable domination, `fastest closed` (S), which the checker tests, and `fastest work`
-the work bound. -/
+bounds schedulable domination, `fastest closed` (S), which the checker tests, `fastest work`
+the work bound, and `price` the price bound of the least table. -/
 theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
-    (hW : C.fastest = .work → C.triAssumed = true → WorkBounded (C.network dc) C.t C.p) :
+    (hW : C.fastest = .work → C.triAssumed = true → WorkBounded (C.network dc) C.t C.p)
+    (hPr : C.usesPrice = true → C.triAssumed = true → (C.network dc).PriceBounded C.t C.p) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
   simp only [check, Bool.and_eq_true] at h
   obtain ⟨⟨⟨⟨hhead, hmono⟩, hplans⟩, hlast⟩, hbounds⟩ := h
@@ -603,16 +719,21 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
   obtain ⟨⟨⟨⟨-, hp⟩, hpt⟩, -⟩, -⟩ := hhead
   simp only [plansOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hplans
   -- Every bound named in the certificate is a lower bound.
-  have hbound : ∀ g : Kind2, ∀ {P : Plan C.n C.t C.p}, Feasible (C.network dc) P →
+  have hbound : ∀ g : Kind2, (g.isPrice = true → C.usesPrice = true) →
+      ∀ {P : Plan C.n C.t C.p}, Feasible (C.network dc) P →
       ∀ M, planMakespan P < M → C.bound g M ≤ (planCost C.c P : WithTop ℕ) := by
-    intro g P hP M hM
+    intro g hg P hP M hM
     cases g with
     | relaxed => exact C.relaxedWith_le hpt _ hP hM
     | roles => exact C.rolesWith_le hD hP hM
     | lagrangian mu => exact C.lagWith_le hD mu hP hM
     | balanced => exact C.balWith_le hD hp hpt hP hM
     | search => exact C.searchWith_le hD hP hM
+    | price level q prices =>
+      exact C.priceWith_le (hPr (hg rfl)) hp level q prices hP hM
     | _ => exact bot_le
+  have hno : ∀ g : Kind2, g.isPrice = false → g.isPrice = true → C.usesPrice = true :=
+    fun g hf ht => absurd (hf ▸ ht) (by decide)
   refine ⟨fun x hx => ?_, fun y hy => ?_, ?_⟩
   · -- 1. Every point is achieved by its plan.
     obtain ⟨P, hPx⟩ := exists_mem_zip_of_mem hplans.1 hx
@@ -621,7 +742,9 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
   · -- 2–4. Every feasible plan is weakly dominated.
     obtain ⟨P, hP, rfl⟩ := hy
     refine exists_le_of_gapsOK C.bound _ C.front C.gaps
-      (fun g _ M hM => hbound g hP M hM) hgaps (fun x hx => ?_) (fun x hx => ?_)
+      (fun g hg M hM => hbound g (fun _ => by
+        simp only [usesPrice, Bool.or_eq_true, List.any_eq_true]
+        exact .inr ⟨g, hg, by assumption⟩) hP M hM) hgaps (fun x hx => ?_) (fun x hx => ?_)
     · rw [Option.mem_def] at hx
       simp only [fastestOK, hx] at hfast
       by_cases h0 : x.2 = 0
@@ -640,7 +763,7 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
         simp only [decide_eq_true_eq] at hfast
         by_contra hlt
         push Not at hlt
-        have := hbound .relaxed hP x.2 hlt
+        have := hbound .relaxed (hno _ rfl) hP x.2 hlt
         rw [hfast] at this
         exact absurd this (by simp)
       | roles =>
@@ -648,7 +771,7 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
         simp only [decide_eq_true_eq] at hfast
         by_contra hlt
         push Not at hlt
-        have := hbound .roles hP x.2 hlt
+        have := hbound .roles (hno _ rfl) hP x.2 hlt
         rw [hfast] at this
         exact absurd this (by simp)
       | balanced =>
@@ -656,7 +779,7 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
         simp only [decide_eq_true_eq] at hfast
         by_contra hlt
         push Not at hlt
-        have := hbound .balanced hP x.2 hlt
+        have := hbound .balanced (hno _ rfl) hP x.2 hlt
         rw [hfast] at this
         exact absurd this (by simp)
       | search =>
@@ -664,7 +787,7 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
         simp only [decide_eq_true_eq] at hfast
         by_contra hlt
         push Not at hlt
-        have := hbound .search hP x.2 hlt
+        have := hbound .search (hno _ rfl) hP x.2 hlt
         rw [hfast] at this
         exact absurd this (by simp)
       | work =>
@@ -672,6 +795,13 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
         simp only [Bool.and_eq_true, decide_eq_true_eq] at hfast
         rw [hfast.2]
         exact hW hk hfast.1 hP
+      | price level q prices =>
+        rw [hk] at hfast
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hfast
+        obtain ⟨⟨htri, hlev⟩, hok⟩ := hfast
+        have hu : C.usesPrice = true := by simp [usesPrice, hk, Kind2.isPrice]
+        have := lt_makespan_of_priceFastOK (N := C.network dc) (hPr hu htri) hp hok hP
+        omega
       | _ => rw [hk] at hfast; simp at hfast
     · simp only [lastOK] at hlast
       rw [Option.mem_def] at hx
@@ -692,28 +822,39 @@ the hub triangles (T) if the certificate lists `T`; so for **every** table if it
 the three. The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and
 `search` bounds schedulable domination, and `fastest closed` (S), which the checker tests.
 `fastest work` needs the work bound of Proposition 3.7, which holds under (T), and under
-schedulable domination (`SchedDominated.workBounded`): so a certificate that lists `T+AL` and
-not `T` needs no hypothesis for it. Theorem 5.3 gives schedulable domination under (A1-NS)
+schedulable domination (`SchedDominated.workBounded`); `price` needs the price bound of the least
+table, which holds under (T), and under schedulable domination (`SchedDominated.priceBounded`):
+so a certificate that lists `T+AL` and not `T` needs no hypothesis for them. Theorem 5.3 gives schedulable domination under (A1-NS)
 (`check_sound_A1NS`), and Theorem 5.12 under the hub triangles (T) for the aligned durations of
 a certificate that lists `T+AL` (`check_sound_aligned`, CheckerAligned.lean). -/
 theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
     (hT : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
-  refine C.check_sound_of_workBounded h dc hD fun _ htri => ?_
-  by_cases hlist : C.assumptions.contains "T" = true
-  · exact (hT hlist).workBounded
-  · have hAL : C.assumptions.contains "T+AL" = true := by
-      rw [triAssumed, Bool.or_eq_true] at htri
-      exact htri.resolve_left hlist
-    exact (hD (by rw [schedAssumed, hAL, Bool.or_true])).workBounded
+  -- `T` or `T+AL` is listed: (T) holds, or schedulable domination.
+  have hroute : C.triAssumed = true →
+      (C.network dc).ATriHub2 ∨ SchedDominated (C.network dc) C.t C.p := fun htri => by
+    by_cases hlist : C.assumptions.contains "T" = true
+    · exact .inl (hT hlist)
+    · have hAL : C.assumptions.contains "T+AL" = true := by
+        rw [triAssumed, Bool.or_eq_true] at htri
+        exact htri.resolve_left hlist
+      exact .inr (hD (by rw [schedAssumed, hAL, Bool.or_true]))
+  refine C.check_sound_of_workBounded h dc hD (fun _ htri => ?_) fun _ htri => ?_
+  · rcases hroute htri with h' | h'
+    · exact h'.workBounded
+    · exact h'.workBounded
+  · rcases hroute htri with h' | h'
+    · exact h'.priceBounded
+    · exact h'.priceBounded
 
 /-- **Soundness under (A1-NS)**, whatever the certificate lists: Theorem 5.3 gives schedulable
-domination, under which the work bound holds as well. -/
+domination, under which the work bound and the price bound of the least table hold as well. -/
 theorem check_sound_A1NS (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hA : (C.network dc).A1NS) : IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
   C.check_sound_of_workBounded h dc (fun _ => schedDominated_of_A1NS hA (C.le_of_check h))
-    fun _ _ => (schedDominated_of_A1NS hA (C.le_of_check h)).workBounded
+    (fun _ _ => (schedDominated_of_A1NS hA (C.le_of_check h)).workBounded)
+    fun _ _ => (schedDominated_of_A1NS hA (C.le_of_check h)).priceBounded
 
 /-- A certificate that does not list `T+AL` gets the bounds on scheduled configurations only if
 it lists `A1-NS`. -/
@@ -756,20 +897,23 @@ theorem check_sound_minimal (h : C.check = true) (hno : C.assumptions.contains "
     x ∈ C.front ↔ Minimal (· ∈ achievable (C.network dc) C.c C.t C.p) x :=
   (C.check_sound h hno dc hA hT).mem_iff_minimal x
 
-/-- **Soundness of the v2 checker for the certificates that rest on the work bound alone.** If
-`check` accepts a certificate that lists neither `A1-NS` nor `T+AL`, its points are exactly the
-Pareto front of every feasible plan, for every table `dc` of central flight durations that
-satisfies the hub triangles through `C_I` or through `C_G`; in particular for every table that
-satisfies (T), the assumption `T` states. Without `A1-NS` or `T+AL` the kinds `roles`,
-`lagrangian`, `balanced` and `search` give the bound `0`, so the only bound that uses the central
-table is `fastest work`, through the work bound of Proposition 3.7. -/
+/-- **Soundness of the v2 checker for the certificates that rest on the work and price bounds
+alone.** If `check` accepts a certificate that lists neither `A1-NS` nor `T+AL`, its points are
+exactly the Pareto front of every feasible plan, for every table `dc` of central flight durations
+that satisfies the hub triangles through `C_I` or through `C_G`, and (T) if the certificate uses
+`price`; in particular for every table that satisfies (T), the assumption `T` states. Without
+`A1-NS` or `T+AL` the kinds `roles`, `lagrangian`, `balanced` and `search` give the bound `0`, so
+the only bounds that use the central table are `fastest work`, through the work bound of
+Proposition 3.7, and `price`, through the price bound of Proposition 3.8 verified on the least
+table that (T) allows. -/
 theorem check_sound_work (h : C.check = true) (hA : C.assumptions.contains "A1-NS" = false)
     (hAL : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ)
-    (hT : (C.network dc).ATriHub ∨ (C.network dc).ATriHubGoal) :
+    (hT : (C.network dc).ATriHub ∨ (C.network dc).ATriHubGoal)
+    (hPr : C.usesPrice = true → (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
   C.check_sound_of_workBounded h dc
     (fun hs => absurd hs (by rw [schedAssumed, hA, hAL]; decide))
-    fun _ _ => workBounded_of_hub hT
+    (fun _ _ => workBounded_of_hub hT) fun hu _ => (hPr hu).priceBounded
 
 /-- **Theorem 8.9(b) under (T)**, the assumption `T` states: (T) contains the hub triangles
 through `C_I`. -/
@@ -777,7 +921,7 @@ theorem check_sound_work_hub2 (h : C.check = true) (hA : C.assumptions.contains 
     (hAL : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ)
     (hT : (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
-  C.check_sound_work h hA hAL dc (.inl hT.1)
+  C.check_sound_work h hA hAL dc (.inl hT.1) fun _ => hT
 
 end Cert2
 
