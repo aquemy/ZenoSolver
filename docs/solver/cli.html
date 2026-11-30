@@ -488,7 +488,7 @@ window.Quarto = {
 
 
 <pre class="text"><code>zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
-     [--refine-seconds S] [--switches LIST]
+     [--stats-json FILE] [--refine-seconds S] [--switches LIST]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]</code></pre>
@@ -584,6 +584,9 @@ Solver (front):
                        from-&gt;to[depart,arrive] with the passenger carried (pK)
   --certificate FILE   write a certificate of the front to FILE
   --stats              print solver statistics on stderr
+  --stats-json FILE    write the statistics, the front and one record per gap
+                       (the bound that closes it and the bounds computed) to
+                       FILE as one JSON object (doc/stats-json.md)
   --refine-seconds S   non-symmetric instances: stop refining open gaps after
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
@@ -744,6 +747,10 @@ seconds: table 4.084e-06, bracket 3.9708e-05, chains 0, exact 0, plans 6.6083e-0
 </ul>
 <p>On a non-symmetric instance, three more lines follow: <code>gap proofs</code>, how many gaps each kind of bound closed, and <code>open</code>; <code>flights</code>, whether the central flights satisfy (A1-NS) and (T), whether the durations are aligned, and the number of crossed pairs; <code>work bound</code>, the bounds on the fastest makespan (<span class="math inline">\(\Phi\)</span> and <span class="math inline">\(W\)</span> of <a href="../proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>, the one-city <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(W\)</span> that a certificate can state under (T), lemma R, the bracket’s bound and the larger of them), the fastest makespan achieved, and whether <span class="math inline">\(W\)</span> certifies it.</p>
 <dl>
+<dt><code>--stats-json FILE</code></dt>
+<dd>
+Write the same statistics to <code>FILE</code> as one JSON object, with the front, whether it is certified, and one record per gap: the bound that closes it and every bound computed for it. For symmetric instances each gap also gives the relaxation <span class="math inline">\(L\)</span> at its level and whether it lies below the front there (the gap then needs the forest bound); for non-symmetric ones, the relaxed, roles, Lagrangian and balanced bounds and the search, and the flights facts. The schema and what each field establishes are in <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/stats-json.md"><code>doc/stats-json.md</code></a>. Standard output carries the front, so <code>-</code> is refused. The option changes neither the output nor the certificate.
+</dd>
 <dt><code>--refine-seconds S</code></dt>
 <dd>
 Non-symmetric instances: stop refining the open gaps of the bracket after <code>S</code> seconds (default 30). The gaps left open keep their proved lower bounds (<a href="#limits">limits</a>).

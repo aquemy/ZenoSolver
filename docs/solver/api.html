@@ -679,7 +679,7 @@ The level range (<code>lowestLevel</code>, <code>highestLevel</code>, <code>scal
 <dl>
 <dt><code>solveBracket(instance, options = {}) -&gt; BracketResult</code></dt>
 <dd>
-A certified bracket of the front of any valid instance (for symmetric ones prefer <code>solveFront</code>). <code>upper</code> lists points achieved by simulated plans, and <code>plans</code> the plans with <code>options.plans</code>. For the gap between <code>upper[i]</code> and <code>upper[i + 1]</code>, <code>gapLower[i]</code> bounds the cost of every plan with makespan below <code>upper[i + 1].makespan</code>, and <code>gapProof[i]</code> says how; <code>fastestLower</code> and <code>fastestProof</code> rule out faster plans. <code>exact()</code> is true when the fastest makespan is certified and every gap closed; <code>assumptions()</code> lists <code>"A1-NS"</code> when a closed gap needs a bound other than <code>Relaxed</code>. The bracket does not read the central flights: <code>checkFlights(instance).schedDominated()</code> (<code>zeno/flights.hpp</code>) tells whether those bounds hold for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, <code>openReason[i]</code> is <code>Incomplete</code> (a limit was reached) or <code>Unscheduled</code> (a cheaper balanced configuration exists, but no schedule found fits the gap).
+A certified bracket of the front of any valid instance (for symmetric ones prefer <code>solveFront</code>). <code>upper</code> lists points achieved by simulated plans, and <code>plans</code> the plans with <code>options.plans</code>. For the gap between <code>upper[i]</code> and <code>upper[i + 1]</code>, <code>gapLower[i]</code> bounds the cost of every plan with makespan below <code>upper[i + 1].makespan</code>, and <code>gapProof[i]</code> says how; <code>fastestLower</code> and <code>fastestProof</code> rule out faster plans. <code>exact()</code> is true when the fastest makespan is certified and every gap closed; <code>assumptions()</code> lists <code>"A1-NS"</code> when a closed gap needs a bound other than <code>Relaxed</code>. The bracket does not read the central flights: <code>checkFlights(instance).schedDominated()</code> (<code>zeno/flights.hpp</code>) tells whether those bounds hold for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, <code>openReason[i]</code> is <code>Incomplete</code> (a limit was reached) or <code>Unscheduled</code> (a cheaper balanced configuration exists, but no schedule found fits the gap). <code>gapBounds[i]</code> records every bound computed for the gap: <code>relaxed</code> and <code>roles</code> always, the Lagrangian bound, the balanced program and the search when they ran.
 </dd>
 <dt><code>GapProof</code></dt>
 <dd>
@@ -710,6 +710,14 @@ Whether the durations are aligned, in <span class="math inline">\(O(n \log n)\)<
 <dt><code>makeCertificate(instance, result)</code></dt>
 <dd>
 The version 1 certificate of a solved front (requires <code>SolveOptions::plans</code>). A gap gets <code>relaxed</code> when <span class="math inline">\(L\)</span> reaches the cost, <code>forest</code> otherwise.
+</dd>
+<dt><code>symmetricGapStats(instance, front)</code></dt>
+<dd>
+Per gap of a symmetric front: its kind as above, <span class="math inline">\(L\)</span> at the level the certificate checks, the levels of the gap and how many of them have <span class="math inline">\(L\)</span> below the front, recomputed from the instance.
+</dd>
+<dt><code>writeStatsJson(out, instance, result)</code> (<code>zeno/stats_json.hpp</code>)</dt>
+<dd>
+The statistics of <code>zeno --stats-json</code> for a <code>SolveResult</code> or a <code>BracketResult</code> (<a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/stats-json.md">schema</a>).
 </dd>
 <dt><code>makeBracketCertificate(instance, bracket)</code></dt>
 <dd>
