@@ -93,6 +93,63 @@ The Lean theorem is [Theorem 8.9](../proofs.qmd#node-theorem-8-9). Without `T` (
 states (T) as well) both checkers reject the certificate, and they reject `fastest work` whenever
 the first makespan is not $W$.
 
+## A certificate that rests on the price bound
+
+The gaps and the first point of a v2 certificate may also rest on the price bound of
+[Proposition 3.8](../proofs.qmd#node-proposition-3-8). The certificate gives a level $M$, a
+denominator $q$ and prices $\mu$ on some flights. Each plane pays $q$ times the landing costs of its
+walk minus the prices of its flights, and each passenger the prices of a route, which gives
+$\text{cost} \ge \lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil$ for every plan of makespan at most $M$.
+A certificate does not hold the central flights, so the checkers compute the walk bound $V$ and the
+route bound $\rho$ on the least table that the hub triangles (T) allow,
+$\max(|d_i - d_j|, |\bar d_i - \bar d_j|)$, by dynamic programming, then check every inequality of
+both, one flight and one time at a time. Under (T) every central flight lasts at least as long, so
+the bound holds for the instance's table, and the certificate lists `T` (or `T+AL`).
+
+On the crossed instance $d = (2, 1, 4)$, $\bar d = (8, 6, 6)$, $c = (1, 6, 6)$, $t = 3$, $p = 2$,
+with central flights of 2, 2 and 3 (`tests/aligned/price-crossed.dat`), lemma R and the work bound
+leave the first point and the three gaps open: `zeno --switches price-bound=off` reports a bracket.
+With the price bound, prices certify all four, and the front is exact:
+
+```text
+zeno-certificate 2
+instance 3 3 2
+d 2 1 4
+dbar 8 6 6
+c 1 6 6
+assume T
+front 4
+19 19
+14 22
+9 23
+4 26
+fastest price 18 3 3 1 4 1 2 4 1 3 4 1
+plan 1 2
+…
+lower-bounds 3
+1 price 21 3 10 0 1 3 0 2 17 0 3 18 1 2 14 1 3 14 1 4 46 2 3 4 2 4 32 3 2 7 3 4 32
+2 price 22 3 10 0 1 3 0 2 16 0 3 16 1 2 14 1 3 14 1 4 31 2 3 4 2 4 18 3 2 3 3 4 18
+3 price 25 2 10 0 1 2 0 2 5 0 3 5 1 2 3 1 3 3 1 4 11 2 3 1 2 4 8 3 2 1 3 4 8
+end
+```
+
+Gap 3 reads: at level $M = 25$, with $q = 2$ and ten prices (`0 1 2`: 2 on the flight from $C_I$ to
+city 1; `4` is $C_G$), every plan of makespan below 26 costs at least 9. The first point is ruled
+out with the weights $-\mu$ at level 18: no plan has makespan at most 18.
+
+```text
+$ zeno check price-crossed.cert
+certificate accepted, assuming T
+$ lake exe zeno-check price-crossed.cert
+accepted: the 4 points are the Pareto front of all feasible plans (version 2, fastest price, 3 price gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_price)
+```
+
+The Lean theorem is [Theorem 8.10](../proofs.qmd#node-theorem-8-10). The dynamic programs are not
+proved: only the checks are, and they imply the hypotheses of Proposition 3.8. Both checkers reject
+the certificate without `T` (or `T+AL`), at a level other than $M_{i+1} - 1$, when a price breaks an
+inequality (a self-loop priced above $q\,c$ makes a cycle of duration 0 with negative weight), and
+when the bound falls below the cost of the point before the gap.
+
 ## The specification
 
 {{< include _certificate-format.md >}}
