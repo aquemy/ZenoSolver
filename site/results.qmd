@@ -66,6 +66,24 @@ number of levels the breakpoint search evaluates, and the time, grow only with i
 
 {{< include _results-largedurations.md >}}
 
+## Optimisations {#ablation}
+
+`zeno` has switches for its algorithmic optimisations (`--switches`,
+[command line](solver/cli.qmd#front)). Each is exact: it changes the time, never the front.
+`bench/tools/ablation.py` timed each switch of the symmetric solver alone against every switch
+off, on the sweeps `bench/instances/sweep-sym-{t,p,n}.txt`, and checked every run: every variant
+gave the same front, and `zeno check` accepted every certificate. The speed-ups are geometric means
+over the instances that take at least 0.5 s with every switch off:
+
+{{< include _results-ablation.md >}}
+
+The machine was shared with other jobs during these runs, and they have not been repeated on an
+idle machine: a single value can be off by about 30%, and the direction of each effect is what to
+read. `thread-pool` made the wall time worse, so it is off by default. The non-symmetric switches
+are measured by the share of a bracket's gaps they close within a time limit;
+[`bench/ablation/README.md`](https://github.com/aquemy/ZenoSolver/blob/master/bench/ablation/README.md)
+gives those runs and the commands to repeat them.
+
 ## The Lean checker
 
 {{< include _results-checker.md >}}

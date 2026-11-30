@@ -488,6 +488,7 @@ window.Quarto = {
 
 
 <pre class="text"><code>zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
+     [--refine-seconds S] [--switches LIST]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]</code></pre>
@@ -736,6 +737,16 @@ seconds: table 4.084e-06, bracket 3.9708e-05, chains 0, exact 0, plans 6.6083e-0
 <li><code>work</code>: DP cells written and candidate transitions examined, summed;</li>
 <li><code>seconds</code>: time in the one-plane table, the bracket, the chains bound, the exact DP and the plans.</li>
 </ul>
+<dl>
+<dt><code>--refine-seconds S</code></dt>
+<dd>
+Non-symmetric instances: stop refining the open gaps of the bracket after <code>S</code> seconds (default 30). The gaps left open keep their proved lower bounds (<a href="#limits">limits</a>).
+</dd>
+<dt><code>--switches LIST</code></dt>
+<dd>
+Turn algorithmic optimisations on or off, for ablation: <code>name=on|off,...</code>, applied left to right, where <code>all</code> sets every switch. Each switch is exact: the front does not change, only the time. The symmetric solver has <code>forest-prune</code>, <code>forest-merge</code>, <code>step-functions</code>, <code>table-merge</code> and <code>thread-pool</code>, the non-symmetric bracket <code>role-dp</code>, <code>schedule-search</code> and <code>gap-search</code> (<code>include/zeno/switches.hpp</code>). All are on by default but <code>thread-pool</code>. Their measured effect is on the <a href="../results.html#ablation">results page</a>.
+</dd>
+</dl>
 </section>
 </section>
 <section id="check" class="level2">
@@ -761,7 +772,7 @@ seconds: table 4.084e-06, bracket 3.9708e-05, chains 0, exact 0, plans 6.6083e-0
 </section>
 <section id="limits" class="level2">
 <h2 class="anchored" data-anchor-id="limits">Limits of the non-symmetric bracket</h2>
-<p>The non-symmetric bracket stops some of its searches at limits set in <code>zeno::SolveOptions</code> (<code>include/zeno/solve.hpp</code>). The command line uses the defaults; the <a href="../solver/api.html">library</a> can change them.</p>
+<p>The non-symmetric bracket stops some of its searches at limits set in <code>zeno::SolveOptions</code> (<code>include/zeno/solve.hpp</code>). The command line sets <code>refineSeconds</code> with <code>--refine-seconds</code> and uses the defaults for the others; the <a href="../solver/api.html">library</a> can change all of them.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">

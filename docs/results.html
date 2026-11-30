@@ -421,6 +421,7 @@ window.Quarto = {
   <li><a href="#per-instance" id="toc-per-instance" class="nav-link" data-scroll-target="#per-instance">Per instance</a></li>
   </ul></li>
   <li><a href="#time-against-the-level-range" id="toc-time-against-the-level-range" class="nav-link" data-scroll-target="#time-against-the-level-range">Time against the level range</a></li>
+  <li><a href="#ablation" id="toc-ablation" class="nav-link" data-scroll-target="#ablation">Optimisations</a></li>
   <li><a href="#the-lean-checker" id="toc-the-lean-checker" class="nav-link" data-scroll-target="#the-lean-checker">The Lean checker</a></li>
   <li><a href="#ci" id="toc-ci" class="nav-link" data-scroll-target="#ci">Component benchmarks and CI</a></li>
   </ul>
@@ -1230,6 +1231,74 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+</section>
+<section id="ablation" class="level2">
+<h2 class="anchored" data-anchor-id="ablation">Optimisations</h2>
+<p><code>zeno</code> has switches for its algorithmic optimisations (<code>--switches</code>, <a href="./solver/cli.html#front">command line</a>). Each is exact: it changes the time, never the front. <code>bench/tools/ablation.py</code> timed each switch of the symmetric solver alone against every switch off, on the sweeps <code>bench/instances/sweep-sym-{t,p,n}.txt</code>, and checked every run: every variant gave the same front, and <code>zeno check</code> accepted every certificate. The speed-ups are geometric means over the instances that take at least 0.5 s with every switch off:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Switch</th>
+<th style="text-align: right;">Instances</th>
+<th style="text-align: right;">Wall</th>
+<th style="text-align: right;">CPU</th>
+<th>Largest, wall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>forest-prune</code> alone</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.26x</td>
+<td style="text-align: right;">1.21x</td>
+<td>2.8x (<code>F-p24</code>)</td>
+</tr>
+<tr class="even">
+<td><code>forest-merge</code> alone</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.29x</td>
+<td style="text-align: right;">1.88x</td>
+<td>12.3x (<code>F-p10</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>thread-pool</code> alone</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.76x</td>
+<td style="text-align: right;">1.00x</td>
+<td>1.2x (<code>F-p10</code>)</td>
+</tr>
+<tr class="even">
+<td><code>step-functions</code> alone</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.30x</td>
+<td style="text-align: right;">1.56x</td>
+<td>7.7x (<code>F-p2</code>)</td>
+</tr>
+<tr class="odd">
+<td>every switch on</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3.76x</td>
+<td style="text-align: right;">4.61x</td>
+<td>12.7x (<code>F-p10</code>)</td>
+</tr>
+<tr class="even">
+<td><code>table-merge</code>, as shipped with against without</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.31x</td>
+<td style="text-align: right;">1.03x</td>
+<td>2.1x (<code>F-n30</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Recorded 2026-11-29 on an Apple M4 Max shared with other jobs. Source: <code>bench/ablation/apple-m4-max/</code>.</p>
+<p>The machine was shared with other jobs during these runs, and they have not been repeated on an idle machine: a single value can be off by about 30%, and the direction of each effect is what to read. <code>thread-pool</code> made the wall time worse, so it is off by default. The non-symmetric switches are measured by the share of a bracket’s gaps they close within a time limit; <a href="https://github.com/aquemy/ZenoSolver/blob/master/bench/ablation/README.md"><code>bench/ablation/README.md</code></a> gives those runs and the commands to repeat them.</p>
 </section>
 <section id="the-lean-checker" class="level2">
 <h2 class="anchored" data-anchor-id="the-lean-checker">The Lean checker</h2>
