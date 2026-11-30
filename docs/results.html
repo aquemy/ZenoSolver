@@ -417,6 +417,7 @@ window.Quarto = {
   <li><a href="#correctness" id="toc-correctness" class="nav-link active" data-scroll-target="#correctness">Correctness</a></li>
   <li><a href="#aligned" id="toc-aligned" class="nav-link" data-scroll-target="#aligned">Aligned instances</a></li>
   <li><a href="#work" id="toc-work" class="nav-link" data-scroll-target="#work">The work bound</a></li>
+  <li><a href="#price" id="toc-price" class="nav-link" data-scroll-target="#price">The price bound</a></li>
   <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
   <li><a href="#per-instance" id="toc-per-instance" class="nav-link" data-scroll-target="#per-instance">Per instance</a></li>
@@ -552,6 +553,62 @@ window.Quarto = {
 </table>
 <p>0 of the 300 instances are left unresolved.</p>
 <p>On aligned instances the other bounds already certify the fastest point. On crossed instances, where only the relaxation and <span class="math inline">\(W\)</span> hold, <span class="math inline">\(W\)</span> is what certifies it.</p>
+</section>
+<section id="price" class="level2">
+<h2 class="anchored" data-anchor-id="price">The price bound</h2>
+<p><a href="./proofs.html#node-proposition-3-8" title="Theory note, §3">Proposition 3.8</a> <span class="badge ok">machine-checked</span> bounds from below the cost of every plan within a makespan, with prices on the flights. <code>zeno</code> verifies the prices on the least central table that the hub triangles (T) allow, so the bound holds for every central table under (T) (<a href="./proofs.html#node-theorem-8-10" title="Theory note, §8">Theorem 8.10</a> <span class="badge ok">machine-checked</span> for certificates). It searches for such prices on the gaps and the fastest point that its other bounds leave open. Experiment E14 compares the result with the least cost of all plans, central flights included (the flow model, solved by CP-SAT), on tiny random non-symmetric instances whose central flights satisfy (T) (<span class="math inline">\(n \le 4\)</span>, <span class="math inline">\(t \le 5\)</span>), half aligned and half with a crossed pair. Its numbers come from <code>experiments/results/E14_price_bound/summary.json</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th style="text-align: right;">Instances</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does a certified bound ever exceed the least cost of all plans, central flights included?</td>
+<td style="text-align: right;">300 (211 gap levels, 42 fastest levels)</td>
+<td>0 instances with a violation</td>
+</tr>
+<tr class="even">
+<td>Gaps of crossed instances that <code>zeno</code> certifies</td>
+<td style="text-align: right;">230 gaps of 150 instances</td>
+<td>19 without the price bound, 184 with it</td>
+</tr>
+<tr class="odd">
+<td>Crossed instances whose fastest point <code>zeno</code> certifies</td>
+<td style="text-align: right;">150</td>
+<td>108 without, 141 with it</td>
+</tr>
+<tr class="even">
+<td>Crossed instances whose front <code>zeno</code> reports exact</td>
+<td style="text-align: right;">150</td>
+<td>67 without, 122 with it</td>
+</tr>
+<tr class="odd">
+<td>Aligned instances whose front <code>zeno</code> reports exact</td>
+<td style="text-align: right;">150</td>
+<td>150 without, 150 with it</td>
+</tr>
+<tr class="even">
+<td>Certificates with price bounds</td>
+<td style="text-align: right;">55 written</td>
+<td>55 accepted by both checkers</td>
+</tr>
+<tr class="odd">
+<td>Median time of <code>zeno</code> on the crossed instances</td>
+<td style="text-align: right;">150</td>
+<td>1.9 ms without, 2.0 ms with it</td>
+</tr>
+</tbody>
+</table>
+<p>0 of the 300 instances are left unresolved.</p>
 </section>
 <section id="the-test-and-timing-suites" class="level2">
 <h2 class="anchored" data-anchor-id="the-test-and-timing-suites">The test and timing suites</h2>
