@@ -1,0 +1,11 @@
+{
+  "comment": "The random non-symmetric instances of the Lean checker baseline baselines/lean/<machine>/zeno-check-v2.json: small instances under (A1-NS), whose version 2 certificates exercise the relaxed, roles, lagrangian and balanced bounds. The baseline adds e1w2 and the Proposition 5.7 instance from lean/test/instances.",
+  "regimes": {
+    "ns-a1ns": {
+      "seed": 2026, "draws": 150,
+      "n": [2, 4], "t": [2, 6], "p": [1, 4],
+      "durations": [1, 20], "costs": [1, 20],
+      "associations": ["anti", "independent", "correlated"]
+    }
+  }
+}
