@@ -56,7 +56,9 @@ the weights or bounds of one run go in the same directory, which the scorer read
 
 Validate the plans with [VAL](https://github.com/KCL-Planning/VAL), with `-t` set to the separation
 the planner leaves between dependent actions ([below](#makespan)). The scorer reads the cost and
-the makespan of a plan; it does not check that the plan is valid.
+the makespan of a plan; it does not check that the plan is valid. On a problem that keeps the
+two-objective metric, the "Final value" VAL prints is neither the cost nor the makespan (it prints 16
+for the sample plan of cost 20 and makespan 14), so read both from the scorer.
 
 ## 3. Score the runs {#score}
 
