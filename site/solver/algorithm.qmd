@@ -771,8 +771,8 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    within the makespan $M$. So $pM \ge (2t - p)\Phi$, and no plan is faster than
    $W = \lceil (2t - p)\Phi/p\rceil$, whatever the central flights. `zeno` reports $W$ and the
    $\Phi$ it used, and counts the fastest point as certified when the fastest plan takes $W$. On
-   instances with a crossed pair, where only lemma R and $W$ count, this certifies the fastest point
-   of 94 of 150 random instances within the triangle inequality, against 7 before
+   150 random instances with a crossed pair, within the triangle inequality, where only lemma R and
+   $W$ count, the fastest point is now certified on 101 instead of 7
    ([E13](https://github.com/aquemy/ZenoSolver/tree/master/experiments/results/E13_work_bound)).
 
    If the Lean checker accepts a certificate of version 2, its points are the front for every table
