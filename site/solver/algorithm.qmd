@@ -773,7 +773,7 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    $\Phi$ it used, and counts the fastest point as certified when the fastest plan takes $W$. On
    150 random instances with a crossed pair, within the triangle inequality, where only lemma R and
    $W$ count, the fastest point is now certified on 101 instead of 7
-   ([E13](https://github.com/aquemy/ZenoSolver/tree/master/experiments/results/E13_work_bound)).
+   ([E13](../results.qmd#work)).
 
    If the Lean checker accepts a certificate of version 2, its points are the front for every table
    of central flights satisfying (A1-NS) when the certificate lists that assumption

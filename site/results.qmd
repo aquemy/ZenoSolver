@@ -41,6 +41,21 @@ a difference: on these tiny instances, central flights change about one front in
 rate for larger instances. E12 checks the front `zeno` certifies under `T+AL` against the front of
 all plans, central flights included.
 
+## The work bound {#work}
+
+{{< node "Proposition 3.7" >}} bounds the makespan of every plan from below, with no assumption on
+the central flights: no plan is faster than $W = \lceil (2t - p)\Phi / p \rceil$, where $\Phi$ is
+the shortest route from $C_I$ to $C_G$. Experiment E13 compares the $W$ that `zeno` reports with
+the fastest makespan of all plans, central flights included (the flow model, solved by CP-SAT), on
+tiny random non-symmetric instances within the triangle inequality ($n \le 4$, $t \le 5$), half
+of them aligned and half with a crossed pair. Its numbers come from
+`experiments/results/E13_work_bound/summary.json`:
+
+{{< include _results-work.md >}}
+
+On aligned instances the other bounds already certify the fastest point. On crossed instances,
+where only the relaxation and $W$ hold, $W$ is what certifies it.
+
 ## The test and timing suites
 
 The 66 instances of [`bench/instances`](instances/suites.qmd#bench), with a timeout per instance:
