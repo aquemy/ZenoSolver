@@ -22,17 +22,20 @@ enum class GapBound
     Search,     ///< v2: rerun the exhaustive search over role configurations with exact
                 ///< schedules (needs A1-NS or T+AL)
     Closed,     ///< fastest point only: the closed form 2 d_min ceil(s / p) (symmetric)
+    Work,       ///< v2, fastest point only: the work bound ceil(s min_i (d_i + dbar_i) / p) of
+                ///< Proposition 3.7 (needs T or T+AL)
 };
 
 /// A front certificate. Version 1 covers symmetric instances with `relaxed`
 /// and `forest` gaps and the closed-form fastest point; version 2 adds
-/// non-symmetric instances, the kinds roles / lagrangian / balanced, and a
-/// `fastest` line naming the bound that rules out faster plans.
+/// non-symmetric instances, the kinds roles / lagrangian / balanced / search,
+/// and a `fastest` line naming the bound that rules out faster plans, which
+/// may be `work`.
 struct Certificate
 {
     int version = 1;
     Instance instance;
-    std::vector<std::string> assumptions; ///< e.g. "S", "A1" (or "A1|AD"), "A1-NS", "T+AL"
+    std::vector<std::string> assumptions; ///< e.g. "S", "A1" (or "A1|AD"), "A1-NS", "T+AL", "T"
     Front front;                          ///< by increasing makespan
     std::vector<Plan> plans;              ///< plans[i] realises front[i]
     std::vector<GapBound> gaps;           ///< gaps[i] for the gap between points i and i + 1
@@ -59,6 +62,19 @@ inline constexpr const char* kA1OrTriangle = "A1|AD";
 /// same token with the same meaning (Cert2.check_sound_aligned).
 inline constexpr const char* kAlignedRoute = "T+AL";
 
+/// What the bound `work` on the fastest point relies on: the hub triangles
+/// (T), without alignment. Under (T) the shortest route from C_I to C_G
+/// crosses a single city, so the work bound of Proposition 3.7 is
+/// ceil(s min_i (d_i + dbar_i) / p), which a checker recomputes from the
+/// durations. (T) is a property of the central flights, which a certificate
+/// does not hold: it is an assumption, reported under CertificateCheck::relied.
+/// The token asks nothing of the durations, so no checker has anything to
+/// test. "T+AL" states (T) as well, so `work` is accepted under it too. The
+/// name is the first half of "T+AL"; both readers compare whole tokens, so the
+/// two cannot be confused. The Lean checker reads the same token with the same
+/// meaning (Cert2.check_sound_work, Cert2.check_sound_listed).
+inline constexpr const char* kHubTriangles = "T";
+
 /// The gap kinds of a symmetric front: `relaxed` when L already reaches the
 /// cost of the gap (sound whatever the central flights), `forest` otherwise.
 [[nodiscard]] std::vector<GapBound> symmetricGaps(const Instance& instance, const Front& front);
@@ -72,10 +88,17 @@ inline constexpr const char* kAlignedRoute = "T+AL";
 struct BracketResult;
 /// Version 2 certificate of an exact non-symmetric bracket (requires
 /// BracketResult::exact() and SolveOptions::plans); throws
-/// std::invalid_argument otherwise. When a bound other than lemma R is used,
-/// it lists "A1-NS" if the central flights satisfy (A1-NS), "T+AL" if they
-/// violate it but satisfy the hub triangles (T) and the durations are aligned
-/// (Theorem 5.12), and throws if neither holds.
+/// std::invalid_argument otherwise. When a bound other than lemma R and the
+/// work bound is used, it lists "A1-NS" if the central flights satisfy
+/// (A1-NS), "T+AL" if they violate it but satisfy the hub triangles (T) and
+/// the durations are aligned (Theorem 5.12), and throws if neither holds.
+///
+/// The fastest point keeps the bound the bracket found whenever that bound
+/// holds for the instance, so the certificates of instances that needed no
+/// work bound are unchanged. Otherwise, if the fastest point is the work
+/// bound, its kind is `work`: the certificate lists "T" (unless it lists
+/// "T+AL") when the central flights satisfy (T), and none is written when they
+/// do not, since a checker could not recompute the bound without them.
 [[nodiscard]] Certificate makeBracketCertificate(const Instance& instance, const BracketResult& result);
 
 void writeCertificate(std::ostream& out, const Certificate& certificate);
@@ -90,11 +113,13 @@ struct CertificateCheck
 };
 
 /// Reference checker: verifies the four obligations of the format, and rejects
-/// an assumption other than "S", "A1", "A1|AD", "A1-NS" and "T+AL", "S" listed
-/// for non-symmetric durations, and "T+AL" listed for durations that are not
-/// aligned. The bounds `roles`, `lagrangian`, `balanced` and `search` need
+/// an assumption other than "S", "A1", "A1|AD", "A1-NS", "T+AL" and "T", "S"
+/// listed for non-symmetric durations, and "T+AL" listed for durations that are
+/// not aligned. The bounds `roles`, `lagrangian`, `balanced` and `search` need
 /// "A1-NS" or "T+AL"; the report relies on "A1-NS" when it is listed, and on
-/// "T+AL" otherwise. It uses the
+/// "T+AL" otherwise. `fastest work` needs "T" or "T+AL", and the fastest
+/// makespan must be the work bound recomputed from the durations; the report
+/// relies on "T" when it is listed, and on "T+AL" otherwise. It uses the
 /// library's dynamic programs for the gap bounds, so it is a consistency check
 /// of the solver, not an independent proof; the Lean checker is.
 [[nodiscard]] CertificateCheck checkCertificate(const Certificate& certificate);

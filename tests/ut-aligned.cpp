@@ -270,7 +270,11 @@ void testAlignedCertificates()
     bad.assumptions = {"S"};
     check(!zeno::checkCertificate(bad).ok, "S does not stand for T+AL");
     bad.assumptions = {"T", "AL"};
-    check(!zeno::checkCertificate(bad).ok, "the halves of the token are unknown assumptions");
+    report = zeno::checkCertificate(bad);
+    check(!report.ok && mentions(report.errors, "unknown assumption 'AL'"), "the second half of the token is an unknown assumption (T is the token of the work bound)");
+    bad.assumptions = {"T"};
+    report = zeno::checkCertificate(bad);
+    check(!report.ok && mentions(report.errors, "needs assumption A1-NS or T+AL"), "T does not stand for T+AL: the roles bound needs A1-NS or T+AL");
 
     // Both tokens: accepted, and the report relies on A1-NS.
     zeno::Certificate both = back;

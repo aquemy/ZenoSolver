@@ -105,13 +105,15 @@ const char* kindName(GapBound kind)
         case GapBound::Balanced: return "balanced";
         case GapBound::Search: return "search";
         case GapBound::Closed: return "closed";
+        case GapBound::Work: return "work";
     }
     return "?";
 }
 
 std::optional<GapBound> kindFromName(const std::string& name)
 {
-    for(GapBound k : {GapBound::Relaxed, GapBound::Forest, GapBound::Roles, GapBound::Lagrangian, GapBound::Balanced, GapBound::Search, GapBound::Closed})
+    for(GapBound k : {GapBound::Relaxed, GapBound::Forest, GapBound::Roles, GapBound::Lagrangian, GapBound::Balanced, GapBound::Search, GapBound::Closed,
+                      GapBound::Work})
         if(name == kindName(k))
             return k;
     return std::nullopt;
@@ -271,10 +273,31 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         }
         cert.multipliers.push_back(std::move(mu));
     }
-    cert.fastest = kind(result.fastestProof);
-    // The bounds other than lemma R hold under (A1-NS) (Theorem 5.3), and
-    // under the hub triangles (T) for aligned durations (Theorem 5.12).
-    const FlightAssumptions flights = needsA1 ? checkFlights(instance) : FlightAssumptions{};
+    // The fastest point keeps the bound the bracket found when that bound
+    // reaches it and holds for these flights (lemma R always does, the others
+    // under schedulable domination). Otherwise the work bound certifies it, if
+    // it reaches it: a checker recomputes that bound from min_i (d_i + dbar_i),
+    // which is the shortest route between the hubs when the flights satisfy (T).
+    const bool reached = result.fastestLower == result.upper.front().makespan;
+    const bool relaxedFastest = reached && result.fastestProof == GapProof::Relaxed;
+    const FlightAssumptions flights = needsA1 || !relaxedFastest ? checkFlights(instance) : FlightAssumptions{};
+    bool needsT = false;
+    if(relaxedFastest || (reached && (flights.schedDominated() || !result.fastestByWork())))
+        cert.fastest = kind(result.fastestProof);
+    else
+    {
+        if(!flights.hubTriangles)
+            throw std::invalid_argument("no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of "
+                                        "this instance, which a certificate does not hold, and they violate the hub triangles (T), under which a "
+                                        "checker could recompute it");
+        if(result.work.hubBound != result.upper.front().makespan)
+            throw std::logic_error("makeBracketCertificate: under (T) the work bound is that of the hub durations");
+        cert.fastest = GapBound::Work;
+        needsT = true;
+    }
+    // The bounds other than lemma R and the work bound hold under (A1-NS)
+    // (Theorem 5.3), and under the hub triangles (T) for aligned durations
+    // (Theorem 5.12).
     if(needsA1 && !flights.schedDominated())
         throw std::invalid_argument(std::string("no certificate: some bounds need (A1-NS) (Corollary 5.4), which the central flights violate, or the hub "
                                                 "triangles (T) and aligned durations (Theorem 5.12), and ") +
@@ -283,6 +306,9 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         cert.assumptions.push_back("S");
     if(needsA1)
         cert.assumptions.push_back(flights.a1ns ? "A1-NS" : kAlignedRoute);
+    // "T+AL" states (T) as well.
+    if(needsT && !(needsA1 && !flights.a1ns))
+        cert.assumptions.push_back(kHubTriangles);
     return cert;
 }
 
@@ -411,7 +437,7 @@ Certificate readCertificate(std::istream& input)
             lines.fail("lower bounds must be listed in order, as '<gap> <kind>'");
         const auto kind = kindFromName(gap[1]);
         const bool v1kind = kind == GapBound::Relaxed || kind == GapBound::Forest;
-        if(!kind || *kind == GapBound::Closed || (cert.version == 1 && !v1kind))
+        if(!kind || *kind == GapBound::Closed || *kind == GapBound::Work || (cert.version == 1 && !v1kind))
             lines.fail("unknown lower bound '" + gap[1] + "'");
         cert.gaps.push_back(*kind);
         std::vector<Cost> mu;
@@ -448,7 +474,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
         return report;
     }
     for(const auto& a : cert.assumptions)
-        if(a != "S" && a != "A1" && a != kA1OrTriangle && a != "A1-NS" && a != kAlignedRoute)
+        if(a != "S" && a != "A1" && a != kA1OrTriangle && a != "A1-NS" && a != kAlignedRoute && a != kHubTriangles)
         {
             fail("unknown assumption '" + a + "'");
             return report;
@@ -512,7 +538,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
         fail("the cheapest point's cost is not s * c_min = " + std::to_string(s * cmin));
 
     const LevelBounds bounds(in, f.back().makespan);
-    bool usedA1 = false, usedSched = false;
+    bool usedA1 = false, usedSched = false, usedTriangles = false;
     // The bounds on role and scheduled configurations need every plan to be
     // weakly dominated by a scheduled configuration: Theorem 5.3 under A1-NS
     // (every plan, also with cities where d = dbar = 0), Theorem 5.12 under
@@ -563,6 +589,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
                 why = "the balanced program gave up";
                 return std::nullopt;
             case GapBound::Closed: break;
+            case GapBound::Work: break; // fastest point only, handled below
         }
         why = "this bound does not apply here";
         return std::nullopt;
@@ -577,6 +604,23 @@ CertificateCheck checkCertificate(const Certificate& cert)
             fail("the closed-form fastest point needs symmetric durations");
         else if(f.front().makespan != 2 * dmin * segments)
             fail("the fastest point's makespan is not 2 * d_min * ceil(s / p) = " + std::to_string(2 * dmin * segments));
+    }
+    else if(cert.fastest == GapBound::Work)
+    {
+        // Proposition 3.7: under the hub triangles (T), which "T" and "T+AL"
+        // both state on the central flights, no plan is faster than
+        // ceil(s Phi / p), Phi = min_i (d_i + dbar_i) being the shortest route
+        // from C_I to C_G. The first plan has this makespan, so it is the fastest.
+        Time phi = in.d.front() + in.dbar.front();
+        for(std::size_t i = 1; i < in.d.size(); ++i)
+            phi = std::min(phi, in.d[i] + in.dbar[i]);
+        const Time work = workBoundOf(phi, in.t, in.p);
+        if(!assumed(kHubTriangles) && !assumed(kAlignedRoute))
+            fail(std::string("fastest point: the work bound needs assumption ") + kHubTriangles + " or " + kAlignedRoute);
+        else if(f.front().makespan != work)
+            fail("fastest point: the work bound " + std::to_string(work) + " is not the fastest makespan " + std::to_string(f.front().makespan));
+        else
+            usedTriangles = true;
     }
     else if(cert.fastest == GapBound::Search)
     {
@@ -636,6 +680,10 @@ CertificateCheck checkCertificate(const Certificate& cert)
         report.relied.push_back(kA1OrTriangle);
     if(usedSched)
         report.relied.push_back(assumed("A1-NS") ? "A1-NS" : kAlignedRoute);
+    // The work bound relies on (T): "T" when it is listed, otherwise "T+AL",
+    // once, whether or not the bounds above relied on it already.
+    if(usedTriangles && (assumed(kHubTriangles) || std::ranges::find(report.relied, std::string(kAlignedRoute)) == report.relied.end()))
+        report.relied.push_back(assumed(kHubTriangles) ? kHubTriangles : kAlignedRoute);
     report.ok = report.errors.empty();
     return report;
 }
