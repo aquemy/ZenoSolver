@@ -74,11 +74,13 @@ verified function.
 
 Timings on an Apple-silicon laptop (M4 Max), for the compiled checker
 (`bench/baselines/lean/apple-m4-max/`):
-* The certificates of `test/certificates/`: about 24 ms at the median, 0.22 s at most
-  (`tree12.cert`, whose two forest gaps use the tree DP).
-* Version 2 certificates of small random non-symmetric instances (`n ≤ 4`, `t ≤ 6`): 23 ms at
-  the median over 152 certificates, 0.2 s at most, and 2.3 s for `v2-balanced-e1w2.cert`
-  (19 `balanced` gaps).
+* The 51 certificates of `test/certificates/`: 28 ms at the median, 2.7 s at most
+  (`v2-search-zero-city.cert`, an exhaustive `search` gap).
+* Version 2 certificates of small random non-symmetric instances (`n ≤ 4`, `t ≤ 6`; the pool
+  `bench/pool-v2-random.json`, with `e1w2` and the Proposition 5.7 instance): all 152 accepted,
+  31 ms at the median, 0.24 s at most (the Proposition 5.7 instance's `search` gaps), and 81 ms
+  for `e1w2` (19 `balanced` gaps), which took 2.3 s before the balanced bound was pruned at the
+  gap's target and its states packed (#115).
 * The 66 certificates the C++ solver writes for the benchmark suite (`bench/instances/*.txt`):
   4.9 s in total, 26 ms at the median. The largest, `regimes/r5` (`n = 100`, `t = 60`, `p = 10`,
   3.9 MB, 240,000 legs), takes 2.1 s and 136 MiB. Before this phase's changes the same
