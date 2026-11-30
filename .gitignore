@@ -13,6 +13,7 @@ main.pdf
 
 # ignore all textual files
 *.txt
+!LICENSES/*.txt
 
 # ignore object and archive files
 *.[oa]
