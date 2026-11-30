@@ -1,0 +1,12 @@
+ZenoSolver
+Copyright Hother
+
+The source code (C++, Python, shell scripts, the CMake build and the Lean
+development) is licensed under the Apache License, Version 2.0 (LICENSE).
+The documentation, the theory note, the website content and the data
+(instances, fronts, certificates and experiment results) are licensed under
+the Creative Commons Attribution 4.0 International licence
+(LICENSES/CC-BY-4.0.txt). Files derived from OpenFlights data are licensed
+under the Open Database License 1.0 (bench/instances/data/airports/README.md).
+Third-party files bundled in the website keep their own licences, stated in
+the files themselves. See the section "Licence" of README.md.

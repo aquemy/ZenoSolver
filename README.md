@@ -183,3 +183,15 @@ The certificate of a metric instance with `--hubs same` lists `A1` for its `fore
 
 - **True Pareto Fronts for Multi-Objective AI Planning Instances**. *Alexandre Quemy, Marc Schoenauer.* Francesco Chicano and Gabriela Ochoa. European Conference on Combinatorial Optimization - EvoCOP, Apr 2015, Copenhague, Denmark. LNCS 9026, Springer Verlag, pp.197-208, 2015. <hal-01109777>
 - **Solving Large MultiZenoTravel Benchmarks with Divide-and-Evolve.** *Alexandre Quemy, Marc Schoenauer, Vincent Vidal, Johann Dréo, Pierre Savéant.* Learning and Intelligent OptimizatioN - LION 9, Jan 2015, Lille, France. LNCS 8994, Springer Verlag, pp.262-267, 2015. <hal-01109776>
+
+# Licence
+
+Copyright Hother. Each part of the repository is under one licence:
+
+| What | Where | Licence |
+|---|---|---|
+| Source code: the C++ solver and checker, the tools and scripts, the build, the tests' code, the Lean development | `src/`, `include/`, `tests/`, `bench/tools/`, `experiments/` (code), `doc/theory/checks/`, `site/*.py` and `site/js/`, `pddl/`, `cmake/`, `lean/` | [Apache License 2.0](LICENSE) |
+| Documentation, the theory note, the website content, and data: instances, fronts, certificates and experiment results | `doc/` (text), `site/` (text and figures), `docs/`, `bench/instances/`, `tests/golden/`, `lean/test/`, `experiments/results/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| Files derived from OpenFlights | `bench/instances/data/airports/` | [ODbL 1.0](bench/instances/data/airports/README.md), as its source requires |
+
+Third-party files bundled in the website (in `docs/` and `site/graph/`) keep the licences stated in the files themselves. [`NOTICE`](NOTICE) repeats this summary.
