@@ -40,7 +40,8 @@ the golden instances). The library entry points are `zeno::writeStatsJson` (`zen
 | `front` | `[{cost, makespan}, ...]`. |
 | `certified` | The front is proved exact for this instance's central flights: the verdict of standard error. |
 | `uncertified_gaps` | Indices `k` of the gaps that are not certified. |
-| `fastest` | `{makespan, lower_bound, kind, certified, bracket_bound, lemma_r, work_bound}`: the bounds that rule out plans faster than the first point. Symmetric: `{makespan, lower_bound, kind, certified}` only, with `kind` `closed` ($2 d_{\min} \lceil s/p \rceil$). Non-symmetric, as zeno's stderr report decides it: `certified` when the bracket's bound reaches the first point's makespan and holds for these flights, or when the work bound $W$ of Proposition 3.7 (no assumption) reaches it; `kind` is the bracket bound's kind in the first case, `work` in the second only, and `open` otherwise, as in the certificate; `lower_bound` is the larger of `bracket_bound` (the bracket's bound if it holds for these flights, else lemma R's) and $W$; `lemma_r` is lemma R's bound; `work_bound` is `{phi, hub_phi, bound, hub_bound, certifies, needed}`: $\Phi$ (shortest route from $C_I$ to $C_G$ in the table), $\min_i (d_i + \bar d_i)$, $W$, the one-city $W$ that a certificate can state, whether $W$ certifies the first point, and whether only $W$ does. |
+| `fastest` | `{makespan, lower_bound, kind, certified, bracket_bound, lemma_r, work_bound, price}`: the bounds that rule out plans faster than the first point. Symmetric: `{makespan, lower_bound, kind, certified}` only, with `kind` `closed` ($2 d_{\min} \lceil s/p \rceil$). Non-symmetric, as zeno's stderr report decides it: `certified` when the bracket's bound reaches the first point's makespan and holds for these flights, when the work bound $W$ of Proposition 3.7 (no assumption) reaches it, or when prices prove that no plan is faster (Proposition 3.8, searched only when the first two fail); `kind` is the bracket bound's kind in the first case, `work` in the second only, `price` in the third, and `open` otherwise, as in the certificate; `price` is `null` unless `kind` is `price`, and then `{level, denominator, prices, bound}` with `level` $M_1 - 1$, the denominator $q$, the number of priced flights and `bound` `null`; `lower_bound` is the larger of `bracket_bound` (the bracket's bound if it holds for these flights, else lemma R's) and $W$; `lemma_r` is lemma R's bound; `work_bound` is `{phi, hub_phi, bound, hub_bound, certifies, needed}`: $\Phi$ (shortest route from $C_I$ to $C_G$ in the table), $\min_i (d_i + \bar d_i)$, $W$, the one-city $W$ that a certificate can state, whether $W$ certifies the first point, and whether only $W$ does. |
+| `price_search` | Non-symmetric only: `{searched, gaps_tried, gaps_certified, gaps_skipped, fastest_tried, fastest_certified, fastest_skipped, out_of_time, iterations, evaluations, seconds}`, the `price bound:` line of `--stats`. `searched`: the central flights satisfy (T) and the switch `price-bound` is on. |
 | `relaxation_below_front` | Symmetric only: `{gaps, levels}`, the number of gaps and of levels where the relaxation $L$ lies below the front (sums of the gap records). |
 | `gaps` | One record per gap, below. |
 
@@ -57,7 +58,7 @@ the golden instances). The library entry points are `zeno::writeStatsJson` (`zen
 - symmetric: true unless the central flights satisfy neither (A1) nor (AΔ) and some gap is
   `forest`; those gaps are then the `uncertified_gaps` (the `unproved gap` lines of standard error).
 - non-symmetric: the fastest point is certified and every gap is. A gap is certified when its kind
-  is `relaxed`, or any other kind but `open` while `route` is not `"none"`.
+  is `relaxed` or `price`, or any other kind but `open` while `route` is not `"none"`.
 
 ## Gap records, symmetric instances
 
@@ -95,12 +96,13 @@ that needs flights that violate both (A1) and (AΔ) (Example 4.7).
 |---|---|
 | `makespan_interval`, `cost_to_beat` | As above. |
 | `level` | $(M_{k+1} - 1)/g$. |
-| `kind` | The bound that closed the gap: `relaxed`, `roles`, `lagrangian`, `balanced`, `search`, or `open`. The certificate's kind when there is a certificate. |
+| `kind` | The bound that closed the gap: `relaxed`, `roles`, `lagrangian`, `balanced`, `search`, `price`, or `open`. The certificate's kind when there is a certificate. `price`: no bound that holds for these flights closed the gap (the others need `route`) and prices of Proposition 3.8, verified on the least central table that (T) allows, reach `cost_to_beat`; `gap_proofs` still counts the bracket's own kind. |
 | `certified` | As above. |
 | `lower_bound` | The best lower bound the bracket kept (`BracketResult::gapLower`; the `costs at least` of an open gap on standard error). Beyond `bounds.relaxed`, it holds only under `route`. |
 | `bounds` | Every bound computed, below. |
 | `balanced_below_front` | `true`, `false` or `null`, below. |
-| `open_reason` | `null` unless the gap is open. `"incomplete"`: the exact balanced program gave up or did not run (a limit, or the refinement time ran out). `"unscheduled"`: it finished below the cost, but no schedule found fits the gap. The reasons of standard error. |
+| `price` | `null` unless `kind` is `price`; then `{level, denominator, prices, bound}`: the level $M_{k+1} - 1$ in time units, the denominator $q$, the number of priced flights, and the bound $\lceil (p V + t \rho)/q \rceil$ that the certificate's checkers recompute. |
+| `open_reason` | `null` unless the gap is open (`kind` `open`). `"incomplete"`: the exact balanced program gave up or did not run (a limit, or the refinement time ran out). `"unscheduled"`: it finished below the cost, but no schedule found fits the gap. The reasons of standard error. |
 
 `bounds` (values at `level`):
 

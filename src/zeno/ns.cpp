@@ -436,8 +436,16 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             for(std::size_t i = 0; i < result.gapProof.size(); ++i)
                 if(!proved(result.gapProof[i]))
                     targets.push_back(i);
+            // Like the refinement above, a search does not start once
+            // --refine-seconds has run out.
             std::vector<PriceSearch> found(targets.size());
+            std::vector<char> late(targets.size(), 0);
             parallelFor(targets.size(), threads, [&](std::size_t k) {
+                if(std::chrono::steady_clock::now() >= refineUntil)
+                {
+                    late[k] = 1;
+                    return;
+                }
                 const std::size_t i = targets[k];
                 found[k] = i == fastest ? searchPrices(instance, first - 1, std::nullopt)
                                         : searchPrices(instance, result.upper[i + 1].makespan - 1, result.upper[i].cost);
@@ -446,6 +454,11 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             {
                 const std::size_t i = targets[k];
                 PriceSearch& f = found[k];
+                if(late[k])
+                {
+                    ++ps.outOfTime;
+                    continue;
+                }
                 ps.iterations += static_cast<std::uint64_t>(f.iterations);
                 ps.evaluations += static_cast<std::uint64_t>(f.evaluations);
                 if(i == fastest)

@@ -99,7 +99,9 @@ struct GapBounds
 /// work bound certify it, searchPrices looks for prices whose bound, verified
 /// on the least table that (T) allows, reaches the cost of the point before
 /// the gap (or shows that no plan is faster than the fastest point). It reads
-/// the central flights only through (T), and it never adds a point.
+/// the central flights only through (T), and it never adds a point. Like the
+/// refinement, it does not start a search once SolveOptions::refineSeconds
+/// has run out.
 struct BracketResult
 {
     Front upper;
@@ -134,6 +136,7 @@ struct BracketResult
         bool fastestTried = false;    ///< the fastest point needed a bound and was searched
         bool fastestCertified = false;
         bool fastestSkipped = false;
+        int outOfTime = 0;            ///< targets not searched: --refine-seconds had run out
         std::uint64_t iterations = 0; ///< supergradient iterations, over all searches
         std::uint64_t evaluations = 0; ///< verified evaluations, over all searches
         double seconds = 0;

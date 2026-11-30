@@ -420,7 +420,8 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         const auto& ps = result.price;
         std::cerr << "price bound: searched " << yesNo(ps.searched) << ", gaps tried " << ps.gapsTried << ", certified " << ps.gapsCertified
                   << ", beyond the size caps " << ps.gapsSkipped << ", fastest tried " << yesNo(ps.fastestTried) << ", certified "
-                  << yesNo(ps.fastestCertified) << ", beyond the size caps " << yesNo(ps.fastestSkipped) << ", iterations " << ps.iterations
+                  << yesNo(ps.fastestCertified) << ", beyond the size caps " << yesNo(ps.fastestSkipped) << ", out of time " << ps.outOfTime
+                  << ", iterations " << ps.iterations
                   << ", evaluations " << ps.evaluations << ", seconds " << ps.seconds << "\n";
     }
     return 0;
