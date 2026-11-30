@@ -49,6 +49,7 @@ Both tools read and write the JSON schema of Google Benchmark, so `tools/compare
 | `tools/check_regression.py` | Regression gate between two result files. |
 | `tools/score_front.py` | Scores a planner's runs (`cost makespan` lines or IPC plans) against the exact front of a `zeno pddl` problem: points found, hypervolume ratio, additive epsilon, IGD+, impossible points. Tests: `tests/score`. See the website's *Evaluate a planner* page. |
 | `tools/describe_front.py` | Describes an instance and its exact front with the descriptors defined in [Front and instance descriptors](#front-and-instance-descriptors), as JSON, in exact arithmetic. Tests: `tests/describe`. |
+| `tools/pool.py` | Draws a seeded pool of instances in five regimes from a written spec, checking each against its regime with zeno's own tests, then runs zeno on each and describes it (`describe_front.py`). See [Instance pools](#instance-pools); example spec `pool-example.json`. Tests: `tests/pool`. |
 | `tools/ablation.py` | Times each algorithmic optimisation (`zeno --switches`, `include/zeno/switches.hpp`) alone against all of them off, over suites, with repetitions (median, minimum, maximum wall time, CPU time, peak RSS, the `--stats` counters). Checks every variant: the same front as the reference (symmetric), or brackets that never contradict each other (non-symmetric, when not both exact), and a certificate that `zeno check` accepts. Writes JSON with a manifest and a Markdown summary with speed-ups. |
 | `tools/time_checker.py` | Times a certificate checker (`zeno check`, or the Lean `zeno-check`) over `*.cert` files: time, peak RSS, size, verdict. |
 | `baselines/<solver>/<machine>/*.json` | Committed reference results. |
@@ -168,6 +169,61 @@ Over the n central cities, with durations d to C_I and d̄ to C_G and landing co
 | `crossed_pairs` | The pairs {x, y} of cities with d_x < d_y and d̄_y < d̄_x (Definition 1.8 of `doc/theory/exact-front.md`); 0 when symmetric. zeno's `flights:` line reports the same count. |
 | `dominated_cities` | The cities x for which another city y is no slower to either hub and no dearer (d_y ≤ d_x, d̄_y ≤ d̄_x, c_y ≤ c_x) and either differs from x or is identical to x with a smaller index. Counted, not dropped. The count is n minus zeno's `cities` statistic, since zeno's dominance reduction keeps the other cities. |
 | `duplicate_cities` | Among those, the cities identical (same d, d̄ and c) to a city of smaller index. |
+
+## Instance pools
+
+`tools/pool.py` draws instances from a written distribution, with seeds, in five regimes, and describes them. Python 3.11 or later, standard library only; the module docstring is the reference.
+
+```sh
+bench/tools/pool.py draw --spec bench/pool-example.json --out pool --zeno build/release/zeno
+bench/tools/pool.py describe pool --zeno build/release/zeno --refine-seconds 5 [--check lean/.lake/build/bin/zeno-check]
+```
+
+**Regimes.** Each is a set of conditions on the durations and the central flights (Definitions 1.4 and 1.8 of `doc/theory/exact-front.md`). A drawn instance that fails one is drawn again.
+
+| Regime | Conditions | Established by |
+|---|---|---|
+| `sym-a1` | Symmetric; no central block, so zeno's default table satisfies (A1): central flights are useless. | Python: (A1) on the default table. |
+| `sym-metric` | Symmetric; a central table within the triangle inequality (AΔ) that violates (A1). The table is built from integer points in the plane: rounded distances, closed under shortest paths. | Python: (AΔ) holds and (A1) fails. At `describe`, also zeno's report. |
+| `ns-a1ns` | Non-symmetric; no central block, so the default table satisfies (A1-NS). Crossed pairs are allowed. | Python, and zeno's `flights:` line: `A1-NS yes`, route `A1-NS`. |
+| `ns-aligned` | Non-symmetric and aligned; central flights within (AΔ), hence (T), that violate (A1-NS). Only Theorem 5.12 (route `T+AL`) applies. The construction is E12's `draw()`. | Python, and zeno's `flights:` line: `A1-NS no, T yes, aligned yes`, route `T+AL`. |
+| `ns-crossed` | Non-symmetric, with at least one crossed pair; central flights within (AΔ) that violate (A1-NS). No theorem applies: these are the open instances, published as brackets. | Python, and zeno's `flights:` line: `A1-NS no, T yes, aligned no`, the same number of crossed pairs, route `none`. |
+
+**Spec.** A JSON object `{"regimes": {NAME: {...}}}`. Each regime has these keys:
+
+- `seed`, a base seed, and `draws`, the number of instances;
+- `n`, `t`, `p`, inclusive ranges `[lo, hi]`, with p ≤ t enforced;
+- `durations` `[lo, hi]` for every regime but `sym-metric`, which has `side` instead, the square the points are drawn in;
+- `costs` `[lo, hi]`;
+- `associations`, a list of `anti`, `independent` and `correlated`, used in turn;
+- `tight` (`ns-aligned`, `ns-crossed`): the probability that every central flight starts at its least value. The default is 0.5, as in E12.
+
+**Costs.** n uniform integers are drawn in `costs`, then assigned according to the association:
+
+- `independent`: as drawn;
+- `correlated`: sorted increasingly and given to the cities by increasing d + d̄, so the dearer cities are the slower ones;
+- `anti`: sorted decreasingly, so the dearer cities are the faster ones. This is the only association that zeno's built-in generator produces.
+
+The realised association is a descriptor (Kendall's τ_b).
+
+**Seeds.** Draw i of regime R uses `random.Random(S)`, with S taken from the first 8 bytes of sha256(`R/seed/i`). So every instance depends only on its regime's spec and on (R, i), and drawing a spec twice gives identical files. zeno only accepts or rejects an instance. A rejection after the Python test accepted it is reported, because one of the two tests is then wrong.
+
+**Output of `draw`.**
+
+- One data file per instance (`REGIME/REGIME-iiii.dat`).
+- `index.tsv`, with the columns `id`, `regime`, `index`, `seed`, `n`, `t`, `p`, `parameters` (compact JSON), `check` (the tests that established the regime), `path` and `sha256`.
+- `pool.json`, with the spec and the hashes of the spec and of the zeno binary that checked the instances.
+
+**`describe`.** For each instance, `describe` first checks its hash. It then:
+
+- runs `zeno --stats`, timed: wall time, CPU time and peak RSS;
+- records the front, the verdict (`exact`, `bracket` or `unproved`), the assumptions, the statistics parsed from stderr, and whether the report confirms the regime;
+- for an exact front, writes the certificate, checks it with `zeno check`, and with `--check` also with the Lean `zeno-check`;
+- runs `describe_front.py`.
+
+It writes `describe/ID.json` and `descriptors.tsv` with one row per instance. The statistics come from zeno's text report. The parser is marked `STATS-JSON` and should switch to a machine-readable `--stats-json` once zeno has one.
+
+**Hard to draw.** In `ns-crossed`, every pair of cities needs room for a central flight between the hub triangles and the shorter hub detour, so most attempts are rejected as n grows. With durations in [1, 9], about 5 attempts are needed at n = 10, 300 to 800 at n = 30, and several thousand at n = 40. With durations in [1, 50], n = 30 sometimes needs more than 20,000 attempts, and n = 40 did not succeed in 20,000. `index.tsv` records the attempts, and a draw gives up after 100,000. `ns-aligned` needs a few attempts at most up to n = 40.
 
 ## Profiling
 
