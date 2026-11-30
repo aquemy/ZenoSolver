@@ -16,6 +16,12 @@ target_link_libraries(ut-aligned PRIVATE zeno::core zeno_build_settings)
 add_test(NAME ut-aligned COMMAND ut-aligned)
 set_tests_properties(ut-aligned PROPERTIES TIMEOUT 600)
 
+# The work bound (Proposition 3.7): W from the shortest route.
+add_executable(ut-work ut-work.cpp)
+target_link_libraries(ut-work PRIVATE zeno::core zeno_build_settings)
+add_test(NAME ut-work COMMAND ut-work)
+set_tests_properties(ut-work PROPERTIES TIMEOUT 600)
+
 # The PDDL writer against the domain file.
 add_executable(ut-pddl ut-pddl.cpp)
 target_link_libraries(ut-pddl PRIVATE zeno::core zeno_build_settings)
