@@ -24,12 +24,15 @@ Corollary 5.13, at the end of §5, prove the aligned conjecture, which revision 
 question: Theorem 5.3 and its corollaries hold for an aligned instance under the hub triangles (T), in
 particular under (AΔ). Theorem 8.8, at the end of §8, states what the v2 checker accepts for aligned
 instances: a certificate may list the assumption `T+AL` in place of `A1-NS`, and Theorem 8.7 is now
-stated for the certificates that do not list it. Proposition 3.7, at the end of §3, is the work bound: a
-lower bound on the makespan of every plan from a potential on the flights, for every central table, and,
-under the hub triangles through either hub, the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$.
-Theorem 8.9, at the end of §8, states what the v2 checker accepts with it: the kind `fastest work`
-under the new assumption `T`, the hub triangles (T) without alignment; Theorems 8.7 and 8.8 now say what
-they ask of a table when a certificate lists `T`. No result is renumbered.
+stated for the certificates that do not list it. Propositions 3.7 and 3.8, at the end of §3, are two
+bounds for every central table. Proposition 3.7 is the work bound: a lower bound on the makespan of
+every plan from a potential on the flights, and, under the hub triangles through either hub, the bound
+$\lceil s \min_i (d_i + \bar d_i)/p\rceil$. Theorem 8.9, at the end of §8, states what the v2 checker
+accepts with it: the kind `fastest work` under the new assumption `T`, the hub triangles (T) without
+alignment; Theorems 8.7 and 8.8 now say what they ask of a table when a certificate lists `T`.
+Proposition 3.8 is the price bound: a lower bound on the cost of every plan of makespan at most $M$ from
+prices on the flights, by inequalities that a checker verifies one flight at a time. No result is
+renumbered.
 
 ## 0. Status
 
@@ -43,6 +46,7 @@ they ask of a table when a certificate lists `T`. No result is renumbered.
 | H3 for aligned instances | Theorem 8.8 | (T) when `T+AL` is listed (v2); the checker tests alignment | `Cert2.check_sound_aligned`, `Cert2.aligned_of_check` |
 | H3 with the work bound | Theorem 8.9 | (T) when `T` is listed (v2); with neither `A1-NS` nor `T+AL`, (H) for the durations to $C_I$ or to $C_G$ | `Cert2.check_sound_work`, `Cert2.work_of_check` |
 | Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
+| Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -54,8 +58,8 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 * §1 Model: instances, plans, the rounding of rational and real times, the assumptions on central
   flights, fronts, aligned instances.
 * §2 Admissible partitions: parity matrices, and their integer, disjoint and link-forest forms.
-* §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$, two lower bounds and
-  the work bound.
+* §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$, two lower bounds, the
+  work bound and the price bound.
 * §4 Symmetric front: achievability, the converse under (S) and (H), the front (H1); an optimal plan
   with extra landings, why (H) is needed, and why the papers' greedies are not exact; one partition for
   a family of objectives.
@@ -537,6 +541,99 @@ needs neither, and applies to the instance of Example 5.10, whose two cities are
 knows the central table, so it takes $\Phi$ the length of the shortest route from $C_I$ to $C_G$ and
 $\varphi_i$ that of the shortest route from $C_I$ to $i$, capped at $\Phi$, a potential for every table;
 a certificate does not hold the table, so its kind `work` uses (b) (Theorem 8.9).
+
+**Proposition 3.8 (price bound).** Fix a level $M$, *prices* $\mu(a, b) \in \mathbb N$ on the flights
+and a denominator $q \in \mathbb N$. The *weight* of a flight $a \to b$ is $w(a, b) = q\,c(b) - \mu(a,
+b) \in \mathbb Z$, where $c(b)$ is the landing cost at $b$, $0$ at a hub. A *walk bound* up to $M$ for
+the weights $w$ is a family $V(\tau, x) \in \mathbb Z \cup \{+\infty\}$, over the times $\tau$ and the
+locations $x$, such that
+$$V(0, C_I) \le 0,\qquad V(\tau + 1, x) \le V(\tau, x)\ \text{ if } \tau < M,\qquad V(\tau + \delta, b)
+\le V(\tau, a) + w(a, b)$$
+for every flight $a \to b$, of duration $\delta$, and every $\tau$ with $\tau + \delta \le M$. A *route
+bound* for the prices is a family $\rho(x) \in \mathbb Z$ such that $\rho(C_I) \le 0$ and $\rho(b) \le
+\rho(a) + \mu(a, b)$ for every flight $a \to b$. Nothing is assumed on central flights, and flights may
+last 0.
+
+(a) Let $V$ be a walk bound up to $M$ for the weights $w$, $\rho$ a route bound for $\mu$, and $v$ an
+integer with $v \le V(M, C_G)$. Every feasible plan with cost $C$ and makespan at most $M$ satisfies
+$$p\,v + t\,\rho(C_G) \le q\,C,$$
+and so, if $q \ge 1$, $C \ge \lceil (p\,v + t\,\rho(C_G))/q\rceil$.
+
+(b) If every flight of a network $N$ is a flight of a network $N'$ that lasts at most as long, every
+walk bound of $N'$ is a walk bound of $N$; in particular if $N'$ has the hub durations of $N$ and a
+central table $d'_c \le d_c$. Every network on the same cities has the same flights, hence the same
+route bounds. (T) holds iff $d_c(i, j) \ge \max(|d_i - d_j|, |\bar d_i - \bar d_j|)$ for all central $i,
+j$, and this least table satisfies (T). So a walk bound and a route bound of the network with the
+least table give the bound of (a) for every central table under (T).
+
+(c) Let $V$ be a walk bound up to $M$ for the weights $-\mu$ (no landing cost) and $\rho$ a route bound
+for $\mu$. If $p\,v + t\,\rho(C_G) > 0$ for an integer $v \le V(M, C_G)$, every feasible plan has
+makespan above $M$. If $p \ge 1$ and a walk bound up to $M$, for any weights, has $V(M, C_G) = +\infty$,
+every feasible plan has makespan above $M$.
+
+(d) On the instance of Example 5.10, for every central table under (T), every feasible plan of
+makespan at most 9 costs at least 15. If moreover the flight $2 \to 1$ lasts 2, $(15, 8)$ is a point of
+the front.
+
+*Lean:* `priceWeight`, `legWeight`, `legPrice`, `landCost_eq_locCost`, `sum_legWeight_priceWeight`,
+`Network.IsWalkBound`, `Network.IsWalkBound.wait_le`, `Network.IsWalkBound.route_le`,
+`Network.IsWalkBound.le_planeSum`, `Network.IsRouteBound`, `Network.IsRouteBound.route_le`,
+`Feasible.route_bound_le`, `Feasible.price_bound`, `int_ceil_div_le_of_le_mul`,
+`Feasible.price_bound_ceil`, `Network.IsWalkBound.mono`, `Network.IsWalkBound.of_dc_le`,
+`Network.duration_isSome`, `Network.IsRouteBound.of_network`, `Network.triLower`,
+`Network.aTriHub2_iff_triLower_le`, `Network.triLower_aTriHub2`, `Feasible.price_bound_hub2`,
+`Feasible.walkBound_ne_top`, `Feasible.lt_makespan_of_top`, `Feasible.lt_makespan_of_price`
+(PriceBound.lean); `locCost` (Graph.lean); `Shuttle.prices9`, `Shuttle.walkBound9`,
+`Shuttle.routeBound9`, `Shuttle.walkBound9_isWalkBound`, `Shuttle.routeBound9_isRouteBound`,
+`Shuttle.cost_ge_of_makespan_le`, `Shuttle.front_point` (Counterexamples.lean).
+
+*Proof.* (a) By induction on $\sigma$, $V(\sigma, x) \le V(\tau, x)$ whenever $\tau \le \sigma \le M$.
+Along a route of flights from $x$ at time $\tau$ that ends by $M$, $V$ at its end time and end location
+is at most $V(\tau, x)$ plus the weights of its legs, by induction on the legs: a leg from $a$ to $b$
+leaves at $\tau' \ge \tau$ and arrives at $\tau' + \delta \le M$, so $V(\tau' + \delta, b) \le V(\tau', a)
++ w(a, b) \le V(\tau, x) + w(a, b)$ when $a = x$. The legs of plane $k$ form a route from $C_I$ at time
+0 that ends in $C_G$ at its end time $F_k \le M$, so $v \le V(M, C_G) \le V(F_k, C_G) \le V(0, C_I) +
+\sum w \le \sum w$, the sum over its legs, and $\sum w$ is $q$ times its landing cost minus the prices of
+its legs. Summing over the planes, $p\,v \le q\,C - \Pi$, where $\Pi$ is the sum of the prices of all
+the legs of the plan. In the same way, along a route $\rho$ at its end is at most $\rho$ at its start
+plus the prices of its legs. The legs that carry a passenger form, in some order, a route from $C_I$
+that ends in $C_G$, so their prices sum to at least $\rho(C_G) - \rho(C_I) \ge \rho(C_G)$. A leg carries
+at most one passenger and the prices are natural numbers, so $\Pi \ge t\,\rho(C_G)$. Hence $p\,v +
+t\,\rho(C_G) \le q\,C$. If $q \ge 1$, the integer $C$ is at least $\lceil (p\,v + t\,\rho(C_G))/q\rceil$.
+
+(b) The first two conditions on a walk bound do not involve the flights. For a flight $a \to b$ of $N$
+of duration $\delta$, let $\delta' \le \delta$ be its duration in $N'$; if $\tau + \delta \le M$, then
+$V(\tau + \delta, b) \le V(\tau + \delta', b) \le V(\tau, a) + w(a, b)$, by waiting and by the condition in
+$N'$. With the same hub durations, the hub flights last as long in both networks and the central ones
+at most as long. A route bound involves only which ordered pairs of locations are flights: all but the
+pairs of hubs, in every network. (T) is the four inequalities $d_c(i, j) \ge d_j - d_i$, $d_i - d_j$,
+$\bar d_j - \bar d_i$ and $\bar d_i - \bar d_j$ (Definition 1.8), that is $d_c(i, j) \ge \max(|d_i - d_j|,
+|\bar d_i - \bar d_j|)$. The network with the least table has the hub durations of the instance, so it
+satisfies (T), and (a) applies to the instance with its walk and route bounds.
+
+(c) The weights $-\mu$ are those of (a) with $q = 0$, so (a) gives $p\,v + t\,\rho(C_G) \le 0$ for every
+feasible plan of makespan at most $M$. For the last claim, the legs of the first plane give $V(M, C_G)
+\le \sum w < +\infty$, as in (a).
+
+(d) The prices are 6 on $C_I \to 1$, 12 on $C_I \to 2$, 7 on $1 \to 2$, 7 on $1 \to C_G$, 1 on $2 \to C_G$,
+and 0 on the other flights, with $q = 1$. The least table that (T) allows is $d'_c(1, 2) = d'_c(2, 1) =
+2$ and $d'_c(i, i) = 0$; on it the kernel checks every inequality of a walk bound up to 9 with $V(9, C_G)
+= -12$, and of the route bound $\rho = 0, 6, 12, 13$ at $C_I$, 1, 2 and $C_G$. By (a) and (b), every
+feasible plan of makespan at most 9 costs at least $2 \cdot (-12) + 3 \cdot 13 = 15$. The plan of Example
+5.10 has cost 15 and makespan 8 when the flight $2 \to 1$ lasts 2. A feasible plan of cost at most 15 and
+makespan at most 8 has makespan at least $W = 8$ by Proposition 3.7(b), since (T) implies (H), so its
+makespan is 8 and its cost at least 15. $\square$
+
+The inequalities are verified, not computed: $V$ and $\rho$ may come from any method, for instance a
+dynamic program over the times with Bellman–Ford rounds inside a time for the flights of duration 0,
+and shortest routes for the prices. The bound of (a) is a Lagrangian bound: each plane pays the
+landing costs of its walk minus the prices of its flights, and each passenger the prices of a route.
+The walk bound keeps the times of the planes, the route bound drops those of the passengers, so it
+does not see a passenger that waits for its plane. Lemma 3.5 keeps one landing per segment of a plane
+and does not use the central table; at level 9 on the instance of Example 5.10, it gives $L_e(4) = 4$:
+at least $s\,c_{\min} = 4$, and two landings in city 2 per plane have $2e(Y_k) = 4 \le 9$ and cost 2.
+The prices of (d) are the duals of a linear relaxation; `doc/theory/checks/price_bound.py` computes
+such prices and checks the bound against the least cost of a plan.
 
 ## 4. Symmetric front
 
@@ -2078,6 +2175,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 8.8 (v2 checker, aligned certificates), added to revision 3 |
 | — | Proposition 3.7 (work bound), added to revision 3 |
 | — | Theorem 8.9 (v2 checker, the work bound), added to revision 3 |
+| — | Proposition 3.8 (price bound), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

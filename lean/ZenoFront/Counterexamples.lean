@@ -12,6 +12,7 @@ public import ZenoFront.CheckerV2
 public import ZenoFront.DominationAll
 public import ZenoFront.RoleBound
 public import ZenoFront.WorkBound
+public import ZenoFront.PriceBound
 public import Mathlib.Order.WellFoundedSet
 public import Mathlib.Order.WellQuasiOrder
 
@@ -114,7 +115,9 @@ its front has a point of makespan at most 8 (`Shuttle.front_le`). Every configur
 augmented instance has a plane that flies at least 10, in both readings (`Shuttle.load_ge`). So the
 construction's front is not the instance's front (`Shuttle.shuttle_misses`). The work bound of
 Proposition 3.7 is 8 on this instance (`Shuttle.makespan_ge`), so 8 is its fastest makespan
-(`Shuttle.fastest_makespan`).
+(`Shuttle.fastest_makespan`). The price bound of Proposition 3.8 is 15 at level 9, for every central
+table under (T) (`Shuttle.cost_ge_of_makespan_le`), where Lemma 3.5 gives 4; so `(15, 8)` is a point
+of the front (`Shuttle.front_point`).
 
 ## Proposition I holds only in the front sense
 
@@ -136,6 +139,9 @@ with 9 central landings, more than `2t − p = 7`, attains it (`PropI.plan9_pare
 * `ZenoFront.Shuttle.shuttle_misses`: Example 5.10.
 * `ZenoFront.Shuttle.fastest_makespan`: the fastest makespan of the instance of Example 5.10 is 8,
   by the work bound (Proposition 3.7).
+* `ZenoFront.Shuttle.cost_ge_of_makespan_le`, `ZenoFront.Shuttle.front_point`: on that instance,
+  every plan of makespan at most 9 costs at least 15, by the price bound (Proposition 3.8), and
+  `(15, 8)` is a point of the front.
 -/
 
 @[expose] public section
@@ -1390,6 +1396,92 @@ by the work bound no feasible plan is faster. -/
 theorem fastest_makespan : (∃ P : Plan 2 3 2, Feasible net P ∧ planMakespan P = 8) ∧
     ∀ P : Plan 2 3 2, Feasible net P → 8 ≤ planMakespan P :=
   ⟨⟨plan, plan_feasible dc rfl, plan_makespan⟩, fun _ hP => makespan_ge (.inl net_ATri.hub) hP⟩
+
+/-! #### The price bound on the instance
+
+The prices are the duals of the LP relaxation at level 9 (`doc/theory/checks/price_bound.py`), the
+walk bound and the route bound their dynamic programs; the kernel checks every inequality. -/
+
+/-- The index of a location of the instance: `C_I`, city 1, city 2, `C_G`. -/
+def locIx : Loc 2 → Fin 4
+  | .ci => 0
+  | .city i => ⟨i.val + 1, by omega⟩
+  | .cg => 3
+
+/-- Prices on the flights: `C_I → 1` 6, `C_I → 2` 12, `1 → 2` 7, `1 → C_G` 7, `2 → C_G` 1. -/
+def prices9 : Loc 2 → Loc 2 → ℕ := fun a b =>
+  (![![0, 6, 12, 0], ![0, 0, 7, 7], ![0, 0, 0, 1], ![0, 0, 0, 0]] : Fin 4 → Fin 4 → ℕ)
+    (locIx a) (locIx b)
+
+/-- A walk bound up to `9` for the weights `c(b) − μ a b`, one row per time (`⊤`: not reached). -/
+def walkBound9 : ℕ → Loc 2 → WithTop ℤ := fun τ x =>
+  (![![0, ⊤, ⊤, ⊤], ![0, 0, ⊤, ⊤], ![0, 0, ⊤, ⊤], ![0, 0, -11, ⊤], ![0, 0, -11, -12],
+      ![0, -5, -11, -12], ![-11, -5, -11, -12], ![-11, -11, -11, -12], ![-11, -11, -11, -12],
+      ![-11, -11, -22, -12]] : Fin 10 → Fin 4 → WithTop ℤ) ⟨min τ 9, by omega⟩ (locIx x)
+
+/-- A route bound for the prices: `0`, `6`, `12`, `13`. -/
+def routeBound9 : Loc 2 → ℤ := fun x => (![0, 6, 12, 13] : Fin 4 → ℤ) (locIx x)
+
+/-- `walkBound9` is a walk bound up to `9` for the weights `c(b) − μ a b`, on the least table that
+(T) allows (`Network.triLower`, here `2` between the two cities), whatever the central table. -/
+theorem walkBound9_isWalkBound (dc' : Fin 2 → Fin 2 → ℕ) :
+    (⟨d, db, dc'⟩ : Network 2).triLower.IsWalkBound 9 (priceWeight c 1 prices9) walkBound9 where
+  start := by decide +kernel
+  wait := by
+    have key : ∀ τ ∈ List.range 9, ∀ x ∈ allLocs 2, walkBound9 (τ + 1) x ≤ walkBound9 τ x := by
+      decide +kernel
+    intro τ x hτ
+    exact key τ (List.mem_range.mpr hτ) x (mem_allLocs x)
+  fly := by
+    have key : ∀ a ∈ allLocs 2, ∀ b ∈ allLocs 2,
+        ∀ δ ∈ ((⟨d, db, dc⟩ : Network 2).triLower.duration a b).toList, ∀ τ ∈ List.range 10,
+          τ + δ ≤ 9 →
+            walkBound9 (τ + δ) b ≤ walkBound9 τ a + (priceWeight c 1 prices9 a b : WithTop ℤ) := by
+      decide +kernel
+    intro a b δ τ hd hτ
+    have hd' : (⟨d, db, dc⟩ : Network 2).triLower.duration a b = some δ := hd
+    exact key a (mem_allLocs a) b (mem_allLocs b) δ (by simp [hd']) τ
+      (List.mem_range.mpr (by omega)) hτ
+
+/-- `routeBound9` is a route bound for the prices, in every network on two cities. -/
+theorem routeBound9_isRouteBound (N : Network 2) : N.IsRouteBound prices9 routeBound9 where
+  start := by decide +kernel
+  fly := by
+    have key : ∀ a ∈ allLocs 2, ∀ b ∈ allLocs 2, (Network.duration ⟨d, db, dc⟩ a b).isSome →
+        routeBound9 b ≤ routeBound9 a + prices9 a b := by
+      decide +kernel
+    intro a b δ hd
+    refine key a (mem_allLocs a) b (mem_allLocs b) ?_
+    rw [Network.duration_isSome _ N, hd]
+    rfl
+
+/-- **The price bound on Example 5.10** (Proposition 3.8): for every central table under (T),
+every feasible plan of makespan at most 9 costs at least `15 = 2 · (−12) + 3 · 13`. Lemma 3.5 gives
+`4` at this level. -/
+theorem cost_ge_of_makespan_le {dc' : Fin 2 → Fin 2 → ℕ}
+    (hT : (⟨d, db, dc'⟩ : Network 2).ATriHub2) {P : Plan 2 3 2} (hP : Feasible ⟨d, db, dc'⟩ P)
+    (hM : planMakespan P ≤ 9) :
+    15 ≤ planCost c P := by
+  have h := hP.price_bound_hub2 hT (walkBound9_isWalkBound dc') (routeBound9_isRouteBound _)
+    (v := -12) (by decide +kernel) hM
+  have e : routeBound9 .cg = 13 := by decide +kernel
+  rw [e] at h
+  push_cast at h
+  omega
+
+/-- **`(15, 8)` is a point of the front of Example 5.10**, for every central table under (T) in
+which the flight from city 2 to city 1 lasts 2: the plan of the example attains it, no plan is
+faster than 8 (Proposition 3.7) and none of makespan at most 9 is cheaper than 15. -/
+theorem front_point {dc' : Fin 2 → Fin 2 → ℕ} (hT : (⟨d, db, dc'⟩ : Network 2).ATriHub2)
+    (h : dc' 1 0 = 2) : Minimal (· ∈ achievable ⟨d, db, dc'⟩ c 3 2) ((15, 8) : ℕ × ℕ) := by
+  refine ⟨⟨plan, plan_feasible dc' h, by rw [plan_cost, plan_makespan]⟩, ?_⟩
+  rintro ⟨C, M'⟩ ⟨P, hP, hPx⟩ hle
+  simp only [Prod.mk.injEq] at hPx
+  obtain ⟨rfl, rfl⟩ := hPx
+  have h₁ := makespan_ge (.inl hT.hub) hP
+  have h₂ := cost_ge_of_makespan_le hT hP (by simp only [Prod.mk_le_mk] at hle; omega)
+  simp only [Prod.mk_le_mk] at hle ⊢
+  omega
 
 end Shuttle
 
