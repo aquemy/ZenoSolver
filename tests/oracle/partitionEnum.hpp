@@ -37,12 +37,15 @@ struct Instance
 };
 
 /// Smallest makespan (2 * max group duration) of an admissible partition of
-/// the multiset x (x[i] landings in city i) into p non-empty groups.
+/// the multiset x (x[i] landings in city i) into p non-empty groups; of any
+/// partition into p non-empty groups when `admissibleOnly` is false (the
+/// relaxation of lemma R).
 class PartitionSearch
 {
 public:
-    PartitionSearch(const Instance& in, const std::vector<int>& x)
+    PartitionSearch(const Instance& in, const std::vector<int>& x, bool admissibleOnly = true)
         : in_(in)
+        , admissibleOnly_(admissibleOnly)
         , count_(static_cast<std::size_t>(in.p), std::vector<int>(static_cast<std::size_t>(in.n()), 0))
         , load_(static_cast<std::size_t>(in.p), 0)
         , size_(static_cast<std::size_t>(in.p), 0)
@@ -95,7 +98,7 @@ private:
             return;
         if(j == jobs_.size())
         {
-            if(used == in_.p && admissible())
+            if(used == in_.p && (!admissibleOnly_ || admissible()))
                 best_ = std::min(best_, 2 * *std::max_element(load_.begin(), load_.end()));
             return;
         }
@@ -124,6 +127,7 @@ private:
     }
 
     const Instance& in_;
+    bool admissibleOnly_;
     std::vector<int> jobs_, assigned_;
     std::vector<std::vector<int>> count_;
     std::vector<Int> load_;
@@ -131,8 +135,9 @@ private:
     Int best_ = kInf, bound_ = 0;
 };
 
-/// (cost(X), M(X)) for every landing multiset X of size s.
-inline std::vector<std::pair<Int, Int>> allMultisets(const Instance& in)
+/// (cost(X), M(X)) for every landing multiset X of size s (M over every
+/// partition, admissible or not, when `admissibleOnly` is false).
+inline std::vector<std::pair<Int, Int>> allMultisets(const Instance& in, bool admissibleOnly = true)
 {
     std::vector<std::pair<Int, Int>> out;
     std::vector<int> x(static_cast<std::size_t>(in.n()), 0);
@@ -143,7 +148,7 @@ inline std::vector<std::pair<Int, Int>> allMultisets(const Instance& in)
             Int cost = 0;
             for(int k = 0; k < in.n(); ++k)
                 cost += x[static_cast<std::size_t>(k)] * in.c[static_cast<std::size_t>(k)];
-            PartitionSearch search(in, x);
+            PartitionSearch search(in, x, admissibleOnly);
             const Int m = search.run();
             if(m < kInf)
                 out.emplace_back(cost, m);
@@ -177,11 +182,13 @@ inline std::vector<std::pair<Int, Int>> paretoFront(const Instance& in)
     return front;
 }
 
-/// E(T) = cheapest cost with M(X) <= 2T, for T = 0..maxLevel.
-inline std::vector<Int> levelValues(const Instance& in, Int maxLevel)
+/// E(T) = cheapest cost with M(X) <= 2T, for T = 0..maxLevel. With
+/// `admissibleOnly` false, the relaxation L(T) of lemma R instead: partitions
+/// need not be admissible.
+inline std::vector<Int> levelValues(const Instance& in, Int maxLevel, bool admissibleOnly = true)
 {
     std::vector<Int> e(static_cast<std::size_t>(maxLevel + 1), kInf);
-    for(auto [cost, makespan] : allMultisets(in))
+    for(auto [cost, makespan] : allMultisets(in, admissibleOnly))
         for(Int T = (makespan + 1) / 2; T <= maxLevel; ++T)
             e[static_cast<std::size_t>(T)] = std::min(e[static_cast<std::size_t>(T)], cost);
     return e;

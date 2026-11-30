@@ -171,6 +171,8 @@ for it, and `addCost(a, b)` is saturating addition.
   `checkFlights(instance).schedDominated()` (`zeno/flights.hpp`) tells whether those bounds hold
   for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, `openReason[i]` is `Incomplete` (a limit was reached) or
   `Unscheduled` (a cheaper balanced configuration exists, but no schedule found fits the gap).
+  `gapBounds[i]` records every bound computed for the gap: `relaxed` and `roles` always, the
+  Lagrangian bound, the balanced program and the search when they ran.
 
 `GapProof`
 : `Relaxed` (lemma R with role weight $\min(2d, 2\bar d)$: no assumption on central flights),
@@ -205,6 +207,14 @@ for it, and `addCost(a, b)` is saturating addition.
 `makeCertificate(instance, result)`
 : The version 1 certificate of a solved front (requires `SolveOptions::plans`). A gap gets
   `relaxed` when $L$ reaches the cost, `forest` otherwise.
+
+`symmetricGapStats(instance, front)`
+: Per gap of a symmetric front: its kind as above, $L$ at the level the certificate checks, the
+  levels of the gap and how many of them have $L$ below the front, recomputed from the instance.
+
+`writeStatsJson(out, instance, result)` (`zeno/stats_json.hpp`)
+: The statistics of `zeno --stats-json` for a `SolveResult` or a `BracketResult`
+  ([schema](https://github.com/aquemy/ZenoSolver/blob/master/doc/stats-json.md)).
 
 `makeBracketCertificate(instance, bracket)`
 : The version 2 certificate of an exact bracket (requires `exact()` and `SolveOptions::plans`);

@@ -55,17 +55,22 @@ void writePddlProblem(std::ostream& out, const Instance& in, const Front* front)
         out << "(= (citythreat city" << i << ") " << in.c[at(i - 1)] << ")\n" << indent;
     out << "(= (citythreat city" << goal << ") 0)\n" << indent;
 
+    // A flight exists exactly where it has a duration: `fly` requires (route ?from ?to), so a
+    // planner cannot use a pair whose timeTerre is undefined (C_I -> C_G, a city to itself).
+    const auto flight = [&](int from, int to, Time duration) {
+        out << "(= (timeTerre city" << from << " city" << to << ") " << duration << ")\n" << indent;
+        out << "(route city" << from << " city" << to << ")\n" << indent;
+    };
     for(int i = 1; i <= n; ++i)
     {
-        const Time di = in.d[at(i - 1)], dbari = in.dbar[at(i - 1)];
         out << "\n; city" << i << "\n" << indent;
-        out << "(= (timeTerre city0 city" << i << ") " << di << ")\n" << indent;
-        out << "(= (timeTerre city" << i << " city0) " << di << ")\n" << indent;
-        out << "(= (timeTerre city" << goal << " city" << i << ") " << dbari << ")\n" << indent;
-        out << "(= (timeTerre city" << i << " city" << goal << ") " << dbari << ")\n" << indent;
+        flight(0, i, in.d[at(i - 1)]);
+        flight(i, 0, in.d[at(i - 1)]);
+        flight(goal, i, in.dbar[at(i - 1)]);
+        flight(i, goal, in.dbar[at(i - 1)]);
         for(int j = 1; j <= n; ++j)
             if(i != j)
-                out << "(= (timeTerre city" << i << " city" << j << ") " << in.centralFlight(i - 1, j - 1) << ")\n" << indent;
+                flight(i, j, in.centralFlight(i - 1, j - 1));
     }
 
     out << "\n; plane init\n" << indent;

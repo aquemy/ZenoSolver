@@ -1,0 +1,32 @@
+{
+  "context": {
+    "date": "2026-11-30T11:38:47+01:00",
+    "host_name": "apple-m4-max",
+    "executable": "zeno-check",
+    "num_cpus": 16,
+    "mhz_per_cpu": 0,
+    "cpu_scaling_enabled": false,
+    "caches": [],
+    "library_build_type": "release",
+    "zs_runner": "bench/tools/time_checker.py"
+  },
+  "benchmarks": [
+    {
+      "name": "certificates/n5t10p3C2E1W3r100",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "certificates/n5t10p3C2E1W3r100",
+      "run_type": "iteration",
+      "repetitions": 3,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 3,
+      "real_time": 70817.83158303006,
+      "cpu_time": 70817.83158303006,
+      "time_unit": "ms",
+      "certificate_bytes": 54987,
+      "verdict": "accepted",
+      "peak_rss_mib": 63.65625
+    }
+  ]
+}

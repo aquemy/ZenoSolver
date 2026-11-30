@@ -48,8 +48,11 @@ Both tools read and write the JSON schema of Google Benchmark, so `tools/compare
 | `tools/run_suite.py` | Times an executable over suites: median wall and CPU time, peak RSS of the child, front size, status (`ok`, `timeout`, `error`). |
 | `tools/check_regression.py` | Regression gate between two result files. |
 | `tools/score_front.py` | Scores a planner's runs (`cost makespan` lines or IPC plans) against the exact front of a `zeno pddl` problem: points found, hypervolume ratio, additive epsilon, IGD+, impossible points. Tests: `tests/score`. See the website's *Evaluate a planner* page. |
+| `tools/describe_front.py` | Describes an instance and its exact front with the descriptors defined in [Front and instance descriptors](#front-and-instance-descriptors), as JSON, in exact arithmetic. Tests: `tests/describe`. |
+| `tools/pool.py` | Draws a seeded pool of instances in five regimes from a written spec, checking each against its regime with zeno's own tests, then runs zeno on each and describes it (`describe_front.py`). See [Instance pools](#instance-pools); example spec `pool-example.json`. Tests: `tests/pool`. |
 | `tools/ablation.py` | Times each algorithmic optimisation (`zeno --switches`, `include/zeno/switches.hpp`) alone against all of them off, over suites, with repetitions (median, minimum, maximum wall time, CPU time, peak RSS, the `--stats` counters). Checks every variant: the same front as the reference (symmetric), or brackets that never contradict each other (non-symmetric, when not both exact), and a certificate that `zeno check` accepts. Writes JSON with a manifest and a Markdown summary with speed-ups. |
 | `tools/time_checker.py` | Times a certificate checker (`zeno check`, or the Lean `zeno-check`) over `*.cert` files: time, peak RSS, size, verdict. |
+| `certificates/` | Certificates too slow for the Lean tests, timed by `tools/time_checker.py`; each name gives the `zeno` arguments that write it (`n5t10p3C2E1W3r100`: `-n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100 --certificate FILE`). |
 | `baselines/<solver>/<machine>/*.json` | Committed reference results. |
 | `ablation/<machine>/` | Ablation runs of the optimisation switches (`tools/ablation.py`), with their summaries; `ablation/README.md` reads them. |
 
@@ -61,7 +64,7 @@ Both tools read and write the JSON schema of Google Benchmark, so `tools/compare
 | `bm-plan` | dominance reduction, plan simulation per front point, solve with and without plans, certificates (make, write, read, check), PDDL writer, instance builder | plan checking is linear in legs, the PDDL writer quadratic in n |
 | `bm-ns` | non-symmetric bracket end to end, Lagrangian balance bound, exact balanced role program, role scheduling | sweeps over n and t − p (the number of links) |
 
-The Lean checker is timed with `tools/time_checker.py` over `lean/test/certificates` (`baselines/lean/apple-m4-max/zeno-check.json`; the C++ reference checker on the same files is in `baselines/zeno/apple-m4-max/zeno-check-cpp.json`). On those 51 certificates, including 26 of format v2, the compiled Lean checker takes 28 ms at the median and 2.7 s at most (`v2-search-zero-city`, an exhaustive `search` gap). `v2-balanced-e1w2` (19 `balanced` gaps) took 2.4 s before the balanced program was pruned at the gap's target and its states packed into one number (#115), and takes 96 ms now. The certificate of `zeno -n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100` (89 `balanced` gaps, not in the tests) is accepted in 69 s of CPU and 55 MiB since the program reads its last plane by lookup, against 189 s without the lookup (the two run side by side); with the pruning alone it ran for more than 60 minutes. `baselines/lean/apple-m4-max/zeno-check-v2.json` times it on 152 version 2 certificates of small random non-symmetric instances (3-line data files, `n ≤ 4`, `t ≤ 6`, written by `zeno -d FILE --certificate`): 23 ms at the median, 0.2 s at most apart from `e1w2`, all accepted but the Proposition 5.7 instance, which needs `search`.
+The Lean checker is timed with `tools/time_checker.py` over `lean/test/certificates` (`baselines/lean/apple-m4-max/zeno-check.json`; the C++ reference checker on the same files is in `baselines/zeno/apple-m4-max/zeno-check-cpp.json`). On those 51 certificates, including 26 of format v2, the compiled Lean checker takes 28 ms at the median and 2.7 s at most (`v2-search-zero-city`, an exhaustive `search` gap). `v2-balanced-e1w2` (19 `balanced` gaps) took 2.4 s before the balanced program was pruned at the gap's target and its states packed into one number (#115), and takes 96 ms now. The certificate of `zeno -n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100` (89 `balanced` gaps, too slow for the tests) is `certificates/n5t10p3C2E1W3r100.cert`: the Lean checker accepts it in 71 s (`baselines/lean/apple-m4-max/zeno-check-balanced.json`, median of 3), the C++ checker in 12 s (`baselines/zeno/apple-m4-max/zeno-check-cpp-balanced.json`). Before the balanced program read its last plane by lookup it took 189 s, and with the pruning at the target alone more than 60 minutes (#115). `baselines/lean/apple-m4-max/zeno-check-v2.json` times it on 152 version 2 certificates of small random non-symmetric instances (3-line data files, `n ≤ 4`, `t ≤ 6`, written by `zeno -d FILE --certificate`): 23 ms at the median, 0.2 s at most apart from `e1w2`, all accepted but the Proposition 5.7 instance, which needs `search`.
 
 `baselines/lean/apple-m4-max/zeno-check-suite.json` times it on the certificates the C++ solver writes for every suite instance (`zeno <args> --certificate FILE` over `instances/*.txt`; 66 certificates, up to 3.9 MB and 240,000 legs for `regimes/r5-n100t60p10`). Every certificate is accepted, at 33 ms at the median and 2.3 s at most (`r5`, 135 MiB peak RSS). Before the checker hoisted the gcd scaling, the one-plane table and the plan's leg list out of its inner loops, and before it restricted the forest bound's state space with Claim B′, the same certificates took 478 s in total: 295 s for `r5` and 48 s for `families/sqrt`. They now take 5.8 s in total.
 
@@ -104,6 +107,124 @@ The suite runner reports `peak_rss_mib` and `front_size` per instance.
 - **Nightly**: runs everything on the runner named by the repository variable `ZS_BENCH_RUNNER` (default `ubuntu-24.04`; set it to a self-hosted machine for stable numbers) and fails on a regression above `ZS_BENCH_THRESHOLD` (default 25%, with a 5 ms noise floor `ZS_BENCH_MIN_DELTA_MS`; use 10% on a dedicated runner). `ZS_BENCH_MACHINE` names the baseline directory to compare with; `baselines/zeno/ci-ubuntu-24.04` holds the baselines of GitHub's runner.
 
 To create or refresh the CI baselines, download the `benchmarks` artifact of a run on `master` and commit its files under `baselines/<solver>/<machine>/`.
+
+## Front and instance descriptors
+
+`tools/describe_front.py` writes, for an instance and its exact Pareto front, the descriptors below as one JSON object. Python 3.11 or later, standard library only.
+
+```sh
+# zeno builds the instance and computes the front
+bench/tools/describe_front.py --zeno build/release/zeno -n 3 -t 3 -p 2 -d site/problem/example.dat
+# a front already computed: `cost makespan` lines, or a `zeno pddl` problem file
+bench/tools/describe_front.py --front example.front -- -n 3 -t 3 -p 2 -d site/problem/example.dat
+```
+
+The instance is given by zeno's instance options. With `--zeno`, it is the data file that `zeno generate` writes from them, so generator options work too; without, only `-n -t -p -d` are read (zeno's defaults n = 3, t = 3, p = 2). Without `--front`, the tool runs `zeno --stats` and records in `source.verdict` whether zeno reports the front as `exact`, a `bracket` (non-symmetric, gaps not all certified) or `unproved` (symmetric, central flights satisfying neither (A1) nor (AΔ)); on a bracket the descriptors describe the achieved points, and a warning says so.
+
+**Arithmetic.** Everything that classifies or compares points is exact, in integers and rationals (`fractions.Fraction`). Exact rationals are JSON strings `"p/q"`; a key ending in `_float` is the float of the exact value beside it. Spearman's rho is a float and decides nothing.
+
+### The front (`front`)
+
+The input F is a set of k points (cost, makespan), pairwise incomparable: a point weakly dominated by another is an input error, and repeated lines count once. f₁, …, f_k are its points by increasing cost, hence decreasing makespan (`points`).
+
+| Key | Definition |
+|---|---|
+| `cardinality` | k. |
+| `ideal`, `nadir` | The componentwise minimum and maximum over F: ideal = (cost of f₁, makespan of f_k), nadir = (cost of f_k, makespan of f₁). |
+| `range` | nadir − ideal, per objective. |
+
+**Supported points** (`front.supported`, and `front.classes` per point). A point f ∈ F is *supported* iff some strictly positive weights w₁, w₂ > 0 make f a minimiser of w₁·cost + w₂·makespan over F; equivalently, f lies on the boundary of the lower-left convex hull conv(F) + ℝ²₊. Each point falls in exactly one class:
+
+| Class | Definition |
+|---|---|
+| `extreme` | Supported and a vertex of conv(F) + ℝ²₊: the unique minimiser of some strictly positive weighted sum. f₁ and f_k are extreme. |
+| `non_extreme` | Supported, not a vertex: it lies inside a hull edge and minimises only the weighted sum normal to that edge, as do the edge's two ends. |
+| `unsupported` | Not supported: strictly above the hull; no positive weighted sum finds it. |
+
+`supported` = `extreme` + `non_extreme`; `unsupported_share` = `unsupported` / k. The hull is Andrew's monotone chain over F by increasing cost, keeping strict turns only, with exact cross products; each of its edges has a negative slope, so its normal is strictly positive. The tests compare the classes with two brute-force computations on random small fronts: a grid of rational weights large enough to contain every hull normal and a weight inside every vertex's cone, and the segments between the other points.
+
+### The shape (`shape`)
+
+Null when k = 1 or a range is 0. The points are normalised by the ideal and the nadir, x = (cost − ideal cost) / cost range, y = (makespan − ideal makespan) / makespan range, so f₁ = (0, 1), f_k = (1, 0) and x₁ < … < x_k.
+
+| Key | Definition |
+|---|---|
+| `hypervolume` | The area of the part of [0, 1]² that some normalised point weakly dominates (reference point (1, 1)): Σ_{i<k} (x_{i+1} − x_i)(1 − y_i). |
+| `convexity_index` | κ = A − ½, where A = Σ_{i<k} (x_{i+1} − x_i)(1 − (y_i + y_{i+1})/2) is the hypervolume (reference (1, 1)) of the polyline joining consecutive normalised points. Convention: the straight segment from (0, 1) to (1, 0) has A = ½, so collinear points give κ = 0; κ > 0 when the polyline bulges toward the ideal (0, 0) (a convex front), κ < 0 when it bulges toward the nadir (a concave front); −½ < κ < ½. It uses the polyline, not the point set: the staircase of the points (`hypervolume`) is lower than A by ½ Σ_{i<k} (x_{i+1} − x_i)(y_i − y_{i+1}), which would put collinear points below 0. |
+| `hull_convexity_index` | κ_H = A_H − ½, the same for the polyline through the extreme points only, the boundary of the lower-left hull. κ_H ≥ max(κ, 0), with κ_H = κ iff every point is supported; κ_H − κ is the area between the hull and the front's polyline, the size of the front's non-convex parts. |
+| `knee_strength` | max_i (1 − x_i − y_i): the largest distance of a normalised point to the chord x + y = 1 through f₁ and f_k, on the ideal's side, divided by the ideal's distance 1/√2 (the knee measure of Das, *Structural Optimization* 18, 1999). In [0, 1); 0 when no point lies on the ideal's side of the chord (a straight or concave front). `knee_point` is the point attaining it (the cheapest if several), null when the strength is 0. |
+| `largest_gap_squared`, `largest_gap_float`, `largest_gap_at` | The largest Euclidean distance between consecutive normalised points, √((x_{i+1} − x_i)² + (y_{i+1} − y_i)²): its exact square, its float, and its two points. |
+| `large_gaps` | The number of i < k whose distance exceeds τ = G·√2/(k − 1), where √2/(k − 1) is the distance between consecutive points of k points evenly spaced on the chord and G is `--gap-factor` (default 2, recorded in `gap_factor`; τ in `gap_threshold_float`). Compared exactly: squared distance > 2G²/(k − 1)². |
+
+### The instance (`instance`)
+
+Over the n central cities, with durations d to C_I and d̄ to C_G and landing costs c, as zeno builds them.
+
+| Key | Definition |
+|---|---|
+| `n`, `t`, `p`, `s` | As given; s = 2t − p, the least number of landings of a plan. |
+| `symmetric` | d = d̄ (zeno's test, `Instance::symmetric`). |
+| `central_table` | Whether the data file has a `central` block; without one, zeno's default table satisfies (A1) and (A1-NS). |
+| `kendall_tau_b`, `kendall` | Kendall's τ_b between c and d + d̄ over the n cities (Kendall, *Biometrika* 33, 1945): (n_c − n_d)/√((n₀ − n₁)(n₀ − n₂)), with n₀ = n(n − 1)/2 pairs, n_c concordant and n_d discordant pairs (tied in neither variable), n₁ the pairs tied in c, n₂ the pairs tied in d + d̄. Negative when the dearer cities are the faster ones, as in zeno's generator. Null when n < 2 or a variable is constant. τ_b is irrational in general: `kendall` holds the integers, so its sign and every comparison are exact through `kendall.numerator` = n_c − n_d and `kendall.denominator_squared` = (n₀ − n₁)(n₀ − n₂). |
+| `spearman_rho` | Spearman's ρ between c and d + d̄: Pearson's correlation of their ranks, with average ranks for ties. A float, for information. Null as above. |
+| `crossed_pairs` | The pairs {x, y} of cities with d_x < d_y and d̄_y < d̄_x (Definition 1.8 of `doc/theory/exact-front.md`); 0 when symmetric. zeno's `flights:` line reports the same count. |
+| `dominated_cities` | The cities x for which another city y is no slower to either hub and no dearer (d_y ≤ d_x, d̄_y ≤ d̄_x, c_y ≤ c_x) and either differs from x or is identical to x with a smaller index. Counted, not dropped. The count is n minus zeno's `cities` statistic, since zeno's dominance reduction keeps the other cities. |
+| `duplicate_cities` | Among those, the cities identical (same d, d̄ and c) to a city of smaller index. |
+
+## Instance pools
+
+`tools/pool.py` draws instances from a written distribution, with seeds, in five regimes, and describes them. Python 3.11 or later, standard library only; the module docstring is the reference.
+
+```sh
+bench/tools/pool.py draw --spec bench/pool-example.json --out pool --zeno build/release/zeno
+bench/tools/pool.py describe pool --zeno build/release/zeno --refine-seconds 5 [--check lean/.lake/build/bin/zeno-check]
+```
+
+**Regimes.** Each is a set of conditions on the durations and the central flights (Definitions 1.4 and 1.8 of `doc/theory/exact-front.md`). A drawn instance that fails one is drawn again.
+
+| Regime | Conditions | Established by |
+|---|---|---|
+| `sym-a1` | Symmetric; no central block, so zeno's default table satisfies (A1): central flights are useless. | Python: (A1) on the default table. |
+| `sym-metric` | Symmetric; a central table within the triangle inequality (AΔ) that violates (A1). The table is built from integer points in the plane: rounded distances, closed under shortest paths. | Python: (AΔ) holds and (A1) fails. At `describe`, also zeno's report. |
+| `ns-a1ns` | Non-symmetric; no central block, so the default table satisfies (A1-NS). Crossed pairs are allowed. | Python, and zeno's `flights:` line: `A1-NS yes`, route `A1-NS`. |
+| `ns-aligned` | Non-symmetric and aligned; central flights within (AΔ), hence (T), that violate (A1-NS). Only Theorem 5.12 (route `T+AL`) applies. The construction is E12's `draw()`. | Python, and zeno's `flights:` line: `A1-NS no, T yes, aligned yes`, route `T+AL`. |
+| `ns-crossed` | Non-symmetric, with at least one crossed pair; central flights within (AΔ) that violate (A1-NS). No theorem applies: these are the open instances, published as brackets. | Python, and zeno's `flights:` line: `A1-NS no, T yes, aligned no`, the same number of crossed pairs, route `none`. |
+
+**Spec.** A JSON object `{"regimes": {NAME: {...}}}`. Each regime has these keys:
+
+- `seed`, a base seed, and `draws`, the number of instances;
+- `n`, `t`, `p`, inclusive ranges `[lo, hi]`, with p ≤ t enforced;
+- `durations` `[lo, hi]` for every regime but `sym-metric`, which has `side` instead, the square the points are drawn in;
+- `costs` `[lo, hi]`;
+- `associations`, a list of `anti`, `independent` and `correlated`, used in turn;
+- `tight` (`ns-aligned`, `ns-crossed`): the probability that every central flight starts at its least value. The default is 0.5, as in E12.
+
+**Costs.** n uniform integers are drawn in `costs`, then assigned according to the association:
+
+- `independent`: as drawn;
+- `correlated`: sorted increasingly and given to the cities by increasing d + d̄, so the dearer cities are the slower ones;
+- `anti`: sorted decreasingly, so the dearer cities are the faster ones. This is the only association that zeno's built-in generator produces.
+
+The realised association is a descriptor (Kendall's τ_b).
+
+**Seeds.** Draw i of regime R uses `random.Random(S)`, with S taken from the first 8 bytes of sha256(`R/seed/i`). So every instance depends only on its regime's spec and on (R, i), and drawing a spec twice gives identical files. zeno only accepts or rejects an instance. A rejection after the Python test accepted it is reported, because one of the two tests is then wrong.
+
+**Output of `draw`.**
+
+- One data file per instance (`REGIME/REGIME-iiii.dat`).
+- `index.tsv`, with the columns `id`, `regime`, `index`, `seed`, `n`, `t`, `p`, `parameters` (compact JSON), `check` (the tests that established the regime), `path` and `sha256`.
+- `pool.json`, with the spec and the hashes of the spec and of the zeno binary that checked the instances.
+
+**`describe`.** For each instance, `describe` first checks its hash. It then:
+
+- runs `zeno --stats`, timed: wall time, CPU time and peak RSS;
+- records the front, the verdict (`exact`, `bracket` or `unproved`), the assumptions, the statistics parsed from stderr, and whether the report confirms the regime;
+- for an exact front, writes the certificate, checks it with `zeno check`, and with `--check` also with the Lean `zeno-check`;
+- runs `describe_front.py`.
+
+It writes `describe/ID.json` and `descriptors.tsv` with one row per instance. The statistics come from zeno's text report. The parser is marked `STATS-JSON` and should switch to a machine-readable `--stats-json` once zeno has one.
+
+**Hard to draw.** In `ns-crossed`, every pair of cities needs room for a central flight between the hub triangles and the shorter hub detour, so most attempts are rejected as n grows. With durations in [1, 9], about 5 attempts are needed at n = 10, 300 to 800 at n = 30, and several thousand at n = 40. With durations in [1, 50], n = 30 sometimes needs more than 20,000 attempts, and n = 40 did not succeed in 20,000. `index.tsv` records the attempts, and a draw gives up after 100,000. `ns-aligned` needs a few attempts at most up to n = 40.
 
 ## Profiling
 

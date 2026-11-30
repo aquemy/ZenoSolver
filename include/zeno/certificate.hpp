@@ -90,6 +90,25 @@ inline constexpr const char* kHubTriangles = "T";
 /// cost of the gap (sound whatever the central flights), `forest` otherwise.
 [[nodiscard]] std::vector<GapBound> symmetricGaps(const Instance& instance, const Front& front);
 
+/// The relaxation L on one gap of a symmetric front, for statistics (zeno
+/// --stats-json, doc/stats-json.md). The gap between points i and i + 1 covers
+/// the levels T_i .. T_{i+1} - 1 (T = makespan / 2g), on which E = cost_i.
+struct SymmetricGapStats
+{
+    GapBound kind = GapBound::Relaxed; ///< as symmetricGaps: Relaxed iff relaxation >= cost_i
+    Time level = 0;                    ///< T_{i+1} - 1, the level the certificate checks
+    Cost relaxation = 0;               ///< L(level), recomputed as the certificate's `relaxed` bound
+    Time levels = 0;                   ///< T_{i+1} - T_i
+    Time levelsBelow = 0;              ///< levels T of the gap with L(T) < cost_i
+};
+
+/// One SymmetricGapStats per gap of a symmetric front (solveFront), by the
+/// certificate's `relaxed` bound: L recomputed from the instance, not read from
+/// the solver. L is non-increasing in T, so the levels below the front form a
+/// suffix of the gap, found by bisection. Gaps run on `threads` threads (0:
+/// hardware concurrency).
+[[nodiscard]] std::vector<SymmetricGapStats> symmetricGapStats(const Instance& instance, const Front& front, unsigned threads = 0);
+
 /// The certificate of a solved front (requires SolveOptions::plans), with
 /// the gaps of symmetricGaps. When a gap is `forest`, it lists "A1" if the
 /// central flights satisfy (A1) or (AΔ), as the default and metric tables do,
