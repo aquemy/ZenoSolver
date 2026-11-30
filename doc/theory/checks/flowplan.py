@@ -153,7 +153,7 @@ def _solve_highs(dW, dE, c, D, t, p, M, time_limit, presolve, arc_cost):
     return _finish(n, arcs, y, z, c, t, p, M)
 
 
-def _solve_cpsat(dW, dE, c, D, t, p, M, time_limit):
+def _solve_cpsat(dW, dE, c, D, t, p, M, time_limit, workers=8):
     from ortools.sat.python import cp_model
     n, arcs, out_arcs, in_arcs, nodes = _structure(dW, dE, D, t, p, M)
     G = n + 1
@@ -170,7 +170,7 @@ def _solve_cpsat(dW, dE, c, D, t, p, M, time_limit):
     m.Minimize(sum(_landing_cost(c, n, arc) * y[k] for k, arc in enumerate(arcs)))
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit
-    solver.parameters.num_workers = 8
+    solver.parameters.num_workers = workers
     st = solver.Solve(m)
     if st == cp_model.INFEASIBLE:
         return None
