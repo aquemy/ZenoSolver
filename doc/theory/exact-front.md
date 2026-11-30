@@ -581,12 +581,11 @@ the front.
 `Feasible.route_bound_le`, `Feasible.price_bound`, `int_ceil_div_le_of_le_mul`,
 `Feasible.price_bound_ceil`, `Network.IsWalkBound.mono`, `Network.IsWalkBound.of_dc_le`,
 `Network.duration_isSome`, `Network.IsRouteBound.of_network`, `Network.triLower`,
-`Network.aTriHub2_iff_triLower_le`,
-`Network.triLower_aTriHub2`, `Feasible.price_bound_hub2`, `Feasible.walkBound_ne_top`,
-`Feasible.lt_makespan_of_top`, `Feasible.lt_makespan_of_price` (PriceBound.lean); `locCost`
-(Graph.lean); `Shuttle.prices9`, `Shuttle.walkBound9`, `Shuttle.routeBound9`,
-`Shuttle.walkBound9_isWalkBound`, `Shuttle.routeBound9_isRouteBound`, `Shuttle.cost_ge_of_makespan_le`,
-`Shuttle.front_point` (Counterexamples.lean).
+`Network.aTriHub2_iff_triLower_le`, `Network.triLower_aTriHub2`, `Feasible.price_bound_hub2`,
+`Feasible.walkBound_ne_top`, `Feasible.lt_makespan_of_top`, `Feasible.lt_makespan_of_price`
+(PriceBound.lean); `locCost` (Graph.lean); `Shuttle.prices9`, `Shuttle.walkBound9`,
+`Shuttle.routeBound9`, `Shuttle.walkBound9_isWalkBound`, `Shuttle.routeBound9_isRouteBound`,
+`Shuttle.cost_ge_of_makespan_le`, `Shuttle.front_point` (Counterexamples.lean).
 
 *Proof.* (a) By induction on $\sigma$, $V(\sigma, x) \le V(\tau, x)$ whenever $\tau \le \sigma \le M$.
 Along a route of flights from $x$ at time $\tau$ that ends by $M$, $V$ at its end time and end location
@@ -631,10 +630,10 @@ and shortest routes for the prices. The bound of (a) is a Lagrangian bound: each
 landing costs of its walk minus the prices of its flights, and each passenger the prices of a route.
 The walk bound keeps the times of the planes, the route bound drops those of the passengers, so it
 does not see a passenger that waits for its plane. Lemma 3.5 keeps one landing per segment of a plane
-and ignores central flights; at level 9 on the instance of Example 5.10, it gives $L_e(4) = 4$: at least
-$s\,c_{\min} = 4$, and two landings in city 2 per plane have $2e(Y_k) = 4 \le 9$ and cost 2. The prices of (d) are the duals of a linear
-relaxation; `doc/theory/checks/price_bound.py` computes such prices and checks the bound against the
-least cost of a plan.
+and does not use the central table; at level 9 on the instance of Example 5.10, it gives $L_e(4) = 4$:
+at least $s\,c_{\min} = 4$, and two landings in city 2 per plane have $2e(Y_k) = 4 \le 9$ and cost 2.
+The prices of (d) are the duals of a linear relaxation; `doc/theory/checks/price_bound.py` computes
+such prices and checks the bound against the least cost of a plan.
 
 ## 4. Symmetric front
 
