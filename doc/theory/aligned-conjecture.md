@@ -477,9 +477,10 @@ claim. $\square$
 
 The proof of Theorem 8.7 of the note uses (A1-NS) only to call Corollary 5.4 and Theorem 5.3. With
 Corollary 7.2 and Theorem A in their place, the bounds `roles`, `lagrangian`, `balanced` and `search` of
-certificate format v2 hold for an aligned instance and every central table that satisfies (T). This
-concerns the written proofs; the Lean checker `Cert2.check_sound` is stated under (A1-NS) and is not
-changed here.
+certificate format v2 hold for an aligned instance and every central table that satisfies (T). The
+checkers use this: a certificate may list `T+AL`, the Lean checker and `zeno check` test that its
+durations are aligned, and `Cert2.check_sound_aligned` (Theorem 8.8 of the note) is the soundness of the
+Lean checker for every central table that satisfies (T).
 
 **Corollary 7.4 (simplification, positive hub durations).** Assume (T), an aligned instance, and $d_i
 \ge 1$ and $\bar d_i \ge 1$ for every city. For a feasible plan with cost $C$ and makespan $M$, the pairs
@@ -580,8 +581,10 @@ and without central flights on 20,000 aligned instances and finds no difference.
 of HiGHS, and the review (§11) found that `flowplan.min_cost` can report "infeasible" for a feasible
 model (HiGHS 1.16.0 with presolve; for instance $d = (2, 3, 6)$, $\bar d = (1, 5, 6)$, $c = (6, 6, 0)$, no
 central flights, $t = 2$, $p = 1$, $M = 9$, where presolve `off` returns a plan of cost 18 that
-`flowplan.simulate` accepts). This cannot affect the runs above, where an "infeasible" only skips a draw,
-but it weakens E11 until `min_cost` cross-checks infeasibility; it is not fixed here.
+`flowplan.simulate` accepts). This cannot affect the runs above, where an "infeasible" only skips a draw.
+It did weaken E11 as first run. Since then `min_cost` answers "no plan" only when presolve on and off agree,
+and E11 solves every instance a second time with CP-SAT and counts it only if the two solvers agree: the
+re-run finds the same result, no counterexample on 20,000 aligned instances and no disagreement.
 
 ## 10. Lean plan
 
@@ -651,7 +654,8 @@ call `schedulableDomination_all`. State each once under the hypothesis "every fe
 such an `S`" and instantiate it with (A1-NS) and with (T) and alignment. In CheckerV2.lean a certificate
 lists the assumption `"A1-NS"`; alignment is a property of the hub durations, which the certificate
 contains, so a checker can decide it and only (AΔ) of the central table remains an assumption
-(`check_sound_A1NS` would get a companion). `Shuttle.net` (Counterexamples.lean) is not aligned, which
+(`check_sound_A1NS` would get a companion; it has one, `Cert2.check_sound_aligned` in
+CheckerAligned.lean, under (T), for the certificates that list `T+AL`). `Shuttle.net` (Counterexamples.lean) is not aligned, which
 shows by `Shuttle.shuttle_misses` that alignment cannot be dropped.
 
 **Two points for the statements.** Every bound is stated additively, $\sigma + w \le \varphi$, never as
@@ -700,7 +704,9 @@ differences.
 * *Consequences.* The theorems of NSFront.lean are stated once under `SchedDominated`, the conclusion of
   Theorem 5.3, and instantiated with (A1-NS) and with (T) and alignment. `minimal_achievable_congr_aligned`
   states that the front does not depend on the central table. `Shuttle.net_not_aligned` and
-  `Shuttle.not_schedDominated` formalise Remark 4 of §7. The checker of format v2 is unchanged.
+  `Shuttle.not_schedDominated` formalise Remark 4 of §7. The checker of format v2 accepts the assumption
+  `T+AL`, (T) for aligned durations, and tests the alignment (`Cert2.aligned_of_check`,
+  `Cert2.check_sound_aligned`; Theorem 8.8 of the note).
 
 ## 11. Review and open points
 
@@ -739,11 +745,15 @@ comparison of the exact fronts with and without central flights, with infeasibil
   `Feasible.exists_roleConfig_aligned`, `minimal_achievable_iff_schedPoints_aligned`,
   `minimal_achievable_iff_configPoints_aligned`, `isParetoFront_achievable_iff_schedPoints_aligned`),
   with no axiom beyond `propext`, `Classical.choice` and `Quot.sound`, and `conj-aligned` is
-  `math.machine-checked`. Corollary 7.4 (the simplification for positive hub durations) and the remark
-  on Theorem 8.7 after Corollary 7.3 are not formalised.
+  `math.machine-checked`. The remark on Theorem 8.7 after Corollary 7.3 is proved too, as
+  `Cert2.check_sound_aligned` (Theorem 8.8 of the note). Corollary 7.4 (the simplification for positive
+  hub durations) is not formalised.
 * **No known gap.** No step of §§1–7 is marked **GAP**, and the formalisation found none: Lemma 1.4
   and Lemma 5.1, which carry the case analysis, are `LegSys.OK.exists_normal` and `LegSys.OK.pay_inj`.
 * **Checkers.** Corollaries 7.2 and 7.3 make the bounds of certificate format v2 valid for aligned
-  instances on paper; the Lean checker and the certificate format are unchanged.
-* **E11's oracle.** `flowplan.min_cost` should accept "infeasible" only when presolve on and off agree,
-  and E11 should be re-run with it.
+  instances. The solver and both checkers use them: `zeno` certifies an aligned instance whose central
+  table satisfies (T) and violates (A1-NS), its certificate lists `T+AL`, and the Lean checker and
+  `zeno check` test the alignment and assume (T) (Theorem 8.8 of the note, `Cert2.check_sound_aligned`).
+  Experiment E12 compares the fronts certified this way with the fronts of all plans.
+* **E11's oracle.** Done: `flowplan.min_cost` accepts "infeasible" only when presolve on and off agree, and
+  E11 was re-run with HiGHS and CP-SAT side by side (no counterexample, no disagreement, none unresolved).

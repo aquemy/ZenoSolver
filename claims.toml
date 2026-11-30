@@ -677,12 +677,22 @@ created      = "2026-11-25"
 [claims.thm-checker-v2]
 label        = "Theorem 8.7"
 kind         = "theorem"
-statement    = "Theorem 8.7 (v2 checker, H3): If `Cert2.check` accepts a certificate of format v2, its points are the Pareto front of the feasible plans of its instance, for every central table that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise."
+statement    = "Theorem 8.7 (v2 checker, H3): If `Cert2.check` accepts a certificate of format v2 that does not list `T+AL`, its points are the Pareto front of the feasible plans of its instance, for every central table that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise."
 status       = "math.machine-checked"
 lean         = "ZenoFront.Cert2.check_sound"
 lean_partial = "ZenoFront.Cert2.check"
 paper        = "Theorem 8.7, doc/theory/exact-front.md §8"
 created      = "2026-11-25"
+
+[claims.thm-checker-v2-aligned]
+label        = "Theorem 8.8"
+kind         = "theorem"
+statement    = "Theorem 8.8 (v2 checker, aligned certificates, H3): Let `Cert2.check` accept a certificate of format v2. (a) If the certificate lists `T+AL`, its durations are aligned; so a certificate that lists `T+AL` and has a crossed pair of cities is rejected. (b) If the certificate lists `T+AL`, its points are the Pareto front of the feasible plans of its instance for every central table that satisfies (T), in particular for every central table that satisfies (AΔ). (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if the certificate lists `A1-NS` or `T+AL`: every feasible plan gives a valid scheduled configuration S with |S| = 2t − p, landings that form a sub-multiset of the central landings of the plan, and M_tmpl(S) at most the plan's makespan. In particular they are the front for every central table that satisfies (A1-NS); and for every central table that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists `T+AL`. Lean form: the conclusion of Theorem 5.3 is `SchedDominated`, which also states ∀ c, S.cost c ≤ planCost c P; the checker's test is the Boolean `Cert2.aligned`, which decides `Network.Aligned` for every central table (`Cert2.aligned_iff`); a certificate lists `T+AL` when `C.assumptions.contains \"T+AL\" = true`."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Cert2.aligned_of_check, ZenoFront.Cert2.check_eq_false_of_crossed, ZenoFront.Cert2.check_sound_aligned, ZenoFront.Cert2.check_sound_aligned_ATri, ZenoFront.Cert2.check_sound_of_schedDominated, ZenoFront.Cert2.check_sound_A1NS, ZenoFront.Cert2.check_sound_listed"
+lean_partial = "ZenoFront.Cert2.aligned, ZenoFront.Cert2.aligned_iff, ZenoFront.Cert2.schedAssumed, ZenoFront.Cert2.network_aligned_of_check"
+paper        = "Theorem 8.8, doc/theory/exact-front.md §8"
+created      = "2026-11-29"
 
 # ===========================================================================
 # Refuted claims: of the 2015/2023 papers, and of revision 2 of the note
@@ -1094,10 +1104,20 @@ created   = "2026-11-24"
 
 [claims.exp-e11-aligned-conjecture]
 kind      = "experiment"
-statement = "E11 (aligned conjecture, search for counterexamples): on 20,000 random non-symmetric clique instances within the triangle inequality whose hubs rank the cities alike (n in 2..4, p in 2..3, t ≤ 6, durations ≤ 12), 18,724 of them outside the proved cases, the least cost of a plan is the same with and without central flights at each of the 84,955 levels compared (0 counterexamples; flow model of flowplan.py, 439,256 models solved, none unresolved). The same test flags 403 of 2,000 crossed instances (20.2%, 95% Wilson [18.5%, 22.0%]) and both fixed controls. Evidence on tiny instances, not a proof."
+statement = "E11 (aligned instances, Theorem 5.12 checked against the flow model): on 20,000 random non-symmetric clique instances within the triangle inequality whose hubs rank the cities alike (n in 2..4, p in 2..3, t ≤ 6, durations ≤ 12), 18,724 of them outside the cases proved before Theorem 5.12, the least cost of a plan is the same with and without central flights at each of the 84,955 levels compared (0 counterexamples). Every instance is solved twice, independently, with HiGHS (which answers 'no plan' only when presolve on and off agree) and with CP-SAT, and counts only if the two give the same front, the same values and the same verdict: 0 disagreements, none unresolved (46 instances needed the second pass with a longer time limit), 878,512 models solved. The same test flags 403 of 2,000 crossed instances (20.2%, 95% Wilson [18.5%, 22.0%]) and both fixed controls. A check on tiny instances of a statement that Lean proves, and a measurement on crossed instances; `instances.csv` in the results has the verdict of every instance."
 status    = "sci.supported"
 tests     = ["conj-aligned"]
 code      = "experiments/E11_aligned_conjecture/run.py"
 results   = "experiments/results/E11_aligned_conjecture"
 paper     = "the aligned conjecture, since proved as Theorem 5.12 and Corollary 5.13, doc/theory/exact-front.md §5; compare Example 5.10"
+created   = "2026-11-29"
+
+[claims.exp-e12-aligned-fronts]
+kind      = "experiment"
+statement = "E12 (aligned fronts, end to end): of 200 random aligned non-symmetric instances whose central tables satisfy the triangle inequality and violate (A1-NS) (n in 2..4, p ≤ 3, t ≤ 5, durations ≤ 9), zeno closes its bracket with a bound other than lemma R on 185. On each of these it reports the front exact assuming T+AL, its certificate lists T+AL, the C++ and Lean checkers accept it and reject it without its token (185 of 185) and with two cities crossed (169 of 169), and the front equals the front of all plans, central flights included, computed by the flow model of flowplan.py with CP-SAT (625 front points, 2,215 models solved, none unresolved; 0 differences). The other 15 are closed by lemma R alone, with no assumption. On the instance of Example 5.10, whose two cities are crossed, zeno reports a bracket and writes no certificate, both checkers reject a T+AL certificate of its durations, and the flow model finds the point (15, 8), which zeno's only point (4, 10) does not dominate. Evidence on tiny instances; Theorems 5.12 and 8.8 are proved in Lean."
+status    = "sci.supported"
+tests     = ["thm-checker-v2-aligned", "conj-aligned", "cor-aligned-front"]
+code      = "experiments/E12_aligned_fronts/run.py"
+results   = "experiments/results/E12_aligned_fronts"
+paper     = "Theorems 5.12 and 8.8, doc/theory/exact-front.md §5 and §8; Example 5.10"
 created   = "2026-11-29"

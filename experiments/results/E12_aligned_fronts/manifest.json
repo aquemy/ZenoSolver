@@ -1,0 +1,26 @@
+{
+  "binaries": {
+    "build/release/zeno": "12971ec875eb69bd3449011602f02ec4f38a21c6cb7092194dc42894d678bd27",
+    "lean/.lake/build/bin/zeno-check": "ce47133b73a5277a5c9dc2c054521b80d3c579ec8b5a93f166bd53f46f633583"
+  },
+  "claim": "exp-e12-aligned-fronts",
+  "cpus": 16,
+  "created_at": "2026-11-29T21:22:50+00:00",
+  "experiment": "E12_aligned_fronts",
+  "figures": [],
+  "git_dirty": false,
+  "git_sha": "d9a4e0fa3dd7a8009f2e979535bef07988e57daf",
+  "host": "proofs-ws.local",
+  "passed": true,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "runtime_s": 209.5,
+  "seed": 0,
+  "versions": {
+    "cxx": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "lean": "leanprover/lean4:v4.36.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "python": "3.13.11"
+  }
+}

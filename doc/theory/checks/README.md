@@ -30,4 +30,4 @@ Every script that runs a program takes this directory as its first argument (it 
 
 The exhaustive search (`truth.cpp`) needs durations of at least 1 and caps costs (as revision 2 of the note described).
 
-`flowplan.py` needs `highspy` (`pip install highspy`); the CP-SAT backend of `flowplan.py` and `cpsat_check.py` need `ortools`. Use one of the two solvers per process: HiGHS 1.16 crashed (segmentation fault) after OR-Tools 9.15 had run in the same process.
+`flowplan.py` needs `highspy` (`pip install highspy`); the CP-SAT backend of `flowplan.py` and `cpsat_check.py` need `ortools`. Use one of the two solvers per process: HiGHS 1.16 crashed (segmentation fault) after OR-Tools 9.15 had run in the same process. HiGHS 1.16 with presolve can also call a feasible model infeasible, so `min_cost` answers "no plan" only when the run without presolve agrees; `python3 flowplan.py presolve` checks the model on which this was found.

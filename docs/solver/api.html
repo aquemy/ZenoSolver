@@ -461,6 +461,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#symmetric-fronts-zenosolve.hpp" id="toc-symmetric-fronts-zenosolve.hpp" class="nav-link" data-scroll-target="#symmetric-fronts-zenosolve.hpp">Symmetric fronts: <code>zeno/solve.hpp</code></a></li>
   <li><a href="#non-symmetric-brackets-zenons.hpp" id="toc-non-symmetric-brackets-zenons.hpp" class="nav-link" data-scroll-target="#non-symmetric-brackets-zenons.hpp">Non-symmetric brackets: <code>zeno/ns.hpp</code></a></li>
+  <li><a href="#central-flights-zenoflights.hpp" id="toc-central-flights-zenoflights.hpp" class="nav-link" data-scroll-target="#central-flights-zenoflights.hpp">Central flights: <code>zeno/flights.hpp</code></a></li>
   <li><a href="#certificates-zenocertificate.hpp" id="toc-certificates-zenocertificate.hpp" class="nav-link" data-scroll-target="#certificates-zenocertificate.hpp">Certificates: <code>zeno/certificate.hpp</code></a></li>
   <li><a href="#instances-and-files-zenolegacy_input.hpp-zenoio.hpp" id="toc-instances-and-files-zenolegacy_input.hpp-zenoio.hpp" class="nav-link" data-scroll-target="#instances-and-files-zenolegacy_input.hpp-zenoio.hpp">Instances and files: <code>zeno/legacy_input.hpp</code>, <code>zeno/io.hpp</code></a></li>
   </ul></li>
@@ -678,11 +679,24 @@ The level range (<code>lowestLevel</code>, <code>highestLevel</code>, <code>scal
 <dl>
 <dt><code>solveBracket(instance, options = {}) -&gt; BracketResult</code></dt>
 <dd>
-A certified bracket of the front of any valid instance (for symmetric ones prefer <code>solveFront</code>). <code>upper</code> lists points achieved by simulated plans, and <code>plans</code> the plans with <code>options.plans</code>. For the gap between <code>upper[i]</code> and <code>upper[i + 1]</code>, <code>gapLower[i]</code> bounds the cost of every plan with makespan below <code>upper[i + 1].makespan</code>, and <code>gapProof[i]</code> says how; <code>fastestLower</code> and <code>fastestProof</code> rule out faster plans. <code>exact()</code> is true when the fastest makespan is certified and every gap closed; <code>assumptions()</code> lists <code>"A1-NS"</code> when a closed gap needs it. For an open gap, <code>openReason[i]</code> is <code>Incomplete</code> (a limit was reached) or <code>Unscheduled</code> (a cheaper balanced configuration exists, but no schedule found fits the gap).
+A certified bracket of the front of any valid instance (for symmetric ones prefer <code>solveFront</code>). <code>upper</code> lists points achieved by simulated plans, and <code>plans</code> the plans with <code>options.plans</code>. For the gap between <code>upper[i]</code> and <code>upper[i + 1]</code>, <code>gapLower[i]</code> bounds the cost of every plan with makespan below <code>upper[i + 1].makespan</code>, and <code>gapProof[i]</code> says how; <code>fastestLower</code> and <code>fastestProof</code> rule out faster plans. <code>exact()</code> is true when the fastest makespan is certified and every gap closed; <code>assumptions()</code> lists <code>"A1-NS"</code> when a closed gap needs a bound other than <code>Relaxed</code>. The bracket does not read the central flights: <code>checkFlights(instance).schedDominated()</code> (<code>zeno/flights.hpp</code>) tells whether those bounds hold for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, <code>openReason[i]</code> is <code>Incomplete</code> (a limit was reached) or <code>Unscheduled</code> (a cheaper balanced configuration exists, but no schedule found fits the gap).
 </dd>
 <dt><code>GapProof</code></dt>
 <dd>
-<code>Relaxed</code> (lemma R with role weight <span class="math inline">\(\min(2d, 2\bar d)\)</span>: no assumption on central flights), <code>Roles</code> (role relaxation), <code>Lagrangian</code> (Lagrangian relaxation of the per-city balance), <code>Balanced</code> (the cheapest balanced role configuration), <code>Search</code> (exhaustive search over role configurations with exact schedules). All but <code>Relaxed</code> need (A1-NS): <code>Roles</code>, <code>Lagrangian</code> and <code>Balanced</code> through <a href="../proofs.html#node-corollary-5-4">Corollary 5.4</a>, <code>Search</code> through <a href="../proofs.html#node-theorem-5-3">Theorem 5.3</a>, which covers every plan. <code>Open</code> marks a gap that no bound closes.
+<code>Relaxed</code> (lemma R with role weight <span class="math inline">\(\min(2d, 2\bar d)\)</span>: no assumption on central flights), <code>Roles</code> (role relaxation), <code>Lagrangian</code> (Lagrangian relaxation of the per-city balance), <code>Balanced</code> (the cheapest balanced role configuration), <code>Search</code> (exhaustive search over role configurations with exact schedules). All but <code>Relaxed</code> need (A1-NS), or the hub triangles (T) with aligned durations: <code>Roles</code>, <code>Lagrangian</code> and <code>Balanced</code> through <a href="../proofs.html#node-corollary-5-4">Corollary 5.4</a>, <code>Search</code> through <a href="../proofs.html#node-theorem-5-3">Theorem 5.3</a>, which covers every plan, and all four through <a href="../proofs.html#node-theorem-5-12">Theorem 5.12</a> in the aligned case. <code>Open</code> marks a gap that no bound closes.
+</dd>
+</dl>
+</section>
+<section id="central-flights-zenoflights.hpp" class="level3">
+<h3 class="anchored" data-anchor-id="central-flights-zenoflights.hpp">Central flights: <code>zeno/flights.hpp</code></h3>
+<dl>
+<dt><code>checkFlights(instance) -&gt; FlightAssumptions</code></dt>
+<dd>
+Which assumptions the central flights satisfy, in exact integer arithmetic: <code>a1</code>, <code>triangle</code> (AΔ), <code>a1ns</code>, <code>hubTriangles</code> (T), with a flight that violates (T) in <code>shortI</code>, <code>shortJ</code>, and <code>alignment</code>. <code>exactSymmetric()</code> is (A1) or (AΔ); <code>alignedRoute()</code> is (T) with aligned durations; <code>schedDominated()</code> is (A1-NS) or <code>alignedRoute()</code>.
+</dd>
+<dt><code>checkAlignment(d, dbar) -&gt; Alignment</code></dt>
+<dd>
+Whether the durations are aligned, in <span class="math inline">\(O(n \log n)\)</span>: <code>aligned</code>, the number <code>crossedPairs</code> of pairs of cities with <span class="math inline">\(d_x &lt; d_y\)</span> and <span class="math inline">\(\bar d_y &lt; \bar d_x\)</span>, and one such pair <code>x</code>, <code>y</code>.
 </dd>
 </dl>
 </section>
@@ -691,7 +705,7 @@ A certified bracket of the front of any valid instance (for symmetric ones prefe
 <dl>
 <dt><code>Certificate</code></dt>
 <dd>
-<code>version</code> (1 or 2), the <code>instance</code>, <code>assumptions</code> (<code>"S"</code>, <code>"A1"</code>, <code>"A1-NS"</code>), the <code>front</code> by increasing makespan, one plan per point, one <code>GapBound</code> per gap, Lagrangian <code>multipliers</code> (v2), and the <code>fastest</code> bound (v2). <a href="../solver/certificates.html">Format</a>.
+<code>version</code> (1 or 2), the <code>instance</code>, <code>assumptions</code> (<code>"S"</code>, <code>"A1"</code>, <code>"A1-NS"</code>, <code>"T+AL"</code>), the <code>front</code> by increasing makespan, one plan per point, one <code>GapBound</code> per gap, Lagrangian <code>multipliers</code> (v2), and the <code>fastest</code> bound (v2). <a href="../solver/certificates.html">Format</a>.
 </dd>
 <dt><code>makeCertificate(instance, result)</code></dt>
 <dd>
@@ -699,7 +713,7 @@ The version 1 certificate of a solved front (requires <code>SolveOptions::plans<
 </dd>
 <dt><code>makeBracketCertificate(instance, bracket)</code></dt>
 <dd>
-The version 2 certificate of an exact bracket (requires <code>exact()</code> and <code>SolveOptions::plans</code>); throws <code>std::invalid_argument</code> otherwise.
+The version 2 certificate of an exact bracket (requires <code>exact()</code> and <code>SolveOptions::plans</code>); throws <code>std::invalid_argument</code> otherwise. When a bound other than <code>Relaxed</code> is used it lists <code>"A1-NS"</code> if the central flights satisfy (A1-NS), <code>"T+AL"</code> (<code>kAlignedRoute</code>) if they violate it but satisfy (T) and the durations are aligned, and throws if neither holds.
 </dd>
 <dt><code>writeCertificate(out, certificate)</code>, <code>readCertificate(in)</code></dt>
 <dd>
@@ -707,7 +721,7 @@ Text I/O. The reader throws <code>std::runtime_error</code> with the line number
 </dd>
 <dt><code>checkCertificate(certificate) -&gt; CertificateCheck</code></dt>
 <dd>
-The reference checker: <code>ok</code>, every failed obligation in <code>errors</code>, and in <code>relied</code> the assumptions the accepted obligations needed. It uses the library’s own dynamic programs for the gap bounds, so it is a consistency check, not an independent proof; the Lean checker is the independent one (<a href="../solver/lean.html">Lean tools</a>).
+The reference checker: <code>ok</code>, every failed obligation in <code>errors</code>, and in <code>relied</code> the assumptions the accepted obligations needed. It tests what a certificate lets it test: <code>"S"</code> listed for non-symmetric durations and <code>"T+AL"</code> listed for durations that are not aligned are rejected. It uses the library’s own dynamic programs for the gap bounds, so it is a consistency check, not an independent proof; the Lean checker is the independent one (<a href="../solver/lean.html">Lean tools</a>).
 </dd>
 </dl>
 </section>

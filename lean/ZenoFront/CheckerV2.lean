@@ -10,6 +10,7 @@ public import ZenoFront.SearchGap
 public import ZenoFront.SchedMap
 public import ZenoFront.DominationAll
 public import ZenoFront.NSFront
+public import ZenoFront.Aligned
 
 /-!
 # The checker for certificate format v2 (non-symmetric instances)
@@ -24,30 +25,55 @@ This file verifies:
 * `relaxed` (gaps and fastest point), with **no assumption**: Lemma R with the weight
   `2 min(d_i, d̄_i)` per landing (`Feasible.exists_relaxation_emin`); a segment starts and ends
   with hub flights, each lasting at least `min(d, d̄)` of its city;
-* `roles` (gaps and fastest point), under (A1-NS), which the certificate must list: Corollary 5.4
-  (`Feasible.exists_roleConfig_of_domination`, from Theorem 5.3) and the role relaxation (`rolesBoundAt_le_totalCost`), at
+* `roles` (gaps and fastest point), under schedulable domination: Corollary 5.4
+  (`SchedDominated.exists_roleConfig`) and the role relaxation (`rolesBoundAt_le_totalCost`), at
   levels `⌊(M − 1)/g⌋` for the gcd `g` of all durations;
-* `lagrangian μ` gaps, under (A1-NS): the decoupled per-plane bound at the listed multipliers
-  (`LagData.value_le_totalCost`), over the representatives of the cities (`domRep3`);
-* `balanced` (gaps and fastest point), under (A1-NS): the exact program over balanced role
-  configurations (`BalData.value_le_totalCost`), rerun at the gap's level;
-* `search` (gaps and fastest point), under (A1-NS): the exhaustive search over scheduled
-  configurations of cost below the previous point's (`SearchData.closed_sound`), on the
-  representatives, at the gap's level. Theorem 5.3 (`schedulableDomination_all`) turns every
-  feasible plan into such a configuration, also on instances with a city of `d = d̄ = 0`;
+* `lagrangian μ` gaps, under schedulable domination: the decoupled per-plane bound at the listed
+  multipliers (`LagData.value_le_totalCost`), over the representatives of the cities (`domRep3`);
+* `balanced` (gaps and fastest point), under schedulable domination: the exact program over
+  balanced role configurations (`BalData.value_le_totalCost`), rerun at the gap's level;
+* `search` (gaps and fastest point), under schedulable domination: the exhaustive search over
+  scheduled configurations of cost below the previous point's (`SearchData.closed_sound`), on the
+  representatives, at the gap's level;
 * `fastest closed` for symmetric durations, as in v1.
 
 The other v2 kind (`forest`) is parsed but given no bound, so a certificate that uses it is
 rejected.
 
+**Schedulable domination** (`SchedDominated`, NSFront.lean) is the conclusion of Theorem 5.3:
+every feasible plan gives a valid scheduled configuration with `2t − p` landings, taken among
+the plan's, and closed form at most its makespan. The four kinds above use the central table
+only through it, so each bound is stated once, under `SchedDominated`. A certificate gets these
+bounds when it lists one of two assumptions (`Cert2.schedAssumed`):
+
+* `A1-NS`, an assumption on the central table, which the certificate does not contain:
+  Theorem 5.3 (`schedDominated_of_A1NS`) gives schedulable domination, also on instances with a
+  city of `d = d̄ = 0`;
+* `T+AL`, the hub triangles (T) (`Network.ATriHub2`), an assumption on the central table, for
+  **aligned** durations, which the checker tests (`Cert2.aligned`, in `Cert2.headerOK`): a
+  certificate that lists `T+AL` with a crossed pair of cities is rejected. Theorem 5.12
+  (`schedDominated_of_aligned`) gives schedulable domination; the soundness theorem for these
+  certificates, `Cert2.check_sound_aligned`, is in CheckerAligned.lean, which imports that
+  theorem.
+
 ## Main results
 
 * `ZenoFront.Cert2.check`: the checker.
+* `ZenoFront.Cert2.aligned`, `ZenoFront.Cert2.aligned_iff`: the test of alignment, and what it
+  decides.
 * `ZenoFront.Cert2.relaxedWith_le`: the relaxed bound is a lower bound on the cost of every
   feasible plan faster than the gap's upper point, for any durations and central flights.
-* `ZenoFront.Cert2.check_sound`: if `check` accepts, the listed points are exactly the Pareto
-  front of every feasible plan, for **every** table of central flight durations satisfying
-  (A1-NS) when the certificate lists it, with or without a city of `d = d̄ = 0`.
+* `ZenoFront.Cert2.check_sound_of_schedDominated`: if `check` accepts, the listed points are
+  exactly the Pareto front of every feasible plan, for **every** table of central flight
+  durations under which schedulable domination holds when the certificate lists `A1-NS` or
+  `T+AL`, and for every table when it lists neither.
+* `ZenoFront.Cert2.check_sound_A1NS`: so for every table satisfying (A1-NS), whatever the
+  certificate lists.
+* `ZenoFront.Cert2.check_sound`: for a certificate that does not list `T+AL`, for every table
+  satisfying (A1-NS) when the certificate lists it, with or without a city of `d = d̄ = 0`.
+* `ZenoFront.Cert2.aligned_of_check`, `ZenoFront.Cert2.check_eq_false_of_crossed`: an accepted
+  certificate that lists `T+AL` has aligned durations; one with a crossed pair of cities is
+  rejected.
 -/
 
 @[expose] public section
@@ -109,10 +135,28 @@ def weight (i : Fin C.n) : ℕ := 2 * min (C.d i) (C.dbar i)
 /-- Whether the durations are symmetric. -/
 def symmetric : Bool := decide (∀ i, C.d i = C.dbar i)
 
-/-- The header: `1 ≤ n`, `1 ≤ p ≤ t`, and assumption `S` listed only for symmetric durations. -/
+/-- Whether the durations are aligned (Definition 1.8): no pair of cities is crossed, that is,
+`d̄ x ≤ d̄ y` or `d y ≤ d x` for all cities `x`, `y`. -/
+def aligned : Bool := decide (∀ x y, C.dbar x ≤ C.dbar y ∨ C.d y ≤ C.d x)
+
+/-- `aligned` decides `Network.Aligned`, which does not read the central table. -/
+theorem aligned_iff (dc : Fin C.n → Fin C.n → ℕ) :
+    C.aligned = true ↔ (C.network dc).Aligned := by
+  simp only [aligned, decide_eq_true_eq]
+  rfl
+
+/-- Whether the certificate lists an assumption under which every feasible plan is dominated by a
+scheduled configuration (`SchedDominated`): `A1-NS` (Theorem 5.3) or `T+AL` (Theorem 5.12: the
+hub triangles (T), for aligned durations). The `roles`, `lagrangian`, `balanced` and `search`
+bounds are given only then. -/
+def schedAssumed : Bool := C.assumptions.contains "A1-NS" || C.assumptions.contains "T+AL"
+
+/-- The header: `1 ≤ n`, `1 ≤ p ≤ t`, assumption `S` listed only for symmetric durations, and
+assumption `T+AL` listed only for aligned durations. -/
 def headerOK : Bool :=
   decide (1 ≤ C.n) && decide (1 ≤ C.p) && decide (C.p ≤ C.t) &&
-    (!C.assumptions.contains "S" || C.symmetric)
+    (!C.assumptions.contains "S" || C.symmetric) &&
+    (!C.assumptions.contains "T+AL" || C.aligned)
 
 /-- Obligation 1: one plan per point, each feasible with the point's cost and makespan. -/
 def plansOK : Bool :=
@@ -152,9 +196,10 @@ def dR (i : Fin C.n) : ℕ := if i ∈ C.reps3 then C.d i / C.rolesScale else C.
 def dbR (i : Fin C.n) : ℕ := if i ∈ C.reps3 then C.dbar i / C.rolesScale else C.bigW
 
 /-- The `roles` bound below a point of makespan `M`, on durations scaled by `g = rolesScale`
-(`dR`, `dbR`), at level `⌊(M − 1)/g⌋`; `0` (no bound) unless assumption `A1-NS` is listed. -/
+(`dR`, `dbR`), at level `⌊(M − 1)/g⌋`; `0` (no bound) unless assumption `A1-NS` or `T+AL` is
+listed. -/
 def rolesWith (dR dbR : Fin C.n → ℕ) : ℕ → WithTop ℕ :=
-  if C.assumptions.contains "A1-NS" then
+  if C.schedAssumed then
     let TmaxR := C.maxLevel C.rolesScale
     let L := roleLayers dR dbR C.c TmaxR C.s
     let F := oneplaneTable (fillW dR dbR) C.c (C.p * TmaxR) C.s
@@ -168,9 +213,9 @@ def lagData (dR dbR : Fin C.n → ℕ) (mu : List ℤ) (M : ℕ) : LagData C.n :
     repList3 C.d C.dbar C.c, (M - 1) / C.rolesScale⟩
 
 /-- The `lagrangian` bound below a point of makespan `M`; `0` (no bound) unless assumption
-`A1-NS` is listed. -/
+`A1-NS` or `T+AL` is listed. -/
 def lagWith (dR dbR : Fin C.n → ℕ) (mu : List ℤ) (M : ℕ) : WithTop ℕ :=
-  if C.assumptions.contains "A1-NS" then toNatTop ((C.lagData dR dbR mu M).value C.p C.s)
+  if C.schedAssumed then toNatTop ((C.lagData dR dbR mu M).value C.p C.s)
   else 0
 
 /-- The cost of the last point faster than `M` (`⊤` if there is none): a `search` or `balanced`
@@ -185,11 +230,11 @@ def balData (dR dbR : Fin C.n → ℕ) (F : Array (Array (WithTop ℕ))) (M : �
     (M - 1) / C.rolesScale, C.t - C.p, C.s⟩
 
 /-- The `balanced` bound below a point of makespan `M`; `0` (no bound) unless assumption `A1-NS`
-is listed, or above the highest level. The program is pruned at the previous point's cost `t`
-(`prevCost`, `⊤` below the fastest point): a gap only needs to know that no configuration is
-cheaper than `t`, so the bound is the pruned value capped at `t`. -/
+or `T+AL` is listed, or above the highest level. The program is pruned at the previous point's
+cost `t` (`prevCost`, `⊤` below the fastest point): a gap only needs to know that no configuration
+is cheaper than `t`, so the bound is the pruned value capped at `t`. -/
 def balWith (dR dbR : Fin C.n → ℕ) : ℕ → WithTop ℕ :=
-  if C.assumptions.contains "A1-NS" then
+  if C.schedAssumed then
     let TmaxR := C.maxLevel C.rolesScale
     let F := oneplaneTable (fillW dR dbR) C.c (C.p * TmaxR) C.s
     fun M => if (M - 1) / C.rolesScale ≤ TmaxR then
@@ -207,9 +252,9 @@ def searchData (cost : WithTop ℕ) (M : ℕ) : SearchData C.n := C.searchDataWi
 
 /-- The `search` bound below a point of makespan `M`: the previous point's cost if the search
 finds no configuration cheaper than it with a schedule faster than `M`; `0` (no bound) unless
-assumption `A1-NS` is listed. -/
+assumption `A1-NS` or `T+AL` is listed. -/
 def searchWith (dR dbR : Fin C.n → ℕ) (M : ℕ) : WithTop ℕ :=
-  if C.assumptions.contains "A1-NS" then
+  if C.schedAssumed then
     if (C.searchDataWith dR dbR (C.prevCost M) M).closed then C.prevCost M else 0
   else 0
 
@@ -340,16 +385,16 @@ theorem roleLoad_scaled {dc : Fin C.n → Fin C.n → ℕ} (cfg : RoleConfig C.n
       fun i hi => C.dbar_eq_mul (hmem i (by simp [hi]))]
   ring
 
-/-- Corollary 5.4, then the configuration mapped to representatives, with role loads in units of
-`rolesScale` at most the level of `M`. -/
-theorem exists_repConfig {dc : Fin C.n → Fin C.n → ℕ} (hA : (C.network dc).A1NS)
-    (hpt : C.p ≤ C.t) {P : Plan C.n C.t C.p} (hP : Feasible (C.network dc) P) {M : ℕ}
-    (hM : planMakespan P < M) :
+/-- Corollary 5.4 under schedulable domination, then the configuration mapped to representatives,
+with role loads in units of `rolesScale` at most the level of `M`. -/
+theorem exists_repConfig {dc : Fin C.n → Fin C.n → ℕ}
+    (hD : SchedDominated (C.network dc) C.t C.p) {P : Plan C.n C.t C.p}
+    (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
     ∃ cfg : RoleConfig C.n C.p, size cfg.groups = C.s ∧
       totalCost C.c cfg.groups ≤ planCost C.c P ∧
       (∀ k, ∀ i ∈ cfg.groups k, i ∈ C.reps3) ∧
       ∀ k, cfg.roleLoad ⟨C.dR, C.dbR, dc⟩ k ≤ (M - 1) / C.rolesScale := by
-  obtain ⟨cfg, hsize, -, hcost', hload⟩ := hP.exists_roleConfig_of_domination hA hpt
+  obtain ⟨cfg, hsize, -, hcost', hload⟩ := hD.exists_roleConfig hP
   have hcost := hcost' C.c
   have hrep := domRep3_le C.d C.dbar C.c
   have hcfg : ∀ k, ∀ i ∈ (cfg.map (domRep3 C.d C.dbar C.c)).groups k, i ∈ C.reps3 :=
@@ -365,27 +410,28 @@ theorem exists_repConfig {dc : Fin C.n → Fin C.n → ℕ} (hA : (C.network dc)
   have := hload k
   omega
 
-/-- **The `roles` bound is a lower bound** under (A1-NS): a feasible plan with makespan below `M`
-costs at least the bound at the level of `M`. -/
-theorem rolesWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.contains "A1-NS" = true →
-    (C.network dc).A1NS) (hpt : C.p ≤ C.t) {P : Plan C.n C.t C.p}
+/-- **The `roles` bound is a lower bound** under schedulable domination: a feasible plan with
+makespan below `M` costs at least the bound at the level of `M`. -/
+theorem rolesWith_le {dc : Fin C.n → Fin C.n → ℕ}
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) {P : Plan C.n C.t C.p}
     (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
     C.rolesWith C.dR C.dbR M ≤ (planCost C.c P : WithTop ℕ) := by
   unfold rolesWith
   split_ifs with hlist
-  · obtain ⟨cfg, hsize, hcost, -, hload⟩ := C.exists_repConfig (hA hlist) hpt hP hM
+  · obtain ⟨cfg, hsize, hcost, -, hload⟩ := C.exists_repConfig (hD hlist) hP hM
     exact (rolesBoundAt_le_totalCost _ _ C.c dc cfg hsize hload).trans
       (WithTop.coe_le_coe.mpr hcost)
   · exact zero_le
 
-/-- **The `lagrangian` bound is a lower bound** under (A1-NS), for every multiplier. -/
-theorem lagWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.contains "A1-NS" = true →
-    (C.network dc).A1NS) (hpt : C.p ≤ C.t) (mu : List ℤ) {P : Plan C.n C.t C.p}
-    (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
+/-- **The `lagrangian` bound is a lower bound** under schedulable domination, for every
+multiplier. -/
+theorem lagWith_le {dc : Fin C.n → Fin C.n → ℕ}
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) (mu : List ℤ)
+    {P : Plan C.n C.t C.p} (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
     C.lagWith C.dR C.dbR mu M ≤ (planCost C.c P : WithTop ℕ) := by
   unfold lagWith
   split_ifs with hlist
-  · obtain ⟨cfg, hsize, hcost, hcfg, hload⟩ := C.exists_repConfig (hA hlist) hpt hP hM
+  · obtain ⟨cfg, hsize, hcost, hcfg, hload⟩ := C.exists_repConfig (hD hlist) hP hM
     have hv := (C.lagData C.dR C.dbR mu M).value_le_totalCost cfg (fun k i hi => hcfg k i hi)
       (fun k => by
         have := hload k
@@ -401,16 +447,17 @@ theorem lagWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.contai
     exact (toNatTop_le hv).trans (WithTop.coe_le_coe.mpr hcost)
   · exact zero_le
 
-/-- **The `balanced` bound is a lower bound** under (A1-NS). -/
-theorem balWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.contains "A1-NS" = true →
-    (C.network dc).A1NS) (hp : 1 ≤ C.p) (hpt : C.p ≤ C.t) {P : Plan C.n C.t C.p}
+/-- **The `balanced` bound is a lower bound** under schedulable domination. -/
+theorem balWith_le {dc : Fin C.n → Fin C.n → ℕ}
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) (hp : 1 ≤ C.p)
+    (hpt : C.p ≤ C.t) {P : Plan C.n C.t C.p}
     (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
     C.balWith C.dR C.dbR M ≤ (planCost C.c P : WithTop ℕ) := by
   unfold balWith
   split_ifs with hlist
   · dsimp only
     split_ifs with hT
-    · obtain ⟨cfg, hsize, hcost, -, hload⟩ := C.exists_repConfig (hA hlist) hpt hP hM
+    · obtain ⟨cfg, hsize, hcost, -, hload⟩ := C.exists_repConfig (hD hlist) hP hM
       have hTmax : C.maxLevel C.rolesScale ≤ C.p * C.maxLevel C.rolesScale :=
         Nat.le_mul_of_pos_left _ hp
       refine le_trans ?_ (WithTop.coe_le_coe.mpr hcost)
@@ -426,21 +473,21 @@ theorem balWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.contai
     · exact zero_le
   · exact zero_le
 
-/-- **The `search` bound is a lower bound** under (A1-NS): if the search below `M` finds no
-configuration cheaper than `C'` (the previous point's cost) with a schedule faster than `M`,
-every feasible plan with makespan below `M` costs at least `C'`. Theorem 5.3, for every plan,
-turns the plan into a valid scheduled configuration with `s` landings, cost at most the plan's
-and closed form at most its makespan; on the representatives, in units of `rolesScale`, its
-closed form is at most the level of `M`, which the search rules out. -/
-theorem searchWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.contains "A1-NS" = true →
-    (C.network dc).A1NS) (hpt : C.p ≤ C.t) {P : Plan C.n C.t C.p}
+/-- **The `search` bound is a lower bound** under schedulable domination: if the search below
+`M` finds no configuration cheaper than `C'` (the previous point's cost) with a schedule faster
+than `M`, every feasible plan with makespan below `M` costs at least `C'`. Schedulable
+domination turns the plan into a valid scheduled configuration with `s` landings, cost at most
+the plan's and closed form at most its makespan; on the representatives, in units of
+`rolesScale`, its closed form is at most the level of `M`, which the search rules out. -/
+theorem searchWith_le {dc : Fin C.n → Fin C.n → ℕ}
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) {P : Plan C.n C.t C.p}
     (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
     C.searchWith C.dR C.dbR M ≤ (planCost C.c P : WithTop ℕ) := by
   unfold searchWith
   split_ifs with hlist hclosed
   · by_contra hlt
     push Not at hlt
-    obtain ⟨S, hS, hsize, -, hcost', htmpl⟩ := schedulableDomination_all hpt (hA hlist) hP
+    obtain ⟨S, hS, hsize, -, hcost', htmpl⟩ := hD hlist hP
     have hcost := hcost' C.c
     set rep := domRep3 C.d C.dbar C.c with hrep
     have hreple := domRep3_le C.d C.dbar C.c
@@ -468,20 +515,48 @@ theorem searchWith_le {dc : Fin C.n → Fin C.n → ℕ} (hA : C.assumptions.con
   · exact zero_le
   · exact zero_le
 
-/-- **Soundness of the v2 checker.** If `check` accepts a certificate, its points are exactly the
-Pareto front of every feasible plan, for every table `dc` of central flight durations that
-satisfies (A1-NS) if the certificate lists it, and for **every** table otherwise. The `relaxed`
-bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search` bounds (A1-NS),
-and `fastest closed` (S), which the checker tests. -/
-theorem check_sound (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
-    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS) :
+/-- An accepted certificate has `p ≤ t`. -/
+theorem le_of_check (h : C.check = true) : C.p ≤ C.t := by
+  simp only [check, headerOK, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h.1.1.1.1.1.1.2
+
+/-- **The checker tests alignment.** An accepted certificate that lists `T+AL` has aligned
+durations: `check` rejects a certificate that lists `T+AL` with a crossed pair of cities. -/
+theorem aligned_of_check (h : C.check = true) (hAL : C.assumptions.contains "T+AL" = true) :
+    C.aligned = true := by
+  simp only [check, headerOK, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at h
+  rcases h.1.1.1.1.2 with hno | hal
+  · rw [hAL] at hno
+    exact absurd hno (by decide)
+  · exact hal
+
+/-- **The checker rejects crossed durations.** A certificate that lists `T+AL` and has a crossed
+pair of cities, `d x < d y` and `d̄ y < d̄ x`, is rejected. -/
+theorem check_eq_false_of_crossed (hAL : C.assumptions.contains "T+AL" = true) {x y : Fin C.n}
+    (hd : C.d x < C.d y) (hdb : C.dbar y < C.dbar x) : C.check = false := by
+  by_contra h
+  have hal := C.aligned_of_check (Bool.not_eq_false _ ▸ h) hAL
+  simp only [aligned, decide_eq_true_eq] at hal
+  rcases hal x y with h' | h' <;> omega
+
+/-- **Soundness of the v2 checker under schedulable domination.** If `check` accepts a
+certificate, its points are exactly the Pareto front of every feasible plan, for every table
+`dc` of central flight durations under which every feasible plan is dominated by a scheduled
+configuration (`SchedDominated`) if the certificate lists `A1-NS` or `T+AL`, and for **every**
+table otherwise. The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced`
+and `search` bounds schedulable domination, and `fastest closed` (S), which the checker tests.
+Theorem 5.3 gives schedulable domination under (A1-NS) (`check_sound_A1NS`), and Theorem 5.12
+under the hub triangles (T) for the aligned durations of a certificate that lists `T+AL`
+(`check_sound_aligned`, CheckerAligned.lean). -/
+theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
   simp only [check, Bool.and_eq_true] at h
   obtain ⟨⟨⟨⟨hhead, hmono⟩, hplans⟩, hlast⟩, hbounds⟩ := h
   rw [boundsCheck_eq, Bool.and_eq_true] at hbounds
   obtain ⟨hfast, hgaps⟩ := hbounds
   simp only [headerOK, Bool.and_eq_true, decide_eq_true_eq] at hhead
-  obtain ⟨⟨⟨-, hp⟩, hpt⟩, -⟩ := hhead
+  obtain ⟨⟨⟨⟨-, hp⟩, hpt⟩, -⟩, -⟩ := hhead
   simp only [plansOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hplans
   -- Every bound named in the certificate is a lower bound.
   have hbound : ∀ g : Kind2, ∀ {P : Plan C.n C.t C.p}, Feasible (C.network dc) P →
@@ -489,10 +564,10 @@ theorem check_sound (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     intro g P hP M hM
     cases g with
     | relaxed => exact C.relaxedWith_le hpt _ hP hM
-    | roles => exact C.rolesWith_le hA hpt hP hM
-    | lagrangian mu => exact C.lagWith_le hA hpt mu hP hM
-    | balanced => exact C.balWith_le hA hp hpt hP hM
-    | search => exact C.searchWith_le hA hpt hP hM
+    | roles => exact C.rolesWith_le hD hP hM
+    | lagrangian mu => exact C.lagWith_le hD mu hP hM
+    | balanced => exact C.balWith_le hD hp hpt hP hM
+    | search => exact C.searchWith_le hD hP hM
     | _ => exact bot_le
   refine ⟨fun x hx => ?_, fun y hy => ?_, ?_⟩
   · -- 1. Every point is achieved by its plan.
@@ -560,22 +635,45 @@ theorem check_sound (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     · exact absurd (Prod.le_def.mp hle).1 (not_le.mpr hab.2)
     · exact absurd (Prod.le_def.mp hle).2 (not_le.mpr hab.1)
 
-/-- **Soundness under (A1-NS).** -/
+/-- **Soundness under (A1-NS)**, whatever the certificate lists: Theorem 5.3 gives schedulable
+domination. -/
 theorem check_sound_A1NS (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hA : (C.network dc).A1NS) : IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
-  C.check_sound h dc fun _ => hA
+  C.check_sound_of_schedDominated h dc fun _ => schedDominated_of_A1NS hA (C.le_of_check h)
 
-/-- **Soundness without assumption**, when the certificate does not list (A1-NS). -/
-theorem check_sound_of_not_A1NS (h : C.check = true)
-    (hno : C.assumptions.contains "A1-NS" = false) (dc : Fin C.n → Fin C.n → ℕ) :
+/-- A certificate that does not list `T+AL` gets the bounds on scheduled configurations only if
+it lists `A1-NS`. -/
+theorem contains_of_schedAssumed (hno : C.assumptions.contains "T+AL" = false)
+    (hs : C.schedAssumed = true) : C.assumptions.contains "A1-NS" = true := by
+  rw [schedAssumed, hno, Bool.or_false] at hs
+  exact hs
+
+/-- **Soundness of the v2 checker, for a certificate that does not list `T+AL`.** If `check`
+accepts such a certificate, its points are exactly the Pareto front of every feasible plan, for
+every table `dc` of central flight durations that satisfies (A1-NS) if the certificate lists it,
+and for **every** table otherwise. The `relaxed` bounds need no assumption, the `roles`,
+`lagrangian`, `balanced` and `search` bounds (A1-NS), and `fastest closed` (S), which the checker
+tests. For a certificate that lists `T+AL`: `check_sound_aligned` (CheckerAligned.lean). -/
+theorem check_sound (h : C.check = true) (hno : C.assumptions.contains "T+AL" = false)
+    (dc : Fin C.n → Fin C.n → ℕ)
+    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
-  C.check_sound h dc fun h' => absurd (hno ▸ h') (by decide)
+  C.check_sound_of_schedDominated h dc fun hs =>
+    schedDominated_of_A1NS (hA (C.contains_of_schedAssumed hno hs)) (C.le_of_check h)
 
-/-- **Soundness, minimal-elements form.** -/
-theorem check_sound_minimal (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+/-- **Soundness without assumption**, when the certificate lists neither (A1-NS) nor `T+AL`. -/
+theorem check_sound_of_not_A1NS (h : C.check = true)
+    (hno : C.assumptions.contains "A1-NS" = false)
+    (hnoT : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
+  C.check_sound h hnoT dc fun h' => absurd (hno ▸ h') (by decide)
+
+/-- **Soundness, minimal-elements form**, for a certificate that does not list `T+AL`. -/
+theorem check_sound_minimal (h : C.check = true) (hno : C.assumptions.contains "T+AL" = false)
+    (dc : Fin C.n → Fin C.n → ℕ)
     (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS) (x : ℕ × ℕ) :
     x ∈ C.front ↔ Minimal (· ∈ achievable (C.network dc) C.c C.t C.p) x :=
-  (C.check_sound h dc hA).mem_iff_minimal x
+  (C.check_sound h hno dc hA).mem_iff_minimal x
 
 end Cert2
 
