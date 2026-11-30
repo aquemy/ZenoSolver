@@ -1,0 +1,49 @@
+# corrupted: accepted/v2-work-crossed with a gap of kind work: a kind of the fastest point only
+zeno-certificate 2
+instance 3 3 2
+d 1 4 5
+dbar 9 4 5
+c 9 6 5
+assume T
+front 3
+24 16
+22 18
+20 20
+fastest work
+plan 1 2
+plane 1 4
+0 2 0 4 1
+2 0 4 8 0
+0 2 8 12 2
+2 4 12 16 2
+plane 2 4
+0 2 0 4 3
+2 4 4 8 3
+4 2 8 12 0
+2 4 12 16 1
+plan 2 2
+plane 1 4
+0 2 0 4 1
+2 0 4 8 0
+0 3 8 13 2
+3 4 13 18 2
+plane 2 4
+0 3 0 5 3
+3 4 5 10 3
+4 2 10 14 0
+2 4 14 18 1
+plan 3 2
+plane 1 4
+0 3 0 5 1
+3 0 5 10 0
+0 3 10 15 2
+3 4 15 20 2
+plane 2 4
+0 3 0 5 3
+3 4 5 10 3
+4 3 10 15 0
+3 4 15 20 1
+lower-bounds 2
+1 work
+2 relaxed
+end

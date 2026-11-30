@@ -51,6 +51,48 @@ $ lake exe zeno-check lpt.cert
 accepted: the 6 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound)
 ```
 
+## A certificate that rests on the work bound
+
+Format v2 certifies non-symmetric fronts. Its first point may rest on the work bound of
+[Proposition 3.7](../proofs.qmd#node-proposition-3-7): every plan has makespan at least
+$W = \lceil (2t - p)\,\min_i (d_i + \bar d_i)/p\rceil$ when the central flights satisfy the hub
+triangles (T). A certificate does not hold the central flights, so it lists the assumption `T`, and
+the checkers recompute $W$ from `d` and `dbar`. On the crossed instance $d = (1, 4, 5)$,
+$\bar d = (9, 4, 5)$, $c = (9, 6, 5)$, $t = 3$, $p = 2$ (`tests/aligned/work-crossed.dat`, whose table
+satisfies the triangle inequality), $W = \lceil 4 \cdot 8 / 2\rceil = 16$ is the makespan of the
+fastest plan, and the two gaps are closed by the relaxation:
+
+```text
+zeno-certificate 2
+instance 3 3 2
+d 1 4 5
+dbar 9 4 5
+c 9 6 5
+assume T
+front 3
+24 16
+22 18
+20 20
+fastest work
+plan 1 2
+…
+lower-bounds 2
+1 relaxed
+2 relaxed
+end
+```
+
+```text
+$ zeno check work-crossed.cert
+certificate accepted, assuming T
+$ lake exe zeno-check work-crossed.cert
+accepted: the 3 points are the Pareto front of all feasible plans (version 2, fastest work, all gaps relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_work)
+```
+
+The Lean theorem is [Theorem 8.9](../proofs.qmd#node-theorem-8-9). Without `T` (or `T+AL`, which
+states (T) as well) both checkers reject the certificate, and they reject `fastest work` whenever
+the first makespan is not $W$.
+
 ## The specification
 
 {{< include _certificate-format.md >}}

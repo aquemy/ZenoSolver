@@ -764,10 +764,24 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
      `searchWork`, and is the kind that closes the gap of Proposition 5.7, opened by harmful
      waiting.
 
+   The fastest makespan has the same bounds, at the level just below the fastest point, and one
+   more, the *work bound* {{< node "Proposition 3.7" >}}. Every passenger must be carried from
+   $C_I$ to $C_G$, at least $\Phi$ apart, $\Phi$ the shortest route between the two hubs in the
+   instance's central table; a plane that ends in $C_G$ climbs at most $\Phi$ more than it descends,
+   within the makespan $M$. So $pM \ge (2t - p)\Phi$, and no plan is faster than
+   $W = \lceil (2t - p)\Phi/p\rceil$, whatever the central flights. `zeno` reports $W$ and the
+   $\Phi$ it used, and counts the fastest point as certified when the fastest plan takes $W$. On
+   150 random instances with a crossed pair, within the triangle inequality, where only lemma R and
+   $W$ count, the fastest point is now certified on 101 instead of 7
+   ([E13](https://github.com/aquemy/ZenoSolver/tree/master/experiments/results/E13_work_bound)).
+
    If the Lean checker accepts a certificate of version 2, its points are the front for every table
    of central flights satisfying (A1-NS) when the certificate lists that assumption
    {{< node "Theorem 8.7" >}}, and for every table satisfying (T) when it lists `T+AL`, the checker
-   having tested that the durations are aligned {{< node "Theorem 8.8" >}}.
+   having tested that the durations are aligned {{< node "Theorem 8.8" >}}. A certificate holds no
+   central table, so its kind `fastest work` uses $\Phi = \min_i (d_i + \bar d_i)$, which is the
+   shortest route under (T): it lists `T`, and is sound for every table that satisfies (T)
+   {{< node "Theorem 8.9" >}}.
 3. *Report.* The front is exact when the fastest makespan is certified and every gap is closed.
    Otherwise `zeno` lists each open gap with its proved lower bound and the reason it stays open,
    rather than print a front it cannot prove ([command line](cli.qmd#front)). The refinement of

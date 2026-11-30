@@ -26,8 +26,10 @@ particular under (AΔ). Theorem 8.8, at the end of §8, states what the v2 check
 instances: a certificate may list the assumption `T+AL` in place of `A1-NS`, and Theorem 8.7 is now
 stated for the certificates that do not list it. Proposition 3.7, at the end of §3, is the work bound: a
 lower bound on the makespan of every plan from a potential on the flights, for every central table, and,
-under the hub triangles through either hub, the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$. No
-result is renumbered.
+under the hub triangles through either hub, the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$.
+Theorem 8.9, at the end of §8, states what the v2 checker accepts with it: the kind `fastest work`
+under the new assumption `T`, the hub triangles (T) without alignment; Theorems 8.7 and 8.8 now say what
+they ask of a table when a certificate lists `T`. No result is renumbered.
 
 ## 0. Status
 
@@ -39,6 +41,7 @@ result is renumbered.
 | H4, non-symmetric front | Corollary 5.6 | (A1-NS), $p \le t$ | `minimal_achievable_iff_schedPoints`, `minimal_achievable_iff_configPoints` |
 | H4 for aligned instances | Theorem 5.12, Corollary 5.13 | (T), aligned, $p \le t$ | `schedulableDomination_aligned`, `minimal_achievable_iff_schedPoints_aligned`, `minimal_achievable_iff_configPoints_aligned` |
 | H3 for aligned instances | Theorem 8.8 | (T) when `T+AL` is listed (v2); the checker tests alignment | `Cert2.check_sound_aligned`, `Cert2.aligned_of_check` |
+| H3 with the work bound | Theorem 8.9 | (T) when `T` is listed (v2); with neither `A1-NS` nor `T+AL`, (H) for the durations to $C_I$ or to $C_G$ | `Cert2.check_sound_work`, `Cert2.work_of_check` |
 | Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
@@ -530,7 +533,10 @@ applies with $\Phi = \min_i (d_i + \bar d_i)$.
 In (a), a larger $\Phi$ gives a stronger bound, and no potential has a $\Phi$ above the length of the
 shortest route from $C_I$ to $C_G$. The first inequality of (a) rounds down per plane, before the sum
 over the planes. Under (A1-NS), or under (T) for aligned durations, the bounds of §5 hold as well; (b)
-needs neither, and applies to the instance of Example 5.10, whose two cities are crossed.
+needs neither, and applies to the instance of Example 5.10, whose two cities are crossed. The solver
+knows the central table, so it takes $\Phi$ the length of the shortest route from $C_I$ to $C_G$ and
+$\varphi_i$ that of the shortest route from $C_I$ to $i$, capped at $\Phi$, a potential for every table;
+a certificate does not hold the table, so its kind `work` uses (b) (Theorem 8.9).
 
 ## 4. Symmetric front
 
@@ -1731,7 +1737,7 @@ formalised.
 trusting the solver. The format is `doc/certificate-format.md`. Two checkers read it: `zeno check` (C++,
 the reference reader) and the Lean checker `lake exe zeno-check`, whose soundness is proved below. A
 certificate lists the assumptions it is claimed under; both checkers reject one that lists an
-assumption other than `S`, `A1`, `A1|AD`, `A1-NS` and `T+AL` (in Lean in the parser,
+assumption other than `S`, `A1`, `A1|AD`, `A1-NS`, `T+AL` and `T` (in Lean in the parser,
 `Parse.knownAssumptions`, outside the verified `check`). A central table is not part of a certificate, so
 no checker tests it: the soundness theorems quantify over the tables.
 
@@ -1798,8 +1804,9 @@ $d$; `S` may be listed only if $d = \bar d$, and `T+AL` only if the durations ar
 1.8). Levels are full loads in units of the gcd $g$ of the weights:
 a plan of makespan below $M$ fits in level $\lfloor (M - 1)/g\rfloor$. A line `fastest <kind>` names the
 bound that rules out plans faster than $M_1$: the checker accepts $M_1 = 0$ (whatever the kind), the
-closed form of v1 (`closed`, symmetric instances only), or a bound of kind `relaxed`, `roles`, `balanced`
-or `search` that is $\infty$ at the level of $M_1$. Obligations 1 and 4 are those of v1. The kinds:
+closed form of v1 (`closed`, symmetric instances only), a bound of kind `relaxed`, `roles`, `balanced`
+or `search` that is $\infty$ at the level of $M_1$, or, for `work`, $M_1 = W = \lceil s \min_i (d_i +
+\bar d_i)/p\rceil$. Obligations 1 and 4 are those of v1. The kinds:
 
 * `relaxed`: the relaxation $L_e$ with the weight $2e_i = 2\min(d_i, \bar d_i)$ per landing (Lemma 3.5),
   under no assumption;
@@ -1808,6 +1815,10 @@ or `search` that is $\infty$ at the level of $M_1$. Obligations 1 and 4 are thos
   They are computed on the representatives of $\mathrm{domRep3}$ (Proposition
   6.6), with durations divided by the gcd of their $d$ and $\bar d$; a city that is not a representative
   is given a weight above every budget;
+* `work`, for the fastest point only, if the certificate lists `T` or `T+AL`: the work bound $W$ of
+  Proposition 3.7(b), which holds under (T), the hub triangles that both tokens state (Theorem 8.9).
+  `T` is (T) without alignment, so no checker tests anything for it, and it gives no bound to the four
+  kinds above;
 * `forest` is read, but the Lean v2 checker gives it no bound, so it never accepts a `forest` gap.
 
 **Proposition 8.3 (`roles` bound).** At level $T$, the `roles` bound is the larger of (A) the plane-by-plane
@@ -1880,7 +1891,8 @@ not report the gap closed. $\square$
 
 **Theorem 8.7 (v2 checker, H3).** If `Cert2.check` accepts a certificate of format v2 that does not list
 `T+AL`, its points are the Pareto front of the feasible plans of its instance, for every central table
-that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise.
+that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists `T`, and for every central
+table if it lists neither.
 
 *Lean:* `Cert2`, `Cert2.check`, `Cert2.fastestOK`, `Cert2.relaxedWith_le`, `Cert2.exists_repConfig`,
 `Cert2.rolesWith_le`, `Cert2.lagWith_le`, `Cert2.balWith_le`, `Cert2.searchWith_le`,
@@ -1896,8 +1908,9 @@ gcd; Propositions 8.3, 8.4 and 8.5 bound `roles`, `lagrangian` and `balanced`. F
 gives a valid scheduled configuration with cost at most $C'$ and $M_{\rm tmpl}$ at most the makespan,
 mapped to the representatives by Proposition 6.6 and to the scaled durations by `Sched.mul_tmpl_map_le`;
 by Proposition 8.6 its cost, hence $C'$, is at least the cost of the previous point, which is the bound
-of a closed search. A first point with $M_1 = 0$ needs no bound, and `closed` is Proposition 3.6.
-Theorem 8.1 concludes. $\square$
+of a closed search. A first point with $M_1 = 0$ needs no bound, and `closed` is Proposition 3.6. For
+`work`, `T` is listed (Theorem 8.9(a); `T+AL` is not), so (T) holds for the table and Proposition 3.7(b)
+bounds the makespan by $W = M_1$. Theorem 8.1 concludes. $\square$
 
 The proof covers instances with a city of $d_x = \bar d_x = 0$, as Theorem 5.3 does.
 
@@ -1921,11 +1934,11 @@ v2.
   satisfies (AΔ).
 * (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its
   instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if
-  the certificate lists `A1-NS` or `T+AL`: every feasible plan gives a valid scheduled configuration $S$
-  with $|S| = 2t - p$, landings that form a sub-multiset of the central landings of the plan, and
-  $M_{\rm tmpl}(S)$ at most the plan's makespan. In particular they are the front for every central table that satisfies (A1-NS); and
-  for every central table that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists
-  `T+AL`.
+  the certificate lists `A1-NS` or `T+AL`, and which satisfies (T) if it lists `T`: every feasible plan
+  gives a valid scheduled configuration $S$ with $|S| = 2t - p$, landings that form a sub-multiset of the
+  central landings of the plan, and $M_{\rm tmpl}(S)$ at most the plan's makespan. In particular they
+  are the front for every central table that satisfies (A1-NS); and for every central table that
+  satisfies (A1-NS) if the certificate lists `A1-NS`, and (T) if it lists `T+AL` or `T`.
 
 *Lean:* `Cert2.aligned`, `Cert2.aligned_iff`, `Cert2.schedAssumed`, `Cert2.aligned_of_check`,
 `Cert2.check_eq_false_of_crossed`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`
@@ -1938,14 +1951,62 @@ the network for every central table. (c) The proof of Theorem 8.7 uses (A1-NS) t
 the conclusion of Theorem 5.3: for Corollary 5.4, which bounds `roles`, `lagrangian` and `balanced`, and
 for the scheduled configuration that `search` rules out. So it gives the front under that conclusion,
 which is needed only when a bound of these kinds exists, that is, when `A1-NS` or `T+AL` is listed.
-Theorem 5.3 gives the conclusion under (A1-NS), as $p \le t$ by the header test. (b) By (a) the instance
-is aligned for every central table, so Theorem 5.12 gives the conclusion of Theorem 5.3 under (T), and
-(c) applies; (AΔ) implies (T) by Lemma 1.9. For the last claim of (c): if `T+AL` is listed, (T) holds
-and (b) applies; otherwise this is Theorem 8.7. $\square$
+`fastest work` needs the work bound, which holds under (T) by Proposition 3.7(b) and under the
+conclusion of Theorem 5.3 by Theorem 8.9(c); so if `T` is not listed, `T+AL` is, and the conclusion of
+Theorem 5.3 holds. Theorem 5.3 gives the conclusion under (A1-NS), as $p \le t$ by the header test.
+(b) By (a) the instance is aligned for every central table, so Theorem 5.12 gives the conclusion of
+Theorem 5.3 under (T), and (c) applies; (AΔ) implies (T) by Lemma 1.9; (T) gives the work bound if `T`
+is listed too. For the last claim of (c): if `T+AL` is listed, (T) holds and (b) applies; otherwise this
+is Theorem 8.7. $\square$
 
 The test of (a) cannot be dropped: with a crossed pair the conclusion of Theorem 5.3 can fail under (T)
 (Theorem 5.12, on the instance of Example 5.10). If a certificate lists both `A1-NS` and `T+AL`, either
 assumption on the central table suffices, by (b) and (c).
+
+*The work bound in certificates.* A certificate may name `work` for its fastest point: its first makespan
+is the work bound $W = \lceil s \min_i (d_i + \bar d_i)/p\rceil$ of Proposition 3.7(b), which the checker
+recomputes from the durations to the hubs (`workBound`). The bound holds under the hub triangles through
+$C_I$ or through $C_G$, a property of the central table, so it is assumed: the certificate lists `T`, the
+hub triangles (T) without alignment, or `T+AL`, which states (T) as well. Nothing about the durations is
+tested for `T`. `zeno` takes $\Phi$ the shortest route from $C_I$ to $C_G$ in its own table, which can be
+shorter than $\min_i (d_i + \bar d_i)$; under (T) the two are equal. So it writes `fastest work` only when
+the bound of its other kinds does not certify the fastest point, its table satisfies (T), and then $W$ is
+the first makespan; it lists `T` unless it lists `T+AL`. With a table that violates (T) it writes no
+certificate whose fastest point needs $W$. `zeno check` reads `T` and `work` as `Cert2.check` does.
+
+**Theorem 8.9 (v2 checker, the work bound, H3).** Let `Cert2.check` accept a certificate of format v2.
+
+* (a) If its `fastest` kind is `work` and its first makespan $M_1$ is not $0$, the certificate lists `T`
+  or `T+AL`, and $M_1 = W = \lceil s \min_i (d_i + \bar d_i)/p\rceil$.
+* (b) If the certificate lists neither `A1-NS` nor `T+AL`, its points are the Pareto front of the feasible
+  plans of its instance for every central table that satisfies (H) or (H) for the durations to $C_G$,
+  in particular for every central table that satisfies (T).
+* (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its
+  instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if
+  the certificate lists `A1-NS` or `T+AL`, and under which every feasible plan has makespan at least $W$
+  if its `fastest` kind is `work` and it lists `T` or `T+AL`. Under the conclusion of Theorem 5.3, every
+  feasible plan has makespan at least $W$.
+
+*Lean:* `WorkBounded`, `workBounded_of_hub`, `Network.ATriHub2.workBounded`, `SchedDominated.workBounded`
+(WorkBound.lean); `Cert2.triAssumed`, `Cert2.work_of_check`, `Cert2.check_sound_of_workBounded`,
+`Cert2.check_sound_work`, `Cert2.check_sound_work_hub2` (CheckerV2.lean).
+
+*Proof.* (a) Obligation (2) for `work` is that $M_1 = 0$, or that `T` or `T+AL` is listed and $M_1 =
+W$. (c) As in the proof of Theorem 8.7: the bounds other than `relaxed`, `closed` and `work` need the
+conclusion of Theorem 5.3, and they exist only if `A1-NS` or `T+AL` is listed. For `work`, a feasible
+plan has makespan at least $W = M_1$ by the hypothesis, which (a) makes available when $M_1 \ne 0$, so
+obligation (2) holds; Theorem 8.1 concludes. For the last claim: Corollary 5.4 gives a role
+configuration with $s$ landings whose role loads are at most the makespan $M$; the loads add up to the
+sum of $d_i + \bar d_i$ over the landings (Proposition 8.3, (B)), each at least $\min_i (d_i + \bar d_i)$,
+so $s \min_i (d_i + \bar d_i) \le pM$ and $M \ge W$. (b) With neither `A1-NS` nor `T+AL` listed, (c) needs
+only the work bound, which Proposition 3.7(b) gives under either family of hub triangles; (T) contains
+both (Definition 1.8). $\square$
+
+So a certificate that lists `T` and neither `A1-NS` nor `T+AL` holds for every table that satisfies (T),
+and one that lists `A1-NS` and `T` for every table that satisfies (A1-NS) (Theorem 8.8(c)). The token is
+an assumption, not a test: with a table that violates both families of hub triangles, a route through
+central flights can be shorter than every route through one city, and $W$ can then exceed the makespan
+of a feasible plan; Proposition 3.7(a) still holds, with the shorter $\Phi$.
 
 ## Changes from revision 2
 
@@ -2016,6 +2077,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | the open question at the end of §6.4 (aligned instances) | Definition 1.8, Lemma 1.9, Theorem 5.12 and Corollary 5.13, added to revision 3 |
 | — | Theorem 8.8 (v2 checker, aligned certificates), added to revision 3 |
 | — | Proposition 3.7 (work bound), added to revision 3 |
+| — | Theorem 8.9 (v2 checker, the work bound), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

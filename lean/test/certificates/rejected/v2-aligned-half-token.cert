@@ -1,4 +1,5 @@
-# corrupted: accepted/v2-aligned-search listing T, half of the token T+AL: an unknown assumption
+# corrupted: accepted/v2-aligned-search listing T, half of the token T+AL. T is the token of the work bound (the hub
+# triangles (T), without alignment); it gives no bound to roles, balanced or search gaps
 zeno-certificate 2
 instance 3 5 3
 d 1 6 13

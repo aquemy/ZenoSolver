@@ -6,6 +6,8 @@ module
 
 public import ZenoFront.Bridge
 public import ZenoFront.Aligned
+public import ZenoFront.NSFront
+public import ZenoFront.RoleBound
 
 /-!
 # The work bound (Proposition 3.7)
@@ -36,7 +38,7 @@ a potential for every `Φ ≤ d i + d̄ i` (`Network.ATriHub.isPotential`); unde
 `C_G` (`Network.ATriHubGoal`), `φ i = Φ − min(d̄ i, Φ)` is one (`Network.ATriHubGoal.isPotential`).
 So under either, and in particular under (T), `p · M ≥ (2t − p) · min_i (d i + d̄ i)`, with no
 other assumption on the central flights (`Feasible.work_bound_hub`, `Feasible.work_bound_goal`,
-`Feasible.minOf_work_le_makespan`).
+`Feasible.workBound_le_makespan`).
 
 A plane that may end anywhere (`FeasibleAnywhere`) ends where the potential is at most `Φ` as soon
 as `φ i ≤ Φ` for every city, which holds for the two potentials above: the same bounds hold for
@@ -59,6 +61,10 @@ the variant (`FeasibleAnywhere.work_bound` and its corollaries).
 * `ZenoFront.FeasibleAnywhere.work_bound`, `ZenoFront.FeasibleAnywhere.work_bound_hub`,
   `ZenoFront.FeasibleAnywhere.work_bound_goal`, `ZenoFront.FeasibleAnywhere.workBound_le_makespan`:
   the same for planes that may end anywhere.
+* `ZenoFront.WorkBounded`, `ZenoFront.workBounded_of_hub`, `ZenoFront.Network.ATriHub2.workBounded`,
+  `ZenoFront.SchedDominated.workBounded`: the networks on which `W` is a lower bound on the
+  makespan, as the `work` kind of the v2 checker uses them (CheckerV2.lean): under the hub
+  triangles, and under schedulable domination.
 -/
 
 @[expose] public section
@@ -270,25 +276,27 @@ theorem work_bound_of_routes {N : Network n} {φ : Fin n → ℕ} {Φ : ℕ}
     _ = p * (2 * ((planMakespan P + Φ) / 2)) := by ring
     _ ≤ p * (planMakespan P + Φ) := Nat.mul_le_mul_left p (Nat.mul_div_le _ 2)
 
-/-- The `⌈·⌉` form of an additive work bound: `⌈(2t − p) Φ / p⌉ ≤ M`. -/
-theorem ceil_work_le_of_le {Φ M : ℕ} (h : 2 * t * Φ ≤ p * (M + Φ)) :
-    ((2 * t - p) * Φ + p - 1) / p ≤ M := by
+/-- `⌈a / p⌉ ≤ M` as soon as `a ≤ M · p`, with `⌈a / p⌉` written `(a + p − 1) / p` in `ℕ`. -/
+theorem ceil_div_le_of_le_mul {a M : ℕ} (h : a ≤ M * p) : (a + p - 1) / p ≤ M := by
   rcases Nat.eq_zero_or_pos p with rfl | hp
   · simp
-  have hsub : (2 * t - p) * Φ ≤ M * p := by
-    rcases Nat.le_total p (2 * t) with hle | hle
-    · have e : (2 * t - p) * Φ + p * Φ = 2 * t * Φ := by
-        rw [← Nat.add_mul, Nat.sub_add_cancel hle]
-      have h' : 2 * t * Φ ≤ M * p + p * Φ := by
-        rw [Nat.mul_comm M p, ← Nat.mul_add]
-        exact h
-      omega
-    · simp [Nat.sub_eq_zero_of_le hle]
-  generalize (2 * t - p) * Φ = a at hsub ⊢
   have hlt : a + p - 1 < (M + 1) * p := by
     rw [Nat.add_mul, Nat.one_mul]
     omega
   exact Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul hp).mpr hlt)
+
+/-- The `⌈·⌉` form of an additive work bound: `⌈(2t − p) Φ / p⌉ ≤ M`. -/
+theorem ceil_work_le_of_le {Φ M : ℕ} (h : 2 * t * Φ ≤ p * (M + Φ)) :
+    ((2 * t - p) * Φ + p - 1) / p ≤ M := by
+  refine ceil_div_le_of_le_mul ?_
+  rcases Nat.le_total p (2 * t) with hle | hle
+  · have e : (2 * t - p) * Φ + p * Φ = 2 * t * Φ := by
+      rw [← Nat.add_mul, Nat.sub_add_cancel hle]
+    have h' : 2 * t * Φ ≤ M * p + p * Φ := by
+      rw [Nat.mul_comm M p, ← Nat.mul_add]
+      exact h
+    omega
+  · simp [Nat.sub_eq_zero_of_le hle]
 
 /-! ### Proposition 3.7 -/
 
@@ -431,5 +439,49 @@ theorem FeasibleAnywhere.workBound_le_makespan {N : Network n} (h : N.ATriHub �
   rcases h with h | h
   · exact ceil_work_le_of_le (hP.work_bound_hub h hΦ)
   · exact ceil_work_le_of_le (hP.work_bound_goal h hΦ)
+
+/-! ### Networks on which the bound `W` holds -/
+
+/-- **The work bound holds** for the network: every feasible plan has makespan at least
+`W = ⌈(2t − p) · min_i (d i + d̄ i) / p⌉`. This is what the `work` kind of a certificate uses of
+the central table. It holds under the hub triangles through either hub, so under (T)
+(`workBounded_of_hub`, `Network.ATriHub2.workBounded`), and under schedulable domination, so
+under (A1-NS) (`SchedDominated.workBounded`). -/
+def WorkBounded (N : Network n) (t p : ℕ) : Prop :=
+  ∀ ⦃P : Plan n t p⦄, Feasible N P → workBound N.d N.dbar t p ≤ planMakespan P
+
+/-- Proposition 3.7(b): the work bound holds under the hub triangles through `C_I` or through
+`C_G`. -/
+theorem workBounded_of_hub {N : Network n} (h : N.ATriHub ∨ N.ATriHubGoal) :
+    WorkBounded N t p :=
+  fun _ hP => hP.workBound_le_makespan h
+
+/-- The work bound holds under (T). -/
+theorem Network.ATriHub2.workBounded {N : Network n} (h : N.ATriHub2) : WorkBounded N t p :=
+  workBounded_of_hub (.inl h.hub)
+
+/-- **The work bound holds under schedulable domination**, whatever the central table: a
+feasible plan gives a role configuration with `2t − p` landings and every role load at most the
+makespan (Corollary 5.4), the role loads add up to the crossing weights `d + d̄` of the landings
+(`sum_roleLoad_eq_load_fill`), and a crossing weighs at least `min_i (d i + d̄ i)`. -/
+theorem SchedDominated.workBounded {N : Network n} (hD : SchedDominated N t p) :
+    WorkBounded N t p := by
+  intro P hP
+  obtain ⟨cfg, hsize, -, -, hload⟩ := hD.exists_roleConfig hP
+  refine ceil_div_le_of_le_mul ?_
+  have hsum := sum_roleLoad_eq_load_fill N.d N.dbar N.dc cfg
+  have hfill := card_mul_minOf_le_sum (fillW N.d N.dbar) (∑ k, cfg.groups k)
+  have hcard : (∑ k, cfg.groups k).card = 2 * t - p := by
+    rw [← hsize, size_eq_card_landings]
+    rfl
+  have hle : ∑ k, cfg.roleLoad N k ≤ ∑ _k : Fin p, planMakespan P :=
+    Finset.sum_le_sum fun k _ => hload k
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at hle
+  rw [hcard] at hfill
+  calc (2 * t - p) * minOf (fun i => N.d i + N.dbar i)
+      ≤ ((∑ k, cfg.groups k).map (fillW N.d N.dbar)).sum := hfill
+    _ = ∑ k, cfg.roleLoad N k := hsum.symm
+    _ ≤ p * planMakespan P := hle
+    _ = planMakespan P * p := Nat.mul_comm _ _
 
 end ZenoFront

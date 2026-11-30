@@ -5,6 +5,9 @@ the list is the front (§8, Theorem 8.1). The Lean checkers of formats v1 and v2
 (Theorems 8.2 and 8.7), with one proposition per bound kind of format v2. A v2 certificate may rest
 on Theorem 5.12 instead of (A1-NS): it lists `T+AL`, the checker tests that its durations are
 aligned, and it is sound for every central table that satisfies the hub triangles (T) (Theorem 8.8).
+Its fastest point may rest on the work bound of Proposition 3.7: the kind `fastest work` under the
+token `T`, the hub triangles (T) without alignment, also for durations with a crossed pair of cities
+(Theorem 8.9).
 
 ### Theorem 8.1 (obligations imply the front) {#node-theorem-8-1}
 
@@ -20,7 +23,7 @@ point of $\mathcal S$ with makespan below $M_{i+1}$ has cost at least $C_i$, and
 $\mathcal S$ has cost at least $C_r$, then the list is the Pareto front of $\mathcal S$.
 
 ::: {.node-lean}
-Lean: [`isParetoFront_of_obligations` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L244-L263)
+Lean: [`isParetoFront_of_obligations` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L244-L263)
 :::
 
 ```{=html}
@@ -86,10 +89,10 @@ theorem isParetoFront_of_obligations {S : Set (ℕ × ℕ)} {F : List (ℕ × �
     (h₄ : ∀ x ∈ F.getLast?, ∀ y ∈ S, x.1 ≤ y.1) : IsParetoFront S F := …
 ```
 
-[`lean/ZenoFront/Checker.lean`, lines 244–263](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L244-L263){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Checker.lean`, lines 244–263](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L244-L263){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`exists_le_of_chain` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L195-L214)
+Further declarations: [`exists_le_of_chain` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L195-L214)
 :::
 
 
@@ -113,7 +116,7 @@ with a floor function, such as $\mathbb Q$ or $\mathbb R$ (Lemma 1.3), and, for 
 (H), for the plans whose planes end anywhere.
 
 ::: {.node-lean}
-Lean: [`Cert.check_sound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L419-L465), [`Cert.check_sound_rat_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RationalPlans.lean#L312-L342), [`Cert.check_sound_anywhere_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Bridge.lean#L598-L611)
+Lean: [`Cert.check_sound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L419-L465), [`Cert.check_sound_rat_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RationalPlans.lean#L312-L342), [`Cert.check_sound_anywhere_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L598-L611)
 :::
 
 ```{=html}
@@ -156,8 +159,9 @@ $d$; `S` may be listed only if $d = \bar d$, and `T+AL` only if the durations ar
 1.8). Levels are full loads in units of the gcd $g$ of the weights:
 a plan of makespan below $M$ fits in level $\lfloor (M - 1)/g\rfloor$. A line `fastest <kind>` names the
 bound that rules out plans faster than $M_1$: the checker accepts $M_1 = 0$ (whatever the kind), the
-closed form of v1 (`closed`, symmetric instances only), or a bound of kind `relaxed`, `roles`, `balanced`
-or `search` that is $\infty$ at the level of $M_1$. Obligations 1 and 4 are those of v1. The kinds:
+closed form of v1 (`closed`, symmetric instances only), a bound of kind `relaxed`, `roles`, `balanced`
+or `search` that is $\infty$ at the level of $M_1$, or, for `work`, $M_1 = W = \lceil s \min_i (d_i +
+\bar d_i)/p\rceil$. Obligations 1 and 4 are those of v1. The kinds:
 
 * `relaxed`: the relaxation $L_e$ with the weight $2e_i = 2\min(d_i, \bar d_i)$ per landing (Lemma 3.5),
   under no assumption;
@@ -166,6 +170,10 @@ or `search` that is $\infty$ at the level of $M_1$. Obligations 1 and 4 are thos
   They are computed on the representatives of $\mathrm{domRep3}$ (Proposition
   6.6), with durations divided by the gcd of their $d$ and $\bar d$; a city that is not a representative
   is given a weight above every budget;
+* `work`, for the fastest point only, if the certificate lists `T` or `T+AL`: the work bound $W$ of
+  Proposition 3.7(b), which holds under (T), the hub triangles that both tokens state (Theorem 8.9).
+  `T` is (T) without alignment, so no checker tests anything for it, and it gives no bound to the four
+  kinds above;
 * `forest` is read, but the Lean v2 checker gives it no bound, so it never accepts a `forest` gap.
 
 ```{=html}
@@ -196,7 +204,7 @@ theorem check_sound_hub (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/Checker.lean`, lines 419–465](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L419-L465){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Checker.lean`, lines 419–465](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L419-L465){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert.check_sound_rat_hub` [machine-checked]{.badge .ok}
 
@@ -211,7 +219,7 @@ theorem check_sound_rat_hub (h : C.check = true) (dc : Fin C.n → Fin C.n → �
       (C.front.map fun x => (x.1, (x.2 : 𝕂))) := …
 ```
 
-[`lean/ZenoFront/RationalPlans.lean`, lines 312–342](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RationalPlans.lean#L312-L342){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/RationalPlans.lean`, lines 312–342](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RationalPlans.lean#L312-L342){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert.check_sound_anywhere_hub` [machine-checked]{.badge .ok}
 
@@ -224,10 +232,10 @@ theorem check_sound_anywhere_hub (h : C.check = true) (dc : Fin C.n → Fin C.n 
     IsParetoFront (achievableAnywhere (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/Bridge.lean`, lines 598–611](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Bridge.lean#L598-L611){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Bridge.lean`, lines 598–611](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L598-L611){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert.check` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L368-L370), [`planOK_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Simulate.lean#L146-L154), [`Cert` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L155-L168), [`Cert.gapLevel` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L284-L286), [`Cert.gapBound_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L372-L384), [`Cert.forestGapBound_le_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L386-L403), [`Cert.check_sound_relaxed` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L479-L484), [`planOK` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Simulate.lean#L139-L144), [`load_eq_scale_mul` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Relaxation.lean#L172-L178), [`forestBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/TreeBound.lean#L574-L579), [`forestBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/TreeBound.lean#L581-L591), [`Cert.exists_le_of_admissible` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Bridge.lean#L543-L596), [`Cert.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L467-L471), [`Cert.check_sound_A1` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L473-L477), [`Cert.check_sound_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/Checker.lean#L486-L492)
+Further declarations: [`Cert.check` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L368-L370), [`planOK_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Simulate.lean#L146-L154), [`Cert` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L155-L168), [`Cert.gapLevel` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L284-L286), [`Cert.gapBound_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L372-L384), [`Cert.forestGapBound_le_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L386-L403), [`Cert.check_sound_relaxed` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L479-L484), [`planOK` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Simulate.lean#L139-L144), [`load_eq_scale_mul` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Relaxation.lean#L172-L178), [`forestBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/TreeBound.lean#L574-L579), [`forestBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/TreeBound.lean#L581-L591), [`Cert.exists_le_of_admissible` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Bridge.lean#L543-L596), [`Cert.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L467-L471), [`Cert.check_sound_A1` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L473-L477), [`Cert.check_sound_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/Checker.lean#L486-L492)
 :::
 
 
@@ -251,7 +259,7 @@ $G_{d + \bar d}[s][pT]$, the least cost of $s$ landings of weight $d + \bar d$ w
 the cost of every role configuration with $s$ landings and every $\lambda_k \le T$.
 
 ::: {.node-lean}
-Lean: [`rolesBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L202-L264)
+Lean: [`rolesBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L202-L264)
 :::
 
 ```{=html}
@@ -291,10 +299,10 @@ theorem rolesBoundAt_le_totalCost (d dbar c : Fin n → ℕ) (dc : Fin n → Fin
       (oneplaneTable (fillW d dbar) c (p * Tmax) s) T ≤ (totalCost c cfg.groups : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/RoleBound.lean`, lines 202–264](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L202-L264){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/RoleBound.lean`, lines 202–264](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L202-L264){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L413-L424), [`sum_roleLoad_eq_load_fill` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L186-L200), [`fillW` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L54-L55), [`lowW` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L57-L58), [`roleM` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L82-L85), [`roleM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L107-L159), [`rolesBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/RoleBound.lean#L165-L173), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L388-L411)
+Further declarations: [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L439-L450), [`sum_roleLoad_eq_load_fill` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L186-L200), [`fillW` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L54-L55), [`lowW` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L57-L58), [`roleM` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L82-L85), [`roleM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L107-L159), [`rolesBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/RoleBound.lean#L165-L173), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L414-L437)
 :::
 
 
@@ -320,7 +328,7 @@ $\mathrm{fill}_i$, a drop-off $\mathrm{drop}_i$ and a pick-up $\mathrm{pick}_i$ 
 and $2\bar d_i$ in the checker).
 
 ::: {.node-lean}
-Lean: [`LagData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/LagrangianBound.lean#L323-L381)
+Lean: [`LagData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/LagrangianBound.lean#L323-L381)
 :::
 
 ```{=html}
@@ -358,10 +366,10 @@ theorem LagData.value_le_totalCost (D : LagData n) (cfg : RoleConfig n p)
     D.value p (size cfg.groups) ≤ ((totalCost D.c cfg.groups : ℤ) : WithTop ℤ) := …
 ```
 
-[`lean/ZenoFront/LagrangianBound.lean`, lines 323–381](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/LagrangianBound.lean#L323-L381){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/LagrangianBound.lean`, lines 323–381](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/LagrangianBound.lean#L323-L381){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L426-L448), [`LagData` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/LagrangianBound.lean#L85-L94), [`LagData.lagM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/LagrangianBound.lean#L160-L268)
+Further declarations: [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L452-L474), [`LagData` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/LagrangianBound.lean#L85-L94), [`LagData.lagM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/LagrangianBound.lean#L160-L268)
 :::
 
 
@@ -386,7 +394,7 @@ cost of every role configuration with $s$ landings and every $\lambda_k \le T$, 
 crossing table that the checker builds.
 
 ::: {.node-lean}
-Lean: [`BalData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/BalancedBound.lean#L676-L700), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L450-L474)
+Lean: [`BalData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/BalancedBound.lean#L874-L898), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L476-L500)
 :::
 
 ```{=html}
@@ -418,34 +426,20 @@ $\square$
 **Lean** `ZenoFront.BalData.value_le_totalCost` [machine-checked]{.badge .ok}
 
 ```lean
-
-theorem RoleConfig.two_links_add_le : 2 * cfg.links + p ≤ size cfg.groups := by
-  have hc : ∑ k, (cfg.dminus k).card = ∑ k, (cfg.dplus k).card := by
-    rw [← Multiset.card_sum, ← Multiset.card_sum, cfg.sum_dplus_eq]
-  have h₁ : ∀ k, (cfg.dplus k).card + (cfg.dminus k).card + 1 ≤ (cfg.groups k).card := by
-    intro k
-    rw [cfg.card_groups_eq]
-    obtain ⟨r, hr⟩ := cfg.odd_card_cross k
-    omega
-  have := Finset.sum_le_sum fun k (_ : k ∈ (univ : Finset (Fin p))) => h₁ k
-  simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    smul_eq_mul, mul_one, hc] at this
-  unfold RoleConfig.links
-  rw [size]
-  omega
-
-theorem RoleConfig.natAbs_delta (k : Fin p) (i : Fin n) :
-    (cfg.delta k i).natAbs = (cfg.dplus k).count i + (cfg.dminus k).count i := by
-  unfold RoleConfig.delta
-  rcases cfg.count_dplus_or k i with h | h <;> rw [h] <;> omega
-
-/-- **Every plane's imbalance has norm at most the number of links.** -/
-theorem RoleConfig.norm_delta_le (k : Fin p) :
-    ∑ i, (cfg.delta k i).natAbs ≤ cfg.links := by
-  have hbal : 
+/-- **The `balanced` program is a lower bound** on the cost of every balanced role configuration
+with `s` landings and role loads at most `T`, for durations `dR`, `dbR` (scaled) when the program
+weighs a drop-off `2 dR`, a pick-up `2 dbR`, `links ≥ (s − p)/2`, and `G` bounds the crossings. -/
+theorem BalData.value_le_totalCost (D : BalData n) (dR dbR : Fin n → ℕ)
+    (dc : Fin n → Fin n → ℕ) (hdW : D.dW = fun i => 2 * dR i)
+    (hpW : D.pW = fun i => 2 * dbR i) (hlinks : D.s ≤ 2 * D.links + p)
+    (hG : ∀ r τ (Y : Multiset (Fin n)), Y.card = r → r ≤ D.s → τ ≤ D.T →
+      load (fillW dR dbR) Y ≤ τ → D.G r τ ≤ cost D.c Y)
+    (cfg : RoleConfig n p) (hsize : size cfg.groups = D.s)
+    (hload : ∀ k, cfg.roleLoad ⟨dR, dbR, dc⟩ k ≤ D.T) :
+    D.value p ≤ (totalCost D.c cfg.groups : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/BalancedBound.lean`, lines 676–700](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/BalancedBound.lean#L676-L700){.lean-src}
+[`lean/ZenoFront/BalancedBound.lean`, lines 874–898](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/BalancedBound.lean#L874-L898){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.balWith_le` [machine-checked]{.badge .ok}
 
@@ -458,10 +452,10 @@ theorem balWith_le {dc : Fin C.n → Fin C.n → ℕ}
     C.balWith C.dR C.dbR M ≤ (planCost C.c P : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 450–474](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L450-L474){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 476–500](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L476-L500){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`BalData.layers_dominate` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/BalancedBound.lean#L275-L329), [`RoleConfig.norm_prefix_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/BalancedBound.lean#L524-L556), [`BalData` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/BalancedBound.lean#L93-L103), [`RoleConfig.planeOpts` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/BalancedBound.lean#L519-L522)
+Further declarations: [`BalData.layers_dominate` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/BalancedBound.lean#L426-L480), [`RoleConfig.norm_prefix_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/BalancedBound.lean#L722-L754), [`BalData` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/BalancedBound.lean#L102-L112), [`RoleConfig.planeOpts` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/BalancedBound.lean#L717-L720)
 :::
 
 
@@ -485,7 +479,7 @@ drop-offs of the same city, self links included) reports the gap closed at level
 scheduled configuration with $s$ landings and cost below $C$ has $M_{\rm tmpl} > T$.
 
 ::: {.node-lean}
-Lean: [`SearchData.closed_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SearchGap.lean#L313-L485)
+Lean: [`SearchData.closed_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SearchGap.lean#L313-L485)
 :::
 
 ```{=html}
@@ -522,10 +516,10 @@ theorem closed_sound (h : D.closed = true) (S : Sched n D.p) (hv : S.Valid)
     D.T < S.tmpl D.d D.db := …
 ```
 
-[`lean/ZenoFront/SearchGap.lean`, lines 313–485](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SearchGap.lean#L313-L485){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/SearchGap.lean`, lines 313–485](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SearchGap.lean#L313-L485){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L476-L516), [`SearchData` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SearchGap.lean#L111-L120), [`SearchData.opts` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SearchGap.lean#L151-L159), [`SearchData.tuples` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SearchGap.lean#L161-L168), [`SearchData.assignments` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SearchGap.lean#L180-L184), [`SearchData.closed` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SearchGap.lean#L203-L208), [`Sched.mul_tmpl_map_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/SchedMap.lean#L117-L151)
+Further declarations: [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L502-L542), [`SearchData` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SearchGap.lean#L111-L120), [`SearchData.opts` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SearchGap.lean#L151-L159), [`SearchData.tuples` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SearchGap.lean#L161-L168), [`SearchData.assignments` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SearchGap.lean#L180-L184), [`SearchData.closed` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SearchGap.lean#L203-L208), [`Sched.mul_tmpl_map_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/SchedMap.lean#L117-L151)
 :::
 
 
@@ -544,10 +538,11 @@ Further declarations: [`Cert2.searchWith_le` ↗](https://github.com/aquemy/Zeno
 ::: {.node-body}
 **Theorem 8.7 (v2 checker, H3).** If `Cert2.check` accepts a certificate of format v2 that does not list
 `T+AL`, its points are the Pareto front of the feasible plans of its instance, for every central table
-that satisfies (A1-NS) if the certificate lists `A1-NS`, and for every central table otherwise.
+that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists `T`, and for every central
+table if it lists neither.
 
 ::: {.node-lean}
-Lean: [`Cert2.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L651-L662)
+Lean: [`Cert2.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L725-L739)
 :::
 
 ```{=html}
@@ -566,8 +561,9 @@ gcd; Propositions 8.3, 8.4 and 8.5 bound `roles`, `lagrangian` and `balanced`. F
 gives a valid scheduled configuration with cost at most $C'$ and $M_{\rm tmpl}$ at most the makespan,
 mapped to the representatives by Proposition 6.6 and to the scaled durations by `Sched.mul_tmpl_map_le`;
 by Proposition 8.6 its cost, hence $C'$, is at least the cost of the previous point, which is the bound
-of a closed search. A first point with $M_1 = 0$ needs no bound, and `closed` is Proposition 3.6.
-Theorem 8.1 concludes. $\square$
+of a closed search. A first point with $M_1 = 0$ needs no bound, and `closed` is Proposition 3.6. For
+`work`, `T` is listed (Theorem 8.9(a); `T+AL` is not), so (T) holds for the table and Proposition 3.7(b)
+bounds the makespan by $W = M_1$. Theorem 8.1 concludes. $\square$
 
 ```{=html}
 </details>
@@ -610,20 +606,23 @@ writes no certificate that needs one of the four kinds. `zeno check` reads `T+AL
 ```lean
 /-- **Soundness of the v2 checker, for a certificate that does not list `T+AL`.** If `check`
 accepts such a certificate, its points are exactly the Pareto front of every feasible plan, for
-every table `dc` of central flight durations that satisfies (A1-NS) if the certificate lists it,
-and for **every** table otherwise. The `relaxed` bounds need no assumption, the `roles`,
-`lagrangian`, `balanced` and `search` bounds (A1-NS), and `fastest closed` (S), which the checker
-tests. For a certificate that lists `T+AL`: `check_sound_aligned` (CheckerAligned.lean). -/
+every table `dc` of central flight durations that satisfies (A1-NS) if the certificate lists
+`A1-NS` and the hub triangles (T) if it lists `T`; so for **every** table if it lists neither.
+The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search`
+bounds (A1-NS), `fastest closed` (S), which the checker tests, and `fastest work` (T) (or
+(A1-NS), `check_sound_A1NS`). For a certificate that lists `T+AL`: `check_sound_aligned`
+(CheckerAligned.lean). -/
 theorem check_sound (h : C.check = true) (hno : C.assumptions.contains "T+AL" = false)
     (dc : Fin C.n → Fin C.n → ℕ)
-    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS) :
+    (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS)
+    (hT : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 651–662](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L651-L662){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 725–739](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L725-L739){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.check` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L325-L327), [`Cert2` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L108-L120), [`Cert2.fastestOK` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L272-L286), [`Cert2.relaxedWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L335-L347), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L388-L411), [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L413-L424), [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L426-L448), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L450-L474), [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L476-L516)
+Further declarations: [`Cert2.check` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L351-L353), [`Cert2` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L127-L139), [`Cert2.fastestOK` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L296-L312), [`Cert2.relaxedWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L361-L373), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L414-L437), [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L439-L450), [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L452-L474), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L476-L500), [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L502-L542)
 :::
 
 
@@ -650,14 +649,14 @@ v2.
   satisfies (AΔ).
 * (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its
   instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if
-  the certificate lists `A1-NS` or `T+AL`: every feasible plan gives a valid scheduled configuration $S$
-  with $|S| = 2t - p$, landings that form a sub-multiset of the central landings of the plan, and
-  $M_{\rm tmpl}(S)$ at most the plan's makespan. In particular they are the front for every central table that satisfies (A1-NS); and
-  for every central table that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists
-  `T+AL`.
+  the certificate lists `A1-NS` or `T+AL`, and which satisfies (T) if it lists `T`: every feasible plan
+  gives a valid scheduled configuration $S$ with $|S| = 2t - p$, landings that form a sub-multiset of the
+  central landings of the plan, and $M_{\rm tmpl}(S)$ at most the plan's makespan. In particular they
+  are the front for every central table that satisfies (A1-NS); and for every central table that
+  satisfies (A1-NS) if the certificate lists `A1-NS`, and (T) if it lists `T+AL` or `T`.
 
 ::: {.node-lean}
-Lean: [`Cert2.aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L523-L531), [`Cert2.check_eq_false_of_crossed` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L533-L540), [`Cert2.check_sound_aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerAligned.lean#L57-L67), [`Cert2.check_sound_aligned_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerAligned.lean#L69-L74), [`Cert2.check_sound_of_schedDominated` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L542-L636), [`Cert2.check_sound_A1NS` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L638-L642), [`Cert2.check_sound_listed` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerAligned.lean#L83-L94)
+Lean: [`Cert2.aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L549-L557), [`Cert2.check_eq_false_of_crossed` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L559-L566), [`Cert2.check_sound_aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerAligned.lean#L57-L68), [`Cert2.check_sound_aligned_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerAligned.lean#L70-L75), [`Cert2.check_sound_of_schedDominated` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L687-L709), [`Cert2.check_sound_A1NS` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L711-L716), [`Cert2.check_sound_listed` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerAligned.lean#L84-L97)
 :::
 
 ```{=html}
@@ -672,10 +671,13 @@ the network for every central table. (c) The proof of Theorem 8.7 uses (A1-NS) t
 the conclusion of Theorem 5.3: for Corollary 5.4, which bounds `roles`, `lagrangian` and `balanced`, and
 for the scheduled configuration that `search` rules out. So it gives the front under that conclusion,
 which is needed only when a bound of these kinds exists, that is, when `A1-NS` or `T+AL` is listed.
-Theorem 5.3 gives the conclusion under (A1-NS), as $p \le t$ by the header test. (b) By (a) the instance
-is aligned for every central table, so Theorem 5.12 gives the conclusion of Theorem 5.3 under (T), and
-(c) applies; (AΔ) implies (T) by Lemma 1.9. For the last claim of (c): if `T+AL` is listed, (T) holds
-and (b) applies; otherwise this is Theorem 8.7. $\square$
+`fastest work` needs the work bound, which holds under (T) by Proposition 3.7(b) and under the
+conclusion of Theorem 5.3 by Theorem 8.9(c); so if `T` is not listed, `T+AL` is, and the conclusion of
+Theorem 5.3 holds. Theorem 5.3 gives the conclusion under (A1-NS), as $p \le t$ by the header test.
+(b) By (a) the instance is aligned for every central table, so Theorem 5.12 gives the conclusion of
+Theorem 5.3 under (T), and (c) applies; (AΔ) implies (T) by Lemma 1.9; (T) gives the work bound if `T`
+is listed too. For the last claim of (c): if `T+AL` is listed, (T) holds and (b) applies; otherwise this
+is Theorem 8.7. $\square$
 
 ```{=html}
 </details>
@@ -692,6 +694,17 @@ and (b) applies; otherwise this is Theorem 8.7. $\square$
 The test of (a) cannot be dropped: with a crossed pair the conclusion of Theorem 5.3 can fail under (T)
 (Theorem 5.12, on the instance of Example 5.10). If a certificate lists both `A1-NS` and `T+AL`, either
 assumption on the central table suffices, by (b) and (c).
+
+*The work bound in certificates.* A certificate may name `work` for its fastest point: its first makespan
+is the work bound $W = \lceil s \min_i (d_i + \bar d_i)/p\rceil$ of Proposition 3.7(b), which the checker
+recomputes from the durations to the hubs (`workBound`). The bound holds under the hub triangles through
+$C_I$ or through $C_G$, a property of the central table, so it is assumed: the certificate lists `T`, the
+hub triangles (T) without alignment, or `T+AL`, which states (T) as well. Nothing about the durations is
+tested for `T`. `zeno` takes $\Phi$ the shortest route from $C_I$ to $C_G$ in its own table, which can be
+shorter than $\min_i (d_i + \bar d_i)$; under (T) the two are equal. So it writes `fastest work` only when
+the bound of its other kinds does not certify the fastest point, its table satisfies (T), and then $W$ is
+the first makespan; it lists `T` unless it lists `T+AL`. With a table that violates (T) it writes no
+certificate whose fastest point needs $W$. `zeno check` reads `T` and `work` as `Cert2.check` does.
 
 ```{=html}
 </details>
@@ -715,7 +728,7 @@ theorem aligned_of_check (h : C.check = true) (hAL : C.assumptions.contains "T+A
     C.aligned = true := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 523–531](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L523-L531){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 549–557](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L549-L557){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_eq_false_of_crossed` [machine-checked]{.badge .ok}
 
@@ -726,7 +739,7 @@ theorem check_eq_false_of_crossed (hAL : C.assumptions.contains "T+AL" = true) {
     (hd : C.d x < C.d y) (hdb : C.dbar y < C.dbar x) : C.check = false := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 533–540](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L533-L540){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 559–566](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L559-L566){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_aligned` [machine-checked]{.badge .ok}
 
@@ -742,7 +755,7 @@ theorem check_sound_aligned (h : C.check = true) (hAL : C.assumptions.contains "
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerAligned.lean`, lines 57–67](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerAligned.lean#L57-L67){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerAligned.lean`, lines 57–68](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerAligned.lean#L57-L68){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_aligned_ATri` [machine-checked]{.badge .ok}
 
@@ -754,7 +767,7 @@ theorem check_sound_aligned_ATri (h : C.check = true)
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerAligned.lean`, lines 69–74](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerAligned.lean#L69-L74){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerAligned.lean`, lines 70–75](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerAligned.lean#L70-L75){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_of_schedDominated` [machine-checked]{.badge .ok}
 
@@ -762,29 +775,33 @@ theorem check_sound_aligned_ATri (h : C.check = true)
 /-- **Soundness of the v2 checker under schedulable domination.** If `check` accepts a
 certificate, its points are exactly the Pareto front of every feasible plan, for every table
 `dc` of central flight durations under which every feasible plan is dominated by a scheduled
-configuration (`SchedDominated`) if the certificate lists `A1-NS` or `T+AL`, and for **every**
-table otherwise. The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced`
-and `search` bounds schedulable domination, and `fastest closed` (S), which the checker tests.
-Theorem 5.3 gives schedulable domination under (A1-NS) (`check_sound_A1NS`), and Theorem 5.12
-under the hub triangles (T) for the aligned durations of a certificate that lists `T+AL`
-(`check_sound_aligned`, CheckerAligned.lean). -/
+configuration (`SchedDominated`) if the certificate lists `A1-NS` or `T+AL`, and which satisfies
+the hub triangles (T) if the certificate lists `T`; so for **every** table if it lists none of
+the three. The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and
+`search` bounds schedulable domination, and `fastest closed` (S), which the checker tests.
+`fastest work` needs the work bound of Proposition 3.7, which holds under (T), and under
+schedulable domination (`SchedDominated.workBounded`): so a certificate that lists `T+AL` and
+not `T` needs no hypothesis for it. Theorem 5.3 gives schedulable domination under (A1-NS)
+(`check_sound_A1NS`), and Theorem 5.12 under the hub triangles (T) for the aligned durations of
+a certificate that lists `T+AL` (`check_sound_aligned`, CheckerAligned.lean). -/
 theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
-    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) :
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
+    (hT : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 542–636](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L542-L636){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 687–709](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L687-L709){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_A1NS` [machine-checked]{.badge .ok}
 
 ```lean
 /-- **Soundness under (A1-NS)**, whatever the certificate lists: Theorem 5.3 gives schedulable
-domination. -/
+domination, under which the work bound holds as well. -/
 theorem check_sound_A1NS (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hA : (C.network dc).A1NS) : IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 638–642](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L638-L642){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 711–716](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L711-L716){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_listed` [machine-checked]{.badge .ok}
 
@@ -792,18 +809,181 @@ theorem check_sound_A1NS (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
 /-- **Soundness of the v2 checker, for the assumptions a certificate lists.** If `check` accepts
 a certificate, its points are exactly the Pareto front of every feasible plan, for every table
 `dc` of central flight durations that satisfies (A1-NS) if the certificate lists `A1-NS` and the
-hub triangles (T) if it lists `T+AL`; so for **every** table if it lists neither. If it lists
-both, either assumption suffices (`check_sound_A1NS`, `check_sound_aligned`). -/
+hub triangles (T) if it lists `T+AL` or `T`; so for **every** table if it lists none of them. If
+it lists `A1-NS` and `T+AL`, either assumption suffices (`check_sound_A1NS`,
+`check_sound_aligned`). -/
 theorem check_sound_listed (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS)
-    (hT : C.assumptions.contains "T+AL" = true → (C.network dc).ATriHub2) :
+    (hT : C.assumptions.contains "T+AL" = true → (C.network dc).ATriHub2)
+    (hW : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerAligned.lean`, lines 83–94](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerAligned.lean#L83-L94){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerAligned.lean`, lines 84–97](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerAligned.lean#L84-L97){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L138-L140), [`Cert2.aligned_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L142-L146), [`Cert2.schedAssumed` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerV2.lean#L148-L152), [`Cert2.network_aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/c9ad3487efb039d26e984e62b4815b2b337c7b07/lean/ZenoFront/CheckerAligned.lean#L50-L55)
+Further declarations: [`Cert2.aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L157-L159), [`Cert2.aligned_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L161-L165), [`Cert2.schedAssumed` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L167-L171), [`Cert2.network_aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerAligned.lean#L50-L55)
+:::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Theorem 8.9 (v2 checker, the work bound, H3) {#node-theorem-8-9}
+
+::: {.node-badge}
+[machine-checked]{.badge .ok}
+:::
+
+::: {.node-body}
+**Theorem 8.9 (v2 checker, the work bound, H3).** Let `Cert2.check` accept a certificate of format v2.
+
+* (a) If its `fastest` kind is `work` and its first makespan $M_1$ is not $0$, the certificate lists `T`
+  or `T+AL`, and $M_1 = W = \lceil s \min_i (d_i + \bar d_i)/p\rceil$.
+* (b) If the certificate lists neither `A1-NS` nor `T+AL`, its points are the Pareto front of the feasible
+  plans of its instance for every central table that satisfies (H) or (H) for the durations to $C_G$,
+  in particular for every central table that satisfies (T).
+* (c) Whatever the certificate lists, its points are the Pareto front of the feasible plans of its
+  instance for every central table under which the conclusion of Theorem 5.3 holds for the instance if
+  the certificate lists `A1-NS` or `T+AL`, and under which every feasible plan has makespan at least $W$
+  if its `fastest` kind is `work` and it lists `T` or `T+AL`. Under the conclusion of Theorem 5.3, every
+  feasible plan has makespan at least $W$.
+
+::: {.node-lean}
+Lean: [`Cert2.work_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L568-L580), [`Cert2.check_sound_work` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L759-L772), [`Cert2.check_sound_work_hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L774-L780), [`Cert2.check_sound_of_workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L582-L685), [`SchedDominated.workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L463-L485)
+:::
+
+```{=html}
+<details class="node-more"><summary>Proof</summary>
+```
+
+theory note, §8 · ledger `thm-checker-v2-work`
+
+*Proof.* (a) Obligation (2) for `work` is that $M_1 = 0$, or that `T` or `T+AL` is listed and $M_1 =
+W$. (c) As in the proof of Theorem 8.7: the bounds other than `relaxed`, `closed` and `work` need the
+conclusion of Theorem 5.3, and they exist only if `A1-NS` or `T+AL` is listed. For `work`, a feasible
+plan has makespan at least $W = M_1$ by the hypothesis, which (a) makes available when $M_1 \ne 0$, so
+obligation (2) holds; Theorem 8.1 concludes. For the last claim: Corollary 5.4 gives a role
+configuration with $s$ landings whose role loads are at most the makespan $M$; the loads add up to the
+sum of $d_i + \bar d_i$ over the landings (Proposition 8.3, (B)), each at least $\min_i (d_i + \bar d_i)$,
+so $s \min_i (d_i + \bar d_i) \le pM$ and $M \ge W$. (b) With neither `A1-NS` nor `T+AL` listed, (c) needs
+only the work bound, which Proposition 3.7(b) gives under either family of hub triangles; (T) contains
+both (Definition 1.8). $\square$
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+So a certificate that lists `T` and neither `A1-NS` nor `T+AL` holds for every table that satisfies (T),
+and one that lists `A1-NS` and `T` for every table that satisfies (A1-NS) (Theorem 8.8(c)). The token is
+an assumption, not a test: with a table that violates both families of hub triangles, a route through
+central flights can be shorter than every route through one city, and $W$ can then exceed the makespan
+of a feasible plan; Proposition 3.7(a) still holds, with the shorter $\Phi$.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `WorkBounded`, `workBounded_of_hub`, `Network.ATriHub2.workBounded`, `SchedDominated.workBounded`
+(WorkBound.lean); `Cert2.triAssumed`, `Cert2.work_of_check`, `Cert2.check_sound_of_workBounded`,
+`Cert2.check_sound_work`, `Cert2.check_sound_work_hub2` (CheckerV2.lean).
+
+**Lean** `ZenoFront.Cert2.work_of_check` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The `work` kind.** An accepted certificate whose `fastest` kind is `work` and whose first
+makespan is not `0` lists `T` or `T+AL`, and its first makespan is the work bound `W`. -/
+theorem work_of_check (h : C.check = true) (hw : C.fastest = .work) :
+    ∀ x ∈ C.front.head?, x.2 = 0 ∨
+      (C.triAssumed = true ∧ x.2 = workBound C.d C.dbar C.t C.p) := …
+```
+
+[`lean/ZenoFront/CheckerV2.lean`, lines 568–580](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L568-L580){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.Cert2.check_sound_work` [machine-checked]{.badge .ok}
+
+```lean
+/-- **Soundness of the v2 checker for the certificates that rest on the work bound alone.** If
+`check` accepts a certificate that lists neither `A1-NS` nor `T+AL`, its points are exactly the
+Pareto front of every feasible plan, for every table `dc` of central flight durations that
+satisfies the hub triangles through `C_I` or through `C_G`; in particular for every table that
+satisfies (T), the assumption `T` states. Without `A1-NS` or `T+AL` the kinds `roles`,
+`lagrangian`, `balanced` and `search` give the bound `0`, so the only bound that uses the central
+table is `fastest work`, through the work bound of Proposition 3.7. -/
+theorem check_sound_work (h : C.check = true) (hA : C.assumptions.contains "A1-NS" = false)
+    (hAL : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ)
+    (hT : (C.network dc).ATriHub ∨ (C.network dc).ATriHubGoal) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
+```
+
+[`lean/ZenoFront/CheckerV2.lean`, lines 759–772](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L759-L772){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.Cert2.check_sound_work_hub2` [machine-checked]{.badge .ok}
+
+```lean
+/-- **Theorem 8.9(b) under (T)**, the assumption `T` states: (T) contains the hub triangles
+through `C_I`. -/
+theorem check_sound_work_hub2 (h : C.check = true) (hA : C.assumptions.contains "A1-NS" = false)
+    (hAL : C.assumptions.contains "T+AL" = false) (dc : Fin C.n → Fin C.n → ℕ)
+    (hT : (C.network dc).ATriHub2) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
+```
+
+[`lean/ZenoFront/CheckerV2.lean`, lines 774–780](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L774-L780){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.Cert2.check_sound_of_workBounded` [machine-checked]{.badge .ok}
+
+```lean
+/-- **Soundness of the v2 checker, in terms of what its bounds use of the central table.** If
+`check` accepts a certificate, its points are exactly the Pareto front of every feasible plan,
+for every table `dc` of central flight durations such that
+
+* every feasible plan is dominated by a scheduled configuration (`SchedDominated`), if the
+  certificate lists `A1-NS` or `T+AL`;
+* the work bound holds (`WorkBounded`: every feasible plan has makespan at least `W`), if the
+  `fastest` kind is `work` and the certificate lists `T` or `T+AL`.
+
+The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search`
+bounds schedulable domination, `fastest closed` (S), which the checker tests, and `fastest work`
+the work bound. -/
+theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
+    (hW : C.fastest = .work → C.triAssumed = true → WorkBounded (C.network dc) C.t C.p) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
+```
+
+[`lean/ZenoFront/CheckerV2.lean`, lines 582–685](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L582-L685){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.SchedDominated.workBounded` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The work bound holds under schedulable domination**, whatever the central table: a
+feasible plan gives a role configuration with `2t − p` landings and every role load at most the
+makespan (Corollary 5.4), the role loads add up to the crossing weights `d + d̄` of the landings
+(`sum_roleLoad_eq_load_fill`), and a crossing weighs at least `min_i (d i + d̄ i)`. -/
+theorem SchedDominated.workBounded {N : Network n} (hD : SchedDominated N t p) :
+    WorkBounded N t p := …
+```
+
+[`lean/ZenoFront/WorkBound.lean`, lines 463–485](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L463-L485){.lean-src} (statement only; the proof is elided)
+
+::: {.node-lean}
+Further declarations: [`WorkBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L445-L451), [`workBounded_of_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L453-L457), [`Network.ATriHub2.workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L459-L461), [`Cert2.triAssumed` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/CheckerV2.lean#L173-L176), [`ceil_div_le_of_le_mul` ↗](https://github.com/aquemy/ZenoSolver/blob/36fc0b0032600e886f0bbf6243e6d646af265a88/lean/ZenoFront/WorkBound.lean#L279-L286)
 :::
 
 

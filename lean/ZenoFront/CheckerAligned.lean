@@ -36,7 +36,7 @@ checker.
 * `ZenoFront.Cert2.check_sound_aligned_ATri`: in particular for every table that satisfies (AΔ).
 * `ZenoFront.Cert2.check_sound_listed`: for any accepted certificate, the points are the front
   for every central table that satisfies the assumptions it lists, (A1-NS) for `A1-NS` and (T)
-  for `T+AL`.
+  for `T+AL` and for `T`.
 -/
 
 @[expose] public section
@@ -63,8 +63,9 @@ violate (A1-NS). -/
 theorem check_sound_aligned (h : C.check = true) (hAL : C.assumptions.contains "T+AL" = true)
     (dc : Fin C.n → Fin C.n → ℕ) (hT : (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front :=
-  C.check_sound_of_schedDominated h dc fun _ =>
-    schedDominated_of_aligned hT (C.network_aligned_of_check h hAL dc) (C.le_of_check h)
+  C.check_sound_of_schedDominated h dc (fun _ =>
+    schedDominated_of_aligned hT (C.network_aligned_of_check h hAL dc) (C.le_of_check h))
+    fun _ => hT
 
 /-- **Theorem 8.8 under (AΔ)**, which implies (T). -/
 theorem check_sound_aligned_ATri (h : C.check = true)
@@ -83,15 +84,17 @@ theorem check_sound_aligned_minimal (h : C.check = true)
 /-- **Soundness of the v2 checker, for the assumptions a certificate lists.** If `check` accepts
 a certificate, its points are exactly the Pareto front of every feasible plan, for every table
 `dc` of central flight durations that satisfies (A1-NS) if the certificate lists `A1-NS` and the
-hub triangles (T) if it lists `T+AL`; so for **every** table if it lists neither. If it lists
-both, either assumption suffices (`check_sound_A1NS`, `check_sound_aligned`). -/
+hub triangles (T) if it lists `T+AL` or `T`; so for **every** table if it lists none of them. If
+it lists `A1-NS` and `T+AL`, either assumption suffices (`check_sound_A1NS`,
+`check_sound_aligned`). -/
 theorem check_sound_listed (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hA : C.assumptions.contains "A1-NS" = true → (C.network dc).A1NS)
-    (hT : C.assumptions.contains "T+AL" = true → (C.network dc).ATriHub2) :
+    (hT : C.assumptions.contains "T+AL" = true → (C.network dc).ATriHub2)
+    (hW : C.assumptions.contains "T" = true → (C.network dc).ATriHub2) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
   by_cases hAL : C.assumptions.contains "T+AL" = true
   · exact C.check_sound_aligned h hAL dc (hT hAL)
-  · exact C.check_sound h (Bool.eq_false_iff.mpr hAL) dc hA
+  · exact C.check_sound h (Bool.eq_false_iff.mpr hAL) dc hA hW
 
 end Cert2
 

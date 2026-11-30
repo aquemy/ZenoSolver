@@ -398,6 +398,9 @@ the list is the front (§8, Theorem 8.1). The Lean checkers of formats v1 and v2
 (Theorems 8.2 and 8.7), with one proposition per bound kind of format v2. A v2 certificate may rest
 on Theorem 5.12 instead of (A1-NS): it lists `T+AL`, the checker tests that its durations are
 aligned, and it is sound for every central table that satisfies the hub triangles (T) (Theorem 8.8).
+Its fastest point may rest on the work bound of Proposition 3.7: the kind `fastest work` under the
+token `T`, the hub triangles (T) without alignment, also for durations with a crossed pair of cities
+(Theorem 8.9).
 '''
 
 [[node]]
@@ -439,6 +442,11 @@ lean = ["ZenoFront.Cert2", "ZenoFront.Cert2.check", "ZenoFront.Cert2.fastestOK",
 section = "certificates"
 label = "Theorem 8.8"
 lean = ["ZenoFront.Cert2.aligned", "ZenoFront.Cert2.aligned_iff", "ZenoFront.Cert2.schedAssumed", "ZenoFront.Cert2.aligned_of_check", "ZenoFront.Cert2.check_eq_false_of_crossed", "ZenoFront.Cert2.check_sound_of_schedDominated", "ZenoFront.Cert2.check_sound_A1NS", "ZenoFront.Cert2.network_aligned_of_check", "ZenoFront.Cert2.check_sound_aligned", "ZenoFront.Cert2.check_sound_aligned_ATri", "ZenoFront.Cert2.check_sound_listed"]
+
+[[node]]
+section = "certificates"
+label = "Theorem 8.9"
+lean = ["ZenoFront.WorkBounded", "ZenoFront.workBounded_of_hub", "ZenoFront.Network.ATriHub2.workBounded", "ZenoFront.SchedDominated.workBounded", "ZenoFront.Cert2.triAssumed", "ZenoFront.Cert2.work_of_check", "ZenoFront.Cert2.check_sound_of_workBounded", "ZenoFront.Cert2.check_sound_work", "ZenoFront.Cert2.check_sound_work_hub2"]
 
 
 # The main results, shown first on the page: the four headline theorems of §0 of the note, and the
@@ -506,7 +514,8 @@ label = "Theorem 8.7"
 name = "The v2 checker is sound (H3)"
 text = '''For non-symmetric instances, a format v2 certificate that `Cert2.check` accepts and that does not
 list `T+AL` lists exactly the Pareto front, for every central table satisfying (A1-NS) when the
-certificate lists it, and for every table otherwise.'''
+certificate lists it and the hub triangles (T) when it lists `T`, and for every table if it lists
+neither.'''
 
 [[main]]
 label = "Theorem 8.8"

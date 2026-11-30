@@ -16,6 +16,13 @@ target_link_libraries(ut-aligned PRIVATE zeno::core zeno_build_settings)
 add_test(NAME ut-aligned COMMAND ut-aligned)
 set_tests_properties(ut-aligned PROPERTIES TIMEOUT 600)
 
+# The work bound (Proposition 3.7): W from the shortest route, its use on the
+# fastest point, and certificates with `fastest work` and the token T.
+add_executable(ut-work ut-work.cpp)
+target_link_libraries(ut-work PRIVATE zeno::core zeno_build_settings)
+add_test(NAME ut-work COMMAND ut-work)
+set_tests_properties(ut-work PROPERTIES TIMEOUT 600)
+
 # The PDDL writer against the domain file.
 add_executable(ut-pddl ut-pddl.cpp)
 target_link_libraries(ut-pddl PRIVATE zeno::core zeno_build_settings)
@@ -148,7 +155,7 @@ set_tests_properties(aligned/certificate PROPERTIES LABELS "certificate" TIMEOUT
 add_test(NAME aligned/crossed
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
             "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/example-5-10.dat|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/example-5-10.cert" -DCODE=1
-            "-DEXPECT=hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 < 3, dbar 3 > 1)@warning: central flights violate (A1-NS)@Theorem 5.12 does not apply either: the durations are not aligned@fastest makespan not certified@the front is a bracket@no certificate: @and the durations are not aligned"
+            "-DEXPECT=hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 < 3, dbar 3 > 1)@warning: central flights violate (A1-NS)@Theorem 5.12 does not apply either: the durations are not aligned@fastest makespan not certified (no plan is faster than 8, and the bound that reaches 10 needs@the front is a bracket@no certificate: @and the durations are not aligned@work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G"
             "-DREJECT=the front is exact@violates the hub triangles"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
@@ -157,6 +164,34 @@ add_test(NAME aligned/short-flight
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/short-flight.dat|--stats" -DCODE=0
             "-DEXPECT=hub durations are aligned@Theorem 5.12 does not apply either: the central flight between c1 and c2 (2) violates the hub triangles (T)@0 of 4 gaps certified; the front is a bracket@unproved gap between makespans 7 and 9: closed by the roles bound, which needs (A1-NS), or (T) and aligned durations@flights: A1-NS no, T no, aligned yes, crossed pairs 0, route none"
             "-DREJECT=the front is exact@durations are not aligned"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+######################################################################################
+### The work bound (Proposition 3.7), at the command line
+######################################################################################
+#
+# aligned/work-crossed.dat: d = (1, 4, 5), dbar = (9, 4, 5), t = 3, p = 2, a table within the
+# triangle inequality, hence (T), that violates (A1-NS); city 1 is crossed with the other two. Only
+# lemma R (4) and the work bound (W = 16) count, and W is the makespan of the fastest plan.
+# aligned/work-shortcut.dat: a central flight of 1 between d = (1, 9), dbar = (9, 1): the shortest
+# route from C_I to C_G (3) goes through it, and W = 6 is below every plan zeno finds.
+
+add_test(NAME work/crossed
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/work-crossed.dat|--stats" -DCODE=0
+            "-DEXPECT=hub durations are not aligned: 2 crossed pairs@fastest makespan certified; 2 of 2 gaps certified; the front is exact@W = ceil((2t - p) Phi / p) = 16, where Phi = 8 is the shortest route from C_I to C_G@so W certifies it@work bound: Phi 8, W 16, one-city Phi 8, one-city W 16, lemma R 4, bracket 4, lower 16, fastest achieved 16, certifies yes, needed yes"
+            "-DREJECT=assuming@unproved"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME work/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/work-crossed.dat"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/work-crossed.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(work/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[^+]")
+add_test(NAME work/shortcut
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/work-shortcut.dat|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/work-shortcut.cert" -DCODE=1
+            "-DEXPECT=fastest makespan not certified (no plan is faster than 6, and the bound that reaches 28 needs@W = ceil((2t - p) Phi / p) = 6, where Phi = 3 is the shortest route from C_I to C_G in the central flight table (through central flights; min_i (d_i + dbar_i) = 10)@no certificate: "
+            "-DREJECT=the front is exact"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
 ######################################################################################

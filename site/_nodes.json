@@ -460,5 +460,12 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Theorem 8.9": {
+"anchor": "node-theorem-8-9",
+"title": "Theorem 8.9 (v2 checker, the work bound, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }

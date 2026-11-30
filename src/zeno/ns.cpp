@@ -40,9 +40,14 @@ Time firstFinite(Time lo, Time hi, F f)
 }
 } // namespace
 
+bool BracketResult::fastestByWork() const
+{
+    return !upper.empty() && work.bound == upper.front().makespan;
+}
+
 bool BracketResult::exact() const
 {
-    return !upper.empty() && fastestLower == upper.front().makespan &&
+    return !upper.empty() && (fastestLower == upper.front().makespan || fastestByWork()) &&
            std::ranges::none_of(gapProof, [](GapProof g) { return g == GapProof::Open; });
 }
 
@@ -73,6 +78,10 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
     const int Q = r.maxTree();
 
     BracketResult result;
+    // The work bound (Proposition 3.7): the only bound that reads the central
+    // flights. It is not used below, so the bracket and its proofs are what
+    // they were without it; it certifies the fastest point when they do not.
+    result.work = workBound(instance);
     auto& stats = result.stats;
     stats.lowestLevel = lo;
     stats.highestLevel = hi;
@@ -147,7 +156,7 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
     const auto rolesAt = [&](Time T) { return roles.bound(T); };
     const Time fastestRelaxed = firstFinite(0, maxLevel, relaxedAt);
     const Time fastestRoles = firstFinite(fastestRelaxed, maxLevel, rolesAt);
-    result.fastestLower = r.makespanPerLevel * fastestRelaxed;
+    result.fastestLower = result.fastestRelaxed = r.makespanPerLevel * fastestRelaxed;
     if(r.makespanPerLevel * fastestRoles > result.fastestLower)
     {
         result.fastestLower = r.makespanPerLevel * fastestRoles;

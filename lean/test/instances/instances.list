@@ -8,6 +8,9 @@
 # v2z0 has a city with d = dbar = 0, which Theorem 5.3 covers like any other instance.
 # The v2al* instances are aligned, with a central table that satisfies (T) and violates (A1-NS):
 # zeno certifies them by Theorem 5.12, and their certificates list T+AL (Theorem 8.8).
+# The v2w* instances are crossed, with a central table within the triangle inequality, hence (T):
+# the fastest makespan is the work bound W of Proposition 3.7, their certificates have
+# `fastest work` and list T (Theorem 8.9), and every gap is relaxed.
 r155|-n 8 -t 11 -p 2 -d @DATA@/r155.dat
 r169|-n 7 -t 7 -p 4 -d @DATA@/r169.dat
 r225|-n 10 -t 15 -p 7 -d @DATA@/r225.dat
@@ -26,3 +29,5 @@ v2p65|-n 2 -t 7 -p 4 -d @DATA@/v2p65.dat
 v2z0|-n 2 -t 7 -p 4 -d @DATA@/v2z0.dat
 v2al-lag|-n 4 -t 4 -p 3 -d @DATA@/v2al-lag.dat
 v2al-search|-n 3 -t 5 -p 3 -d @DATA@/v2al-search.dat
+v2w-crossed|-n 3 -t 3 -p 2 -d @DATA@/v2w-crossed.dat
+v2w-one|-n 2 -t 4 -p 2 -d @DATA@/v2w-one.dat

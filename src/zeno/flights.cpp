@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <limits>
+#include <stdexcept>
 
 namespace zeno
 {
@@ -119,6 +121,66 @@ FlightAssumptions checkFlights(const Instance& in)
                     break;
                 }
         }
+    return out;
+}
+
+Time workBoundOf(Time phi, int t, int p)
+{
+    const Time segments = 2 * static_cast<Time>(t) - p;
+    return (segments * phi + p - 1) / p;
+}
+
+WorkBound workBound(const Instance& in)
+{
+    const int n = in.n();
+    const auto at = [](int v) { return static_cast<std::size_t>(v); };
+    // Shortest routes from C_I to every central city (Dijkstra on the complete
+    // graph of the cities). A route through C_G is at least as long as the
+    // shortest route to C_G, so it cannot shorten a capped distance.
+    std::vector<Time> distance = in.d;
+    std::vector<char> done(at(n), 0);
+    for(int round = 0; round < n; ++round)
+    {
+        int next = -1;
+        for(int i = 0; i < n; ++i)
+            if(!done[at(i)] && (next < 0 || distance[at(i)] < distance[at(next)]))
+                next = i;
+        done[at(next)] = 1;
+        for(int j = 0; j < n; ++j)
+            if(!done[at(j)])
+                distance[at(j)] = std::min(distance[at(j)], distance[at(next)] + in.centralFlight(next, j));
+    }
+    WorkBound out;
+    out.phi = out.hubPhi = std::numeric_limits<Time>::max();
+    for(int i = 0; i < n; ++i)
+    {
+        out.phi = std::min(out.phi, distance[at(i)] + in.dbar[at(i)]);
+        out.hubPhi = std::min(out.hubPhi, in.d[at(i)] + in.dbar[at(i)]);
+    }
+    out.potential.resize(at(n));
+    for(int i = 0; i < n; ++i)
+        out.potential[at(i)] = std::min(distance[at(i)], out.phi);
+
+    // The hypotheses of Proposition 3.7 on this potential: it changes by at
+    // most the duration of the flight between C_I and i, between i and C_G,
+    // and between i and j. The bound rests on this check, not on the search above.
+    const auto& phi = out.potential;
+    const auto fail = [] { throw std::logic_error("workBound: the shortest-route potential fails the conditions of Proposition 3.7"); };
+    for(int i = 0; i < n; ++i)
+    {
+        if(phi[at(i)] < 0 || phi[at(i)] > in.d[at(i)] || out.phi > phi[at(i)] + in.dbar[at(i)] || phi[at(i)] > out.phi + in.dbar[at(i)])
+            fail();
+        for(int j = i + 1; j < n; ++j)
+        {
+            const Time flight = in.centralFlight(i, j);
+            if(phi[at(i)] > phi[at(j)] + flight || phi[at(j)] > phi[at(i)] + flight)
+                fail();
+        }
+    }
+    if(out.phi < 0 || out.phi > out.hubPhi)
+        fail();
+    out.bound = workBoundOf(out.phi, in.t, in.p);
+    out.hubBound = workBoundOf(out.hubPhi, in.t, in.p);
     return out;
 }
 } // namespace zeno

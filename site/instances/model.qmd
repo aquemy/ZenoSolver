@@ -39,7 +39,11 @@ The front `zeno` prints is exact for symmetric instances under (A1), and by the 
 [Theorem 4.5](../proofs.qmd#node-theorem-4-5) under (AΔ) as well. For non-symmetric ones it
 is exact wherever the certified bracket closes, under (A1-NS) when a bound needs it, or under (T)
 for an aligned instance (the note's [Theorem 5.12](../proofs.qmd#node-theorem-5-12));
-[command line](../solver/cli.qmd#front).
+[command line](../solver/cli.qmd#front). Whatever the central flights, no plan is faster than the
+work bound $\lceil (2t - p)\Phi/p\rceil$, $\Phi$ the shortest route from $C_I$ to $C_G$
+([Proposition 3.7](../proofs.qmd#node-proposition-3-7)); under (T) the shortest route crosses a
+single city, so $\Phi = \min_i (d_i + \bar d_i)$, which is what a certificate that lists the
+assumption `T` states ([Theorem 8.9](../proofs.qmd#node-theorem-8-9)).
 
 ## Data files {#data-files}
 
