@@ -347,9 +347,10 @@ def late_links(I, orders, match=None):
 
 
 def template(I, t, p, orders, match=None):
-    """The earliest-start template of the schedule (orders; at every city the k-th smallest drop level is
-    matched with the k-th smallest pick level): every forward sweep carries one passenger. Returns
-    (routes, journeys, makespan) in flowplan's format, or None if the precedence graph has a cycle."""
+    """The earliest-start template of the schedule (orders, and the matching `match` from the pieces with a
+    central top to the pieces with that bottom; by default the level-sorted one): every forward sweep carries
+    one passenger. Returns (routes, journeys, makespan) in flowplan's format, or None if the precedence graph has
+    a cycle."""
     L = I.L
     walks = [walk_of(I, o) for o in orders]
     # events: for each plane, its landing sequence; forward sweeps are maximal runs between turns
@@ -427,8 +428,8 @@ def template(I, t, p, orders, match=None):
 
 
 def heaviest_chain(I, orders, match=None):
-    """Theorem B(a) on a line: L + 2 * (the largest sum of level windows along a chain of hand-overs), with
-    the level-sorted matching of `template`; None if the precedence graph has a cycle. A chain starts on a
+    """Theorem B(a) on a line: L + 2 * (the largest sum of level windows along a chain of hand-overs), for the
+    matching `match` (by default the level-sorted one); None if the precedence graph has a cycle. A chain starts on a
     plane at level 0, stays on it up to a drop, jumps to the matched pick on another plane, and so on, and
     ends at the end of a plane; its windows are the level intervals spent on each plane."""
     p = len(orders)
@@ -481,7 +482,7 @@ def heaviest_chain(I, orders, match=None):
 
 def chunk_config(I, t, p, rng):
     """Corollary 3.3: cut the virtual walk (t - p laps from L down to 0) into p consecutive chunks at
-    points; returns a configuration or None if the random cut points are not points of Q."""
+    points; returns (configuration, the cut matching) or None if the random cut points are not points of Q."""
     H = t - p
     total = H * I.L
     cuts = sorted(rng.sample(range(1, total), p - 1)) if total > p - 1 else None
@@ -502,7 +503,15 @@ def chunk_config(I, t, p, rng):
             pcs.append((bottom, top))
             x = y
         cfg.append(sorted(pcs))
-    return cfg
+    # the matching of Corollary 3.3: at a central cut, the last piece of a chunk (canonical order) to the first
+    # piece of the next one
+    cut = {}
+    for k in range(p - 1):
+        a, b = canonical_order(I, cfg[k]), canonical_order(I, cfg[k + 1])
+        if a and b and 0 < a[-1][0] < I.L:
+            need(b[0][1] == a[-1][0], "chunk cut")
+            cut[(k + 1, 0)] = (k, len(a) - 1)
+    return cfg, cut
 
 
 # --- exact models (ortools) ---------------------------------------------------------------------------
@@ -743,13 +752,28 @@ def run_lemmas(trials, seed):
 
 
 def random_order(rng, pcs):
-    """A random order of the pieces (Definition 0.5): random permutations until one is valid."""
-    for _ in range(50):
-        o = list(pcs)
-        rng.shuffle(o)
-        if valid_order(o):
-            return o
-    return None
+    """A random order of the pieces (Definition 0.5), by a randomised depth-first search: at every step a random
+    remaining piece whose top is above the current bottom. One exists (the pieces sorted by bottom form an
+    order), so the search always succeeds."""
+    pcs = list(pcs)
+
+    def rec(bottom, rest):
+        if not rest:
+            return []
+        idx = [i for i, q in enumerate(rest) if q[1] > bottom]
+        rng.shuffle(idx)
+        tried = set()
+        for i in idx:
+            if rest[i] in tried:
+                continue
+            tried.add(rest[i])
+            tail = rec(rest[i][0], rest[:i] + rest[i + 1:])
+            if tail is not None:
+                return [rest[i]] + tail
+        return None
+    o = rec(0, pcs)
+    need(o is not None and valid_order(o), "random order")
+    return o
 
 
 def check_schedule(I, t, p, cfg, cnt, tag, rng=None):
@@ -760,9 +784,9 @@ def check_schedule(I, t, p, cfg, cnt, tag, rng=None):
         match = None
     else:
         orders = [random_order(rng, x) for x in cfg]
-        if any(o is None for o in orders):
-            return
         match = level_matching(I, orders, rng)
+    if any(0 < v < I.L for x in cfg for (u, v) in x):
+        cnt[tag + " with a central link"] += 1
     need(all(valid_order(o) for o in orders), "order")
     B = [load(x) for x in cfg]
     late = late_links(I, orders, match)
@@ -796,7 +820,7 @@ def run_templates(trials, seed):
     for _ in range(trials):
         I = rand_line(rng, nmax=5, Lmax=14)
         p = rng.randint(1, 6)
-        H = rng.randint(0, 5)
+        H = rng.randint(1, 5)
         t = p + H
         cfg = rand_config(rng, I, p, H, rng.choice([0.2, 0.5, 0.8]))
         check_schedule(I, t, p, cfg, cnt, "random")
@@ -812,12 +836,22 @@ def run_templates(trials, seed):
                 vis[rng.randrange(p)].append((x, I.L))
         check_schedule(I, t, p, [sorted(x) for x in vis], cnt, "visit")
         check_schedule(I, t, p, cfg, cnt, "random orders and matching", rng)
-        if H >= 1:
+        check_schedule(I, t, p, [merge(I, x) for x in cfg], cnt, "merged, random orders and matching", rng)
+        check_schedule(I, t, p, [sorted(x) for x in vis], cnt, "visit, random orders and matching", rng)
+        if p >= 2:
             ch = chunk_config(I, t, p, rng)
             if ch is not None:
+                ch, cut = ch
                 need(I.coverage(ch) == [H] * len(I.gaps), "chunk coverage")
                 orders = [canonical_order(I, x) for x in ch]
-                need(late_links(I, orders) == 0, "chunk configuration with a late link", ch)
+                need(late_links(I, orders, cut) == 0, "chunk configuration with a late link at a cut", ch)
+                res = template(I, t, p, orders, cut)
+                need(res is not None and res[2] == I.L + 2 * max(load(x) for x in ch), "chunk template", ch)
+                d, db, D = I.flow_instance()
+                cc, mm = FP.simulate(d, db, I.c, D, t, p, res[0], res[1])
+                need(cc == sum(I.g(x) for x in ch) and mm == res[2], "chunk plan")
+                cnt["chunk configurations, cut matching without late link, plan simulated"] += 1
+                cnt["chunk configurations with a central cut"] += bool(cut)
                 check_schedule(I, t, p, ch, cnt, "chunk")
     print(f"templates: {dict(sorted(cnt.items()))}; every claim holds")
 
@@ -975,8 +1009,9 @@ def all_configs(I, t, p, K):
 
 
 def turn_count_impossible(I, orders, slack):
-    """Lemma 3.1: in a plan whose backward crossings cover every gap exactly t - p times, the j-th departure
-    from a minimum turn at a city is no earlier than the j-th arrival at a maximum turn there. With planes
+    """Lemma 3.1: in a plan whose backward crossings cover every gap exactly t - p times, normalized as in
+    Lemma 3.1(b), the j-th departure from a minimum turn at a city is no earlier than the j-th arrival at a
+    maximum turn there (Proposition C and Example 4.3 apply it to the normalized plan). With planes
     flying their walks with total waiting at most `slack` (per plane), arrivals at maxima are no earlier
     than without waiting and departures from minima no later than the no-wait time plus the slack.
     Returns a city where even this fails (so no such plan exists), or None."""

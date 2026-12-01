@@ -13,18 +13,18 @@ the plans with exact cover, and a precise gap.
    cost of a plane. $E = R_{te}$ on every line instance (the relaxation of the flow paper that forgets when the
    passengers travel), and $E \le F$.
 2. **Line templates (Theorem B, proved).** A covering whose pieces are ordered on every plane and matched city
-   by city is flown by an earliest-start template, a feasible plan whose makespan is $L$ plus twice the largest
-   backward distance along a chain of hand-overs. If no hand-over is *late* in a simple level test, the makespan
-   is $L + 2\max_k B_k$, and when such a template has the least cost $E(M)$ it certifies $F(M) = E(M)$. Every plan
-   whose planes cover every gap backwards exactly $t - p$ times is weakly dominated by such a template
-   (Corollary 3.2).
+   by city is flown, when its precedence graph has no cycle, by an earliest-start template, a feasible plan whose
+   makespan is $L$ plus twice the largest backward distance along a chain of hand-overs. If no hand-over is *late*
+   in a simple level test, the makespan is $L + 2\max_k B_k$, and when such a template has the least cost $E(M)$ it
+   certifies $F(M) = E(M)$. Every plan whose planes cover every gap backwards exactly $t - p$ times is weakly
+   dominated by a template of its own covering, which may wait (Corollary 3.2).
 3. **Harmful waiting occurs on a line (Proposition C, proved by hand).** With $L = 12$, cities at 2, 3 and 5,
    $t = 5$ and $p = 3$, $E(28) = R_{te}(28) = 4(c_1 + c_2 + c_3)$ for every cost vector, but no feasible plan
    has makespan at most 29. So $F \ne R_{te}$ on lines, the least makespan is not always the balancing bound
    $L + 2K^*$, and the front is not read off the loads. Among the instances of an exhaustive search (§4) it has
    the fewest planes; none was found with two planes or with at most two cities.
-4. **The gap (Conjecture D).** Every computed front is the front of the templates: $F$ equals the least cost of a
-   plan that covers every gap backwards exactly $t - p$ times, at every level where both were computed (§5).
+4. **The gap (Conjecture D).** Wherever both were computed, $F$ equals the least cost of a plan that covers every
+   gap backwards exactly $t - p$ times, so the front is that of the templates there (§5).
    Proving this domination is the missing step; it would make the front the Pareto set of the line templates, the
    line form of Corollary 5.6 of the note. $F = E$ at 4,276 of the 4,280 levels computed; harmful waiting is rare,
    needs at least three planes in the data, and none was found with two (Conjecture D2).
@@ -94,16 +94,17 @@ paper, has a cycle). $E_{\rm tmpl}(M)$ is the least $\mathrm{cost}(\sigma)$ with
 **Theorem B (line templates).** Let $\sigma$ be a schedule of a line configuration with loads $B_k$.
 
 * (a) If $\tau(\sigma) < \infty$, the template is a feasible plan of cost $\mathrm{cost}(\sigma)$ and makespan
-  $\tau(\sigma) = L + 2W$, where $W$ is the largest backward distance flown along a *chain*: a path that
-  starts on a plane at time 0, follows it up to a drop, passes to the plane that picks the passenger dropped
-  there, and so on, and ends at the end of a plane.
+  $\tau(\sigma) = L + 2W$, where $W$ is the largest backward distance flown along a *chain of hand-overs* (not
+  the passengers' chains of the aligned paper): a path that starts on a plane at time 0, follows it up to a drop,
+  passes to the plane that picks the passenger dropped there, and so on, and ends at the end of a plane.
 * (b) If no link is late, every plane flies its walk without waiting, $\tau(\sigma) = L + 2\max_k B_k$.
 * (c) Hence $E(M) \le F(M) \le E_{\rm tmpl}(M)$; and $F(M) = E(M)$ as soon as some configuration $\Gamma$ with
   $c(\Gamma) = E(M)$ has a schedule $\sigma$ with $\mathrm{cost}(\sigma) = c(\Gamma)$ and $\tau(\sigma) \le M$ (a
   *certificate*), for instance one in the canonical orders of Lemma 1.4 with no late link, when $L + 2\max_k B_k
   \le M$.
-* (d) A *chunk configuration* (Corollary 3.3) has such a schedule. With a city at every integer point of
-  $(0, L)$ the least makespan is $L + 2\lceil (t - p)L/p \rceil$.
+* (d) A *chunk configuration* (Corollary 3.3) has a schedule in canonical orders without a late link; it is a
+  certificate when its cost is $E(M)$. With a city at every integer point of $(0, L)$ the least makespan is $L +
+  2\lceil (t - p)L/p \rceil$.
 
 **Proposition C (harmful waiting on a line).** Take $L = 12$, cities at 2, 3 and 5, $t = 5$, $p = 3$, and any
 costs. The only line configuration with loads at most 8 gives planes 1 and 2 the pieces $[2, 3]$ and $[5, 12]$
@@ -130,7 +131,7 @@ R_{te}$ by Theorem 3.1 of the flow paper. For $p = 2$ it is proved when some opt
 | Lemma 1.4: the canonical walk of a multiset of pieces costs exactly $g$ | — | proved |
 | Lemma 2.1: trimming a covering to an exact cover | costs $\ge 0$ | proved |
 | Theorem A: $CR = E = R_{te} \le F$ | line instance, $p \le t$, costs $\ge 0$ | proved |
-| Lemma 3.1: in a plan with exact cover, hand-overs happen at turns, in time | line instance | proved |
+| Lemma 3.1: a plan with exact cover can be normalized (same legs and times) so that hand-overs happen at turns, in time | line instance | proved |
 | Theorem B: line templates, the level test, the certificate | line instance | proved |
 | Corollary 3.2: plans with exact cover are dominated by templates ($F_E = E_{\rm tmpl}$) | line instance | proved |
 | Corollary 3.3: chunk configurations; the work bound with a city at every point | line instance | proved |
@@ -293,10 +294,10 @@ $t - p$ times in total. Then
 
 * (a) every leg that flies over a gap forwards carries a passenger, and no leg that flies over a gap backwards
   does;
-* (b) deleting the diagonal legs and applying the moves of Lemma 1.4 of the aligned paper give a feasible plan with
-  the same other legs and the same times, hence no larger cost, the same makespan and the same coverage, in which no
-  stop brings and takes; in it, a plane that lands at a central point $x$ while sweeping forwards keeps its
-  passenger;
+* (b) deleting the diagonal legs and then applying, from the given plan and while a stop brings and takes, the
+  moves of the proof of Lemma 1.4 of the aligned paper (each removes a hand-off) give a feasible plan with the same
+  other legs and the same times, hence no larger cost, the same makespan and the same coverage, in which no stop
+  brings and takes; in it, a plane that lands at a central point $x$ while sweeping forwards keeps its passenger;
 * (c) in that plan, for every central point $x$ and every $j$, the $j$-th departure from a minimum at $x$ (in time
   order) is no earlier than the $j$-th arrival at a maximum at $x$.
 
@@ -304,8 +305,9 @@ $t - p$ times in total. Then
 flies over it forwards at least once, on distinct legs; so each forward crossing carries exactly one passenger, who
 flies over the gap forwards exactly once and never backwards (that would need another forward crossing). Every
 non-diagonal leg flies over a gap. (b) First delete the diagonal legs (§1 of the flow paper: a plane, and the
-passenger it carries, wait instead; the other legs and their times are kept). The moves of Lemma 1.4 of the aligned
-paper keep the legs and their times and end in a normal leg system; as every leg now lasts at least 1, it has no
+passenger it carries, wait instead; the other legs and their times are kept). Each move of the proof of Lemma 1.4 of
+the aligned paper (shortcut, swap, exchange) keeps the legs and their times and removes a hand-off, so applying them
+while a stop brings and takes ends in a normal leg system; as every leg now lasts at least 1, it has no
 loop and is a feasible plan (the last part of the proof of Theorem 2.3 of the relay paper). It has the same legs, so
 (a) holds for it. A plane sweeping forwards through $x$ arrives and leaves loaded by (a); if it dropped its
 passenger it would also take one, which normality forbids. (c) Classify the stops at $x$ (a leg landing at $x$
@@ -379,8 +381,10 @@ its template a feasible plan of cost $c(\Gamma)$. $\square$
 
 So for two planes the only open configurations are those with relays (pieces of kind I), which are needed: Example
 5.10 of the note is a two-plane line instance whose front point needs one (§7). Every instance of harmful waiting
-found on lines (Proposition C, Examples 4.3, 4.4) has relays; on 10,000 random visit configurations (`templates`)
-none has a canonical template later than $L + 2\max_k B_k$, though 312 of them wait.
+found on lines (Proposition C, Examples 4.3, 4.4) has relays (and, by the second review's probe, so does every
+configuration at the balancing level of the eight instances of §4); on 10,000 random visit configurations
+(`templates`) none has a canonical template later than $L + 2\max_k B_k$, though 358 of them have a late link and
+wait. (With random orders and matchings, visit configurations can be late: the canonical orders matter.)
 
 The canonical schedule is not always free of late links (Example 7.1), and some configurations, even with no
 plane turning twice at one point, have no plan at all within $L + 2\max_k B_k$ (Example 7.2, and Proposition C).
@@ -483,8 +487,9 @@ $K^*$ by the piece program and $F$ at $L + 2K^*$:
 planes without piece (a single crossing) 549, one piece 1,622 (P 628, S 614, I 195, F 185), two pieces 995 (PS 365,
 PP 202, SS 202, FS 64, FP 51, IS 37, IP 34, FF 31), three or more 422. 181 of the 888 configurations have a piece of
 kind I (a relay), with at most three per plane. In plan terms, for a plan with exact cover (one is optimal at every
-level computed, as $F = F_E$ there; Corollary 3.2 and Lemma 3.1): every forward flight
-carries a passenger, no backward flight does, passengers change planes only at turns, a plane drops at the top of
+level where $F_E$ was computed; Corollary 3.2 and Lemma 3.1): every forward flight carries a passenger, no backward
+flight does, and after the normalization of Lemma 3.1(b) passengers change planes only at turns, a plane drops at the
+top of
 every piece and picks at its bottom, and the relays are zigzags $C_I \to v_1 \to u_1 \to v_2 \to u_2 \to \cdots$
 with $u_i < v_{i+1}$, the shuttles of the relay paper when they alternate between two cities.
 
@@ -528,7 +533,8 @@ Each is refuted by an instance of this paper; "two solvers" means a CP-SAT solve
 presolve when HiGHS says infeasible) on the same model, "by hand" a proof in the text.
 
 * *No harmful waiting on a line* ($F = R_{te}$, as Conjecture (C) of the flow paper hoped under (AΔ)): false,
-  Proposition C (by hand, and two solvers); the smallest instance found has $p = 3$, $n = 3$, $L = 12$, $t = 5$.
+  Proposition C (by hand, and two solvers); among the instances found it has the fewest planes ($p = 3$, $n = 3$,
+  $L = 12$, $t = 5$).
 * *The least makespan is the balancing bound $L + 2K^*$* (a scratch study of 29 November found it on 3,504 two-city
   line instances):
   false, Proposition C. It holds on every instance searched with at most two cities.
@@ -550,10 +556,11 @@ presolve when HiGHS says infeasible) on the same model, "by hand" a proof in the
   wait, so it has no late link; but the only drop at 6 is the first plane's, at level 4, and the only pick at 6 the
   second plane's, at level 1. So no schedule of this configuration has $\tau(\sigma) \le 30$. (Moreover no plan of
   makespan 30 flies these walks. Such a plan cannot wait: every leg leaves when the previous leg of its plane
-  arrives. In the notation of the proof of Lemma 1.4 of the aligned paper, its second move needs $\mathrm{dep}(k) <
-  \mathrm{arr}(l)$, while $\mathrm{arr}(l) \le \mathrm{dep}(j) = \mathrm{arr}(i) \le \mathrm{dep}(k)$; so only the first
-  move applies, which keeps the walks, and Lemma 3.1(c) applies to the walks themselves. `ablate` checks the turn
-  count for every order.)
+  arrives. In the notation of the proof of Lemma 1.4 of the aligned paper, a stop $(\lambda, \mu)$ that brings and
+  takes has $\mathrm{arr}(b) \le \mathrm{dep}(\mu) = \mathrm{arr}(\lambda) \le \mathrm{dep}(\nu)$, so the exchange,
+  which needs $\mathrm{dep}(\nu) < \mathrm{arr}(b)$, never applies; the shortcut needs a passenger to land twice at
+  $x$, impossible as positions rise along a passenger's legs (Lemma 3.1(a)); only swaps remain, which keep the
+  succession, so Lemma 3.1(c) applies to the walks themselves. `ablate` checks the turn count for every order.)
   The chunk configuration $\{[0, 5]\}, \{[5, 10]\}, \{[10, 15]\}, \{[15, 20]\}$ has the same loads, no late link, and
   fewer cut points. (So the theorem cannot be "every configuration is schedulable"; a proof of Conjecture D has to
   choose the configuration.)
@@ -591,8 +598,8 @@ presolve when HiGHS says infeasible) on the same model, "by hand" a proof in the
   city of cost $-1$ at 2 on $L = 4$ and $t = p = 1$, the route $0 \to 2 \to 0 \to 2 \to 4$ costs $-2 < E = -1$; with
   costs down to $-4$ the trimming raises the cost on most random families (`ablate`).
 * **(AΔ), (T), (Φ)** are consequences of the line metric and are not used separately. **Positive durations** (every
-  non-diagonal flight lasts at least 1) are used in Theorem B(a), through Proposition 4.2 of the relay paper, and in
-  Lemma 3.1(b).
+  non-diagonal flight lasts at least 1) are used in Theorem B(a), through Proposition 4.2 of the relay paper, in
+  Lemma 3.1(b) (no loop), and in Corollary 3.2 (the template's precedence graph has no cycle).
 * **Proposition C** uses $p = 3$; nothing about it needs the costs.
 
 ## 9. Numerical checks
@@ -608,7 +615,7 @@ on small instances. Every plan, of a model or a template, is simulated by `flowp
 | Run | Cases | Result |
 |---|---|---|
 | `python3 line_checks.py lemmas 20000 1` | 20,000 random routes on random line instances ($n \le 5$, $L \le 14$, costs 0–12; 42,961 pieces, 10,015 of kind I, 5,153 of kind F; 11,791 of the routes also with diagonal flights) and 20,000 random families of pieces with excess coverage ($p \le 5$, $t - p \le 4$) | Lemma 1.1 (crossings, duration, with diagonal flights the inequality), Lemma 1.3 (13,416 routes cost more than $g$ of their pieces, none less), Lemma 1.4 (the canonical walk flies the same pieces, costs exactly $g$, has the least number of crossing sweeps), Lemma 2.1 (73,145 deletions, 2,854 moves to the cheaper end; exact cover reached, no load and no plane's cost grows at any step; 16,695 families made strictly cheaper) |
-| `python3 line_checks.py templates 10000 2` | 10,000 random line configurations ($p \le 6$, $t - p \le 5$), the same merged, 10,000 random visit configurations (no piece of kind I), 2,987 chunk configurations, and 8,811 schedules with random valid orders and a random matching | Theorem B: every template simulated with the walks' cost (the configuration's cost in canonical order); its makespan equals the heaviest chain; without a late link (9,012 random, 9,460 merged, 9,688 visit, all 2,987 chunk, 6,566 random schedules) it is $L + 2\max_k B_k$; with one it is at least that, and above it on 59 random, 7 merged, no visit and 305 random schedules; 651 random schedules have a cyclic precedence graph, seen by the chain computation too, each with a late link |
+| `python3 line_checks.py templates 10000 2` | 10,000 random line configurations ($p \le 6$, $1 \le t - p \le 5$; 8,882 with a central link), the same merged (6,781), 10,000 random visit configurations, without piece of kind I (9,639), the three again with random valid orders and a random matching, and 2,025 chunk configurations ($p \ge 2$; 1,890 with a central cut) | Theorem B: every template simulated by `flowplan.simulate`, with the walks' cost (the configuration's cost in canonical order) and makespan equal to the heaviest chain; without a late link it is $L + 2\max_k B_k$ (canonical: 8,733 random, 9,328 merged, 9,642 visit; random schedules: 5,842, 7,397, 6,924); with one it is at least that, and above it in canonical order on 87 random and 27 merged configurations and on no visit configuration, with random schedules on 484, 587 and 197; 1,732, 159 and 1,646 random schedules have a cyclic precedence graph, seen by the chain computation too, each with a late link; every chunk configuration has no late link for the matching of Corollary 3.3 and its template, simulated, ends at $L + 2\max_k B_k$ |
 | `LINE_TL=300 python3 line_checks.py fronts 60 7 5 5 11 9 4` (needs `ortools`) | 60 random line instances ($p \le 5$, $n \le 5$, $L \le 11$, $t \le 9$, costs 0–12), every level from the work bound to the cheapest point; one instance ($p = 1$, $t = 4$, $L = 11$) left out, a solve not finished in 300 s | 142 levels (105 with a plan), 78 front points: $E = CR = R_{te} \le F$ at every level, $E$ equal to the dynamic programme on the 23 smallest instances, Lemma 1.2 on every plan of $F$; $F = E$ and $F = F_E$ at all 142 (105 of them finite); the certificate (template within $M$) at all 105 levels with $E$ finite, the level test alone at all 105 |
 | `python3 line_checks.py harmful` (needs `ortools`) | Proposition C, Example 4.3 | every line configuration within the level enumerated (one, and six); every valid order of each fails the turn count of Lemma 3.1 at makespans $M$ and $M + 1$; for three random cost vectors each, $E(M) = R_{te}(M)$ finite, $F(M) = F(M + 1) = \infty$, least makespan $M + 2$ (CP-SAT) |
 | `python3 line_checks.py highs` (needs `highspy`, its own process) | Proposition C, Example 4.3 | HiGHS: $F(28) = F(29) = \infty$, $F(30) = 11$; $F(18) = F(19) = \infty$, $F(20) = 19$ (costs $1, 2, \dots$); plans simulated |
@@ -658,8 +665,10 @@ Nothing of this paper is formalised. What would carry over, and what is new:
 * **Lemma 3.1** reuses `LegSys.OK.exists_normal` (NormalForm.lean) for (b): its moves keep the legs and the times.
   (c) is a counting argument on the stops at one city.
 * **Proposition C** in Lean: from a feasible plan of makespan at most 29, the coverage corollary for the four gaps and
-  `Feasible.workBound`-style arithmetic give the loads; the forced configuration is a finite case analysis on the
-  pieces (decidable once the pieces of a route are defined); the orders and the turn count of Lemma 3.1(c) finish.
+  `Feasible.workBound`-style arithmetic give the loads and the exact cover; `LegSys.OK.exists_normal` (with the
+  moves iterated from the plan, or by the extremal argument, as only the legs and times matter) gives the normal
+  plan; the forced configuration is a finite case analysis on its pieces (decidable once the pieces of a route are
+  defined); the orders and the turn count of Lemma 3.1(c) finish.
   Alternatively, a solver certificate (a dual of the time-expanded flow model at level 29) checked in Lean, as
   `price` certificates are, would prove $F(29) = \infty$ without the structure theory.
 
@@ -710,6 +719,33 @@ findings, all taken into account:
     with a negative cost; the order ablation no longer says "need".
 17. *Script*: `lemmas` now inserts diagonal flights (Lemma 1.1's inequality case, and their deletion); the docstrings
     cite Lemma 1.4 for the canonical walk; the README row cites Corollary 3.4.
+
+**Second review.** A second reviewer checked the revised version, focusing on Lemma 3.1 and its uses, Corollaries
+3.2 and 3.4, the status of Conjecture D2, the price bound and the per-plane form of Lemma 2.1, and found them correct.
+It re-ran `templates 10000 2` and `lemmas 20000 1` (every number reproduced) and probed: on 20,000 random plans with
+exact cover, not in normal form, 598 violate the turn count before the normalization of Lemma 3.1(b) and none after
+it (87,605 swaps and 8,148 exchanges, the walks changing in 5,907 plans), and the template of Corollary 3.2 is never
+cyclic, later or dearer than its plan; every configuration at the balancing level of the eight instances of §4 has a
+relay; an independent dynamic programme gives $E(28) = 95$ for Example 4.4, where the cheapest configuration without
+relay at that level costs 114. Its findings, all taken into account:
+
+1. Example 7.2 cited "the second move" of the aligned paper's Lemma 1.4 in the notation of the note's summary of it;
+   now in the aligned paper's notation (the exchange never applies without waiting, the shortcut never on a line), and
+   Lemma 3.1(b) now says that the moves are iterated from the given plan, each removing a hand-off.
+2. The turn count holds after the normalization of Lemma 3.1(b), not for every plan with exact cover (598 random
+   counterexamples before it); the summary row, §5 and the script's docstring now say so.
+3. "Every computed front is the front of the templates" claimed $F = F_E$ where $F_E$ was not computed; restricted.
+4. Theorem B's template needs an acyclic precedence graph (introduction); Corollary 3.2's template may wait; a chunk
+   configuration is a certificate only when its cost is $E(M)$; reworded.
+5. §7 still said "the smallest instance found"; now "the fewest planes".
+6. *Script*: `templates` drew $t = p$ in a sixth of the cases and counted configurations without link; now $t - p \ge
+   1$, chunks with $p \ge 2$, and the counts of configurations with a central link are reported.
+7. *Script*: random orders are drawn by a randomised search (the rejection sampler skipped 12% of the schedules),
+   random orders and matchings are tested on merged and visit configurations too, and chunk configurations are checked
+   with the cut matching of Corollary 3.3.
+8. *Script*: the docstrings of `template` and `heaviest_chain` mention the matching parameter.
+9. The Lean plan of Proposition C now includes the normalization; §8 lists Corollary 3.2 among the uses of positive
+   durations; Theorem B's chains of hand-overs are distinguished from the passengers' chains of the aligned paper.
 
 **Open points.**
 
