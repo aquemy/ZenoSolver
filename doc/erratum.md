@@ -26,7 +26,8 @@ Both papers present ZenoSolver as computing the *true* Pareto front (total cost,
 
 **Non-symmetric durations: waiting can be harmful** (note, Proposition 5.7).
 
-- arXiv:2304.14659 reads the front off the role loads, which rules out harmful waiting: a pick-up that must wait for the passenger it collects. This is false, for every table of central flights no faster than a detour through a hub (the paper's assumption for this case).
+- arXiv:2304.14659 notes that a plane may have to wait (§2.1; §3.2), but states that its algorithm stays optimal when only the total duration of each pattern counts (§3.3, p. 14: "the algorithm is still optimal even if the duration of flights does not only depends on the city but also on the type of patterns"; §4.2, item 1, p. 16: "we only consider the total duration of a pattern rather than individual flights within the pattern"). The front then follows from the patterns' total durations per plane, the role loads.
+- This is false, for every table of central flights no faster than a detour through a hub (the paper's assumption for this case): waiting can be harmful, a pick-up that must wait for the passenger it collects pushing the makespan beyond every plane's load.
 - Example: d = (3, 19) on the C_I side, d̄ = (3, 11) on the C_G side, c = (5, 1), t = 7, p = 4.
   - The cheapest role configuration (drop-offs, pick-ups and crossings per plane) with every plane's load at most 73 costs 14.
   - Every plan of makespan at most 73 costs at least 18.
