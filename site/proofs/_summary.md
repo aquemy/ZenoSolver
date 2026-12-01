@@ -47,6 +47,13 @@
 | [Corollary 5.11 (family of objectives)](#node-corollary-5-11) | [machine-checked]{.badge .ok} | §5 | `cor-family-sched` |
 | [Theorem 5.12 (schedulable domination, aligned instances)](#node-theorem-5-12) | [machine-checked]{.badge .ok} | §5 | `conj-aligned` |
 | [Corollary 5.13 (aligned instances: role loads, the front, a family of objectives)](#node-corollary-5-13) | [machine-checked]{.badge .ok} | §5 | `cor-aligned-front` |
+| [Definition 5.14 (plans without hand-over, odd partitions)](#node-definition-5-14) | [Lean definition]{.badge .ok} | §5 | `def-no-handover` |
+| [Lemma 5.15 (crossing bound, returns)](#node-lemma-5-15) | [machine-checked]{.badge .ok} | §5 | `lem-no-handover-bounds` |
+| [Theorem 5.16 (converse without hand-over)](#node-theorem-5-16) | [machine-checked]{.badge .ok} | §5 | `thm-no-handover-converse` |
+| [Theorem 5.17 (front without hand-over)](#node-theorem-5-17) | [machine-checked]{.badge .ok} | §5 | `thm-no-handover-front` |
+| [Corollary 5.18 (one plane)](#node-corollary-5-18) | [machine-checked]{.badge .ok} | §5 | `cor-one-plane-front` |
+| [Corollary 5.19 (no harmful waiting with two planes)](#node-corollary-5-19) | [machine-checked]{.badge .ok} | §5 | `cor-two-planes` |
+| [Example 5.20 (harmful waiting within the triangle inequality)](#node-example-5-20) | [machine-checked]{.badge .ok} | §5 | `claim-harmful-waiting-tri` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |
@@ -56,6 +63,8 @@
 | [Theorem 6.7 (link-forest DP)](#node-theorem-6-7) | [machine-checked]{.badge .ok} | §6 | `thm-7-5` |
 | [Theorem 6.8 (σ-DP)](#node-theorem-6-8) | [machine-checked]{.badge .ok} | §6 | `thm-7-6` |
 | [Theorem 6.9 (verified solver, H2)](#node-theorem-6-9) | [machine-checked]{.badge .ok} | §6 | `thm-verified-solver` |
+| [Proposition 6.10 (the function $E_{\rm odd}$)](#node-proposition-6-10) | [machine-checked]{.badge .ok} | §6 | `prop-odd-dp` |
+| [Theorem 6.11 (verified solver without hand-over)](#node-theorem-6-11) | [machine-checked]{.badge .ok} | §6 | `thm-verified-solver-nh` |
 | [Theorem 7.1 (3-Partition reduction)](#node-theorem-7-1) | [machine-checked]{.badge .ok} | §7 | `thm-8-1` |
 | [Proposition 7.2 (Partition reduction, $p = 2$)](#node-proposition-7-2) | [machine-checked]{.badge .ok} | §7 | `prop-8-2` |
 | [Theorem 7.3 (step count)](#node-theorem-7-3) | [machine-checked]{.badge .ok} | §7 | `cor-8-3` |

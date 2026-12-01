@@ -62,3 +62,5 @@ public import ZenoFront.WorkBound
 public import ZenoFront.PriceBound
 public import ZenoFront.PriceCheck
 public import ZenoFront.NoHandover
+public import ZenoFront.TwoPlanes
+public import ZenoFront.TriWaiting

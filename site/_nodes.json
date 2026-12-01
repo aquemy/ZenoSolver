@@ -328,6 +328,55 @@
 "class": "ok",
 "where": "§5"
 },
+"Definition 5.14": {
+"anchor": "node-definition-5-14",
+"title": "Definition 5.14 (plans without hand-over, odd partitions)",
+"lean": "Lean definition",
+"class": "ok",
+"where": "§5"
+},
+"Lemma 5.15": {
+"anchor": "node-lemma-5-15",
+"title": "Lemma 5.15 (crossing bound, returns)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.16": {
+"anchor": "node-theorem-5-16",
+"title": "Theorem 5.16 (converse without hand-over)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.17": {
+"anchor": "node-theorem-5-17",
+"title": "Theorem 5.17 (front without hand-over)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.18": {
+"anchor": "node-corollary-5-18",
+"title": "Corollary 5.18 (one plane)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.19": {
+"anchor": "node-corollary-5-19",
+"title": "Corollary 5.19 (no harmful waiting with two planes)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Example 5.20": {
+"anchor": "node-example-5-20",
+"title": "Example 5.20 (harmful waiting within the triangle inequality)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",
@@ -387,6 +436,20 @@
 "Theorem 6.9": {
 "anchor": "node-theorem-6-9",
 "title": "Theorem 6.9 (verified solver, H2)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§6"
+},
+"Proposition 6.10": {
+"anchor": "node-proposition-6-10",
+"title": "Proposition 6.10 (the function $E_{\\rm odd}$)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§6"
+},
+"Theorem 6.11": {
+"anchor": "node-theorem-6-11",
+"title": "Theorem 6.11 (verified solver without hand-over)",
 "lean": "machine-checked",
 "class": "ok",
 "where": "§6"

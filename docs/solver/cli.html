@@ -488,7 +488,7 @@ window.Quarto = {
 
 
 <pre class="text"><code>zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
-     [--stats-json FILE] [--refine-seconds S] [--switches LIST]
+     [--stats-json FILE] [--refine-seconds S] [--switches LIST] [--no-handover]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]</code></pre>
@@ -728,6 +728,18 @@ plane 1: CI-&gt;c2[0,1]p1 c2-&gt;CI[1,2] CI-&gt;c1[2,4]p2 c1-&gt;CG[4,6]p2
 plane 2: CI-&gt;c1[0,2]p3 c1-&gt;CG[2,4]p3 CG-&gt;c2[4,5] c2-&gt;CG[5,6]p1</code></pre>
 <p>Here plane 1 drops passenger 1 in city 2 and returns empty, and plane 2 picks that passenger up on its way back to <span class="math inline">\(C_G\)</span>.</p>
 <dl>
+<dt><code>--no-handover</code></dt>
+<dd>
+Print instead the front of the plans without hand-over, in which no passenger changes plane (<a href="../proofs.html#node-theorem-5-17">Theorem 5.17</a>). It is the set of breakpoints of <span class="math inline">\(E_{\rm odd}(T)\)</span>, the least cost of a partition of <span class="math inline">\(2t - p\)</span> landings into <span class="math inline">\(p\)</span> groups of odd sizes in which every group weighs at most <span class="math inline">\(T\)</span>, a landing at <span class="math inline">\(x\)</span> weighing <span class="math inline">\(d_x + \bar d_x\)</span>; the levels are makespans. Any durations are accepted, symmetric or not. The front is exact when the central flights satisfy the hub triangles through <span class="math inline">\(C_I\)</span>, (H), or (A1-NS); with a central-flight table stderr says which holds, or warns. With one plane it is the whole front. With <code>--plans</code>, every point gets a plan in which every plane flies its group as crossings <code>CI-&gt;x-&gt;CG</code> (carrying a new passenger) and <code>CG-&gt;x-&gt;CI</code> (empty), checked by simulation and free of hand-overs. <code>--stats</code> prints the range of levels and the number evaluated. It writes no certificate and no statistics file. <code>zeno-front --no-handover</code> computes the same front with a proof (<a href="../solver/lean.html#zeno-front">Lean tools</a>); comparing it with the full front tells whether an instance needs a hand-over.
+</dd>
+</dl>
+<pre class="text"><code>$ zeno -n 2 -t 3 -p 2 -d ex.dat --no-handover     # ex.dat: "1 2" then "5 1"
+4 12
+8 10
+12 8
+16 6</code></pre>
+<p>The full front of this instance is <code>4 8</code>, <code>12 6</code>, <code>20 4</code>: it needs a hand-over.</p>
+<dl>
 <dt><code>--certificate FILE</code></dt>
 <dd>
 Write a certificate of the front to <code>FILE</code> (<a href="../solver/certificates.html">format</a>): version 1 for symmetric instances, version 2 for non-symmetric ones. A non-symmetric front gets a certificate only when its bracket is exact; otherwise <code>zeno</code> stops with <code>no certificate: the front is a bracket with open gaps</code>. Implies building the plans.
@@ -767,21 +779,21 @@ Turn algorithmic optimisations on or off, for ablation: <code>name=on|off,...</c
 </section>
 <section id="check" class="level2">
 <h2 class="anchored" data-anchor-id="check"><code>check</code>: verify a certificate</h2>
-<div class="sourceCode" id="cb13"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> tests/golden/data/lpt-counterexample.dat <span class="at">--certificate</span> lpt.cert</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> check lpt.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> tests/golden/data/lpt-counterexample.dat <span class="at">--certificate</span> lpt.cert</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> check lpt.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>certificate accepted, assuming S</code></pre>
 <p><code>zeno check</code> reads a certificate of either version and verifies the four obligations of the <a href="../solver/certificates.html">format</a>. On success it prints the assumptions the accepted obligations needed (<code>S</code>: symmetric durations; <code>A1</code>: central flights no faster than through a hub, needed by <code>forest</code> gaps; <code>A1-NS</code>, or <code>T+AL</code>, for the version 2 kinds other than <code>relaxed</code>; <code>T</code>, for the <code>work</code> bound on the fastest point and the <code>price</code> gaps). A certificate that lists <code>T+AL</code> states that its durations are aligned: <code>zeno check</code> tests it, and rejects the certificate if a pair of cities is crossed. When a certificate uses <code>price</code> gaps, it also says that it verified their prices on the least central table that the hub triangles (T) allow. On failure it prints one <code>error:</code> line per failed obligation, then <code>certificate rejected</code>, and exits with code 2.</p>
 <p><code>zeno check</code> reuses the solver library’s dynamic programs for the gap bounds, so it is a consistency check of the solver, not an independent proof. The Lean checker <a href="../solver/lean.html#zeno-check"><code>zeno-check</code></a> is the independent one.</p>
 </section>
 <section id="pddl" class="level2">
 <h2 class="anchored" data-anchor-id="pddl"><code>pddl</code>: write a PDDL problem</h2>
-<div class="sourceCode" id="cb15"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3            <span class="co"># writes zeno10n8t3pMulti.pddl</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-O</span> p.pddl <span class="at">--no-front</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3            <span class="co"># writes zeno10n8t3pMulti.pddl</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-O</span> p.pddl <span class="at">--no-front</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Writes the instance as a PDDL 2.1 problem for the domain <code>pddl/multi-zeno-travel.pddl</code> (<a href="../instances/pddl.html">PDDL page</a>). The default file name is <code>zeno&lt;n&gt;n&lt;t&gt;t&lt;p&gt;pMulti.pddl</code>; <code>-O FILE</code> sets it. For a symmetric instance the front is solved and appended as comments, unless <code>--no-front</code>. Non-symmetric problems are written without a front.</p>
 </section>
 <section id="generate" class="level2">
 <h2 class="anchored" data-anchor-id="generate"><code>generate</code>: write a data file</h2>
-<div class="sourceCode" id="cb16"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>20 17 14 10
 10 14 17 20</code></pre>
 <p>Writes the instance that the options describe as a data file for <code>-d</code>: durations then costs for a symmetric instance, or C<sub>I</sub>-side durations, C<sub>G</sub>-side durations, costs otherwise. Without <code>-O FILE</code> it writes to standard output. <code>-t</code> and <code>-p</code> are validated but not written. Reading the output back with <code>-d</code> gives the same instance.</p>

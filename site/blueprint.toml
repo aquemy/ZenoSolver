@@ -247,7 +247,9 @@ alone do not give the front, and Examples 5.9 and 5.10 that two constructions of
 miss it. The configuration of Theorem 5.3 lands among the central landings of the plan, so it serves
 a family of objectives at once (Corollary 5.11). For an aligned instance, in which no two cities are
 ranked in opposite orders by the two hubs, all of this holds under the hub triangles (T), in
-particular under (AΔ), instead of (A1-NS) (Theorem 5.12, Corollary 5.13).
+particular under (AΔ), instead of (A1-NS) (Theorem 5.12, Corollary 5.13). With at most two planes no
+pick-up waits harmfully, and the front is read off the role loads (Corollary 5.19); with five, harmful
+waiting occurs within the triangle inequality (Example 5.20).
 '''
 
 [[node]]
@@ -339,6 +341,16 @@ lean = ["ZenoFront.exists_noHandover_plan", "ZenoFront.oddSched", "ZenoFront.odd
 section = "nonsymmetric"
 label = "Corollary 5.18"
 lean = ["ZenoFront.minimal_achievable_iff_oddPoints_one_hub", "ZenoFront.achievableNH_one", "ZenoFront.noHandover_of_one"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.19"
+lean = ["ZenoFront.block_le", "ZenoFront.Sched.Valid.term_le_load_of_self", "ZenoFront.TwoPlanes.sched", "ZenoFront.TwoPlanes.sched_term_le", "ZenoFront.RoleConfig.exists_sched_tmpl_eq_maxRoleLoad", "ZenoFront.RoleConfig.leastTmpl_eq_maxRoleLoad", "ZenoFront.loadPoints", "ZenoFront.SchedDominated.minimal_achievable_iff_loadPoints", "ZenoFront.SchedDominated.isParetoFront_achievable_iff_loadPoints", "ZenoFront.minimal_achievable_iff_loadPoints", "ZenoFront.minimal_achievable_iff_loadPoints_aligned"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.20"
+lean = ["ZenoFront.TriWaiting.net_ATri", "ZenoFront.TriWaiting.net_A1NS", "ZenoFront.TriWaiting.net_aligned", "ZenoFront.TriWaiting.net_phi", "ZenoFront.TriWaiting.cfg5", "ZenoFront.TriWaiting.cheapest_roleConfig", "ZenoFront.Sched.Valid.sum_load_eq", "ZenoFront.TriWaiting.plane_cases", "ZenoFront.TriWaiting.tmpl_gt_of_cost_le", "ZenoFront.TriWaiting.maxRoleLoad_lt_leastTmpl", "ZenoFront.TriWaiting.cost_ge_of_makespan_le", "ZenoFront.TriWaiting.sched6", "ZenoFront.TriWaiting.mem_achievable_6_14", "ZenoFront.TriWaiting.leastCost_14", "ZenoFront.TriWaiting.harmful_waiting", "ZenoFront.TriWaiting.front_ne_loadPoints"]
 
 [[section]]
 id = "algorithm"

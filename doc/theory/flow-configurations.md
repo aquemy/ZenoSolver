@@ -8,7 +8,9 @@ eleven passengers that satisfies (AΔ), (A1-NS) and alignment, $R_{te}(14) = 5 <
 seen none. What is proved (§§2–5) is the conjecture for one plane on every instance, and for two planes
 when the central flights are useless ((A1-NS)), together with "no harmful waiting" for two planes on every
 instance. §7 gives an exact form of $F$ in the same terms, which says what $R_{te}$ forgets, and the precise
-gap. Nothing here is machine-checked; §10 is a plan. Definitions, lemmas and numbers of
+gap. Corollary 5.5 (with Lemma 5.1) and the scheduled-configuration part of Example 6.1 are
+machine-checked, as Corollary 5.19 and Example 5.20 of the note; nothing else here is, and §10 is a
+plan for the rest. Definitions, lemmas and numbers of
 `doc/theory/exact-front.md` (revision 3) are cited as "the note", those of
 `doc/theory/aligned-conjecture.md` as "the aligned paper".
 
@@ -69,11 +71,11 @@ city $x$; (A1-NS) of the note.
 | Lemma 4.1: central legs replaced by hub detours | (A1-NS) | proved |
 | Theorem 5.2: two planes, hub flights only, (SF-z) holds | $p \le 2$, any instance | proved |
 | Corollary 5.4: $F = R_{te}$ | (A1-NS), $p \le 2$, $p \le t$ | proved |
-| Corollary 5.5: no harmful waiting with two planes | $p \le 2$, any instance | proved |
+| Corollary 5.5: no harmful waiting with two planes | $p \le 2$, any instance | machine-checked (the note's Corollary 5.19) |
 | Proposition 5.6: no harmful waiting with one pick-up (or one drop-off) per plane | (Φ) | proved (revision 2's Corollary 6.4) |
 | Proposition 7.1: $F$ is $R_{te}$ with the hand-over precedences | any instance | proved |
 | Proposition 7.2: under (A1-NS), $R_{te}$ is the role-load bound | (A1-NS), $p \le t$ | proved |
-| (C), (SF), and "no harmful waiting" under (Φ) | (AΔ), (A1-NS), aligned, (Φ) | **false**: Example 6.1 ($p = 5$), proved by enumeration; Example 6.2 ($n = 6$) by two solvers |
+| (C), (SF), and "no harmful waiting" under (Φ) | (AΔ), (A1-NS), aligned, (Φ) | **false**: Example 6.1 ($p = 5$), proved by enumeration ("no harmful waiting" and $F(14) = 6$ machine-checked: the note's Example 5.20); Example 6.2 ($n = 6$) by two solvers |
 | (SF) for two planes | (SH), (A1-NS), $p = 2$ | false: Example 6.4, by hand (central flights; (AΔ) violated; $F = R_{te}$ holds there by Corollary 5.4) |
 | (SF-z) | (AΔ), $p = 3$ | false: Example 6.6, by CP-SAT only |
 | (C) with (T) only, without (Φ) | (T), (A1-NS) | false: Example 6.3 ($p = 3$), proved by enumeration |
@@ -576,7 +578,15 @@ are summarised here.
 
 ## 10. Lean plan
 
-Nothing here is formalised. The parts that fit the existing development:
+Done: Corollary 5.5 and Lemma 5.1 (`lean/ZenoFront/TwoPlanes.lean`, the note's Corollary 5.19; Lemma
+5.1 by a case split on the sign of $\varepsilon_{x_j}$ instead of convexity), and Example 6.1 for
+scheduled configurations (`lean/ZenoFront/TriWaiting.lean`, the note's Example 5.20): (A1-NS), (AΔ),
+alignment and (Φ) of its table; the role configuration of cost 5; every role configuration with loads at
+most 14 costs at least 5; every valid scheduled configuration of cost at most 5 has $M_{\rm tmpl} > 14$;
+and $F(14) = 6$ for every table under (A1-NS) or (T). The search of a `search` gap would visit
+31,152,324 tuples of plane options there, so $M_{\rm tmpl} > 14$ is proved by a counting argument (the
+note's proof of Example 5.20(b)). The statements about connected flow configurations ($R_{te}(14) = 5$,
+no timetable) are not formalised. The parts that fit the existing development:
 
 * **Corollary 5.5 and Proposition 5.6** are statements about `RoleConfig`, `Sched`, `Sched.Valid` and
   `Sched.tmpl` (Roles.lean, SearchGap.lean): for $p \le 2$, `∃ S, S.Schedules cfg ∧ S.Valid ∧ S.tmpl N.d
@@ -657,9 +667,9 @@ for the harmful-waiting search, and no vacuous checks in the re-routing. All don
 
 **Open points.**
 
-* **Machine-checked**: nothing. §10 lists what fits the existing Lean development; Corollary 5.5 is the
-  shortest route to a formal result, and Example 6.1 can become a certificate refuting
-  `paper-no-harmful-waiting` under (Φ).
+* **Machine-checked**: Corollary 5.5 and Lemma 5.1 (the note's Corollary 5.19), and Example 6.1 for
+  scheduled configurations (the note's Example 5.20), which the ledger records as the refutation of
+  revision 2's Conjecture 6.5 (`conj-6-5`). §10 lists what else fits the existing Lean development.
 * **The gap** (§7): Conjecture 7.3 for two planes with central flights; the front under (AΔ) for three planes
   or more, which needs templates with relays of more than one central flight (Example 6.7; no bound is known);
   harmful waiting under (Φ) with three or four planes.
