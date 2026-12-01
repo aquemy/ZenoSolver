@@ -1240,9 +1240,11 @@ cost below 18, is closed; the kernel decides it in eight parts, by the option of
 Theorem 5.3 turns a plan of cost $C$ and makespan at most 73 into a valid $S$ with 10 landings, $c(S)
 \le C$ and $M_{\rm tmpl}(S) \le 73$; by (b), $c(S) \ge 18$. $\square$
 
-arXiv:2304.14659 reads the front off the role loads, which rules out harmful waiting: a pick-up that
-must wait for the passenger it collects. By (b) and Lemma 5.5, every template of the configuration of (a)
-ends after 73, above its largest role load 72: its pick-up plane waits.
+arXiv:2304.14659 notes that a plane may have to wait (its §2.1 and §3.2), but states that its algorithm
+stays optimal when only the total duration of each pattern counts (§3.3, p. 14; §4.2, item 1, p. 16), so
+that the front follows from the role loads. Harmful waiting, a pick-up that must wait for the passenger it
+collects, makes this false: by (b) and Lemma 5.5, every template of the configuration of (a) ends after 73,
+above its largest role load 72: its pick-up plane waits.
 
 **Definition 5.8 (flight graphs, the reduction).** A *flight graph* $U$ has the hubs $C_I$, $C_G$,
 central vertices $1, \dots, n$, an optional duration $\mathrm{dur}_U(a, b) \in \mathbb N$ for every
