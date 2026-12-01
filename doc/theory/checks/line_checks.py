@@ -1,0 +1,1198 @@
+"""Numerical checks of doc/theory/line-instances.md (line instances: the coverage bound, line templates,
+harmful waiting).
+
+A line instance: C_I at 0, C_G at L, city i at an integer position a_i with 0 < a_i < L, positions
+pairwise distinct; d_i = a_i, dbar_i = L - a_i, d_c(i, j) = |a_i - a_j|; costs c_i >= 0; 1 <= p <= t.
+Points Q = {0, L} and the positions; gaps = the intervals between consecutive points; a piece is a pair
+(u, v) of points with u < v, of kind P (u = 0 < v < L), S (0 < u < v = L), I (0 < u < v < L) or F (0, L).
+
+  lemmas     Lemma 1.1 (duration and crossings of a walk, diagonal flights included), Lemma 1.3 (the cost of
+             a walk is at least the cost g of its pieces), Lemma 1.4 (the canonical walk of a multiset of pieces
+             is valid, flies exactly these pieces and costs g) on random walks; Lemma 2.1 (trimming) on random
+             families of pieces whose coverage is at least t - p, every step re-checked, plane by plane
+  templates  Theorem B on random line configurations (also merged, and visit configurations without relay):
+             the canonical schedule and, separately, random valid orders with a random matching; the
+             earliest-start template simulated by flowplan.simulate (cost of the walks, makespan equal to the
+             heaviest chain, L + 2 max B when no link is late; a cyclic precedence graph seen by both);
+             chunk configurations (Corollary 3.3) never have a late link
+  fronts     (needs ortools) random line instances, every level from the work bound to the cheapest
+             point: F (flowplan's CP-SAT model), R_te, CR (walks with coverage), E (the piece program, and
+             again by the dynamic programme of section 6); Theorem A (E = CR = R_te <= F) at every level,
+             Lemma 1.2 on every plan of F; F against E, and against F_E (plans whose backward crossings
+             cover every gap exactly t - p times, Conjecture D); the certificate of Theorem B(c)
+  harmful    (needs ortools) Proposition C and Example 4.3: every line configuration within the level,
+             enumerated; the forced configuration, every order and the turn count of Lemma 3.1; F by
+             CP-SAT at the levels around
+  highs      (needs highspy; its own process) F of Proposition C and Example 4.3 by HiGHS
+  search     (needs ortools) the least makespan against the balancing bound L + 2K* on every instance of
+             a range (costs 0), as in section 5
+  ablate     each hypothesis removed: durations off the line metric (a plan below E), a negative cost (a
+             plan below E; the trimming raises the cost); Example 7.1 (an order other than the canonical one
+             avoids a late link) and Example 7.2 (a configuration without a plan within L + 2 max B)
+
+usage: python3 line_checks.py lemmas <trials> <seed>
+       python3 line_checks.py templates <trials> <seed>
+       python3 line_checks.py fronts <instances> <seed> [pmax nmax Lmax tmax processes]
+       python3 line_checks.py harmful
+       python3 line_checks.py highs
+       python3 line_checks.py search <p> <n> <Lmax> <tmax> [processes]
+       python3 line_checks.py ablate <trials> <seed>
+"""
+import itertools
+import math
+import os
+import random
+import sys
+from collections import Counter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import flowplan as FP  # noqa: E402  (_structure, _landing_cost, decompose, simulate, _solve_cpsat, min_cost)
+
+
+class Fail(AssertionError):
+    pass
+
+
+def need(cond, *msg):
+    if not cond:
+        raise Fail(" ".join(str(m) for m in msg))
+
+
+# --- instances, points, pieces ---------------------------------------------------------------------
+
+
+class Line:
+    def __init__(self, L, a, c):
+        need(all(0 < x < L for x in a) and len(set(a)) == len(a), "positions", L, a)
+        need(all(ci >= 0 for ci in c) or ABLATE_NEG, "costs", c)
+        self.L, self.a, self.c = L, list(a), list(c)
+        self.n = len(a)
+        self.Q = sorted(set([0, L] + list(a)))
+        self.gaps = list(zip(self.Q, self.Q[1:]))
+        self.cost = {x: c[i] for i, x in enumerate(a)}
+        self.cost[0] = self.cost[L] = 0
+        self.cmin = min(c)
+        self.w = a[min(range(self.n), key=lambda i: c[i])]   # a cheapest city: the idle landing
+        self.loc = {x: i + 1 for i, x in enumerate(a)}
+        self.loc[0], self.loc[L] = 0, self.n + 1
+        self.pieces = [(u, v) for u in self.Q for v in self.Q if u < v]
+
+    def flow_instance(self):
+        d = list(self.a)
+        db = [self.L - x for x in self.a]
+        D = [[abs(x - y) if i != j else 0 for j, y in enumerate(self.a)] for i, x in enumerate(self.a)]
+        return d, db, D
+
+    def kind(self, q):
+        u, v = q
+        return "F" if (u, v) == (0, self.L) else ("P" if u == 0 else ("S" if v == self.L else "I"))
+
+    def g(self, pcs):
+        """Definition 0.3: the cost of a plane flying the multiset of pieces pcs."""
+        f = sum(1 for q in pcs if q == (0, self.L))
+        i = sum(1 for q in pcs if self.kind(q) == "I")
+        return sum(self.cost[u] + self.cost[v] for u, v in pcs) + self.cmin * (f + max(0, f + 1 - i))
+
+    def coverage(self, cfg):
+        return [sum(1 for pcs in cfg for (u, v) in pcs if u <= lo and hi <= v) for lo, hi in self.gaps]
+
+
+def load(pcs):
+    return sum(v - u for u, v in pcs)
+
+
+ABLATE_NEG = False
+
+
+# --- walks (Lemmas 1.1 and 1.3) ----------------------------------------------------------------------
+
+
+def walk_pieces(seq):
+    """The backward sweeps of a walk (positions, consecutive ones distinct): its pieces, in order."""
+    pcs = []
+    i = 0
+    r = len(seq) - 1
+    while i < r:
+        if seq[i + 1] < seq[i]:
+            j = i
+            while j < r and seq[j + 1] < seq[j]:
+                j += 1
+            pcs.append((seq[j], seq[i]))
+            i = j
+        else:
+            i += 1
+    return pcs
+
+
+def hubhub(L, seq):
+    """Number of maximal monotone runs of the walk from one hub to the other."""
+    turns = [0] + [i for i in range(1, len(seq) - 1) if (seq[i] - seq[i - 1]) * (seq[i + 1] - seq[i]) < 0] + [len(seq) - 1]
+    return sum(1 for s, e in zip(turns, turns[1:]) if {seq[s], seq[e]} == {0, L})
+
+
+def walk_cost(I, seq):
+    return sum(I.cost[x] for x in seq[1:-1])
+
+
+def valid_order(order):
+    bottoms = [0] + [u for u, v in order]
+    tops = [v for u, v in order]
+    return all(b < tp for b, tp in zip(bottoms, tops))
+
+
+def canonical_order(I, pcs):
+    """P pieces (top ascending), then I and F pieces (I by bottom ascending; F pieces separated by I pieces
+    as far as possible, beginning with an I piece), then S pieces (bottom ascending): Lemma 1.4."""
+    L = I.L
+    Ps = sorted([q for q in pcs if I.kind(q) == "P"], key=lambda q: q[1])
+    Ss = sorted([q for q in pcs if I.kind(q) == "S"], key=lambda q: q[0])
+    Is = sorted([q for q in pcs if I.kind(q) == "I"])
+    Fs = [q for q in pcs if q == (0, L)]
+    mid = []
+    it = iter(Is)
+    for f in Fs:
+        nxt = next(it, None)
+        if nxt is not None:
+            mid.append(nxt)
+        mid.append(f)
+    mid += list(it)
+    return Ps + mid + Ss
+
+
+def walk_of(I, order):
+    """Landing positions of the walk that flies the pieces in this order; a sweep between the two hubs
+    lands once, at a cheapest city."""
+    seq = [0]
+
+    def go(y):
+        if {seq[-1], y} == {0, I.L}:
+            seq.append(I.w)
+        seq.append(y)
+    for (u, v) in order:
+        go(v)
+        go(u)
+    go(I.L)
+    return seq
+
+
+def duration(seq):
+    return sum(abs(y - x) for x, y in zip(seq, seq[1:]))
+
+
+def crossings(I, seq):
+    """(forward, backward) crossings of every gap."""
+    fw = [0] * len(I.gaps)
+    bw = [0] * len(I.gaps)
+    for x, y in zip(seq, seq[1:]):
+        for j, (lo, hi) in enumerate(I.gaps):
+            if min(x, y) <= lo and hi <= max(x, y):
+                (fw if y > x else bw)[j] += 1
+    return fw, bw
+
+
+# --- random instances and configurations ------------------------------------------------------------
+
+
+def rand_line(rng, nmax=5, Lmax=14, cmax=12):
+    n = rng.randint(1, nmax)
+    L = rng.randint(n + 1, max(n + 1, Lmax))
+    a = sorted(rng.sample(range(1, L), n))
+    return Line(L, a, [rng.randint(0, cmax) for _ in range(n)])
+
+
+def rand_walk(rng, I, steps):
+    """A random route from C_I to C_G on the line (no flight between the hubs)."""
+    seq = [0]
+    for _ in range(steps):
+        cand = [x for x in I.Q if x != seq[-1] and {x, seq[-1]} != {0, I.L}]
+        seq.append(rng.choice(cand))
+    if seq[-1] != I.L:
+        if seq[-1] == 0:
+            seq.append(rng.choice(I.a))
+        seq.append(I.L)
+    return seq
+
+
+def rand_config(rng, I, p, layers, cut=0.5):
+    """t - p = layers layers, each cut at a random set of cities; pieces given to random planes."""
+    cfg = [[] for _ in range(p)]
+    for _ in range(layers):
+        cuts = sorted(x for x in I.a if rng.random() < cut)
+        pts = [0] + cuts + [I.L]
+        for q in zip(pts, pts[1:]):
+            cfg[rng.randrange(p)].append(q)
+    return [sorted(x) for x in cfg]
+
+
+def merge(I, pcs):
+    """Merge two pieces of one plane where one ends and the other begins (the cost does not grow)."""
+    pcs = list(pcs)
+    while True:
+        hit = None
+        for i, (u, v) in enumerate(pcs):
+            for j, (u2, v2) in enumerate(pcs):
+                if i != j and v == u2 and 0 < v < I.L:
+                    hit = (i, j)
+                    break
+            if hit:
+                break
+        if not hit:
+            return sorted(pcs)
+        i, j = hit
+        new = (pcs[i][0], pcs[j][1])
+        pcs = [q for k, q in enumerate(pcs) if k not in hit] + [new]
+
+
+# --- the trimming of Lemma 2.1 ------------------------------------------------------------------------
+
+
+def trim(I, cfg, H, log=None):
+    """Lemma 2.1: from pieces with coverage >= H on every gap, exact coverage H; loads and total cost do
+    not grow. Every step re-checked."""
+    cfg = [list(x) for x in cfg]
+    steps = Counter()
+    while True:
+        cov = I.coverage(cfg)
+        need(all(x >= H for x in cov), "coverage below H", cov)
+        if all(x == H for x in cov):
+            return cfg, steps
+        before = sum(I.g(x) for x in cfg)
+        gs = [I.g(x) for x in cfg]
+        loads = [load(x) for x in cfg]
+        total = sum(cov[j] * (hi - lo) for j, (lo, hi) in enumerate(I.gaps))
+        j0 = next(j for j, x in enumerate(cov) if x > H)
+        j1 = j0
+        while j1 + 1 < len(cov) and cov[j1 + 1] > H:
+            j1 += 1
+        alpha, beta = I.gaps[j0][0], I.gaps[j1][1]
+        inside = [(k, i) for k, pcs in enumerate(cfg) for i, (u, v) in enumerate(pcs) if alpha <= u and v <= beta]
+        if inside:
+            k, i = inside[0]
+            del cfg[k][i]
+            steps["delete"] += 1
+        else:
+            need(0 < alpha and beta < I.L, "case 2 needs an interior run", alpha, beta)
+            P1 = [(k, i) for k, pcs in enumerate(cfg) for i, (u, v) in enumerate(pcs) if u == alpha]
+            P2 = [(k, i) for k, pcs in enumerate(cfg) for i, (u, v) in enumerate(pcs) if v == beta]
+            need(P1 and P2, "no piece starts at alpha or ends at beta")
+            (k1, i1), (k2, i2) = P1[0], P2[0]
+            u1, v1 = cfg[k1][i1]
+            u2, v2 = cfg[k2][i2]
+            need(v1 > beta and u2 < alpha, "pieces do not span the run")
+            kinds = (I.kind(cfg[k1][i1]), I.kind(cfg[k2][i2]))
+            if I.cost[alpha] <= I.cost[beta]:
+                cfg[k2][i2] = (u2, alpha)
+            else:
+                cfg[k1][i1] = (beta, v1)
+            need((I.kind(cfg[k1][i1]), I.kind(cfg[k2][i2])) == kinds, "kinds changed")
+            steps["move"] += 1
+        after = sum(I.g(x) for x in cfg)
+        need(after <= before, "cost grew", before, after)
+        need(all(I.g(x) <= g0 for x, g0 in zip(cfg, gs)), "the cost of a plane grew")
+        need(all(load(x) <= l0 for x, l0 in zip(cfg, loads)), "a load grew")
+        cov2 = I.coverage(cfg)
+        need(sum(cov2[j] * (hi - lo) for j, (lo, hi) in enumerate(I.gaps)) < total, "no progress")
+
+
+# --- schedules and templates (Theorem B) ---------------------------------------------------------------
+
+
+def levels(order):
+    """(drops, picks): (position, level, piece index) of the top and bottom of every piece."""
+    h = 0
+    drops, picks = [], []
+    for idx, (u, v) in enumerate(order):
+        drops.append((v, h, idx))
+        h += v - u
+        picks.append((u, h, idx))
+    return drops, picks
+
+
+def level_matching(I, orders, rng=None):
+    """At every central point, a bijection from the pieces with top x to the pieces with bottom x, as a dict
+    (plane, piece index) -> (plane, piece index): the k-th smallest drop level with the k-th smallest pick level
+    (the best matching for the level test), or a random bijection if rng is given."""
+    D, P = {}, {}
+    for k, o in enumerate(orders):
+        dr, pk = levels(o)
+        for x, h, idx in dr:
+            if 0 < x < I.L:
+                D.setdefault(x, []).append((h, k, idx))
+        for x, h, idx in pk:
+            if 0 < x < I.L:
+                P.setdefault(x, []).append((h, k, idx))
+    match = {}
+    for x in set(D) | set(P):
+        a, b = sorted(D.get(x, [])), sorted(P.get(x, []))
+        need(len(a) == len(b), "tops and bottoms differ at", x)
+        if rng is not None:
+            rng.shuffle(b)
+        for (h1, k1, i1), (h2, k2, i2) in zip(a, b):
+            match[(k1, i1)] = (k2, i2)
+    return match
+
+
+def late_links(I, orders, match=None):
+    """The number of late links (drop level > pick level) of the matching (the level-sorted one by default)."""
+    match = level_matching(I, orders) if match is None else match
+    lev = {}
+    for k, o in enumerate(orders):
+        dr, pk = levels(o)
+        for x, h, idx in dr:
+            lev[("d", k, idx)] = h
+        for x, h, idx in pk:
+            lev[("p", k, idx)] = h
+    return sum(1 for (k1, i1), (k2, i2) in match.items() if lev[("d", k1, i1)] > lev[("p", k2, i2)])
+
+
+def template(I, t, p, orders, match=None):
+    """The earliest-start template of the schedule (orders; at every city the k-th smallest drop level is
+    matched with the k-th smallest pick level): every forward sweep carries one passenger. Returns
+    (routes, journeys, makespan) in flowplan's format, or None if the precedence graph has a cycle."""
+    L = I.L
+    walks = [walk_of(I, o) for o in orders]
+    # events: for each plane, its landing sequence; forward sweeps are maximal runs between turns
+    sweeps = []      # (plane, first leg, last leg, from, to)
+    for k, seq in enumerate(walks):
+        turns = [0] + [i for i in range(1, len(seq) - 1) if (seq[i] - seq[i - 1]) * (seq[i + 1] - seq[i]) < 0] + [len(seq) - 1]
+        for s, e in zip(turns, turns[1:]):
+            if seq[e] > seq[s]:
+                sweeps.append((k, s, e - 1, seq[s], seq[e]))
+    # the forward sweep that ends at the top of piece idx of plane k is plane k's sweep number idx
+    # (sweep 0 from C_I to the first top); the sweep that starts at its bottom is number idx + 1
+    by_plane = {}
+    for s in sweeps:
+        by_plane.setdefault(s[0], []).append(s)
+    for k in range(p):
+        need(len(by_plane.get(k, [])) == len(orders[k]) + 1, "sweeps of plane", k)
+    match = level_matching(I, orders) if match is None else match
+    # the sweep ending at the top of (k1, i1) -> the sweep starting at the bottom of (k2, i2)
+    nxt = {(k1, i1): (k2, i2 + 1) for (k1, i1), (k2, i2) in match.items()}
+    # earliest-start times by event simulation (a plane waits at a bottom until its passenger is there)
+    nleg = [len(seq) - 1 for seq in walks]
+    dep = [[None] * nleg[k] for k in range(p)]
+    arrive_top = {}   # (plane, piece idx) -> time the passenger is dropped
+    need_pas = {}     # (plane, sweep idx) -> (plane, piece idx) whose drop it waits for
+    for (k1, i1), (k2, j2) in nxt.items():
+        need_pas[(k2, j2)] = (k1, i1)
+    # map each leg to its sweep index
+    sweep_of_leg = [dict() for _ in range(p)]
+    first_leg = {}
+    for k in range(p):
+        for j, s in enumerate(by_plane[k]):
+            for leg in range(s[1], s[2] + 1):
+                sweep_of_leg[k][leg] = j
+            first_leg[(k, j)] = s[1]
+    pos_leg = [0] * p
+    clock = [0] * p
+    changed = True
+    while changed:
+        changed = False
+        for k in range(p):
+            seq = walks[k]
+            while pos_leg[k] < nleg[k]:
+                leg = pos_leg[k]
+                j = sweep_of_leg[k].get(leg)
+                start = clock[k]
+                if j is not None and first_leg[(k, j)] == leg and (k, j) in need_pas:
+                    src = need_pas[(k, j)]
+                    if src not in arrive_top:
+                        break
+                    start = max(start, arrive_top[src])
+                dep[k][leg] = start
+                clock[k] = start + abs(seq[leg + 1] - seq[leg])
+                pos_leg[k] += 1
+                changed = True
+                # a top reached at the end of a forward sweep: the drop of piece j
+                if j is not None and by_plane[k][j][2] == leg and j < len(orders[k]):
+                    arrive_top[(k, j)] = clock[k]
+    if any(pos_leg[k] < nleg[k] for k in range(p)):
+        return None
+    routes = [[(I.loc[seq[i]], I.loc[seq[i + 1]], dep[k][i], dep[k][i] + abs(seq[i + 1] - seq[i])) for i in range(len(seq) - 1)] for k, seq in enumerate(walks)]
+    journeys = []
+    for (k, j) in [(k, 0) for k in range(p)] + [(k, idx + 1) for k, o in enumerate(orders) for idx, (u, v) in enumerate(o) if u == 0]:
+        legs = []
+        cur = (k, j)
+        while True:
+            kk, jj = cur
+            s = by_plane[kk][jj]
+            legs += [(kk, leg) for leg in range(s[1], s[2] + 1)]
+            if s[4] == L:
+                break
+            cur = nxt[(kk, jj)]
+        journeys.append(legs)
+    need(len(journeys) == t, "passengers", len(journeys), t)
+    return routes, journeys, max(r[-1][3] for r in routes)
+
+
+def heaviest_chain(I, orders, match=None):
+    """Theorem B(a) on a line: L + 2 * (the largest sum of level windows along a chain of hand-overs), with
+    the level-sorted matching of `template`; None if the precedence graph has a cycle. A chain starts on a
+    plane at level 0, stays on it up to a drop, jumps to the matched pick on another plane, and so on, and
+    ends at the end of a plane; its windows are the level intervals spent on each plane."""
+    p = len(orders)
+    ev = []          # per plane: list of (kind, level, piece idx)
+    D, P = {}, {}
+    for k, o in enumerate(orders):
+        e = [("start", 0, None)]
+        h = 0
+        for idx, (u, v) in enumerate(o):
+            if 0 < v < I.L:
+                e.append(("drop", h, idx))
+                D.setdefault(v, []).append((h, k, idx))
+            h += v - u
+            if 0 < u < I.L:
+                e.append(("pick", h, idx))
+                P.setdefault(u, []).append((h, k, idx))
+        e.append(("end", h, None))
+        ev.append(e)
+    match = level_matching(I, orders) if match is None else match
+    src = {v: k for k, v in match.items()}
+    A = {}
+    bound = sum(load(o) for o in orders) + 1
+    for _ in range(sum(len(e) for e in ev) + 2):
+        changed = False
+        for k, e in enumerate(ev):
+            prev = None
+            for kind, h, idx in e:
+                val = h if prev is None else A[(k, prev[0], prev[2])] + (h - prev[1])
+                val = max(val, h)
+                if kind == "pick" and (k, idx) in src:
+                    k1, i1 = src[(k, idx)]
+                    if (k1, "drop", i1) in A:
+                        val = max(val, A[(k1, "drop", i1)])
+                    else:
+                        val = None
+                if val is None:
+                    break
+                if A.get((k, kind, idx)) != val:
+                    A[(k, kind, idx)] = val
+                    changed = True
+                prev = (kind, h, idx)
+        if not changed:
+            break
+        if any(v > bound * 2 for v in A.values()):
+            return None
+    if changed or any((k, "end", None) not in A for k in range(p)):
+        return None
+    return I.L + 2 * max(A[(k, "end", None)] for k in range(p))
+
+
+def chunk_config(I, t, p, rng):
+    """Corollary 3.3: cut the virtual walk (t - p laps from L down to 0) into p consecutive chunks at
+    points; returns a configuration or None if the random cut points are not points of Q."""
+    H = t - p
+    total = H * I.L
+    cuts = sorted(rng.sample(range(1, total), p - 1)) if total > p - 1 else None
+    if cuts is None:
+        return None
+    if any((I.L - (s % I.L)) % I.L not in I.Q and s % I.L != 0 for s in cuts):
+        return None
+    bounds = [0] + cuts + [total]
+    cfg = []
+    for s, e in zip(bounds, bounds[1:]):
+        pcs = []
+        x = s
+        while x < e:
+            lap_end = (x // I.L + 1) * I.L
+            y = min(e, lap_end)
+            top = I.L - (x - (x // I.L) * I.L)
+            bottom = I.L - (y - (x // I.L) * I.L)
+            pcs.append((bottom, top))
+            x = y
+        cfg.append(sorted(pcs))
+    return cfg
+
+
+# --- exact models (ortools) ---------------------------------------------------------------------------
+
+TL = float(os.environ.get("LINE_TL", 600))
+
+
+def _cp_solve(m, limit=None):
+    from ortools.sat.python import cp_model
+    s = cp_model.CpSolver()
+    s.parameters.num_workers = 1
+    s.parameters.max_time_in_seconds = limit or TL
+    st = s.Solve(m)
+    if st == cp_model.INFEASIBLE:
+        return None
+    if st != cp_model.OPTIMAL:
+        raise Unfinished("CP-SAT did not finish within %g s" % (limit or TL))
+    return s
+
+
+class Unfinished(RuntimeError):
+    pass
+
+
+def model_F(I, t, p, M, exact=False):
+    """F(M): flowplan's integer flow model (plane and passenger flows in the time-expanded network,
+    passengers <= planes on every flight arc), built here so that `exact` can add Conjecture D's
+    constraint: the planes cross every gap backwards exactly t - p times. Returns None or
+    (cost, routes, journeys), the plan simulated by flowplan.simulate."""
+    from ortools.sat.python import cp_model
+    d, db, D = I.flow_instance()
+    n, arcs, out_arcs, in_arcs, nodes = FP._structure(d, db, D, t, p, M)
+    G = n + 1
+    m = cp_model.CpModel()
+    y = [m.NewIntVar(0, p, "") for _ in arcs]
+    z = [m.NewIntVar(0, 0 if fl and (b == 0 or x == G) else t, "") for (x, ta, b, tb, fl) in arcs]
+    for var, units in ((y, p), (z, t)):
+        for node in nodes:
+            rhs = units if node == (0, 0) else (-units if node == (G, M) else 0)
+            m.Add(sum(var[k] for k in out_arcs.get(node, [])) - sum(var[k] for k in in_arcs.get(node, [])) == rhs)
+    for k, arc in enumerate(arcs):
+        if arc[4]:
+            m.Add(z[k] <= y[k])
+    pos = lambda x: 0 if x == 0 else (I.L if x == G else I.a[x - 1])
+    if exact:
+        for lo, hi in I.gaps:
+            m.Add(sum(y[k] for k, (u, tu, v, tv, fl) in enumerate(arcs) if fl and pos(u) >= hi and pos(v) <= lo) == t - p)
+    m.Minimize(sum(FP._landing_cost(I.c, n, arc) * y[k] for k, arc in enumerate(arcs)))
+    s = _cp_solve(m)
+    if s is None:
+        return None
+    yv = [s.Value(v) for v in y]
+    zv = [s.Value(v) for v in z]
+    cost = round(s.ObjectiveValue())
+    routes, journeys = FP.decompose(n, arcs, yv, zv, p, t, M)
+    cc, mm = FP.simulate(d, db, I.c, D, t, p, routes, journeys)
+    need(cc == cost and mm <= M, "simulation", cc, cost, mm, M)
+    return cost, routes, journeys
+
+
+def model_walks(I, t, p, M, static_pax):
+    """CR(M) (static_pax False): p walks within M whose backward crossings cover every gap >= t - p times;
+    R_te(M) (static_pax True): p walks within M and a static passenger flow of t units, passengers <=
+    planes on every flight (the flow paper's Definition 0.1). Returns None or the least cost."""
+    from ortools.sat.python import cp_model
+    d, db, D = I.flow_instance()
+    n, arcs, out_arcs, in_arcs, nodes = FP._structure(d, db, D, t, p, M)
+    G = n + 1
+    m = cp_model.CpModel()
+    y = [m.NewIntVar(0, p, "") for _ in arcs]
+    for node in nodes:
+        rhs = p if node == (0, 0) else (-p if node == (G, M) else 0)
+        m.Add(sum(y[k] for k in out_arcs.get(node, [])) - sum(y[k] for k in in_arcs.get(node, [])) == rhs)
+    pos = lambda x: 0 if x == 0 else (I.L if x == G else I.a[x - 1])
+    if static_pax:
+        flights = sorted({(u, v) for (u, tu, v, tv, fl) in arcs if fl and v != 0 and u != G})
+        z = {f: m.NewIntVar(0, t, "") for f in flights}
+        for x in range(n + 2):
+            m.Add(sum(z[f] for f in flights if f[0] == x) - sum(z[f] for f in flights if f[1] == x) == (t if x == 0 else (-t if x == G else 0)))
+        for f in flights:
+            m.Add(z[f] <= sum(y[k] for k, (u, tu, v, tv, fl) in enumerate(arcs) if fl and (u, v) == f))
+    else:
+        for lo, hi in I.gaps:
+            m.Add(sum(y[k] for k, (u, tu, v, tv, fl) in enumerate(arcs) if fl and pos(u) >= hi and pos(v) <= lo) >= t - p)
+    m.Minimize(sum(FP._landing_cost(I.c, n, arc) * y[k] for k, arc in enumerate(arcs)))
+    s = _cp_solve(m)
+    return None if s is None else round(s.ObjectiveValue())
+
+
+def piece_program(I, t, p, K):
+    """E at level K (loads <= K): the integer program of section 6 over the multisets of pieces. Returns
+    None or (cost, configuration)."""
+    from ortools.sat.python import cp_model
+    H = t - p
+    m = cp_model.CpModel()
+    nv = {(k, q): m.NewIntVar(0, H, "") for k in range(p) for q in I.pieces}
+    for lo, hi in I.gaps:
+        m.Add(sum(nv[k, q] for k in range(p) for q in I.pieces if q[0] <= lo and hi <= q[1]) == H)
+    loads, costs = [], []
+    for k in range(p):
+        ld = sum((q[1] - q[0]) * nv[k, q] for q in I.pieces)
+        m.Add(ld <= K)
+        loads.append(ld)
+        f = nv[k, (0, I.L)]
+        i = sum(nv[k, q] for q in I.pieces if I.kind(q) == "I")
+        zk = m.NewIntVar(0, H + 1, "")
+        m.Add(zk >= f + 1 - i)
+        costs.append(sum((I.cost[q[0]] + I.cost[q[1]]) * nv[k, q] for q in I.pieces) + I.cmin * (f + zk))
+    for k in range(p - 1):
+        m.Add(loads[k] >= loads[k + 1])
+    m.Minimize(sum(costs))
+    s = _cp_solve(m)
+    if s is None:
+        return None
+    cfg = [sorted(q for q in I.pieces for _ in range(s.Value(nv[k, q]))) for k in range(p)]
+    cost = sum(I.g(x) for x in cfg)
+    need(cost == round(s.ObjectiveValue()), "piece program cost")
+    need(I.coverage(cfg) == [t - p] * len(I.gaps), "piece program coverage")
+    return cost, cfg
+
+
+def plane_table(I, H, K):
+    """Section 6: for every coverage vector (entries <= H) of one plane with load <= K, the least cost g of a
+    multiset of pieces with that coverage (enumeration of the multisets)."""
+    best = {}
+    P = I.pieces
+    gl = [hi - lo for lo, hi in I.gaps]
+
+    def cov_of(q):
+        return tuple(1 if q[0] <= lo and hi <= q[1] else 0 for lo, hi in I.gaps)
+    cv = [cov_of(q) for q in P]
+
+    def rec(i, cov, ld, pcs):
+        if i == len(P):
+            key = tuple(cov)
+            g = I.g(pcs)
+            if g < best.get(key, math.inf):
+                best[key] = g
+            return
+        rec(i + 1, cov, ld, pcs)
+        q = P[i]
+        cnt = 0
+        cov2 = list(cov)
+        while True:
+            cnt += 1
+            ld2 = ld + cnt * (q[1] - q[0])
+            if ld2 > K:
+                break
+            cov2 = [x + y for x, y in zip(cov2, cv[i])]
+            if any(x > H for x in cov2):
+                break
+            rec(i + 1, cov2, ld2, pcs + [q] * cnt)
+    rec(0, [0] * len(I.gaps), 0, [])
+    return best
+
+
+def E_dp(I, t, p, K):
+    """Section 6: E at level K by a dynamic programme over the planes on coverage vectors."""
+    H = t - p
+    tab = plane_table(I, H, K)
+    dp = {tuple([0] * len(I.gaps)): 0}
+    for _ in range(p):
+        nd = {}
+        for s, cs in dp.items():
+            for v, cv in tab.items():
+                s2 = tuple(x + y for x, y in zip(s, v))
+                if any(x > H for x in s2):
+                    continue
+                if cs + cv < nd.get(s2, math.inf):
+                    nd[s2] = cs + cv
+        dp = nd
+    return dp.get(tuple([H] * len(I.gaps)))
+
+
+# --- mode lemmas ---------------------------------------------------------------------------------------
+
+
+def run_lemmas(trials, seed):
+    rng = random.Random(seed)
+    cnt = Counter()
+    for _ in range(trials):
+        I = rand_line(rng)
+        # Lemma 1.1 and Lemma 1.3 on a random walk
+        seq = rand_walk(rng, I, rng.randint(1, 12))
+        fw, bw = crossings(I, seq)
+        need(all(f - b == 1 for f, b in zip(fw, bw)), "Lemma 1.1 crossings", seq)
+        B = sum(b * (hi - lo) for b, (lo, hi) in zip(bw, I.gaps))
+        need(duration(seq) == I.L + 2 * B, "Lemma 1.1 duration", seq)
+        pcs = walk_pieces(seq)
+        need([sum(1 for u, v in pcs if u <= lo and hi <= v) for lo, hi in I.gaps] == bw, "pieces cover the backward crossings")
+        need(load(pcs) == B, "pieces load")
+        f = sum(1 for q in pcs if q == (0, I.L))
+        i = sum(1 for q in pcs if I.kind(q) == "I")
+        need(hubhub(I.L, seq) >= f + max(0, f + 1 - i), "hub-to-hub sweeps", seq)
+        need(walk_cost(I, seq) >= I.g(pcs), "Lemma 1.3 lower bound", seq, pcs)
+        order = canonical_order(I, pcs)
+        need(valid_order(order), "canonical order not valid", order)
+        w = walk_of(I, order)
+        need(sorted(walk_pieces(w)) == sorted(pcs), "canonical walk flies other pieces")
+        need(walk_cost(I, w) == I.g(pcs) and duration(w) == duration(seq), "canonical walk cost or duration")
+        need(hubhub(I.L, w) == f + max(0, f + 1 - i), "canonical hub-to-hub count")
+        cnt["walks"] += 1
+        cnt["pieces"] += len(pcs)
+        cnt["I pieces"] += i
+        cnt["F pieces"] += f
+        cnt["walks costing more than g"] += walk_cost(I, seq) > I.g(pcs)
+        # diagonal flights: repeat some central positions, with durations >= 0
+        seq2, extra = [seq[0]], 0
+        for x in seq[1:]:
+            seq2.append(x)
+            while 0 < x < I.L and rng.random() < 0.2:
+                seq2.append(x)
+                extra += rng.randint(0, 3)
+        if len(seq2) > len(seq):
+            cnt["walks with diagonal flights"] += 1
+            need(duration(seq2) + extra >= I.L + 2 * B, "Lemma 1.1 with diagonal flights")
+            red = [x for i, x in enumerate(seq2) if i == 0 or x != seq2[i - 1]]
+            need(red == seq and walk_cost(I, seq2) >= walk_cost(I, red), "deleting diagonal flights")
+        # Lemma 2.1 on a random family with coverage >= H
+        p = rng.randint(1, 5)
+        H = rng.randint(0, 4)
+        cfg = rand_config(rng, I, p, H, rng.choice([0.2, 0.5, 0.8]))
+        for _ in range(rng.randint(0, 6)):     # extra pieces: over-coverage
+            u, v = sorted(rng.sample(I.Q, 2))
+            cfg[rng.randrange(p)].append((u, v))
+        before = sum(I.g(x) for x in cfg)
+        out, steps = trim(I, cfg, H)
+        need(I.coverage(out) == [H] * len(I.gaps), "Lemma 2.1 exact")
+        need(sum(I.g(x) for x in out) <= before, "Lemma 2.1 cost")
+        cnt["trimmed families"] += 1
+        cnt["deletions"] += steps["delete"]
+        cnt["moves to the cheaper end"] += steps["move"]
+        cnt["families made strictly cheaper"] += sum(I.g(x) for x in out) < before
+    print(f"lemmas: {dict(cnt)}; every claim holds")
+
+
+# --- mode templates -------------------------------------------------------------------------------------
+
+
+def random_order(rng, pcs):
+    """A random order of the pieces (Definition 0.5): random permutations until one is valid."""
+    for _ in range(50):
+        o = list(pcs)
+        rng.shuffle(o)
+        if valid_order(o):
+            return o
+    return None
+
+
+def check_schedule(I, t, p, cfg, cnt, tag, rng=None):
+    """Theorem B on the canonical schedule (level-sorted matching), or, with rng, on random valid orders and
+    a random matching."""
+    if rng is None:
+        orders = [canonical_order(I, x) for x in cfg]
+        match = None
+    else:
+        orders = [random_order(rng, x) for x in cfg]
+        if any(o is None for o in orders):
+            return
+        match = level_matching(I, orders, rng)
+    need(all(valid_order(o) for o in orders), "order")
+    B = [load(x) for x in cfg]
+    late = late_links(I, orders, match)
+    res = template(I, t, p, orders, match)
+    hc = heaviest_chain(I, orders, match)
+    d, db, D = I.flow_instance()
+    if res is None:
+        need(hc is None, "cycle not seen by the chain value")
+        need(late > 0, "a cycle without late link")
+        cnt[tag + " cyclic"] += 1
+        return
+    routes, journeys, ms = res
+    cc, mm = FP.simulate(d, db, I.c, D, t, p, routes, journeys)
+    need(cc == sum(walk_cost(I, walk_of(I, o)) for o in orders), "template cost", cc)
+    if rng is None:
+        need(cc == sum(I.g(x) for x in cfg), "canonical template cost", cc)
+    need(mm == ms == hc, "template makespan against the heaviest chain", mm, ms, hc)
+    if late == 0:
+        need(mm == I.L + 2 * max(B), "no late link but makespan", mm)
+        cnt[tag + " without late link (makespan L + 2 max B)"] += 1
+    else:
+        need(mm >= I.L + 2 * max(B), "makespan below the loads")
+        cnt[tag + " with a late link"] += 1
+        cnt[tag + " with a late link and makespan > L + 2 max B"] += mm > I.L + 2 * max(B)
+    cnt[tag + " templates simulated"] += 1
+
+
+def run_templates(trials, seed):
+    rng = random.Random(seed)
+    cnt = Counter()
+    for _ in range(trials):
+        I = rand_line(rng, nmax=5, Lmax=14)
+        p = rng.randint(1, 6)
+        H = rng.randint(0, 5)
+        t = p + H
+        cfg = rand_config(rng, I, p, H, rng.choice([0.2, 0.5, 0.8]))
+        check_schedule(I, t, p, cfg, cnt, "random")
+        check_schedule(I, t, p, [merge(I, x) for x in cfg], cnt, "merged")
+        # visit configurations: every layer cut at one city at most (no piece of kind I)
+        vis = [[] for _ in range(p)]
+        for _ in range(H):
+            if rng.random() < 0.15:
+                vis[rng.randrange(p)].append((0, I.L))
+            else:
+                x = rng.choice(I.a)
+                vis[rng.randrange(p)].append((0, x))
+                vis[rng.randrange(p)].append((x, I.L))
+        check_schedule(I, t, p, [sorted(x) for x in vis], cnt, "visit")
+        check_schedule(I, t, p, cfg, cnt, "random orders and matching", rng)
+        if H >= 1:
+            ch = chunk_config(I, t, p, rng)
+            if ch is not None:
+                need(I.coverage(ch) == [H] * len(I.gaps), "chunk coverage")
+                orders = [canonical_order(I, x) for x in ch]
+                need(late_links(I, orders) == 0, "chunk configuration with a late link", ch)
+                check_schedule(I, t, p, ch, cnt, "chunk")
+    print(f"templates: {dict(sorted(cnt.items()))}; every claim holds")
+
+
+# --- mode fronts (ortools) -----------------------------------------------------------------------------
+
+
+def plan_coverage(I, routes):
+    """Lemma 1.2 on a plan: backward crossings of every gap, summed over the planes."""
+    pos = {0: 0, I.n + 1: I.L}
+    pos.update({i + 1: x for i, x in enumerate(I.a)})
+    cov = [0] * len(I.gaps)
+    for legs in routes:
+        for (u, v, _, _) in legs:
+            for j, (lo, hi) in enumerate(I.gaps):
+                if pos[v] <= lo and hi <= pos[u]:
+                    cov[j] += 1
+    return cov
+
+
+def front_instance(task):
+    try:
+        return _front_instance(task)
+    except Unfinished as ex:
+        k, L, a, c, t, p, use_dp = task
+        return dict(k=k, L=L, a=a, c=c, t=t, p=p, rows=[], unfinished=str(ex))
+
+
+def _front_instance(task):
+    k, L, a, c, t, p, use_dp = task
+    I = Line(L, a, c)
+    target = (2 * t - p) * min(c)
+    M = math.ceil((2 * t - p) * L / p)      # the work bound (Proposition 3.7 of the note)
+    rows = []
+    while True:
+        K = (M - L) // 2
+        f = model_F(I, t, p, M)
+        r = model_walks(I, t, p, M, True)
+        cr = model_walks(I, t, p, M, False)
+        pp = piece_program(I, t, p, K)
+        e = pp and pp[0]
+        need(e == r == cr, "Theorem A: E, R_te, CR differ", L, a, c, t, p, M, e, r, cr)
+        if use_dp:
+            need(E_dp(I, t, p, K) == (math.inf if e is None else e) or (e is None and E_dp(I, t, p, K) is None), "dynamic programme", e)
+        need(f is None or (e is not None and e <= f[0]), "Theorem A: E above F", L, a, c, t, p, M)
+        if f is not None:
+            need(all(x >= t - p for x in plan_coverage(I, f[1])), "Lemma 1.2 on a plan of F")
+        fe = model_F(I, t, p, M, exact=True)
+        cert = level = None
+        if pp is not None:
+            orders = [canonical_order(I, x) for x in pp[1]]
+            level = late_links(I, orders) == 0
+            res = template(I, t, p, orders)
+            cert = False
+            if res is not None and res[2] <= M:
+                routes, journeys, ms = res
+                d, db, D = I.flow_instance()
+                cc, mm = FP.simulate(d, db, I.c, D, t, p, routes, journeys)
+                need(cc == e and mm == ms <= M, "certificate plan")
+                need(f is not None and f[0] == e, "certificate but F above E")
+                cert = True
+            need(cert or not level, "level test passed but no certificate")
+        rows.append((M, f and f[0], e, fe and fe[0], cert, level))
+        if f is not None and f[0] == target:
+            break
+        M += 1
+    return dict(k=k, L=L, a=a, c=c, t=t, p=p, rows=rows)
+
+
+def run_fronts(count, seed, pmax=5, nmax=5, Lmax=12, tmax=10, procs=1):
+    rng = random.Random(seed)
+    tasks = []
+    for k in range(count):
+        p = rng.randint(1, pmax)
+        n = rng.randint(1, nmax)
+        L = rng.randint(n + 1, max(n + 1, Lmax))
+        a = sorted(rng.sample(range(1, L), n))
+        c = [rng.randint(0, 12) for _ in range(n)]
+        t = rng.randint(p, max(p, min(tmax, 2 * p + 2)))
+        use_dp = n <= 3 and t - p <= 3 and L <= 10
+        tasks.append((k, L, a, c, t, p, use_dp))
+    if procs > 1:
+        import multiprocessing as mp
+        with mp.Pool(procs) as pool:
+            res = list(pool.imap_unordered(front_instance, tasks))
+    else:
+        res = [front_instance(x) for x in tasks]
+    unf = [r for r in res if r.get("unfinished")]
+    res = [r for r in res if not r.get("unfinished")]
+    if unf:
+        print(f"fronts: {len(unf)} instances left out, a solve did not finish:", [(r["L"], r["a"], r["c"], r["t"], r["p"]) for r in unf])
+    done = {r["k"] for r in res}
+    lv = sum(len(r["rows"]) for r in res)
+    fin = [row for r in res for row in r["rows"] if row[1] is not None]
+    pts = sum(1 for r in res for i, row in enumerate(r["rows"]) if row[1] is not None and (i == 0 or row[1] != r["rows"][i - 1][1]))
+    fe = sum(1 for r in res for row in r["rows"] if row[1] != row[2])
+    print(f"fronts: {len(res)} instances, {lv} levels ({len(fin)} with a plan), {pts} front points; "
+          f"E = CR = R_te <= F at every level; F = E at {lv - fe} levels, F > E at {fe}; "
+          f"F = F_E at {sum(1 for r in res for row in r['rows'] if row[1] == row[3])} levels "
+          f"({sum(1 for r in res for row in r['rows'] if row[1] == row[3] and row[1] is not None)} of them finite); "
+          f"certificate (template of the canonical schedule of the configuration found within M) at "
+          f"{sum(1 for r in res for row in r['rows'] if row[4])} of {sum(1 for r in res for row in r['rows'] if row[2] is not None)} levels with E finite "
+          f"(level test without waiting: {sum(1 for r in res for row in r['rows'] if row[5])}); "
+          f"dynamic programme checked on {sum(1 for x in tasks if x[6] and x[0] in done)} instances")
+    for r in res:
+        bad = [row for row in r["rows"] if row[1] != row[2]]
+        if bad:
+            print("  F > E:", r["L"], r["a"], r["c"], "t =", r["t"], "p =", r["p"], "levels (M, F, E, F_E):", [row[:4] for row in bad])
+
+
+# --- mode harmful (ortools) and highs ----------------------------------------------------------------
+
+PROP_C = dict(L=12, a=[2, 3, 5], t=5, p=3, M=28)
+EX_43 = dict(L=10, a=[3, 6, 7, 8], t=7, p=5, M=18)
+
+
+def all_configs(I, t, p, K):
+    """Every line configuration with loads <= K (up to the order of the planes)."""
+    H = t - p
+    per = []
+    P = I.pieces
+
+    def rec(i, cov, ld, pcs):
+        if i == len(P):
+            per.append((tuple(cov), tuple(pcs)))
+            return
+        rec(i + 1, cov, ld, pcs)
+        q = P[i]
+        c2 = list(cov)
+        cnt = 0
+        while True:
+            cnt += 1
+            if ld + cnt * (q[1] - q[0]) > K:
+                break
+            c2 = [x + (1 if q[0] <= lo and hi <= q[1] else 0) for x, (lo, hi) in zip(c2, I.gaps)]
+            if any(x > H for x in c2):
+                break
+            rec(i + 1, c2, ld + cnt * (q[1] - q[0]), pcs + [q] * cnt)
+    rec(0, [0] * len(I.gaps), 0, [])
+    out = []
+    target = tuple([H] * len(I.gaps))
+
+    def comb(start, k, cov, chosen):
+        if k == 0:
+            if cov == target:
+                out.append([list(x[1]) for x in chosen])
+            return
+        for j in range(start, len(per)):
+            c2 = tuple(x + y for x, y in zip(cov, per[j][0]))
+            if any(x > H for x in c2):
+                continue
+            comb(j, k - 1, c2, chosen + [per[j]])
+    comb(0, p, tuple([0] * len(I.gaps)), [])
+    return out
+
+
+def turn_count_impossible(I, orders, slack):
+    """Lemma 3.1: in a plan whose backward crossings cover every gap exactly t - p times, the j-th departure
+    from a minimum turn at a city is no earlier than the j-th arrival at a maximum turn there. With planes
+    flying their walks with total waiting at most `slack` (per plane), arrivals at maxima are no earlier
+    than without waiting and departures from minima no later than the no-wait time plus the slack.
+    Returns a city where even this fails (so no such plan exists), or None."""
+    arr, dep = {}, {}
+    for k, o in enumerate(orders):
+        seq = walk_of(I, o)
+        clock = 0
+        for i in range(1, len(seq) - 1):
+            clock += abs(seq[i] - seq[i - 1])
+            x = seq[i]
+            if 0 < x < I.L and seq[i - 1] < x > seq[i + 1]:
+                arr.setdefault(x, []).append(clock)
+            if 0 < x < I.L and seq[i - 1] > x < seq[i + 1]:
+                dep.setdefault(x, []).append(clock + slack[k])
+    for x in arr:
+        for u, v in zip(sorted(arr[x]), sorted(dep[x])):
+            if v < u:
+                return x
+    return None
+
+
+def check_harmful(spec, rng):
+    L, a, t, p, M = spec["L"], spec["a"], spec["t"], spec["p"], spec["M"]
+    I = Line(L, a, [1] * len(a))
+    K = (M - L) // 2
+    need(p * K == (t - p) * L, "the example has no spare load")
+    cfgs = all_configs(I, t, p, K)
+    print(f"  L = {L}, positions {a}, t = {t}, p = {p}: every line configuration with loads <= {K}: {len(cfgs)}")
+    for cf in cfgs:
+        need(all(load(x) == K for x in cf), "a plane with spare load")
+        print("    ", cf)
+    for slack_total in (0, 1):
+        for cf in cfgs:
+            pieces_orders = [[list(o) for o in itertools.permutations(x) if valid_order(o)] for x in cf]
+            for combo in itertools.product(*pieces_orders):
+                city = turn_count_impossible(I, combo, [slack_total] * p)
+                need(city is not None, "an order passes the turn count", combo)
+        print(f"  makespan {M + slack_total}: every valid order of every configuration fails the turn count of Lemma 3.1")
+    for _ in range(3):
+        c = [rng.randint(0, 12) for _ in a]
+        J = Line(L, a, c)
+        vals = [model_F(J, t, p, m) for m in (M, M + 1)]
+        need(vals == [None, None], "CP-SAT finds a plan at", M)
+        e = piece_program(J, t, p, K)
+        r = model_walks(J, t, p, M, True)
+        need(e is not None and e[0] == r, "E = R_te at the level")
+        m2 = M + 2
+        while model_F(J, t, p, m2) is None:
+            m2 += 1
+        print(f"  costs {c}: E({M}) = R_te({M}) = {e[0]}; F({M}) = F({M + 1}) = infinity (CP-SAT); least makespan {m2}, F({m2}) = {model_F(J, t, p, m2)[0]}")
+
+
+def run_harmful():
+    rng = random.Random(1)
+    print("Proposition C")
+    check_harmful(PROP_C, rng)
+    print("Example 4.3")
+    check_harmful(EX_43, rng)
+
+
+def run_highs():
+    for spec in (PROP_C, EX_43):
+        L, a, t, p, M = spec["L"], spec["a"], spec["t"], spec["p"], spec["M"]
+        I = Line(L, a, list(range(1, len(a) + 1)))
+        d, db, D = I.flow_instance()
+        vals = []
+        for m in (M, M + 1, M + 2):
+            r = FP.min_cost(d, db, I.c, D, t, p, m)
+            if r is not None:
+                cc, mm = FP.simulate(d, db, I.c, D, t, p, r[1], r[2])
+                need(cc == r[0] and mm <= m, "HiGHS plan")
+            vals.append(None if r is None else r[0])
+        need(vals[0] is None and vals[1] is None, "HiGHS finds a plan")
+        print(f"highs: L = {L}, positions {a}, t = {t}, p = {p}, costs {I.c}: F({M}), F({M + 1}), F({M + 2}) = {vals}")
+
+
+# --- mode search (ortools) -------------------------------------------------------------------------------
+
+
+def least_load(I, t, p):
+    from ortools.sat.python import cp_model
+    H = t - p
+    m = cp_model.CpModel()
+    nv = {(k, q): m.NewIntVar(0, H, "") for k in range(p) for q in I.pieces}
+    for lo, hi in I.gaps:
+        m.Add(sum(nv[k, q] for k in range(p) for q in I.pieces if q[0] <= lo and hi <= q[1]) == H)
+    K = m.NewIntVar(0, H * I.L, "")
+    for k in range(p):
+        m.Add(sum((q[1] - q[0]) * nv[k, q] for q in I.pieces) <= K)
+    m.Minimize(K)
+    s = _cp_solve(m)
+    return int(s.Value(K))
+
+
+def search_one(task):
+    L, a, t, p = task
+    I = Line(L, a, [0] * len(a))
+    K = least_load(I, t, p)
+    return (L, a, t, p, K, model_F(I, t, p, L + 2 * K) is not None)
+
+
+def run_search(p, n, Lmax, tmax, procs=1):
+    tasks = [(L, list(a), t, p) for L in range(n + 1, Lmax + 1) for a in itertools.combinations(range(1, L), n) for t in range(p + 1, tmax + 1)]
+    if procs > 1:
+        import multiprocessing as mp
+        with mp.Pool(procs) as pool:
+            res = list(pool.imap_unordered(search_one, tasks, chunksize=4))
+    else:
+        res = [search_one(x) for x in tasks]
+    bad = sorted(r for r in res if not r[5])
+    print(f"search: p = {p}, n = {n}, L <= {Lmax}, p < t <= {tmax}: {len(res)} instances, least makespan above L + 2K* on {len(bad)}")
+    for r in bad:
+        print("   L = %d, positions %s, t = %d, p = %d, K* = %d" % r[:5])
+
+
+# --- mode ablate ---------------------------------------------------------------------------------------
+
+EX_72 = dict(L=20, a=[4, 5, 6, 7, 10, 14, 15], cfg=[[(0, 4), (5, 6)], [(6, 7), (10, 14)], [(4, 5), (7, 10), (14, 15)], [(15, 20)]])
+
+
+def run_ablate(trials, seed):
+    global ABLATE_NEG
+    rng = random.Random(seed)
+    # (1) durations off the line metric: dbar of the city lowered by 1
+    I = Line(4, [2], [3])
+    d, db, D = I.flow_instance()
+    db2 = [1]
+    r = FP._solve_cpsat(d, db2, I.c, D, 1, 1, 3, TL, workers=1) if _has_ortools() else None
+    print(f"ablate (line metric): L = 4, city at 2 with dbar = 1 instead of 2, t = p = 1: a plan of makespan 3 "
+          f"({'cost %d by CP-SAT' % r[0] if r else 'not solved'}), while E(3) is infinite (loads would be negative)")
+    # (2) a negative cost: more landings are cheaper; the bound and the trimming fail
+    ABLATE_NEG = True
+    J = Line(4, [2], [-1])
+    seq = [0, 2, 0, 2, 4]
+    print(f"ablate (costs >= 0): L = 4, city at 2 with cost -1, t = p = 1: the walk {seq} is a feasible plan of cost "
+          f"{walk_cost(J, seq)} and makespan {duration(seq)}, below E({duration(seq)}) = g(no piece) = {J.g([])}")
+    grew = 0
+    for _ in range(trials):
+        K_ = rand_line(rng, nmax=4, Lmax=10, cmax=6)
+        K_ = Line(K_.L, K_.a, [x - 4 for x in K_.c])
+        p = rng.randint(1, 4)
+        H = rng.randint(1, 3)
+        cfg = rand_config(rng, K_, p, H)
+        for _ in range(rng.randint(1, 4)):
+            u, v = sorted(rng.sample(K_.Q, 2))
+            cfg[rng.randrange(p)].append((u, v))
+        try:
+            trim(K_, cfg, H)
+        except Fail:
+            grew += 1
+    J = Line(4, [2], [-1])
+    print(f"ablate (costs >= 0): Lemma 2.1 itself fails: one plane, H = 0, pieces [(0, 2), (0, 2)] with cost -1 at 2: "
+          f"g = {J.g([(0, 2), (0, 2)])}, while the only exact cover (no piece) has g = {J.g([])}")
+    ABLATE_NEG = False
+    print(f"ablate (costs >= 0): with costs down to -4, a step of the trimming raises the cost on {grew} of {trials} random families")
+    # (3) orders: the canonical order can have a late link that another order avoids
+    found = 0
+    shown = False
+    for _ in range(trials):
+        I = rand_line(rng, nmax=5, Lmax=12)
+        p = rng.randint(2, 5)
+        H = rng.randint(1, 4)
+        cfg = [merge(I, x) for x in rand_config(rng, I, p, H)]
+        if max(len(x) for x in cfg) > 5:
+            continue
+        orders = [canonical_order(I, x) for x in cfg]
+        if late_links(I, orders) == 0:
+            continue
+        cheap = [[list(o) for o in set(itertools.permutations(x)) if valid_order(o) and walk_cost(I, walk_of(I, o)) == I.g(x)] for x in cfg]
+        for combo in itertools.product(*cheap):
+            if late_links(I, combo) == 0:
+                found += 1
+                if not shown or (sum(len(x) for x in cfg) < shown):
+                    ex = (I.L, I.a, cfg, combo)
+                    shown = sum(len(x) for x in cfg)
+                break
+    if found:
+        print(f"ablate (orders): L = {ex[0]}, positions {ex[1]}: the configuration {ex[2]} has a late link in the canonical "
+              f"order and none in the orders {ex[3]}, of the same cost")
+    print(f"ablate (orders): on {found} random merged configurations the canonical order has a late link that another order of the same cost avoids")
+    # (4) a merged configuration without a timetable at L + 2 max B (every valid order fails the turn count)
+    I = Line(EX_72["L"], EX_72["a"], [1] * len(EX_72["a"]))
+    cfg = EX_72["cfg"]
+    need(I.coverage(cfg) == [1] * len(I.gaps) and all(load(x) == 5 for x in cfg), "Example 7.2 data")
+    for combo in itertools.product(*[[list(o) for o in itertools.permutations(x) if valid_order(o)] for x in cfg]):
+        need(turn_count_impossible(I, combo, [0] * 4) is not None, "Example 7.2 has an order")
+    ch = [[(0, 5)], [(5, 10)], [(10, 15)], [(15, 20)]]
+    need(late_links(I, [canonical_order(I, x) for x in ch]) == 0, "chunks")
+    print(f"ablate (Example 7.2): the merged configuration {cfg} (loads 5) has no plan of makespan 30 "
+          f"(every valid order fails the turn count); the chunk configuration {ch}, also of loads 5, has no late link")
+
+
+def _has_ortools():
+    try:
+        import ortools  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    if mode == "lemmas":
+        run_lemmas(int(sys.argv[2]), int(sys.argv[3]))
+    elif mode == "templates":
+        run_templates(int(sys.argv[2]), int(sys.argv[3]))
+    elif mode == "fronts":
+        extra = [int(x) for x in sys.argv[4:9]]
+        run_fronts(int(sys.argv[2]), int(sys.argv[3]), *extra)
+    elif mode == "harmful":
+        run_harmful()
+    elif mode == "highs":
+        run_highs()
+    elif mode == "search":
+        run_search(*[int(x) for x in sys.argv[2:7]])
+    elif mode == "ablate":
+        run_ablate(int(sys.argv[2]), int(sys.argv[3]))
+    else:
+        print(__doc__)
