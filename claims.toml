@@ -836,6 +836,14 @@ lean      = "ZenoFront.Ex413.no_admissible_partition, ZenoFront.Ex413.not_isPare
 paper     = "refuted by Example 4.7, doc/theory/exact-front.md §4"
 created   = "2026-11-23"
 
+[claims.conj-6-5]
+kind      = "conjecture"
+statement = "Conjecture 6.5 of revision 2 of the note (no harmful waiting under (AΔ-path)): assume (AΔ-path), d̄_i ≤ d_i + d_z + d̄_z and d_i ≤ d̄_i + d_z + d̄_z for all central cities i and z; then every role configuration has orders and a link matching whose template has makespan max_k λ_k, and in its front-level form the front is the Pareto set of (cost, max_k λ_k) over role configurations. Revision 3 dropped it without refuting it: the instance of Proposition 5.7 violates the second inequality (19 > 11 + 3 + 3). Refuted under its own hypothesis by Example 5.20 (d = (2, 1), d̄ = (3, 1), c = (0, 1), t = 11, p = 5, any central table satisfying (A1-NS) or (T)), which also satisfies (AΔ), (A1-NS) and alignment with its table dc(1, 2) = dc(2, 1) = 3. The front-level form without (AΔ-path) is paper-no-harmful-waiting."
+status    = "math.disproved"
+lean      = "ZenoFront.TriWaiting.net_phi, ZenoFront.TriWaiting.maxRoleLoad_lt_leastTmpl, ZenoFront.TriWaiting.harmful_waiting, ZenoFront.TriWaiting.front_ne_loadPoints"
+paper     = "Conjecture 6.5, doc/theory/exact-front.md §6.2 (revision 2); refuted by Example 5.20, doc/theory/exact-front.md §5"
+created   = "2026-11-23"
+
 [claims.conj-6-7]
 kind      = "conjecture"
 statement = "Claim of arXiv:2304.14659 (§2.3, §3.3; Conjecture 6.7 of revision 2 of the note): the augmented instance without central flights that adds one virtual city for every B Ā B̄ situation (a drop-off at i, a shuttle C_G → i → j → C_I carrying the passenger to j, a pick-up at j) has the front of the original instance."
