@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draw a seeded pool of MultiZenoTravel instances in five regimes, and describe every instance.
+"""Draw a seeded pool of MultiZenoTravel instances in five regimes and four map families, and describe
+every instance.
 
     pool.py draw --spec SPEC.json --out DIR --zeno ZENO [--timeout S] [--workers N]
     pool.py describe DIR --zeno ZENO [--timeout S] [--workers N] [--refine-seconds S]
@@ -36,23 +37,84 @@ is drawn again.
               line: A1-NS no, T yes, aligned no, crossed pairs as counted in Python (at least 1),
               route none.
 
-SPEC. A JSON object {"regimes": {NAME: REGIME, ...}}, with one REGIME object per regime drawn:
+Map families (names exact). Every instance is a map: C_I, C_G and the n >= 2 central cities are
+distinct points with integer coordinates, and one unit of length is one unit of time (scale 1,
+zeno's -r 1). Every pair of points but C_I - C_G is a flight that lasts its Euclidean length rounded
+to the nearest integer (exactly, rounded_distance), then every duration becomes its shortest path
+over the flights (Floyd-Warshall over C_I, C_G and the cities). This is what `zeno generate --metric
+plane --hubs apart --coords FILE -r 1` computes, and the draw checks that zeno, given the instance's
+coordinates file, builds the same d, dbar and central table. Shortest paths satisfy (AΔ) exactly,
+hence (H) and (T) (Lemmas 1.5 and 1.9). Unless stated otherwise, the n cities are drawn uniformly
+without repetition (random.sample) among the integer points of the family's region, listed by x
+then y. `durations` = [lo, hi] (lo < hi) bounds every hub duration: lo <= d_i, dbar_i <= hi, by the
+regions below (each city lies between lo and hi from both hubs before rounding, so after it; every
+path from a hub starts with such a leg, so the closure keeps d and dbar at least lo), and checked on
+every draw.
+
+  midway-line     C_I = (-lo, 0), C_G = (lo, 0). Region: the points (0, y) with |y| <= Y =
+                  floor(sqrt(hi^2 - lo^2)), on the perpendicular bisector of the hubs. d_i = dbar_i =
+                  round(sqrt(lo^2 + y_i^2)): the mirror x -> -x swaps the hubs and fixes every city, so
+                  the instance is symmetric after rounding and closure. Central flights are the
+                  distances along the line, |y_i - y_j| < d_i + d_j, so (A1) fails for every pair.
+                  Exact by Theorem 4.5 ((S) and (H)). Kept if symmetric, (AΔ), not (A1): in Python, in
+                  zeno's report ("central flights satisfy (AΔ), not (A1)") and in its --stats-json
+                  (instance.symmetric true, flights {a1 false, triangle true, route AD}).
+  midway-clusters The same hubs and line; keys `clusters` = [a, b] (a >= 1) and `cluster_width` = w >= 0.
+                  m clusters, m uniform in [min(a, n), min(b, n)]. The m intervals [c_k - w, c_k + w] of
+                  2w + 1 integers are uniform among the placements of m disjoint such intervals in [-Y,
+                  Y] (sorted distinct starts by random.sample, then shifted apart). Cities 1..m go one to
+                  each cluster, the others each to a uniform cluster; within a cluster the offsets y -
+                  c_k are distinct, uniform in [-w, w]. An attempt that puts more than 2w + 1 cities in
+                  one cluster is drawn again (reason `capacity`). Kept as midway-line.
+  beyond-hubs     C_I = (0, 0), C_G = (G, 0), G = `hub_distance`, 1 <= G <= hi - lo; key `slope` = s >= 0.
+                  Region: the points (G + u, v) with u >= 1, |v| <= s u (a sector of half-angle atan s at
+                  C_G, pointing away from C_I) and lo <= sqrt(u^2 + v^2) <= hi - G. So, before the
+                  closure, lo <= dbar_i <= hi - G and dbar_i <= d_i <= hi. Kept if aligned (no crossed pair; drawn again
+                  otherwise, reason `crossed`), (A1-NS) fails, (AΔ) holds: in Python, in zeno's
+                  `flights:` line and in its --stats-json (symmetric false, a1_ns false, hub_triangles
+                  true, aligned true, crossed_pairs 0, route T+AL). Exact by Theorem 5.12.
+  between-hubs    C_I = (0, 0), C_G = (G, 0), G = `hub_distance` >= 2; key `detour` = rho >= 1. Region:
+                  the points P = (x, y) with 1 <= x <= G - 1, lo <= |P - C_I| <= hi, lo <= |P - C_G| <=
+                  hi, and |P - C_I| + |P - C_G| <= rho G (inside the ellipse with foci C_I and C_G: a
+                  detour of at most rho times the hub distance), all tested exactly (within_detour).
+                  Kept with a crossed pair (drawn again otherwise, reason `aligned`), (A1-NS) failing,
+                  (AΔ) holding: in Python, in zeno's `flights:` line and in its --stats-json (symmetric
+                  false, a1_ns false, hub_triangles true, aligned false, crossed_pairs as counted in
+                  Python, route none). Open: certified only when zeno closes every gap.
+
+Every failed attempt of a map family is counted by reason in the instance's `parameters.rejected`:
+`capacity`, `crossed`, `aligned`, `asymmetric` (midway, never seen), `symmetric` (d = dbar, the
+others), `A1` (midway) or `A1-NS` (the others) holding, `triangle` ((AΔ) failing, never seen), and
+`zeno` (the Python test accepted, zeno's report or record did not: one of them is then wrong, and a
+warning says so). Python tests in the order listed by map_reason. `attempts` = 1 + their sum, so
+the rejection rate of a family is the sum of `rejected` over the sum of `attempts`.
+
+SPEC. A JSON object {"regimes": {NAME: REGIME, ...}}, with one REGIME object per regime or family
+drawn:
 
   seed          base seed, an integer.
   draws         the number of instances.
   n, t, p       [lo, hi], inclusive integer ranges: n, then t in [max(t_lo, p_lo), t_hi], then p in
                 [p_lo, min(p_hi, t)].
-  durations     [lo, hi], lo >= 1: the hub durations d_i, dbar_i (every regime but sym-metric).
+  durations     [lo, hi], lo >= 1: the hub durations d_i, dbar_i (every regime but sym-metric); for a
+                map family, the range every hub duration lies in, with lo < hi.
   side          sym-metric only: the points have integer coordinates in [0, side].
   costs         [lo, hi], lo >= 0: the landing costs.
   associations  a non-empty list of "anti", "independent", "correlated": draw i uses entry i mod its
                 length, so the modes alternate.
   tight         ns-aligned and ns-crossed: the probability that every central flight starts at its
                 least value (default 0.5, as in E12).
+  clusters, cluster_width        midway-clusters, above.
+  hub_distance, slope, detour    beyond-hubs (hub_distance, slope) and between-hubs (hub_distance,
+                detour), above; slope and detour are a JSON number, read exactly as written (0.35 is
+                7/20), or a string "p/q".
+The spec is refused when a family's region holds fewer than n_hi points, or when its clusters
+cannot hold n_hi cities.
 
 Seeds. Draw i of regime R uses random.Random(S), where S is the integer of the first 8 bytes (big
 endian) of sha256("R/SEED/i"); index.tsv records S. It draws n, t and p, then makes attempts until the
-conditions hold, each drawing the durations and the central table, then the costs. An instance thus
+conditions hold, each drawing the durations and the central table (for a map family, the map), then
+the costs. An instance thus
 depends only on its regime's spec, R and i; the solver's test only accepts or rejects it, and a
 rejection after the Python test accepted is reported, since one of the two tests is then wrong.
 
@@ -85,12 +147,24 @@ The realised association, Kendall's tau-b between c and d + dbar, is a descripto
 Output of draw, in DIR, which must be new or empty; drawing the same spec twice gives identical
 files.
   REGIME/ID.dat  the data file (zeno -d), ID = REGIME-iiii.
+  REGIME/ID.coords  map families only: the coordinates file, in the format of zeno's --coords with
+                 --hubs apart (src/zeno/metric.cpp, readLayout): `#` comment lines, then one point per
+                 line as `label,x,y` with integers x and y, in this order: CI (C_I), CG (C_G), c1, ...,
+                 cn (central city i of the data file, named as in zeno's plans). Scale 1: one unit of
+                 length is one unit of time.
   index.tsv      id, regime, index, seed, n, t, p, parameters (compact JSON: association, ranges,
-                 attempts, zeno_rejections, and tight, or side and the points), check (which tests
-                 established the regime), path (relative to DIR), sha256 (of the data file).
+                 attempts, zeno_rejections, and tight, or side and the points; for a map family also
+                 rejected, scale, C_I, C_G and the family's drawn values: reach Y, clusters m,
+                 centres and cluster_width, hub_distance, slope or detour as "p/q"), check (which tests
+                 established the regime), path (relative to DIR), sha256 (of the data file); in a
+                 pool with a map family also coords (the coordinates file, relative to DIR; empty for
+                 the other regimes) and coords_sha256. Without a map family these two columns are
+                 left out, so that such a pool keeps the bytes it had before the families existed.
   pool.json      the spec, its sha256, and the sha256 of the zeno binary that checked the regimes.
 
-describe. For each instance of index.tsv, whose sha256 is checked first:
+describe. For each instance of index.tsv, whose sha256 is checked first (and its coordinates file's,
+which describe/ID.json then carries as `coordinates`: path, sha256, scale, C_I, C_G and cities as
+[x, y] lists):
   1. zeno -n N -t T -p P -d FILE --stats [--refine-seconds S] [--threads N], timed (wall and CPU
      seconds, peak RSS of the child): the front, zeno's verdict (exact; bracket, a non-symmetric
      front with gaps not all certified; unproved), its assumptions, its statistics, and whether its
@@ -105,8 +179,8 @@ describe. For each instance of index.tsv, whose sha256 is checked first:
 descriptors.tsv: id, regime, n, t, p, s, status, verdict, assumptions, regime_confirmed, seconds,
 cpu_seconds, peak_rss_mib, certificate_seconds, cpp_check, lean_check, cardinality, extreme,
 non_extreme, unsupported, unsupported_share, hypervolume, convexity_index, hull_convexity_index,
-knee_strength, largest_gap, large_gaps, kendall_tau_b, spearman_rho, crossed_pairs, dominated_cities,
-duplicate_cities, levels, cities, states. Exact values are written exactly (p/q), the others as
+knee_strength, largest_gap, large_gaps, shape_class, gapped, kendall_tau_b, spearman_rho,
+crossed_pairs, dominated_cities, duplicate_cities, levels, cities, states. Exact values are written exactly (p/q), the others as
 floats; describe_front.py's docstring defines the descriptors. Empty cells are undefined values.
 
 Exit status: 0 done, 1 some instance failed or was not confirmed, 2 usage or input error.
@@ -129,6 +203,7 @@ from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from fractions import Fraction
+from functools import cache
 from math import isqrt
 from pathlib import Path
 from typing import TypeVar, cast
@@ -138,7 +213,8 @@ sys.path.insert(0, str(HERE))
 import describe_front as df  # noqa: E402  # pyright: ignore[reportImplicitRelativeImport]  (a sibling script)
 
 VERSION = 1
-REGIMES = ("sym-a1", "sym-metric", "ns-a1ns", "ns-aligned", "ns-crossed")
+MAP_FAMILIES = ("midway-line", "midway-clusters", "beyond-hubs", "between-hubs")
+REGIMES = ("sym-a1", "sym-metric", "ns-a1ns", "ns-aligned", "ns-crossed", *MAP_FAMILIES)
 ASSOCIATIONS = ("anti", "independent", "correlated")
 MAX_ATTEMPTS = 100_000
 Json = dict[str, object]
@@ -230,7 +306,34 @@ def python_check(regime: str, inst: df.Instance) -> tuple[bool, str]:
     if regime == "ns-crossed":
         ok = not inst.symmetric and f.crossed >= 1 and f.triangle and f.hub_triangles and not f.a1ns
         return ok, f"python: crossed pairs {f.crossed}, AΔ, not A1-NS"
+    if regime in MAP_FAMILIES:
+        said = {"midway-line": "symmetric, AΔ, not A1", "midway-clusters": "symmetric, AΔ, not A1",
+                "beyond-hubs": "aligned, AΔ, not A1-NS", "between-hubs": f"crossed pairs {f.crossed}, AΔ, not A1-NS"}
+        return map_reason(regime, inst, f) is None, "python: " + said[regime]
     raise SpecError(f"unknown regime {regime!r}")
+
+
+def map_reason(regime: str, inst: df.Instance, f: Flights | None = None) -> str | None:
+    """Why an instance drawn for a map family misses the family's property, or None if it has it. The
+    reasons, in the order tested: `asymmetric` (midway: d != dbar) or `symmetric` (the others: d = dbar),
+    `crossed` (beyond-hubs: a crossed pair) or `aligned` (between-hubs: no crossed pair), `A1` (midway:
+    (A1) holds) or `A1-NS` (the others: (A1-NS) holds), `triangle` ((AΔ) fails), `table` (no central
+    block)."""
+    f = f or flights(inst)
+    midway = regime in ("midway-line", "midway-clusters")
+    if midway != inst.symmetric:
+        return "asymmetric" if midway else "symmetric"
+    if regime == "beyond-hubs" and not f.aligned:
+        return "crossed"
+    if regime == "between-hubs" and f.aligned:
+        return "aligned"
+    if (f.a1 if midway else f.a1ns):
+        return "A1" if midway else "A1-NS"
+    if not f.triangle or not f.hub_triangles:
+        return "triangle"
+    if inst.central is None:
+        return "table"
+    return None
 
 
 FLIGHTS_LINE = re.compile(r"^flights: A1-NS (yes|no), T (yes|no), aligned (yes|no), crossed pairs (\d+), route (\S+)$",
@@ -239,7 +342,9 @@ FLIGHTS_LINE = re.compile(r"^flights: A1-NS (yes|no), T (yes|no), aligned (yes|n
 
 def solver_check(regime: str, inst: df.Instance, stderr: str) -> tuple[bool, str]:
     """Whether zeno's report confirms the regime: its `flights:` line (non-symmetric, with --stats),
-    or its report on a symmetric central table."""
+    or its report on a symmetric central table. A map family is confirmed as the regime whose
+    conditions it shares (MAP_REPORT)."""
+    regime = MAP_REPORT.get(regime, regime)
     if regime == "sym-a1":
         ok = "central flights" not in stderr and "may not be exact" not in stderr
         return ok, "zeno: default table"
@@ -259,6 +364,30 @@ def solver_check(regime: str, inst: df.Instance, stderr: str) -> tuple[bool, str
         ok = (a1ns, tri, aligned, route) == ("no", "yes", "no", "none") and crossed == expected >= 1
         return ok, f"zeno: {line}"
     raise SpecError(f"unknown regime {regime!r}")
+
+
+# The regime whose zeno report a map family must produce: the same conditions on the flights.
+MAP_REPORT = {"midway-line": "sym-metric", "midway-clusters": "sym-metric", "beyond-hubs": "ns-aligned",
+              "between-hubs": "ns-crossed"}
+
+
+def stats_check(regime: str, inst: df.Instance, stats: Json) -> tuple[bool, str]:
+    """Whether zeno's --stats-json confirms a map family: its `instance.symmetric` flag and the fields of
+    its `flights` record (doc/stats-json.md) named below, each compared exactly."""
+    symmetric = get(stats, "instance", "symmetric")
+    if regime in ("midway-line", "midway-clusters"):
+        want: Json = {"central_table": True, "a1": False, "triangle": True, "route": "AD"}
+        ok = symmetric is True
+    elif regime in ("beyond-hubs", "between-hubs"):
+        crossed = df.crossed_pairs(inst.d, inst.dbar)
+        aligned = regime == "beyond-hubs"
+        want = {"central_table": True, "a1_ns": False, "hub_triangles": True, "aligned": aligned,
+                "crossed_pairs": crossed, "route": "T+AL" if aligned else "none"}
+        ok = symmetric is False and (crossed == 0) == aligned
+    else:
+        raise SpecError(f"{regime!r} is not a map family")
+    got = {key: get(stats, "flights", key) for key in want}
+    return ok and got == want, f"zeno-json: symmetric {cell(symmetric)}, flights {compact(got)}"
 
 
 # --- E12's construction (experiments/E12_aligned_fronts/run.py), unchanged ------------------------
@@ -334,12 +463,45 @@ class RegimeSpec:
     durations: tuple[int, int] | None = None
     side: int | None = None
     tight: float = 0.5
+    # map families
+    clusters: tuple[int, int] | None = None
+    cluster_width: int | None = None
+    hub_distance: int | None = None
+    slope: Fraction | None = None
+    detour: Fraction | None = None
+
+
+# The keys of each regime beyond seed, draws, n, t, p, costs, associations and comment; `tight` is optional.
+REGIME_KEYS: dict[str, frozenset[str]] = {
+    "sym-a1": frozenset({"durations"}),
+    "sym-metric": frozenset({"side"}),
+    "ns-a1ns": frozenset({"durations"}),
+    "ns-aligned": frozenset({"durations", "tight"}),
+    "ns-crossed": frozenset({"durations", "tight"}),
+    "midway-line": frozenset({"durations"}),
+    "midway-clusters": frozenset({"durations", "clusters", "cluster_width"}),
+    "beyond-hubs": frozenset({"durations", "hub_distance", "slope"}),
+    "between-hubs": frozenset({"durations", "hub_distance", "detour"}),
+}
 
 
 def _int(value: object, where: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise SpecError(f"{where}: expected an integer, got {value!r}")
     return value
+
+
+def _rational(value: object, where: str, least: int) -> Fraction:
+    """A JSON number or a "p/q" string, read exactly (a decimal as written: 0.35 is 7/20), at least `least`."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        raise SpecError(f"{where}: expected a number, got {value!r}")
+    try:
+        exact = Fraction(repr(value) if isinstance(value, float) else value)
+    except (ValueError, ZeroDivisionError):
+        raise SpecError(f"{where}: expected a number, got {value!r}") from None
+    if exact < least:
+        raise SpecError(f"{where}: must be at least {least}, got {value!r}")
+    return exact
 
 
 def _range(value: object, where: str, least: int) -> tuple[int, int]:
@@ -366,9 +528,7 @@ def parse_spec(data: object) -> list[RegimeSpec]:
         if not isinstance(body, dict):
             raise SpecError(f"{name}: expected an object")
         spec = cast(dict[str, object], body)
-        allowed = {"seed", "draws", "n", "t", "p", "costs", "associations", "comment"}
-        allowed |= {"side"} if name == "sym-metric" else {"durations"}
-        allowed |= {"tight"} if name in ("ns-aligned", "ns-crossed") else set()
+        allowed = {"seed", "draws", "n", "t", "p", "costs", "associations", "comment"} | REGIME_KEYS[name]
         required = allowed - {"comment", "tight"}
         if missing := required - set(spec):
             raise SpecError(f"{name}: missing {', '.join(sorted(missing))}")
@@ -378,7 +538,7 @@ def parse_spec(data: object) -> list[RegimeSpec]:
         if (not isinstance(associations, list) or not associations
                 or any(a not in ASSOCIATIONS for a in cast(list[object], associations))):
             raise SpecError(f"{name}.associations: a non-empty list of {', '.join(ASSOCIATIONS)}")
-        n = _range(spec["n"], f"{name}.n", 2 if name in ("sym-metric", "ns-aligned", "ns-crossed") else 1)
+        n = _range(spec["n"], f"{name}.n", 1 if name in ("sym-a1", "ns-a1ns") else 2)
         p = _range(spec["p"], f"{name}.p", 1)
         t = _range(spec["t"], f"{name}.t", 1)
         if t[1] < p[0]:
@@ -392,13 +552,51 @@ def parse_spec(data: object) -> list[RegimeSpec]:
         side = _int(spec["side"], f"{name}.side") if "side" in spec else None
         if side is not None and side < 1:
             raise SpecError(f"{name}.side: must be positive")
-        out.append(RegimeSpec(
+        rs = RegimeSpec(
             name=name, seed=_int(spec["seed"], f"{name}.seed"), draws=draws, n=n, t=t, p=p,
             costs=_range(spec["costs"], f"{name}.costs", 0),
             associations=tuple(cast(list[str], associations)),
             durations=_range(spec["durations"], f"{name}.durations", 1) if "durations" in spec else None,
-            side=side, tight=float(tight)))
+            side=side, tight=float(tight),
+            clusters=_range(spec["clusters"], f"{name}.clusters", 1) if "clusters" in spec else None,
+            cluster_width=_int(spec["cluster_width"], f"{name}.cluster_width") if "cluster_width" in spec else None,
+            hub_distance=_int(spec["hub_distance"], f"{name}.hub_distance") if "hub_distance" in spec else None,
+            slope=_rational(spec["slope"], f"{name}.slope", 0) if "slope" in spec else None,
+            detour=_rational(spec["detour"], f"{name}.detour", 1) if "detour" in spec else None)
+        if name in MAP_FAMILIES:
+            check_map_spec(rs)
+        out.append(rs)
     return sorted(out, key=lambda r: REGIMES.index(r.name))
+
+
+def check_map_spec(rs: RegimeSpec) -> None:
+    """The conditions under which a map family can be drawn at all (see the module docstring)."""
+    assert rs.durations is not None
+    lo, hi = rs.durations
+    if hi <= lo:
+        raise SpecError(f"{rs.name}.durations: a map needs lo < hi, got [{lo}, {hi}]")
+    if rs.name == "midway-clusters":
+        assert rs.clusters is not None and rs.cluster_width is not None
+        width = rs.cluster_width
+        if width < 0:
+            raise SpecError(f"{rs.name}.cluster_width: must be non-negative")
+        if rs.clusters[1] * (2 * width + 1) > 2 * midway_reach(lo, hi) + 1:
+            raise SpecError(f"{rs.name}: {rs.clusters[1]} disjoint clusters of {2 * width + 1} places do not fit on the "
+                            + f"{2 * midway_reach(lo, hi) + 1} places of the line")
+        if rs.n[1] > rs.clusters[1] * (2 * width + 1):
+            raise SpecError(f"{rs.name}: n = {rs.n[1]} cities do not fit in {rs.clusters[1]} clusters of "
+                            + f"{2 * width + 1} places")
+    if rs.name in ("beyond-hubs", "between-hubs"):
+        assert rs.hub_distance is not None
+        least = 1 if rs.name == "beyond-hubs" else 2
+        if rs.hub_distance < least:
+            raise SpecError(f"{rs.name}.hub_distance: must be at least {least}")
+        if rs.name == "beyond-hubs" and hi - rs.hub_distance < lo:
+            raise SpecError(f"{rs.name}: hub_distance + lo must be at most hi (cities lie at {lo} to hi - hub_distance "
+                            + "from C_G)")
+    places = len(map_region(rs))
+    if places < rs.n[1]:
+        raise SpecError(f"{rs.name}: the region has {places} integer points, fewer than n = {rs.n[1]}")
 
 
 # --- drawing --------------------------------------------------------------------------------------
@@ -428,6 +626,182 @@ def metric_durations(rng: random.Random, n: int, side: int) -> tuple[list[int], 
     d = [dist[0][i] for i in range(1, n + 1)]
     table = [[dist[i][j] for j in range(1, n + 1)] for i in range(1, n + 1)]
     return d, table, {"hub": list(points[0]), "cities": [list(q) for q in points[1:]]}
+
+
+# --- map families ---------------------------------------------------------------------------------
+
+Coord = tuple[int, int]
+NO_FLIGHT = 1 << 62  # C_I - C_G: no flight, as in zeno's metric generator
+
+
+@dataclass(frozen=True)
+class Layout:
+    """A map: C_I, C_G and the central cities as integer points; one unit of length is one unit of time."""
+
+    ci: Coord
+    cg: Coord
+    cities: tuple[Coord, ...]
+
+    def coords_file(self, title: str) -> str:
+        """The coordinates file of zeno's --coords (src/zeno/metric.cpp, readLayout, --hubs apart): C_I,
+        C_G, then the cities, one `label,x,y` line each, after `#` comment lines."""
+        n = len(self.cities)
+        lines = [f"# {title}",
+                 "# C_I, C_G, then the central cities c1..cn: label,x,y. Integer coordinates, one unit of length",
+                 "# per unit of time: each flight but C_I-C_G lasts its rounded length, then its shortest path.",
+                 f"# zeno generate -n {n} -t T -p P --metric plane --hubs apart --coords FILE -r 1 rebuilds d, dbar",
+                 "# and the central table of the data file.",
+                 f"CI,{self.ci[0]},{self.ci[1]}", f"CG,{self.cg[0]},{self.cg[1]}"]
+        lines += [f"c{i},{x},{y}" for i, (x, y) in enumerate(self.cities, 1)]
+        return "\n".join(lines) + "\n"
+
+
+def read_coords(text: str, where: str) -> Json:
+    """A coordinates file written by Layout.coords_file: {"C_I": [x, y], "C_G": [x, y], "cities": [[x, y], ...]}."""
+    points: list[tuple[str, Coord]] = []
+    for k, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        fields = line.split(",")
+        try:
+            if len(fields) != 3:
+                raise ValueError
+            points.append((fields[0], (int(fields[1]), int(fields[2]))))
+        except ValueError:
+            raise SpecError(f"{where}:{k}: expected label,x,y with integer x and y, got {line!r}") from None
+    labels = [label for label, _ in points]
+    if labels != ["CI", "CG", *(f"c{i}" for i in range(1, len(points) - 1))] or len(points) < 3:
+        raise SpecError(f"{where}: expected the points CI, CG, c1, ..., cn in this order")
+    return {"C_I": list(points[0][1]), "C_G": list(points[1][1]), "cities": [list(q) for _, q in points[2:]]}
+
+
+def map_durations(layout: Layout) -> tuple[list[int], list[int], Table]:
+    """d, dbar and the central table of a map, as zeno's metric generator computes them (roundedDurations
+    of src/zeno/metric.cpp with -r 1): every pair of distinct points but C_I - C_G is a flight that lasts
+    its Euclidean length rounded to the nearest integer (exactly: rounded_distance), then every duration
+    becomes its shortest path over the flights (Floyd-Warshall over C_I, C_G and the cities)."""
+    points = [layout.ci, layout.cg, *layout.cities]
+    m = len(points)
+    if len(set(points)) != m:
+        raise SpecError("a map with two points at the same place")  # never drawn: the regions exclude it
+    w = [[0 if a == b else NO_FLIGHT if {a, b} == {0, 1} else rounded_distance(points[a], points[b])
+          for b in range(m)] for a in range(m)]
+    for x in range(m):
+        for a in range(m):
+            for b in range(m):
+                if w[a][x] + w[x][b] < w[a][b]:
+                    w[a][b] = w[a][x] + w[x][b]
+    n = m - 2
+    d = [w[0][2 + i] for i in range(n)]
+    dbar = [w[1][2 + i] for i in range(n)]
+    return d, dbar, [[w[2 + i][2 + j] for j in range(n)] for i in range(n)]
+
+
+def midway_reach(lo: int, hi: int) -> int:
+    """Y = floor(sqrt(hi^2 - lo^2)): the cities of the midway families lie at (0, y) with |y| <= Y."""
+    return isqrt(hi * hi - lo * lo)
+
+
+def within_detour(a: int, b: int, bound: Fraction) -> bool:
+    """sqrt(a) + sqrt(b) <= bound, exactly, for integers a, b >= 0: for bound >= 0, with s = bound^2 - a - b,
+    the inequality is 2 sqrt(ab) <= s, that is s >= 0 and 4ab <= s^2."""
+    s = bound * bound - a - b
+    return bound >= 0 and s >= 0 and 4 * a * b <= s * s
+
+
+def map_hubs(rs: RegimeSpec) -> tuple[Coord, Coord]:
+    """C_I and C_G: (-lo, 0) and (lo, 0) for the midway families, (0, 0) and (G, 0) for the others."""
+    assert rs.durations is not None
+    if rs.name in ("midway-line", "midway-clusters"):
+        return (-rs.durations[0], 0), (rs.durations[0], 0)
+    assert rs.hub_distance is not None
+    return (0, 0), (rs.hub_distance, 0)
+
+
+@cache
+def map_region(rs: RegimeSpec) -> tuple[Coord, ...]:
+    """The integer points where a city of the family may lie, in a fixed order (by x, then y).
+
+    midway      (0, y), |y| <= Y = midway_reach(lo, hi).
+    beyond-hubs (G + u, v) with u >= 1, |v| <= slope * u, and lo <= sqrt(u^2 + v^2) <= hi - G.
+    between-hubs (x, y) with 1 <= x <= G - 1, lo <= |P - C_I| <= hi, lo <= |P - C_G| <= hi, and
+                |P - C_I| + |P - C_G| <= detour * G."""
+    assert rs.durations is not None
+    lo, hi = rs.durations
+    if rs.name in ("midway-line", "midway-clusters"):
+        reach = midway_reach(lo, hi)
+        return tuple((0, y) for y in range(-reach, reach + 1))
+    g = rs.hub_distance
+    assert g is not None
+    if rs.name == "beyond-hubs":
+        assert rs.slope is not None
+        r, s = hi - g, rs.slope
+        return tuple((g + u, v) for u in range(1, r + 1) for v in range(-r, r + 1)
+                     if lo * lo <= u * u + v * v <= r * r and abs(v) * s.denominator <= u * s.numerator)
+    if rs.name == "between-hubs":
+        assert rs.detour is not None
+        bound = rs.detour * g
+        out: list[Coord] = []
+        for x in range(1, g):
+            for y in range(-hi, hi + 1):
+                a, b = x * x + y * y, (x - g) ** 2 + y * y
+                if lo * lo <= a <= hi * hi and lo * lo <= b <= hi * hi and within_detour(a, b, bound):
+                    out.append((x, y))
+        return tuple(out)
+    raise SpecError(f"{rs.name!r} is not a map family")
+
+
+def cluster_cities(rs: RegimeSpec, rng: random.Random, n: int) -> tuple[list[Coord], Json] | str:
+    """midway-clusters: m clusters, m uniform in [min(a, n), min(b, n)] for clusters = [a, b]; the m
+    intervals [centre - w, centre + w] (w = cluster_width) uniform among the placements of m disjoint
+    intervals of 2w + 1 integers inside [-Y, Y]; cities 1..m one in each cluster, the others in uniform
+    clusters; within a cluster, distinct offsets uniform in [-w, w]. "capacity" when a cluster gets more
+    than 2w + 1 cities (the attempt is drawn again)."""
+    assert rs.clusters is not None and rs.cluster_width is not None and rs.durations is not None
+    reach, w = midway_reach(*rs.durations), rs.cluster_width
+    m = rng.randint(min(rs.clusters[0], n), min(rs.clusters[1], n))
+    width = 2 * w + 1
+    # m disjoint intervals of `width` integers in [-Y, Y] <-> m sorted distinct starts b_k in
+    # [0, 2Y + 1 - m(width - 1)), the k-th interval starting at -Y + b_k + k(width - 1).
+    starts = sorted(rng.sample(range(2 * reach + 1 - m * (width - 1)), m))
+    centres = [-reach + b + k * (width - 1) + w for k, b in enumerate(starts)]
+    member = list(range(m)) + [rng.randrange(m) for _ in range(n - m)]
+    sizes = [member.count(k) for k in range(m)]
+    if max(sizes) > width:
+        return "capacity"
+    offsets = [rng.sample(range(-w, w + 1), size) for size in sizes]
+    taken = [0] * m
+    cities: list[Coord] = []
+    for k in member:
+        cities.append((0, centres[k] + offsets[k][taken[k]]))
+        taken[k] += 1
+    return cities, {"clusters": m, "centres": centres, "cluster_width": w}
+
+
+def map_layout(rs: RegimeSpec, rng: random.Random, n: int) -> tuple[Layout, Json] | str:
+    """One attempt at a family's map: n distinct cities uniform among the region's points (rng.sample),
+    or the cluster model; a rejection reason instead when the attempt fails."""
+    ci, cg = map_hubs(rs)
+    extra: Json = {"C_I": list(ci), "C_G": list(cg)}
+    if rs.name == "midway-clusters":
+        made = cluster_cities(rs, rng, n)
+        if isinstance(made, str):
+            return made
+        cities, more = made
+        extra.update(more)
+    else:
+        cities = rng.sample(map_region(rs), n)
+    assert rs.durations is not None
+    if rs.name in ("midway-line", "midway-clusters"):
+        extra["reach"] = midway_reach(*rs.durations)
+    if rs.slope is not None:
+        extra["slope"] = df.ratio(rs.slope)
+    if rs.detour is not None:
+        extra["detour"] = df.ratio(rs.detour)
+    if rs.hub_distance is not None:
+        extra["hub_distance"] = rs.hub_distance
+    return Layout(ci, cg, tuple(cities)), extra
 
 
 def draw_costs(rng: random.Random, association: str, lo: int, hi: int, d: list[int], dbar: list[int]) -> list[int]:
@@ -481,6 +855,7 @@ class Drawn:
     instance: df.Instance
     parameters: Json
     check: str
+    layout: Layout | None = None
 
     @property
     def id(self) -> str:
@@ -490,25 +865,99 @@ class Drawn:
     def path(self) -> str:
         return f"{self.regime}/{self.id}.dat"
 
+    @property
+    def coords_path(self) -> str:
+        return f"{self.regime}/{self.id}.coords"
+
 
 def zeno_args(inst: df.Instance, path: str) -> list[str]:
     return ["-n", str(inst.n), "-t", str(inst.t), "-p", str(inst.p), "-d", path]
 
 
-def zeno_report(zeno: str, inst: df.Instance, timeout: float) -> str:
-    """zeno's stderr on the instance, with --stats and no refinement: enough for its flights line."""
-    with tempfile.TemporaryDirectory() as tmp:
-        data = Path(tmp) / "instance.dat"
-        _ = data.write_text(inst.data_file(), encoding="utf-8")
-        cmd = [zeno, *zeno_args(inst, str(data)), "--stats", "--refine-seconds", "0"]
-        try:
-            out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            raise SpecError(f"zeno took more than {timeout} s to check an instance; raise --timeout, since a "
-                            + "timeout must not decide the pool") from None
+def zeno_run(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[str]:
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise SpecError(f"zeno took more than {timeout} s to check an instance; raise --timeout, since a "
+                        + "timeout must not decide the pool") from None
     if out.returncode != 0:
         raise SpecError(f"zeno failed on a drawn instance: {out.stderr.strip()}")
-    return out.stderr
+    return out
+
+
+def zeno_report(zeno: str, inst: df.Instance, timeout: float) -> str:
+    """zeno's stderr on the instance, with --stats and no refinement: enough for its flights line."""
+    return zeno_report_json(zeno, inst, timeout, json_too=False)[0]
+
+
+def zeno_report_json(zeno: str, inst: df.Instance, timeout: float, json_too: bool = True) -> tuple[str, Json]:
+    """zeno's stderr with --stats, and its --stats-json record, with no refinement."""
+    with tempfile.TemporaryDirectory() as tmp:
+        data, stats = Path(tmp) / "instance.dat", Path(tmp) / "stats.json"
+        _ = data.write_text(inst.data_file(), encoding="utf-8")
+        extra = ["--stats-json", str(stats)] if json_too else []
+        out = zeno_run([zeno, *zeno_args(inst, str(data)), "--stats", "--refine-seconds", "0", *extra], timeout)
+        record = cast(Json, json.loads(stats.read_text(encoding="utf-8"))) if json_too else {}
+    return out.stderr, record
+
+
+def zeno_generate_check(zeno: str, inst: df.Instance, layout: Layout, timeout: float) -> None:
+    """zeno's own metric generator, given the coordinates file, must build the same d, dbar and central
+    table (it draws its own costs, which are ignored). A difference is an error of pool.py or of zeno,
+    never a rejection."""
+    with tempfile.TemporaryDirectory() as tmp:
+        coords = Path(tmp) / "map.coords"
+        _ = coords.write_text(layout.coords_file("zeno generate check"), encoding="utf-8")
+        out = zeno_run([zeno, "generate", "-n", str(inst.n), "-t", str(inst.t), "-p", str(inst.p), "--metric", "plane",
+                        "--hubs", "apart", "--coords", str(coords), "-r", "1"], timeout)
+    built = df.parse_data(out.stdout, inst.t, inst.p, "zeno generate", inst.n)
+    if (built.d, built.dbar, built.central) != (inst.d, inst.dbar, inst.central):
+        raise SpecError(f"zeno generate --coords builds other durations than pool.py for the map {layout}")
+
+
+def draw_map(rs: RegimeSpec, index: int, seed: int, rng: random.Random, sizes: tuple[int, int, int],
+             association: str, zeno: str | None, timeout: float) -> Drawn:
+    """Draw i of a map family: attempts until the map passes the Python test (map_reason) and zeno's own
+    (its report and its --stats-json); each rejected attempt is counted by reason in `rejected`."""
+    if zeno is None:
+        raise SpecError("the map families need --zeno to check the instances")
+    n, t, p = sizes
+    assert rs.durations is not None
+    lo, hi = rs.durations
+    rejected: dict[str, int] = {}
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        made = map_layout(rs, rng, n)
+        if isinstance(made, str):
+            rejected[made] = rejected.get(made, 0) + 1
+            continue
+        layout, extra = made
+        d, db, table = map_durations(layout)
+        if not all(lo <= v <= hi for v in d + db):  # the regions guarantee it (module docstring)
+            raise SpecError(f"{rs.name} draw {index}: a hub duration outside [{lo}, {hi}]: d = {d}, dbar = {db}")
+        costs = draw_costs(rng, association, rs.costs[0], rs.costs[1], d, db)
+        inst = df.Instance(tuple(d), tuple(db), tuple(costs), t, p, tuple(tuple(row) for row in table))
+        reason = map_reason(rs.name, inst)
+        if reason is not None:
+            rejected[reason] = rejected.get(reason, 0) + 1
+            continue
+        _, check = python_check(rs.name, inst)
+        stderr, stats = zeno_report_json(zeno, inst, timeout)
+        confirmed, said = solver_check(rs.name, inst, stderr)
+        confirmed_json, said_json = stats_check(rs.name, inst, stats)
+        if not (confirmed and confirmed_json):
+            rejected["zeno"] = rejected.get("zeno", 0) + 1
+            print(f"pool: warning: {rs.name} draw {index} attempt {attempt}: the Python test accepts it, zeno does "
+                  + f"not ({said}; {said_json}); drawn again", file=sys.stderr)
+            continue
+        zeno_generate_check(zeno, inst, layout, timeout)
+        parameters: Json = {"association": association, "attempts": attempt, "costs": list(rs.costs),
+                            "durations": list(rs.durations), "rejected": rejected,
+                            "zeno_rejections": rejected.get("zeno", 0), "scale": 1}
+        parameters.update(extra)
+        return Drawn(rs.name, index, seed, inst, parameters, f"{check}; {said}; {said_json}; zeno generate --coords",
+                     layout)
+    raise SpecError(f"{rs.name} draw {index}: no instance after {MAX_ATTEMPTS} attempts ({compact(rejected)}); "
+                    + "widen the ranges")
 
 
 def draw_one(rs: RegimeSpec, index: int, zeno: str | None, timeout: float) -> Drawn:
@@ -519,6 +968,8 @@ def draw_one(rs: RegimeSpec, index: int, zeno: str | None, timeout: float) -> Dr
     t = rng.randint(max(rs.t[0], rs.p[0]), rs.t[1])
     p = rng.randint(rs.p[0], min(rs.p[1], t))
     association = rs.associations[index % len(rs.associations)]
+    if rs.name in MAP_FAMILIES:
+        return draw_map(rs, index, seed, rng, (n, t, p), association, zeno, timeout)
     rejections = 0
     for attempt in range(1, MAX_ATTEMPTS + 1):
         made = construct(rs, rng, n)
@@ -574,6 +1025,7 @@ def compact(value: object) -> str:
 
 
 INDEX_COLUMNS = ("id", "regime", "index", "seed", "n", "t", "p", "parameters", "check", "path", "sha256")
+MAP_COLUMNS = ("coords", "coords_sha256")
 
 
 def write_tsv(path: Path, columns: tuple[str, ...], rows: list[dict[str, str]]) -> None:
@@ -610,10 +1062,17 @@ def draw(spec_path: Path, out: Path, zeno: str | None, timeout: float, workers: 
         path.parent.mkdir(parents=True, exist_ok=True)
         _ = path.write_text(item.instance.data_file(), encoding="utf-8")
         inst = item.instance
-        rows.append({"id": item.id, "regime": item.regime, "index": str(item.index), "seed": str(item.seed),
-                     "n": str(inst.n), "t": str(inst.t), "p": str(inst.p), "parameters": compact(item.parameters),
-                     "check": item.check, "path": item.path, "sha256": sha256_file(path)})
-    write_tsv(out / "index.tsv", INDEX_COLUMNS, rows)
+        row = {"id": item.id, "regime": item.regime, "index": str(item.index), "seed": str(item.seed),
+               "n": str(inst.n), "t": str(inst.t), "p": str(inst.p), "parameters": compact(item.parameters),
+               "check": item.check, "path": item.path, "sha256": sha256_file(path)}
+        if item.layout is not None:
+            coords = out / item.coords_path
+            _ = coords.write_text(item.layout.coords_file(f"bench/tools/pool.py, {item.id}"), encoding="utf-8")
+            row.update(coords=item.coords_path, coords_sha256=sha256_file(coords))
+        rows.append(row)
+    # The coordinates columns only in pools with a map family, so that other pools keep their bytes.
+    maps = any(rs.name in MAP_FAMILIES for rs in regimes)
+    write_tsv(out / "index.tsv", INDEX_COLUMNS + (MAP_COLUMNS if maps else ()), rows)
     pool: Json = {"tool": "bench/tools/pool.py", "version": VERSION, "spec": raw,
                   "spec_sha256": hashlib.sha256(compact(raw).encode()).hexdigest(),
                   "zeno_sha256": sha256_file(Path(shutil.which(zeno) or zeno)) if zeno else None}
@@ -741,6 +1200,12 @@ def describe_one(directory: Path, row: dict[str, str], opts: Options) -> Json:
         (["--threads", str(opts.threads)] if opts.threads is not None else [])
     out: Json = {"id": row["id"], "regime": row["regime"], "index": int(row["index"]), "seed": int(row["seed"]),
                  "path": row["path"], "sha256": row["sha256"], "zeno_args": [*args[:-1], row["path"], *extra]}
+    if row.get("coords"):
+        coords = directory / row["coords"]
+        if sha256_file(coords) != row.get("coords_sha256"):
+            raise SpecError(f"{row['coords']}: its sha256 differs from index.tsv")
+        out["coordinates"] = {"path": row["coords"], "sha256": row["coords_sha256"], "scale": 1,
+                              **read_coords(coords.read_text(encoding="utf-8"), row["coords"])}
     run = run_measured([opts.zeno, *args, "--stats", *extra], opts.timeout)
     out.update(status=run.status, seconds=run.wall, cpu_seconds=run.cpu,
                peak_rss_mib=None if run.rss_bytes is None else run.rss_bytes / (1 << 20))
@@ -771,8 +1236,8 @@ DESCRIPTOR_COLUMNS = (
     "id", "regime", "n", "t", "p", "s", "status", "verdict", "assumptions", "regime_confirmed", "seconds",
     "cpu_seconds", "peak_rss_mib", "certificate_seconds", "cpp_check", "lean_check", "cardinality", "extreme",
     "non_extreme", "unsupported", "unsupported_share", "hypervolume", "convexity_index", "hull_convexity_index",
-    "knee_strength", "largest_gap", "large_gaps", "kendall_tau_b", "spearman_rho", "crossed_pairs",
-    "dominated_cities", "duplicate_cities", "levels", "cities", "states")
+    "knee_strength", "largest_gap", "large_gaps", "shape_class", "gapped", "kendall_tau_b", "spearman_rho",
+    "crossed_pairs", "dominated_cities", "duplicate_cities", "levels", "cities", "states")
 
 
 def cell(value: object) -> str:
@@ -816,6 +1281,8 @@ def descriptor_row(r: Json) -> dict[str, str]:
         "knee_strength": get(d, "shape", "knee_strength"),
         "largest_gap": get(d, "shape", "largest_gap_float"),
         "large_gaps": get(d, "shape", "large_gaps"),
+        "shape_class": get(d, "front", "shape_class"),
+        "gapped": get(d, "front", "gapped"),
         "kendall_tau_b": get(d, "instance", "kendall_tau_b"),
         "spearman_rho": get(d, "instance", "spearman_rho"),
         "crossed_pairs": get(d, "instance", "crossed_pairs"),

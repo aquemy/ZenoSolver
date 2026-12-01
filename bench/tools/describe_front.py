@@ -49,6 +49,26 @@ the boundary of the lower-left convex hull conv(F) + R^2_+. Each point is in one
 The hull is Andrew's monotone chain over F by increasing cost, keeping strict turns only, with exact
 cross products. Every edge of it has a negative slope, so its normal is strictly positive.
 
+Shape class (key `front.shape_class`). Exactly one of the following, for the k points f_1, ..., f_k
+by increasing cost; the interior points are f_2, ..., f_{k-1}. f_1 and f_k are always extreme, so
+"supported" below can be read on the interior points alone.
+
+  single            k = 1.
+  pair              k = 2.
+  linear            k >= 3 and every point lies on the straight line through f_1 and f_k (exact
+                    cross products); equivalently, every interior point is non_extreme.
+  convex            k >= 3, not linear, and every point is supported (no unsupported point).
+  concave           k >= 3 and only f_1 and f_k are supported: every interior point is unsupported.
+  mixed             k >= 3 otherwise: some interior point is supported and some is unsupported.
+
+The classes partition the fronts: for k >= 3, with u the number of unsupported interior points, u = 0
+gives linear or convex, u = k - 2 concave, and 0 < u < k - 2 mixed. A linear front has u = 0 and is
+therefore not convex by definition; for k = 3 the middle point decides: non_extreme (linear), extreme
+(convex) or unsupported (concave).
+
+  gapped            (key `front.gapped`) large_gaps > 0 under the gap rule of `shape` below, with
+                    --gap-factor; false when k = 1 (no two consecutive points).
+
 Shape (key `shape`; null when k = 1 or a range is 0). The points are normalised by the ideal and
 the nadir, x = (cost - ideal cost) / cost range and y = (makespan - ideal makespan) / makespan
 range, so f_1 = (0, 1), f_k = (1, 0) and x_1 < ... < x_k.
@@ -394,6 +414,8 @@ def lower_left_hull(front: list[Point]) -> list[int]:
 
 
 EXTREME, NON_EXTREME, UNSUPPORTED = "extreme", "non_extreme", "unsupported"
+SINGLE, PAIR, LINEAR, CONVEX, CONCAVE, MIXED = "single", "pair", "linear", "convex", "concave", "mixed"
+SHAPE_CLASSES = (SINGLE, PAIR, LINEAR, CONVEX, CONCAVE, MIXED)
 
 
 def classify(front: list[Point]) -> list[str]:
@@ -407,6 +429,23 @@ def classify(front: list[Point]) -> list[str]:
             assert turn >= 0, "a point below the lower hull"
             classes[j] = NON_EXTREME if turn == 0 else UNSUPPORTED
     return classes
+
+
+def shape_class(front: list[Point], classes: list[str]) -> str:
+    """The shape class of a front by increasing cost, from its points and their classes (module docstring)."""
+    k = len(front)
+    if k == 1:
+        return SINGLE
+    if k == 2:
+        return PAIR
+    if all(cross(front[0], front[-1], q) == 0 for q in front[1:-1]):
+        return LINEAR
+    unsupported = classes[1:-1].count(UNSUPPORTED)
+    if unsupported == 0:
+        return CONVEX
+    if unsupported == k - 2:
+        return CONCAVE
+    return MIXED
 
 
 def normalised(front: list[Point]) -> list[Unit] | None:
@@ -486,8 +525,11 @@ def describe_front(front: list[Point], gap_factor: Fraction = DEFAULT_GAP_FACTOR
         },
         "points": [point(p) for p in front],
         "classes": classes,
+        "shape_class": shape_class(front, classes),
     }
-    return out, shape(front, classes, gap_factor)
+    shape_out = shape(front, classes, gap_factor)
+    out["gapped"] = shape_out is not None and cast(int, shape_out["large_gaps"]) > 0
+    return out, shape_out
 
 
 # --- descriptors of the instance ------------------------------------------------------------------

@@ -49,7 +49,7 @@ Both tools read and write the JSON schema of Google Benchmark, so `tools/compare
 | `tools/check_regression.py` | Regression gate between two result files. |
 | `tools/score_front.py` | Scores a planner's runs (`cost makespan` lines or IPC plans) against the exact front of a `zeno pddl` problem: points found, hypervolume ratio, additive epsilon, IGD+, impossible points. Tests: `tests/score`. See the website's *Evaluate a planner* page. |
 | `tools/describe_front.py` | Describes an instance and its exact front with the descriptors defined in [Front and instance descriptors](#front-and-instance-descriptors), as JSON, in exact arithmetic. Tests: `tests/describe`. |
-| `tools/pool.py` | Draws a seeded pool of instances in five regimes from a written spec, checking each against its regime with zeno's own tests, then runs zeno on each and describes it (`describe_front.py`). See [Instance pools](#instance-pools); example spec `pool-example.json`. Tests: `tests/pool`. |
+| `tools/pool.py` | Draws a seeded pool of instances in five regimes and four map families from a written spec, checking each against its regime with zeno's own tests, then runs zeno on each and describes it (`describe_front.py`). See [Instance pools](#instance-pools); example spec `pool-example.json`. Tests: `tests/pool`. |
 | `tools/ablation.py` | Times each algorithmic optimisation (`zeno --switches`, `include/zeno/switches.hpp`) alone against all of them off, over suites, with repetitions (median, minimum, maximum wall time, CPU time, peak RSS, the `--stats` counters). Checks every variant: the same front as the reference (symmetric), or brackets that never contradict each other (non-symmetric, when not both exact), and a certificate that `zeno check` accepts. Writes JSON with a manifest and a Markdown summary with speed-ups. |
 | `tools/time_checker.py` | Times a certificate checker (`zeno check`, or the Lean `zeno-check`) over `*.cert` files: time, peak RSS, size, verdict. |
 | `certificates/` | Certificates too slow for the Lean tests, timed by `tools/time_checker.py`; each name gives the `zeno` arguments that write it (`n5t10p3C2E1W3r100`: `-n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100 --certificate FILE`). |
@@ -153,6 +153,19 @@ The input F is a set of k points (cost, makespan), pairwise incomparable: a poin
 
 `supported` = `extreme` + `non_extreme`; `unsupported_share` = `unsupported` / k. The hull is Andrew's monotone chain over F by increasing cost, keeping strict turns only, with exact cross products; each of its edges has a negative slope, so its normal is strictly positive. The tests compare the classes with two brute-force computations on random small fronts: a grid of rational weights large enough to contain every hull normal and a weight inside every vertex's cone, and the segments between the other points.
 
+**Shape class** (`front.shape_class`). Each front falls in exactly one class. The interior points are f₂, …, f_{k−1}; f₁ and f_k are always extreme, so whether every point is supported is decided on the interior points.
+
+| Class | Definition |
+|---|---|
+| `single` | k = 1. |
+| `pair` | k = 2. |
+| `linear` | k ≥ 3 and every point lies on the straight line through f₁ and f_k (exact cross products); equivalently, every interior point is `non_extreme`. |
+| `convex` | k ≥ 3, not `linear`, and every point is supported (no `unsupported` point). |
+| `concave` | k ≥ 3 and only f₁ and f_k are supported: every interior point is `unsupported`. |
+| `mixed` | k ≥ 3 otherwise: some interior point is supported and some is unsupported. |
+
+For k ≥ 3, with u the number of unsupported interior points, u = 0 gives `linear` or `convex`, u = k − 2 gives `concave`, and 0 < u < k − 2 gives `mixed`, so the classes partition the fronts. A `linear` front has no unsupported point but is not `convex`, by definition. With k = 3 the middle point decides: `non_extreme` (`linear`), `extreme` (`convex`) or `unsupported` (`concave`). Everything is computed exactly, from the supported classification above. **Gapped** (`front.gapped`): `large_gaps` > 0 under the gap rule of the shape below (with `--gap-factor`); false when k = 1. The tests check each class on hand-made fronts, and on random small fronts against the definition evaluated independently (support from the segments between the other points, collinearity from equal slopes).
+
 ### The shape (`shape`)
 
 Null when k = 1 or a range is 0. The points are normalised by the ideal and the nadir, x = (cost − ideal cost) / cost range, y = (makespan − ideal makespan) / makespan range, so f₁ = (0, 1), f_k = (1, 0) and x₁ < … < x_k.
@@ -183,7 +196,7 @@ Over the n central cities, with durations d to C_I and d̄ to C_G and landing co
 
 ## Instance pools
 
-`tools/pool.py` draws instances from a written distribution, with seeds, in five regimes, and describes them. Python 3.11 or later, standard library only; the module docstring is the reference.
+`tools/pool.py` draws instances from a written distribution, with seeds, in five regimes and four map families, and describes them. Python 3.11 or later, standard library only; the module docstring is the reference.
 
 ```sh
 bench/tools/pool.py draw --spec bench/pool-example.json --out pool --zeno build/release/zeno
@@ -200,14 +213,28 @@ bench/tools/pool.py describe pool --zeno build/release/zeno --refine-seconds 5 [
 | `ns-aligned` | Non-symmetric and aligned; central flights within (AΔ), hence (T), that violate (A1-NS). Only Theorem 5.12 (route `T+AL`) applies. The construction is E12's `draw()`. | Python, and zeno's `flights:` line: `A1-NS no, T yes, aligned yes`, route `T+AL`. |
 | `ns-crossed` | Non-symmetric, with at least one crossed pair; central flights within (AΔ) that violate (A1-NS). No theorem applies: these are the open instances, published as brackets. | Python, and zeno's `flights:` line: `A1-NS no, T yes, aligned no`, the same number of crossed pairs, route `none`. |
 
-**Spec.** A JSON object `{"regimes": {NAME: {...}}}`. Each regime has these keys:
+**Map families.** Every instance is a map: C_I, C_G and the n ≥ 2 central cities are distinct points with integer coordinates, and one unit of length is one unit of time (scale 1, zeno's `-r 1`). Every pair of points but C_I–C_G is a flight lasting its Euclidean length rounded to the nearest integer (computed exactly), then every duration becomes its shortest path over the flights. This is what `zeno generate --metric plane --hubs apart --coords FILE -r 1` computes, and every draw checks that zeno, given the instance's coordinates file, builds the same durations and central table. Shortest paths satisfy the triangle inequality (AΔ) exactly, hence the hub triangles (H) and (T). The cities are drawn uniformly without repetition among the integer points of the family's region (the cluster model for `midway-clusters`). `durations` = [lo, hi], lo < hi, bounds every hub duration: each city lies between lo and hi from both hubs, and the shortest paths keep it so.
+
+| Family | Map (G = `hub_distance`) | Kept when (Python, zeno's report and zeno's `--stats-json`) |
+|---|---|---|
+| `midway-line` | C_I = (−lo, 0), C_G = (lo, 0); cities at (0, y), \|y\| ≤ Y = ⌊√(hi² − lo²)⌋, on the perpendicular bisector. d_i = d̄_i = round(√(lo² + y_i²)): the mirror x ↦ −x swaps the hubs and fixes the cities, so the instance is symmetric after rounding and shortest paths. Central flights are the distances along the line, \|y_i − y_j\| < d_i + d_j. | Symmetric, (AΔ), not (A1) (route `AD`). Exact by Theorem 4.5. |
+| `midway-clusters` | The same line and hubs. `clusters` = [a, b], `cluster_width` = w: m clusters, m uniform in [min(a, n), min(b, n)]; the intervals [c_k − w, c_k + w] are uniform among the placements of m disjoint intervals of 2w + 1 integers in [−Y, Y]; one city in each cluster, the others in uniform clusters; distinct offsets uniform in [−w, w]. | As `midway-line`. An attempt putting more than 2w + 1 cities in a cluster is drawn again (`capacity`). |
+| `beyond-hubs` | C_I = (0, 0), C_G = (G, 0), 1 ≤ G ≤ hi − lo; cities at (G + u, v) with u ≥ 1, \|v\| ≤ `slope`·u (a sector of half-angle atan(slope) at C_G, pointing away from C_I) and lo ≤ √(u² + v²) ≤ hi − G. | Non-symmetric, aligned, (AΔ), not (A1-NS), route `T+AL`. Exact by Theorem 5.12. Crossed draws are drawn again (`crossed`). |
+| `between-hubs` | C_I = (0, 0), C_G = (G, 0), G ≥ 2; cities P with 1 ≤ x ≤ G − 1, lo ≤ \|P − C_I\|, \|P − C_G\| ≤ hi, and \|P − C_I\| + \|P − C_G\| ≤ `detour`·G (inside the ellipse with foci at the hubs), tested exactly. | Non-symmetric, at least one crossed pair, (AΔ), not (A1-NS), route `none`. Open: certified only when zeno closes every gap. Aligned draws are drawn again (`aligned`). |
+
+Each failed attempt is counted by reason in the instance's `parameters.rejected` (`capacity`, `crossed`, `aligned`, `symmetric`, `A1-NS`, `A1`, `triangle`, and `zeno` when zeno's report or record disagrees with the Python test, with a warning), and `attempts` is one more than their sum.
+
+**Spec.** A JSON object `{"regimes": {NAME: {...}}}`, NAME a regime or a map family. Each has these keys:
 
 - `seed`, a base seed, and `draws`, the number of instances;
 - `n`, `t`, `p`, inclusive ranges `[lo, hi]`, with p ≤ t enforced;
-- `durations` `[lo, hi]` for every regime but `sym-metric`, which has `side` instead, the square the points are drawn in;
+- `durations` `[lo, hi]` for every regime but `sym-metric`, which has `side` instead, the square the points are drawn in; for a map family, the range of every hub duration, with lo < hi;
 - `costs` `[lo, hi]`;
 - `associations`, a list of `anti`, `independent` and `correlated`, used in turn;
-- `tight` (`ns-aligned`, `ns-crossed`): the probability that every central flight starts at its least value. The default is 0.5, as in E12.
+- `tight` (`ns-aligned`, `ns-crossed`): the probability that every central flight starts at its least value. The default is 0.5, as in E12;
+- `clusters` and `cluster_width` (`midway-clusters`), `hub_distance` and `slope` (`beyond-hubs`), `hub_distance` and `detour` (`between-hubs`), as in the table above. `slope` and `detour` are JSON numbers read exactly as written (0.35 is 7/20), or strings `"p/q"`.
+
+A spec is refused when a family's region holds fewer than n_hi points, or its clusters cannot hold n_hi cities.
 
 **Costs.** n uniform integers are drawn in `costs`, then assigned according to the association:
 
@@ -222,10 +249,11 @@ The realised association is a descriptor (Kendall's τ_b).
 **Output of `draw`.**
 
 - One data file per instance (`REGIME/REGIME-iiii.dat`).
-- `index.tsv`, with the columns `id`, `regime`, `index`, `seed`, `n`, `t`, `p`, `parameters` (compact JSON), `check` (the tests that established the regime), `path` and `sha256`.
+- For a map family, one coordinates file per instance (`REGIME/REGIME-iiii.coords`), in the format of zeno's `--coords` with `--hubs apart`: `#` comment lines, then one point per line as `label,x,y` with integer x and y, in the order `CI` (C_I), `CG` (C_G), `c1`, …, `cn` (central city i of the data file, named as in zeno's plans). One unit of length is one unit of time. `zeno generate -n N -t T -p P --metric plane --hubs apart --coords FILE -r 1` rebuilds the durations and the central table of the data file (zeno draws its own costs).
+- `index.tsv`, with the columns `id`, `regime`, `index`, `seed`, `n`, `t`, `p`, `parameters` (compact JSON; for a map family also `rejected`, `scale`, `C_I`, `C_G` and the drawn values of the family), `check` (the tests that established the regime), `path` and `sha256`. A pool with a map family has two more columns, `coords` (the coordinates file, empty for the other regimes) and `coords_sha256`; a pool without one keeps the columns it always had, and its bytes.
 - `pool.json`, with the spec and the hashes of the spec and of the zeno binary that checked the instances.
 
-**`describe`.** For each instance, `describe` first checks its hash. It then:
+**`describe`.** For each instance, `describe` first checks its hash, and that of its coordinates file, which `describe/ID.json` then carries as `coordinates` (`path`, `sha256`, `scale`, `C_I`, `C_G`, `cities`). It then:
 
 - runs `zeno --stats`, timed: wall time, CPU time and peak RSS;
 - records the front, the verdict (`exact`, `bracket` or `unproved`), the assumptions, the statistics parsed from stderr, and whether the report confirms the regime;
@@ -235,6 +263,8 @@ The realised association is a descriptor (Kendall's τ_b).
 It writes `describe/ID.json` and `descriptors.tsv` with one row per instance. The statistics come from zeno's text report. The parser is marked `STATS-JSON` and should switch to a machine-readable `--stats-json` once zeno has one.
 
 **Hard to draw.** In `ns-crossed`, every pair of cities needs room for a central flight between the hub triangles and the shorter hub detour, so most attempts are rejected as n grows. With durations in [1, 9], about 5 attempts are needed at n = 10, 300 to 800 at n = 30, and several thousand at n = 40. With durations in [1, 50], n = 30 sometimes needs more than 20,000 attempts, and n = 40 did not succeed in 20,000. `index.tsv` records the attempts, and a draw gives up after 100,000. `ns-aligned` needs a few attempts at most up to n = 40.
+
+The map families are cheap to draw. On 200 draws each (durations [10, 30], n ≤ 10, clusters [2, 4] of width 2 for the midway families; durations [5, 30], n ≤ 6, G = 12 and slope 1 for `beyond-hubs`, G = 30 and detour 1.25 for `between-hubs`), `midway-line` rejected no attempt, `midway-clusters` 11% (`capacity`), `beyond-hubs` 7% (`crossed`) and `between-hubs` 2% (`aligned` 1.5%, `symmetric` 0.5%); zeno never disagreed with the Python test. Crossed draws beyond the hubs grow with the sector's angle and with n. In 500 maps for each n of 2, 4, 6 and 8, with durations [5, 30] and G = 12 or durations [10, 40] and G = 20: with slope ½ or ¼, none was crossed; with slope 1, 0.8 to 3.6% at n = 2 and 27 to 51% at n = 8; with slope 2, up to 86%.
 
 ## Profiling
 

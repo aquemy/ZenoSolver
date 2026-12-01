@@ -213,6 +213,71 @@ class HandMadeFronts(unittest.TestCase):
         assert shape is not None
 
 
+class ShapeClasses(unittest.TestCase):
+    def test_each_class_on_hand_made_fronts(self):
+        fronts: dict[str, list[list[Point]]] = {
+            "single": [[(5, 7)]],
+            "pair": [[(1, 9), (4, 2)]],
+            "linear": [[(0, 10), (1, 8), (2, 6), (3, 4), (5, 0)], [(0, 2), (1, 1), (2, 0)]],
+            # every point extreme; a convex front with a non-extreme point (2, 1) on the edge (1, 2)-(3, 0);
+            # three points with an extreme middle
+            "convex": [[(0, 10), (1, 4), (3, 2), (6, 1), (10, 0)], [(0, 4), (1, 2), (2, 1), (3, 0)], [(0, 4), (1, 1), (4, 0)]],
+            # every interior point strictly above the chord, which is the hull
+            "concave": [[(0, 4), (3, 3), (4, 0)], [(0, 10), (4, 9), (7, 7), (9, 4), (10, 0)]],
+            # [E, N, U, E, N, E]: interior points supported (N, E, N) and unsupported (U)
+            "mixed": [EXAMPLE_FRONT, [(0, 10), (1, 5), (6, 4), (8, 0)]],
+        }
+        for expected, cases in fronts.items():
+            for front in cases:
+                out, _ = describe_front(front)
+                self.assertEqual(out["shape_class"], expected, (front, out["classes"]))
+        # (1, 5) is extreme and (6, 4) unsupported in the last mixed front
+        self.assertEqual(describe_front([(0, 10), (1, 5), (6, 4), (8, 0)])[0]["classes"], [E, E, U, E])
+
+    def test_gapped(self):
+        front = [(0, 10), (1, 4), (3, 2), (6, 1), (10, 0)]  # squared gaps .37, .08, .1, .17
+        self.assertFalse(describe_front(front)[0]["gapped"])  # threshold 2 G^2 / (k - 1)^2 = 1/2
+        self.assertTrue(describe_front(front, Fraction(1))[0]["gapped"])  # 1/8: two large gaps
+        self.assertFalse(describe_front([(5, 7)])[0]["gapped"])  # no two consecutive points
+        self.assertFalse(describe_front([(1, 9), (4, 2)])[0]["gapped"])  # one gap, sqrt 2 < 2 sqrt 2
+        self.assertTrue(describe_front([(1, 9), (4, 2)], Fraction(1, 2))[0]["gapped"])
+
+    def test_against_brute_force(self):
+        """The class from its definition, with an independent test of each part: support by the segments
+        between other points (by_segments), collinearity by equal slopes from f_1, on random small fronts
+        and on fronts made of collinear runs."""
+        rng = random.Random(6)
+        seen: set[str] = set()
+        fronts = [pareto([(rng.randint(0, 12), rng.randint(0, 12)) for _ in range(rng.randint(1, 9))]) for _ in range(600)]
+        for _ in range(300):
+            points: list[Point] = []
+            for _ in range(rng.randint(1, 3)):
+                c0, m0, dc, dm = rng.randint(0, 6), rng.randint(6, 30), rng.randint(1, 3), rng.randint(1, 3)
+                points += [(c0 + i * dc, m0 - i * dm) for i in range(rng.randint(1, 6))]
+            fronts.append(pareto([q for q in points if q[1] >= 0]))
+        for front in fronts:
+            k = len(front)
+            supported = [cls != U for cls in by_segments(front)]
+            slopes = {Fraction(m - front[0][1], c - front[0][0]) for c, m in front[1:]}
+            if k == 1:
+                expected = "single"
+            elif k == 2:
+                expected = "pair"
+            elif len(slopes) == 1:
+                expected = "linear"
+            elif all(supported):
+                expected = "convex"
+            elif not any(supported[1:-1]):
+                expected = "concave"
+            else:
+                expected = "mixed"
+                self.assertTrue(any(supported[1:-1]) and not all(supported[1:-1]))
+            out, _ = describe_front(front)
+            self.assertEqual(out["shape_class"], expected, front)
+            seen.add(expected)
+        self.assertEqual(seen, set(cast(tuple[str, ...], getattr(df, "SHAPE_CLASSES"))))
+
+
 class RandomFronts(unittest.TestCase):
     def fronts(self, count: int, size: int, top: int, seed: int) -> list[list[Point]]:
         rng = random.Random(seed)
