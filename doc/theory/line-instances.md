@@ -35,8 +35,9 @@ obstruction.
    a least-cost plan at its cost (Conjecture 12.7), which holds on every least-cost plan tried but can fail for
    plans that are not of least cost (Example 12.8); the dual form of the proof meets an obstruction at a city dearer
    than its left neighbour and at least as dear as its right one (§12.5). A cost-free strengthening, that every plan
-   is dominated landing by landing by a plan with exact cover (Conjecture 13.1), holds on every plan tried; its
-   qualitative form, which keeps the set of cities a plan lands at, is proved (Corollary 13.3) and gives Conjecture D
+   is dominated by a plan with exact cover that lands at every city at most as often (Conjecture 13.1), holds on
+   every plan tried and at every level searched to the end; with landing times it is false (Example 13.2). Its
+   qualitative form, which keeps the set of cities a plan lands at, is proved (Corollary 13.4) and gives Conjecture D
    wherever some plan costs 0. $F = E$ at 4,276 of the 4,280 levels
    computed; harmful waiting is rare, needs at least three planes in the data, and none was found with two
    (Conjecture D2).
@@ -139,10 +140,10 @@ Hence $F$, $F_E$ and $E_{\rm tmpl}$ are finite at the same levels: the least mak
 least $\tau(\sigma)$ over the schedules of line configurations, and Conjecture D holds when every cost is 0. For
 $p = 1$, $F = F_E = E_{\rm tmpl} = E$ (Corollary 12.6), so Conjectures D and D2 hold for one plane. With costs,
 Conjecture D follows from Conjecture 12.7 (§12.5), which is open; it concerns plans of least cost, and can fail
-for others (Example 12.8). It also follows from the cost-free Conjecture 13.1 (every plan is dominated, landing by
-landing, by a plan with exact cover), also open; Corollary 13.3 proves its qualitative form (a plan with exact cover
-and no larger makespan lands only at cities where the given plan lands), hence Conjecture D at every level where
-some plan costs 0.
+for others (Example 12.8). It also follows from the cost-free Conjecture 13.1 (every plan is dominated by a plan with
+exact cover that lands at every city at most as often), also open; with landing times it is false (Example 13.2).
+Corollary 13.4 proves its qualitative form (a plan with exact cover and no larger makespan lands only at cities where
+the given plan lands), hence Conjecture D at every level where some plan costs 0.
 
 **Summary.**
 
@@ -163,7 +164,7 @@ some plan costs 0.
 | Example 4.3: the same with $n = 4$, $p = 5$ | the instance | proved (by hand; also enumeration and two solvers) |
 | Example 4.4: $F(28) = 98 > 95 = E(28)$, both finite | the instance | CP-SAT only |
 | $F = E$ | — | **false** (Proposition C, Examples 4.3, 4.4); holds at 4,276 of 4,280 computed levels |
-| Conjecture D: $F = F_E$, the front is that of line templates | $p \le t$ | proved when all costs are 0 (Theorem 12.4), for $p = 1$ (Corollary 12.6) and at every level where some plan costs 0 (Corollary 13.3); **open with costs**, where it follows from Conjecture 12.7 and from Conjecture 13.1; holds at the 1,931 levels where $F_E$ was computed, at every level of the eight instances of the search (review, §11), at 4,785 levels of a third search (§5), and at 7,924 levels (some trivial, $F = 0$) of the third review, targeted at a dear city (§11) |
+| Conjecture D: $F = F_E$, the front is that of line templates | $p \le t$ | proved when all costs are 0 (Theorem 12.4), for $p = 1$ (Corollary 12.6) and at every level where some plan costs 0 (Corollary 13.4); **open with costs**, where it follows from Conjecture 12.7 and from Conjecture 13.1; holds at the 1,931 levels where $F_E$ was computed, at every level of the eight instances of the search (review, §11), at 4,785 levels of a third search (§5), and at 7,924 levels (some trivial, $F = 0$) of the third review, targeted at a dear city (§11) |
 | Conjecture D2: $F = E$ for $p \le 2$ (the line case of Conjecture 7.3 of the flow paper) | $p \le 2$ | proved for $p = 1$ (Corollary 12.6; also the flow paper), and for $p = 2$ without relays (Corollary 3.4); open for $p = 2$ with relays; holds at 829 levels and on 2,775 instances at the balancing bound |
 | Computing $E$ | — | strongly NP-hard (it contains $P \Vert C_{\max}$, §6); polynomial for fixed $n$ |
 | Lemma 12.2: the plane flow of a plan, its chains, greedy chains | line instance | proved |
@@ -173,9 +174,10 @@ some plan costs 0.
 | Corollary 12.6: $F = F_E = E_{\rm tmpl} = E$ for one plane | line instance, $p = 1$ | proved |
 | Conjecture 12.7: the greedy chains of a least-cost plan are flown at its cost (implies Conjecture D) | $p \le t$ | **open**; holds on every least-cost plan tried (§9, §11, §12.5) |
 | Example 12.8: the greedy chains of a plan that is not of least cost can cost more to fly | the instance | proved (by hand; also `exact`) |
-| Conjecture 13.1: every plan is dominated, landing by landing, by a plan with exact cover (implies Conjecture D for every cost vector) | $p \le t$ | **open**; holds on every plan tried (§9, §13.2); greedy chains do not realise it (Example 12.8) |
-| Proposition 13.2: a plane flow in the landing network whose forward crossings form a chain system is a plan with exact cover | line instance | proved |
-| Corollary 13.3: a plan with exact cover and no larger makespan lands only where the given plan lands; $F(M) = 0 \Rightarrow F_E(M) = 0$ | line instance, $p \le t$ | proved (also `landings`) |
+| Conjecture 13.1: every plan is dominated by a plan with exact cover that lands at every city at most as often (implies Conjecture D for every cost vector) | $p \le t$ | **open**; holds on every plan tried and at every level searched to the end (§9, §11, §13.2); greedy chains do not realise it (Example 12.8) |
+| Example 13.2: with landing times, Conjecture 13.1 is false | the instance | proved (by hand; also `landings`) |
+| Proposition 13.3: a plane flow in the landing network whose forward crossings are exactly those of $t$ chains is a plan with exact cover and the same landings | line instance | proved |
+| Corollary 13.4: a plan with exact cover and no larger makespan lands only at cities where the given plan lands; $F(M) = 0 \Rightarrow F_E(M) = E_{\rm tmpl}(M) = 0$ | line instance, $p \le t$ | proved (the plan also `landings`) |
 
 ## 1. Walks on a line
 
@@ -644,9 +646,10 @@ presolve when HiGHS says infeasible) on the same model, "by hand" a proof in the
   integer times (the gap network), and $p \le t$ (the case $T(0) < 0$, $T(L) \ge M$ of its proof); not the costs,
   which it does not control. The chains must be chosen: the passengers' own chains can fail Lemma 12.3 (Example
   12.5), and the greedy ones (Lemma 12.2(b)) never do.
-* **Corollary 13.3** uses Theorem 12.4 on the instance reduced to the cities where the plan lands (which is again a
-  line instance, $n \ge 1$ as no flight joins the hubs) and that costs are natural numbers (a plan of cost 0 lands
-  only at cities of cost 0). **Proposition 13.2** uses the line metric and the hub states (no flight joins the hubs).
+* **Corollary 13.4** uses Theorem 12.4 on the instance reduced to the cities where the plan lands (which is again a
+  line instance, $n \ge 1$ as no flight joins the hubs), $p \le t$, and that costs are natural numbers (a plan of
+  cost 0 lands only at cities of cost 0). **Proposition 13.3** uses the line metric, the hub states (no flight joins
+  the hubs) and that no landing follows a take-off at once (a leg is not empty).
 
 ## 9. Numerical checks
 
@@ -669,7 +672,7 @@ on small instances. Every plan, of a model or a template, is simulated by `flowp
 | `python3 line_checks.py search 2 3 10 7 2` (needs `ortools`) | every instance with $p = 2$, three cities, $L \le 10$, $2 < t \le 7$: 1,050 | none above $L + 2K^*$ |
 | `python3 line_checks.py ablate 3000 1` | the hypotheses of §8 and Examples 7.1, 7.2 | the line metric: a plan below $E$; costs $\ge 0$: a plan below $E$, Lemma 2.1 itself fails (one plane, $H = 0$, two pieces $[0, 2]$ with $c(2) = -1$: $g = -3$ against $-1$), and a step of the trimming raises the cost on 2,121 of 3,000 families with negative costs; orders: on 51 random merged configurations the canonical order has a late link that another order of the same cost avoids (Example 7.1 is the one printed); Example 7.2: every valid order fails the turn count, the chunk configuration has no late link |
 | `LINE_TL=300 python3 line_checks.py exact 240 7 5 5` (needs `ortools`) | Examples 12.5 and 12.8; 240 random line instances ($n \le 4$, $L \le 9$, $p \le 5$, $p \le t \le p + 3$, costs from $\{0, 1, 2, 3, 5, 8, 13\}$), one level $M$ between $L + 2K^*$ and $L + 2K^* + 6$, three plans there: the flight time maximised (random tie-breaks), a least-cost plan with the most flight time, and a plan of cost at most $F(M) + 13$ with the most flight time; 5 instances left out, a solve not finished in 300 s | Example 12.5: the chains of last crossings, $(0, 1, 6)$ and $(4, 9, 10)$, fail Lemma 12.3 on 9 fronts, among them $(4, 3, 6, 5)$, no plane flow flies them, and one greedy move gives the chains $(0, 1, 6)$, $(4, 5, 10)$, flown with exact cover; Example 12.8: plan of cost 1, its greedy chains flown at cost 2 at least, $F(11) = 0$; 705 plans simulated (187, 58 and 156 with excess cover); their chains checked (Lemma 12.2(a)), made greedy (874 moves) and checked for (G); Lemma 12.3 on every front of all 705 (exact minimum by a dynamic programme; the chains of last crossings fail it on 4 plans); Theorem 12.4: on all 705 plans a plane flow flies exactly the greedy chains, and the plan built from it, simulated by `flowplan.simulate`, has exact cover and makespan at most $M$ (the chains of last crossings are not flown on 4 plans); Conjecture 12.7: on all 77 least-cost plans with excess cover (58 of the second kind, 19 of the third kind whose cost is $F(M)$), a plan of the same cost flies exactly their greedy chains; on 1 of the 137 plans of cost above $F(M)$ with excess, flying them costs more, as in Example 12.8 ($L = 8$, cities 4, 6, 7 with costs 0, 1, 8, $t = 7$, $p = 5$, $M = 17$: 3 against 2, and $F(17) = 0$) |
-| `LINE_TL=300 python3 line_checks.py landings 200 3 4 6` (needs `ortools`) | Example 12.8; 200 random line instances ($n \le 4$, $L \le 8$, $p \le 4$, $p < t \le p + 3$), one level $M$ between $L + 2K^*$ and $L + 2K^* + 6$, two plans there: the flight time maximised (random tie-breaks), and few landings, weighted at random per city, with excess cover forced on a random gap (the best plan found in 30 s); 11 instances left out, a solve not finished in 300 s | Example 12.8: the plan lands at $(1, 1)$, $(2, 4)$, $(2, 8)$, $(2, 10)$, a plan with exact cover of cost 0 lands within these events, and no plan flies its greedy chains within them; 288 plans with excess cover (148 and 140): on every one a plan with exact cover and makespan at most $M$ lands within its landing events (Conjecture 13.1); on 14 (1 and 13) no plan flies its greedy chains within them; Corollary 13.3: on all 288 the construction of Theorem 12.4 in the instance reduced to the plan's cities gives a plan with exact cover, makespan at most $M$, landing only at those cities, simulated by `flowplan.simulate` |
+| `LINE_TL=300 python3 line_checks.py landings 200 3 4 6` (needs `ortools`) | Examples 12.8 and 13.2; 200 random line instances ($n \le 4$, $L \le 8$, $p \le 4$, $p < t \le p + 3$), one level $M$ between $L + 2K^*$ and $L + 2K^* + 6$, two plans there: the flight time maximised (random tie-breaks), and few landings, weighted at random per city, with excess cover forced on a random gap (the best plan found within 20 units of CP-SAT's deterministic time); 11 plans not found in time; at the level of the 92 instances with $L \le 6$ and $p \le 3$, the adversarial search of §13.2 (at most 100 rounds, 60 units of deterministic time per solve) | Example 12.8: the plan lands at $(1, 1)$, $(2, 4)$, $(2, 8)$, $(2, 10)$; the plan of cost 0 of §13.2 has exact cover and lands within these events; no plan flies the greedy chains landing at city 1 at most once. Example 13.2: no plan with exact cover and makespan at most 17 lands only at the plan's (city, time) events; the plan of the text has exact cover and lands at every city at most as often. 293 plans with excess cover (152 and 141): on every one a plan with exact cover and makespan at most $M$ lands at every city at most as often (Conjecture 13.1), and the timed form held too; on 11 (0 and 11) no plan flies the greedy chains computed while landing at every city at most as often. Corollary 13.4: on all 293 the construction of Theorem 12.4 in the instance reduced to the plan's cities gives a plan with exact cover and makespan at most $M$, landing only at those cities, simulated by `flowplan.simulate`. The search ran to the end at 64 levels (737 exact plans found): every plan there is dominated city by city by one of them. It stopped early at 28 (7 after 100 rounds, 21 on a solve not finished) |
 
 The random study, the searches and the two-plane and larger-$p$ front comparisons of §5 ran from scratch scripts
 with the same models (not in the repository; `fronts` and `search` are their samples in the repository). The
@@ -681,9 +684,10 @@ Lemma 3.1(b) (the normal form is the aligned paper's, checked by `aligned_checks
 through $F_E$ only where $F_E = F$. In `exact`, the plane flow of Theorem 12.4 is found by CP-SAT, not by the
 circulation theorem, and the template that Corollary 3.2 makes of the plan built is not computed (Lemma 3.1(b) is
 not implemented here); the third search of §5 and the 300 cost-optimal plans (60 with excess cover) of §12.5 ran
-from scratch scripts with the same models. The scratch evidence of §13.1 and §13.2 (the local procedure, the 485 and
-275 random plans, the chains that board only planes taking off) ran from scratch scripts with flowplan's model; only
-the `landings` row is in the repository.
+from scratch scripts with the same models. The scratch evidence of §13.1 and §13.2 (the local procedure, the 275
+random plans) ran from scratch scripts with flowplan's model; only the `landings` row is in the repository.
+Proposition 13.3 is not checked here (the landing network is not built; the fourth review checked it with its own,
+§11), nor is the template of Corollary 13.4.
 
 ## 10. Lean plan
 
@@ -727,7 +731,7 @@ Nothing of this paper is formalised. What would carry over, and what is new:
 
 * **Theorem 12.4** needs a circulation theorem with lower bounds on a finite acyclic network (Hoffman's), or the
   max-flow min-cut theorem it follows from, which would have to be found in Mathlib or proved; Lemmas 12.2 and 12.3
-  are finite counting arguments on a time-expanded network, of the same nature as `sum_paxLegs_le`. Corollary 13.3
+  are finite counting arguments on a time-expanded network, of the same nature as `sum_paxLegs_le`. Corollary 13.4
   is then a short consequence (delete the cities the plan does not land at).
 
 Order: the coverage corollary (small, and useful on its own as a sharper work bound for certificates on lines), then
@@ -861,6 +865,74 @@ least-cost plans; the replay confirmed 77 and 137, and that the single failure, 
 not of least cost); the README still said "random fronts"; and Conjecture 12.7 left the choice of the greedy chain
 system implicit (now "some greedy chain system", the form that the evidence tests).
 
+**Fourth review.** A reviewer who had not taken part checked §13 and every statement updated with it. It re-ran
+`landings` and `exact`; the output of `exact` was identical to the third revision's on the same seeds. It also probed
+with an implementation of its own: a CP-SAT plan model and simulator, a landing network, the construction of
+Corollary 13.4 with random greedy orders and its own max-flow, and an enumeration of one-plane walks. Its findings,
+all addressed:
+
+1. *Conjecture 13.1 as first stated, with landing times, was false.*
+   * Example 13.2 is a one-plane counterexample. Among the one-plane walks without waiting (about 1.17 million with
+     excess cover, enumerated without a solver), counterexamples start at $L = 4$ with $t = 3$, and at $L = 5$ with
+     $t = 2$. There are none for $L \le 3$, nor for $L = 4$ with $t = 2$.
+   * With three planes: $L = 4$, cities 1 and 2, $t = 4$, $p = 3$, $M = 10$.
+     * Plane A waits, then flies $0 \to 1$ (3 to 4), $1 \to 2$ (5), $2 \to 4$ (5 to 7).
+     * Plane B flies $0 \to 2$ (0 to 2), $2 \to 0$ (4), $0 \to 1$ (5), $1 \to 4$ (6 to 9).
+     * Plane C flies $0 \to 2$ (0 to 2), $2 \to 4$ (4), $4 \to 1$ (7), $1 \to 4$ (10).
+   * Hand proof: every plane flies backwards at most 3.
+     * A piece $[2, 4]$ would turn at city 2 at a time from 6 to 8, where the plan does not land.
+     * So one plane flies the piece $[1, 4]$ without waiting, turning at $(1, 7)$.
+     * The piece $[0, 1]$ left for $(0, 1)$ is flown by another plane. It turns at city 1 at time 4 or 5, as $(1, 7)$ is
+       taken. Its last sweep then lands at city 1 at time 6 or 7, or at city 2 at time 7 or 8. The only such event
+       is $(1, 7)$.
+   * With two planes (solvers only): $L = 4$, cities 1 and 2, $t = 4$, $p = 2$, $M = 14$.
+     * Plane 1: $0 \to 1$ (1 to 2), $1 \to 0$ (3), $0 \to 1$ (3 to 4), $1 \to 2$ (5), $2 \to 4$ (5 to 7),
+       $4 \to 1$ (8 to 11), $1 \to 4$ (14).
+     * Plane 2: $0 \to 2$ (0 to 2), $2 \to 0$ (4), $0 \to 1$ (5), $1 \to 4$ (5 to 8), $4 \to 1$ (11),
+       $1 \to 4$ (14).
+   * The city-wise form held on each, and $F = F_E$ there for seven cost vectors.
+   * Conjecture 13.1 is now the city-wise form, which still implies Conjecture D; the timed form is refuted by
+     Example 13.2.
+2. *The evidence was weak.* Its generators are not adversarial in time, and they missed these counterexamples.
+   `landings` now also runs an adversarial search. The reviewer's own adversarial search held the city-wise form at
+   431 (instance, level) pairs ($L \le 5$, $n \le 3$, $p \le 3$, $t = p + 1$ or $p + 2$), with 9 inconclusive.
+3. *§13.1 had three problems.*
+   * It cited Theorem 12.4 for exact plans of cost 0, but that plan may land at a dear city that it flies over; it now
+     cites Corollary 13.4.
+   * It claimed that an exchange proof must be global; it now says that this procedure stalls and that no local one
+     is known.
+   * It described the procedure too loosely; it is now spelled out.
+4. *§13.4 and Corollary 13.4 were imprecise.*
+   * §13.4 said that Theorem 12.4 keeps the set of cities; it does so on the reduced instance.
+   * Corollary 13.4 omitted $p \le t$.
+   * Its template is one of the reduced instance: a template of the given instance may land its hub-to-hub sweeps at
+     a cheaper city outside $W$.
+5. *Proposition 13.3 had two gaps.*
+   * It allowed a take-off followed at once by a landing; this is now excluded.
+   * It cited chain systems ($C \le Y$) where it needs the forward crossings to be exactly those of the chains.
+6. *"No plan flies its greedy chains" was too broad.* It tested only the chains that `greedify` computes, and now
+   says so.
+7. *The paragraph on Conjecture D2* described the open case in undefined terms. It now repeats the statement of §0.
+8. *`landings` had four problems.*
+   * Instances were left out when the few-landings solve hit its wall-clock limit, which also made the counts depend
+     on the machine. It now uses a deterministic limit, and keeps the flight-time plan.
+   * The README listed Proposition 13.3 as checked. It is not, and neither is the template of Corollary 13.4; §9
+     says so.
+   * A counterexample was printed and the run went on. It now stops the run.
+   * The plan of cost 0 of Example 12.8 was found but not checked. It is now checked.
+
+The reviewer checked by hand:
+
+* the proofs of Proposition 13.3 (the hand-over: conservation at the air nodes gives, at every point and time, at
+  least as many forward crossings landed as taken off) and of Corollary 13.4;
+* every claim about Example 12.8, including that every greedy chain system there has the same crossings.
+
+It also checked numerically:
+
+* on 308 plans (247 with excess cover), its own construction of Corollary 13.4 gave plans with exact cover, makespan
+  at most $M$, landing only in $W$;
+* on 77 random flows of its landing network, the first-in-first-out hand-over gave plans with exact cover.
+
 **Open points.**
 
 * **Conjecture D (exact cover) with costs**: every plan is weakly dominated by a plan whose planes cover every gap
@@ -872,10 +944,11 @@ system implicit (now "some greedy chain system", the form that the evidence test
   use the optimality of the plan (§12.5). Evidence: $F = F_E$ at every level computed (1,931 levels, Example 4.4, the
   4,785 levels of the third search of §5 and the 7,924 levels, some trivial, of the third review, targeted at a dear
   city), and Conjecture 12.7 on every least-cost plan tried. Fourth revision (§13): proved at every level where some
-  plan costs 0 (Corollary 13.3); it also follows from the cost-free Conjecture 13.1 (landing-event domination),
-  which holds on every plan tried. An exchange argument would have to be global (§13.1), and the cut argument of §12
-  does not extend as it stands: keeping the landings couples the planes and the passengers on the ground, and the
-  greedy chains do not keep them (Example 12.8, §13.3).
+  plan costs 0 (Corollary 13.4); it also follows from the cost-free Conjecture 13.1 (city-wise domination), which
+  holds on every plan tried and at every level searched to the end, while its timed form is false (Example 13.2). A
+  local procedure stalls (§13.1), and the cut argument of §12 does not extend as it stands: counting the landings
+  couples the planes and the passengers on the ground, a city's cap is a sum over the times, and the greedy chains
+  do not respect it (Example 12.8, §13.3).
 * **Conjecture D2 (two planes)**: $F = E$ for $p \le 2$. Proved for $p = 1$ (Corollary 12.6) and without relays
   (Corollary 3.4); open for $p = 2$ with relays. Theorem 12.4 makes the least makespan that of a template, but not
   that of a template without a late link: whether two planes reach the balancing bound $L + 2K^*$ is still open.
@@ -1110,107 +1183,194 @@ one.
 
 ## 13. The costs: what an attack on Conjecture 12.7 found
 
-This section, added in the fourth revision, records an attempt to prove Conjecture 12.7 (and with it Conjecture D
-with costs). It did not succeed. It found two routes that fail, each with an instance, a cost-free statement much
-stronger than Conjecture D that holds on every plan tried, and one more case of Conjecture D: the levels where some
-plan costs 0 (Corollary 13.3). Proved here: Proposition 13.2, Corollary 13.3 and the claims about Example 12.8; the
-rest is evidence.
+This section was added in the fourth revision. It records an attempt to prove Conjecture 12.7, and with it
+Conjecture D with costs, which did not succeed. It found:
 
-### 13.1 Exchange arguments are not local
+* a local procedure that stalls;
+* a cost-free statement, much stronger than Conjecture D, that holds on every plan tried: city-wise domination,
+  Conjecture 13.1;
+* a counterexample to its timed form (Example 13.2);
+* why the cut argument of §12 does not extend (Proposition 13.3);
+* one more case of Conjecture D: the levels where some plan costs 0 (Corollary 13.4).
 
-A natural attack starts from a least-cost plan with excess cover and removes an excess forward crossing together
-with a backward crossing, keeping the chains, at no extra cost. Its local form cancels cycles of the residual graph
-of the planes. A cycle uses crossings with a free seat in their direction, the planes' waiting forwards in time, and
-waiting backwards in time; it may cut a leg where it flies over a city and drop the first part. Cancelling such a
-cycle never raises the cost, never lands at a new city and shortens the planes' flights. The attack alternates
-these cancellations with re-routing the passengers, with the planes fixed, to their least flight time.
+Proved here: Example 13.2, Proposition 13.3, Corollary 13.4, and the claims about Example 12.8. The rest is
+evidence.
 
-In scratch runs (least-cost plans with excess cover, chosen with the most or the least flight time; random
-instances with $n \le 4$, $L \le 8$, $p \le 4$; the runs were stopped before the end, so no denominator is
-given) this procedure stopped before exact cover on 12 plans. All 12 have least cost 0: they land only at cities of
-cost 0, so the costs play no role, and Theorem 12.4 gives a plan with exact cover of cost 0 on each. The smallest
-are $L = 3$, cities 1 and 2 of cost 0, $t = 4$, $p = 2$, $M = 11$, and, with one plane, $L = 6$, cities 1, 2, 3, 4
-of costs 0, 0, 0, 1, $t = 2$, $p = 1$, $M = 23$. So already the makespan statement needs the global cut argument of
-§12, and an exchange proof of Conjecture 12.7 would have to be at least as global.
+### 13.1 A local procedure stalls
 
-### 13.2 Landing-event domination
+A natural attack starts from a least-cost plan with excess cover. It removes an excess forward crossing together
+with a backward crossing, keeping the chains, at no extra cost. One local form, tried in scratch runs, works on the
+flow model of the planes. It repeats two steps:
 
-**Conjecture 13.1 (landing-event domination).** On every line instance with $p \le t$, every feasible plan of
-makespan at most $M$ is dominated, landing by landing, by a plan with exact cover: some feasible plan of makespan at
-most $M$ whose planes fly over every gap backwards exactly $t - p$ times lands at every central city at every time
-at most as often as the given plan.
+* *Cancel a cycle.* The planes are a flow over time: legs, and waiting at the points. A cycle of its residual graph
+  follows legs that have a free seat, against their direction, which takes one plane off them. It follows waiting at
+  a point forwards in time, which adds one plane's waiting, or backwards in time, which removes one. It may also
+  follow, against its direction, only the first part of a leg, up to a city the leg flies over: that part is
+  removed, and the rest is flown by a plane that the cycle leaves waiting at that city. Cancelling such a cycle never
+  raises the cost, never adds a landing, and shortens the planes' flights.
+* *Re-route the passengers*, with the planes fixed, to their least flight time.
 
-It needs no costs and implies Conjecture D for every cost vector at once: a plan landing only at the given plan's
-landing events costs at most as much whatever the costs. It also implies the weaker *city-wise* domination, where
-only the number of landings at each city is compared, and that form already implies Conjecture D for every cost
-vector.
+The scratch runs used least-cost plans with excess cover, chosen with the most or the least flight time, on random
+instances with $n \le 4$, $L \le 8$, $p \le 4$. The runs were stopped before the end, so there is no denominator.
+This procedure stalled before exact cover on 12 plans. All 12 have least cost 0, so they land only at cities of
+cost 0, and Corollary 13.4 gives a plan with exact cover of cost 0 on each. The smallest are:
 
-*Evidence.* On every plan with excess cover of `line_checks.py landings` (288 plans, §9: plans whose flight time is
-maximised with random tie-breaks, and plans with few landings, weighted at random per city, with excess forced on a
-random gap), some plan with exact cover lands within its landing events. In scratch studies the same held on 485
-more random plans with excess cover, and the city-wise form on 275 more. Conjecture D, which is implied, holds on
-the levels listed in §11.
+* $L = 3$, cities 1 and 2 of cost 0, $t = 4$, $p = 2$, $M = 11$;
+* with one plane, $L = 6$, cities 1, 2, 3, 4 of costs 0, 0, 0, 1, $t = 2$, $p = 1$, $M = 23$.
 
-*Greedy chains do not do it.* In Example 12.8 the plan lands at $(1, 1)$, $(2, 4)$, $(2, 8)$ and $(2, 10)$ (city,
-time). The plan with exact cover of cost 0 flies $0 \to 2$ (2 to 4), back to 0, $0 \to 2 \to 3$ (6 to 9), back to 2
-(10) and $2 \to 3$. It lands at $(2, 4)$, $(2, 8)$ and $(2, 10)$, within these events. No plan flies the greedy
-chains within them, since it would turn twice at city 1 (Example 12.8), where the plan lands once; the same happens
-on 14 of the 288 plans of `landings`. So a proof of Conjecture 13.1 by the method of §12 has to choose the chains
-with the landings in mind. A scratch variant of the greedy moves did not do it either. It moved chains only onto
-crossings that leave the ground, those where a plane's leg starts, as a passenger cannot board a plane flying over
-its city. Its chains were not flown within the landing events on 9 of 27 plans with excess cover.
+So this local procedure stalls even where the costs play no role, and no local procedure is known that reaches
+exact cover. Theorem 12.4 needed the global cut argument.
+
+### 13.2 City-wise domination
+
+**Conjecture 13.1 (city-wise domination).** Let a line instance have $p \le t$, and a feasible plan of makespan at
+most $M$. Then some feasible plan of makespan at most $M$, whose planes fly over every gap backwards exactly $t - p$
+times, lands at every central city at most as often as the given plan.
+
+It needs no costs, and it implies Conjecture D for every cost vector at once: a plan that lands at every city at most
+as often costs at most as much, whatever the costs (natural numbers). The *timed* form compares the landings at every
+city at every time; it would be stronger still, but it is false.
+
+**Example 13.2 (the landing times cannot be kept).** $L = 5$, cities at 1 and 2, $t = 2$, $p = 1$, $M = 17$ (the
+least makespan is 15). The plane:
+
+* carries $\pi$ from 0 to 2 (times 0 to 2), and flies back to 0 (4);
+* carries $\rho$ to 1 (5), and flies empty to 2 (6);
+* carries $\pi$ to 5 (9), and flies back to 1 (13);
+* carries $\rho$ to 5 (17).
+
+It lands at the cities at $(2, 2)$, $(1, 5)$, $(2, 6)$ and $(1, 13)$ (city, time). It covers the gaps $(0, 1)$,
+$(1, 2)$, $(2, 5)$ backwards 1, 2 and 1 times ($t - p = 1$).
+
+No plan with exact cover and makespan at most 17 lands only at these events, even ignoring how often.
+
+*Proof.* Such a plan has one plane, of load 5. It flies 15, so it waits at most 2 in all. The gap $(2, 5)$ is covered
+once, by a piece $[u, 5]$.
+
+* If $u = 2$, the piece is the last one: a next piece would have its top above 2, so at 5, and would cover $(2, 5)$
+  again. The plane turns at its bottom, 2, after flying 12, so at a time from 12 to 14. There is no landing event
+  at city 2 then.
+* If $u = 1$, a piece $[0, 1]$ covers $(0, 1)$. It comes before $[1, 5]$: after $[1, 5]$ a piece has its top above
+  1 and would cover $(1, 2)$ again. So the plane flies $0 \to 1$ first and turns at 1 at a time from 1 to 3. There
+  is no event at city 1 then.
+* If $u = 0$, the piece $[0, 5]$ is the only one, and the plane flies $0 \to 5 \to 0 \to 5$. Each of these sweeps
+  joins the hubs, so it lands at a city. The sweep back reaches city 2 at a time from 8 to 10, and city 1 from 9 to
+  11. There is no event then.
+
+$\square$
+
+The city-wise form holds here: the plane flies $0 \to 2$ (0 to 2), back to 0 (3 to 5), $0 \to 1 \to 5$ (5 to 10),
+back to 2 (13) and $2 \to 5$ (16). That is exact cover, with two landings at city 2 and one at city 1. The fourth
+review found this example, and timed counterexamples with two and three planes, for instance $L = 4$, cities 1 and
+2, $t = 4$, $p = 3$, $M = 10$, with a hand proof (§11). The one-plane ones are rare. For $L = 5$, cities 1 and 2, $M
+= 17$, the review enumerated the one-plane walks with excess cover that fly without waiting: one of the 308 is a
+counterexample.
+
+*Evidence for Conjecture 13.1.* `line_checks.py landings` (§9) tests it in two ways.
+
+* *On generated plans.* Plans with excess cover come from two generators: flight time maximised with random
+  tie-breaks, and few landings, weighted at random per city, with excess forced on a random gap. It held on all
+  293 of them. These generators are not adversarial in time: the timed form failed on none of them, though
+  Example 13.2 refutes it. So this part is weak evidence.
+* *By an adversarial search*, at the level of each instance with $L \le 6$ and $p \le 3$. The search looks for a
+  plan that no exact plan found so far dominates city by city, then for an exact plan that dominates it. When no
+  such plan is left, every plan of makespan at most $M$ is dominated by one of the exact plans found: the
+  computation then checks Conjecture 13.1 at that level. It ran to the end at 64 levels, finding 737 exact
+  plans in all, and stopped early at 28.
+
+The fourth review's own search, built the same way, ran to the end at 431 (instance, level) pairs, with $L \le 5$,
+$n \le 3$, $p \le 3$ and $t = p + 1$ or $p + 2$; 9 were inconclusive (§11). In scratch runs the city-wise form also
+held on 275 more random plans. Conjecture D, which it implies, holds on the levels listed in §11.
+
+*Greedy chains do not do it.* In Example 12.8 the plan lands at city 1 once, at time 1, and at city 2 three times.
+A plan with exact cover of cost 0 lands within these events. It flies $0 \to 2$ (2 to 4), back to 0,
+$0 \to 2 \to 3$ (6 to 9), back to 2 (10) and $2 \to 3$, landing at $(2, 4)$, $(2, 8)$ and $(2, 10)$. A plan that
+flies the greedy chains turns twice at city 1 (Example 12.8), so it lands there twice, more often than the plan. So
+a proof of Conjecture 13.1 by the method of §12 has to choose the chains with the landings in mind. In `landings`,
+the greedy chains that its moves of Lemma 12.2(b) computed could not be flown within the plan's landings at every
+city on 11 of the 293 plans.
 
 ### 13.3 Why the cut argument does not extend
 
-To keep the landings, a plane flow must remember whether a plane is on the ground or in the air.
+To count the landings, a plane flow must remember whether a plane is on the ground or in the air.
 
-**Proposition 13.2 (plans in the landing network).** Consider the *landing network* of a line instance within
-$M$. At every point and time it has a ground node, where planes wait, and air nodes for the planes in flight
-heading forwards or backwards. A plane leaving $C_I$, or $C_G$, without landing has its own air state, which cannot
-reach the other hub. Crossings join air nodes of the same heading; landings join an air node to the ground node;
-take-offs join the ground node to an air node.
+**Proposition 13.3 (plans in the landing network).** Consider the *landing network* of a line instance within $M$.
 
-Let $Y$ be an integral flow of $p$ planes from $(C_I, 0)$ to $(C_G, M)$ in this network whose forward crossings,
-counted per gap and time, are those of a chain system (§12.1). Then there is a feasible plan whose routes are the
-paths of $Y$ and whose landings are the landings of $Y$. It has makespan at most $M$ and exact cover.
+* At every point and time it has a ground node, where planes wait, and air nodes for the planes in flight, heading
+  forwards or backwards.
+* A plane that has left $C_I$, or $C_G$, without landing since has its own air state, which cannot reach the other
+  hub.
+* Crossings join air nodes of the same heading. Landings join an air node to the ground node. Take-offs join the
+  ground node to an air node, and a landing may not follow a take-off at the same node.
+
+Let $Y$ be an integral flow of $p$ planes from $(C_I, 0)$ to $(C_G, M)$ in this network. Assume its forward
+crossings, counted per gap and time, are exactly the crossings of $t$ chains (Definition 12.1; one plane per chain
+crossing, no free seat). Then there is a feasible plan with exact cover and makespan at most $M$. Its routes are
+the paths of a decomposition of $Y$, and it lands at every city at every time exactly as often as $Y$ does.
 
 *Proof.* The legs are the maximal runs of crossings between a take-off and the next landing. Each is a flight: it
-does not change heading, and it does not join the two hubs, by the hub states. At a point $x$, let $A(\tau)$ and
-$D(\tau)$ count the forward crossings that arrive at $x$, and leave it, by time $\tau$. A crossing that passes
-through $x$ in the air arrives and leaves at the same time, so it adds 1 to both counts. A chain system has $D \le
-A$, so the forward crossings that land at $x$ by time $\tau$ are at least as many as those that take off from $x$
-forwards by $\tau$. So the passengers can be handed over on the ground first in, first out. A passenger on a
-crossing that passes through $x$ in the air stays on board. Backward planes carry nobody. Each forward crossing then
-carries exactly one passenger, so every gap is crossed forwards $t$ times and backwards $t - p$ times. $\square$
+keeps its heading, it is not empty (no landing follows a take-off at once), and the hub states keep it from joining
+the two hubs.
 
-So Conjecture 13.1 asks for such a flow whose landings are capped by the given plan's landings. In §12 the
-forward crossings were fixed, to greedy chains, and Hoffman's theorem decided the rest. Here the greedy chains do
-not work (Example 12.8), and leaving the chains free couples two inventories at every point: planes on the ground,
-and passengers on the ground. A forward take-off uses one of each and a backward one uses a plane only. This is not a
-single network flow, and Hoffman's theorem does not apply as it stands. This is the precise point where the proof
-stops. A proof needs a rule choosing the chains from the plan's landings, or a cut condition for the two coupled
-inventories.
+At a point $x$, let $A(\tau)$ count the forward crossings that arrive at $x$ by time $\tau$, and $D(\tau)$ those
+that leave it by $\tau$. A crossing that passes through $x$ in the air arrives and leaves at the same time, so it adds
+1 to both counts. The chains give $D \le A$. Hence, by every time, at least as many forward crossings have landed at
+$x$ as have taken off from $x$ forwards.
+
+So, from left to right, the passengers can be handed over on the ground first in, first out. A passenger on a
+crossing that passes through $x$ in the air stays on board, and backward planes carry nobody. At every central
+point, $A(M) = D(M) = t$, so every passenger that lands somewhere leaves again. Every forward crossing carries
+exactly one passenger. So every gap is crossed forwards $t$ times, hence backwards $t - p$ times. $\square$
+
+Conversely, every plan with exact cover gives such a flow (its forward crossings carry one passenger each, so they
+are the crossings of its passengers' chains). So Conjecture 13.1 asks for a flow in the landing network whose
+forward crossings are those of some chains, and whose landings at every city, summed over the times, are at most the
+given plan's.
+
+In §12 the forward crossings were fixed to greedy chains, and Hoffman's theorem decided the rest. Here three things
+stand in the way:
+
+* *The greedy chains do not work* (Example 12.8).
+* *Free chains couple two inventories.* Leaving the chains free couples, at every point, the planes on the ground
+  and the passengers on the ground. A forward take-off uses one of each; a backward one uses a plane only.
+* *A city's cap is a sum.* The cap on a city adds up the landings at all times, so it is not the capacity of one arc.
+
+Hoffman's theorem does not apply as it stands. This is the precise point where the proof stops. It needs a rule
+choosing the chains from the plan's landings, or a cut condition for the coupled inventories under bundle caps.
 
 ### 13.4 What the cut argument does give: the cities
 
-Theorem 12.4 keeps the *set* of cities a plan lands at, though not how often it lands there.
+Theorem 12.4, applied to the instance reduced to the cities where a plan lands, keeps that set of cities. It does
+not keep how often the plan lands at each.
 
-**Corollary 13.3 (the cities of a plan).** Let a feasible plan of a line instance have makespan at most $M$ and land
-at the central cities of a set $W$ only. Then some feasible plan with exact cover and makespan at most $M$ lands at
-cities of $W$ only, and so does some line template $\sigma$ with $\tau(\sigma) \le M$. In particular $F(M) = 0$
-implies $F_E(M) = E_{\rm tmpl}(M) = 0$: Conjecture D holds at every level where some plan costs 0.
+**Corollary 13.4 (the cities of a plan).** Let a line instance have $p \le t$, and a feasible plan of makespan at
+most $M$ that lands only at the central cities of a set $W$. Then:
 
-*Proof.* $W$ is not empty, as no flight joins the hubs. Delete the other cities: the result is a line instance with
-the same hubs and the cities $W$, and the plan is a feasible plan of it. Its legs join points of $W$ and the hubs,
-and their durations are still the distances. Theorem 12.4 gives a plan of the reduced instance with exact cover and
-makespan at most $M$, and Corollary 3.2 a template of it, both landing at cities of $W$ only. Both are plans of the
-given instance. A leg of the reduced instance that flies over a gap of the reduced instance flies over every gap of
-the given instance inside it, so exact cover in the reduced instance is exact cover in the given one. If the plan
-costs 0, every city of $W$ costs 0 (costs are natural numbers), and so do the new plan and the template. $\square$
+* some feasible plan with exact cover and makespan at most $M$ lands only at cities of $W$;
+* so does a template of a line configuration of the instance reduced to $W$, with $\tau(\sigma) \le M$;
+* in particular, $F(M) = 0$ implies $F_E(M) = E_{\rm tmpl}(M) = 0$: Conjecture D holds at every level where some
+  plan costs 0.
 
-The cost form of Conjecture D would need the *number* of landings at each city, which is what Conjecture 13.1 and
-its city-wise form add.
+*Proof.*
 
-Conjecture D2 (two planes, with relays) is not affected by this section: Theorem 12.4 makes the least makespan that
-of a template, but whether two planes always reach $L + 2\max_k B_k$, after merging touching pieces, is the open
-two-plane scheduling question of the flow paper (its gap (G1)), on a line.
+* *$W$ is not empty*, as no flight joins the hubs.
+* *Reduce.* Delete the other cities. The result is a line instance with the same hubs and the cities of $W$, and the
+  plan is a feasible plan of it. Its legs join points of $W$ and the hubs, and their durations are still the
+  distances.
+* *Apply §12.* Theorem 12.4 gives a plan of the reduced instance with exact cover and makespan at most $M$. The
+  proof of Corollary 3.2 makes a template of it, with $\tau(\sigma)$ at most that makespan. Both land at cities of
+  $W$ only, and both are plans of the given instance.
+* *Exact cover carries over.* A leg of the reduced instance that flies over one of its gaps flies over every gap of
+  the given instance inside it. So exact cover in the reduced instance is exact cover in the given one, and the
+  template's configuration is a line configuration of the given instance.
+* *Cost 0.* If the plan costs 0, every city of $W$ costs 0, since costs are natural numbers. So the new plan costs
+  0: $F_E(M) = 0$, and $E_{\rm tmpl}(M) = F_E(M) = 0$ by Corollary 3.2. (The template of the reduced instance costs 0
+  too. As a template of the given instance its sweeps between the hubs may land at a cheaper city outside $W$.)
+
+$\square$
+
+So the qualitative form of Conjecture 13.1 holds: the set of cities is kept. Conjecture D with costs needs the
+numbers of landings, which Conjecture 13.1 adds.
+
+Conjecture D2 is not affected by this section. It is proved for one plane (Corollary 12.6), and for two planes when
+some optimal configuration has no relay (Corollary 3.4); the case of two planes with relays is open.
