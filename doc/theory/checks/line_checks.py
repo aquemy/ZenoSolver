@@ -39,6 +39,14 @@ Points Q = {0, L} and the positions; gaps = the intervals between consecutive po
              can fail Lemma 12.3 and the flow; Example 12.5); on the least-cost plans with excess, a plan of the
              same cost flying exactly their greedy chains (Conjecture 12.7; a failure stops the run); on the
              others, how often flying them costs more (Example 12.8, also checked)
+  landings   (needs ortools) section 13: plans with excess cover (flight time maximised; few landings, weighted
+             at random per city, with excess forced on a random gap); an exact plan of makespan <= M landing at
+             every city at most as often (Conjecture 13.1; a failure stops the run), how often the timed form fails
+             (Example 13.2, asserted), and how often the greedy chains cannot be flown so (Example 12.8, asserted);
+             the exact plan of Corollary 13.4, built by Theorem 12.4's construction in the instance reduced to the
+             cities where the plan lands, simulated; on instances with L <= 6 and p <= 3, an adversarial search at
+             the level (a plan that no exact plan found so far dominates city by city, then an exact plan that
+             dominates it, until none is left: then every plan of makespan <= M is dominated)
 
 usage: python3 line_checks.py lemmas <trials> <seed>
        python3 line_checks.py templates <trials> <seed>
@@ -48,6 +56,7 @@ usage: python3 line_checks.py lemmas <trials> <seed>
        python3 line_checks.py search <p> <n> <Lmax> <tmax> [processes]
        python3 line_checks.py ablate <trials> <seed>
        python3 line_checks.py exact <instances> <seed> [pmax processes]
+       python3 line_checks.py landings <instances> <seed> [pmax processes]
 """
 import itertools
 import math
@@ -530,14 +539,18 @@ def chunk_config(I, t, p, rng):
 TL = float(os.environ.get("LINE_TL", 600))
 
 
-def _cp_solve(m, limit=None):
+def _cp_solve(m, limit=None, accept_feasible=False, deterministic=None):
     from ortools.sat.python import cp_model
     s = cp_model.CpSolver()
     s.parameters.num_workers = 1
     s.parameters.max_time_in_seconds = limit or TL
+    if deterministic is not None:
+        s.parameters.max_deterministic_time = deterministic
     st = s.Solve(m)
     if st == cp_model.INFEASIBLE:
         return None
+    if st == cp_model.FEASIBLE and accept_feasible:
+        return s
     if st != cp_model.OPTIMAL:
         raise Unfinished("CP-SAT did not finish within %g s" % (limit or TL))
     return s
@@ -1221,13 +1234,20 @@ def run_ablate(trials, seed):
 # --- mode exact (section 12) ---------------------------------------------------------------------------
 
 
-def _flow_model(I, t, p, M, objective, rng=None, fixed=None, bound=None):
+def _flow_model(I, t, p, M, objective, rng=None, fixed=None, bound=None, exact=False, caps=None, force_gap=None,
+                weights=None, timed=True, limit=None, deterministic=None, avoid=None):
     """flowplan's flow model (as model_F) with another objective: "flight" maximises the planes' flight time
     (with random tie-breaks: plans with much excess cover), "cost" minimises the cost and then maximises the
     flight time (cost-optimal plans with as much excess as possible), "near" maximises the flight time among the
     plans of cost at most `bound` (random tie-breaks), "min" minimises the cost. `fixed`, a Counter of (gap,
     start time), prescribes the planes' forward crossings of every gap at every time (section 12, Conjecture
-    12.7). Returns None or (cost, routes, journeys), the plan simulated by flowplan.simulate."""
+    12.7). Section 13: `exact` asks for exact cover; `caps` bounds the landings at the central cities, keyed by
+    (position, arrival time) if `timed`, else by position; `force_gap` asks for excess cover on that gap; objective
+    "few" minimises the landings weighted by `weights` (one per city), then the flight time, and keeps the best plan
+    found within `deterministic` units of CP-SAT's deterministic time (reproducible); `avoid`, a list of Counters of
+    landings per city, asks for a plan that lands, for each of them, at some city less often than it (so no plan
+    landing as it does lands at every city at most as often as this one); objective "any" asks for any plan.
+    Returns None (no such plan) or (cost, routes, journeys), the plan simulated by flowplan.simulate."""
     from ortools.sat.python import cp_model
     d, db, D = I.flow_instance()
     n, arcs, out_arcs, in_arcs, nodes = FP._structure(d, db, D, t, p, M)
@@ -1252,6 +1272,33 @@ def _flow_model(I, t, p, M, objective, rng=None, fixed=None, bound=None):
                         cross.setdefault((g, tu + lo - pos(u)), []).append(k)
         for key in set(cross) | set(fixed):
             m.Add(sum(y[k] for k in cross.get(key, [])) == fixed.get(key, 0))
+    cov = [sum(y[k] for k, (u, tu, v, tv, fl) in enumerate(arcs) if fl and pos(u) >= hi and pos(v) <= lo)
+           for lo, hi in I.gaps]
+    if exact:
+        for x in cov:
+            m.Add(x == t - p)
+    if force_gap is not None:
+        m.Add(cov[force_gap] >= t - p + 1)
+    if caps is not None:
+        keyed = {}
+        for k, (u, ta, v, tb, fl) in enumerate(arcs):
+            if fl and 1 <= v <= n:
+                key = (pos(v), tb) if timed else pos(v)
+                keyed.setdefault(key, []).append(k)
+        for key, ks in keyed.items():
+            m.Add(sum(y[k] for k in ks) <= caps.get(key, 0))
+    if avoid:
+        at = {}
+        for k, (u, ta, v, tb, fl) in enumerate(arcs):
+            if fl and 1 <= v <= n:
+                at.setdefault(pos(v), []).append(k)
+        for e in avoid:
+            more = []
+            for x in I.a:
+                b = m.NewBoolVar("")
+                m.Add(sum(y[k] for k in at.get(x, [])) <= e.get(x, 0) - 1).OnlyEnforceIf(b)
+                more.append(b)
+            m.AddBoolOr(more)
     cost = sum(FP._landing_cost(I.c, n, arc) * y[k] for k, arc in enumerate(arcs))
     flight = sum((tb - ta) * y[k] for k, (u, ta, v, tb, fl) in enumerate(arcs) if fl)
     if objective == "flight":
@@ -1261,9 +1308,12 @@ def _flow_model(I, t, p, M, objective, rng=None, fixed=None, bound=None):
         m.Maximize(10 * flight + sum(rng.randint(0, 3) * y[k] for k, arc in enumerate(arcs) if arc[4]))
     elif objective == "cost":
         m.Minimize((2 * p * M + 1) * cost - flight)
-    else:
+    elif objective == "few":
+        m.Minimize((2 * p * M + 1) * sum(weights[v - 1] * y[k] for k, (u, ta, v, tb, fl) in enumerate(arcs)
+                                         if fl and 1 <= v <= n) + flight)
+    elif objective != "any":
         m.Minimize(cost)
-    s = _cp_solve(m)
+    s = _cp_solve(m, limit, accept_feasible=objective == "few", deterministic=deterministic)
     if s is None:
         return None
     yv = [s.Value(v) for v in y]
@@ -1456,6 +1506,9 @@ EX_125 = dict(L=3, a=[1, 2], t=2, p=1, M=11,
               routes=[[(0, 1, 0, 1), (1, 2, 1, 2), (2, 0, 2, 4), (0, 1, 4, 5), (1, 2, 5, 6), (2, 3, 6, 7),
                        (3, 1, 7, 9), (1, 2, 9, 10), (2, 3, 10, 11)]],
               journeys=[[(0, 0), (0, 1), (0, 5)], [(0, 3), (0, 7), (0, 8)]])
+EX_132 = dict(L=5, a=[1, 2], t=2, p=1, M=17,
+              routes=[[(0, 2, 0, 2), (2, 0, 2, 4), (0, 1, 4, 5), (1, 2, 5, 6), (2, 3, 6, 9), (3, 1, 9, 13), (1, 3, 13, 17)]],
+              journeys=[[(0, 0), (0, 4)], [(0, 2), (0, 6)]])
 EX_128 = dict(L=3, a=[1, 2], c=[1, 0], t=2, p=1, M=11,
               routes=[[(0, 1, 0, 1), (1, 0, 1, 2), (0, 2, 2, 4), (2, 0, 4, 6), (0, 2, 6, 8), (2, 3, 8, 9),
                        (3, 2, 9, 10), (2, 3, 10, 11)]],
@@ -1590,6 +1643,184 @@ def run_exact(count, seed, pmax=5, procs=1):
           f"every check holds")
 
 
+# --- mode landings (section 13) ---------------------------------------------------------------------------
+
+
+def landing_events(I, routes, timed=True):
+    """The landings of a plan at the central cities: Counter of (position, arrival time), or of position."""
+    pos = {0: 0, I.n + 1: I.L}
+    pos.update({i + 1: x for i, x in enumerate(I.a)})
+    lt = Counter()
+    for legs in routes:
+        for (u, v, ta, tb) in legs:
+            if 0 < pos[v] < I.L:
+                lt[(pos[v], tb) if timed else pos[v]] += 1
+    return lt
+
+
+def support_plan(I, t, p, M, routes, journeys):
+    """Corollary 13.4: the plan seen in the line instance reduced to the cities where it lands, made exact there by
+    the construction of Theorem 12.4 (greedy chains, plane flow); returned in I's location indices with its
+    journeys, or None."""
+    pos = {0: 0, I.n + 1: I.L}
+    pos.update({i + 1: x for i, x in enumerate(I.a)})
+    W = sorted({pos[v] for legs in routes for (u, v, ta, tb) in legs if 0 < pos[v] < I.L})
+    J = Line(I.L, W, [I.cost[x] for x in W])
+    rj = [[(J.loc[pos[u]], J.loc[pos[v]], ta, tb) for (u, v, ta, tb) in legs] for legs in routes]
+    fwd, bwd, chains = gap_system(J, rj, journeys)
+    greedify(J, fwd, chains)
+    flown = fly_chains(J, t, p, M, chains)
+    if flown is None:
+        return None
+    r2, j2 = flown
+    jpos = {J.loc[x]: x for x in J.Q}
+    return [[(I.loc[jpos[u]], I.loc[jpos[v]], ta, tb) for (u, v, ta, tb) in legs] for legs in r2], j2, W
+
+
+def landings_instance(task):
+    try:
+        return _landings_instance(task)
+    except Unfinished as ex:
+        return dict(unfinished=str(ex))
+
+
+def _landings_instance(task):
+    seed, pmax = task
+    rng = random.Random(seed)
+    cnt = Counter()
+    n = rng.randint(1, 4)
+    L = rng.randint(n + 1, 8)
+    a = sorted(rng.sample(range(1, L), n))
+    p = rng.randint(1, pmax)
+    t = rng.randint(p + 1, p + 3)
+    I = Line(L, a, [1] * n)
+    K = least_load(I, t, p)
+    M = L + 2 * K + rng.randint(0, 6)
+    d, db, D = I.flow_instance()
+    for kind in ("flight", "few"):
+        try:
+            if kind == "flight":
+                res = _flow_model(I, t, p, M, "flight", rng)
+            else:
+                w = [rng.choice([1, 2, 5, 20]) for _ in range(n)]
+                res = _flow_model(I, t, p, M, "few", rng, force_gap=rng.randrange(len(I.gaps)), weights=w,
+                                  limit=600, deterministic=20.0)
+        except Unfinished:
+            cnt["plans not found within the time limit"] += 1
+            continue
+        if res is None:
+            continue
+        cost, routes, journeys = res
+        fwd, bwd, chains = gap_system(I, routes, journeys)
+        if sum(fwd.values()) == t * len(I.gaps):
+            continue
+        tag = {"flight": "plans with excess (flight time maximised)", "few": "plans with excess (few weighted landings)"}[kind]
+        cnt[tag] += 1
+        sp = support_plan(I, t, p, M, routes, journeys)
+        need(sp is not None, "Corollary 13.4: no plane flow in the reduced instance")
+        r3, j3, W = sp
+        c3, m3 = FP.simulate(d, db, I.c, D, t, p, r3, j3)
+        need(m3 <= M and plan_coverage(I, r3) == [t - p] * len(I.gaps), "Corollary 13.4: plan")
+        need(set(landing_events(I, r3, timed=False)) <= set(W), "Corollary 13.4: landings outside the cities")
+        cnt[tag + ": exact plan within its cities built (Corollary 13.4, simulated)"] += 1
+        lc = landing_events(I, routes, timed=False)
+        ex = _flow_model(I, t, p, M, "min", exact=True, caps=lc, timed=False)
+        need(ex is not None, "COUNTEREXAMPLE to Conjecture 13.1", L, a, t, p, M, routes)
+        c2, r2, j2 = ex
+        need(plan_coverage(I, r2) == [t - p] * len(I.gaps), "exact cover")
+        need(landing_events(I, r2, timed=False) <= lc, "landings per city")
+        cnt[tag + ": an exact plan landing at every city at most as often (Conjecture 13.1, simulated)"] += 1
+        lt = landing_events(I, routes)
+        if _flow_model(I, t, p, M, "min", exact=True, caps=lt) is None:
+            cnt[tag + ": no exact plan within its landing times (timed form false, as Example 13.2)"] += 1
+        greedify(I, fwd, chains)
+        E = Counter((g, ch[g]) for ch in chains for g in range(len(I.gaps)))
+        if _flow_model(I, t, p, M, "min", fixed=E, caps=lc, timed=False) is None:
+            cnt[tag + ": no plan flies its greedy chains landing at every city at most as often"] += 1
+    # adversarial search at this level: a plan that no exact plan found so far dominates city by city, then an exact
+    # plan dominating it; when no such plan is left, every plan of makespan <= M is dominated (Conjecture 13.1 there)
+    if L <= 6 and p <= 3:
+        found = []
+        try:
+            for _ in range(100):
+                res = _flow_model(I, t, p, M, "any", avoid=found, deterministic=60.0)
+                if res is None:
+                    cnt["levels searched to the end: every plan dominated city by city by an exact plan found "
+                        "(Conjecture 13.1 at this level)"] += 1
+                    cnt["exact plans found by the searches to the end"] += len(found)
+                    break
+                lc = landing_events(I, res[1], timed=False)
+                ex = _flow_model(I, t, p, M, "min", exact=True, caps=lc, timed=False, deterministic=60.0)
+                need(ex is not None, "COUNTEREXAMPLE to Conjecture 13.1 (search)", L, a, t, p, M, res[1])
+                e = landing_events(I, ex[1], timed=False)
+                need(plan_coverage(I, ex[1]) == [t - p] * len(I.gaps) and e <= lc, "search: exact plan")
+                found.append(e)
+            else:
+                cnt["levels searched, not to the end (100 rounds)"] += 1
+        except Unfinished:
+            cnt["levels searched, not to the end (a solve did not finish)"] += 1
+    return dict(cnt=cnt)
+
+
+def run_landings(count, seed, pmax=4, procs=1):
+    # Example 12.8: an exact plan within the landing events; the greedy chains cannot be flown landing at city 1 once
+    S = EX_128
+    J = Line(S["L"], S["a"], S["c"])
+    d, db, D = J.flow_instance()
+    c0, m0 = FP.simulate(d, db, J.c, D, S["t"], S["p"], S["routes"], S["journeys"])
+    lt = landing_events(J, S["routes"])
+    need(lt == Counter({(1, 1): 1, (2, 4): 1, (2, 8): 1, (2, 10): 1}), "Example 12.8: landings", lt)
+    plan0 = [[(0, 2, 2, 4), (2, 0, 4, 6), (0, 2, 6, 8), (2, 3, 8, 9), (3, 2, 9, 10), (2, 3, 10, 11)]]
+    jn0 = [[(0, 0), (0, 5)], [(0, 2), (0, 3)]]
+    c1, m1 = FP.simulate(d, db, J.c, D, S["t"], S["p"], plan0, jn0)
+    need(c1 == 0 and m1 <= S["M"] and plan_coverage(J, plan0) == [1, 1, 1] and landing_events(J, plan0) <= lt,
+         "Example 12.8: the plan of cost 0 within the landing events")
+    fwd, bwd, chains = gap_system(J, S["routes"], S["journeys"])
+    greedify(J, fwd, chains)
+    E = Counter((g, ch[g]) for ch in chains for g in range(3))
+    need(_flow_model(J, S["t"], S["p"], S["M"], "min", fixed=E, caps=landing_events(J, S["routes"], timed=False),
+                     timed=False) is None, "Example 12.8: greedy chains within the landings per city")
+    print(f"landings: Example 12.8: the plan lands at {dict(lt)}; the plan of cost 0 with exact cover lands at "
+          f"{dict(landing_events(J, plan0))}; no plan flies the greedy chains {sorted(chains)} landing at city 1 at "
+          f"most once")
+    # Example 13.2: no exact plan within the landing times, one within the landings per city
+    S = EX_132
+    J = Line(S["L"], S["a"], [1, 1])
+    d, db, D = J.flow_instance()
+    c0, m0 = FP.simulate(d, db, J.c, D, S["t"], S["p"], S["routes"], S["journeys"])
+    lt = landing_events(J, S["routes"])
+    need(lt == Counter({(2, 2): 1, (1, 5): 1, (2, 6): 1, (1, 13): 1}) and plan_coverage(J, S["routes"]) == [1, 2, 1],
+         "Example 13.2: data")
+    support = Counter({k: S["p"] * 9 for k in lt})
+    need(_flow_model(J, S["t"], S["p"], S["M"], "min", exact=True, caps=support) is None,
+         "Example 13.2: an exact plan within the landing times")
+    ex = _flow_model(J, S["t"], S["p"], S["M"], "min", exact=True, caps=landing_events(J, S["routes"], timed=False),
+                     timed=False)
+    need(ex is not None, "Example 13.2: no exact plan within the landings per city")
+    plan1 = [[(0, 2, 0, 2), (2, 0, 3, 5), (0, 1, 5, 6), (1, 3, 6, 10), (3, 2, 10, 13), (2, 3, 13, 16)]]
+    jn1 = [[(0, 0), (0, 5)], [(0, 2), (0, 3)]]
+    c1, m1 = FP.simulate(d, db, J.c, D, S["t"], S["p"], plan1, jn1)
+    need(m1 <= S["M"] and plan_coverage(J, plan1) == [1, 1, 1] and landing_events(J, plan1, timed=False) <=
+         landing_events(J, S["routes"], timed=False), "Example 13.2: the plan of the text")
+    print(f"landings: Example 13.2: the plan lands at {dict(lt)}; no exact plan of makespan <= {S['M']} lands only at "
+          f"these (city, time) events, whatever the multiplicities; the exact plan of the text lands at "
+          f"{dict(landing_events(J, plan1))}")
+    tasks = [(seed * 100003 + k, pmax) for k in range(count)]
+    if procs > 1:
+        import multiprocessing as mp
+        with mp.Pool(procs) as pool:
+            res = list(pool.imap_unordered(landings_instance, tasks))
+    else:
+        res = [landings_instance(x) for x in tasks]
+    unf = sum(1 for r in res if "unfinished" in r)
+    tot = Counter()
+    for r in res:
+        if "cnt" in r:
+            tot.update(r["cnt"])
+    print(f"landings: {count} instances ({unf} left out, a solve did not finish): {dict(sorted(tot.items()))}; "
+          f"every check holds")
+
+
 def _has_ortools():
     try:
         import ortools  # noqa: F401
@@ -1617,5 +1848,7 @@ if __name__ == "__main__":
         run_ablate(int(sys.argv[2]), int(sys.argv[3]))
     elif mode == "exact":
         run_exact(*[int(x) for x in sys.argv[2:6]])
+    elif mode == "landings":
+        run_landings(*[int(x) for x in sys.argv[2:6]])
     else:
         print(__doc__)
