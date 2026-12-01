@@ -39,7 +39,10 @@ the end of §5, give the front of the plans without hand-over, in which no passe
 any durations, under the hub triangles through $C_I$ (H) alone or under (A1-NS), it is the front of the
 partitions into groups of odd sizes, with the weight $d_x + \bar d_x$ per landing; with one plane it is
 the whole front. Proposition 6.10 and Theorem 6.11, at the end of §6, compute it with a verified
-function. No result is renumbered.
+function. Corollary 5.19, at the end of §5, comes from the working paper
+`doc/theory/flow-configurations.md` (its Corollary 5.5): with at most two planes no pick-up waits
+harmfully, on every instance, so under (A1-NS), or under (T) for an aligned instance, the front is that
+of the points (cost, largest role load) of the role configurations. No result is renumbered.
 
 ## 0. Status
 
@@ -56,6 +59,7 @@ function. No result is renumbered.
 | H3 with the price bound | Theorem 8.10 | (T), and (A1-NS) when `A1-NS` is listed (v2); a certificate that uses `price` lists `T` or `T+AL` | `Cert2.check_sound_price`, `Cert2.price_of_check` |
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
+| No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -75,7 +79,7 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
   the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front; one
   scheduled configuration for a family of objectives; aligned instances; the front of the plans without
-  hand-over.
+  hand-over; no harmful waiting with two planes.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2); the function $E_{\rm odd}$ and a verified solver for the
   front without hand-over.
@@ -1724,6 +1728,78 @@ Corollaries 5.6 and 5.13 give the front of one plane under (A1-NS), or under (T)
 durations. Corollary 5.18 needs neither: the instance of Example 5.10 satisfies (AΔ), hence (H)
 (Lemma 1.5), and its two cities are crossed.
 
+### No harmful waiting with two planes
+
+Proposition 5.7 shows that a pick-up may have to wait for the passenger it collects, so that the role
+loads alone do not give the front. With at most two planes it never happens, on every instance: the
+front is read off the role loads. The result comes from the working paper
+`doc/theory/flow-configurations.md` (its Corollary 5.5), whose proof is written but not machine-checked;
+here it is proved in Lean, by the route described below. For a role configuration, $\max_k \lambda_k$
+is its largest role load (0 if $p = 0$), and $\mathcal K_\lambda$ is the set of the points
+$(c(\mathrm{cfg}), \max_k \lambda_k(\mathrm{cfg}))$ of the role configurations with $2t - p$ landings.
+
+**Corollary 5.19 (no harmful waiting with two planes).** Let $p \le 2$. On every instance (any
+durations, zero allowed, any central table), every role configuration is scheduled by a valid scheduled
+configuration $S$ with $M_{\rm tmpl}(S) = \max_k \lambda_k$; so $m(\mathrm{cfg}) = \max_k \lambda_k$
+(Corollary 5.6). Under (A1-NS), or under (T) for an aligned instance, with $p \le t$, $\mathcal F =
+\mathrm{Min}\,\mathcal K_\lambda$, and a list is the Pareto front of the feasible plans iff it is the
+Pareto front of $\mathcal K_\lambda$.
+
+*Lean:* `sum_take_add_add_sum_drop`, `block_le`, `Sched.Valid.term_le`,
+`Sched.Valid.term_le_load_of_self`, `Sched.tmpl_eq_of_term_le`, `RoleConfig.maxRoleLoad`,
+`TwoPlanes.epsLe`, `TwoPlanes.crossList`, `TwoPlanes.selfList`, `TwoPlanes.pick_sub_drop`,
+`TwoPlanes.sched`, `TwoPlanes.sched_schedules`, `TwoPlanes.sched_valid`, `TwoPlanes.sched_term_le`,
+`TwoPlanes.sched_tmpl`, `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`,
+`RoleConfig.maxRoleLoad_le_tmpl`, `RoleConfig.leastTmpl_eq_maxRoleLoad`, `loadPoints`,
+`configPoints_eq_loadPoints`, `loadPoints_subset_schedPoints`, `schedPoints_dominated_loadPoints`,
+`SchedDominated.minimal_achievable_iff_loadPoints`,
+`SchedDominated.isParetoFront_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints`,
+`isParetoFront_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned`,
+`isParetoFront_achievable_iff_loadPoints_aligned` (TwoPlanes.lean).
+
+*Proof.* Every $\lambda_k$ is at most $M_{\rm tmpl}(S)$ for every $S$ that schedules the configuration,
+so it suffices to build one valid $S$ whose link terms are all at most $\max_k \lambda_k$.
+
+*Self links.* Let a link $(v, j;\, v, l)$ at $x$ join a drop-off and a pick-up of the same plane $v$. As
+$\mathrm{Dr}_v[j] = \mathrm{Pk}_v[l] = x$, $\mathrm{Pre}_v(j) + 2d_x \le 2\delta(\mathrm{Dr}_v)$ and
+$2\bar d_x + \mathrm{Suf}_v(l) \le 2\bar\delta(\mathrm{Pk}_v)$, so its term is at most $2\delta(\mathrm
+{Dr}_v) + 2\bar\delta(\mathrm{Pk}_v) \le \lambda_v$, whatever the orders. If $p \le 1$, every link is a
+self link, and any valid $S$ that schedules the configuration will do (Corollary 5.6).
+
+*One block (Lemma 5.1 of the working paper).* Let $L = (x_0, \dots, x_{m-1})$ list cities in
+nondecreasing order of $\varepsilon_x = d_x - \bar d_x$, and let $f(j) = 2\sum_{i < j} d_{x_i} + d_{x_j}
++ \bar d_{x_j} + 2\sum_{i > j} \bar d_{x_i}$. If $\varepsilon_{x_j} \ge 0$, every $x_i$ with $i > j$ has
+$\bar d_{x_i} \le d_{x_i}$, and $\bar d_{x_j} \le d_{x_j}$, so $f(j) \le 2\delta(L)$. Otherwise every
+$x_i$ with $i < j$ has $d_{x_i} \le \bar d_{x_i}$, and $d_{x_j} \le \bar d_{x_j}$, so $f(j) \le
+2\bar\delta(L)$. In both cases $f(j) \le \max(2\delta(L), 2\bar\delta(L))$. (The working paper shows
+that $f$ is convex and bounds its two ends; the case split is shorter.)
+
+*Two planes.* Let $p = 2$, and write $\bar k$ for the plane other than $k$. Plane $k$ links the drop-offs
+$\mathrm{Dr}_k \cap \mathrm{Pk}_k$ (the multiset of the smaller counts, city by city) to its own
+pick-ups. Its other drop-offs, $\mathrm{Dr}_k - \mathrm{Pk}_k$, are the other pick-ups of $\bar k$: by
+the balance $\mathrm{Dr}_1 + \mathrm{Dr}_2 = \mathrm{Pk}_1 + \mathrm{Pk}_2$, $\mathrm{Pk}_{\bar k} -
+\mathrm{Dr}_{\bar k} = \mathrm{Dr}_k - \mathrm{Pk}_k$. Let $L_k$ list $\mathrm{Dr}_k - \mathrm{Pk}_k$
+in nondecreasing order of $\varepsilon$, and $\Sigma_k$ list $\mathrm{Dr}_k \cap \mathrm{Pk}_k$ in any
+order. Let $S$ have the drop-offs $L_k$ then $\Sigma_k$ and the pick-ups $\Sigma_k$ then $L_{\bar k}$,
+the $l$-th pick-up of $\Sigma_k$ linked to the $l$-th drop-off of $\Sigma_k$ and the $j$-th pick-up of
+$L_{\bar k}$ in $\mathrm{Pk}_k$ to the $j$-th drop-off of $L_{\bar k}$ in $\mathrm{Dr}_{\bar k}$. It is
+valid and schedules the configuration. A link of the second kind, at the $j$-th city of $L = L_{\bar
+k}$, has $\mathrm{Pre} = 2\sum_{i < j} d(L[i])$, as $L$ begins $\mathrm{Dr}_{\bar k}$, and $\mathrm{Suf}
+= 2\sum_{i > j} \bar d(L[i])$, as $L$ ends $\mathrm{Pk}_k$: its term is $f(j) \le \max(2\delta(L),
+2\bar\delta(L)) \le \max(\lambda_{\bar k}, \lambda_k)$ by the block bound, since $L$ is part of the
+drop-offs of $\bar k$ and of the pick-ups of $k$. The links of the first kind are self links.
+
+*The front.* Under (A1-NS), Theorem 5.3, and under (T) for an aligned instance, Theorem 5.12, give the
+conclusion of Theorem 5.3. Then $\mathcal K_\lambda \subseteq \mathcal K_S \subseteq \mathcal A$, by
+the schedules above and Lemma 5.5, and every point of $\mathcal A$ is weakly dominated by a point of
+$\mathcal K_S$, which is weakly dominated by the point of the role configuration it schedules, in
+$\mathcal K_\lambda$, of the same cost and with $\max_k \lambda_k \le M_{\rm tmpl}(S)$. Lemma 1.7 gives
+both claims, as in the proof of Corollary 5.6. $\square$
+
+So with at most two planes the role-load bound of Corollary 5.4 is exact, and no pick-up waits
+harmfully. The proof uses $p \le 2$ twice: a plane's cross drop-offs all go to one plane, and its cross
+pick-ups all come from one plane, so that one sorted block serves both.
+
 ## 6. Algorithm
 
 The solver and the checkers work at *levels* $T \in \mathbb N$, bounds on the loads $\delta(X_k)$, with
@@ -2469,6 +2545,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 8.9 (v2 checker, the work bound), added to revision 3 |
 | — | Proposition 3.8 (price bound), added to revision 3 |
 | — | Theorem 8.10 (v2 checker, the price bound), added to revision 3 |
+| — | Corollary 5.19 (two planes), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

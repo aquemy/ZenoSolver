@@ -558,6 +558,16 @@ lean_partial = "ZenoFront.achievableNH_one, ZenoFront.noHandover_of_one"
 paper        = "Corollary 5.18, doc/theory/exact-front.md §5"
 created      = "2026-11-30"
 
+[claims.cor-two-planes]
+label        = "Corollary 5.19"
+kind         = "corollary"
+statement    = "Corollary 5.19 (no harmful waiting with two planes): Let p ≤ 2. On every instance (any durations, zero allowed, any central table), every role configuration is scheduled by a valid scheduled configuration S (same drop-offs, pick-ups and crossings per plane) with M_tmpl(S) = max_k λ_k; so m(cfg) = max_k λ_k. Under (A1-NS), or under (T) for an aligned instance, with p ≤ t, 𝓕 = Min 𝒦_λ, with 𝒦_λ the set of the points (c(cfg), max_k λ_k(cfg)) of the role configurations with 2t − p landings, and a list is the Pareto front of the feasible plans iff it is the Pareto front of 𝒦_λ. Lean form: the front statements are proved once under SchedDominated N t p (the conclusion of Theorem 5.3) and instantiated with schedDominated_of_A1NS and schedDominated_of_aligned."
+status       = "math.machine-checked"
+lean         = "ZenoFront.RoleConfig.exists_sched_tmpl_eq_maxRoleLoad, ZenoFront.RoleConfig.leastTmpl_eq_maxRoleLoad, ZenoFront.SchedDominated.minimal_achievable_iff_loadPoints, ZenoFront.SchedDominated.isParetoFront_achievable_iff_loadPoints, ZenoFront.minimal_achievable_iff_loadPoints, ZenoFront.isParetoFront_achievable_iff_loadPoints, ZenoFront.minimal_achievable_iff_loadPoints_aligned, ZenoFront.isParetoFront_achievable_iff_loadPoints_aligned"
+lean_partial = "ZenoFront.block_le, ZenoFront.Sched.Valid.term_le, ZenoFront.Sched.Valid.term_le_load_of_self, ZenoFront.Sched.tmpl_eq_of_term_le, ZenoFront.RoleConfig.maxRoleLoad, ZenoFront.TwoPlanes.pick_sub_drop, ZenoFront.TwoPlanes.sched, ZenoFront.TwoPlanes.sched_schedules, ZenoFront.TwoPlanes.sched_valid, ZenoFront.TwoPlanes.sched_term_le, ZenoFront.TwoPlanes.sched_tmpl, ZenoFront.RoleConfig.maxRoleLoad_le_tmpl, ZenoFront.loadPoints, ZenoFront.configPoints_eq_loadPoints"
+paper        = "Corollary 5.19, doc/theory/exact-front.md §5; Corollary 5.5 and Lemma 5.1 of doc/theory/flow-configurations.md"
+created      = "2026-12-01"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================
