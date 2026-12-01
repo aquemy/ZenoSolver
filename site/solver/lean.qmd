@@ -67,6 +67,18 @@ At each level it takes $L(T)$ when the bracket $L(T) \le E(T) \le U_2(T)$ closes
 the link-forest DP or the σ-DP, whichever is estimated cheaper. Both are proved equal to $E(T)$
 ([Theorem 6.7](../proofs.qmd#node-theorem-6-7), [Theorem 6.8](../proofs.qmd#node-theorem-6-8)).
 
+With `--no-handover`, `lake exe zeno-front --no-handover FILE` prints instead the front of the
+plans without hand-over, `ZenoFront.solveFrontNH (d + d̄) c t p`, for any durations, symmetric or
+not. By [`solveFrontNH_isParetoFront_hub`](../proofs.qmd#node-theorem-6-11), with $p \le t$ it is
+exactly the Pareto front of the feasible plans in which no passenger changes plane, for every
+central table satisfying the hub triangles through $C_I$ (H), whatever $\bar d$; by
+`solveFrontNH_isParetoFront_A1NS`, under (A1-NS); and it is the same list for planes ending
+anywhere. With one plane it is the whole front (`solveFrontNH_isParetoFront_one_hub`). It is the
+set of breakpoints of $E_{\rm odd}$, computed by a dynamic program over groups of odd sizes on the
+one-plane table for the weights $d + \bar d$ ([Proposition 6.10](../proofs.qmd#node-proposition-6-10)).
+CI requires it to print the front of `zeno front --no-handover` on the golden, quick and regime
+instances and on 200 random ones (`lean/test/front-nh.sh`).
+
 It is slower than `zeno`, but it needs no certificate and no trust in the C++ code. On the 66
 suite instances it finishes every one within 60 s with the same front as `zeno front`
 ([results](../results.qmd)).

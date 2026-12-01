@@ -114,3 +114,12 @@ jobs:
           bash lean/test/front.sh build/release/zeno lean/.lake/build/bin/zeno-front "$(mktemp -d)" \
             "tests/golden/instances.txt|tests/golden/data" "bench/instances/quick.txt|bench/instances/data" \
             "lean/test/front-regimes.list|bench/instances/data"
+
+      # The verified front without hand-over (ZenoFront.solveFrontNH_isParetoFront_hub): the same
+      # instances and 200 seeded random ones, symmetric and not; `zeno-front --no-handover` must
+      # print the front of `zeno front --no-handover`.
+      - name: Verified front without hand-over against zeno front --no-handover
+        run: |
+          bash lean/test/front-nh.sh build/release/zeno lean/.lake/build/bin/zeno-front "$(mktemp -d)" 200 \
+            "tests/golden/instances.txt|tests/golden/data" "bench/instances/quick.txt|bench/instances/data" \
+            "lean/test/front-regimes.list|bench/instances/data"

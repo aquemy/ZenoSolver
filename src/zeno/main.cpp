@@ -10,6 +10,7 @@
 #include <zeno/certificate.hpp>
 #include <zeno/flights.hpp>
 #include <zeno/io.hpp>
+#include <zeno/no_handover.hpp>
 #include <zeno/ns.hpp>
 #include <zeno/solve.hpp>
 #include <zeno/stats_json.hpp>
@@ -65,6 +66,12 @@ Solver (front):
   --threads N          worker threads (default: all cores)
   --levels MODE        auto (default), sweep (bracket every level) or search
                        (bisect for the breakpoints; for wide level ranges)
+  --no-handover        the front of the plans without hand-over instead (no
+                       passenger changes plane; Theorem 5.17): the partitions
+                       of 2t - p landings into p groups of odd sizes, a landing
+                       at x weighing d_x + dbar_x. Any durations; exact when
+                       the central flights satisfy (H) or (A1-NS). With
+                       --plans, the plans fly crossings only
   --plans              after the front, print a plan for every point (checked
                        by simulation): one line per plane, legs as
                        from->to[depart,arrive] with the passenger carried (pK)
@@ -90,12 +97,12 @@ std::string location(int loc, int n)
     return "c" + std::to_string(loc);
 }
 
-void printPlans(const zeno::SolveResult& result, int n)
+void printPlans(const zeno::Front& front, const std::vector<zeno::Plan>& plans, int n)
 {
-    for(std::size_t i = result.front.size(); i-- > 0;)
+    for(std::size_t i = front.size(); i-- > 0;)
     {
-        std::cout << "\n# cost " << result.front[i].cost << ", makespan " << result.front[i].makespan << "\n";
-        const auto& plan = result.plans[i];
+        std::cout << "\n# cost " << front[i].cost << ", makespan " << front[i].makespan << "\n";
+        const auto& plan = plans[i];
         for(std::size_t k = 0; k < plan.planes.size(); ++k)
         {
             std::cout << "plane " << k + 1 << ":";
@@ -229,6 +236,31 @@ const char* proofName(zeno::GapProof proof)
     return "?";
 }
 
+// --no-handover: the front of the plans in which no passenger changes plane
+// (Theorems 5.17 and 6.11 of the theory note), for any durations.
+int runNoHandover(const zeno::Instance& instance, unsigned threads, bool plans, bool stats)
+{
+    const zeno::NoHandoverResult result = zeno::solveNoHandover(instance, threads, plans);
+    for(const auto& point : std::views::reverse(result.front))
+        std::cout << point.cost << " " << point.makespan << "\n";
+    if(plans)
+        printPlans(result.front, result.plans, instance.n());
+    if(instance.central)
+    {
+        const bool hub = zeno::hubTrianglesCI(instance);
+        const bool a1ns = zeno::checkFlights(instance).a1ns;
+        if(hub || a1ns)
+            std::cerr << "central flights satisfy " << (hub ? "(H)" : "") << (hub && a1ns ? " and " : "") << (a1ns ? "(A1-NS)" : "")
+                      << ": the front without hand-over is exact (Theorem 5.17)\n";
+        else
+            std::cerr << "warning: central flights satisfy neither (H) nor (A1-NS), so plans without hand-over that fly central flights may "
+                         "beat this front; every point is achieved without central flights (Theorem 5.17(a))\n";
+    }
+    if(stats)
+        std::cerr << "levels 0.." << result.highestLevel << ", evaluated " << result.evaluations << "\n";
+    return 0;
+}
+
 // Non-symmetric instances: the certified bracket of zeno::solveBracket.
 int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool plans, const std::optional<std::string>& certificate, bool stats,
                const std::optional<std::string>& statsJson)
@@ -242,7 +274,7 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         zeno::SolveResult shown;
         shown.front = result.upper;
         shown.plans = result.plans;
-        printPlans(shown, instance.n());
+        printPlans(shown.front, shown.plans, instance.n());
     }
     // Every bound but lemma R needs every plan to be weakly dominated by a
     // scheduled configuration. Two routes prove it: (A1-NS) (Theorem 5.3,
@@ -457,17 +489,24 @@ int runFront(const std::vector<std::string>& args)
     const auto statsJson = takeValue(rest, "--stats-json");
     if(statsJson && *statsJson == "-")
         throw std::invalid_argument("--stats-json needs a file: standard output carries the front");
+    const bool noHandover = takeFlag(rest, "--no-handover");
     rejectLeftovers(rest);
     options.plans = plans || certificate.has_value();
 
     const zeno::Instance instance = zeno::cli::buildInstance(parsed);
+    if(noHandover)
+    {
+        if(certificate || statsJson)
+            throw std::invalid_argument("--no-handover writes no certificate and no statistics file");
+        return runNoHandover(instance, options.threads, plans, stats);
+    }
     if(!instance.symmetric())
         return runBracket(instance, options, plans, certificate, stats, statsJson);
     const zeno::SolveResult result = zeno::solveFront(instance, options);
     for(const auto& point : std::views::reverse(result.front))
         std::cout << point.cost << " " << point.makespan << "\n";
     if(plans)
-        printPlans(result, instance.n());
+        printPlans(result.front, result.plans, instance.n());
     reportFlights(instance, result.front);
     writeStatsFile(statsJson, instance, result, options.threads);
     if(certificate)

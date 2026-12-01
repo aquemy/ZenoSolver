@@ -1,4 +1,5 @@
 import ZenoFront.Solver
+import ZenoFront.NoHandover
 import ZenoFront.Parse
 
 /-!
@@ -12,8 +13,17 @@ front as `cost makespan` lines by increasing cost, as `zeno front` does.
 The front is `ZenoFront.solveFront d c t p`. By `ZenoFront.solveFront_isParetoFront_hub`, it is
 the exact Pareto front of the feasible plans when `d = dbar` (S), `1 ≤ p ≤ t`, and for every
 table of central flights satisfying the triangles through a hub, in particular (A1)
-(`solveFront_isParetoFront`) and (AΔ) (`solveFront_isParetoFront_ATri`). The parser and this
-wrapper are not verified: the theorem is about the parsed values.
+(`solveFront_isParetoFront`) and (AΔ) (`solveFront_isParetoFront_ATri`).
+
+`lake exe zeno-front --no-handover FILE` prints instead the front of the plans without hand-over
+(no passenger changes plane), `ZenoFront.solveFrontNH (d + dbar) c t p`, for any durations. By
+`ZenoFront.solveFrontNH_isParetoFront_hub` it is the exact Pareto front of the feasible plans
+without hand-over when `p ≤ t`, for every table of central flights satisfying the triangles
+through `C_I` (H), whatever `dbar`; by `solveFrontNH_isParetoFront_A1NS`, under (A1-NS); and the
+same list for planes ending anywhere (`solveFrontNH_isParetoFront_anywhere_hub`,
+`solveFrontNH_isParetoFront_anywhere_A1NS`).
+
+The parser and this wrapper are not verified: the theorems are about the parsed values.
 -/
 
 open ZenoFront Parse
@@ -33,8 +43,12 @@ def instanceHeader : ParseM (Σ _ : ℕ, ℕ × ℕ × Array ℕ × Array ℕ ×
   return ⟨n, t, p, d, dbar, c⟩
 
 def main (args : List String) : IO UInt32 := do
-  let [file] := args | do
-    IO.eprintln "usage: zeno-front FILE"
+  let parsed : Option (Bool × String) := match args with
+    | [file] => some (false, file)
+    | ["--no-handover", file] => some (true, file)
+    | _ => none
+  let some (noHandover, file) := parsed | do
+    IO.eprintln "usage: zeno-front [--no-handover] FILE"
     return 64
   let text ← IO.FS.readFile file
   match (instanceHeader.run (tokenize text)).map Prod.fst with
@@ -45,6 +59,12 @@ def main (args : List String) : IO UInt32 := do
     if !(1 ≤ p && p ≤ t) then
       IO.eprintln "error: the solver needs 1 ≤ p ≤ t"
       return 1
+    if noHandover then
+      let front := solveFrontNH (n := n) (fun i => d.getD i.val 0 + dbar.getD i.val 0)
+        (fun i => c.getD i.val 0) t p
+      for (cost, makespan) in front.reverse do
+        IO.println s!"{cost} {makespan}"
+      return 0
     if d != dbar then
       IO.eprintln "error: the solver needs symmetric durations (d = dbar)"
       return 1

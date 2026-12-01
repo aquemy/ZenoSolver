@@ -508,6 +508,56 @@ lean_partial = "ZenoFront.SchedDominated, ZenoFront.schedDominated_of_aligned"
 paper        = "Corollary 5.13, doc/theory/exact-front.md §5"
 created      = "2026-11-29"
 
+[claims.def-no-handover]
+label        = "Definition 5.14"
+kind         = "definition"
+statement    = "Definition 5.14 (plans without hand-over, odd partitions): A plan has no hand-over if no passenger is carried by legs of two different planes. The crossing weight of a central city x is w_x = d_x + d̄_x, and w(Y) = Σ_{x∈Y} w_x. An odd partition is a partition X_1, …, X_p in which every |X_k| is odd; its point is (c(X), max_k w(X_k)). 𝒪 is the set of the points of the odd partitions with |X| = 2t − p; 𝒜_nh and 𝒜′_nh are the sets of the points of the feasible plans and of the plans of the variant without hand-over, and 𝓕_nh = Min 𝒜_nh."
+status       = "math.machine-checked"
+lean         = "ZenoFront.NoHandover, ZenoFront.Network.wcross, ZenoFront.oddPoints, ZenoFront.achievableNH, ZenoFront.achievableAnywhereNH"
+lean_partial = "ZenoFront.noHandover_of_one, ZenoFront.achievableNH_one, ZenoFront.Network.wcross_of_sym"
+paper        = "Definition 5.14, doc/theory/exact-front.md §5"
+created      = "2026-11-30"
+
+[claims.lem-no-handover-bounds]
+label        = "Lemma 5.15"
+kind         = "lemma"
+statement    = "Lemma 5.15 (crossing bound, returns): Nothing is assumed on the durations, which may be 0. (a) A list of legs, each a flight, forming a route from C_I that arrives in C_G at some leg, whose central legs i → j satisfy d_j ≤ d_i + d_c(i, j), lands in a central city y with w_y at most the sum of the durations of its legs. (b) A finite multiset E of legs, each a flight, whose central legs i → j satisfy d_i ≤ d_c(i, j) + d_j, in which every central city has at most as many departures as arrivals and C_I has at least k more arrivals than departures, has a sub-multiset Y of its central landings with |Y| = k and w(Y) at most the sum of the durations of its legs."
+status       = "math.machine-checked"
+lean         = "ZenoFront.exists_cross_landing, ZenoFront.exists_returns"
+lean_partial = "ZenoFront.exists_cross_landing_aux, ZenoFront.exists_returns_aux, ZenoFront.legLand, ZenoFront.mLand, ZenoFront.mDur, ZenoFront.routeLandings_eq_mLand, ZenoFront.durSum_eq_mDur"
+paper        = "Lemma 5.15, doc/theory/exact-front.md §5"
+created      = "2026-11-30"
+
+[claims.thm-no-handover-converse]
+label        = "Theorem 5.16"
+kind         = "theorem"
+statement    = "Theorem 5.16 (converse without hand-over): Assume p ≤ t, and (H) or (A1-NS). Every plan of the variant without hand-over, in particular every feasible plan without hand-over, with makespan M, gives an odd partition X_1, …, X_p with |X| = 2t − p, X ≤ 𝓛 (the multiset of the plan's central landings, so c(X) is at most the plan's cost for every cost function c), and w(X_k) ≤ M for every plane k."
+status       = "math.machine-checked"
+lean         = "ZenoFront.FeasibleAnywhere.exists_oddPartition_hub, ZenoFront.Feasible.exists_oddPartition_hub, ZenoFront.FeasibleAnywhere.exists_oddPartition_A1NS, ZenoFront.Feasible.exists_oddPartition_A1NS"
+lean_partial = "ZenoFront.FeasibleAnywhere.exists_oddPartition_of_hubLegs, ZenoFront.HubLegs, ZenoFront.exists_plane_group, ZenoFront.carried, ZenoFront.sum_card_carried, ZenoFront.coe_paxLegs_of_noHandover, ZenoFront.eq_filter_none_add_sum_carried, ZenoFront.countP_src_add_final, ZenoFront.exists_odd_fill, ZenoFront.NoHandover.split, ZenoFront.hubLegs_split, ZenoFront.FeasibleAnywhere.split"
+paper        = "Theorem 5.16, doc/theory/exact-front.md §5"
+created      = "2026-11-30"
+
+[claims.thm-no-handover-front]
+label        = "Theorem 5.17"
+kind         = "theorem"
+statement    = "Theorem 5.17 (front without hand-over): (a) For every central table and all durations, every odd partition X with |X| = 2t − p is flown by a feasible plan without hand-over whose central landings are exactly X, of cost c(X) and makespan max_k w(X_k): every plane flies its group as crossings, C_I → x → C_G carrying a new passenger and C_G → x → C_I empty, alternately, from time 0 without waiting. (b) Assume p ≤ t, and (H) or (A1-NS). Then 𝓕_nh = Min 𝒜′_nh = Min 𝒪."
+status       = "math.machine-checked"
+lean         = "ZenoFront.exists_noHandover_plan, ZenoFront.minimal_achievableNH_iff_oddPoints_hub, ZenoFront.minimal_achievableAnywhereNH_iff_oddPoints_hub, ZenoFront.minimal_achievableNH_iff_oddPoints_A1NS, ZenoFront.minimal_achievableAnywhereNH_iff_oddPoints_A1NS"
+lean_partial = "ZenoFront.oddSched, ZenoFront.oddSched_valid, ZenoFront.oddSched_size, ZenoFront.oddSched_landings, ZenoFront.oddSched_tmpl, ZenoFront.noHandover_tmplPlan_oddSched, ZenoFront.oddPoints_subset_achievableNH, ZenoFront.achievableNH_subset_anywhere"
+paper        = "Theorem 5.17, doc/theory/exact-front.md §5"
+created      = "2026-11-30"
+
+[claims.cor-one-plane-front]
+label        = "Corollary 5.18"
+kind         = "corollary"
+statement    = "Corollary 5.18 (one plane): Assume (H) and p = 1 ≤ t. Then 𝓕 = Min 𝒪: the front of all the feasible plans is the set of the minimal points of (c(X), w(X)) over the multisets X of 2t − 1 central landings, whether the instance is aligned or not."
+status       = "math.machine-checked"
+lean         = "ZenoFront.minimal_achievable_iff_oddPoints_one_hub"
+lean_partial = "ZenoFront.achievableNH_one, ZenoFront.noHandover_of_one"
+paper        = "Corollary 5.18, doc/theory/exact-front.md §5"
+created      = "2026-11-30"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================
@@ -599,6 +649,26 @@ lean         = "ZenoFront.solveFront_isParetoFront_hub"
 lean_partial = "ZenoFront.solveFront, ZenoFront.solveFront_eq, ZenoFront.mem_solveFront_iff"
 paper        = "Theorem 6.9, doc/theory/exact-front.md §6"
 created      = "2026-11-25"
+
+[claims.prop-odd-dp]
+label        = "Proposition 6.10"
+kind         = "proposition"
+statement    = "Proposition 6.10 (the function E_odd): Let E_odd(T) be the least cost of an odd partition of 2t − p landings into p groups with every w(X_k) ≤ T (∞ if none), G_w the one-plane table of Lemma 6.1 for the weight w, Odd_0(u) = 0 if u = 0 and ∞ otherwise, and Odd_{j+1}(u) = min over the odd r ≤ u of G_w[r][T] + Odd_j(u − r). (a) Odd_p(2t − p) = E_odd(T), and the memoised rows over the table with columns 0, …, T_max agree with it at every level T ≤ T_max. (b) E_odd is non-increasing and attained when finite; a level at which it drops is at most (2t − p) max_x w_x. (c) (C, M) ∈ Min 𝒪 iff E_odd(M) = C and E_odd(T′) > C for every T′ < M; hence, under (H) or (A1-NS) with p ≤ t, (C, M) ∈ 𝓕_nh iff the same holds. The levels are makespans: there is no factor 2."
+status       = "math.machine-checked"
+lean         = "ZenoFront.oddCost_eq_minCostOdd, ZenoFront.oddBoundAt_eq_minCostOdd, ZenoFront.minCostOdd_attained, ZenoFront.minCostOdd_antitone, ZenoFront.breakpoint_le_odd, ZenoFront.minimal_oddPoints_iff, ZenoFront.minimal_achievableNH_iff_minCostOdd_hub, ZenoFront.minimal_achievableNH_iff_minCostOdd_A1NS"
+lean_partial = "ZenoFront.oddCost, ZenoFront.oddCost_congr, ZenoFront.oddCost_le, ZenoFront.oddCost_attained, ZenoFront.minCostOdd, ZenoFront.minCostOdd_le, ZenoFront.minCostOdd_le_coe_iff, ZenoFront.oddNextRow, ZenoFront.oddRow, ZenoFront.oddRow_getD, ZenoFront.oddBoundAt"
+paper        = "Proposition 6.10, doc/theory/exact-front.md §6"
+created      = "2026-11-30"
+
+[claims.thm-verified-solver-nh]
+label        = "Theorem 6.11"
+kind         = "theorem"
+statement    = "Theorem 6.11 (verified solver without hand-over): For all durations, `solveFrontNH (d + d̄) c t p` is the Pareto front of 𝒪. If p ≤ t, and (H) or (A1-NS), it is the Pareto front of the feasible plans without hand-over and of the plans of the variant without hand-over; if (H) holds and p = 1 ≤ t, it is the Pareto front of all the feasible plans. The solver lists, by increasing makespan, the points (E_odd(T), T) at which E_odd drops, found by splitting intervals of the levels 0, …, (2t − p) max_x w_x; at each level it evaluates E_odd by the DP of Proposition 6.10 on the one-plane table for w, computed once."
+status       = "math.machine-checked"
+lean         = "ZenoFront.solveFrontNH_isParetoFront_odd, ZenoFront.solveFrontNH_isParetoFront_hub, ZenoFront.solveFrontNH_isParetoFront_anywhere_hub, ZenoFront.solveFrontNH_isParetoFront_A1NS, ZenoFront.solveFrontNH_isParetoFront_anywhere_A1NS, ZenoFront.solveFrontNH_isParetoFront_one_hub"
+lean_partial = "ZenoFront.solveFrontNH, ZenoFront.solveFrontNH_eq, ZenoFront.mem_solveFrontNH_iff"
+paper        = "Theorem 6.11, doc/theory/exact-front.md §6"
+created      = "2026-11-30"
 
 # ===========================================================================
 # 7. Complexity

@@ -315,6 +315,31 @@ section = "nonsymmetric"
 label = "Corollary 5.13"
 lean = ["ZenoFront.SchedDominated", "ZenoFront.schedDominated_of_A1NS", "ZenoFront.SchedDominated.exists_roleConfig", "ZenoFront.SchedDominated.minimal_achievable_iff_schedPoints", "ZenoFront.SchedDominated.family", "ZenoFront.schedDominated_of_aligned", "ZenoFront.Feasible.exists_roleConfig_aligned", "ZenoFront.minimal_achievable_iff_schedPoints_aligned", "ZenoFront.isParetoFront_achievable_iff_schedPoints_aligned", "ZenoFront.minimal_achievable_iff_configPoints_aligned", "ZenoFront.minimal_achievable_congr_aligned", "ZenoFront.schedulableDomination_family_aligned"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Definition 5.14"
+lean = ["ZenoFront.NoHandover", "ZenoFront.Network.wcross", "ZenoFront.oddPoints", "ZenoFront.achievableNH", "ZenoFront.achievableAnywhereNH", "ZenoFront.noHandover_of_one", "ZenoFront.achievableNH_one", "ZenoFront.Network.wcross_of_sym"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Lemma 5.15"
+lean = ["ZenoFront.exists_cross_landing", "ZenoFront.exists_cross_landing_aux", "ZenoFront.exists_returns", "ZenoFront.exists_returns_aux", "ZenoFront.legLand", "ZenoFront.mLand", "ZenoFront.mDur", "ZenoFront.routeLandings_eq_mLand", "ZenoFront.durSum_eq_mDur"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.16"
+lean = ["ZenoFront.FeasibleAnywhere.exists_oddPartition_hub", "ZenoFront.Feasible.exists_oddPartition_hub", "ZenoFront.FeasibleAnywhere.exists_oddPartition_A1NS", "ZenoFront.Feasible.exists_oddPartition_A1NS", "ZenoFront.FeasibleAnywhere.exists_oddPartition_of_hubLegs", "ZenoFront.HubLegs", "ZenoFront.exists_plane_group", "ZenoFront.carried", "ZenoFront.sum_card_carried", "ZenoFront.coe_paxLegs_of_noHandover", "ZenoFront.eq_filter_none_add_sum_carried", "ZenoFront.countP_src_add_final", "ZenoFront.exists_odd_fill", "ZenoFront.NoHandover.split", "ZenoFront.hubLegs_split", "ZenoFront.FeasibleAnywhere.split"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.17"
+lean = ["ZenoFront.exists_noHandover_plan", "ZenoFront.oddSched", "ZenoFront.oddSched_valid", "ZenoFront.oddSched_size", "ZenoFront.oddSched_landings", "ZenoFront.oddSched_tmpl", "ZenoFront.noHandover_tmplPlan_oddSched", "ZenoFront.oddPoints_subset_achievableNH", "ZenoFront.achievableNH_subset_anywhere", "ZenoFront.minimal_achievableNH_iff_oddPoints_hub", "ZenoFront.minimal_achievableAnywhereNH_iff_oddPoints_hub", "ZenoFront.minimal_achievableNH_iff_oddPoints_A1NS", "ZenoFront.minimal_achievableAnywhereNH_iff_oddPoints_A1NS"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.18"
+lean = ["ZenoFront.minimal_achievable_iff_oddPoints_one_hub", "ZenoFront.achievableNH_one", "ZenoFront.noHandover_of_one"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"
@@ -369,6 +394,16 @@ lean = ["ZenoFront.groupOption", "ZenoFront.groupOption_le_cost", "ZenoFront.sig
 section = "algorithm"
 label = "Theorem 6.9"
 lean = ["ZenoFront.solveFront", "ZenoFront.solveFront_eq", "ZenoFront.mem_solveFront_iff", "ZenoFront.solveFront_isParetoFront_hub", "ZenoFront.useTreeDP", "ZenoFront.scanFront", "ZenoFront.mem_scanFront", "ZenoFront.scanFront_pairwise", "ZenoFront.splitFront_eq", "ZenoFront.breakpoints_eq_scanFront", "ZenoFront.solveFront_isParetoFront", "ZenoFront.solveFront_isParetoFront_ATri"]
+
+[[node]]
+section = "algorithm"
+label = "Proposition 6.10"
+lean = ["ZenoFront.oddCost", "ZenoFront.oddCost_congr", "ZenoFront.oddCost_le", "ZenoFront.oddCost_attained", "ZenoFront.oddCost_eq_minCostOdd", "ZenoFront.minCostOdd", "ZenoFront.minCostOdd_le", "ZenoFront.minCostOdd_attained", "ZenoFront.minCostOdd_antitone", "ZenoFront.minCostOdd_le_coe_iff", "ZenoFront.oddNextRow", "ZenoFront.oddRow", "ZenoFront.oddRow_getD", "ZenoFront.oddBoundAt", "ZenoFront.oddBoundAt_eq_minCostOdd", "ZenoFront.breakpoint_le_odd", "ZenoFront.minimal_oddPoints_iff", "ZenoFront.minimal_achievableNH_iff_minCostOdd_hub", "ZenoFront.minimal_achievableNH_iff_minCostOdd_A1NS"]
+
+[[node]]
+section = "algorithm"
+label = "Theorem 6.11"
+lean = ["ZenoFront.solveFrontNH", "ZenoFront.solveFrontNH_eq", "ZenoFront.mem_solveFrontNH_iff", "ZenoFront.solveFrontNH_isParetoFront_odd", "ZenoFront.solveFrontNH_isParetoFront_hub", "ZenoFront.solveFrontNH_isParetoFront_anywhere_hub", "ZenoFront.solveFrontNH_isParetoFront_A1NS", "ZenoFront.solveFrontNH_isParetoFront_anywhere_A1NS", "ZenoFront.solveFrontNH_isParetoFront_one_hub", "ZenoFront.breakpoints_eq_scanFront", "ZenoFront.mem_scanFront", "ZenoFront.scanFront_pairwise"]
 
 [[section]]
 id = "complexity"
@@ -538,4 +573,15 @@ hub triangles (T), in particular the triangle inequality (AΔ).'''
 with = [
   { label = "Theorem 5.12", name = "schedulable domination for aligned instances" },
   { label = "Theorem 8.7", name = "the v2 checker under (A1-NS)" },
+]
+
+[[main]]
+label = "Theorem 5.17"
+name = "The front without hand-over"
+text = '''Under (H) alone, or under (A1-NS), for any durations, the front of the plans in which no
+passenger changes plane is the front of the partitions into groups of odd sizes;
+`solveFrontNH` computes it (Theorem 6.11) and `lake exe zeno-front --no-handover` runs it.'''
+with = [
+  { label = "Theorem 5.16", name = "the converse without hand-over" },
+  { label = "Theorem 6.11", name = "the verified solver without hand-over" },
 ]
