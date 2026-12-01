@@ -77,7 +77,7 @@ city $x$; (A1-NS) of the note.
 | (SF) for two planes | (SH), (A1-NS), $p = 2$ | false: Example 6.4, by hand (central flights; (AΔ) violated; $F = R_{te}$ holds there by Corollary 5.4) |
 | (SF-z) | (AΔ), $p = 3$ | false: Example 6.6, by CP-SAT only |
 | (C) with (T) only, without (Φ) | (T), (A1-NS) | false: Example 6.3 ($p = 3$), proved by enumeration |
-| (C) for $p = 2$ on every instance | — | open (Conjecture 7.3), no counterexample in 7,654 levels |
+| (C) for $p = 2$ on every instance | — | open (Conjecture 7.3); no counterexample on 120 instances with arbitrary tables (3,776 levels) |
 | one central flight per segment suffices under (AΔ) | (AΔ) | false: Example 6.7, by CP-SAT only |
 
 ## 1. Two facts about timetables
@@ -91,12 +91,15 @@ observations are used throughout.
   of the flights of a walk from $C_I$ to $C_G$ that uses every flight once (Euler); conversely every walk
   from $C_I$ to $C_G$ gives one.
 * *Diagonal flights do not matter.* A leg $i \to i$ can be deleted from a feasible plan (its plane, and the
-  passenger it carries if any, wait in $i$ instead), and a flight $i \to i$ from a connected flow
-  configuration (balances and connectedness are kept, and $z(i \to i)$ can be set to 0); both lower the
-  cost by $c_i$. So $F$ and $R_{te}$ are the same with or without the diagonal of the central table, and a
-  hypothesis on the diagonal, such as (A1-NS) for $i = j$, is never needed below. This is also why the
-  solvers of `flowplan.py`, whose tables have no diagonal, compute $F$ and $R_{te}$ of the instances of
-  Definition 1.1.
+  passenger it carries if any, wait in $i$ instead; such a leg is never a first or a last leg), and a flight
+  $i \to i$ from a connected flow configuration (balances are kept, connectedness too since a city of the
+  support has another flight, and $z(i \to i)$ can be set to 0); both lower the cost by $c_i$. So $F$ and
+  $R_{te}$ do not depend on the diagonal of the central table. In particular a result of the note that
+  assumes (A1-NS), which includes $i = j$, applies to an instance whose off-diagonal table satisfies
+  (A1-NS): change the diagonal to one that satisfies it, apply the result, and change it back. Likewise
+  the solvers of `flowplan.py` and the script's model of $R_{te}$, which read symmetric tables with
+  positive off-diagonal durations and no diagonal, compute $F$ and $R_{te}$ of such instances with any
+  diagonal.
 
 ## 2. Shortest routes
 
@@ -179,13 +182,15 @@ class).
 
 ## 4. Central legs under (A1-NS)
 
-**Lemma 4.1 (hub detours).** Assume (A1-NS). In a connected flow configuration within $M$, replace in
-every $Y_k$ each central flight $i \to j$ ($i = j$ allowed) by the two flights $i \to h \to j$, with $h =
-C_I$ if $d_i + d_j \le \bar d_i + \bar d_j$ and $h = C_G$ otherwise. With a suitable passenger flow, the
-result is a connected flow configuration within $M$, of the same cost, that uses hub flights only.
+**Lemma 4.1 (hub detours).** Assume (A1-NS) for $i \ne j$. In a connected flow configuration within $M$,
+delete the diagonal flights (§1), then replace in every $Y_k$ each central flight $i \to j$, $i \ne j$, by
+the two flights $i \to h \to j$, with $h = C_I$ if $d_i + d_j \le \bar d_i + \bar d_j$ and $h = C_G$
+otherwise. With a suitable passenger flow, the result is a connected flow configuration within $M$, of no
+larger cost, that uses hub flights only.
 
-*Proof.* The detour lasts $\min(d_i + d_j, \bar d_i + \bar d_j) \le d_c(i, j)$ by (A1-NS), so no duration
-increases. It lands in $h$, free, and in $j$, as the flight did: the cost is unchanged. Balances are
+*Proof.* The deletion is §1. The detour lasts $\min(d_i + d_j, \bar d_i + \bar d_j) \le d_c(i, j)$ by
+(A1-NS), so no duration increases. It lands in $h$, free, and in $j$, as the flight did: the cost is
+unchanged. Balances are
 unchanged, and $i$ and $j$ stay connected through $h$, which lies in the support (it is used). Passengers:
 decompose $z$ into $t$ paths from $C_I$ to $C_G$ (dropping closed walks). Every central flight of a path is
 replaced through $C_I$ (an *$I$-flight*) or through $C_G$ (a *$G$-flight*). If the path $C_I \to v_1 \to
@@ -276,11 +281,11 @@ flights whose links can be chosen that way (a plane $k$'s cross links all go to 
 $\sigma$ injective) has a timetable carrying the crossings and those links: the cross block from $k$ to
 $\sigma(k)$ starts $k$'s drop part and ends $\sigma(k)$'s pick part, and Lemma 5.1 applies to it.
 
-**Corollary 5.4.** Assume (A1-NS) and $1 \le p \le 2$, $p \le t$. Then $F(M) = R_{te}(M)$ for every
-$M$. For $p = 1$ (A1-NS) is not needed (Theorem 3.1).
+**Corollary 5.4.** Assume (A1-NS) (for $i \ne j$ suffices, §1) and $1 \le p \le 2$, $p \le t$. Then $F(M) =
+R_{te}(M)$ for every $M$. For $p = 1$ (A1-NS) is not needed (Theorem 3.1).
 
 *Proof.* $R_{te} \le F$ by Lemma 0.2. A configuration of cost $R_{te}(M)$ becomes, by Lemma 4.1, one of
-hub flights only and the same cost, which has a timetable by Theorem 5.2. $\square$
+hub flights only and no larger cost, which has a timetable by Theorem 5.2. $\square$
 
 **Corollary 5.5 (no harmful waiting with two planes).** On every instance, every role configuration on
 $p \le 2$ planes is scheduled by a valid scheduled configuration $S$ with $M_{\rm tmpl}(S) = \max_k
@@ -319,8 +324,11 @@ Every triangle holds, so every flight between two different locations is a short
 $|\varepsilon_1| = 1$, $\varepsilon_2 = 0$). Then
 $$R_{te}(14) = 5 < 6 = F(14).$$
 
-*Proof.* *$R_{te}(14) = 5$.* It is at least 5 by Proposition 7.2: the least cost of a role configuration
-with 17 landings and loads at most 14 is 5 (`flow_checks.py examples`). It is at most 5 by this
+*Proof.* *$R_{te}(14) = 5$.* It is at least 5 by Proposition 7.2: in a role configuration with 17
+landings, every landing in city 1 adds 5 to the sum of the loads (a linked drop-off and pick-up weigh $4 +
+6$, a crossing 5) and every landing in city 2 adds 2, so with $L_2$ landings in city 2 the loads sum to $85
+- 3L_2$; loads at most 14 on five planes give $85 - 3L_2 \le 70$, so the cost $L_2$ is at least 5 (the
+script's enumeration agrees). It is at most 5 by this
 configuration within 14. Planes 1 and 2 fly three drop-offs at city 1 and a crossing
 at city 2 ($12 + 2 = 14$, cost 1 each); planes 3, 4, 5 fly a crossing at city 2 and two pick-ups at city 1
 ($2 + 12 = 14$, cost 1 each). Passengers: five crossings, and six via city 1 ($C_I \to 1$ on the drop-offs,
@@ -345,12 +353,11 @@ and HiGHS (`flowplan.min_cost`) give $F(13, 14, 15) = 7, 6, 4$, the script's CP-
 $7, 5, 4$, and they give the same values with $d_c(1, 2) = d_c(2, 1) = 2$, where (A1-NS) fails and (AΔ), (T)
 and alignment hold. $\square$
 
-So harmful waiting — a pick-up that must wait for the passenger it collects — occurs under (AΔ),
-(A1-NS) and alignment. The note's Proposition 5.7 shows it on an instance that violates (Φ); revision 2
-had conjectured (Conjecture 6.5) that (Φ), its (AΔ-path), excludes it, and that conjecture was dropped,
-not refuted (the instance of its refutation satisfied only the inequality $\bar d_x \le d_x + \Phi$). Example 6.1
-refutes it under its own hypothesis. It also refutes (SF) under (AΔ): the configuration above has no
-timetable.
+So harmful waiting — a pick-up that must wait for the passenger it collects — occurs under (AΔ), (A1-NS) and
+alignment. The note's Proposition 5.7 shows it on an instance that violates (Φ); revision 2 had conjectured
+(Conjecture 6.5) that (Φ), its (AΔ-path), excludes it, and that conjecture was dropped, not refuted (the
+instance of its refutation satisfied only the inequality $\bar d_x \le d_x + \Phi$). Example 6.1 refutes it
+under its own hypothesis. It also refutes (SF) under (AΔ): the configuration above has no timetable.
 
 **Example 6.2 (a crossed instance with six cities).** The coordinator's batch of 30 November (seed 12)
 found $d = (1, 3, 4, 7, 10, 10)$, $\bar d = (5, 7, 4, 9, 6, 7)$, $c = (9, 9, 4, 4, 9, 1)$, $t = 11$, $p
@@ -364,18 +371,22 @@ city 3, two planes cross at city 3 and pick up three times in city 6. Re-solved 
 in one city and crossing, and $m_P$ planes crossing and picking up $b$ times there ($m_D a = m_P b$), with two
 cities, an (AΔ) central flight and durations up to 12, harmful waiting needs $p = 5$ (the least $t$ is 11;
 Example 6.1 is the case $m_D = 2$, $a = 3$, $m_P = 3$, $b = 2$ with the least durations). An exhaustive search
-of all role configurations over two cities under (Φ) found none with harmful waiting for $p = 3$ (up to three
+of the role configurations over two cities under (Φ), each plane with one crossing at the city of least $d +
+\bar d$ (extra or heavier crossings raise the loads and not the link terms, so this loses nothing), found
+none with harmful waiting for $p = 3$ (up to three
 drop-offs and three pick-ups per plane, durations up to 6: 6,196,068 configurations) and $p = 4$ (up to two,
 durations up to 5: 1,892,440). With at most two planes there is none (Corollary 5.5).
 
 **Example 6.3 (three planes, (T) without (Φ)).** $n = 2$, $d = (19, 3)$, $\bar d = (11, 3)$, $c = (1, 5)$,
 $t = 5$, $p = 3$, $d_c(1, 2) = d_c(2, 1) = 16$, $d_c(1, 1) = 22$, $d_c(2, 2) = 6$. (T) and (A1-NS) hold, (Φ)
-fails ($19 - 11 = 8 > 6$). $R_{te}(50) \le 19$: plane 1 crosses at 2 and picks up twice at 1 (load 50,
-cost 7), planes 2 and 3 drop off at 1 and cross at 2 (load 44, cost 6 each). The least template value of
-this role configuration is 52. $F(50) = 23$ by Theorem 5.3 of the note and the same enumeration (CP-SAT:
+fails ($19 - 11 = 8 > 6$). $R_{te}(50) = 19$, by Proposition 7.2 and the enumeration of role
+configurations, attained by: plane 1 crosses at 2 and picks up twice at 1 (load 50, cost 7), planes 2 and 3
+drop off at 1 and cross at 2 (load 44, cost 6 each). The least template value of this role configuration is
+52. $F(50) = 23$ by Theorem 5.3 of the note and the same enumeration (CP-SAT:
 $R_{te}(50) = 19$, $F(50) = 23$). So with (T) alone the conjecture fails already with three planes;
 Proposition 5.7 of the note is a four-plane instance of the same kind: with $d_c(1, 2) = d_c(2, 1) = 16$,
-which satisfies (T), CP-SAT gives $R_{te}(50) = 30 < 34 = F(50)$.
+which satisfies (T), CP-SAT gives $R_{te}(50) = 30 < 34 = F(50)$ and HiGHS the same $F$ (`flow_checks.py
+solvers`, `highs`).
 
 **Example 6.4 ((SF) fails for two planes under (SH) and (A1-NS)).** $n = 3$, $d = (1, 3, 4)$, $\bar d = (1, 3,
 2)$, symmetric central flights $d_c(1, 2) = 5$, $d_c(1, 3) = 3$, $d_c(2, 3) = 5$, diagonal $(2, 6, 4)$. Every
@@ -388,9 +399,9 @@ out; $Y_2$: $C_I\,1\,C_G\,2\,3\,C_G$). Plane 2 cannot wait, so its only flight $
 can wait one unit, so its only flight $1 \to 2$ lands in city 2 at 6 or 7. The only passenger flight into city
 3 is $2 \to 3$ and the only one into city 2 is $1 \to 2$, so no passenger reaches $C_G$ through city 3, and at
 most two through city 1. The script checks every trail and every wait. By Corollary 5.4, $F = R_{te}$ on this
-instance for every cost and every level: a configuration without timetable can coexist with $F = R_{te}$,
-because Lemma 4.1 replaces it by one of no larger cost that has one. Under (AΔ) no two-plane configuration
-without timetable has been found (§9).
+instance for every cost vector, every $t \ge 2$ and every level: a configuration without timetable can coexist
+with $F = R_{te}$, because Lemma 4.1 replaces it by one of no larger cost that has one. Under (AΔ) no
+two-plane configuration without timetable has been found (§9).
 
 **Example 6.5 (no fixed order works).** Under (Φ), with three planes and hub flights only, ordering every
 plane's drop-offs and pick-ups by one key does not reach $\max_k \lambda_k$ in general, although some order
@@ -443,8 +454,8 @@ plane's own walk ($\lambda_k$) or a drop-off prefix, a link, and a pick-up suffi
 heaviest path. Theorem 3.1, Theorem 5.2 and Remark 5.3 are the cases where the journey arcs can be made
 harmless.
 
-**Proposition 7.2 ($R_{te}$ under (A1-NS)).** Assume (A1-NS) and $p \le t$. Then $R_{te}(M)$ is the least
-cost of a role configuration with $2t - p$ landings and every $\lambda_k \le M$.
+**Proposition 7.2 ($R_{te}$ under (A1-NS)).** Assume (A1-NS) (for $i \ne j$ suffices, §1) and $p \le t$. Then
+$R_{te}(M)$ is the least cost of a role configuration with $2t - p$ landings and every $\lambda_k \le M$.
 
 *Proof.* A role configuration gives a connected flow configuration: each plane flies its visits as a route
 (drop-offs, crossings, pick-ups), of duration $\lambda_k$; the passengers are the crossings $A$ and the
@@ -465,8 +476,9 @@ Proved for $p = 1$ (Theorem 3.1) and under (A1-NS) (Corollary 5.4). The open cas
 shorter than the hub detours, with two planes. A proof cannot only schedule the given configuration: in
 Example 6.4, where Corollary 5.4 gives $F = R_{te}$, a configuration under (SH) has no timetable, and the
 proof of Corollary 5.4 changes it (Lemma 4.1). Under (AΔ) no failure of (SF) with two planes has been found
-(§9). Evidence: 240 random instances with two planes, $n \le 3$, durations up to 10, with (A1-NS) tables (120)
-and with arbitrary tables (120, many violating (T) and (SH)): $F = R_{te}$ at all 7,654 levels; and no
+(§9). Evidence (scratch scripts, not in the repository): 120 random instances with two planes, $n \le 3$,
+durations up to 10 and arbitrary symmetric tables (many violating (T) and (SH)): $F = R_{te}$ at all 3,776
+levels (and at the 3,878 levels of 120 controls with (A1-NS) tables, which Corollary 5.4 covers); no
 two-plane instance of the timing study or of the coordinator's batches has a gap.
 
 **The gap.** What is not known:
@@ -501,12 +513,15 @@ or ends no later than it (the computation in the proof of Lemma 5.1, with $\delt
   re-routing uses nothing.
 * **Theorem 5.2 and Corollary 5.5** use nothing on the durations: Lemma 5.1 is an identity and a case
   analysis. They use $p \le 2$ (or one partner per plane, Remark 5.3) and hub flights only.
-* **Corollary 5.4** uses (A1-NS) through Lemma 4.1.
-* **Proposition 5.6** uses (Φ) and one crossing per plane (|Cr_k| odd).
+* **Corollary 5.4 and Proposition 7.2** use (A1-NS), off the diagonal, through Lemma 4.1.
+* **The second half of Corollary 5.5** uses (A1-NS), or (T) on an aligned instance, and $p \le t$, through
+  the note's Corollaries 5.6 and 5.13; its first half uses nothing.
+* **Proposition 5.6** uses (Φ) and at least one crossing per plane ($|\mathrm{Cr}_k|$ odd).
 * **(AΔ)** is not used by any proved result. It implies (SH) (Lemma 2.1). Every failure of (SF) found
   with fewer than five planes violates (AΔ) (Examples 6.3, 6.4; Example 6.6 is about (SF-z)); Example
   6.1, with five planes, satisfies it.
-* **$p \le t$** is used to call the note's corollaries, in the shrinking step of Proposition 7.2 ($t' - t
+* **$p \le t$** is used to call the note's Theorem 5.3, Lemma 5.5 and corollaries (Examples 6.1 and 6.3
+  included), in the shrinking step of Proposition 7.2 ($t' - t
   \le \#\text{links} + \#A - p$), and, as $t \ge 1$, in Theorem 3.1.
 
 ## 9. Numerical checks
@@ -522,17 +537,17 @@ Proposition 7.1 and Corollaries 4.2 and 5.4 are not checked separately. Commands
 | `python3 flow_checks.py paths 20000 1` | 20,000 (AΔ) tables and 60,000 others (`near`, `any`, `a1ns`, 20,000 each) | Lemma 2.1 on every (AΔ) table; each of the 43,801 others that violate (AΔ) has a flight that is not a shortest route; Lemma 2.2 on all 60,000 (27,896 with (SH), 32,104 without, 2,591 with (T) but not (Φ)) |
 | `python3 flow_checks.py one 20000 1` | 20,000 one-plane configurations (100,789 central legs, 44,556 passengers) | every trail of Theorem 3.1 flies its multiset and is simulated (cost, makespan, each passenger on its path; 1,399 also by `flowplan.simulate`); ablation: an arbitrary Euler trail flown without waiting carries fewer than the static maximum on 2,562 |
 | `python3 flow_checks.py removal 20000 1` | 24,089 configurations under (A1-NS), 15,911 without | Lemma 4.1 on all (91,043 central legs replaced): cost kept, support connected, no plane longer under (A1-NS), the re-routing of the proof within the new capacities (134,921 passengers); Proposition 7.2 on all 40,000 (the role configuration of the proof: valid, $2t - p$ landings, no cost or load larger; and back to a connected flow configuration carrying $t$); ablation: without (A1-NS) a plane gets longer on 8,144 |
-| `python3 flow_checks.py two 20000 1` | 20,000 configurations of hub flights on at most two planes (4,492 violating (Φ); 64,662 passengers, 3,986 cross blocks), 20,000 role configurations on at most two planes, 20,000 configurations of three or four planes with one partner each (55,624 cross links), 15,508 role configurations with one pick-up (or one drop-off) per plane under (Φ) | every timetable of Theorem 5.2 and Remark 5.3 simulated (own simulator and `flowplan.simulate`), Lemma 5.1 on every cross block, $M_{\rm tmpl} = \max_k\lambda_k$ for Corollary 5.5 (templates simulated) and for Proposition 5.6 (random orders and matchings); ablations: an unsorted or a nested cross block makes a link late on 17 and 24, a reversed cross block or reversed drop lists raise $M_{\rm tmpl}$ above the largest load on 873 and 874, and without (Φ) a targeted configuration breaks Proposition 5.6 on 431 of 4,492 |
+| `python3 flow_checks.py two 20000 1` | 20,000 configurations of hub flights on at most two planes (4,479 violating (Φ); 64,190 passengers, 3,948 cross blocks), 20,000 role configurations on at most two planes, 20,000 configurations of three or four planes with one partner each (55,319 cross links), 15,521 role configurations with at most one pick-up (or at most one drop-off) per plane under (Φ) | every timetable of Theorem 5.2 and Remark 5.3 simulated (own simulator and `flowplan.simulate`), Lemma 5.1 on every cross block, $M_{\rm tmpl} = \max_k\lambda_k$ for Corollary 5.5 (templates simulated) and for Proposition 5.6 (random orders and matchings); ablations: an unsorted or a nested cross block makes a link late on 19 and 25, a reversed cross block or reversed drop lists raise $M_{\rm tmpl}$ above the largest load on 899 and 896, and without (Φ) a targeted configuration breaks Proposition 5.6 on 444 of 4,479 |
 | `python3 flow_checks.py examples` | Examples 6.1, 6.3, 6.4, 6.5 | as stated: $F(14) = 6$ and $F(50) = 23$ by enumeration of scheduled configurations, $R_{te}(14) = 5$ and $R_{te}(50) = 19$ by enumeration of role configurations (Proposition 7.2), best templates 15 and 52; Example 6.4 over every trail and every wait; the three fixed orders |
-| `python3 flow_checks.py waiting 3 3 6` and `waiting 4 2 5` | the family of Example 6.2, then every role configuration over two cities under (Φ) | the family: 1,144 harmful configurations with $p \le 5$ and durations up to 12, the least with $p = 5$, $t = 11$ (Example 6.1); exhaustive: 6,196,068 configurations with $p = 3$ (up to three drop-offs and three pick-ups per plane, durations up to 6) and 1,892,440 with $p = 4$ (up to two, durations up to 5), none with harmful waiting |
+| `python3 flow_checks.py waiting 3 3 6` and `waiting 4 2 5` | the family of Example 6.2, a control, then every role configuration over two cities under (Φ) | the family: 1,144 harmful configurations with $p \le 5$ and durations up to 12, the least with $p = 5$, $t = 11$ (Example 6.1); the control (Example 6.3's durations, (Φ) not required) finds harmful waiting with $p = 3$; exhaustive: 6,196,068 configurations with $p = 3$ (up to three drop-offs and three pick-ups per plane, durations up to 6) and 1,892,440 with $p = 4$ (up to two, durations up to 5), none with harmful waiting |
 | `python3 flow_checks.py sf 30 2 2 4 atri` (needs `ortools`) | every pair of trails on 30 tiny (AΔ) instances (durations ≤ 4, trails ≤ 12) | 145,371 configurations with more passengers than planes, every one with a timetable |
 | `python3 flow_checks.py sf 8 2 3 3 atri` | every triple of trails on 8 tiny (AΔ) instances (durations ≤ 3, trails ≤ 8) | 16,980 configurations, every one with a timetable |
 | `python3 flow_checks.py sf 20 1 2 4 sh` | every pair of trails on 20 tiny (SH) instances | 15,491 of 15,492 with a timetable; the exception is Example 6.4 |
 | `python3 flow_checks.py sf 6 1 3 3 sh` | every triple of trails on 6 tiny (SH) instances | 37,453 of 37,453 with a timetable |
 | `python3 flow_checks.py sf 6 1 2 4 t` | every pair of trails on 6 tiny instances with (T) but not (SH) | 48,218 of 48,238 with a timetable: the control fails |
 | `python3 flow_checks.py fixedz` | Example 6.6 | no timetable along $z$; a timetable with free passengers |
-| `python3 flow_checks.py solvers` | Examples 6.1 (with $d_c = 3$ and with $d_c = 2$), 6.2, 6.3, 6.7 | CP-SAT, one worker: $R_{te} = 7, 5, 4$ and $F = 7, 6, 4$ at 13, 14, 15 (6.1, both tables); $R_{te} = 35, 32, 29$ and $F = 35, 35, 29$ at 49, 50, 51 (6.2); $R_{te} = 19$, $F = 23$ at 50 (6.3); $R_{te} = F$ = none, 10, 10 at 36, 37, 38 and both segment classes infeasible at all three (6.7); (AΔ) checked where claimed; every plan simulated |
-| `python3 flow_checks.py highs` (needs `highspy`, its own process) | Examples 6.1 (both tables), 6.2, 6.3 | HiGHS: the same values of $F$, plans simulated |
+| `python3 flow_checks.py solvers` | Examples 6.1 (with $d_c = 3$ and with $d_c = 2$), 6.2, 6.3, 6.7, and the note's Proposition 5.7 with $d_c = 16$ | CP-SAT, one worker: $R_{te} = 7, 5, 4$ and $F = 7, 6, 4$ at 13, 14, 15 (6.1, both tables); $R_{te} = 35, 32, 29$ and $F = 35, 35, 29$ at 49, 50, 51 (6.2); $R_{te} = 19$, $F = 23$ at 50 (6.3); $R_{te} = F$ = none, 10, 10 at 36, 37, 38 and both segment classes infeasible at all three (6.7); $R_{te} = 30$, $F = 34$ at 50 (Proposition 5.7, (T) without (Φ)); hypotheses checked; every plan simulated |
+| `python3 flow_checks.py highs` (needs `highspy`, its own process) | Examples 6.1 (both tables), 6.2, 6.3, Proposition 5.7 | HiGHS: the same values of $F$, plans simulated |
 
 The evidence for and against the conjecture itself comes from the exact flow models (CP-SAT and HiGHS)
 of the timing study (`models.py`, scratch, not in the repository) and from the coordinator's batches; they
@@ -547,38 +562,43 @@ are summarised here.
   aligned generators and a wide one; 900 instances, n ≤ 4, t ≤ 8): 5,393 configurations, all with a
   timetable, 2 not along $z$ (Example 6.6). Exhaustive on tiny instances (`sf` rows above, and runs of the
   scratch study that verify a timetable by a time-expanded maximum flow: 107,338 pairs and 49,699 triples
-  of trails on other (SH) instances, all with a timetable). Under (AΔ) the only failure found has five
-  planes (Example 6.1); under (SH) one has two planes (Example 6.4).
-* *Two planes* (Conjecture 7.3): 240 instances, 7,654 levels, no gap (the 120 with (A1-NS) tables are
-  covered by Corollary 5.4 and serve as a control of the solvers).
+  of trails on other (SH) instances, all with a timetable). The failures found under (AΔ) have five planes
+  (Examples 6.1, 6.2); under (SH) one has two planes (Example 6.4).
+* *Two planes* (Conjecture 7.3): 120 instances with arbitrary tables, 3,776 levels, no gap; 120 controls
+  with (A1-NS) tables (3,878 levels), covered by Corollary 5.4, agree.
 * *One central flight per segment.* On the 2,846 crossed (AΔ) instances of the timing study (9,058 front
   points), a layered flow model restricted to visits and segments $C_I \to x \to y \to C_G$, $C_G \to x
   \to y \to C_I$ misses a front point on 25 instances (Example 6.7 is one; most misses are at the fastest
   level, some are not, e.g. cost 26 at 33 where the class needs 32), while 766 front points need a central
-  flight at all.
+  flight at all; on the 399 resolved instances of the coordinator's batch 1 (2,097 front points, 2 solves
+  out of time), it misses a front point on 11 and 96 points need a central flight. (Scratch script
+  `relay_test.py`, not in the repository; the model is `class_flow` of `flow_checks.py`.)
 
 ## 10. Lean plan
 
 Nothing here is formalised. The parts that fit the existing development:
 
 * **Corollary 5.5 and Proposition 5.6** are statements about `RoleConfig`, `Sched`, `Sched.Valid` and
-  `Sched.tmpl` (Roles.lean, SearchGap.lean): for $p \le 2$, `∃ S, S.Schedules cfg ∧ S.Valid ∧ S.tmpl
-  N.d N.dbar = cfg.maxLoad`. Lemma 5.1 is a finite sum inequality over a list sorted by `d - dbar` (in
-  `ℤ`, or additively in `ℕ` as the aligned paper recommends). With `RoleConfig.leastTmpl` (NSFront.lean)
-  this gives `RoleConfig.leastTmpl_eq_maxLoad_of_le_two`, and the front statements follow from
+  `Sched.tmpl` (Roles.lean, SearchGap.lean): for $p \le 2$, `∃ S, S.Schedules cfg ∧ S.Valid ∧ S.tmpl N.d
+  N.dbar = cfg.maxLoad`. Lemma 5.1 is a finite sum inequality over a list sorted by `d - dbar` (in `ℤ`, or
+  additively in `ℕ` as the aligned paper recommends). With `RoleConfig.leastTmpl` (NSFront.lean) this gives
+  `RoleConfig.leastTmpl_eq_maxLoad_of_le_two`, and the front statements follow from
   `minimal_achievable_iff_configPoints` and its aligned form.
-* **Definition 0.1, Lemma 0.2, Theorem 3.1, Lemma 4.1, Theorem 5.2.** A flow configuration would be per
-  plane a function `Loc → Loc → ℕ` with balance, connectedness of the support and a duration bound, and a
-  passenger flow with conservation and capacity. Lemma 0.2 reuses `Feasible.exists_chains` and `ToGoal`
+* **Definition 0.1, Lemma 0.2, Theorem 3.1, Lemma 4.1, Theorem 5.2.** A flow configuration would be per plane
+  a function `Loc → Loc → ℕ` with balance, connectedness of the support and a duration bound, and a passenger
+  flow with conservation and capacity. Lemma 0.2 reuses `Feasible.exists_chains` and `ToGoal`
   (ConverseTri.lean). Theorem 3.1 needs flow decomposition into paths and an Euler splicing argument on
   multigraphs, which Mathlib does not provide for directed multigraphs; this is the costly part. Lemma 4.1
-  needs only the path decomposition. Theorem 5.2 can avoid trails altogether: its plan is a template
-  (drop part, crossings, pick part), so `Sched.exists_plan` (Template.lean) builds it once the
-  configuration is read as a role configuration with unlinked visits added to the crossings' part.
-* **Example 6.1** fits the certificate machinery: $F(14) \ge 6$ is a `search` bound of format v2 at level
-  14 for cost below 6 (Proposition 8.6 of the note, decided by `decide +kernel` as Proposition 5.7 is), and
+  needs only the path decomposition. Theorem 5.2 can avoid trails altogether: its plan is a template (drop
+  part, crossings, pick part), so `Sched.exists_plan` (Template.lean) builds it once the configuration is read
+  as a role configuration with unlinked visits added to the crossings' part.
+* **Example 6.1** fits the certificate machinery: $F(14) \ge 6$ is a `search` bound of format v2 at level 14
+  for cost below 6 (Proposition 8.6 of the note, decided by `decide +kernel` as Proposition 5.7 is), and
   $R_{te}(14) \le 5$ is the explicit configuration; the refutation of `paper-no-harmful-waiting` under (Φ)
   would cite both.
+* **Diagonal flights** (§1, third fact): `Network.A1NS` includes $i = j$, so the off-diagonal form of
+  Corollary 5.4 needs the lemma that deleting legs $i \to i$ from a plan keeps it feasible and lowers its
+  cost.
 * **Proposition 7.1** is the longest-path characterisation of feasibility; Lemma 5.5's proof is its template
   case.
 
@@ -620,6 +640,20 @@ $R_{te}(50) = 30$ for Proposition 5.7 of the note with $d_c = 16$. Its findings,
 11. *Proposition 7.1's wording* (walks counted with multiplicity), the clash with the note's $e_i$
     (now $\varepsilon_x$), and the undefined relaxation $R$ of §3 (now defined; for one plane it equals
     $R_{te}$, contrary to an earlier sentence).
+
+**Second review.** A second reviewer checked the revised version (the diagonal fact, Example 6.1's
+$R_{te}(14) = 5$, Example 6.4 with (A1-NS), Propositions 5.6 and 7.2, the new checks), reproduced every
+number of §9 that needs no solver, re-ran the re-routing of Lemma 4.1 on 20,000 more cases, found again
+by its own enumeration that the cost-5 configuration of Example 6.1 is the only one of cost at most 5 and
+has template value 15, and found no error. It gave the hand proof of $R_{te}(14) \ge 5$ now in Example 6.1,
+and asked for: Lemma 4.1 to delete the diagonal first rather than assume (A1-NS) on it, and §1 to say how the
+note's results then apply; the precise conditions under which the solvers' tables represent an instance;
+$R_{te}(50) = 19$ in Example 6.3 stated as proved; "every $t \ge 2$" in Example 6.4; §8 completed
+(Proposition 7.2, the second half of Corollary 5.5, $p \le t$ in Examples 6.1 and 6.3); Example 6.2 counted
+among the failures of (SF) under (AΔ); the two-plane evidence counted without the (A1-NS) controls;
+Proposition 5.7 with $d_c = 16$ re-solved by the script; and in the script, planes without drop-offs in the
+Proposition 5.6 test, the equality of $\#A + \#\text{links}$ with the static maximum, a positive control
+for the harmful-waiting search, and no vacuous checks in the re-routing. All done.
 
 **Open points.**
 

@@ -24,9 +24,10 @@ is simulated, and ablations show that each hypothesis and each ingredient of the
            instances, one CP-SAT model per tuple; families atri ((AΔ)), sh (hub flights shortest) and t
            ((T) without (SH)); it fails in the last two (Example 6.4)
   fixedz   (needs ortools) Example 6.6: no timetable along z, one with free passengers
-  solvers  (needs ortools) Examples 6.1, 6.2, 6.3, 6.7: R_te by a CP-SAT model (timed planes, untimed
+  solvers  (needs ortools) Examples 6.1, 6.2, 6.3, 6.7 and the note's Proposition 5.7 with d_c = 16: R_te by
+           a CP-SAT model (timed planes, untimed
            passengers), F by flowplan's CP-SAT model, F restricted to segment classes (layered model)
-  highs    (needs highspy; run it in its own process) F of Examples 6.1, 6.2, 6.3 by HiGHS
+  highs    (needs highspy; run it in its own process) F of Examples 6.1, 6.2, 6.3 and Proposition 5.7 by HiGHS
 
 Locations: 0 = C_I, 1..n central, n+1 = C_G. The central table is directed and has a diagonal (the Lean
 network has flights i -> i), except in the modes that call flowplan.py, whose tables are symmetric
@@ -537,13 +538,11 @@ def reroute(inst, P):
     """Lemma 4.1: the city x of the path C_I -> x -> C_G that replaces the path P."""
     G = inst.G
     via = lambda a, b: 0 if inst.d[a - 1] + inst.d[b - 1] <= inst.db[a - 1] + inst.db[b - 1] else G
-    verts = [P[0][1]] + [b for (a, b) in P[1:]]  # v_1 .. v_m, C_G
     central = [(i, a, b) for i, (a, b) in enumerate(P) if 1 <= a <= inst.n and 1 <= b <= inst.n]
     gs = [c for c in central if via(c[1], c[2]) == G]
     if gs:
         i, a, b = gs[0]
         before = [c for c in central if c[0] < i]
-        need(not before or via(before[-1][1], before[-1][2]) == 0, "Lemma 4.1: a G-flight before the first")
         x = a
         start = before[-1][2] if before else P[0][1]
     else:
@@ -570,6 +569,7 @@ def role_of_hub_config(inst, Ys, t):
             Dr[u].append(x)
             Pk[v].append(x)
     tp = sum((len(C) + 1) // 2 for C in Cr) + sum(len(D) for D in Dr)
+    need(tp == static_maxflow(inst, Ys)[0], "Proposition 7.2: #A + #links is not the static maximum")
     need(tp >= t, "Proposition 7.2: fewer passengers than the flow")
     while tp > t:
         u = next((k for k in range(p) if Dr[k]), None)
@@ -932,7 +932,7 @@ def main_two(trials, seed):
         one = rng.choice(["pick", "drop"])
         Dq, Pq = [[] for _ in range(q)], [[] for _ in range(q)]
         for k in range(q):
-            for _ in range(rng.randint(0, 1) if one == "pick" else 1):
+            for _ in range(rng.randint(0, 1)):
                 x = rng.randint(1, inst.n)
                 (Pq if one == "pick" else Dq)[k].append(x)
         for k in range(q):
@@ -1259,10 +1259,11 @@ def waiting_family(dmax, pmax):
 
 
 def waiting_exhaustive_one(args):
-    dd, p, k = args
+    dd, p, k = args[:3]
+    require_phi = args[3] if len(args) > 3 else True
     d, db = list(dd[:2]), list(dd[2:])
     inst = AC.Inst(d, db, [0, 0], [[0, 0], [0, 0]])
-    if not phi_ok(inst) or max(abs(d[0] - d[1]), abs(db[0] - db[1])) > min(d[0] + d[1], db[0] + db[1]):
+    if require_phi and not phi_ok(inst):  # for two cities, (Φ) iff an (AΔ) central flight exists
         return 0, []
     y = 1 if d[0] + db[0] <= d[1] + db[1] else 2
     ms = [m for size in range(k + 1) for m in itertools.combinations_with_replacement((1, 2), size)]
@@ -1302,6 +1303,9 @@ def main_waiting(p, k, dmax, procs):
     fam = waiting_family(12, 5)
     need(fam and fam[0][0] == 5 and fam[0][1] == 11, "the family's least p and t")
     print(f"family: {len(fam)} harmful configurations with p <= 5 and durations <= 12; the least: {fam[0]}")
+    cnt, bad = waiting_exhaustive_one(((19, 3, 11, 3), 3, 2, False))  # control: Example 6.3, without (Φ)
+    need(bad, "control: the search misses Example 6.3")
+    print(f"control (Example 6.3's durations, (Φ) not required, p = 3): {len(bad)} harmful of {cnt}")
     from multiprocessing import Pool
     tot, bads = 0, []
     with Pool(procs) as pool:
@@ -1459,6 +1463,7 @@ EXAMPLES = {  # name: (d, db, c, D symmetric without diagonal, t, p, levels)
              [9, 7, 6, 3, 1, 0]], 11, 5, (49, 50, 51)),
     "6.3": ([19, 3], [11, 3], [1, 5], [[0, 16], [16, 0]], 5, 3, (50,)),
     "6.7": ([4, 8, 12], [12, 7, 7], [1, 1, 2], [[0, 5, 8], [5, 0, 4], [8, 4, 0]], 5, 3, (36, 37, 38)),
+    "5.7": ([3, 19], [3, 11], [5, 1], [[0, 16], [16, 0]], 7, 4, (50,)),  # the note's Proposition 5.7, (T)
 }
 
 
@@ -1569,11 +1574,13 @@ def class_flow(d, db, c, D, t, p, M, cls, limit=600.0):
 
 
 def main_solvers():
-    expect_rte = {"6.1": (7, 5, 4), "6.1b": (7, 5, 4), "6.2": (35, 32, 29), "6.3": (19,), "6.7": (None, 10, 10)}
-    expect_f = {"6.1": (7, 6, 4), "6.1b": (7, 6, 4), "6.2": (35, 35, 29), "6.3": (23,), "6.7": (None, 10, 10)}
+    expect_rte = {"5.7": (30,), "6.1": (7, 5, 4), "6.1b": (7, 5, 4), "6.2": (35, 32, 29), "6.3": (19,), "6.7": (None, 10, 10)}
+    expect_f = {"5.7": (34,), "6.1": (7, 6, 4), "6.1b": (7, 6, 4), "6.2": (35, 35, 29), "6.3": (23,), "6.7": (None, 10, 10)}
     for name, (d, db, c, D, t, p, levels) in EXAMPLES.items():
         inst = AC.Inst(d, db, c, D)
-        need(atri_ok(inst) == (name != "6.3"), f"Example {name}: (AΔ)")
+        need(atri_ok(inst) == (name not in ("6.3", "5.7")), f"Example {name}: (AΔ)")
+        if name == "5.7":
+            need(t_ok(inst) and not phi_ok(inst), "Proposition 5.7 with d_c = 16: (T) without (Φ)")
         rte = tuple(cp_rte(d, db, c, D, t, p, M) for M in levels)
         f = []
         for M in levels:
@@ -1595,7 +1602,7 @@ def main_solvers():
 
 
 def main_highs():
-    expect = {"6.1": (7, 6, 4), "6.1b": (7, 6, 4), "6.2": (35, 35, 29), "6.3": (23,)}
+    expect = {"5.7": (34,), "6.1": (7, 6, 4), "6.1b": (7, 6, 4), "6.2": (35, 35, 29), "6.3": (23,)}
     for name in expect:
         d, db, c, D, t, p, levels = EXAMPLES[name]
         f = []
