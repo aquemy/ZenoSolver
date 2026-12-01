@@ -39,10 +39,12 @@ the end of §5, give the front of the plans without hand-over, in which no passe
 any durations, under the hub triangles through $C_I$ (H) alone or under (A1-NS), it is the front of the
 partitions into groups of odd sizes, with the weight $d_x + \bar d_x$ per landing; with one plane it is
 the whole front. Proposition 6.10 and Theorem 6.11, at the end of §6, compute it with a verified
-function. Corollary 5.19, at the end of §5, comes from the working paper
-`doc/theory/flow-configurations.md` (its Corollary 5.5): with at most two planes no pick-up waits
-harmfully, on every instance, so under (A1-NS), or under (T) for an aligned instance, the front is that
-of the points (cost, largest role load) of the role configurations. No result is renumbered.
+function. Corollary 5.19 and Example 5.20, at the end of §5, come from the working paper
+`doc/theory/flow-configurations.md` (its Corollary 5.5 and Example 6.1): with at most two planes no
+pick-up waits harmfully, on every instance, so under (A1-NS), or under (T) for an aligned instance, the
+front is that of the points (cost, largest role load) of the role configurations; with five planes
+harmful waiting occurs within the triangle inequality, which refutes Conjecture 6.5 of revision 2 under
+its own hypothesis. No result is renumbered.
 
 ## 0. Status
 
@@ -79,7 +81,7 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
   the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front; one
   scheduled configuration for a family of objectives; aligned instances; the front of the plans without
-  hand-over; no harmful waiting with two planes.
+  hand-over; no harmful waiting with two planes, and harmful waiting within the triangle inequality.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2); the function $E_{\rm odd}$ and a verified solver for the
   front without hand-over.
@@ -1728,15 +1730,17 @@ Corollaries 5.6 and 5.13 give the front of one plane under (A1-NS), or under (T)
 durations. Corollary 5.18 needs neither: the instance of Example 5.10 satisfies (AΔ), hence (H)
 (Lemma 1.5), and its two cities are crossed.
 
-### No harmful waiting with two planes
+### Harmful waiting with two planes and with five
 
 Proposition 5.7 shows that a pick-up may have to wait for the passenger it collects, so that the role
-loads alone do not give the front. With at most two planes it never happens, on every instance: the
-front is read off the role loads. The result comes from the working paper
-`doc/theory/flow-configurations.md` (its Corollary 5.5), whose proof is written but not machine-checked;
-here it is proved in Lean, by the route described below. For a role configuration, $\max_k \lambda_k$
-is its largest role load (0 if $p = 0$), and $\mathcal K_\lambda$ is the set of the points
-$(c(\mathrm{cfg}), \max_k \lambda_k(\mathrm{cfg}))$ of the role configurations with $2t - p$ landings.
+loads alone do not give the front. The two results below delimit this. With at most two planes it never
+happens, on every instance: the front is read off the role loads (Corollary 5.19). With five planes it
+happens within the triangle inequality, on an aligned instance that also satisfies (A1-NS) (Example
+5.20). Both come from the working paper `doc/theory/flow-configurations.md` (its Corollary 5.5 and
+Example 6.1), whose proofs are written but not machine-checked; here they are proved in Lean, by the
+routes described below. For a role configuration, $\max_k \lambda_k$ is its largest role load (0 if
+$p = 0$), and $\mathcal K_\lambda$ is the set of the points $(c(\mathrm{cfg}), \max_k
+\lambda_k(\mathrm{cfg}))$ of the role configurations with $2t - p$ landings.
 
 **Corollary 5.19 (no harmful waiting with two planes).** Let $p \le 2$. On every instance (any
 durations, zero allowed, any central table), every role configuration is scheduled by a valid scheduled
@@ -1799,6 +1803,78 @@ both claims, as in the proof of Corollary 5.6. $\square$
 So with at most two planes the role-load bound of Corollary 5.4 is exact, and no pick-up waits
 harmfully. The proof uses $p \le 2$ twice: a plane's cross drop-offs all go to one plane, and its cross
 pick-ups all come from one plane, so that one sorted block serves both.
+
+**Example 5.20 (harmful waiting within the triangle inequality).** Take $n = 2$, $d = (2, 1)$, $\bar d =
+(3, 1)$, $c = (0, 1)$, $t = 11$ and $p = 5$, so $s = 17$. The central table $d_c(1, 2) = d_c(2, 1) = 3$,
+$d_c(1, 1) = 4$, $d_c(2, 2) = 2$ satisfies (AΔ), hence (T), and (A1-NS); the instance is aligned, and
+$\bar d_x \le d_x + d_y + \bar d_y$ and $d_x \le \bar d_x + d_y + \bar d_y$ for all cities $x$, $y$.
+For every central table satisfying (A1-NS) or (T):
+
+(a) Some role configuration with 17 landings has cost 5 and every $\lambda_k = 14$, and every role
+configuration with 17 landings and every $\lambda_k \le 14$ costs at least 5.
+
+(b) Every valid scheduled configuration with 17 landings and cost at most 5 has $M_{\rm tmpl} > 14$. In
+particular the configuration of (a) has $m(\mathrm{cfg}) > 14 = \max_k \lambda_k$.
+
+(c) Every feasible plan of makespan at most 14 costs at least 6, and some feasible plan has cost 6 and
+makespan 14.
+
+So $(5, 14)$ is a minimal point of $\mathcal K_\lambda$, but no feasible plan has cost at most 5 and
+makespan at most 14: the conclusion of Corollary 5.19 fails for $p = 5$.
+
+*Lean:* `Sched.Valid.sum_load_eq` (TriWaiting.lean); `TriWaiting.net`, `TriWaiting.net_ATri`,
+`TriWaiting.net_ATriHub2`, `TriWaiting.net_A1NS`, `TriWaiting.aligned`, `TriWaiting.net_aligned`,
+`TriWaiting.net_phi`, `TriWaiting.schedDominated`, `TriWaiting.cfg5`, `TriWaiting.cfg5_load`,
+`TriWaiting.sum_load_add_three_mul_cost`, `TriWaiting.sum_roleLoad_add_three_mul_cost`,
+`TriWaiting.cheapest_roleConfig`, `TriWaiting.loads_eq_of_cost_le`, `TriWaiting.plane_cases`,
+`TriWaiting.tmpl_gt_of_cost_le`, `TriWaiting.cfg5_maxRoleLoad`, `TriWaiting.maxRoleLoad_lt_leastTmpl`,
+`TriWaiting.cost_ge_of_makespan_le`, `TriWaiting.sched6`, `TriWaiting.sched6_valid`,
+`TriWaiting.sched6_tmpl`, `TriWaiting.mem_achievable_6_14`, `TriWaiting.leastCost_14`,
+`TriWaiting.harmful_waiting`, `TriWaiting.front_ne_loadPoints` (TriWaiting.lean).
+
+*Proof.* The kernel decides the hypotheses on the table. (a) Planes 1 and 2 drop off three times at city
+1 and cross at city 2 ($\lambda_k = 12 + 2$), planes 3, 4 and 5 cross at city 2 and pick up twice at
+city 1 ($\lambda_k = 2 + 12$); the cost is 5, one per crossing. For the lower bound, the role loads of
+a valid $S$ sum to $\sum (d_x + \bar d_x)$ over its landings: by the balance, $2\delta(\sum_k
+\mathrm{Dr}_k) + 2\bar\delta(\sum_k \mathrm{Pk}_k) = (\delta + \bar\delta)(\sum_k \mathrm{Dr}_k) +
+(\delta + \bar\delta)(\sum_k \mathrm{Pk}_k)$. Here $d_x + \bar d_x$ is 5 at city 1 and 2 at city 2, and
+the cost counts the landings at city 2, so $\sum_k \lambda_k + 3c(S) = 85$ for 17 landings. Loads at
+most 14 on five planes give $c(S) \ge 5$. A role configuration is scheduled by some $S$ with its loads
+and cost (Corollary 5.6).
+
+(b) Let $c(S) \le 5$ and, against the claim, $M_{\rm tmpl}(S) \le 14$; then every $\lambda_k \le 14$,
+so by the identity every $\lambda_k = 14$ and $c(S) = 5$. A plane with $a$ drop-offs and $b$ pick-ups
+at city 1, $x$ crossings at city 1 and $y$ landings at city 2 has $\lambda_k = 4a + 6b + 5x + 2y$ and an
+odd number of crossings. If $y = 0$, $x$ is odd and $\lambda_k$ is odd; so every plane costs at least 1,
+hence exactly 1. If its landing at city 2 is not a crossing, $x$ is odd again; so it is a crossing, $x$
+is even, $4a + 6b + 5x = 12$, and $(a, b, x) = (3, 0, 0)$ or $(0, 2, 0)$: every plane is a *dropper*
+(drop-offs at 1, 1, 1 and a crossing at 2) or a *picker* (a crossing at 2 and pick-ups at 1, 1). The
+balance at city 1 gives $3D = 2P$ with $D + P = 5$: two droppers and three pickers. The first pick-up
+of a picker has $\mathrm{Suf} = 6$, at city 1, and is linked to the $j$-th drop-off of a dropper (a
+picker has no drop-off), with $\mathrm{Pre} = 4j$: its term $4j + 11 \le 14$ forces $j = 0$. So the
+matching sends the first pick-ups of the three pickers injectively to the first drop-offs of the two
+droppers, which is impossible.
+
+(c) Theorem 5.3 under (A1-NS), or Theorem 5.12 under (T) (the instance is aligned for every table),
+turns a feasible plan of cost $C$ and makespan at most 14 into a valid $S$ with 17 landings, $c(S) \le
+C$ and $M_{\rm tmpl}(S) \le 14$; by (b), $C \ge c(S) \ge 6$. For the plan, let plane 1 cross once at
+city 1 and four times at city 2 ($\lambda_1 = 13$, cost 4), planes 2 and 3 cross at city 2 and pick up
+twice at city 1 (14, cost 1 each), planes 4 and 5 drop off twice at city 1 and cross at city 1 (13,
+cost 0), the pick-ups of plane 2 linked in order to the drop-offs of plane 4, those of plane 3 to those
+of plane 5. The link terms are 11 and 9, so $M_{\rm tmpl} = 14$, and the template is a feasible plan of
+cost 6 and makespan 14 (Lemma 5.5).
+
+For the last sentence: a point of $\mathcal K_\lambda$ below $(5, 14)$ has every $\lambda_k \le 14$, so
+cost at least 5 by (a), and then $\sum_k \lambda_k \ge 70$, so its largest load is 14. $\square$
+
+The search of Proposition 8.6, which proves Proposition 5.7(b), would enumerate 31,152,324 tuples of
+plane options here, against 10,139 for Proposition 5.7; the counting argument above replaces it. The
+inequalities on $d$ and $\bar d$ in the statement are the hypothesis (AΔ-path) of revision 2 of this
+note, under which its Conjecture 6.5 excluded harmful waiting; revision 3 dropped that conjecture, as
+the instance of Proposition 5.7 violates $d_x \le \bar d_x + d_y + \bar d_y$ ($19 > 11 + 3 + 3$).
+Example 5.20 refutes it under its own hypothesis, with (AΔ), (A1-NS) and alignment besides. The working
+paper reports, as evidence only, that an exhaustive search over two cities under (AΔ-path) found no
+harmful waiting with three or four planes, and records the case $p \in \{3, 4\}$ as open.
 
 ## 6. Algorithm
 
@@ -2545,7 +2621,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 8.9 (v2 checker, the work bound), added to revision 3 |
 | — | Proposition 3.8 (price bound), added to revision 3 |
 | — | Theorem 8.10 (v2 checker, the price bound), added to revision 3 |
-| — | Corollary 5.19 (two planes), added to revision 3 |
+| — | Corollary 5.19 (two planes) and Example 5.20 (harmful waiting under (AΔ)), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.
