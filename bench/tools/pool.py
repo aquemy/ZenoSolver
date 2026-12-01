@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw a seeded pool of MultiZenoTravel instances in five regimes and four map families, and describe
+"""Draw a seeded pool of MultiZenoTravel instances in five regimes and five map families, and describe
 every instance.
 
     pool.py draw --spec SPEC.json --out DIR --zeno ZENO [--timeout S] [--workers N]
@@ -51,7 +51,7 @@ regions below (each city lies between lo and hi from both hubs before rounding, 
 path from a hub starts with such a leg, so the closure keeps d and dbar at least lo), and checked on
 every draw.
 
-  midway-line     C_I = (-lo, 0), C_G = (lo, 0). Region: the points (0, y) with |y| <= Y =
+  symmetric-line  C_I = (-lo, 0), C_G = (lo, 0). Region: the points (0, y) with |y| <= Y =
                   floor(sqrt(hi^2 - lo^2)), on the perpendicular bisector of the hubs. d_i = dbar_i =
                   round(sqrt(lo^2 + y_i^2)): the mirror x -> -x swaps the hubs and fixes every city, so
                   the instance is symmetric after rounding and closure. Central flights are the
@@ -59,21 +59,34 @@ every draw.
                   Exact by Theorem 4.5 ((S) and (H)). Kept if symmetric, (AΔ), not (A1): in Python, in
                   zeno's report ("central flights satisfy (AΔ), not (A1)") and in its --stats-json
                   (instance.symmetric true, flights {a1 false, triangle true, route AD}).
-  midway-clusters The same hubs and line; keys `clusters` = [a, b] (a >= 1) and `cluster_width` = w >= 0.
+  symmetric-clusters
+                  The same hubs and line; keys `clusters` = [a, b] (a >= 1) and `cluster_width` = w >= 0.
                   m clusters, m uniform in [min(a, n), min(b, n)]. The m intervals [c_k - w, c_k + w] of
                   2w + 1 integers are uniform among the placements of m disjoint such intervals in [-Y,
                   Y] (sorted distinct starts by random.sample, then shifted apart). Cities 1..m go one to
                   each cluster, the others each to a uniform cluster; within a cluster the offsets y -
                   c_k are distinct, uniform in [-w, w]. An attempt that puts more than 2w + 1 cities in
-                  one cluster is drawn again (reason `capacity`). Kept as midway-line.
-  beyond-hubs     C_I = (0, 0), C_G = (G, 0), G = `hub_distance`, 1 <= G <= hi - lo; key `slope` = s >= 0.
+                  one cluster is drawn again (reason `capacity`). Kept as symmetric-line.
+  asymmetric-beyond-goal
+                  C_I = (0, 0), C_G = (G, 0), G = `hub_distance`, 1 <= G <= hi - lo; key `slope` = s >= 0.
                   Region: the points (G + u, v) with u >= 1, |v| <= s u (a sector of half-angle atan s at
                   C_G, pointing away from C_I) and lo <= sqrt(u^2 + v^2) <= hi - G. So, before the
                   closure, lo <= dbar_i <= hi - G and dbar_i <= d_i <= hi. Kept if aligned (no crossed pair; drawn again
                   otherwise, reason `crossed`), (A1-NS) fails, (AΔ) holds: in Python, in zeno's
                   `flights:` line and in its --stats-json (symmetric false, a1_ns false, hub_triangles
                   true, aligned true, crossed_pairs 0, route T+AL). Exact by Theorem 5.12.
-  between-hubs    C_I = (0, 0), C_G = (G, 0), G = `hub_distance` >= 2; key `detour` = rho >= 1. Region:
+  asymmetric-off-centre-line
+                  C_I = (0, 0), C_G = (G, 0), G = `hub_distance`; key `line_x` = a, lo <= a <= G - lo,
+                  2a != G, max(a, G - a) <= hi. Region: the points (a, y) with |y| <= Y = floor(sqrt(hi^2 -
+                  max(a, G - a)^2)), on a line across the route, nearer one hub. Before rounding d_i =
+                  sqrt(a^2 + y_i^2) and dbar_i = sqrt((G - a)^2 + y_i^2) both grow with |y_i|, and rounding
+                  keeps the order, so the hubs rank the cities alike (aligned) by construction; the
+                  closure may still cross a pair, which is drawn again (reason `crossed`). Central flights
+                  are the distances along the line, |y_i - y_j| < d_i + d_j, dbar_i + dbar_j, so (A1-NS)
+                  fails for every pair. Kept as asymmetric-beyond-goal; exact by Theorem 5.12. The case
+                  2a = G is symmetric-line.
+  asymmetric-between-hubs
+                  C_I = (0, 0), C_G = (G, 0), G = `hub_distance` >= 2; key `detour` = rho >= 1. Region:
                   the points P = (x, y) with 1 <= x <= G - 1, lo <= |P - C_I| <= hi, lo <= |P - C_G| <=
                   hi, and |P - C_I| + |P - C_G| <= rho G (inside the ellipse with foci C_I and C_G: a
                   detour of at most rho times the hub distance), all tested exactly (within_detour).
@@ -83,8 +96,8 @@ every draw.
                   Python, route none). Open: certified only when zeno closes every gap.
 
 Every failed attempt of a map family is counted by reason in the instance's `parameters.rejected`:
-`capacity`, `crossed`, `aligned`, `asymmetric` (midway, never seen), `symmetric` (d = dbar, the
-others), `A1` (midway) or `A1-NS` (the others) holding, `triangle` ((AΔ) failing, never seen), and
+`capacity`, `crossed`, `aligned`, `asymmetric` (symmetric families, never seen), `symmetric` (d = dbar,
+the others), `A1` (symmetric families) or `A1-NS` (the others) holding, `triangle` ((AΔ) failing, never seen), and
 `zeno` (the Python test accepted, zeno's report or record did not: one of them is then wrong, and a
 warning says so). Python tests in the order listed by map_reason. `attempts` = 1 + their sum, so
 the rejection rate of a family is the sum of `rejected` over the sum of `attempts`.
@@ -104,15 +117,18 @@ drawn:
                 length, so the modes alternate.
   tight         ns-aligned and ns-crossed: the probability that every central flight starts at its
                 least value (default 0.5, as in E12).
-  clusters, cluster_width        midway-clusters, above.
-  hub_distance, slope, detour    beyond-hubs (hub_distance, slope) and between-hubs (hub_distance,
-                detour), above; slope and detour are a JSON number, read exactly as written (0.35 is
-                7/20), or a string "p/q".
+  clusters, cluster_width        symmetric-clusters, above.
+  hub_distance, slope, line_x, detour
+                asymmetric-beyond-goal (hub_distance, slope), asymmetric-off-centre-line (hub_distance,
+                line_x) and asymmetric-between-hubs (hub_distance, detour), above; slope and detour are a
+                JSON number, read exactly as written (0.35 is 7/20), or a string "p/q".
 The spec is refused when a family's region holds fewer than n_hi points, or when its clusters
 cannot hold n_hi cities.
 
 Seeds. Draw i of regime R uses random.Random(S), where S is the integer of the first 8 bytes (big
-endian) of sha256("R/SEED/i"); index.tsv records S. It draws n, t and p, then makes attempts until the
+endian) of sha256("K/SEED/i"), K the regime's seed key: its name, or for a map family renamed since its
+first release the name it had then (SEED_KEY), so that renaming a family changes none of its draws;
+index.tsv records S. It draws n, t and p, then makes attempts until the
 conditions hold, each drawing the durations and the central table (for a map family, the map), then
 the costs. An instance thus
 depends only on its regime's spec, R and i; the solver's test only accepts or rejects it, and a
@@ -155,7 +171,7 @@ files.
   index.tsv      id, regime, index, seed, n, t, p, parameters (compact JSON: association, ranges,
                  attempts, zeno_rejections, and tight, or side and the points; for a map family also
                  rejected, scale, C_I, C_G and the family's drawn values: reach Y, clusters m,
-                 centres and cluster_width, hub_distance, slope or detour as "p/q"), check (which tests
+                 centres and cluster_width, hub_distance, line_x, slope or detour as "p/q"), check (which tests
                  established the regime), path (relative to DIR), sha256 (of the data file); in a
                  pool with a map family also coords (the coordinates file, relative to DIR; empty for
                  the other regimes) and coords_sha256. Without a map family these two columns are
@@ -213,7 +229,12 @@ sys.path.insert(0, str(HERE))
 import describe_front as df  # noqa: E402  # pyright: ignore[reportImplicitRelativeImport]  (a sibling script)
 
 VERSION = 1
-MAP_FAMILIES = ("midway-line", "midway-clusters", "beyond-hubs", "between-hubs")
+SYMMETRIC_FAMILIES = ("symmetric-line", "symmetric-clusters")
+ALIGNED_FAMILIES = ("asymmetric-beyond-goal", "asymmetric-off-centre-line")
+MAP_FAMILIES = (*SYMMETRIC_FAMILIES, *ALIGNED_FAMILIES, "asymmetric-between-hubs")
+# The seed key of each map family renamed since its first release (names of 1 Dec 2026): its first name.
+SEED_KEY = {"symmetric-line": "midway-line", "symmetric-clusters": "midway-clusters",
+            "asymmetric-beyond-goal": "beyond-hubs", "asymmetric-between-hubs": "between-hubs"}
 REGIMES = ("sym-a1", "sym-metric", "ns-a1ns", "ns-aligned", "ns-crossed", *MAP_FAMILIES)
 ASSOCIATIONS = ("anti", "independent", "correlated")
 MAX_ATTEMPTS = 100_000
@@ -307,28 +328,29 @@ def python_check(regime: str, inst: df.Instance) -> tuple[bool, str]:
         ok = not inst.symmetric and f.crossed >= 1 and f.triangle and f.hub_triangles and not f.a1ns
         return ok, f"python: crossed pairs {f.crossed}, AΔ, not A1-NS"
     if regime in MAP_FAMILIES:
-        said = {"midway-line": "symmetric, AΔ, not A1", "midway-clusters": "symmetric, AΔ, not A1",
-                "beyond-hubs": "aligned, AΔ, not A1-NS", "between-hubs": f"crossed pairs {f.crossed}, AΔ, not A1-NS"}
-        return map_reason(regime, inst, f) is None, "python: " + said[regime]
+        said = ("symmetric, AΔ, not A1" if regime in SYMMETRIC_FAMILIES else "aligned, AΔ, not A1-NS"
+                if regime in ALIGNED_FAMILIES else f"crossed pairs {f.crossed}, AΔ, not A1-NS")
+        return map_reason(regime, inst, f) is None, "python: " + said
     raise SpecError(f"unknown regime {regime!r}")
 
 
 def map_reason(regime: str, inst: df.Instance, f: Flights | None = None) -> str | None:
     """Why an instance drawn for a map family misses the family's property, or None if it has it. The
-    reasons, in the order tested: `asymmetric` (midway: d != dbar) or `symmetric` (the others: d = dbar),
-    `crossed` (beyond-hubs: a crossed pair) or `aligned` (between-hubs: no crossed pair), `A1` (midway:
+    reasons, in the order tested: `asymmetric` (symmetric families: d != dbar) or `symmetric` (the others:
+    d = dbar), `crossed` (aligned families: a crossed pair) or `aligned` (asymmetric-between-hubs: no
+    crossed pair), `A1` (symmetric families:
     (A1) holds) or `A1-NS` (the others: (A1-NS) holds), `triangle` ((AΔ) fails), `table` (no central
     block)."""
     f = f or flights(inst)
-    midway = regime in ("midway-line", "midway-clusters")
-    if midway != inst.symmetric:
-        return "asymmetric" if midway else "symmetric"
-    if regime == "beyond-hubs" and not f.aligned:
+    symmetric = regime in SYMMETRIC_FAMILIES
+    if symmetric != inst.symmetric:
+        return "asymmetric" if symmetric else "symmetric"
+    if regime in ALIGNED_FAMILIES and not f.aligned:
         return "crossed"
-    if regime == "between-hubs" and f.aligned:
+    if regime == "asymmetric-between-hubs" and f.aligned:
         return "aligned"
-    if (f.a1 if midway else f.a1ns):
-        return "A1" if midway else "A1-NS"
+    if (f.a1 if symmetric else f.a1ns):
+        return "A1" if symmetric else "A1-NS"
     if not f.triangle or not f.hub_triangles:
         return "triangle"
     if inst.central is None:
@@ -367,20 +389,20 @@ def solver_check(regime: str, inst: df.Instance, stderr: str) -> tuple[bool, str
 
 
 # The regime whose zeno report a map family must produce: the same conditions on the flights.
-MAP_REPORT = {"midway-line": "sym-metric", "midway-clusters": "sym-metric", "beyond-hubs": "ns-aligned",
-              "between-hubs": "ns-crossed"}
+MAP_REPORT = {**{f: "sym-metric" for f in SYMMETRIC_FAMILIES}, **{f: "ns-aligned" for f in ALIGNED_FAMILIES},
+              "asymmetric-between-hubs": "ns-crossed"}
 
 
 def stats_check(regime: str, inst: df.Instance, stats: Json) -> tuple[bool, str]:
     """Whether zeno's --stats-json confirms a map family: its `instance.symmetric` flag and the fields of
     its `flights` record (doc/stats-json.md) named below, each compared exactly."""
     symmetric = get(stats, "instance", "symmetric")
-    if regime in ("midway-line", "midway-clusters"):
+    if regime in SYMMETRIC_FAMILIES:
         want: Json = {"central_table": True, "a1": False, "triangle": True, "route": "AD"}
         ok = symmetric is True
-    elif regime in ("beyond-hubs", "between-hubs"):
+    elif regime in MAP_FAMILIES:
         crossed = df.crossed_pairs(inst.d, inst.dbar)
-        aligned = regime == "beyond-hubs"
+        aligned = regime in ALIGNED_FAMILIES
         want = {"central_table": True, "a1_ns": False, "hub_triangles": True, "aligned": aligned,
                 "crossed_pairs": crossed, "route": "T+AL" if aligned else "none"}
         ok = symmetric is False and (crossed == 0) == aligned
@@ -468,6 +490,7 @@ class RegimeSpec:
     cluster_width: int | None = None
     hub_distance: int | None = None
     slope: Fraction | None = None
+    line_x: int | None = None
     detour: Fraction | None = None
 
 
@@ -478,10 +501,11 @@ REGIME_KEYS: dict[str, frozenset[str]] = {
     "ns-a1ns": frozenset({"durations"}),
     "ns-aligned": frozenset({"durations", "tight"}),
     "ns-crossed": frozenset({"durations", "tight"}),
-    "midway-line": frozenset({"durations"}),
-    "midway-clusters": frozenset({"durations", "clusters", "cluster_width"}),
-    "beyond-hubs": frozenset({"durations", "hub_distance", "slope"}),
-    "between-hubs": frozenset({"durations", "hub_distance", "detour"}),
+    "symmetric-line": frozenset({"durations"}),
+    "symmetric-clusters": frozenset({"durations", "clusters", "cluster_width"}),
+    "asymmetric-beyond-goal": frozenset({"durations", "hub_distance", "slope"}),
+    "asymmetric-off-centre-line": frozenset({"durations", "hub_distance", "line_x"}),
+    "asymmetric-between-hubs": frozenset({"durations", "hub_distance", "detour"}),
 }
 
 
@@ -562,6 +586,7 @@ def parse_spec(data: object) -> list[RegimeSpec]:
             cluster_width=_int(spec["cluster_width"], f"{name}.cluster_width") if "cluster_width" in spec else None,
             hub_distance=_int(spec["hub_distance"], f"{name}.hub_distance") if "hub_distance" in spec else None,
             slope=_rational(spec["slope"], f"{name}.slope", 0) if "slope" in spec else None,
+            line_x=_int(spec["line_x"], f"{name}.line_x") if "line_x" in spec else None,
             detour=_rational(spec["detour"], f"{name}.detour", 1) if "detour" in spec else None)
         if name in MAP_FAMILIES:
             check_map_spec(rs)
@@ -575,23 +600,29 @@ def check_map_spec(rs: RegimeSpec) -> None:
     lo, hi = rs.durations
     if hi <= lo:
         raise SpecError(f"{rs.name}.durations: a map needs lo < hi, got [{lo}, {hi}]")
-    if rs.name == "midway-clusters":
+    if rs.name == "symmetric-clusters":
         assert rs.clusters is not None and rs.cluster_width is not None
         width = rs.cluster_width
         if width < 0:
             raise SpecError(f"{rs.name}.cluster_width: must be non-negative")
-        if rs.clusters[1] * (2 * width + 1) > 2 * midway_reach(lo, hi) + 1:
+        if rs.clusters[1] * (2 * width + 1) > 2 * bisector_reach(lo, hi) + 1:
             raise SpecError(f"{rs.name}: {rs.clusters[1]} disjoint clusters of {2 * width + 1} places do not fit on the "
-                            + f"{2 * midway_reach(lo, hi) + 1} places of the line")
+                            + f"{2 * bisector_reach(lo, hi) + 1} places of the line")
         if rs.n[1] > rs.clusters[1] * (2 * width + 1):
             raise SpecError(f"{rs.name}: n = {rs.n[1]} cities do not fit in {rs.clusters[1]} clusters of "
                             + f"{2 * width + 1} places")
-    if rs.name in ("beyond-hubs", "between-hubs"):
+    if rs.name == "asymmetric-off-centre-line":
+        assert rs.hub_distance is not None and rs.line_x is not None
+        a, g = rs.line_x, rs.hub_distance
+        if not lo <= a <= g - lo or 2 * a == g or max(a, g - a) > hi:
+            raise SpecError(f"{rs.name}: need lo <= line_x <= hub_distance - lo, 2 line_x != hub_distance and "
+                            + f"max(line_x, hub_distance - line_x) <= hi, got line_x = {a}, hub_distance = {g}")
+    if rs.name in ("asymmetric-beyond-goal", "asymmetric-between-hubs"):
         assert rs.hub_distance is not None
-        least = 1 if rs.name == "beyond-hubs" else 2
+        least = 1 if rs.name == "asymmetric-beyond-goal" else 2
         if rs.hub_distance < least:
             raise SpecError(f"{rs.name}.hub_distance: must be at least {least}")
-        if rs.name == "beyond-hubs" and hi - rs.hub_distance < lo:
+        if rs.name == "asymmetric-beyond-goal" and hi - rs.hub_distance < lo:
             raise SpecError(f"{rs.name}: hub_distance + lo must be at most hi (cities lie at {lo} to hi - hub_distance "
                             + "from C_G)")
     places = len(map_region(rs))
@@ -603,7 +634,8 @@ def check_map_spec(rs: RegimeSpec) -> None:
 
 
 def draw_seed(regime: str, seed: int, index: int) -> int:
-    return int.from_bytes(hashlib.sha256(f"{regime}/{seed}/{index}".encode()).digest()[:8], "big")
+    key = SEED_KEY.get(regime, regime)
+    return int.from_bytes(hashlib.sha256(f"{key}/{seed}/{index}".encode()).digest()[:8], "big")
 
 
 def rounded_distance(a: tuple[int, int], b: tuple[int, int]) -> int:
@@ -698,8 +730,8 @@ def map_durations(layout: Layout) -> tuple[list[int], list[int], Table]:
     return d, dbar, [[w[2 + i][2 + j] for j in range(n)] for i in range(n)]
 
 
-def midway_reach(lo: int, hi: int) -> int:
-    """Y = floor(sqrt(hi^2 - lo^2)): the cities of the midway families lie at (0, y) with |y| <= Y."""
+def bisector_reach(lo: int, hi: int) -> int:
+    """Y = floor(sqrt(hi^2 - lo^2)): the cities of the symmetric families lie at (0, y) with |y| <= Y."""
     return isqrt(hi * hi - lo * lo)
 
 
@@ -711,9 +743,9 @@ def within_detour(a: int, b: int, bound: Fraction) -> bool:
 
 
 def map_hubs(rs: RegimeSpec) -> tuple[Coord, Coord]:
-    """C_I and C_G: (-lo, 0) and (lo, 0) for the midway families, (0, 0) and (G, 0) for the others."""
+    """C_I and C_G: (-lo, 0) and (lo, 0) for the symmetric families, (0, 0) and (G, 0) for the others."""
     assert rs.durations is not None
-    if rs.name in ("midway-line", "midway-clusters"):
+    if rs.name in SYMMETRIC_FAMILIES:
         return (-rs.durations[0], 0), (rs.durations[0], 0)
     assert rs.hub_distance is not None
     return (0, 0), (rs.hub_distance, 0)
@@ -723,23 +755,29 @@ def map_hubs(rs: RegimeSpec) -> tuple[Coord, Coord]:
 def map_region(rs: RegimeSpec) -> tuple[Coord, ...]:
     """The integer points where a city of the family may lie, in a fixed order (by x, then y).
 
-    midway      (0, y), |y| <= Y = midway_reach(lo, hi).
-    beyond-hubs (G + u, v) with u >= 1, |v| <= slope * u, and lo <= sqrt(u^2 + v^2) <= hi - G.
-    between-hubs (x, y) with 1 <= x <= G - 1, lo <= |P - C_I| <= hi, lo <= |P - C_G| <= hi, and
-                |P - C_I| + |P - C_G| <= detour * G."""
+    symmetric families          (0, y), |y| <= Y = bisector_reach(lo, hi).
+    asymmetric-beyond-goal      (G + u, v) with u >= 1, |v| <= slope * u, and lo <= sqrt(u^2 + v^2) <= hi - G.
+    asymmetric-off-centre-line  (a, y) with |y| <= floor(sqrt(hi^2 - max(a, G - a)^2)), a = line_x.
+    asymmetric-between-hubs     (x, y) with 1 <= x <= G - 1, lo <= |P - C_I| <= hi, lo <= |P - C_G| <= hi,
+                                and |P - C_I| + |P - C_G| <= detour * G."""
     assert rs.durations is not None
     lo, hi = rs.durations
-    if rs.name in ("midway-line", "midway-clusters"):
-        reach = midway_reach(lo, hi)
+    if rs.name in SYMMETRIC_FAMILIES:
+        reach = bisector_reach(lo, hi)
         return tuple((0, y) for y in range(-reach, reach + 1))
     g = rs.hub_distance
     assert g is not None
-    if rs.name == "beyond-hubs":
+    if rs.name == "asymmetric-beyond-goal":
         assert rs.slope is not None
         r, s = hi - g, rs.slope
         return tuple((g + u, v) for u in range(1, r + 1) for v in range(-r, r + 1)
                      if lo * lo <= u * u + v * v <= r * r and abs(v) * s.denominator <= u * s.numerator)
-    if rs.name == "between-hubs":
+    if rs.name == "asymmetric-off-centre-line":
+        assert rs.line_x is not None
+        a = rs.line_x
+        reach = isqrt(hi * hi - max(a, g - a) ** 2)
+        return tuple((a, y) for y in range(-reach, reach + 1))
+    if rs.name == "asymmetric-between-hubs":
         assert rs.detour is not None
         bound = rs.detour * g
         out: list[Coord] = []
@@ -753,13 +791,13 @@ def map_region(rs: RegimeSpec) -> tuple[Coord, ...]:
 
 
 def cluster_cities(rs: RegimeSpec, rng: random.Random, n: int) -> tuple[list[Coord], Json] | str:
-    """midway-clusters: m clusters, m uniform in [min(a, n), min(b, n)] for clusters = [a, b]; the m
+    """symmetric-clusters: m clusters, m uniform in [min(a, n), min(b, n)] for clusters = [a, b]; the m
     intervals [centre - w, centre + w] (w = cluster_width) uniform among the placements of m disjoint
     intervals of 2w + 1 integers inside [-Y, Y]; cities 1..m one in each cluster, the others in uniform
     clusters; within a cluster, distinct offsets uniform in [-w, w]. "capacity" when a cluster gets more
     than 2w + 1 cities (the attempt is drawn again)."""
     assert rs.clusters is not None and rs.cluster_width is not None and rs.durations is not None
-    reach, w = midway_reach(*rs.durations), rs.cluster_width
+    reach, w = bisector_reach(*rs.durations), rs.cluster_width
     m = rng.randint(min(rs.clusters[0], n), min(rs.clusters[1], n))
     width = 2 * w + 1
     # m disjoint intervals of `width` integers in [-Y, Y] <-> m sorted distinct starts b_k in
@@ -784,7 +822,7 @@ def map_layout(rs: RegimeSpec, rng: random.Random, n: int) -> tuple[Layout, Json
     or the cluster model; a rejection reason instead when the attempt fails."""
     ci, cg = map_hubs(rs)
     extra: Json = {"C_I": list(ci), "C_G": list(cg)}
-    if rs.name == "midway-clusters":
+    if rs.name == "symmetric-clusters":
         made = cluster_cities(rs, rng, n)
         if isinstance(made, str):
             return made
@@ -793,10 +831,12 @@ def map_layout(rs: RegimeSpec, rng: random.Random, n: int) -> tuple[Layout, Json
     else:
         cities = rng.sample(map_region(rs), n)
     assert rs.durations is not None
-    if rs.name in ("midway-line", "midway-clusters"):
-        extra["reach"] = midway_reach(*rs.durations)
+    if rs.name in SYMMETRIC_FAMILIES:
+        extra["reach"] = bisector_reach(*rs.durations)
     if rs.slope is not None:
         extra["slope"] = df.ratio(rs.slope)
+    if rs.line_x is not None:
+        extra["line_x"] = rs.line_x
     if rs.detour is not None:
         extra["detour"] = df.ratio(rs.detour)
     if rs.hub_distance is not None:

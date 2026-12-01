@@ -11,6 +11,7 @@ from __future__ import annotations
 import ast
 import contextlib
 import filecmp
+import hashlib
 import importlib.util
 import io
 import json
@@ -128,8 +129,10 @@ MIDWAY: Json = {"seed": 21, "draws": 6, "n": [2, 7], "t": [2, 6], "p": [1, 3], "
                 "costs": [0, 40], "associations": ["anti", "independent", "correlated"]}
 BEYOND: Json = dict(MIDWAY, seed=23, n=[2, 5], durations=[5, 30], hub_distance=12, slope=1)
 BETWEEN: Json = dict(MIDWAY, seed=24, n=[2, 5], durations=[5, 30], hub_distance=30, detour=1.25)
-FAMILIES: Json = {"midway-line": MIDWAY, "midway-clusters": dict(MIDWAY, seed=22, clusters=[2, 3], cluster_width=2),
-                  "beyond-hubs": BEYOND, "between-hubs": BETWEEN}
+OFFCENTRE: Json = dict(MIDWAY, seed=25, n=[2, 6], durations=[5, 30], hub_distance=15, line_x=5)
+FAMILIES: Json = {"symmetric-line": MIDWAY, "symmetric-clusters": dict(MIDWAY, seed=22, clusters=[2, 3], cluster_width=2),
+                  "asymmetric-beyond-goal": BEYOND, "asymmetric-off-centre-line": OFFCENTRE,
+                  "asymmetric-between-hubs": BETWEEN}
 
 
 class Spec(unittest.TestCase):
@@ -148,30 +151,37 @@ class Spec(unittest.TestCase):
             {"regimes": {"sym-metric": dict({k: v for k, v in good.items() if k != "durations"}, side=10, n=[1, 3])}},
             {"regimes": {"sym-a1": dict(good, durations=[0, 3])}},
             # map families
-            {"regimes": {"midway-line": dict(MIDWAY, n=[1, 4])}},  # a pair is needed to violate (A1)
-            {"regimes": {"midway-line": dict(MIDWAY, durations=[10, 10])}},  # lo < hi
-            {"regimes": {"midway-line": dict(MIDWAY, durations=[10, 11], n=[2, 10])}},  # 9 places on the line
-            {"regimes": {"midway-line": dict(MIDWAY, slope=1)}},
-            {"regimes": {"midway-clusters": dict(MIDWAY, clusters=[2, 3])}},  # no cluster_width
-            {"regimes": {"midway-clusters": dict(MIDWAY, clusters=[12, 12], cluster_width=2)}},  # 60 > 57 places
-            {"regimes": {"midway-clusters": dict(MIDWAY, clusters=[1, 1], cluster_width=1, n=[2, 4])}},  # 4 > 3
-            {"regimes": {"midway-clusters": dict(MIDWAY, clusters=[1, 2], cluster_width=-1)}},
-            {"regimes": {"beyond-hubs": dict(BEYOND, hub_distance=26)}},  # cities 5..4 from C_G
-            {"regimes": {"beyond-hubs": dict(BEYOND, slope=-1)}},
-            {"regimes": {"beyond-hubs": dict(BEYOND, slope="a/b")}},
-            {"regimes": {"beyond-hubs": {k: v for k, v in BEYOND.items() if k != "slope"}}},
-            {"regimes": {"beyond-hubs": dict(BEYOND, slope=0, n=[2, 30])}},  # 14 points on the axis
-            {"regimes": {"between-hubs": dict(BETWEEN, detour=0.9)}},
-            {"regimes": {"between-hubs": dict(BETWEEN, hub_distance=1)}},
-            {"regimes": {"between-hubs": dict(BETWEEN, durations=[19, 30])}},  # 19 + 19 > 1.25 * 30: no point
+            {"regimes": {"symmetric-line": dict(MIDWAY, n=[1, 4])}},  # a pair is needed to violate (A1)
+            {"regimes": {"symmetric-line": dict(MIDWAY, durations=[10, 10])}},  # lo < hi
+            {"regimes": {"symmetric-line": dict(MIDWAY, durations=[10, 11], n=[2, 10])}},  # 9 places on the line
+            {"regimes": {"symmetric-line": dict(MIDWAY, slope=1)}},
+            {"regimes": {"symmetric-clusters": dict(MIDWAY, clusters=[2, 3])}},  # no cluster_width
+            {"regimes": {"symmetric-clusters": dict(MIDWAY, clusters=[12, 12], cluster_width=2)}},  # 60 > 57 places
+            {"regimes": {"symmetric-clusters": dict(MIDWAY, clusters=[1, 1], cluster_width=1, n=[2, 4])}},  # 4 > 3
+            {"regimes": {"symmetric-clusters": dict(MIDWAY, clusters=[1, 2], cluster_width=-1)}},
+            {"regimes": {"asymmetric-beyond-goal": dict(BEYOND, hub_distance=26)}},  # cities 5..4 from C_G
+            {"regimes": {"asymmetric-beyond-goal": dict(BEYOND, slope=-1)}},
+            {"regimes": {"asymmetric-beyond-goal": dict(BEYOND, slope="a/b")}},
+            {"regimes": {"asymmetric-beyond-goal": {k: v for k, v in BEYOND.items() if k != "slope"}}},
+            {"regimes": {"asymmetric-beyond-goal": dict(BEYOND, slope=0, n=[2, 30])}},  # 14 points on the axis
+            {"regimes": {"asymmetric-between-hubs": dict(BETWEEN, detour=0.9)}},
+            {"regimes": {"asymmetric-between-hubs": dict(BETWEEN, hub_distance=1)}},
+            {"regimes": {"asymmetric-between-hubs": dict(BETWEEN, durations=[19, 30])}},  # 19 + 19 > 1.25 * 30: no point
+            {"regimes": {"asymmetric-off-centre-line": {k: v for k, v in OFFCENTRE.items() if k != "line_x"}}},
+            {"regimes": {"asymmetric-off-centre-line": dict(OFFCENTRE, line_x=7.5)}},
+            {"regimes": {"asymmetric-off-centre-line": dict(OFFCENTRE, line_x=4)}},  # nearer C_I than lo
+            {"regimes": {"asymmetric-off-centre-line": dict(OFFCENTRE, line_x=11)}},  # nearer C_G than lo
+            {"regimes": {"asymmetric-off-centre-line": dict(OFFCENTRE, hub_distance=10)}},  # 2a = G: symmetric
+            {"regimes": {"asymmetric-off-centre-line": dict(OFFCENTRE, hub_distance=40, line_x=5)}},  # C_G is 35 from the line > hi
+            {"regimes": {"asymmetric-off-centre-line": dict(OFFCENTRE, slope=1)}},
         ]
         for spec in bad_specs:
             with self.assertRaises(SpecError, msg=json.dumps(spec)):
                 _ = parse(spec)
 
     def test_rationals_are_exact(self):
-        regimes = cast(list[object], fn("parse_spec")({"regimes": {"beyond-hubs": dict(BEYOND, slope=0.35),
-                                                                   "between-hubs": dict(BETWEEN, detour="5/4")}}))
+        regimes = cast(list[object], fn("parse_spec")({"regimes": {"asymmetric-beyond-goal": dict(BEYOND, slope=0.35),
+                                                                   "asymmetric-between-hubs": dict(BETWEEN, detour="5/4")}}))
         self.assertEqual(getattr(regimes[0], "slope"), Fraction(7, 20))
         self.assertEqual(getattr(regimes[1], "detour"), Fraction(5, 4))
 
@@ -246,7 +256,7 @@ class Constructions(unittest.TestCase):
 
     def test_map_families_need_zeno(self):
         with tempfile.TemporaryDirectory() as tmp:
-            spec = spec_file(tmp, {"midway-line": MIDWAY})
+            spec = spec_file(tmp, {"symmetric-line": MIDWAY})
             status, err = run_main("draw", "--spec", str(spec), "--out", str(Path(tmp) / "a"))
         self.assertEqual(status, 2)
         self.assertIn("need --zeno", err)
@@ -279,10 +289,10 @@ def cities(layout: object) -> list[tuple[int, int]]:
 
 class MapFamilies(unittest.TestCase):
     """The geometry of the map families, without the solver: every drawn map is where its family says, its
-    hub durations lie in the spec's range, and the midway maps are symmetric by construction."""
+    hub durations lie in the spec's range, and the symmetric maps are symmetric by construction."""
 
-    def test_midway_maps_are_symmetric_and_violate_a1(self):
-        for name in ("midway-line", "midway-clusters"):
+    def test_symmetric_maps_are_symmetric_and_violate_a1(self):
+        for name in ("symmetric-line", "symmetric-clusters"):
             body = cast(Json, FAMILIES[name])
             lo, hi = cast(list[int], body["durations"])
             reach = math.isqrt(hi * hi - lo * lo)
@@ -300,7 +310,7 @@ class MapFamilies(unittest.TestCase):
                 inst = cast(Callable[..., object], getattr(df, "Instance"))(
                     tuple(d), tuple(db), tuple(0 for _ in d), 3, 2, tuple(tuple(r) for r in table))
                 self.assertIsNone(fn("map_reason")(name, inst), points)
-                if name == "midway-clusters":
+                if name == "symmetric-clusters":
                     self.check_clusters(points, extra, cast(int, body["cluster_width"]), reach)
 
     def check_clusters(self, points: list[tuple[int, int]], extra: Json, width: int, reach: int) -> None:
@@ -315,7 +325,7 @@ class MapFamilies(unittest.TestCase):
 
     def test_beyond_and_between_regions(self):
         """Region membership against a float computation, and the hub durations of drawn maps in range."""
-        for name in ("beyond-hubs", "between-hubs"):
+        for name in ("asymmetric-beyond-goal", "asymmetric-between-hubs"):
             body = cast(Json, FAMILIES[name])
             rs = regime_spec(name, body)
             lo, hi = cast(list[int], body["durations"])
@@ -324,7 +334,7 @@ class MapFamilies(unittest.TestCase):
             for x in range(-hi, 2 * hi + g):
                 for y in range(-hi - 1, hi + 2):
                     a, b = math.hypot(x, y), math.hypot(x - g, y)
-                    if name == "beyond-hubs":
+                    if name == "asymmetric-beyond-goal":
                         u = x - g
                         inside = u >= 1 and lo <= b <= hi - g and abs(y) <= float(cast(int, body["slope"])) * u
                     else:
@@ -337,7 +347,7 @@ class MapFamilies(unittest.TestCase):
                 self.assertEqual(len(set(points)), len(points))
                 d, db, _ = durations(layout)
                 self.assertTrue(all(lo <= v <= hi for v in d + db), (d, db))
-                if name == "beyond-hubs":
+                if name == "asymmetric-beyond-goal":
                     # Farther from C_I than from C_G: before rounding by (2uG + G^2) / (d + dbar) >= 168 / 60
                     # with G = 12 and d + dbar <= 60, so by at least 2 after rounding, and the closure keeps it.
                     self.assertTrue(all(a >= b + 2 for a, b in zip(d, db)), (d, db))
@@ -346,7 +356,31 @@ class MapFamilies(unittest.TestCase):
                 seen[cast(str | None, fn("map_reason")(name, inst)) or "ok"] += 1
             # Both outcomes occur: crossed draws beyond the hubs, aligned ones between them (with n = 2).
             self.assertIn("ok", seen)
-            self.assertIn("crossed" if name == "beyond-hubs" else "aligned", seen)
+            self.assertIn("crossed" if name == "asymmetric-beyond-goal" else "aligned", seen)
+
+    def test_off_centre_line_is_aligned_by_construction(self):
+        """The cities lie on x = line_x within reach of both hubs; d and dbar rank them alike, differ, and
+        stay in range; central flights are the distances along the line; (A1-NS) fails."""
+        name = "asymmetric-off-centre-line"
+        body = cast(Json, FAMILIES[name])
+        lo, hi = cast(list[int], body["durations"])
+        g, a = cast(int, body["hub_distance"]), cast(int, body["line_x"])
+        reach = math.isqrt(hi * hi - max(a, g - a) ** 2)
+        region = cast(tuple[tuple[int, int], ...], fn("map_region")(regime_spec(name, body)))
+        self.assertEqual(region, tuple((a, y) for y in range(-reach, reach + 1)))
+        seen = Counter[str]()
+        for layout, extra in layouts(name, body, 300, seed=4):
+            self.assertEqual((getattr(layout, "ci"), getattr(layout, "cg"), extra["line_x"]), ((0, 0), (g, 0), a))
+            points = cities(layout)
+            d, db, table = durations(layout)
+            self.assertTrue(all(lo <= v <= hi for v in d + db), (d, db))
+            self.assertNotEqual(d, db)
+            self.assertEqual(table, [[abs(p[1] - q[1]) for q in points] for p in points])
+            inst = cast(Callable[..., object], getattr(df, "Instance"))(
+                tuple(d), tuple(db), tuple(0 for _ in d), 3, 2, tuple(tuple(r) for r in table))
+            seen[cast(str | None, fn("map_reason")(name, inst)) or "ok"] += 1
+        # With every city at most 30 from both hubs, no closure crossed a pair in these 300 maps.
+        self.assertEqual(seen, Counter({"ok": 300}))
 
     def test_within_detour_is_exact(self):
         within = cast(Callable[[int, int, Fraction], bool], getattr(pool, "within_detour"))
@@ -372,6 +406,22 @@ class MapFamilies(unittest.TestCase):
                 _ = fn("read_coords")(bad, "test")
 
 @unittest.skipUnless(ZENO, "set ZENO to a zeno binary")
+
+
+class Seeds(unittest.TestCase):
+    def test_renamed_families_keep_their_draws(self):
+        """A family renamed since its first release seeds its draws with its first name (SEED_KEY)."""
+        draw_seed = cast(Callable[[str, int, int], int], fn("draw_seed"))
+        first = {"symmetric-line": "midway-line", "symmetric-clusters": "midway-clusters",
+                 "asymmetric-beyond-goal": "beyond-hubs", "asymmetric-between-hubs": "between-hubs"}
+        for name, old in first.items():
+            want = int.from_bytes(hashlib.sha256(f"{old}/3000001/17".encode()).digest()[:8], "big")
+            self.assertEqual(draw_seed(name, 3000001, 17), want, name)
+        new = int.from_bytes(hashlib.sha256(b"asymmetric-off-centre-line/5/0").digest()[:8], "big")
+        self.assertEqual(draw_seed("asymmetric-off-centre-line", 5, 0), new)
+        self.assertEqual(draw_seed("ns-aligned", 5, 0), int.from_bytes(hashlib.sha256(b"ns-aligned/5/0").digest()[:8], "big"))
+
+
 class WithZeno(unittest.TestCase):
     zeno: str = ZENO or ""
 
@@ -488,7 +538,8 @@ class WithZeno(unittest.TestCase):
     def test_map_families_by_the_solver(self):
         """Every instance of each map family has its family's property as zeno itself reports it, read here
         from its --stats-json record and not through pool.py's checks: symmetric with (AΔ) and not (A1)
-        (midway), aligned with route T+AL (beyond-hubs), crossed with route none (between-hubs); and zeno's
+        (symmetric families), aligned with route T+AL (aligned families), crossed with route none
+        (asymmetric-between-hubs); and zeno's
         own metric generator, given the coordinates file, builds the durations of the data file."""
         regimes: Json = {name: dict(cast(Json, body), draws=8) for name, body in FAMILIES.items()}
         with tempfile.TemporaryDirectory() as tmp:
@@ -507,19 +558,19 @@ class WithZeno(unittest.TestCase):
                                     "0", "--stats-json", str(stats)], capture_output=True, text=True, check=True)
                 record = cast(Json, json.loads(stats.read_text(encoding="utf-8")))
                 symmetric, flights = cast(Json, record["instance"])["symmetric"], cast(Json, record["flights"])
-                if name.startswith("midway"):
+                if name.startswith("symmetric"):
                     self.assertEqual((symmetric, flights["a1"], flights["triangle"], flights["route"]),
                                      (True, False, True, "AD"), row)
                 else:
                     self.assertEqual((symmetric, flights["a1_ns"], flights["hub_triangles"]), (False, False, True), row)
-                    beyond = name == "beyond-hubs"
+                    beyond = name in ("asymmetric-beyond-goal", "asymmetric-off-centre-line")  # aligned
                     self.assertEqual((flights["aligned"], flights["crossed_pairs"] == 0, flights["route"]),
                                      (beyond, beyond, "T+AL" if beyond else "none"), row)
                 generated = subprocess.run([self.zeno, "generate", "-n", n, "-t", row["t"], "-p", row["p"], "--metric",
                                             "plane", "--hubs", "apart", "--coords", str(coords), "-r", "1"],
                                            capture_output=True, text=True, check=True).stdout.splitlines()
                 written = data.read_text(encoding="utf-8").splitlines()
-                rows_of_durations = 1 if name.startswith("midway") else 2  # d, then dbar if not symmetric
+                rows_of_durations = 1 if name.startswith("symmetric") else 2  # d, then dbar if not symmetric
                 self.assertEqual(generated[:rows_of_durations], written[:rows_of_durations], row)
                 self.assertEqual(generated[rows_of_durations + 1:], written[rows_of_durations + 1:], row)  # the central block
                 # The hub durations lie in the spec's range.

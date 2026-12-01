@@ -31,25 +31,31 @@
       "durations": [1, 9], "costs": [0, 9], "tight": 0.5,
       "associations": ["anti", "independent", "correlated"]
     },
-    "midway-line": {
+    "symmetric-line": {
       "seed": 6, "draws": 3,
       "n": [2, 6], "t": [2, 6], "p": [1, 3],
       "durations": [10, 30], "costs": [0, 40],
       "associations": ["anti", "independent", "correlated"]
     },
-    "midway-clusters": {
+    "symmetric-clusters": {
       "seed": 7, "draws": 3,
       "n": [2, 6], "t": [2, 6], "p": [1, 3],
       "durations": [10, 30], "clusters": [2, 3], "cluster_width": 2, "costs": [0, 40],
       "associations": ["anti", "independent", "correlated"]
     },
-    "beyond-hubs": {
+    "asymmetric-beyond-goal": {
       "seed": 8, "draws": 3,
       "n": [2, 4], "t": [2, 5], "p": [1, 3],
       "durations": [5, 30], "hub_distance": 12, "slope": 1, "costs": [0, 40],
       "associations": ["anti", "independent", "correlated"]
     },
-    "between-hubs": {
+    "asymmetric-off-centre-line": {
+      "seed": 10, "draws": 3,
+      "n": [2, 6], "t": [2, 5], "p": [1, 3],
+      "durations": [10, 40], "hub_distance": 30, "line_x": 10, "costs": [0, 40],
+      "associations": ["anti", "independent", "correlated"]
+    },
+    "asymmetric-between-hubs": {
       "seed": 9, "draws": 3,
       "n": [2, 4], "t": [2, 5], "p": [1, 3],
       "durations": [5, 30], "hub_distance": 30, "detour": 1.25, "costs": [0, 40],
