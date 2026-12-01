@@ -14,7 +14,8 @@ Points Q = {0, L} and the positions; gaps = the intervals between consecutive po
              the canonical schedule and, separately, random valid orders with a random matching; the
              earliest-start template simulated by flowplan.simulate (cost of the walks, makespan equal to the
              heaviest chain, L + 2 max B when no link is late; a cyclic precedence graph seen by both);
-             chunk configurations (Corollary 3.3) never have a late link
+             chunk configurations (Corollary 3.3) never have a late link; a configuration of one plane has none
+             in canonical order (Corollary 12.6)
   fronts     (needs ortools) random line instances, every level from the work bound to the cheapest
              point: F (flowplan's CP-SAT model), R_te, CR (walks with coverage), E (the piece program, and
              again by the dynamic programme of section 6); Theorem A (E = CR = R_te <= F) at every level,
@@ -29,6 +30,15 @@ Points Q = {0, L} and the positions; gaps = the intervals between consecutive po
   ablate     each hypothesis removed: durations off the line metric (a plan below E), a negative cost (a
              plan below E; the trimming raises the cost); Example 7.1 (an order other than the canonical one
              avoids a late link) and Example 7.2 (a configuration without a plan within L + 2 max B)
+  exact      (needs ortools) section 12: feasible plans with excess cover (flowplan's model: the flight time
+             maximised; least-cost plans with the most flight time; plans of cost at most F(M) + 13 with the
+             most flight time); their chains (Lemma 12.2(a)), made greedy (Lemma 12.2(b)); Lemma 12.3 on every
+             front (the least number of chains waiting across a front, by a dynamic programme); the plane flow
+             that flies exactly the greedy chains (Theorem 12.4), turned into a plan simulated by
+             flowplan.simulate, with exact cover and makespan <= M; the ablation (the chains of last crossings
+             can fail Lemma 12.3 and the flow; Example 12.5); on the least-cost plans with excess, a plan of the
+             same cost flying exactly their greedy chains (Conjecture 12.7; a failure stops the run); on the
+             others, how often flying them costs more (Example 12.8, also checked)
 
 usage: python3 line_checks.py lemmas <trials> <seed>
        python3 line_checks.py templates <trials> <seed>
@@ -37,6 +47,7 @@ usage: python3 line_checks.py lemmas <trials> <seed>
        python3 line_checks.py highs
        python3 line_checks.py search <p> <n> <Lmax> <tmax> [processes]
        python3 line_checks.py ablate <trials> <seed>
+       python3 line_checks.py exact <instances> <seed> [pmax processes]
 """
 import itertools
 import math
@@ -804,6 +815,9 @@ def check_schedule(I, t, p, cfg, cnt, tag, rng=None):
     if rng is None:
         need(cc == sum(I.g(x) for x in cfg), "canonical template cost", cc)
     need(mm == ms == hc, "template makespan against the heaviest chain", mm, ms, hc)
+    if rng is None and len(cfg) == 1:
+        need(late == 0, "Corollary 12.6: a one-plane configuration with a late link in canonical order", cfg)
+        cnt[tag + " with one plane (no late link, Corollary 12.6)"] += 1
     if late == 0:
         need(mm == I.L + 2 * max(B), "no late link but makespan", mm)
         cnt[tag + " without late link (makespan L + 2 max B)"] += 1
@@ -1204,6 +1218,378 @@ def run_ablate(trials, seed):
           f"(every valid order fails the turn count); the chunk configuration {ch}, also of loads 5, has no late link")
 
 
+# --- mode exact (section 12) ---------------------------------------------------------------------------
+
+
+def _flow_model(I, t, p, M, objective, rng=None, fixed=None, bound=None):
+    """flowplan's flow model (as model_F) with another objective: "flight" maximises the planes' flight time
+    (with random tie-breaks: plans with much excess cover), "cost" minimises the cost and then maximises the
+    flight time (cost-optimal plans with as much excess as possible), "near" maximises the flight time among the
+    plans of cost at most `bound` (random tie-breaks), "min" minimises the cost. `fixed`, a Counter of (gap,
+    start time), prescribes the planes' forward crossings of every gap at every time (section 12, Conjecture
+    12.7). Returns None or (cost, routes, journeys), the plan simulated by flowplan.simulate."""
+    from ortools.sat.python import cp_model
+    d, db, D = I.flow_instance()
+    n, arcs, out_arcs, in_arcs, nodes = FP._structure(d, db, D, t, p, M)
+    G = n + 1
+    m = cp_model.CpModel()
+    y = [m.NewIntVar(0, p, "") for _ in arcs]
+    z = [m.NewIntVar(0, 0 if fl and (b == 0 or x == G) else t, "") for (x, ta, b, tb, fl) in arcs]
+    for var, units in ((y, p), (z, t)):
+        for node in nodes:
+            rhs = units if node == (0, 0) else (-units if node == (G, M) else 0)
+            m.Add(sum(var[k] for k in out_arcs.get(node, [])) - sum(var[k] for k in in_arcs.get(node, [])) == rhs)
+    for k, arc in enumerate(arcs):
+        if arc[4]:
+            m.Add(z[k] <= y[k])
+    pos = lambda x: 0 if x == 0 else (I.L if x == G else I.a[x - 1])
+    if fixed is not None:
+        cross = {}
+        for k, (u, tu, v, tv, fl) in enumerate(arcs):
+            if fl and pos(v) > pos(u):
+                for g, (lo, hi) in enumerate(I.gaps):
+                    if pos(u) <= lo and hi <= pos(v):
+                        cross.setdefault((g, tu + lo - pos(u)), []).append(k)
+        for key in set(cross) | set(fixed):
+            m.Add(sum(y[k] for k in cross.get(key, [])) == fixed.get(key, 0))
+    cost = sum(FP._landing_cost(I.c, n, arc) * y[k] for k, arc in enumerate(arcs))
+    flight = sum((tb - ta) * y[k] for k, (u, ta, v, tb, fl) in enumerate(arcs) if fl)
+    if objective == "flight":
+        m.Maximize(10 * flight + sum(rng.randint(0, 3) * y[k] for k, arc in enumerate(arcs) if arc[4]))
+    elif objective == "near":
+        m.Add(cost <= bound)
+        m.Maximize(10 * flight + sum(rng.randint(0, 3) * y[k] for k, arc in enumerate(arcs) if arc[4]))
+    elif objective == "cost":
+        m.Minimize((2 * p * M + 1) * cost - flight)
+    else:
+        m.Minimize(cost)
+    s = _cp_solve(m)
+    if s is None:
+        return None
+    yv = [s.Value(v) for v in y]
+    zv = [s.Value(v) for v in z]
+    cc = sum(FP._landing_cost(I.c, n, arc) * yv[k] for k, arc in enumerate(arcs))
+    routes, journeys = FP.decompose(n, arcs, yv, zv, p, t, M)
+    c2, mm = FP.simulate(d, db, I.c, D, t, p, routes, journeys)
+    need(c2 == cc and mm <= M, "simulation", c2, cc, mm, M)
+    return cc, routes, journeys
+
+
+def gap_system(I, routes, journeys):
+    """Section 12: the planes' crossings of single gaps (Counters of (gap, start time), forward and backward: the
+    plane flow of Lemma 12.2(a)) and its chains: for every passenger, the start time of its last forward crossing
+    of every gap."""
+    pos = {0: 0, I.n + 1: I.L}
+    pos.update({i + 1: x for i, x in enumerate(I.a)})
+    fwd, bwd = Counter(), Counter()
+    for legs in routes:
+        for (u, v, ta, tb) in legs:
+            for g, (lo, hi) in enumerate(I.gaps):
+                if pos[u] <= lo and hi <= pos[v]:
+                    fwd[(g, ta + lo - pos[u])] += 1
+                elif pos[v] <= lo and hi <= pos[u]:
+                    bwd[(g, ta + pos[u] - hi)] += 1
+    chains = []
+    for jn in journeys:
+        last = {}
+        for (q, j) in jn:
+            u, v, ta, tb = routes[q][j]
+            if pos[v] > pos[u]:
+                for g, (lo, hi) in enumerate(I.gaps):
+                    if pos[u] <= lo and hi <= pos[v]:
+                        last[g] = ta + lo - pos[u]
+        need(len(last) == len(I.gaps), "a passenger misses a gap")
+        chains.append([last[g] for g in range(len(I.gaps))])
+    return fwd, bwd, chains
+
+
+def check_chains(I, M, fwd, chains):
+    """Lemma 12.2(a): every chain crosses the gaps in order, within [0, M]; no forward crossing carries more chains
+    than planes fly it."""
+    gl = [hi - lo for lo, hi in I.gaps]
+    for ch in chains:
+        need(ch[0] >= 0 and ch[-1] + gl[-1] <= M, "chain outside [0, M]", ch)
+        need(all(ch[g + 1] >= ch[g] + gl[g] for g in range(len(gl) - 1)), "chain not in order", ch)
+    cnt = Counter((g, ch[g]) for ch in chains for g in range(len(gl)))
+    need(all(cnt[k] <= fwd.get(k, 0) for k in cnt), "a crossing carries more chains than planes")
+
+
+def waiting(I, chains, k, tau):
+    """Q: the chains on the waiting arc at the point Q[k] from tau to tau + 1 (arrived by tau, leaving later)."""
+    gl = [hi - lo for lo, hi in I.gaps]
+    m = len(gl)
+    n = 0
+    for ch in chains:
+        arr = 0 if k == 0 else ch[k - 1] + gl[k - 1]
+        dep = ch[k] if k < m else math.inf
+        n += arr <= tau < dep
+    return n
+
+
+def greedy_violations(I, fwd, chains):
+    """Property (G) of Lemma 12.2(b): forward crossings with a free seat leaving a point while a chain waits there."""
+    m = len(I.gaps)
+    cnt = Counter((g, ch[g]) for ch in chains for g in range(m))
+    return sum(1 for (g, s0), k in fwd.items() if cnt[(g, s0)] < k and waiting(I, chains, g, s0) > 0)
+
+
+def greedify(I, fwd, chains):
+    """Lemma 12.2(b): while a forward crossing with a free seat leaves a point while a chain waits there, move the
+    chain onto it (the sum of the chains' start times drops). Changes the chains in place; returns the moves."""
+    m = len(I.gaps)
+    gl = [hi - lo for lo, hi in I.gaps]
+    moves = 0
+    while True:
+        cnt = Counter((g, ch[g]) for ch in chains for g in range(m))
+        hit = None
+        for (g, s0), k in sorted(fwd.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+            if cnt[(g, s0)] >= k:
+                continue
+            for ch in chains:
+                arr = 0 if g == 0 else ch[g - 1] + gl[g - 1]
+                if arr <= s0 < ch[g]:
+                    hit = (ch, g, s0)
+                    break
+            if hit:
+                break
+        if hit is None:
+            return moves
+        ch, g, s0 = hit
+        before = sum(ch)
+        ch[g] = s0
+        need(sum(ch) < before, "greedy move without progress")
+        moves += 1
+
+
+def cut_value(I, chains, T, M):
+    """W_C of Lemma 12.3: the chains on the waiting arcs that leave the region under the front T (the arc at Q[k]
+    from T[k] to T[k] + 1, when 0 <= T[k] < M)."""
+    return sum(waiting(I, chains, k, T[k]) for k in range(len(I.Q)) if 0 <= T[k] < M)
+
+
+def min_cut_value(I, chains, M):
+    """The least W_C(T) over the fronts T with T(0) >= 0 and T(L) < M (Lemma 12.3), by a dynamic programme over
+    the points: T(Q[k]) >= T(Q[k - 1]) - (gap length), values in {-1, ..., M}. Returns (value, a front)."""
+    gl = [hi - lo for lo, hi in I.gaps]
+    m = len(gl)
+    vals = list(range(-1, M + 1))
+    def w(k, tau):
+        return waiting(I, chains, k, tau) if 0 <= tau < M else 0
+    best = {tau: (w(0, tau), [tau]) for tau in vals if tau >= 0}
+    for k in range(1, m + 1):
+        nxt = {}
+        for tau in vals:
+            if k == m and tau >= M:
+                continue
+            cands = [v for prev, v in best.items() if prev <= tau + gl[k - 1]]
+            if not cands:
+                continue
+            b = min(cands, key=lambda v: v[0])
+            nxt[tau] = (b[0] + w(k, tau), b[1] + [tau])
+        best = nxt
+    return min(best.values(), key=lambda v: v[0])
+
+
+def fly_chains(I, t, p, M, chains):
+    """Theorem 12.4: a plane flow on the gap network flying exactly the chains' forward crossings, backward
+    crossings and waiting free (CP-SAT), decomposed into p routes of legs between adjacent points, every chain
+    given to the legs of its crossings. Returns (routes, journeys) in flowplan's format, or None if no such flow."""
+    from ortools.sat.python import cp_model
+    m = len(I.gaps)
+    gl = [hi - lo for lo, hi in I.gaps]
+    E = Counter((g, ch[g]) for ch in chains for g in range(m))
+    md = cp_model.CpModel()
+    out, inn = {}, {}
+    wait, back = {}, {}
+    def link(a, b, v):
+        out.setdefault(a, []).append(v)
+        inn.setdefault(b, []).append(v)
+    for k in range(m + 1):
+        for tau in range(M):
+            wait[(k, tau)] = md.NewIntVar(0, p, "")
+            link((k, tau), (k, tau + 1), wait[(k, tau)])
+    for g in range(m):
+        for tau in range(M + 1 - gl[g]):
+            link((g, tau), (g + 1, tau + gl[g]), E.get((g, tau), 0))
+            back[(g, tau)] = md.NewIntVar(0, p, "")
+            link((g + 1, tau), (g, tau + gl[g]), back[(g, tau)])
+    for k in range(m + 1):
+        for tau in range(M + 1):
+            rhs = p if (k, tau) == (0, 0) else (-p if (k, tau) == (m, M) else 0)
+            md.Add(sum(out.get((k, tau), [])) - sum(inn.get((k, tau), [])) == rhs)
+    s = _cp_solve(md)
+    if s is None:
+        return None
+    rw = {key: s.Value(v) for key, v in wait.items()}
+    rb = {key: s.Value(v) for key, v in back.items()}
+    rf = Counter(E)
+    loc = [I.loc[x] for x in I.Q]
+    routes = []
+    for _ in range(p):
+        k, tau, legs = 0, 0, []
+        while (k, tau) != (m, M):
+            if k < m and rf[(k, tau)] > 0:
+                rf[(k, tau)] -= 1
+                legs.append((loc[k], loc[k + 1], tau, tau + gl[k]))
+                tau += gl[k]
+                k += 1
+            elif k > 0 and rb.get((k - 1, tau), 0) > 0:
+                rb[(k - 1, tau)] -= 1
+                legs.append((loc[k], loc[k - 1], tau, tau + gl[k - 1]))
+                tau += gl[k - 1]
+                k -= 1
+            else:
+                need(rw.get((k, tau), 0) > 0, "decomposition stuck")
+                rw[(k, tau)] -= 1
+                tau += 1
+        routes.append(legs)
+    seats = {}
+    for q, legs in enumerate(routes):
+        for j, (u, v, ta, tb) in enumerate(legs):
+            if I.Q[loc.index(v)] > I.Q[loc.index(u)]:
+                seats.setdefault((loc.index(u), ta), []).append((q, j))
+    journeys = [[seats[(g, ch[g])].pop() for g in range(m)] for ch in chains]
+    return routes, journeys
+
+
+EX_125 = dict(L=3, a=[1, 2], t=2, p=1, M=11,
+              routes=[[(0, 1, 0, 1), (1, 2, 1, 2), (2, 0, 2, 4), (0, 1, 4, 5), (1, 2, 5, 6), (2, 3, 6, 7),
+                       (3, 1, 7, 9), (1, 2, 9, 10), (2, 3, 10, 11)]],
+              journeys=[[(0, 0), (0, 1), (0, 5)], [(0, 3), (0, 7), (0, 8)]])
+EX_128 = dict(L=3, a=[1, 2], c=[1, 0], t=2, p=1, M=11,
+              routes=[[(0, 1, 0, 1), (1, 0, 1, 2), (0, 2, 2, 4), (2, 0, 4, 6), (0, 2, 6, 8), (2, 3, 8, 9),
+                       (3, 2, 9, 10), (2, 3, 10, 11)]],
+              journeys=[[(0, 2), (0, 7)], [(0, 4), (0, 5)]])
+
+
+def exact_instance(task):
+    try:
+        return _exact_instance(task)
+    except Unfinished as ex:
+        return dict(unfinished=str(ex))
+
+
+def _exact_instance(task):
+    seed, pmax = task
+    rng = random.Random(seed)
+    cnt = Counter()
+    n = rng.randint(1, 4)
+    L = rng.randint(n + 1, 9)
+    a = sorted(rng.sample(range(1, L), n))
+    c = [rng.choice([0, 1, 2, 3, 5, 8, 13]) for _ in range(n)]
+    p = rng.randint(1, pmax)
+    t = rng.randint(p, p + 3)
+    I = Line(L, a, c)
+    K = least_load(I, t, p)
+    M = L + 2 * K + rng.randint(0, 6)
+    d, db, D = I.flow_instance()
+    best = None
+    for objective in ("flight", "cost", "near"):
+        if objective == "near":
+            if best is None:
+                continue
+            res = _flow_model(I, t, p, M, "near", rng, bound=best + rng.randint(1, 13))
+        else:
+            res = _flow_model(I, t, p, M, objective, rng)
+        if res is None:
+            cnt["levels without a plan"] += 1
+            break
+        cost, routes, journeys = res
+        if objective == "cost":
+            best = cost
+        tag = {"flight": "plans (flight time maximised)", "cost": "least-cost plans (most flight time)",
+               "near": "plans of cost at most F(M) + 13 (most flight time)"}[objective]
+        cnt[tag] += 1
+        fwd, bwd, chains = gap_system(I, routes, journeys)
+        excess = sum(fwd.values()) > t * len(I.gaps)
+        cnt[tag + " with excess cover"] += excess
+        check_chains(I, M, fwd, chains)
+        last = [list(ch) for ch in chains]
+        moves = greedify(I, fwd, chains)
+        check_chains(I, M, fwd, chains)
+        need(greedy_violations(I, fwd, chains) == 0, "greedy chains violate (G)")
+        cnt["greedy moves"] += moves
+        w, T = min_cut_value(I, chains, M)
+        need(w >= t - p, "Lemma 12.3: fewer than t - p chains wait across the front", T)
+        cnt["plans whose greedy chains pass Lemma 12.3 on every front (exact minimum)"] += 1
+        if min_cut_value(I, last, M)[0] < t - p:
+            cnt["plans whose chains of last crossings fail Lemma 12.3 on some front (ablation)"] += 1
+        flown = fly_chains(I, t, p, M, chains)
+        need(flown is not None, "Theorem 12.4: no plane flow flies the greedy chains", L, a, t, p, M)
+        r2, j2 = flown
+        c2, m2 = FP.simulate(d, db, I.c, D, t, p, r2, j2)
+        need(m2 <= M and plan_coverage(I, r2) == [t - p] * len(I.gaps), "Theorem 12.4: plan", m2, plan_coverage(I, r2))
+        cnt["exact plans built and simulated (Theorem 12.4)"] += 1
+        if excess and fly_chains(I, t, p, M, last) is None:
+            cnt["chains of last crossings that no plane flow flies (ablation)"] += 1
+        if objective != "flight" and excess:
+            E = Counter((g, ch[g]) for ch in chains for g in range(len(I.gaps)))
+            fx = _flow_model(I, t, p, M, "min", fixed=E)
+            need(fx is not None, "a fixed-crossing plan exists by Theorem 12.4")
+            if cost == best:
+                need(fx[0] <= cost, "COUNTEREXAMPLE to Conjecture 12.7", L, a, c, t, p, M, fx[0], cost)
+                cnt["least-cost plans with excess whose greedy chains are flown at their cost (Conjecture 12.7)"] += 1
+            else:
+                cnt["plans of cost above F(M) (at most F(M) + 13) with excess"] += 1
+                if fx[0] > cost:
+                    cnt["plans of cost above F(M) with excess whose greedy chains cost more to fly (as Example 12.8)"] += 1
+                    print(f"  greedy chains dearer than their plan: L = {L}, positions {a}, costs {c}, t = {t}, p = {p}, "
+                          f"M = {M}: plan {cost}, flying its greedy chains {fx[0]}, F(M) = {best}", flush=True)
+    return dict(cnt=cnt)
+
+
+def run_exact(count, seed, pmax=5, procs=1):
+    # Example 12.5: chains that are not greedy, no plane flow flies them
+    S = EX_125
+    J = Line(S["L"], S["a"], [1, 1])
+    d, db, D = J.flow_instance()
+    c0, m0 = FP.simulate(d, db, J.c, D, S["t"], S["p"], S["routes"], S["journeys"])
+    fwd, bwd, chains = gap_system(J, S["routes"], S["journeys"])
+    check_chains(J, S["M"], fwd, chains)
+    need(chains == [[0, 1, 6], [4, 9, 10]], "Example 12.5: chains", chains)
+    need(cut_value(J, chains, [4, 3, 6, 5], S["M"]) == 0, "Example 12.5: the front (4, 3, 6, 5)")
+    need(min_cut_value(J, chains, S["M"])[0] < S["t"] - S["p"], "Example 12.5: cut")
+    need(fly_chains(J, S["t"], S["p"], S["M"], chains) is None, "Example 12.5: the last crossings are flown")
+    bad = [T for T in itertools.product(*[range(-1, S["M"] + 1)] * 4)
+           if T[0] >= 0 and T[-1] < S["M"] and all(T[k + 1] >= T[k] - 1 for k in range(3))
+           and cut_value(J, chains, list(T), S["M"]) < S["t"] - S["p"]]
+    moves = greedify(J, fwd, chains)
+    need(chains == [[0, 1, 6], [4, 5, 10]], "Example 12.5: greedy chains", chains)
+    flown = fly_chains(J, S["t"], S["p"], S["M"], chains)
+    need(flown is not None and plan_coverage(J, flown[0]) == [1, 1, 1], "Example 12.5: greedy chains not flown")
+    print(f"exact: Example 12.5 (plan of cost {c0}, makespan {m0}): the chains of last crossings {[[0, 1, 6], [4, 9, 10]]} "
+          f"fail Lemma 12.3 on {len(bad)} fronts, among them T = (4, 3, 6, 5), and no plane flow flies them; after "
+          f"{moves} greedy move the chains {chains} are flown with exact cover")
+    # Example 12.8: greedy chains of a plan that is not of least cost, dearer to fly than the plan
+    S = EX_128
+    J = Line(S["L"], S["a"], S["c"])
+    d, db, D = J.flow_instance()
+    c0, m0 = FP.simulate(d, db, J.c, D, S["t"], S["p"], S["routes"], S["journeys"])
+    fwd, bwd, chains = gap_system(J, S["routes"], S["journeys"])
+    greedify(J, fwd, chains)
+    need(sorted(chains) == [[0, 3, 10], [2, 7, 8]], "Example 12.8: greedy chains", chains)
+    E = Counter((g, ch[g]) for ch in chains for g in range(3))
+    fx = _flow_model(J, S["t"], S["p"], S["M"], "min", fixed=E)
+    f0 = model_F(J, S["t"], S["p"], S["M"])
+    need(c0 == 1 and fx[0] == 2 and f0[0] == 0, "Example 12.8", c0, fx[0], f0[0])
+    print(f"exact: Example 12.8: the plan costs {c0} (makespan {m0}), flying its greedy chains {sorted(chains)} costs at "
+          f"least {fx[0]}, and F({S['M']}) = {f0[0]}")
+    tasks = [(seed * 100003 + k, pmax) for k in range(count)]
+    if procs > 1:
+        import multiprocessing as mp
+        with mp.Pool(procs) as pool:
+            res = list(pool.imap_unordered(exact_instance, tasks))
+    else:
+        res = [exact_instance(x) for x in tasks]
+    unf = sum(1 for r in res if "unfinished" in r)
+    tot = Counter()
+    for r in res:
+        if "cnt" in r:
+            tot.update(r["cnt"])
+    print(f"exact: {count} instances ({unf} left out, a solve did not finish): {dict(sorted(tot.items()))}; "
+          f"every check holds")
+
+
 def _has_ortools():
     try:
         import ortools  # noqa: F401
@@ -1229,5 +1615,7 @@ if __name__ == "__main__":
         run_search(*[int(x) for x in sys.argv[2:7]])
     elif mode == "ablate":
         run_ablate(int(sys.argv[2]), int(sys.argv[3]))
+    elif mode == "exact":
+        run_exact(*[int(x) for x in sys.argv[2:6]])
     else:
         print(__doc__)
