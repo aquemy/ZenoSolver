@@ -82,6 +82,12 @@ The classes of the study, for an instance with $n$ cities:
 Words never have the same city twice in a row (a flight $x \to x$ never helps: §1 of the flow paper).
 R $\subseteq$ R2 $\subseteq$ A2, and S $\subseteq$ P $\subseteq$ X, P $\subseteq$ A2.
 
+> **Refuted (1 December 2026).** Conjecture 6.1 is false, already at costs 0: on the line instance $L = 12$,
+> cities at 1, 4, 8, 11, $p = 2$, $t = 3$, some plan has makespan 24, every plan of makespan at most 25 has a
+> segment landing at four cities, and class R first has a plan at 26. See Proposition 1.1 of
+> `doc/theory/general-crossed.md`, which also states the corrected Conjecture 2.1 (class FW). The study of
+> §5 did not meet such an instance: its generator almost never draws line instances.
+
 **Conjecture 6.1 (relays: split crossings and shuttles).** Assume (AΔ) and $1 \le p \le t$. Then $F(M) =
 F_{\rm R}(M)$ for every $M$. With durations at least 1, equivalently (Proposition 4.3), the front is the
 Pareto set of the relay configurations of class R with their least template value. As R $\subseteq$ R2,
@@ -103,7 +109,7 @@ durations.
 | Example 4.4: putting a plan's own segments in template order can make its precedence graph cyclic (and, on random plans, later) | (AΔ) | exact (simulation and graph search) |
 | Theorem 5.12 of the note for plans with a normal leg system (for instance the relay normal form) without a crossed full path | (T); (AΔ) for the relay normal form | proved in §6 by the aligned proof (its Remark 4 of §7) |
 | Lemma 6.2: a crossed full path without central rides is a chain of relays; in relay normal form without central rides, of split crossings | (AΔ) | proved |
-| Conjecture 6.1: R reproduces the front | (AΔ), $p \le t$ | **open**; holds at every front point of the study (CP-SAT) |
+| Conjecture 6.1: R reproduces the front | (AΔ), $p \le t$ | **false** (Proposition 1.1 of `general-crossed.md`, a line instance, proved by hand); held at every front point of the study (CP-SAT) |
 | its strong form, landing by landing | (AΔ), $p \le t$ | open; holds for every plan tested, for R and R2 (CP-SAT) |
 | one or two central flights per segment suffice (W$_1$, W$_2$) | (AΔ) | false: Example 5.1 (two solvers) and the flow paper's Example 6.7 |
 | relays between the two hubs suffice (W$^{IG,GI}$) | (AΔ) | false: Example 5.2 (two solvers) |
@@ -498,6 +504,12 @@ nothing to impose it (the class "all words with forward passengers" reaches ever
   note), which would give the front for every cost function at once.
 
 ## 6. The conjecture and the gap
+
+> **Refuted (1 December 2026).** Conjecture 6.1 is false, already at costs 0: on the line instance $L = 12$,
+> cities at 1, 4, 8, 11, $p = 2$, $t = 3$, some plan has makespan 24, every plan of makespan at most 25 has a
+> segment landing at four cities, and class R first has a plan at 26. See Proposition 1.1 of
+> `doc/theory/general-crossed.md`, which also states the corrected Conjecture 2.1 (class FW). The study of
+> §5 did not meet such an instance: its generator almost never draws line instances.
 
 **Conjecture 6.1** (restated). Assume (AΔ) and $1 \le p \le t$. Then $F(M) = F_{\rm R}(M)$ for every $M$:
 every feasible plan of cost $C$ and makespan $M$ is weakly dominated by the template of a relay
