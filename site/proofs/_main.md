@@ -27,4 +27,7 @@
 **The v2 checker on aligned certificates (H3)** · [Theorem 8.8](#node-theorem-8-8) [machine-checked]{.badge .ok}
 :   A format v2 certificate that lists `T+AL` and that `Cert2.check` accepts has aligned durations, which the checker tests, and lists exactly the Pareto front for every central table satisfying the hub triangles (T), in particular the triangle inequality (AΔ). With [Theorem 5.12](#node-theorem-5-12) [machine-checked]{.badge .ok} (schedulable domination for aligned instances) and [Theorem 8.7](#node-theorem-8-7) [machine-checked]{.badge .ok} (the v2 checker under (A1-NS)).
 
+**The front without hand-over** · [Theorem 5.17](#node-theorem-5-17) [machine-checked]{.badge .ok}
+:   Under (H) alone, or under (A1-NS), for any durations, the front of the plans in which no passenger changes plane is the front of the partitions into groups of odd sizes; `solveFrontNH` computes it (Theorem 6.11) and `lake exe zeno-front --no-handover` runs it. With [Theorem 5.16](#node-theorem-5-16) [machine-checked]{.badge .ok} (the converse without hand-over) and [Theorem 6.11](#node-theorem-6-11) [machine-checked]{.badge .ok} (the verified solver without hand-over).
+
 :::
