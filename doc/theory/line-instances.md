@@ -32,10 +32,11 @@ obstruction.
    circulation theorem) flies exactly their crossings. So the least makespan of a line instance is that of a line
    template, Conjecture D holds when all costs are 0, and $F = F_E = E_{\rm tmpl} = E$ for one plane (Corollary
    12.6). The new plan's cost is not controlled: with costs, Conjecture D follows from flying the greedy chains of
-   a least-cost plan at its cost (Conjecture 12.7), which holds on every least-cost plan tried but fails for plans
-   that are not of least cost (Example 12.8); the dual form of the proof meets an obstruction at a city dearer than
-   its neighbours (§12.5). $F = E$ at 4,276 of the 4,280 levels computed; harmful waiting is rare, needs at least
-   three planes in the data, and none was found with two (Conjecture D2).
+   a least-cost plan at its cost (Conjecture 12.7), which holds on every least-cost plan tried but can fail for
+   plans that are not of least cost (Example 12.8); the dual form of the proof meets an obstruction at a city dearer
+   than its left neighbour and at least as dear as its right one (§12.5). $F = E$ at 4,276 of the 4,280 levels
+   computed; harmful waiting is rare, needs at least three planes in the data, and none was found with two
+   (Conjecture D2).
 
 Nothing here is machine-checked. Definitions, lemmas and numbers of `doc/theory/exact-front.md` (revision 3)
 are cited as "the note", those of `doc/theory/aligned-conjecture.md` as "the aligned paper", of
@@ -134,8 +135,8 @@ makespan at most $M$, so does a feasible plan whose planes fly over every gap ba
 Hence $F$, $F_E$ and $E_{\rm tmpl}$ are finite at the same levels: the least makespan of a line instance is the
 least $\tau(\sigma)$ over the schedules of line configurations, and Conjecture D holds when every cost is 0. For
 $p = 1$, $F = F_E = E_{\rm tmpl} = E$ (Corollary 12.6), so Conjectures D and D2 hold for one plane. With costs,
-Conjecture D follows from Conjecture 12.7 (§12.5), which is open; it concerns plans of least cost, and fails for
-others (Example 12.8).
+Conjecture D follows from Conjecture 12.7 (§12.5), which is open; it concerns plans of least cost, and can fail
+for others (Example 12.8).
 
 **Summary.**
 
@@ -156,7 +157,7 @@ others (Example 12.8).
 | Example 4.3: the same with $n = 4$, $p = 5$ | the instance | proved (by hand; also enumeration and two solvers) |
 | Example 4.4: $F(28) = 98 > 95 = E(28)$, both finite | the instance | CP-SAT only |
 | $F = E$ | — | **false** (Proposition C, Examples 4.3, 4.4); holds at 4,276 of 4,280 computed levels |
-| Conjecture D: $F = F_E$, the front is that of line templates | $p \le t$ | proved when all costs are 0 (Theorem 12.4) and for $p = 1$ (Corollary 12.6); **open with costs**, where it follows from Conjecture 12.7; holds at the 1,931 levels where $F_E$ was computed, at every level of the eight instances of the search (review, §11), at 4,785 levels of a third search (§5), and at 7,924 levels of the third review, targeted at a dear city (§11) |
+| Conjecture D: $F = F_E$, the front is that of line templates | $p \le t$ | proved when all costs are 0 (Theorem 12.4) and for $p = 1$ (Corollary 12.6); **open with costs**, where it follows from Conjecture 12.7; holds at the 1,931 levels where $F_E$ was computed, at every level of the eight instances of the search (review, §11), at 4,785 levels of a third search (§5), and at 7,924 levels (some trivial, $F = 0$) of the third review, targeted at a dear city (§11) |
 | Conjecture D2: $F = E$ for $p \le 2$ (the line case of Conjecture 7.3 of the flow paper) | $p \le 2$ | proved for $p = 1$ (Corollary 12.6; also the flow paper), and for $p = 2$ without relays (Corollary 3.4); open for $p = 2$ with relays; holds at 829 levels and on 2,775 instances at the balancing bound |
 | Computing $E$ | — | strongly NP-hard (it contains $P \Vert C_{\max}$, §6); polynomial for fixed $n$ |
 | Lemma 12.2: the plane flow of a plan, its chains, greedy chains | line instance | proved |
@@ -242,8 +243,8 @@ is $F^f$: the sweep into the first F, the $f - 1$ between two F, and the one aft
 is entered from a central bottom, and the crossing sweeps are the $f - i$ between two F and the one after the last
 F: $f + 1 - i$. If $i \ge f + 1$, it is $I\,F\,I\,F \cdots I\,F\,I^{i - f}$: no F follows an F or ends the part,
 so none. Sweeps between two P, or two S, or from a P into a middle part that begins with an I, join a central
-point. So the walk has $f
-+ \max(0, f + 1 - i)$ crossing sweeps, the lower bound of Lemma 1.3, and costs $g(\Pi)$. *Duration.* Lemma 1.1.
+point. So the walk has $f +
+\max(0, f + 1 - i)$ crossing sweeps, the lower bound of Lemma 1.3, and costs $g(\Pi)$. *Duration.* Lemma 1.1.
 $\square$
 
 ## 2. Trimming, and the proof of Theorem A
@@ -533,8 +534,8 @@ the note is the line instance $L = 4$, cities at 1 and 3: its point $(15, 8)$ is
 
 *The piece program.* $E$ at level $K = \lfloor (M - L)/2 \rfloor$ is the integer program over the counts
 $n_{k, q} \in \{0, \dots, t - p\}$ of every piece $q$ on every plane $k$: $\sum_{k, q \ni j} n_{k,q} = t - p$ for
-every gap $j$, $\sum_q |q|\,n_{k, q} \le K$, and the cost $\sum_k \big(\sum_q (c(u_q) + c(v_q))n_{k,q} + c_{\min}(f_k
-+ z_k)\big)$ with $z_k \ge f_k + 1 - i_k$, $z_k \ge 0$. There are $\binom{n + 2}{2}$ pieces.
+every gap $j$, $\sum_q |q|\,n_{k, q} \le K$, and the cost $\sum_k \big(\sum_q (c(u_q) + c(v_q))n_{k,q} + c_{\min}(f_k +
+z_k)\big)$ with $z_k \ge f_k + 1 - i_k$, $z_k \ge 0$. There are $\binom{n + 2}{2}$ pieces.
 
 *A dynamic programme.* For one plane, let $G[b]$ be the least $g(\Pi)$ over the multisets of load at most $K$ whose
 coverage vector (gap by gap) is $b \in \{0, \dots, t - p\}^{n+1}$. Then $E$ is the least $\sum_k G[b_k]$ over $b_1 +
@@ -655,7 +656,7 @@ on small instances. Every plan, of a model or a template, is simulated by `flowp
 | `python3 line_checks.py search 3 3 12 8 2` (needs `ortools`) | every instance with $p = 3$, three cities, $L \le 12$, $3 < t \le 8$: 2,475 | least makespan above $L + 2K^*$ on two: Proposition C and its mirror |
 | `python3 line_checks.py search 2 3 10 7 2` (needs `ortools`) | every instance with $p = 2$, three cities, $L \le 10$, $2 < t \le 7$: 1,050 | none above $L + 2K^*$ |
 | `python3 line_checks.py ablate 3000 1` | the hypotheses of §8 and Examples 7.1, 7.2 | the line metric: a plan below $E$; costs $\ge 0$: a plan below $E$, Lemma 2.1 itself fails (one plane, $H = 0$, two pieces $[0, 2]$ with $c(2) = -1$: $g = -3$ against $-1$), and a step of the trimming raises the cost on 2,121 of 3,000 families with negative costs; orders: on 51 random merged configurations the canonical order has a late link that another order of the same cost avoids (Example 7.1 is the one printed); Example 7.2: every valid order fails the turn count, the chunk configuration has no late link |
-| `LINE_TL=300 python3 line_checks.py exact 240 7 5 6` (needs `ortools`) | Examples 12.5 and 12.8; 240 random line instances ($n \le 4$, $L \le 9$, $p \le 5$, $p \le t \le p + 3$, costs from $\{0, 1, 2, 3, 5, 8, 13\}$), one level $M$ between $L + 2K^*$ and $L + 2K^* + 6$, three plans there: the flight time maximised (random tie-breaks), a least-cost plan with the most flight time, and a plan of cost at most $F(M) + 13$ with the most flight time; 5 instances left out, a solve not finished in 300 s | Example 12.5: the chains of last crossings, $(0, 1, 6)$ and $(4, 9, 10)$, fail Lemma 12.3 on 9 fronts, among them $(4, 3, 6, 5)$, no plane flow flies them, and one greedy move gives the chains $(0, 1, 6)$, $(4, 5, 10)$, flown with exact cover; Example 12.8: plan of cost 1, its greedy chains flown at cost 2 at least, $F(11) = 0$; 705 plans simulated (187, 58 and 156 with excess cover); their chains checked (Lemma 12.2(a)), made greedy (874 moves) and checked for (G); Lemma 12.3 on every front of all 705 (exact minimum by a dynamic programme; the chains of last crossings fail it on 4 plans); Theorem 12.4: on all 705 plans a plane flow flies exactly the greedy chains, and the plan built from it, simulated by `flowplan.simulate`, has exact cover and makespan at most $M$ (the chains of last crossings are not flown on 4 plans); Conjecture 12.7: on all 58 least-cost plans with excess cover, a plan of the same cost flies exactly their greedy chains; on 1 of the 156 other plans with excess, flying them costs more (as in Example 12.8) |
+| `LINE_TL=300 python3 line_checks.py exact 240 7 5 5` (needs `ortools`) | Examples 12.5 and 12.8; 240 random line instances ($n \le 4$, $L \le 9$, $p \le 5$, $p \le t \le p + 3$, costs from $\{0, 1, 2, 3, 5, 8, 13\}$), one level $M$ between $L + 2K^*$ and $L + 2K^* + 6$, three plans there: the flight time maximised (random tie-breaks), a least-cost plan with the most flight time, and a plan of cost at most $F(M) + 13$ with the most flight time; 5 instances left out, a solve not finished in 300 s | Example 12.5: the chains of last crossings, $(0, 1, 6)$ and $(4, 9, 10)$, fail Lemma 12.3 on 9 fronts, among them $(4, 3, 6, 5)$, no plane flow flies them, and one greedy move gives the chains $(0, 1, 6)$, $(4, 5, 10)$, flown with exact cover; Example 12.8: plan of cost 1, its greedy chains flown at cost 2 at least, $F(11) = 0$; 705 plans simulated (187, 58 and 156 with excess cover); their chains checked (Lemma 12.2(a)), made greedy (874 moves) and checked for (G); Lemma 12.3 on every front of all 705 (exact minimum by a dynamic programme; the chains of last crossings fail it on 4 plans); Theorem 12.4: on all 705 plans a plane flow flies exactly the greedy chains, and the plan built from it, simulated by `flowplan.simulate`, has exact cover and makespan at most $M$ (the chains of last crossings are not flown on 4 plans); Conjecture 12.7: on all 77 least-cost plans with excess cover (58 of the second kind, 19 of the third kind whose cost is $F(M)$), a plan of the same cost flies exactly their greedy chains; on 1 of the 137 plans of cost above $F(M)$ with excess, flying them costs more, as in Example 12.8 ($L = 8$, cities 4, 6, 7 with costs 0, 1, 8, $t = 7$, $p = 5$, $M = 17$: 3 against 2, and $F(17) = 0$) |
 
 The random study, the searches and the two-plane and larger-$p$ front comparisons of §5 ran from scratch scripts
 with the same models (not in the repository; `fronts` and `search` are their samples in the repository). The
@@ -666,8 +667,8 @@ Not checked separately: Lemma 1.2 on connected flow configurations (it is checke
 Lemma 3.1(b) (the normal form is the aligned paper's, checked by `aligned_checks.py`); Corollary 3.2 is checked
 through $F_E$ only where $F_E = F$. In `exact`, the plane flow of Theorem 12.4 is found by CP-SAT, not by the
 circulation theorem, and the template that Corollary 3.2 makes of the plan built is not computed (Lemma 3.1(b) is
-not implemented here); the third search of §5 and the 300 cost-optimal plans of §12.5 ran from scratch scripts with the same
-models.
+not implemented here); the third search of §5 and the 300 cost-optimal plans (60 with excess cover) of §12.5 ran
+from scratch scripts with the same models.
 
 ## 10. Lean plan
 
@@ -795,8 +796,10 @@ the least number of chains waiting across a front, its own max-flow circulation 
 plans built without a solver (892 with diagonal legs, 1,478 with a passenger carried backwards, 217 with a passenger
 taken out of $C_G$, $t = p$ and $n = 1$ included), Lemma 12.3 held on every front (7,236,660 fronts enumerated on
 1,582 small cases) and the construction of Theorem 12.4 gave a plan with exact cover every time; on 15,000 chain
-systems that are not greedy, the front criterion and a max-flow agreed (186 infeasible); the ordering behind
-Corollary 12.6 held on 29,473 multisets of pieces; $F = F_E$ at 7,924 levels of 2,652 instances with one dear city.
+systems that are not necessarily greedy (the passengers' own chains and random perturbations of them and of greedy
+chains), the front criterion and a max-flow agreed (186 infeasible); the ordering behind Corollary 12.6 held on
+29,473 multisets of pieces; $F = F_E$ at 7,924 levels of 2,652 instances with one dear city (each from its least
+makespan until $F = 0$ or 8 levels, so up to 2,652 of these levels are trivial, $F = F_E = 0$).
 It found the proofs of Lemmas 12.2 and 12.3, Theorem 12.4, Corollary 12.6 and Example 12.5 correct, and:
 
 1. *Conjecture 12.7 (then numbered 12.6; it and the corollary on one plane were swapped so that the numbers follow
@@ -815,7 +818,8 @@ It found the proofs of Lemmas 12.2 and 12.3, Theorem 12.4, Corollary 12.6 and Ex
    not" was contradicted; the evidence paragraph is rewritten.
 5. *Script*: the check of Conjecture 12.7 counted plans without excess cover (vacuous), ran only on cost-optimal plans
    and printed "every check holds" whatever it found; it now counts plans with excess, stops on a failure, and also
-   runs plans of cost at most $F(M) + 13$, counting the failures expected there (Example 12.8 is checked).
+   runs plans of cost at most $F(M) + 13$, those of cost $F(M)$ counting as least-cost plans and the failures among
+   the others being counted (Example 12.8 is checked).
 6. *Script*: Lemma 12.3 was tested on 30 random fronts per plan, which never caught the chains of last crossings
    failing; it is now tested on every front, by a dynamic programme.
 7. *Script*: `exact` never drew $t = p$ (it does now), and Example 12.5's chains, front and greedy chains were printed,
@@ -827,6 +831,20 @@ It found the proofs of Lemmas 12.2 and 12.3, Theorem 12.4, Corollary 12.6 and Ex
     potential of every node of the tail point on both headings; §5 says that its search was capped at 12 levels above
     the bound.
 
+*Second round.* The same reviewer checked the fixes (and the dynamic programme `min_cut_value` against its own on
+9,000 chain systems and against all fronts on 1,983) and found: Example 12.8 had been cited for the conflict of the
+greedy and lazy steps, which it does not show (its greedy moves are on a gap whose right end is dearer, where the
+outline prescribes the lazy step, and its passengers' own chains are flown at cost 0), now cited for what it shows;
+its proof did not say why the second turn is at 1 (now: no forward crossing of $(0, 1)$ remains); the "4 of 405
+near-optimal plans" were one plan counted under two cost vectors and two greedy orders (corrected); the record above
+called "not greedy" chain systems that are not necessarily greedy, and its 7,924 levels include trivial ones (both
+corrected); §9 and §12.5 disagreed on the scratch plans (now 300 cost-optimal plans, 60 with excess); strict wording
+("dearer than its neighbours", "fails for others") remained in places (now the weak form, and "can fail"); `exact`
+counted plans of the third kind whose cost is $F(M)$ among the plans that are not of least cost (now tested as
+least-cost plans; the replay confirmed 77 and 137, and that the single failure, of cost 2 at a level where $F = 0$, is
+not of least cost); the README still said "random fronts"; and Conjecture 12.7 left the choice of the greedy chain
+system implicit (now "some greedy chain system", the form that the evidence tests).
+
 **Open points.**
 
 * **Conjecture D (exact cover) with costs**: every plan is weakly dominated by a plan whose planes cover every gap
@@ -836,7 +854,8 @@ It found the proofs of Lemmas 12.2 and 12.3, Theorem 12.4, Corollary 12.6 and Ex
   Example 12.8). The dual form of Lemma 12.3 has a cost version at every gap, but greedy and lazy steps conflict at a
   city dearer than its left neighbour and at least as dear as its right one, and Example 12.8 shows that a proof must
   use the optimality of the plan (§12.5). Evidence: $F = F_E$ at every level computed (1,931 levels, Example 4.4, the
-  4,785 levels of the third search of §5 and the 7,924 levels of the third review, targeted at a dear city), and
+  4,785 levels of the third search of §5 and the 7,924 levels, some trivial, of the third review, targeted at a dear
+  city), and
   Conjecture 12.7 on every least-cost plan tried.
 * **Conjecture D2 (two planes)**: $F = E$ for $p \le 2$. Proved for $p = 1$ (Corollary 12.6) and without relays
   (Corollary 3.4); open for $p = 2$ with relays. Theorem 12.4 makes the least makespan that of a template, but not
@@ -1013,7 +1032,8 @@ of Theorem 12.4 would give it:
 
 **Conjecture 12.7 (greedy chains of a least-cost plan at no larger cost).** Let a feasible plan of a line instance
 have makespan at most $M$ and the least cost $F(M)$ of that level. Then some feasible plan of cost $F(M)$ and
-makespan at most $M$ has as forward crossings exactly those of greedy chains of it (Lemma 12.2(b)); in particular
+makespan at most $M$ has as forward crossings exactly those of some greedy chain system of it (Lemma 12.2(b)); in
+particular
 $F_E(M) = F(M)$.
 
 The hypothesis that the plan has the least cost cannot be dropped:
@@ -1026,17 +1046,21 @@ crossing of $(0, 1)$ at 2; they leave the points 0, 1, 2 at the times 0, 3, 10 (
 every greedy chain system of this plane flow has these crossings (those of $(1, 2)$ and $(2, 3)$ are forced by $C
 \le Y$, and a chain on $(0, 1)$ at 6 would wait at 0 while an earlier crossing has a free seat). A plan with exactly
 these forward crossings has one plane, which flies them in the order of their times: after $(0, 1)$ at 0 it must fly
-back to 0 for $(0, 1)$ at 2, a turn at 1, and after $(1, 2)$ at 3 it must come back to 1 for $(1, 2)$ at 7, a second
-turn at 1. So it costs at least 2 ($F(11) = 0$: the plane can land at city 2 only). The plan is not of least cost,
-and the turn cost of every plane flow flying its greedy chains (2) exceeds that of the plan (1), so the relaxed
-statement below also fails for it.
+back to 0 for $(0, 1)$ at 2, a turn at 1; after that no forward crossing of $(0, 1)$ remains, so the plane never
+crosses $(0, 1)$ backwards again, and after $(1, 2)$ at 3 it must come back to 1 for $(1, 2)$ at 7, a second turn
+at 1. So it costs at least 2 ($F(11) = 0$: the plane can land at city 2 only). The plan is not of least cost, and the
+turn cost of every plane flow flying its greedy chains (2) exceeds that of the plan (1), so the relaxed statement
+below also fails for it. Here the greedy moves are made on the gap $(0, 1)$, whose right end is the dearer: the
+outline below prescribes the lazy step there, and its chains (here the passengers' own: no lazy or greedy move
+applies) are flown at cost 0.
 
-*Evidence for Conjecture 12.7.* On every least-cost plan with excess cover of `line_checks.py exact` (cost
-minimised, then flight time maximised, so with as much excess as the optimum allows), some plan of the same cost flies
-exactly its greedy chains (58 plans, §9); so did the 60 such plans of a scratch study and the 1,238 of the third
-review (369 instances, §11). Plans that are not of least cost fail it now and then (Example 12.8; 1 of the
-156 plans with excess cover of cost at most $F(M) + 13$ in `exact`, and 4 of 405 near-optimal plans in the third review).
-Evidence for Conjecture D itself is in §5 and §11.
+*Evidence for Conjecture 12.7.* On every least-cost plan with excess cover of `line_checks.py exact` (77 plans, §9,
+chosen with as much excess as the least cost allows), some plan of the same cost flies exactly its greedy chains; so
+did the 60 such plans of a scratch study and the 1,238 of the third review (369 instances, §11). Plans that are not
+of least cost fail it now and then (Example 12.8; 1 of the 137 plans with excess cover of cost between $F(M) + 1$
+and $F(M) + 13$ in `exact`, and one of about 123 near-optimal plans with excess in the third review, the second
+instance of its first finding). Evidence for Conjecture D itself
+is in §5 and §11.
 
 *Where the proof stops* (an outline of an attempt, not a proof). Relax the cost of a plan to that of its turns (a
 turn at $x$ costs $c(x)$; landings that are not turns are free, among them the landing, at least $c_{\min}$, of a
@@ -1057,9 +1081,10 @@ waiting time weighted by the cost of the point, or keeps it and lowers the sum o
 crossing with a free seat can be treated by one of the two steps. But the two steps can undo each other at a city
 dearer than its left neighbour and at least as dear as its right one, where arriving crossings call for the lazy
 step and departing ones for the greedy one; every nonzero cost vector has such a city (the leftmost city of maximal
-cost), since the hubs cost 0. The conflict is real: in Example 12.8 the relaxed inequality fails at such a city (city
-1) for a plan that is not of least cost, and the third review found chains greedy at some gaps and lazy at the others
-that no plane flow flies at all, again around such a city (§11). So a proof of Conjecture 12.7 has to use the
-optimality of the plan, not only its feasibility, and the observed obstruction is a timed version of Case 2 of Lemma
-2.1 (move a turn to the cheaper end of a doubly covered gap without delaying a hand-over) at a city dearer than its
-neighbours.
+cost), since the hubs cost 0. The conflict is real: the third review found chains greedy at some gaps and lazy at the
+others, as above, that no plane flow flies at all, around such a city (§11, its second finding). Example 12.8 shows
+something else, that the greedy step fails when the head of the crossing is dearer, as the condition of the raising
+step predicts, and that a proof of Conjecture 12.7 has to use the optimality of the plan, not only its feasibility.
+The observed obstruction is a timed version of Case 2 of Lemma 2.1 (move a turn to the cheaper end of a doubly
+covered gap without delaying a hand-over) at a city dearer than its left neighbour and at least as dear as its right
+one.

@@ -1526,11 +1526,15 @@ def _exact_instance(task):
             E = Counter((g, ch[g]) for ch in chains for g in range(len(I.gaps)))
             fx = _flow_model(I, t, p, M, "min", fixed=E)
             need(fx is not None, "a fixed-crossing plan exists by Theorem 12.4")
-            if objective == "cost":
+            if cost == best:
                 need(fx[0] <= cost, "COUNTEREXAMPLE to Conjecture 12.7", L, a, c, t, p, M, fx[0], cost)
                 cnt["least-cost plans with excess whose greedy chains are flown at their cost (Conjecture 12.7)"] += 1
             else:
-                cnt["plans of cost at most F(M) + 13 with excess whose greedy chains cost more to fly (as Example 12.8)"] += fx[0] > cost
+                cnt["plans of cost above F(M) (at most F(M) + 13) with excess"] += 1
+                if fx[0] > cost:
+                    cnt["plans of cost above F(M) with excess whose greedy chains cost more to fly (as Example 12.8)"] += 1
+                    print(f"  greedy chains dearer than their plan: L = {L}, positions {a}, costs {c}, t = {t}, p = {p}, "
+                          f"M = {M}: plan {cost}, flying its greedy chains {fx[0]}, F(M) = {best}", flush=True)
     return dict(cnt=cnt)
 
 
