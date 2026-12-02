@@ -75,6 +75,27 @@ jobs:
           python3 doc/theory/checks/factoring_signature_controls.py --output doc/theory/checks/factoring_signature_results.json
           python3 -O doc/theory/checks/factoring_signature_controls.py --output /tmp/factoring-signature-optimized.json
           cmp doc/theory/checks/factoring_signature_results.json /tmp/factoring-signature-optimized.json
+      - name: Reproduce exact geometric relation collectors
+        run: |
+          python3 doc/theory/checks/factoring_geometry_controls.py --output doc/theory/checks/factoring_geometry_results.json
+          python3 -O doc/theory/checks/factoring_geometry_controls.py --output /tmp/factoring-geometry-optimized.json
+          cmp doc/theory/checks/factoring_geometry_results.json /tmp/factoring-geometry-optimized.json
+      - name: Reproduce lazy geometric reporting and counted lattice closure
+        run: |
+          python3 doc/theory/checks/factoring_hybrid_controls.py --output doc/theory/checks/factoring_hybrid_results.json
+          python3 -O doc/theory/checks/factoring_hybrid_controls.py --output /tmp/factoring-hybrid-optimized.json
+          cmp doc/theory/checks/factoring_hybrid_results.json /tmp/factoring-hybrid-optimized.json
+          python3 doc/theory/checks/factoring_line_peeling_controls.py --output doc/theory/checks/factoring_line_peeling_results.json
+          python3 -O doc/theory/checks/factoring_line_peeling_controls.py --output /tmp/factoring-line-peeling-optimized.json
+          cmp doc/theory/checks/factoring_line_peeling_results.json /tmp/factoring-line-peeling-optimized.json
+      - name: Reproduce complete count-only factor search and cover checking
+        run: |
+          python3 doc/theory/checks/factoring_peeling_search_controls.py --output doc/theory/checks/factoring_peeling_search_results.json
+          python3 -O doc/theory/checks/factoring_peeling_search_controls.py --output /tmp/factoring-peeling-search-optimized.json
+          cmp doc/theory/checks/factoring_peeling_search_results.json /tmp/factoring-peeling-search-optimized.json
+          python3 doc/theory/checks/factoring_peeling_search_controls.py --count-first-followup --output doc/theory/checks/factoring_peeling_search_count_first_results.json
+          python3 -O doc/theory/checks/factoring_peeling_search_controls.py --count-first-followup --output /tmp/factoring-peeling-search-count-first-optimized.json
+          cmp doc/theory/checks/factoring_peeling_search_count_first_results.json /tmp/factoring-peeling-search-count-first-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF

@@ -5,7 +5,7 @@ lower bound, and no measured factoring speedup. Primary analytic ingredient: Sal
 quadratic-discriminant/Kloosterman identity and the Weil bound as stated in Keith
 Conrad, [*On Weil's Proof of the Bound for Kloosterman Sums*](https://kconrad.math.uconn.edu/articles/kloosterman.pdf), p. 1.
 
-Let N>1 and let p_1,...,p_k be distinct odd primes at most P, none dividing N.
+Let N>1, k>=1 and P>=3, and let p_1,...,p_k be distinct odd primes at most P, none dividing N.
 Write χ_i for the Legendre symbol modulo p_i, with χ_i(0)=0. All logarithms
 are natural. Write
 b_i(s)=1 when s²−4N is a nonzero quadratic nonresidue modulo p_i, and zero

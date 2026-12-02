@@ -13,36 +13,81 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest relation and nonlinear-certificate probes
+## Latest structural results and measured limits
 
-The [bounded relation experiment](factoring-relations-results.md) refutes the
-proposed scalar dominance rule and implements an exact replacement. All three
-matched methods return the same 701 bounded candidates and 345 smooth relations
-across 56 queries. A dependency-basis proof establishes factor existence within
-a fixed collection for odd inputs with a unit factor base. It does not guarantee
-enough useful relations. The range join takes 134.051 ms against 89.785 ms for
-the informed residue comparator in the small local timing diagnostic.
+The latest explore–focus cycle produced two exact search mechanisms and a
+limitation theorem. Their local guarantees are established by informal proofs
+and exact controls; they do not establish a faster general factoring algorithm.
 
-The [nonlinear modular certificate](factoring-signature-certificate.md) connects
-exact arithmetic moments with a squared polynomial majorant of modular survivors.
-Degree two excludes 8 of 9 held-out empty queries surviving every single-prime
-and two-prime test. Its generation and independent checking take about 150.7 times
-the direct interval sieve in the separate local diagnostic. The independence
-model also exposes a low-degree limitation. These are correct arithmetic results,
-with no established novelty or useful factoring acceleration.
+- **Geometric relation reporting.** The [angular hull index](factoring-ratio-tree.md)
+  reports every bounded relation with preprocessing O(B log B) and query work
+  O((A+Z) log²(B+1)) for A left rows, B right rows and Z outputs. These are
+  arithmetic operation counts; witness materialization, canonical sorting and
+  bit costs are charged separately in the theorem. The
+  [fixed-budget lazy hybrid](factoring-ratio-hybrid.md) first uses a cheap ratio
+  window, then builds the hull index only when accumulated candidate scans
+  would exceed a predetermined budget. It preserves the output-sensitive bound.
+- **Full-cost relation measurements.** In the [first frozen 56-query cohort](factoring-geometry-results.md),
+  the simple window takes 1.175 seconds, against 20.452 seconds for an informed
+  residue scan and 3.601 seconds for the hull tree. In the
+  [fresh 16-query confirmation](factoring-hybrid-results.md), the hybrid takes
+  1.019 seconds versus 0.986 seconds for the window: a 3.3% overhead for its
+  stronger worst-case guarantee. No bucket activates a hull on that cohort;
+  switching is checked separately against literal enumeration and on a growing
+  geometric stress family. These comparisons concern bounded relation
+  collection, checking, smoothness tests and factor recovery, not competitive
+  general integer factorization. The two larger targets in each cohort remain
+  unfactored by these relation pools.
+- **Count-only convex closure.** If a polynomial of degree at most d vanishes on
+  every lattice point in a bounded convex region, those points admit at most d
+  line factors and d² exceptions. The
+  [constructive peeling procedure](factoring-convex-closure-barrier.md) finds a
+  sufficient cover using counts and rank selection, without enumerating all
+  points or constructing the polynomial. Its independent checking path verifies
+  exact line coverage. It includes all earlier rank closures and some more
+  complicated panels, but does not improve the proved global factoring exponent.
+- **Complete factoring comparison.** Degree-two peeling has a checked complete
+  divisor-search implementation and a conservative O(N^(1/3) log³ N) arithmetic
+  bound, including cover checking. On fifteen prospectively generated inputs,
+  it visits 5,618 nodes versus 7,242 for matched rank-plus-four closure, a 22.4%
+  reduction. However, the review-driven count-first comparator takes 0.8244
+  seconds versus peeling's 0.8250 seconds in the five-repetition follow-up.
+  There is no demonstrated aggregate runtime advantage. The apparent gain
+  against moment-first rank closure disappears when cheap-test ordering is
+  controlled. Both the original comparison and the amended follow-up are
+  retained, with their [chronology disclosed](factoring-peeling-comparator-supplement.md).
+- **Arithmetic certificate limitation.** The
+  [joint arithmetic width theorem](factoring-signature-width-barrier.md) replaces
+  an independence heuristic with a uniform bound using character sums and CRT
+  completion. Its negative comparison applies to the specified dense,
+  single-query moment engine. It is not a lower bound against all modular,
+  sparse, adaptive or amortized algorithms.
 
-Both naive implementations are stopped as acceleration candidates. The next
-proposal must make joint arithmetic information cheaper: a sound block exclusion
-for relation search, or affordable low-degree correlation computations with a
-proved advantage on a growing input family. Merely reducing candidate counts or
-increasing polynomial degree does not satisfy that requirement.
+The geometric ingredients and rich-line peeling have established antecedents.
+Novelty of the precise implicit arithmetic combination remains unestablished.
+The complete-search comparison isolates the next obligation: make additional
+closures cheaper or prove that they eliminate substantially more search on a
+growing arithmetic input family. A stronger local test alone is insufficient.
 
-The earlier [combined CRT experiment](factoring-crt-results.md) likewise provides
-checkable joint exclusions, but its rounded multiple-choice DP has the same
-pruning power as a direct rolling calculation with additional proof overhead.
-The broader research target remains open.
+## Earlier relation and nonlinear-certificate probes
 
-## Current result
+The [original bounded relation experiment](factoring-relations-results.md)
+refuted a proposed scalar dominance rule and established an exact replacement.
+Its dependency-basis proof establishes factor existence within a fixed collection
+for odd inputs with a unit factor base. It does not guarantee enough useful
+relations. The initial range join was slower than its informed residue comparator;
+the geometric collectors above are subsequent, separately evaluated algorithms.
+
+The [nonlinear modular certificate](factoring-signature-certificate.md) uses a
+squared polynomial majorant of modular survivors. Degree two excludes 8 of 9
+held-out empty queries surviving every single-prime and two-prime test, but
+its generation and independent checking take about 150.7 times the direct
+interval sieve in the separate local diagnostic. The
+[combined CRT experiment](factoring-crt-results.md) likewise supplies checkable
+joint exclusions, with the same pruning as a cheaper rolling calculation.
+Neither is retained as a demonstrated acceleration candidate.
+
+## Complete moment-search foundation
 
 We now have a complete deterministic arithmetic factoring candidate:
 [exact moment-based search](factoring-moment-search.md). It represents many
@@ -166,13 +211,15 @@ It does not merge all concrete continuation functions. It computes a fixed
 number of exact aggregates over one region and refines only when they cannot
 resolve factor recovery.
 
-The next research questions are now specific:
+The remaining research questions are specific:
 
 1. Establish whether this exact rank-based factor-search combination and its
    policy-independent refinement theorem are new relative to the closest
    Lenstra, Hiary and integer-hull methods.
-2. Reduce the cost per moment query and compare complete runtimes, including
-   lookahead, memory and factor recovery, on fixed input families.
+2. Reduce counted closure overhead while preserving independent checking, or
+   identify an explicit growing arithmetic family where its extra closures
+   save enough search to beat count-first rank closure. The fifteen-input
+   comparison found no aggregate runtime gain.
 3. Find arithmetic structure that bounds the number of rank-two regions more
    sharply than the area argument. A better local test alone does not prove
    a better global exponent.
@@ -186,6 +233,10 @@ From the repository root:
 ```sh
 python3 doc/theory/checks/factoring_adaptive.py 4623071
 python3 doc/theory/checks/factoring_search_check.py
+python3 doc/theory/checks/factoring_geometry_controls.py
+python3 doc/theory/checks/factoring_hybrid_controls.py
+python3 doc/theory/checks/factoring_line_peeling_controls.py
+python3 doc/theory/checks/factoring_peeling_search_controls.py
 python3 doc/theory/checks/factoring_transition_path.py
 python3 doc/theory/checks/factoring_parity_interfaces.py > doc/theory/checks/factoring_parity_interfaces_results.json
 python3 doc/theory/checks/factoring_prefix_interfaces.py > doc/theory/checks/factoring_prefix_interfaces_results.json
