@@ -312,3 +312,49 @@ closed panel either has at most four candidates or has a degree-one
 annihilator. Degree-two peeling closes both kinds. These are statements about
 visited nodes; legacy eager analyses and per-node arithmetic are measured
 separately. All three methods' complete checked search time is reported.
+
+Independent review added a count-first rank-plus-four schedule before its
+implementation and before inspection of any complete-search timing. The exact
+amendment and the concurrent-start chronology are recorded in
+[the comparator supplement](factoring-peeling-comparator-supplement.md).
+The original three-method timing is retained separately from the four-method
+follow-up on the same fifteen inputs; these are not independent input cohorts.
+
+## 9. Complete-search implementation contract and cost
+
+The separate implementation is
+[`factoring_peeling_search.py`](checks/factoring_peeling_search.py), with
+[`factoring_peeling_search_controls.py`](checks/factoring_peeling_search_controls.py).
+It handles even inputs and perfect squares directly, then covers every integer
+abscissa from 2 through floor(sqrt(N)) by the same dyadic root intervals as the
+existing search. Each unresolved node is split at its integer midpoint, and a
+left-first stack visits children lazily. All panels use modulus two, odd
+residue one and the corresponding affine lattice; every actual factor pair of
+odd N is contained in this lattice. Closure always uses degree two. The matched
+`lazy_rank_four` mode changes only the closure generator.
+
+A positive result is accepted only by a direct proper-divisor and cofactor
+check. A negative result retains the entire root and binary-branch cover. Its
+checker independently reconstructs the expected roots, midpoint intervals and
+suffix lattice, rejects missing, reordered or aliased nodes, and checks every
+leaf. Singleton abscissas use direct divisibility. Other leaves use the
+rational-edge line-cover checker and complete quadratic/exception recovery;
+none may contain a proper factor. The checker does not invoke the search,
+the closure generator, its child constructors or moment construction. It does
+share the exact floor-count and quadratic-root primitives. This is algorithmic
+independence of the stated construction steps, not a formal proof assistant
+verification or entirely independent arithmetic implementation.
+
+The theoretical bound counts arithmetic operations. The established interval
+cover has O(N^(1/3) log N) nodes. Fixed-degree peeling costs O(log² N) arithmetic
+operations per panel through a constant number of count-based rank selections;
+generation, cover checking and recovery therefore give the conservative
+O(N^(1/3) log³ N) complete-search bound. Integer operands have O(log N) bits for
+this fixed-degree, fixed-modulus construction, so unit-cost arithmetic is not
+bit complexity. No smaller exponent follows from the additional closures.
+
+This implementation always retains its search trace. Its worst-case
+certificate storage is O(N^(1/3) log N) records, each of O(log N) bits, rather
+than a polynomial-space no-trace claim in the bit length. A streaming verifier
+and a different output contract could reduce retained memory, but are not
+implemented here.
