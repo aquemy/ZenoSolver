@@ -96,6 +96,17 @@ odd targets. The bound follows before most output checks occur: all nontrivial
 odd choices of the second factor remain distinct, and reading the next bit of
 the first factor doubles them. Thus this implementation is exponential in m.
 
+## Proof targets and evaluation protocol
+
+The [current research specification](factoring-proof-targets.md) fixes the
+transfer theorem, full cost accounting, family and general complexity targets,
+and empirical success criteria before further algorithm development. A narrow
+[work-bound obstruction](factoring-work-bound-obstruction.md) rules out using
+Proposition 3.7 to reject any query of the present transition compiler. Direct
+MZT acceleration therefore needs stronger price certificates or a different
+encoding. Practical comparisons must also include a count-plus-line version
+of the same collinearity test, not just the weaker area condition.
+
 ## The current constructive direction
 
 The [moment-search milestone](factoring-moment-search.md) follows the previous
