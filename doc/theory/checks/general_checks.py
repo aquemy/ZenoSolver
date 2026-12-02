@@ -25,7 +25,7 @@ refuted, forward relays, chain covers).
             and the largest number of rides that are not forward there); then plans of the least makespan, and
             of two more, with as many passengers as possible on central flights that are not forward (proved
             optimal); whether the plan's own planes can carry every passenger on forward flights (a max-flow)
-  swap      §10. `swap example`: Propositions 10.4 and 10.5 (plans simulated, fronts enumerated, every forward
+  swap      §10. `swap example`: Propositions 10.4, 10.5 and 10.7 (plans simulated, fronts enumerated, every forward
             chain checked against the critical fronts, the minimum-cut search, with ortools CP-SAT with the other
             chains fixed). Otherwise, on a family (see draw_family), plans with as many rides that are not forward
             as possible (levels M*, M* + 1, ...): the chains with such a ride replaced one at a time, by the
@@ -1419,6 +1419,101 @@ def main_flow_example():
     print(out, flush=True)
 
 
+def sequence_cpsat(inst, M, chains, p, q, limit=1800.0):
+    """CP-SAT, complete: is there a sequence of q neutral swaps followed by a forward swap, each chain taken from the
+    current flow (any decomposition), every flow on the way flown by p planes? True / False (None: not finished)."""
+    from ortools.sat.python import cp_model
+    d, db, D = inst["d"], inst["db"], inst["D"]
+    t = len(chains)
+    n, arcs, out_arcs, in_arcs, nodes = FP._structure(list(d), list(db), D, t, p, M)
+    G = n + 1
+    fo = fwd_flight(inst)
+    fl = Counter((a, s, b, r) for c in chains for (a, b, s, r) in c)
+    w = waiting_counts(chains, M, G)
+    m = cp_model.CpModel()
+
+    def unit(fwd_only):
+        v = [m.NewIntVar(0, 1 if (not f or not fwd_only or fo(a, b)) else 0, "") for (a, ta, b, tb, f) in arcs]
+        for node in nodes:
+            rhs = 1 if node == (0, 0) else (-1 if node == (G, M) else 0)
+            m.Add(sum(v[k] for k in out_arcs.get(node, [])) - sum(v[k] for k in in_arcs.get(node, [])) == rhs)
+        return v
+
+    def flown(flow):
+        y = [m.NewIntVar(0, p, "") for _ in arcs]
+        for node in nodes:
+            rhs = p if node == (0, 0) else (-p if node == (G, M) else 0)
+            m.Add(sum(y[k] for k in out_arcs.get(node, [])) - sum(y[k] for k in in_arcs.get(node, [])) == rhs)
+        for k, (a, ta, b, tb, f) in enumerate(arcs):
+            if f:
+                m.Add(y[k] >= flow[k])
+
+    cur = [fl[(a, ta, b, tb)] if f else w[(a, ta)] for (a, ta, b, tb, f) in arcs]
+    for _ in range(q):
+        pi, z = unit(True), unit(True)
+        for k in range(len(arcs)):
+            m.Add(pi[k] <= cur[k])
+        cur = [cur[k] - pi[k] + z[k] for k in range(len(arcs))]
+        flown(cur)
+    ka, z = unit(False), unit(True)
+    for k in range(len(arcs)):
+        m.Add(ka[k] <= cur[k])
+    m.Add(sum(ka[k] for k, (a, ta, b, tb, f) in enumerate(arcs) if f and not fo(a, b)) >= 1)
+    flown([cur[k] - ka[k] + z[k] for k in range(len(arcs))])
+    sv = cp_model.CpSolver()
+    sv.parameters.num_workers = 1
+    sv.parameters.max_time_in_seconds = limit
+    st = sv.Solve(m)
+    return {cp_model.INFEASIBLE: False, cp_model.OPTIMAL: True, cp_model.FEASIBLE: True}.get(st)
+
+
+def example_flow2():
+    """Proposition 10.7: the instance (a line with gaps 1, 3, 6, 4 and a route of length 9 from city 1 to C_G),
+    t = 7, p = 3, M = 42, the chains of a plan with three planes, and the plan."""
+    G = 4
+    inst = dict(d=[1, 4, 10], db=[9, 10, 4], D=[[0, 3, 9], [3, 0, 6], [9, 6, 0]], c=[0, 0, 0], t=7, p=3)
+    chains = [[(0, 1, 0, 1), (1, G, 1, 10)], [(0, 1, 0, 1), (1, G, 3, 12)], [(0, 2, 0, 4), (2, 3, 20, 26), (3, G, 38, 42)],
+              [(0, 1, 2, 3), (1, 2, 7, 10), (2, G, 32, 42)], [(0, 1, 14, 15), (1, G, 15, 24)],
+              [(0, 1, 22, 23), (1, G, 25, 34)], [(0, 1, 24, 25), (1, G, 33, 42)]]
+    routes = [[(0, 1, 0, 1), (1, 0, 1, 2), (0, 1, 2, 3), (1, G, 3, 12), (G, 1, 12, 21), (1, 0, 21, 22), (0, 1, 22, 23),
+               (1, 0, 23, 24), (0, 1, 24, 25), (1, G, 25, 34), (G, 3, 34, 38), (3, G, 38, 42)],
+              [(0, 1, 0, 1), (1, G, 1, 10), (G, 3, 10, 14), (3, 2, 14, 20), (2, 3, 20, 26), (3, 2, 26, 32), (2, G, 32, 42)],
+              [(0, 2, 0, 4), (2, 1, 4, 7), (1, 2, 7, 10), (2, 1, 10, 13), (1, 0, 13, 14), (0, 1, 14, 15), (1, G, 15, 24),
+               (G, 1, 24, 33), (1, G, 33, 42)]]
+    journeys = [[(1, 0), (1, 1)], [(0, 0), (0, 3)], [(2, 0), (1, 4), (0, 11)], [(0, 2), (2, 2), (1, 6)], [(2, 5), (2, 6)],
+                [(0, 6), (0, 9)], [(0, 8), (2, 8)]]
+    return dict(inst=inst, M=42, chains=chains, routes=routes, journeys=journeys)
+
+
+def main_flow2_example():
+    E = example_flow2()
+    inst, M, C = E["inst"], E["M"], E["chains"]
+    d, db, D, t, p = inst["d"], inst["db"], inst["D"], inst["t"], inst["p"]
+    n = len(d)
+    fo = fwd_flight(inst)
+    need(RC.atri_sym(d, db, D) and RC.crossed_pairs(d, db) == [(1, 3), (2, 3)], "Proposition 10.7: the instance")
+    cc, mm = FP.simulate(d, db, [0] * n, D, t, p, E["routes"], E["journeys"])
+    need(mm == M and [[E["routes"][q][j] for (q, j) in jr] for jr in E["journeys"]] == C, "Proposition 10.7: plan")
+    need(sum(1 for c in C for (a, b, s, r) in c if not fo(a, b)) == 1, "Proposition 10.7: one ride not forward")
+    need(t - min_waitcross(inst, M, C) == p, "Proposition 10.7: least number of planes")
+    kappas = chains_in_flow(inst, M, C)
+    need(flow_swap(inst, M, C, p) is None, "Proposition 10.7: a forward swap")
+    out = (f"Proposition 10.7: the plan simulated (3 planes, makespan {M}), one unit on a flight that is not forward, "
+           f"{len(kappas)} chains of the flow ride it, none has a forward swap (minimum cuts)")
+    if _has_ortools():
+        M0 = least(lambda m: feasible(inst, m, "all"), work_lb(inst))
+        need(M0 == M, "Proposition 10.7: least makespan", M0)
+        seq = [sequence_cpsat(inst, M, C, p, q) for q in (0, 1, 2, 3)]
+        need(seq == [False] * 4, "Proposition 10.7: a sequence of swaps", seq)
+        need(cpsat_with_fixed(inst, M, C, set(range(t)), p), "Proposition 10.7: no forward flow")
+        pairs = [j for j in range(t) if j != 3 and cpsat_with_fixed(inst, M, C, {3, j}, p)]
+        need(pairs, "Proposition 10.7: no swap of two chains")
+        out += (f"; CP-SAT: least makespan {M0}; no sequence of q neutral swaps followed by a forward swap for q = 0, "
+                f"1, 2, 3; a flow on forward flights flown by 3 planes exists; the chain swapped together with chain(s) "
+                f"{pairs}")
+    print(out, flush=True)
+
+
 def iterated_swaps(inst, M, chains, rng=None):
     """Replace the chains with a ride that is not forward one at a time: first by the shortcut through their
     critical units, else by any forward chain the search finds; when no chain of the current decomposition has a
@@ -1897,6 +1992,7 @@ def main():
             if mode == "swap":
                 main_swap_example()
                 main_flow_example()
+                main_flow2_example()
                 return 0
             if mode == "lp":
                 return main_lp_example()
