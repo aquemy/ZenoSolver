@@ -43,6 +43,17 @@ jobs:
           python3 doc/theory/checks/factoring_register_controls.py --output doc/theory/checks/factoring_register_controls_results.json
       - name: Reproduce complete symbolic factor search and certificate checks
         run: python3 doc/theory/checks/factoring_search_check.py
+      - name: Reproduce compact prices, fractional obstruction, and packing control
+        run: |
+          python3 doc/theory/checks/factoring_price_certificate_controls.py --output doc/theory/checks/factoring_price_certificate_results.json
+          python3 doc/theory/checks/factoring_price_obstruction_controls.py --output doc/theory/checks/factoring_price_obstruction_results.json
+          python3 doc/theory/checks/factoring_price_packing_control.py --output doc/theory/checks/factoring_price_packing_results.json
+          python3 -O doc/theory/checks/factoring_price_certificate_controls.py --output /tmp/price-certificate-optimized.json
+          python3 -O doc/theory/checks/factoring_price_obstruction_controls.py --output /tmp/price-obstruction-optimized.json
+          python3 -O doc/theory/checks/factoring_price_packing_control.py --output /tmp/price-packing-optimized.json
+          cmp doc/theory/checks/factoring_price_certificate_results.json /tmp/price-certificate-optimized.json
+          cmp doc/theory/checks/factoring_price_obstruction_results.json /tmp/price-obstruction-optimized.json
+          cmp doc/theory/checks/factoring_price_packing_results.json /tmp/price-packing-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF

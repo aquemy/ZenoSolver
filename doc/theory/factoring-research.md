@@ -100,12 +100,26 @@ the first factor doubles them. Thus this implementation is exponential in m.
 
 The [current research specification](factoring-proof-targets.md) fixes the
 transfer theorem, full cost accounting, family and general complexity targets,
-and empirical success criteria before further algorithm development. A narrow
-[work-bound obstruction](factoring-work-bound-obstruction.md) rules out using
-Proposition 3.7 to reject any query of the present transition compiler. Direct
-MZT acceleration therefore needs stronger price certificates or a different
-encoding. Practical comparisons must also include a count-plus-line version
-of the same collinearity test, not just the weaker area condition.
+and held-out comparison criteria.
+
+The price-certificate audit changes the next step:
+
+- [Every price certificate is blocked in the current compiler](factoring-price-obstruction.md)
+  when its initial-state set is nonempty. Four fractional plane walks attain
+  the target cost even for an empty transition language. The proof is informal
+  and independently reviewed, with exact rational-flow controls.
+- [Compact finite-price verification](factoring-compact-price-verification.md)
+  is now proved and prototyped: O(n^2 J) endpoint tests for J affine pieces per
+  location, with integer bit costs charged. This is verification, not generation.
+- [A different tight-fill encoding](factoring-tight-fill-prices.md) admits a
+  positive packing control: certified cost 80 against budget 79. Its sparse
+  generator avoids a horizon scan, but is exponential in the landing count.
+  It is not yet a factor-region transfer or a demonstrated speedup.
+
+The next factoring milestone requires a changed encoding and an affordable
+certificate excluding an arithmetic region surviving cheaper tests. Practical
+comparisons must still include count-plus-line closure and optimized factoring
+baselines. No new factoring speedup has been established by this audit.
 
 ## The current constructive direction
 
