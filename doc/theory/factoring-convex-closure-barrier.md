@@ -358,3 +358,61 @@ certificate storage is O(N^(1/3) log N) records, each of O(log N) bits, rather
 than a polynomial-space no-trace claim in the bit length. A streaming verifier
 and a different output contract could reduce retained memory, but are not
 implemented here.
+
+## 10. Complete-search findings
+
+The original three-method correctness run checked 3,114 searches. The amended
+four-method run checked 4,152 searches: four solvers on every N from 2 through
+1,024 and on the fifteen fixed larger inputs. All factors or complete negative
+covers agreed with independent trial division. Peeling satisfied all 3,114
+pairwise node-dominance checks. The two rank-plus-four schedules had identical
+visited tree structures in all 1,038 comparisons, including node kinds and cell
+coordinates. Fifty-three corrupted certificates or invalid checker inputs were
+rejected, as were eleven invalid search arguments. Normal and `python -O`
+outputs were byte-identical. Evidence is retained separately in
+[`factoring_peeling_search_results.json`](checks/factoring_peeling_search_results.json)
+and
+[`factoring_peeling_search_count_first_results.json`](checks/factoring_peeling_search_count_first_results.json).
+
+Each timing column below is the median total for all fifteen integers over five
+repetitions. Every query includes panel construction, generation, recovery and
+final independent factor or complete-negative-cover verification. The original
+run contains 225 queries; the amended run contains 300. Neither had a timeout.
+The later run reuses the same inputs and is not independent-cohort validation.
+
+| Method | Nodes on fifteen inputs | Original three-method median | Four-method follow-up median |
+| --- | ---: | ---: | ---: |
+| Existing interval/rank | 8,032 | 1.094228 s | 1.105780 s |
+| Lazy rank plus four, moments first | 7,242 | 1.079422 s | 1.093037 s |
+| Degree-two peeling | 5,618 | 0.804859 s | 0.825046 s |
+| Lazy rank plus four, count first | 7,242 | Not included | 0.824401 s |
+
+The original comparison suggested a substantial runtime advantage over
+moment-first rank closure. The count-first comparator removes that conclusion:
+the two aggregate medians differ by about 0.08%, much less than the variation
+across these local repetitions. Peeling visits 22.4% fewer nodes than either
+rank-plus-four schedule, but additional closure work offsets that reduction in
+the aggregate measured time. This is a useful algorithmic closure result and a
+bounded implementation check, not demonstrated overall practical superiority.
+It does not improve the worst-case exponent or establish competitiveness with
+current general-purpose factoring algorithms. The cohort is small, structured,
+and local to one host; no thresholds or policies were changed after inspection.
+
+Raw query timings, all repetitions and host information are retained in
+[`factoring_peeling_search_timings.json`](checks/factoring_peeling_search_timings.json)
+and
+[`factoring_peeling_search_count_first_timings.json`](checks/factoring_peeling_search_count_first_timings.json).
+The comparator supplement records the concurrent-start chronology explicitly;
+the added comparator was chosen before implementation or inspection of any
+complete-search timings, and the original run was preserved.
+
+```sh
+python3 doc/theory/checks/factoring_peeling_search_controls.py --output /tmp/peeling-original.json
+python3 -O doc/theory/checks/factoring_peeling_search_controls.py --output /tmp/peeling-original-optimized.json
+cmp /tmp/peeling-original.json /tmp/peeling-original-optimized.json
+python3 doc/theory/checks/factoring_peeling_search_controls.py --count-first-followup --output /tmp/peeling-count-first.json
+python3 -O doc/theory/checks/factoring_peeling_search_controls.py --count-first-followup --output /tmp/peeling-count-first-optimized.json
+cmp /tmp/peeling-count-first.json /tmp/peeling-count-first-optimized.json
+python3 doc/theory/checks/factoring_peeling_search_controls.py --timings --output /tmp/peeling-original-timings.json
+python3 doc/theory/checks/factoring_peeling_search_controls.py --count-first-followup --timings --output /tmp/peeling-count-first-timings.json
+```
