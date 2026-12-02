@@ -1,0 +1,52 @@
+name: Factoring research
+
+on:
+  pull_request:
+    paths:
+      - "doc/theory/factoring-*.md"
+      - "doc/theory/checks/factoring_*"
+      - "include/**"
+      - "src/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/factoring-research.yml"
+  push:
+    branches: [master]
+    paths:
+      - "doc/theory/factoring-*.md"
+      - "doc/theory/checks/factoring_*"
+      - "include/**"
+      - "src/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/factoring-research.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce exact arithmetic and interface controls
+        run: |
+          python3 doc/theory/checks/factoring_transition_path.py
+          python3 doc/theory/checks/factoring_parity_interfaces.py > doc/theory/checks/factoring_parity_interfaces_results.json
+          python3 doc/theory/checks/factoring_prefix_interfaces.py > doc/theory/checks/factoring_prefix_interfaces_results.json
+          python3 doc/theory/checks/factoring_register_multiplier.py
+          python3 doc/theory/checks/factoring_register_controls.py --output doc/theory/checks/factoring_register_controls_results.json
+      - name: Build the physical witness adapter
+        run: |
+          cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
+          cmake --build /tmp/zeno-factoring-build --target zeno_core --parallel
+          c++ -std=c++23 -O2 -Iinclude doc/theory/checks/factoring_physical_path_driver.cpp /tmp/zeno-factoring-build/libzeno_core.a -o /tmp/zeno-factoring-physical
+      - name: Validate concrete temporal plans and corrupted controls
+        run: python3 doc/theory/checks/factoring_physical_path_check.py --driver /tmp/zeno-factoring-physical
+      - name: Require reproducible records
+        run: git diff --exit-code -- doc/theory/checks/factoring_*

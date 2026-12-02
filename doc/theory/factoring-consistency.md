@@ -1,9 +1,11 @@
 # Exact-load gadgets: progress towards a factoring reduction
 
-The isolated bit-consistency problem has a polynomial-size construction. A
-complete multiplication reduction remains open: correct local gates can join
-the consistency paths incorrectly. No improved factoring algorithm or
-literature novelty is claimed here.
+The isolated bit-consistency problem has a polynomial-size construction.
+The follow-up [research overview](factoring-research.md) now proves safe
+composition for explicitly listed layered transitions and validates bounded
+multiplication with factor recovery. A compact general multiplication reduction
+remains open. The counterexamples here still apply to naive external gate
+attachments. No improved factoring algorithm or literature novelty is claimed.
 
 These are informal proofs and reproducible finite checks. They do not add Lean
 theorems or change the solver. The underlying symmetric MZT correspondence and
