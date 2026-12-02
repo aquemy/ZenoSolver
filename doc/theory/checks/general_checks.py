@@ -47,9 +47,10 @@ refuted, forward relays, chain covers).
             the swaps that reach a forward flow). `fully dominate n K extra maxlegs`: Theorem 14.3 on every
             instance with n pairwise crossed cities and hub durations up to K (record chains against every front on
             tight tables; elsewhere the chains no forward chain dominates). `fully relax K Mmax` (needs highspy):
-            the windowed relaxation of §14.3 on every two-city instance and chain C_I -> 2 -> 1 -> C_G.
-            `fully search tmin tmax k` (needs ortools): CP-SAT for flows in which the chain of Proposition 14.6
-            has no forward swap (counter_search), every flow found checked by check_counter
+            the windowed relaxation of §14.3 on every two-city instance and chain C_I -> 2 -> 1 -> C_G (with
+            `nowin`, without the windows). `fully search tmin tmax k` (needs ortools): CP-SAT for flows in which
+            the chain of Proposition 14.6 has no forward swap (counter_search), every flow found checked by
+            check_counter (with `pifwd`, the other chains on forward flights)
 
 Classes are those of relay_checks.py (layered CP-SAT model, one worker per solve): R = split crossings and
 shuttles with forward passengers in template order (Conjecture 6.1 of the relay paper); R2 = relays alternating
@@ -76,8 +77,8 @@ usage: python3 general_checks.py refute [kmax]
        python3 general_checks.py lp <family> <count> <seed> <processes> <nmin> <nmax> <K>
        python3 general_checks.py fully example
        python3 general_checks.py fully dominate <n> <K> <extra> <maxlegs> [processes]
-       python3 general_checks.py fully relax <K> <Mmax> [processes]
-       python3 general_checks.py fully search <tmin> <tmax> <k> [processes]
+       python3 general_checks.py fully relax <K> <Mmax> [processes] [nowin]
+       python3 general_checks.py fully search <tmin> <tmax> <k> [processes] [pifwd]
 families: line, l1, metric, tree, chord, and each with the suffix _total (cities pairwise crossed)
 """
 import itertools
@@ -2125,7 +2126,7 @@ def record_chain(inst, M, legs):
     for i, j in zip(rec, rec[1:]):
         a, b, s = st[i][0], st[j][0], st[i][2]
         out.append((a, b, s, s + dur(a, b)))
-        need(s + dur(a, b) <= st[j][2], "record_chain: timing")  # (AΔ): legs reach b no earlier
+        need(s + dur(a, b) <= st[j][1], "record_chain: timing")  # (AΔ): legs reach b no earlier
     return out
 
 
@@ -2269,14 +2270,15 @@ def main_dominate(n, K, extra, maxlegs, procs):
                 first = (inst, M, f)
     print(f"dominate n = {n}, K = {K}, levels up to Phi_0 + {extra}, chains of at most {maxlegs} legs: tight on the side "
           f"of C_I: {cnt[('I', 'instances')]} (instance, level) pairs, {cnt[('I', 'chains')]} chains; of C_G only: "
-          f"{cnt[('G', 'instances')]}, {cnt[('G', 'chains')]}; the record chain dominates each. Not tight: "
+          f"{cnt[('G', 'instances')]}, {cnt[('G', 'chains')]}; the record chain (on the side of C_G its time reversal) "
+          f"dominates each. Not tight: "
           f"{cnt[('none', 'instances')]}, {cnt[('none', 'chains')]} chains, of which {cnt['not dominated']} are "
           f"dominated by no forward chain" + (f"; the first at M = {first[1]}: {first[0]['d']} {first[0]['db']} "
                                               f"{first[0]['D']}, {first[2]}" if first else ""), flush=True)
     return 0
 
 
-# Proposition 14.6: the counterexample to Conjecture 12.1 (found by cpsearch, see counter_search)
+# Proposition 14.6: the counterexample to Conjecture 12.1 (found by relax_block, then counter_search with kappa fixed)
 
 
 def example_counter():
@@ -2293,7 +2295,14 @@ def example_counter():
     journeys = [[(1, 0), (1, 5), (1, 6), (0, 7)], [(2, 0), (0, 3)], [(0, 0), (0, 5)], [(1, 2), (2, 4)],
                 [(1, 4), (2, 6)], [(2, 2), (1, 9)], [(0, 2), (2, 3), (1, 7)]]
     chains = [[routes[q][j] for (q, j) in jr] for jr in journeys]
-    return dict(inst=inst, M=14, chains=chains, k=6, routes=routes, journeys=journeys)
+    # ten fronts critical for kappa that block every forward chain (T(C_I), T(1), T(2), T(C_G)), found by the review
+    fronts = [(1, 0, -1, -1), (2, 1, 0, -1), (4, 3, 5, 4), (6, 5, 5, 4), (7, 7, 5, 5), (9, 8, 7, 6), (9, 8, 8, 7),
+              (9, 8, 10, 9), (11, 12, 12, 11), (11, 12, 13, 12)]
+    # a flow on forward flights meeting the cut condition with p = 3 at M = 11, the work bound (found by the review)
+    fwd11 = [[(0, 2, 4, 6), (2, G, 6, 7)], [(0, 1, 6, 7), (1, G, 7, 9)], [(0, 2, 2, 4), (2, G, 10, 11)],
+             [(0, 2, 0, 2), (2, G, 2, 3)], [(0, 2, 0, 2), (2, G, 4, 5)], [(0, 1, 0, 1), (1, G, 9, 11)],
+             [(0, 1, 8, 9), (1, G, 9, 11)]]
+    return dict(inst=inst, M=14, chains=chains, k=6, routes=routes, journeys=journeys, fronts=fronts, fwd11=fwd11)
 
 
 def counter_search(inst, M, t, p, k, kappa=None, pi_forward=False, limit=600.0):
@@ -2441,15 +2450,46 @@ def main_counter_example():
     need(mm == M, "Proposition 14.6: the plan", mm)
     nT, crit, FC = check_counter(inst, M, C, k, p)
     nonfwd = sum(1 for c in C for (a, b, s, r) in c if not fo(a, b))
+    # the ten fronts: critical for kappa (W_{C - kappa} = t - p - 1), waited across by kappa, blocking every forward chain
+    need(all(T in crit for T in E["fronts"]), "Proposition 14.6: the ten fronts are not critical")
+    need(all(any(leaves_by_flight(f, T) for T in E["fronts"]) for f in FC), "Proposition 14.6: the ten fronts")
+    # the least makespan: the work bound ceil((2t - p) Phi_0 / p) and a flow on forward flights at it
+    phi = min(a + b for a, b in zip(d, db))
+    M11 = -(-(2 * t - p) * phi // p)
+    F11 = E["fwd11"]
+    need(M11 == 11 and len(F11) == t and all(fo(a, b) for c in F11 for (a, b, s, r) in c)
+         and all(c[-1][3] <= M11 for c in F11) and t - min_waitcross(inst, M11, F11) <= p, "Proposition 14.6: level 11")
+    # the chains of the flow (any decomposition) that ride a flight that is not forward, and their forward swaps
+    w = waiting_counts(C, M, n + 1)
+    with_swap = 0
+    kchains = chains_in_flow(inst, M, C)
+    for kap in kchains:
+        wk = waiting_counts([kap], M, n + 1)
+        w_rest = Counter({x: w[x] - wk[x] for x in w if w[x] - wk[x] > 0})
+        with_swap += forward_replacement(inst, M, [kap] + [None] * (t - 1), 0, p, w_rest=w_rest) is not None
+    # every chain that can take kappa's place, forward or not: kappa only
+    wk = waiting_counts([C[k]], M, n + 1)
+    w_rest = Counter({x: w[x] - wk[x] for x in w if w[x] - wk[x] > 0})
+    need(all_replacements(inst, M, w_rest, t, p) == [C[k]], "Proposition 14.6: another chain can replace kappa")
+    # every forward swap of pi_1 (chain 0) leaves kappa with a forward swap
+    w0 = waiting_counts([C[0]], M, n + 1)
+    w_rest0 = Counter({x: w[x] - w0[x] for x in w if w[x] - w0[x] > 0})
+    fsw = [c for c in all_replacements(inst, M, w_rest0, t, p) if all(fo(a, b) for (a, b, s, r) in c)]
+    need(fsw and all(forward_replacement(inst, M, [c] + C[1:], k, p) is not None for c in fsw),
+         "Proposition 14.6: a forward swap of pi_1 after which kappa has none")
     out = (f"Proposition 14.6: the plan simulated (3 planes, makespan {M}), {nonfwd} units on flights that are not "
            f"forward; for the chain {C[k]}: no forward replacement by the minimum-cut search, and each of the "
            f"{len(FC)} forward chains leaves the region of one of its {len(crit)} critical fronts ({nT} fronts) by a "
-           f"flight")
+           f"flight, already of the ten listed; no other chain at all can replace it; least makespan {M11} (the work "
+           f"bound, reached by a flow on forward flights); {with_swap} of the {len(kchains)} chains of the flow (any "
+           f"decomposition) that ride a flight that is not forward have a forward swap; each of the {len(fsw)} forward "
+           f"swaps of pi_1 leaves kappa with one")
     if _has_ortools():
         need(cpsat_with_fixed(inst, M, C, {k}, p) is False, "Proposition 14.6: CP-SAT finds a forward swap")
         mb = min_blocking(crit, FC)
         M0 = least(lambda m_: feasible(inst, m_, "all"), work_lb(inst))
         M1 = least(lambda m_: feasible(inst, m_, "fwd"), work_lb(inst))
+        need(M0 == M1 == M11 and len(mb) == len(E["fronts"]), "Proposition 14.6: least makespans or blocking set")
         fs = flow_swap(inst, M, C, p)
         need(fs is not None, "Proposition 14.6: no chain of the flow has a forward swap")
         pc, swaps, nshort, nre, nneu, fail = iterated_swaps(inst, M, C)
@@ -2474,14 +2514,16 @@ def windows(inst, M):
     return win
 
 
-def relax_block(inst, M, kappa, allT, FC, big=1000.0):
+def relax_block(inst, M, kappa, allT, FC, big=1000.0, nowin=False):
     """The windowed relaxation of §14.3 (HiGHS MIP): weights w_c(tau) in [0, big] on the window times, zero elsewhere,
     W(T) = sum_c w_c(T(c)), its least value q over the fronts, the fronts where W = q all waited across by kappa
     (W >= q + 1 on the others), and every forward chain of FC leaving one of them by a flight. True if there are such
-    weights (a necessary condition for kappa to have no forward swap in some flow), False if not."""
+    weights (a necessary condition for kappa to have no forward swap in some flow with t - 1 <= big), False if not.
+    With nowin, the weights are allowed at every time (not a necessary condition; §14.3 uses it to show the windows
+    matter). Returns False without the MIP when some forward chain of FC waits across every front kappa waits across."""
     import highspy
     G = len(inst["d"]) + 1
-    win = windows(inst, M)
+    win = windows(inst, M) if not nowin else {c: set(range(M)) for c in range(G + 1)}
     inf = highspy.kHighsInf
     h = highspy.Highs()
     h.setOptionValue("output_flag", False)
@@ -2518,63 +2560,70 @@ def relax_block(inst, M, kappa, allT, FC, big=1000.0):
 
 
 def relax_one(args):
-    inst, M = args
+    inst, M, nowin = args
     dy, bx, D = inst["d"][1], inst["db"][0], inst["D"][0][1]  # C_I -> 2 lasts d_2, 1 -> C_G lasts dbar_1
     allT = all_fronts(inst, M)
     FC = forward_chains(inst, M)
-    n, blocks = 0, []
+    n, mip, blocks = 0, 0, []
     for s0 in range(M):
         for s in range(s0 + dy, M):
             for b in range(s + D, M - bx + 1):
                 kappa = [(0, 2, s0, s0 + dy), (2, 1, s, s + D), (1, 3, b, b + bx)]
                 n += 1
-                if relax_block(inst, M, kappa, allT, FC):
+                if forward_across(inst, M, [T for T in allT if not leaves_by_flight(kappa, T)]) is not None:
+                    continue  # a forward chain dominates kappa: no block
+                mip += 1
+                if relax_block(inst, M, kappa, allT, FC, nowin=nowin):
                     blocks.append(kappa)
-    return inst, M, n, blocks
+    return inst, M, n, mip, blocks
 
 
-def main_relax(K, Mmax, procs):
+def main_relax(K, Mmax, procs, nowin=False):
     """§14.3: every two-city pairwise crossed instance with hub durations up to K, every level up to Mmax, every chain
     C_I -> 2 -> 1 -> C_G (Lemma 14.7: the only shape a counterexample to Conjecture 12.1 needs on two cities) against
-    the windowed relaxation. Needs highspy (its own process)."""
+    the windowed relaxation (with nowin, the relaxation without windows). Needs highspy (its own process)."""
     from concurrent.futures import ProcessPoolExecutor
-    jobs = [(inst, M) for inst in fully_crossed_all(2, K)
+    jobs = [(inst, M, nowin) for inst in fully_crossed_all(2, K)
             for M in range(min(a + b for a, b in zip(inst["d"], inst["db"])), Mmax + 1)]
-    tot = 0
+    tot = mips = 0
     found = []
     with ProcessPoolExecutor(max_workers=procs) as ex:
-        for inst, M, n, blocks in ex.map(relax_one, jobs, chunksize=1):
+        for inst, M, n, mip, blocks in ex.map(relax_one, jobs, chunksize=1):
             tot += n
+            mips += mip
             found += [(inst, M, k) for k in blocks]
-    print(f"relax K = {K}, M <= {Mmax}: {len(jobs)} (instance, level) pairs, {tot} chains C_I -> 2 -> 1 -> C_G; the "
+    found.sort(key=lambda x: x[1])
+    print(f"relax{' without windows' if nowin else ''} K = {K}, M <= {Mmax}: {len(jobs)} (instance, level) pairs, {tot} "
+          f"chains C_I -> 2 -> 1 -> C_G ({mips} dominated by no forward chain, sent to the integer program); the "
           f"relaxation admits a block for {len(found)}: " + "; ".join(f"{i['d']} {i['db']} {i['D'][0][1]} M = {M} {k}"
                                                                      for i, M, k in found), flush=True)
     return 0
 
 
 def search_one(args):
-    inst, M, kappa, t, p, k = args
-    r = counter_search(inst, M, t, p, k, kappa=kappa, limit=900.0)
+    inst, M, kappa, t, p, k, pifwd = args
+    r = counter_search(inst, M, t, p, k, kappa=kappa, pi_forward=pifwd, limit=900.0)
     if r:
         chains = r["rest"] + [r["kappa"]]
         check_counter(inst, M, chains, t - 1, p)
     return t, p, (None if r is None else bool(r))
 
 
-def main_search(tmin, tmax, k, procs):
+def main_search(tmin, tmax, k, procs, pifwd=False):
     """§14.3: on the instance and chain of Proposition 14.6 (M = 14), for every t in [tmin, tmax] and 1 <= p < t, the
-    CP-SAT search counter_search with kappa fixed and k fronts; every flow found is checked by check_counter."""
+    CP-SAT search counter_search with kappa fixed and k fronts; every flow found is checked by check_counter. With
+    pifwd, the other chains are kept on forward flights (kappa the only unit on a flight that is not forward)."""
     from concurrent.futures import ProcessPoolExecutor
     E = example_counter()
     inst, M, kappa = E["inst"], E["M"], E["chains"][E["k"]]
-    jobs = [(inst, M, kappa, t, p, k) for t in range(tmin, tmax + 1) for p in range(1, t)]
+    jobs = [(inst, M, kappa, t, p, k, pifwd) for t in range(tmin, tmax + 1) for p in range(1, t)]
     res = {}
     with ProcessPoolExecutor(max_workers=procs) as ex:
         for t, p, r in ex.map(search_one, jobs):
             res[(t, p)] = r
     yes = sorted(tp for tp, r in res.items() if r)
     unk = sorted(tp for tp, r in res.items() if r is None)
-    print(f"search (Proposition 14.6's chain, M = {M}, {k} fronts): a flow without forward swap of it for (t, p) in "
+    print(f"search (Proposition 14.6's chain, M = {M}, {k} fronts{', the other chains forward' if pifwd else ''}): a flow without forward swap of it for (t, p) in "
           f"{yes} (each checked by minimum cuts and front enumeration); none for the other (t, p) with {tmin} <= t <= "
           f"{tmax}" + (f", not finished: {unk}" if unk else ""), flush=True)
     return 0
@@ -2638,10 +2687,12 @@ def main():
         if a[0] == "dominate":
             x = [int(v) for v in a[1:]]
             return main_dominate(x[0], x[1], x[2], x[3], x[4] if len(x) > 4 else 4)
+        flag = a[-1] in ("nowin", "pifwd")
+        x = [int(v) for v in (a[1:-1] if flag else a[1:])]
         if a[0] == "relax":
-            return main_relax(int(a[1]), int(a[2]), int(a[3]) if len(a) > 3 else 4)
+            return main_relax(x[0], x[1], x[2] if len(x) > 2 else 4, nowin=flag)
         if a[0] == "search":
-            return main_search(int(a[1]), int(a[2]), int(a[3]), int(a[4]) if len(a) > 4 else 4)
+            return main_search(x[0], x[1], x[2], x[3] if len(x) > 3 else 4, pifwd=flag)
     print(__doc__)
     return 2
 
