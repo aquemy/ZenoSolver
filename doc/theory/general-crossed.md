@@ -2036,10 +2036,11 @@ passenger at some level, at each such level $M$ and for the two least $t$ and th
 that $\rho_{\rm all}(M) \le p/t < \rho_{\rm fwd}(M)$ (at most six pairs per instance): a plan with all rides, one of
 class nb, one with forward passengers (CP-SAT).
 
-On the 494 instances this makes 2,030 (instance, level, $t$, $p$). At 31 of them no plan exists at all (the relaxation
-is not integral there, Example 15.8). At the 1,999 others a plan exists, **one of class nb exists at each**, and none
-has forward passengers (CP-SAT at each, besides the bound of Corollary 15.2). The largest pair with a plan is $(40,
-34)$; the least is $(7, 4)$, on the last row of the table of §15.2 and on two other instances.
+On the 494 instances this makes 2,030 (instance, level, $t$, $p$); 41 of the instances have no pair with $t \le 40$
+inside a gap and contribute none. At 31 of them no plan exists at all (the relaxation is not integral there, Example
+15.8). At the 1,999 others a plan exists, **one of class nb exists at each**, and none has forward passengers (CP-SAT
+at each, besides the bound of Corollary 15.2). The largest pair with a plan is $(40, 34)$; the least is $(7, 4)$, on
+the last row of the table of §15.2 and on two other instances.
 
 **Costs and template order.** `scale fronts` (two runs: `scale fronts file=gaps_l1.json 60 1551 5` and `scale fronts
 file=gaps_metric.json 40 1552 5`) takes the six rows of the table of §15.2 with $t \le 12$ and the first instances of
@@ -2054,8 +2055,9 @@ backward flight).
 
 **What the tests do not cover.** More than eight cities, and seven or eight beyond 300 instances; zero durations;
 levels below $1/3$ plane per passenger (below $1/2$ in the larger runs); integer programs beyond $p = 6$ except inside
-the gaps of fwd; costs and template order beyond the two runs above. The fractional test is exhaustive only on the
-instances with three cities and hub durations up to 4 (§15.6).
+the gaps of fwd; costs and template order beyond the two runs above. The fractional test is exhaustive only on
+instances with three cities: hub durations up to 4, and up to 6 without ties (§15.6: 7,363 and 44,461 enumerated
+instances, 148,515 and 1,097,773 levels down to $1/3$, class nb above all plans at none).
 
 ### 15.6 Numerical checks
 
@@ -2065,7 +2067,7 @@ instances with three cities and hub durations up to 4 (§15.6).
 |---|---|---|
 | `python3 general_checks.py scale example` (without `ortools`: the first two items of each instance) | Proposition 15.3, the other rows of the table of §15.2, Example 14.5's instance, Example 15.8 | (AΔ); the plans written in §15.2 (and two more) simulated; the fronts of Proposition 15.3(b), of Example 11.1 and of two more instances against every forward chain (206, 511, 285 and 44 chains): each waits across at most one. With `ortools`: $\rho_{\rm all}$, $\rho_{\rm fwd}$ and $\rho_{\rm nb}$ exactly (a fractional plan and weights on the flight arcs, in fractions); the fractional plan times its denominator simulated; exact lower bounds above $\rho_{\rm all}$ for the classes goal and nondom on the instance of Proposition 15.3 ($3/4 > 5/7$) and for away on that of Example 11.1 ($3/4 > 17/23$); at each $(t, p)$ a plan, none with forward passengers, one of class nb; the least makespans; no plan without the ride named in the table; on Example 14.5's instance, in fractions, as many planes per passenger for forward passengers as for all plans at the levels 3 to 27; Example 15.8 as stated |
 | `python3 general_checks.py scale example highs` (needs `highspy`, its own process) | Example 15.8 | no plan with 3 passengers and 2 planes at 22 and 23, one at 24 (HiGHS, simulated) |
-| `python3 general_checks.py scale small 3 6 5 noties` | every instance with three cities, hub durations up to 6, no ties, a crossed pair and a pair that is not (44,461) | 28 with a pair $(t, p)$, $t \le 40$, inside a gap of fwd; the least $t$ inside such a gap with a plan (CP-SAT) is 7, on three instances, the first that of Proposition 15.3 (run before the change of finding 7 of §15.7, which does not affect it: the three candidates have the least $t$ of their gaps, and each has a plan) |
+| `python3 general_checks.py scale small 3 6 5 noties` | every instance with three cities, hub durations up to 6, no ties, a crossed pair and a pair that is not (44,461 instances; 1,097,773 levels down to $1/3$) | class nb needs more planes per passenger than all plans on none; 25 instances with a pair $(t, p)$, $t \le 24$, inside a gap of fwd; the least $t$ inside such a gap with a plan (CP-SAT, every pair of every gap) is 7, on three instances, the first that of Proposition 15.3 |
 | `python3 general_checks.py scale small 3 4 5` | the same with hub durations up to 4, ties allowed (7,363 instances, 6,317 with ties; 148,515 levels down to $1/3$) | class nb needs more planes per passenger than all plans on none; without ties no pair $(t, p)$ with $t \le 24$ inside a gap of fwd; with ties the least $t$ inside a gap with a plan (CP-SAT, every pair of every gap) is 9, on 18 instances, the first that of the third row of the table of §15.2 |
 | `scale lp`, `scale int`, `scale nb`, `scale fronts` | §15.5 | see the tables of §15.5 |
 
@@ -2121,9 +2123,8 @@ forward passengers do not fail there either). Its findings, all taken into accou
    every listed plan was the scaled fractional plan, which is so for five rows of seven; "the least is $(7, 4)$, on
    the last row" (it is also on two other instances); "three instances" against "three (instance, level) pairs".
 7. *Script.* `scale small` tried only the least pair of each gap, and skipped a gap whose least pair has no plan; it
-   now tries every pair of every gap by increasing $t$. The search with hub durations up to 4 was repeated; the one
-   without ties, up to 6, was not: its three candidates have the least $t$ of their gaps and each has a plan, so its
-   result does not depend on the change.
+   now tries every pair of every gap by increasing $t$. Both searches were repeated (the one without ties, up to 6,
+   after the second round), with the same least $t$ on the same instances.
 8. *Script.* The fractional kill test had no protection against a solve that would keep the previous basis: the
    classes were solved on one model by relaxing bounds, nothing checked that a smaller class is not below a larger
    one, and no exact certificate was taken. Now the class of all rides is solved on a model of its own, so that such a
@@ -2171,4 +2172,5 @@ mirror images counted separately among the 18 instances of the search with ties.
 *After the second round.* In the repeated runs one level of one instance (a line with five cities, at $M = 102$) was
 at first not proved in fractions: the solver's fractional plan there has the denominator 34,404, above the bound
 20,000 of the rounding. The rounding now tries a larger bound, the level is proved ($21/61$ planes per passenger for
-nb and for all plans), and that run was repeated.
+nb and for all plans), and that run was repeated. The search without ties with hub durations up to 6 was repeated with
+the script as it is now (§15.6): the same three instances, and class nb tested at each of its 1,097,773 levels.
