@@ -24,7 +24,8 @@ are that design. In short:
 * the time limit: a sample of the instances that ran out of time, run again with more.
 
 Pass: no bound that zeno counts as certified is contradicted by the flow model on the sample or, for
-one plane, by the front of Corollary 5.18; no checker rejects a certificate zeno wrote; zeno writes a
+one plane, by the front of Corollary 5.18; no checker rejects a certificate zeno wrote (a checker that
+does not finish, by its time limit or killed, is counted apart: README, "The rule on checkers"); zeno writes a
 certificate exactly when it reports the front exact; no fastest point is below the work bound; every
 symmetric front is exact. The coverage itself is a measurement, not a criterion.
 
@@ -84,7 +85,12 @@ CROSSED = tuple(f for f, v in FAMILIES.items() if v[0] == "crossed")
 
 REFINE_SECONDS = 10  # zeno --refine-seconds: the time limit of an instance (zeno's default is 30)
 ZENO_TIMEOUT = 300  # a run killed after this long is counted as failed
-CHECK_TIMEOUT = 120  # per checker and certificate; a timeout is counted apart, not as a rejection
+CHECK_TIMEOUT = 120  # per checker and certificate; a checker that does not finish is counted apart, not as a rejection
+RECHECK_TIMEOUT = int(os.environ.get("ZS_E15_RECHECK_SECONDS", 3 * 3600))  # for a verdict the first run could not classify
+# Rows of an earlier run's cache (same binaries and design, another commit of this file), read instead of
+# running the sweep again: nothing is drawn or solved twice. See "The rule on checkers" in README.md.
+REUSE = Path(os.environ["ZS_E15_REUSE"]) if "ZS_E15_REUSE" in os.environ else None
+REUSE_COMMIT = os.environ.get("ZS_E15_REUSE_COMMIT")
 DRAW_TIMEOUT = 600  # pool.py's regime check
 BUDGET_HOURS = float(os.environ.get("ZS_E15_BUDGET_HOURS", 6))  # the sweep starts no cell after it
 
@@ -147,12 +153,86 @@ def number(x) -> float:
     return float(x)  # costs of --stats-json: integers, or "inf"
 
 
-def verdict(cmd: list[str]) -> str:
+def verdict(cmd: list[str], timeout: float = CHECK_TIMEOUT) -> dict:
+    """A checker's outcome on a certificate, with its exit status and the last lines it printed.
+
+    accepted    it exited with 0;
+    rejected    it ran to its end and said no: a positive exit status and the word `rejected` in its
+                output (`certificate rejected` for zeno check, `rejected: ...` for the Lean checker), or
+                zeno check's parse error `zeno: certificate: ...`;
+    unfinished  anything else: the time limit, a signal (negative exit status: killed, out of memory),
+                or a non-zero exit with no verdict printed (a panic, a stack overflow).
+    Only `rejected` is a verdict on the certificate."""
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=CHECK_TIMEOUT)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        return "timeout"
-    return "accepted" if r.returncode == 0 else "rejected"
+        return {"outcome": "unfinished", "exit": None, "tail": f"time limit of {timeout} s"}
+    text = (r.stdout + "\n" + r.stderr).strip()
+    tail = " | ".join(text.splitlines()[-3:])[-400:]
+    if r.returncode == 0:
+        outcome = "accepted"
+    elif r.returncode > 0 and ("rejected" in text or text.startswith("zeno: certificate:")):
+        outcome = "rejected"
+    else:
+        outcome = "unfinished"
+    return {"outcome": outcome, "exit": r.returncode, "tail": tail}
+
+
+def check_certificate(row: dict, cert: Path, timeout: float = CHECK_TIMEOUT) -> None:
+    for name, cmd in (("cpp", [str(C.ZENO), "check", str(cert)]), ("lean", [str(C.LEAN_CHECK), str(cert)])):
+        v = verdict(cmd, timeout)
+        row[f"{name}_check"], row[f"{name}_exit"], row[f"{name}_tail"] = v["outcome"], v["exit"], v["tail"]
+    row["exact"] = bool(row["zeno_exact"] and row["certificate"] and row["cpp_check"] == "accepted"
+                        and row["lean_check"] == "accepted")
+
+
+def reuse_rows(rows: list[dict]) -> list[dict]:
+    """Rows written before the checkers' outcomes were classified. Their `timeout` is `unfinished`. Their
+    `rejected` only says that the checker's exit status was not 0, and neither the status nor the output was
+    kept: the instance is drawn and solved again as in the sweep, and both checkers run again on its
+    certificate with RECHECK_TIMEOUT. The row keeps what the sweep measured and takes the new verdicts."""
+    for row in rows:
+        if row["status"] != "ok" or not row.get("certificate") or "cpp_exit" in row:
+            continue
+        for name in ("cpp", "lean"):
+            if row[f"{name}_check"] == "timeout":
+                row.update({f"{name}_check": "unfinished", f"{name}_exit": None, f"{name}_tail": f"time limit of {CHECK_TIMEOUT} s"})
+        if "rejected" not in (row["cpp_check"], row["lean_check"]):
+            continue
+        row["first_run"] = {"cpp_check": row["cpp_check"], "lean_check": row["lean_check"],
+                            "note": "exit status not 0; status and output not kept"}
+        inst = pool.draw_one(cell_spec(row["family"], row["n"], row["p"], row["t"]), row["index"], str(zeno_wrapper()),
+                             DRAW_TIMEOUT).instance
+        text = inst.data_file()
+        if hashlib.sha256(text.encode()).hexdigest()[:16] != row["sha"]:
+            raise RuntimeError("the instance drawn again differs from the sweep's")
+        with tempfile.TemporaryDirectory() as tmp:
+            data, cert = Path(tmp) / "instance.dat", Path(tmp) / "front.cert"
+            data.write_text(text)
+            r = subprocess.run([str(C.ZENO), *pool.zeno_args(inst, str(data)), "--threads", "1", "--refine-seconds",
+                                str(REFINE_SECONDS), "--certificate", str(cert)], capture_output=True, text=True, timeout=ZENO_TIMEOUT)
+            if r.returncode != 0 or not cert.exists() or not cert.stat().st_size:
+                row["recheck"] = {"done": False, "reason": f"zeno wrote no certificate this time (exit {r.returncode})"}
+                for name in ("cpp", "lean"):
+                    if row[f"{name}_check"] == "rejected":
+                        row.update({f"{name}_check": "unfinished", f"{name}_exit": None,
+                                    f"{name}_tail": "first run: exit status not 0, not kept; no certificate to check again"})
+                row["exact"] = False
+                continue
+            row["recheck"] = {"done": True, "certificate_sha256": C.sha256(cert), "time_limit_s": RECHECK_TIMEOUT}
+            for name, cmd in (("cpp", [str(C.ZENO), "check", str(cert)]), ("lean", [str(C.LEAN_CHECK), str(cert)])):
+                start = time.perf_counter()
+                v = verdict(cmd, RECHECK_TIMEOUT)
+                seconds = round(time.perf_counter() - start, 1)
+                row["recheck"][name] = {**v, "seconds": seconds}
+                # The sweep's measure keeps the sweep's limit: an acceptance that needs more than
+                # CHECK_TIMEOUT is `unfinished` there, with the long verdict recorded beside it.
+                late = v["outcome"] == "accepted" and seconds > CHECK_TIMEOUT
+                row[f"{name}_check"] = "unfinished" if late else v["outcome"]
+                row[f"{name}_exit"] = v["exit"]
+                row[f"{name}_tail"] = (f"accepted after {seconds} s, beyond the limit of {CHECK_TIMEOUT} s: " if late else "") + v["tail"]
+            row["exact"] = bool(row["zeno_exact"] and row["cpp_check"] == "accepted" and row["lean_check"] == "accepted")
+    return rows
 
 
 def closed_form(d, dbar, t: int, p: int) -> tuple[int, int, int]:
@@ -231,10 +311,9 @@ def run_instance(family: str, n: int, p: int, t: int, index: int, keep: bool) ->
         if written:
             head = cert.read_text().splitlines()
             row["assume"] = next((ln.split()[1:] for ln in head if ln.startswith("assume")), [])
-            row["cpp_check"] = verdict([str(C.ZENO), "check", str(cert)])
-            row["lean_check"] = verdict([str(C.LEAN_CHECK), str(cert)])
-        row["exact"] = bool(row["zeno_exact"] and written and row.get("cpp_check") == "accepted"
-                            and row.get("lean_check") == "accepted")
+            check_certificate(row, cert)
+        else:
+            row["exact"] = False
         if p == 1:  # Corollary 5.18: with one plane the front of all plans is the front without hand-over
             nh = subprocess.run([str(C.ZENO), *args, "--threads", "1", "--no-handover"], capture_output=True, text=True,
                                 timeout=ZENO_TIMEOUT)
@@ -452,7 +531,7 @@ def measures(rows: list[dict]) -> dict:
         "failed": len(rows) - n,
         "exact": share(n - len(rest), n),
         "zeno_reports_exact": sum(r["zeno_exact"] for r in ok),
-        "checker_timeouts": sum(r["certificate"] and "timeout" in (r["cpp_check"], r["lean_check"]) for r in ok),
+        "checker_timeouts": sum(r["certificate"] and "unfinished" in (r["cpp_check"], r["lean_check"]) for r in ok),
         "exact_among_fronts_of_two_points_or_more": share(sum(r["exact"] for r in multi), len(multi)),
         "single_point_fronts": n - len(multi),
         "fastest_certified": share(n - len(open_fast), n),
@@ -828,7 +907,7 @@ def render(summary: dict, cell_rows: list[dict]) -> str:
     fam = m["by_family"]
     cells = {(c["family"], c["n"], c["p"], c["t"]): c for c in cell_rows}
     out = [f"Generated by `run.py` from `summary.json` and `cells.csv` in `experiments/results/{NAME}/` (commit "
-           f"`{m['commit'][:7]}`); never typed by hand. A share reads: percent [95% Wilson interval]. The cells of the crossed "
+           f"`{m['commit'][:7]}`, the instances solved at `{m.get('sweep_rows_from_commit', m['commit'])[:7]}`); never typed by hand. A share reads: percent [95% Wilson interval]. The cells of the crossed "
            "families hold 100 instances unless they say otherwise.", ""]
     out += ["### By family", "",
             "| Family | Role | Instances | Whole front exact | Fastest point certified | Fronts of one point | "
@@ -849,7 +928,7 @@ def render(summary: dict, cell_rows: list[dict]) -> str:
     if not low:
         out += ["None: every front of the aligned and symmetric families is exact.", ""]
     else:
-        out += ["| Family | n | p | t | Exact | Instances | Ran out of time | Checker timeouts | Open gaps: balanced program not "
+        out += ["| Family | n | p | t | Exact | Instances | Ran out of time | Checker unfinished | Open gaps: balanced program not "
                 "finished | Open gaps: no schedule found |", "|---|---|---|---|---|---|---|---|---|---|"]
         out += [f"| `{c['family']}` | {c['n']} | {c['p']} | {c['t']} | {c['exact']} | {c['instances']} | "
                 f"{c['not_exact_time_limited']} | {c['checker_timeouts']} | {c['open_incomplete']} | {c['open_unscheduled']} |"
@@ -991,15 +1070,23 @@ def sweep(cache: Path) -> tuple[dict, list[dict]]:
     budget. Order: n <= 8 before n = 12, the crossed families before the controls, then n, p, t."""
     order = sorted(((family, n, p, t) for family in FAMILIES for (n, p, t) in CELLS if n in ONLY_NS),
                    key=lambda k: (k[1] > 8, FAMILIES[k[0]][0] != "crossed", k[1], k[2], k[3]))
-    done, tasks = {}, []
+    done, tasks, reused = {}, [], 0
     for family, n, p, t in order:
         path = cache / "cells" / family / f"n{n}p{p}t{t}.json"
+        old = REUSE / "cells" / family / path.name if REUSE else None
         if path.exists():
             done[(family, n, p, t)] = json.loads(path.read_text())
+        elif old is not None and old.exists():
+            rows = reuse_rows(json.loads(old.read_text()))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(rows))
+            done[(family, n, p, t)] = rows
+            reused += 1
         else:
             keep = family in CROSSED and n in FLOW_NS and (p, t) in FLOW_PT[family]
             tasks.append((family, n, p, t, planned(family, n), keep))
-    print(f"sweep: {len(done)} cells from the cache, {len(tasks)} to run on {WORKERS} processes", flush=True)
+    print(f"sweep: {len(done)} cells from the cache ({reused} of them from {REUSE}), {len(tasks)} to run on {WORKERS} processes",
+          flush=True)
     started = time.time()
     deadline = started + 3600 * BUDGET_HOURS
     skipped, queue, pending = [], list(tasks), {}
@@ -1031,6 +1118,10 @@ def cached_map(cache: Path, name: str, fn, jobs: list[dict]) -> list[dict]:
     out, todo = [None] * len(jobs), []
     for k, job in enumerate(jobs):
         path = cache / name / f"{job['family']}-n{job['n']}p{job['p']}t{job['t']}-{job['index']}.json"
+        old = REUSE / name / path.name if REUSE else None
+        if not path.exists() and old is not None and old.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(old.read_text())
         if path.exists():
             out[k] = json.loads(path.read_text())
         else:
@@ -1111,7 +1202,10 @@ def main() -> int:
     ok = [r for r in every if r["status"] == "ok"]
     failed = [r for r in every if r["status"] != "ok"]
     rejected = [r for r in ok if r["certificate"] and "rejected" in (r["cpp_check"], r["lean_check"])]
-    check_timeouts = [r for r in ok if r["certificate"] and "timeout" in (r["cpp_check"], r["lean_check"])]
+    check_timeouts = [r for r in ok if r["certificate"] and "unfinished" in (r["cpp_check"], r["lean_check"])]
+    rechecked = [r for r in ok if "first_run" in r]
+    detail = lambda rs: [{k: r.get(k) for k in ("family", "n", "p", "t", "index", "seed", "cpp_check", "cpp_exit", "cpp_tail",  # noqa: E731
+                                                "lean_check", "lean_exit", "lean_tail", "first_run", "recheck")} for r in rs]
     mismatched = [r for r in ok if r["certificate"] != r["zeno_exact"]]
     below_work = [r for r in ok if r["fastest"] < r["closed_lower"] or r.get("hub_work_bound", r["closed_lower"]) != r["closed_lower"]]
     one_plane = [r for r in ok if r["p"] == 1]
@@ -1132,6 +1226,7 @@ def main() -> int:
     summary_truth = truth_summary(truth)
     metrics = {
         "commit": C._git("rev-parse", "HEAD"),
+        "sweep_rows_from_commit": REUSE_COMMIT or C._git("rev-parse", "HEAD"),
         "instances": len(every), "resolved": len(ok), "failed": len(failed),
         "cells_planned": len(cell_rows), "cells_filled": sum(c["filled"] for c in cell_rows),
         "cells_not_filled": [{k: c[k] for k in ("family", "n", "p", "t", "planned", "instances", "failed")}
@@ -1150,6 +1245,8 @@ def main() -> int:
                          "accepted_by_zeno_check": sum(r.get("cpp_check") == "accepted" for r in ok),
                          "accepted_by_lean_zeno_check": sum(r.get("lean_check") == "accepted" for r in ok),
                          "rejected": brief(rejected), "checker_timeouts": len(check_timeouts),
+                         "checker_unfinished": len(check_timeouts), "checker_unfinished_list": detail(check_timeouts),
+                         "rejected_detail": detail(rejected), "checked_again": detail(rechecked),
                          "checker_timeout_list": brief(check_timeouts),
                          "written_without_exact_verdict_or_the_reverse": brief(mismatched),
                          "assumptions": dict(sorted(Counter(" ".join(r["assume"]) for r in ok if r["certificate"]).items()))},
@@ -1211,7 +1308,9 @@ def main() -> int:
                             "sensitivity_seconds": SENSITIVITY_SECONDS, "sweep_budget_hours": BUDGET_HOURS},
                     pool_tool={"path": "bench/tools/pool.py", "sha256": C.sha256(C.BENCH / "tools" / "pool.py"),
                                "version": pool.VERSION},
-                    cache=str(cache.relative_to(C.REPO)))
+                    cache=str(cache.relative_to(C.REPO)),
+                    reused_cache={"path": str(REUSE.relative_to(C.REPO)), "commit": REUSE_COMMIT} if REUSE else None,
+                    recheck_seconds=RECHECK_TIMEOUT)
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     write_tables()
     print(f"[{'PASS' if passed else 'FAIL'}] {NAME}: {result.explanation}")

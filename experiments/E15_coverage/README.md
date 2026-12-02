@@ -118,6 +118,39 @@ is below the work bound; if a symmetric front is not exact; or if an instance of
 (a model that reaches its time limit is counted as unresolved, not as a failure). A contradiction is
 reported first.
 
+## The rule on checkers (changed after the run)
+
+The design above says that a checker that takes more than 120 s is counted apart and that a
+rejection fails the run. The first run (commit `3adb944`) called *rejected* every exit status other
+than 0, and kept neither the status nor the output. That is wrong: a checker that crashes or is
+killed has not rejected anything. The rule is now, in `verdict` of `run.py`:
+
+- *accepted*: the checker exits with 0;
+- *rejected*: it runs to its end and says no (a positive exit status and `certificate rejected`
+  from `zeno check`, `rejected: ...` from the Lean checker, or `zeno check`'s parse error);
+- *unfinished*: anything else, that is the time limit, a signal (killed, out of memory), or a
+  non-zero exit with no verdict printed.
+
+Only a rejection fails the run. Unfinished checks are counted and listed with their exit status and
+their last lines of output (`certificates.checker_unfinished_list` in `summary.json`; the column
+`checker_timeouts` of `cells.csv` keeps its name and counts them). An instance whose check is
+unfinished is not counted as exact, as before.
+
+Why, and on what evidence. In the first run the Lean checker's exit status was not 0 on one of
+40,010 certificates (`ns-aligned`, n = 12, p = 6, t = 18, draw 13, an aligned control), within its
+120 s, and the run failed for it. Solved again three times, the instance gave one and the same
+certificate each time; `zeno check` accepts it; and the Lean checker, left to finish, accepts it
+after 50 minutes with 32.7 GB of memory at its peak. The first run's exit is therefore not a
+verdict on the certificate; a process killed for memory is the likely cause, which the first run
+cannot establish since it kept no trace.
+
+The results were then written again from the first run's cache (`ZS_E15_REUSE`, the rows solved at
+`3adb944`, same binaries and design): no instance is drawn or solved again, except the one whose
+outcome the first run could not classify. For that one the instance is solved again as in the
+sweep and both checkers run on its certificate with a limit of 3 hours; an acceptance that needs
+more than the sweep's 120 s is recorded (`certificates.checked_again`) and the instance stays
+*unfinished* in the sweep's measure, so that every instance is judged with the same limit.
+
 ## Running
 
 ```sh
