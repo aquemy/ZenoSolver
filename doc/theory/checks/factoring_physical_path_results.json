@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "name": "r2_q2_changing",
+      "r": 2,
+      "q": 2,
+      "states": [
+        1
+      ],
+      "T": 432464373297,
+      "C": 6054501226174,
+      "ok": true,
+      "cost": 6054501226174,
+      "makespan": 864928746594,
+      "legs": 32,
+      "duration_mutation_rejected": true,
+      "passenger_mutation_rejected": true
+    },
+    {
+      "name": "r3_q3_changing",
+      "r": 3,
+      "q": 3,
+      "states": [
+        0,
+        2
+      ],
+      "T": 703722243016709,
+      "C": 18296778318434463,
+      "ok": true,
+      "cost": 18296778318434463,
+      "makespan": 1407444486033418,
+      "legs": 58,
+      "duration_mutation_rejected": true,
+      "passenger_mutation_rejected": true
+    },
+    {
+      "name": "r4_q2_changing",
+      "r": 4,
+      "q": 2,
+      "states": [
+        0,
+        1,
+        0
+      ],
+      "T": 48971522021901213,
+      "C": 2056803924919850992,
+      "ok": true,
+      "cost": 2056803924919850992,
+      "makespan": 97943044043802426,
+      "legs": 92,
+      "duration_mutation_rejected": true,
+      "passenger_mutation_rejected": true
+    },
+    {
+      "name": "two_AND_dense_input0",
+      "r": 4,
+      "q": 4,
+      "states": [
+        0,
+        1,
+        1
+      ],
+      "T": 146914487015919213,
+      "C": 6170408454668606992,
+      "ok": true,
+      "cost": 6170408454668606992,
+      "makespan": 293828974031838426,
+      "legs": 92,
+      "duration_mutation_rejected": true,
+      "passenger_mutation_rejected": true
+    },
+    {
+      "name": "two_AND_dense_input1",
+      "r": 4,
+      "q": 4,
+      "states": [
+        1,
+        2,
+        2
+      ],
+      "T": 146914487015919213,
+      "C": 6170408454668606992,
+      "ok": true,
+      "cost": 6170408454668606992,
+      "makespan": 293828974031838426,
+      "legs": 92,
+      "duration_mutation_rejected": true,
+      "passenger_mutation_rejected": true
+    },
+    {
+      "name": "two_AND_dense_input2",
+      "r": 4,
+      "q": 4,
+      "states": [
+        2,
+        3,
+        3
+      ],
+      "T": 146914487015919213,
+      "C": 6170408454668606992,
+      "ok": true,
+      "cost": 6170408454668606992,
+      "makespan": 293828974031838426,
+      "legs": 92,
+      "duration_mutation_rejected": true,
+      "passenger_mutation_rejected": true
+    },
+    {
+      "name": "two_AND_dense_input3",
+      "r": 4,
+      "q": 4,
+      "states": [
+        3,
+        0,
+        0
+      ],
+      "T": 146914487015919213,
+      "C": 6170408454668606992,
+      "ok": true,
+      "cost": 6170408454668606992,
+      "makespan": 293828974031838426,
+      "legs": 92,
+      "duration_mutation_rejected": true,
+      "passenger_mutation_rejected": true
+    }
+  ],
+  "range_limitation": {
+    "uncompressed_q8_C": 14397617514166118992,
+    "int64_max": 9223372036854775807,
+    "reason": "Cumulative cost exceeds signed int64; instance was not sent to C++."
+  }
+}
