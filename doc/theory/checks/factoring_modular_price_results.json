@@ -1,0 +1,473 @@
+{
+  "claim": "No extra exclusion power over direct modulo-8 arithmetic, no novelty or speedup.",
+  "malformed_input_rejections": 8,
+  "malformed_witness_rejections": 4,
+  "negative": {
+    "all_probe_item_relaxations": 683792,
+    "cities": 8,
+    "columns": 9,
+    "direct_modular_baseline": {
+      "pairs": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "product_residues": [
+        3,
+        5
+      ],
+      "rejects": true,
+      "survivors": [],
+      "tested_pairs": 4
+    },
+    "durations": [
+      175085,
+      175853,
+      178864,
+      260784,
+      176060,
+      192188,
+      240572,
+      256700
+    ],
+    "exact_fill": false,
+    "exact_packing_gap": 49,
+    "independent_distinct_sums": 112,
+    "independent_multiset_count": 120,
+    "landings": 3,
+    "lower": 3,
+    "modulus": 8,
+    "multiplication_rows": [
+      [
+        1,
+        7
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "number": 31,
+    "probes": [
+      {
+        "available": true,
+        "checked": {
+          "cost_bound": 1203186,
+          "denominator": 1,
+          "flight_tests": 684,
+          "numerator": 1203186,
+          "route_tests": 0,
+          "wait_tests": 59
+        },
+        "full_network_crosscheck": false,
+        "generation": {
+          "edge_relaxations": 379,
+          "extended_horizon": 1484130,
+          "max_pieces": 30,
+          "requested_ticks": 64,
+          "scale": 22833,
+          "stored_values": 65,
+          "ticks": 64,
+          "total_pieces": 30
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1203186,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": -20163,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      {
+        "available": true,
+        "checked": {
+          "cost_bound": 1219314,
+          "denominator": 1,
+          "flight_tests": 1572,
+          "numerator": 1219314,
+          "route_tests": 0,
+          "wait_tests": 143
+        },
+        "full_network_crosscheck": false,
+        "generation": {
+          "edge_relaxations": 1488,
+          "extended_horizon": 1484130,
+          "max_pieces": 72,
+          "requested_ticks": 256,
+          "scale": 5775,
+          "stored_values": 257,
+          "ticks": 256,
+          "total_pieces": 72
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1219314,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": -4035,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      {
+        "available": true,
+        "checked": {
+          "cost_bound": 1222532,
+          "denominator": 1,
+          "flight_tests": 3518,
+          "numerator": 1222532,
+          "route_tests": 0,
+          "wait_tests": 335
+        },
+        "full_network_crosscheck": false,
+        "generation": {
+          "edge_relaxations": 5916,
+          "extended_horizon": 1484130,
+          "max_pieces": 168,
+          "requested_ticks": 1024,
+          "scale": 1448,
+          "stored_values": 1025,
+          "ticks": 1024,
+          "total_pieces": 168
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1222532,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": -817,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      {
+        "available": true,
+        "checked": {
+          "cost_bound": 1223093,
+          "denominator": 1,
+          "flight_tests": 4144,
+          "numerator": 1223093,
+          "route_tests": 0,
+          "wait_tests": 403
+        },
+        "full_network_crosscheck": false,
+        "generation": {
+          "edge_relaxations": 23592,
+          "extended_horizon": 1484130,
+          "max_pieces": 202,
+          "requested_ticks": 4096,
+          "scale": 363,
+          "stored_values": 4089,
+          "ticks": 4088,
+          "total_pieces": 202
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1223093,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": -256,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      {
+        "available": true,
+        "checked": {
+          "cost_bound": 1223300,
+          "denominator": 1,
+          "flight_tests": 4330,
+          "numerator": 1223300,
+          "route_tests": 0,
+          "wait_tests": 425
+        },
+        "full_network_crosscheck": false,
+        "generation": {
+          "edge_relaxations": 94086,
+          "extended_horizon": 1484130,
+          "max_pieces": 213,
+          "requested_ticks": 16384,
+          "scale": 91,
+          "stored_values": 16310,
+          "ticks": 16309,
+          "total_pieces": 213
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1223300,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": -49,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      {
+        "available": true,
+        "checked": {
+          "cost_bound": 1223398,
+          "denominator": 1,
+          "flight_tests": 4198,
+          "numerator": 1223398,
+          "route_tests": 0,
+          "wait_tests": 425
+        },
+        "full_network_checked": {
+          "flight_tests": 34940,
+          "numerator": 1223398,
+          "route_tests": 96,
+          "wait_tests": 3120
+        },
+        "full_network_crosscheck": true,
+        "generation": {
+          "edge_relaxations": 186112,
+          "extended_horizon": 1484130,
+          "max_pieces": 213,
+          "requested_ticks": 32768,
+          "scale": 46,
+          "stored_values": 32264,
+          "ticks": 32263,
+          "total_pieces": 213
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1223398,
+        "proposed_exclusion": true,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": 49,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      {
+        "available": true,
+        "checked": {
+          "cost_bound": 1223398,
+          "denominator": 1,
+          "flight_tests": 4198,
+          "numerator": 1223398,
+          "route_tests": 0,
+          "wait_tests": 425
+        },
+        "full_network_checked": {
+          "flight_tests": 34940,
+          "numerator": 1223398,
+          "route_tests": 96,
+          "wait_tests": 3120
+        },
+        "full_network_crosscheck": true,
+        "generation": {
+          "edge_relaxations": 372219,
+          "extended_horizon": 1484130,
+          "max_pieces": 213,
+          "requested_ticks": 65536,
+          "scale": 23,
+          "stored_values": 64528,
+          "ticks": 64527,
+          "total_pieces": 213
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1223398,
+        "proposed_exclusion": true,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": 49,
+        "target": 611673,
+        "threshold": 1223349
+      }
+    ],
+    "target": 611673,
+    "upper": 5,
+    "x_residues": [
+      3,
+      5
+    ],
+    "y_lower": 7,
+    "y_residues": [
+      1,
+      7
+    ],
+    "y_upper": 10
+  },
+  "positive_controls": [
+    {
+      "exact_fill": true,
+      "lower": 3,
+      "modular_survivors": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "number": 35,
+      "probe": {
+        "available": true,
+        "checked": {
+          "cost_bound": 1223349,
+          "denominator": 1,
+          "flight_tests": 58718,
+          "numerator": 1223349,
+          "route_tests": 117,
+          "wait_tests": 4697
+        },
+        "generation": {
+          "edge_relaxations": 209886,
+          "extended_horizon": 1484130,
+          "max_pieces": 300,
+          "requested_ticks": 32768,
+          "scale": 46,
+          "stored_values": 32264,
+          "ticks": 32263,
+          "total_pieces": 300
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1223349,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": 0,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      "supplied_factor_pair": [
+        5,
+        7
+      ],
+      "target": 611673,
+      "upper": 5,
+      "witness": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "exact_fill": true,
+      "lower": 5,
+      "modular_survivors": [
+        [
+          7,
+          3
+        ]
+      ],
+      "number": 77,
+      "probe": {
+        "available": true,
+        "checked": {
+          "cost_bound": 1223349,
+          "denominator": 1,
+          "flight_tests": 51942,
+          "numerator": 1223349,
+          "route_tests": 117,
+          "wait_tests": 4179
+        },
+        "generation": {
+          "edge_relaxations": 206992,
+          "extended_horizon": 1484130,
+          "max_pieces": 242,
+          "requested_ticks": 32768,
+          "scale": 46,
+          "stored_values": 32264,
+          "ticks": 32263,
+          "total_pieces": 242
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1223349,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": 0,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      "supplied_factor_pair": [
+        7,
+        11
+      ],
+      "target": 611673,
+      "upper": 8,
+      "witness": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "exact_fill": true,
+      "lower": 9,
+      "modular_survivors": [
+        [
+          1,
+          7
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "number": 143,
+      "probe": {
+        "available": true,
+        "checked": {
+          "cost_bound": 1223349,
+          "denominator": 1,
+          "flight_tests": 31060,
+          "numerator": 1223349,
+          "route_tests": 96,
+          "wait_tests": 2756
+        },
+        "generation": {
+          "edge_relaxations": 183306,
+          "extended_horizon": 1484130,
+          "max_pieces": 172,
+          "requested_ticks": 32768,
+          "scale": 46,
+          "stored_values": 32264,
+          "ticks": 32263,
+          "total_pieces": 172
+        },
+        "horizon": 1223346,
+        "landings": 3,
+        "proposed_bound": 1223349,
+        "proposed_exclusion": false,
+        "representation": "shared shifted scalar potential",
+        "strict_gap": 0,
+        "target": 611673,
+        "threshold": 1223349
+      },
+      "supplied_factor_pair": [
+        11,
+        13
+      ],
+      "target": 611673,
+      "upper": 11,
+      "witness": [
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "scope": "modular arithmetic integration control; direct modular baseline already rejects"
+}
