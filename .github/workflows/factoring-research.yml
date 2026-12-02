@@ -54,6 +54,14 @@ jobs:
           cmp doc/theory/checks/factoring_price_certificate_results.json /tmp/price-certificate-optimized.json
           cmp doc/theory/checks/factoring_price_obstruction_results.json /tmp/price-obstruction-optimized.json
           cmp doc/theory/checks/factoring_price_packing_results.json /tmp/price-packing-optimized.json
+      - name: Reproduce direct arithmetic and shared scalar certificates
+        run: |
+          python3 doc/theory/checks/factoring_direct_controls.py --output doc/theory/checks/factoring_direct_results.json
+          python3 -O doc/theory/checks/factoring_direct_controls.py --output /tmp/factoring-direct-optimized.json
+          cmp doc/theory/checks/factoring_direct_results.json /tmp/factoring-direct-optimized.json
+          python3 doc/theory/checks/factoring_modular_price_control.py --output doc/theory/checks/factoring_modular_price_results.json
+          python3 -O doc/theory/checks/factoring_modular_price_control.py --output /tmp/factoring-modular-optimized.json
+          cmp doc/theory/checks/factoring_modular_price_results.json /tmp/factoring-modular-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF

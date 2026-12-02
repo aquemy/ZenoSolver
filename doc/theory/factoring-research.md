@@ -114,9 +114,16 @@ The price-certificate audit changes the next step:
 - [A different tight-fill encoding](factoring-tight-fill-prices.md) admits a
   positive packing control: certified cost 80 against budget 79. Its sparse
   generator avoids a horizon scan, but is exponential in the landing count.
-  It is not yet a factor-region transfer or a demonstrated speedup.
+  That original packing control alone supplies no factor-region transfer or
+  demonstrated speedup; the later arithmetic transfer is described below.
 
-The next factoring milestone requires a changed encoding and an affordable
+The [direct arithmetic milestone](factoring-direct-research-results.md) now
+supplies a compact bit-and-carry encoding, a shared scalar price verifier and a
+budgeted rounded-clock generator. A modulo-eight region is certified, but its
+direct modular baseline already rejects. The full circuit cohort yields no
+negative exclusions, and no useful factoring speedup is established.
+
+The next factoring milestone requires an arithmetic structure and an affordable
 certificate excluding an arithmetic region surviving cheaper tests. Practical
 comparisons must still include count-plus-line closure and optimized factoring
 baselines. No new factoring speedup has been established by this audit.

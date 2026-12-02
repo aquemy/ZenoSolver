@@ -152,18 +152,29 @@ independent dense and malformed controls reproduce under Python -O. It is not
 Lean-formalized or integrated into the production checker. This establishes
 only verification. The hard subsequent target is
 to construct useful certificates with n,J and coefficient sizes polynomial in
-L, within the same budget. No such construction or strict price gap for our
-factoring regions is established. If J must grow like H, compression fails.
+L, within the same budget, for regions surviving the declared cheaper tests.
+The bounded shared-scalar construction below supplies attempts of this size,
+but no useful exclusion on such regions is established. If J must grow like H,
+compression fails.
 
 A useful counter-test is the corresponding fractional relaxation: if feasible
 mixtures of plane walks and passenger routes satisfy its aggregate capacities
 within C_v, weak duality prevents every price certificate of that relaxation
 from excluding the region. Specify and verify this relaxation before using
 such a witness. For the current compiler with nonempty initial states, a feasible fractional
-witness at the threshold is now proved; see the obstruction above. A different
-[tight-fill encoding](factoring-tight-fill-prices.md) admits a strict compact
-price certificate on a packing control, but its general generator is exponential
-and no useful factor-region transfer has been established.
+witness at the threshold is now proved; see the obstruction above. The later
+[direct arithmetic compiler](factoring-direct-encoding.md) proves exact
+factor-region transfer to the tight-fill family with polynomial description
+size, but its numeric horizon can be 2^{O(L^2 log L)}. The
+[shared scalar generator](factoring-direct-price-generation.md) gives bounded
+attempts with O(nb) integer operations and O(n+b) certificate words for tick
+cap b, and independently checks the original durations. This is the same
+rounded-packing calculation available as a direct arithmetic baseline. A
+[modulo-eight integration control](factoring-modular-price-control.md) excludes
+an actual region, but its four-pair modular baseline already rejects. The
+full direct encodings produce no exclusions in 15 negative probes across five
+regions. Useful additional pruning and a savings theorem remain open; see the
+[complete milestone record](factoring-direct-research-results.md).
 
 ## 5. What a speedup theorem must say
 
@@ -289,9 +300,11 @@ No cryptographic-size capability follows from the current exponent or timings.
 
 Proceed in this order:
 
-1. Use the proved compact-verification lemma with a changed arithmetic-to-MZT
-   construction. The current compiler is ruled out by the price obstruction;
-   the tight-fill packing family is a mechanism control, not yet that transfer.
+1. Build on the direct arithmetic-to-tight-fill transfer and shared scalar
+   verifier. Compact description and bounded attempts are established; useful
+   exclusions are not. Single-piece affine potentials are also ruled out once
+   the elementary interval test passes; see the
+   [affine obstruction](factoring-affine-price-obstruction.md).
 2. Seek a useful rank-two arithmetic exclusion with affordable generation,
    charging construction and comparing against the declared cheaper tests.
 3. Prove completeness, all local costs and a bounded-overhead fallback. Seek
