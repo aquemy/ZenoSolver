@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "checked": {
+        "cost_bound": 80,
+        "denominator": 1,
+        "flight_tests": 419,
+        "numerator": 80,
+        "route_tests": 21,
+        "wait_tests": 104
+      },
+      "costs": [
+        29,
+        26,
+        22
+      ],
+      "durations": [
+        10,
+        13,
+        17
+      ],
+      "generation": {
+        "improving_events": 55,
+        "initial_bound": 321,
+        "max_flights": 7,
+        "max_pieces": 13,
+        "popped_events": 150,
+        "pushed_events": 150,
+        "total_pieces": 55
+      },
+      "horizon": 76,
+      "independent_exact_sums": [
+        30,
+        33,
+        36,
+        37,
+        39,
+        40,
+        43,
+        44,
+        47,
+        51
+      ],
+      "largest_three_landing_sum_below_target": 37,
+      "no_exact_fill": true,
+      "passengers": 2,
+      "planes": 1,
+      "positivity_cardinality_and_gcd_checks_pass": true,
+      "price": 40,
+      "query_cost": 79,
+      "scale": 1,
+      "strict_gap": 1,
+      "target": 38
+    },
+    {
+      "checked": {
+        "cost_bound": 77000000000000000000000000000003,
+        "denominator": 1,
+        "flight_tests": 427,
+        "numerator": 77000000000000000000000000000003,
+        "route_tests": 21,
+        "wait_tests": 108
+      },
+      "costs": [
+        28000000000000000000000000000001,
+        25000000000000000000000000000001,
+        21000000000000000000000000000001
+      ],
+      "durations": [
+        10000000000000000000000000000000,
+        13000000000000000000000000000000,
+        17000000000000000000000000000000
+      ],
+      "generation": {
+        "improving_events": 57,
+        "initial_bound": 304000000000000000000000000000017,
+        "max_flights": 7,
+        "max_pieces": 14,
+        "popped_events": 150,
+        "pushed_events": 150,
+        "total_pieces": 57
+      },
+      "horizon": 76000000000000000000000000000000,
+      "independent_exact_sums": [
+        30000000000000000000000000000000,
+        33000000000000000000000000000000,
+        36000000000000000000000000000000,
+        37000000000000000000000000000000,
+        39000000000000000000000000000000,
+        40000000000000000000000000000000,
+        43000000000000000000000000000000,
+        44000000000000000000000000000000,
+        47000000000000000000000000000000,
+        51000000000000000000000000000000
+      ],
+      "largest_three_landing_sum_below_target": 37000000000000000000000000000000,
+      "no_exact_fill": true,
+      "passengers": 2,
+      "planes": 1,
+      "positivity_cardinality_and_gcd_checks_pass": true,
+      "price": 38000000000000000000000000000002,
+      "query_cost": 76000000000000000000000000000003,
+      "scale": 1000000000000000000000000000000,
+      "strict_gap": 1000000000000000000000000000000,
+      "target": 38000000000000000000000000000000
+    }
+  ],
+  "scope": "packing positive control; no factoring exclusion"
+}
