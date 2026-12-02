@@ -267,12 +267,16 @@ bounded follow-up protocol. This is internal prospective specification, not
 external preregistration. Use only fixed interval bisection, retaining the
 initial modulus two and odd residue one. Compare the existing interval/rank
 solver with a separate degree-two count-only solver; neither chooses its
-policy or degree from these results.
+policy or degree from these results. Include a third comparator: rank closure
+plus enumeration of at most four points, using exactly the new solver's lazy
+fixed tree traversal and independent cover checker. This controls for the old
+solver's eager analysis of both children and for small-point enumeration. The
+three method names are `legacy_rank`, `lazy_rank_four`, and `peel_two`.
 
 Correctness control: every integer N from 2 through 1,024 inclusive, checked
 against independent trial division. For each N, check the returned factor
 or the complete negative cover, and verify that the peeling search visits
-no more nodes than interval/rank search.
+no more nodes than either interval/rank or matched lazy rank-plus-four search.
 
 Fresh timing cohort: for each t in (7,9,11,13,15), let `nextprime(a)` be the
 least prime at least a, obtained by trial division solely during cohort
@@ -286,8 +290,8 @@ construction. Define
                  * nextprime(2^floor(3t/2) + 43).
 
 This gives fifteen prespecified integers. Factor labels are retained only by
-the evaluator; each solver receives N. Use five alternating-order repetitions
-per method over the whole cohort, including panel construction, generation,
+the evaluator; each solver receives N. Use five cyclic-order repetitions
+per method over the whole cohort, rotating the three methods each repetition, including panel construction, generation,
 cover checking, and factor recovery. Report every query, total nodes, and all
 raw runtimes. Stop an individual query after 30 seconds if necessary, retaining
 the timeout; do not replace timed-out integers or retune the method. The
@@ -302,3 +306,9 @@ first-factor early termination cannot reverse this relation. Thus the peeling
 finder visits no more nodes than the interval/rank finder, although it may do
 more work per node. This property does not extend automatically to separately
 chosen adaptive refinement policies.
+
+The matched rank-plus-four comparator is also dominated in node count: any
+closed panel either has at most four candidates or has a degree-one
+annihilator. Degree-two peeling closes both kinds. These are statements about
+visited nodes; legacy eager analyses and per-node arithmetic are measured
+separately. All three methods' complete checked search time is reported.
