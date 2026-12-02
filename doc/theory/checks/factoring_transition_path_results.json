@@ -1,0 +1,292 @@
+{
+  "all_transitions_r2_q2": {
+    "r": 2,
+    "q": 2,
+    "n": 8,
+    "p": 2,
+    "t": 9,
+    "s": 16,
+    "B": 257,
+    "T": 432464373297,
+    "cost_bound": 6054501226174,
+    "raw_multisets_checked": 4845,
+    "anchors_checked": 4,
+    "unordered_populations_checked": 10,
+    "cardinality_compatible_populations": 4,
+    "accepted_paths": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "all_transitions_r2_q3": {
+    "r": 2,
+    "q": 3,
+    "n": 11,
+    "p": 2,
+    "t": 9,
+    "s": 16,
+    "B": 257,
+    "T": 864909104565,
+    "cost_bound": 12108727463926,
+    "raw_multisets_checked": 20349,
+    "anchors_checked": 6,
+    "unordered_populations_checked": 21,
+    "cardinality_compatible_populations": 9,
+    "accepted_paths": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "all_transitions_r3_q2": {
+    "r": 3,
+    "q": 2,
+    "n": 15,
+    "p": 3,
+    "t": 16,
+    "s": 29,
+    "B": 1045,
+    "T": 351861927030959,
+    "cost_bound": 9148410102804963,
+    "unordered_populations_checked": 120,
+    "cardinality_compatible_populations": 16,
+    "accepted_paths": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "all_transitions_r3_q3": {
+    "r": 3,
+    "q": 3,
+    "n": 24,
+    "p": 3,
+    "t": 16,
+    "s": 29,
+    "B": 1045,
+    "T": 703722243016709,
+    "cost_bound": 18296778318434463,
+    "unordered_populations_checked": 680,
+    "cardinality_compatible_populations": 81,
+    "accepted_paths": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "all_transitions_r4_q2": {
+    "r": 4,
+    "q": 2,
+    "n": 22,
+    "p": 4,
+    "t": 25,
+    "s": 46,
+    "B": 2945,
+    "T": 48971522021901213,
+    "cost_bound": 2056803924919850992,
+    "unordered_populations_checked": 1365,
+    "cardinality_compatible_populations": 144,
+    "accepted_paths": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "two_inputs_two_AND_gates": {
+    "r": 4,
+    "q": 8,
+    "n": 44,
+    "B": 2945,
+    "T": 342800417003955213,
+    "first_gate_transitions": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "second_gate_transitions": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "unordered_populations_checked": 3876,
+    "cardinality_compatible_populations": 576,
+    "accepted_paths": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        7,
+        7
+      ]
+    ],
+    "decoded_assignments": [
+      {
+        "u": 0,
+        "v": 0,
+        "gate_1_output": 0,
+        "gate_2_output": 0
+      },
+      {
+        "u": 1,
+        "v": 0,
+        "gate_1_output": 0,
+        "gate_2_output": 0
+      },
+      {
+        "u": 0,
+        "v": 1,
+        "gate_1_output": 0,
+        "gate_2_output": 0
+      },
+      {
+        "u": 1,
+        "v": 1,
+        "gate_1_output": 1,
+        "gate_2_output": 1
+      }
+    ]
+  },
+  "changing_carry_path": {
+    "unordered_populations_checked": 35,
+    "cardinality_compatible_populations": 3,
+    "accepted_paths": [
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  }
+}
