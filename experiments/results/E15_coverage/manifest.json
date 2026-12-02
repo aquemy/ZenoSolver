@@ -1,0 +1,59 @@
+{
+  "binaries": {
+    "build/release/zeno": "113152311c34b520a7981449b53d982cfef69f777e59fb2cf024b3a4ef1b99c8",
+    "lean/.lake/build/bin/zeno-check": "2beecbc27f301fd49281c32a17785370ce3698c520595b7979a423960b9b8997"
+  },
+  "cache": "build/experiments/E15_coverage/80db8e319ad19ea0",
+  "claim": "exp-e15-coverage",
+  "cpus": 16,
+  "created_at": "2026-12-02T19:24:07+00:00",
+  "experiment": "E15_coverage",
+  "figures": [],
+  "git_dirty": false,
+  "git_sha": "c2458603ef5b7bc1a32340893a4d156648484b07",
+  "host": "proofs-ws.local",
+  "limits": {
+    "checker_timeout_s": 120,
+    "cpsat_workers": 1,
+    "flow_model_seconds": 300,
+    "refine_seconds": 10,
+    "sensitivity_seconds": 60,
+    "sweep_budget_hours": 6.0,
+    "zeno_threads": 1,
+    "zeno_timeout_s": 300
+  },
+  "load_average_end": [
+    5.3,
+    5.1,
+    5.0
+  ],
+  "load_average_start": [
+    5.3,
+    5.1,
+    5.5
+  ],
+  "passed": true,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "pool_tool": {
+    "path": "bench/tools/pool.py",
+    "sha256": "16829ce205237b06d2c084cc2e6094657f9bb69a12ceb9fcf013299187d14e15",
+    "version": 1
+  },
+  "processes": 4,
+  "recheck_seconds": 10800,
+  "reused_cache": {
+    "commit": "3adb944fd310a3d39a3d05bf0b410487879646fd",
+    "path": "experiments/../build/experiments/E15_coverage/3c3e2c49fa4f7162"
+  },
+  "runtime_s": 3868.4,
+  "seed": 0,
+  "tree_clean_at_start": true,
+  "versions": {
+    "cxx": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "lean": "leanprover/lean4:v4.36.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "python": "3.13.11"
+  }
+}
