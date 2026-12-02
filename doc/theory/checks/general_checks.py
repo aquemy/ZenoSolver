@@ -43,8 +43,10 @@ refuted, forward relays, chain covers).
             flights, forward ones and exact ones, split by whether the cities are pairwise crossed
   fully     §14 (pairwise crossed cities). `fully example`: Example 14.5 (six fronts against every forward chain)
             and Proposition 14.6 (the counterexample to Conjecture 12.1: plan simulated, minimum cuts, every front
-            enumerated, with ortools CP-SAT with the other chains fixed, the least blocking set, least makespans,
-            the swaps that reach a forward flow). `fully dominate n K extra maxlegs`: Theorem 14.3 on every
+            enumerated, the ten listed critical fronts against every forward chain, no other chain able to replace
+            kappa (all_replacements), the work bound 11 reached by a forward flow, the chains of the flow with a
+            forward swap (22 of 23) and the forward swaps of pi_1; with ortools CP-SAT with the other chains fixed,
+            the least blocking set, least makespans, the swaps that reach a forward flow). `fully dominate n K extra maxlegs`: Theorem 14.3 on every
             instance with n pairwise crossed cities and hub durations up to K (record chains against every front on
             tight tables; elsewhere the chains no forward chain dominates). `fully relax K Mmax` (needs highspy):
             the windowed relaxation of §14.3 on every two-city instance and chain C_I -> 2 -> 1 -> C_G (with
@@ -2457,6 +2459,10 @@ def main_counter_example():
     phi = min(a + b for a, b in zip(d, db))
     M11 = -(-(2 * t - p) * phi // p)
     F11 = E["fwd11"]
+    dur = FP.durations(list(d), list(db), D)
+    need(all(c[0][0] == 0 and c[-1][1] == n + 1 and all(r == s + dur(a, b) for (a, b, s, r) in c)
+             and all(c[j][1] == c[j + 1][0] and c[j][3] <= c[j + 1][2] for j in range(len(c) - 1)) for c in F11),
+         "Proposition 14.6: the flow at level 11 is not made of chains")
     need(M11 == 11 and len(F11) == t and all(fo(a, b) for c in F11 for (a, b, s, r) in c)
          and all(c[-1][3] <= M11 for c in F11) and t - min_waitcross(inst, M11, F11) <= p, "Proposition 14.6: level 11")
     # the chains of the flow (any decomposition) that ride a flight that is not forward, and their forward swaps
@@ -2467,6 +2473,7 @@ def main_counter_example():
         wk = waiting_counts([kap], M, n + 1)
         w_rest = Counter({x: w[x] - wk[x] for x in w if w[x] - wk[x] > 0})
         with_swap += forward_replacement(inst, M, [kap] + [None] * (t - 1), 0, p, w_rest=w_rest) is not None
+    need((with_swap, len(kchains)) == (22, 23), "Proposition 14.6: the chains with a forward swap", with_swap)
     # every chain that can take kappa's place, forward or not: kappa only
     wk = waiting_counts([C[k]], M, n + 1)
     w_rest = Counter({x: w[x] - wk[x] for x in w if w[x] - wk[x] > 0})
@@ -2687,8 +2694,8 @@ def main():
         if a[0] == "dominate":
             x = [int(v) for v in a[1:]]
             return main_dominate(x[0], x[1], x[2], x[3], x[4] if len(x) > 4 else 4)
-        flag = a[-1] in ("nowin", "pifwd")
-        x = [int(v) for v in (a[1:-1] if flag else a[1:])]
+        flag = a[-1] == {"relax": "nowin", "search": "pifwd"}.get(a[0])
+        x = [int(v) for v in (a[1:-1] if flag else a[1:])]  # an unknown flag fails in int()
         if a[0] == "relax":
             return main_relax(x[0], x[1], x[2] if len(x) > 2 else 4, nowin=flag)
         if a[0] == "search":
