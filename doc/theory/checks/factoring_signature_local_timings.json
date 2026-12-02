@@ -1,0 +1,148 @@
+{
+  "architecture": "arm64",
+  "evaluation_nontrivial_queries": 44,
+  "interpretation": "Local Python diagnostic only; three cyclically shifted repetitions after correctness controls; all local construction included each query; no preprocessing amortization; certificate generation plus independent checking; no hypothesis of equal exclusion power; not a general factoring benchmark.",
+  "measured_at_utc": "2026-12-02T16:27:17.998908+00:00",
+  "median_ratios_to_direct_interval_sieve": {
+    "certificate_degree1_generate_and_verify": 21.520351211246446,
+    "certificate_degree2_generate_and_verify": 150.74189772861266,
+    "direct_crt_enumeration": 6.774638722328248,
+    "direct_crt_mitm": 2.2672210115338087,
+    "direct_interval_sieve": 1.0,
+    "direct_pairwise_crt": 1.9363129369942222
+  },
+  "median_total_nanoseconds": {
+    "certificate_degree1_generate_and_verify": 9855417,
+    "certificate_degree2_generate_and_verify": 69033458,
+    "direct_crt_enumeration": 3102500,
+    "direct_crt_mitm": 1038292,
+    "direct_interval_sieve": 457958,
+    "direct_pairwise_crt": 886750
+  },
+  "platform": "Darwin",
+  "protocol_sha256": "42517cac5ea3a5847e0f3f1ceb1cf9a666fe419dfc9cb22fedda44e7fc3a6c93",
+  "python": "3.15.2",
+  "repetitions": 3,
+  "runs": {
+    "certificate_degree1_generate_and_verify": [
+      {
+        "exclusions": 16,
+        "order_index": 0,
+        "repetition": 1,
+        "total_nanoseconds": 9816000
+      },
+      {
+        "exclusions": 16,
+        "order_index": 5,
+        "repetition": 2,
+        "total_nanoseconds": 9855417
+      },
+      {
+        "exclusions": 16,
+        "order_index": 4,
+        "repetition": 3,
+        "total_nanoseconds": 9927667
+      }
+    ],
+    "certificate_degree2_generate_and_verify": [
+      {
+        "exclusions": 22,
+        "order_index": 1,
+        "repetition": 1,
+        "total_nanoseconds": 69236500
+      },
+      {
+        "exclusions": 22,
+        "order_index": 0,
+        "repetition": 2,
+        "total_nanoseconds": 68888958
+      },
+      {
+        "exclusions": 22,
+        "order_index": 5,
+        "repetition": 3,
+        "total_nanoseconds": 69033458
+      }
+    ],
+    "direct_crt_enumeration": [
+      {
+        "exclusions": 23,
+        "order_index": 3,
+        "repetition": 1,
+        "total_nanoseconds": 3128375
+      },
+      {
+        "exclusions": 23,
+        "order_index": 2,
+        "repetition": 2,
+        "total_nanoseconds": 3102500
+      },
+      {
+        "exclusions": 23,
+        "order_index": 1,
+        "repetition": 3,
+        "total_nanoseconds": 3098000
+      }
+    ],
+    "direct_crt_mitm": [
+      {
+        "exclusions": 23,
+        "order_index": 4,
+        "repetition": 1,
+        "total_nanoseconds": 1050500
+      },
+      {
+        "exclusions": 23,
+        "order_index": 3,
+        "repetition": 2,
+        "total_nanoseconds": 1038292
+      },
+      {
+        "exclusions": 23,
+        "order_index": 2,
+        "repetition": 3,
+        "total_nanoseconds": 1026958
+      }
+    ],
+    "direct_interval_sieve": [
+      {
+        "exclusions": 23,
+        "order_index": 2,
+        "repetition": 1,
+        "total_nanoseconds": 457958
+      },
+      {
+        "exclusions": 23,
+        "order_index": 1,
+        "repetition": 2,
+        "total_nanoseconds": 477208
+      },
+      {
+        "exclusions": 23,
+        "order_index": 0,
+        "repetition": 3,
+        "total_nanoseconds": 447417
+      }
+    ],
+    "direct_pairwise_crt": [
+      {
+        "exclusions": 14,
+        "order_index": 5,
+        "repetition": 1,
+        "total_nanoseconds": 886750
+      },
+      {
+        "exclusions": 14,
+        "order_index": 4,
+        "repetition": 2,
+        "total_nanoseconds": 889458
+      },
+      {
+        "exclusions": 14,
+        "order_index": 3,
+        "repetition": 3,
+        "total_nanoseconds": 882667
+      }
+    ]
+  }
+}
