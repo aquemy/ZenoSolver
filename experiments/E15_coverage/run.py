@@ -776,6 +776,32 @@ def grid_tables(cells: dict, family: str, key: str) -> list[str]:
     return out
 
 
+def pooled_tables(cell_rows: list[dict]) -> list[str]:
+    """The crossed families pooled over t, from the counts of cells.csv: by n, and by n and p."""
+    def total(family, key, **where):
+        return sum(c[key] for c in cell_rows if c["family"] == family and all(c[k] == v for k, v in where.items()))
+
+    ns = [n for n in NS if any(c["n"] == n and c["instances"] for c in cell_rows)]
+    out = ["### The crossed families by n (pooled over p and t)", "",
+           "| Family | n | Instances | Whole front exact | Fronts of two points or more | Exact among them | Fastest point certified | "
+           "Ran out of time |", "|---|---|---|---|---|---|---|---|"]
+    for family in CROSSED:
+        for n in ns:
+            k = lambda key: total(family, key, n=n)  # noqa: E731
+            out.append(f"| `{family}` | {n} | {k('instances')} | {pct(k('exact'), k('instances'))} | "
+                       f"{k('fronts_of_two_points_or_more')} | {pct(k('exact_among_them'), k('fronts_of_two_points_or_more'))} | "
+                       f"{pct(k('fastest_certified'), k('instances'))} | {k('time_limited')} |")
+    out.append("")
+    for family in CROSSED:
+        out += [f"### `{family}`: whole front exact, by n and p (pooled over t)", "",
+                "| n | " + " | ".join(f"p = {p}" for p in PS) + " |", "|---|" + "---|" * len(PS)]
+        for n in ns:
+            out.append(f"| {n} | " + " | ".join(pct(total(family, "exact", n=n, p=p), total(family, "instances", n=n, p=p))
+                                                for p in PS) + " |")
+        out.append("")
+    return out
+
+
 def margin_table(metrics: dict, name: str, title: str) -> list[str]:
     keys = []
     for family in CROSSED:
@@ -812,6 +838,7 @@ def render(summary: dict, cell_rows: list[dict]) -> str:
         out.append(f"| `{family}` | {v[0]}, {v[1]} | {f['instances']} | {pcts(f['exact'])} | {pcts(f['fastest_certified'])} | "
                    f"{f['single_point_fronts']} | {pcts(f['exact_among_fronts_of_two_points_or_more'])} | {f['time_limited']} |")
     out.append("")
+    out += pooled_tables(cell_rows)
     for family in CROSSED:
         out += [f"### `{family}`: share of instances whose whole front is exact", ""] + grid_tables(cells, family, "exact")
     for family in CROSSED:
@@ -918,7 +945,7 @@ def render(summary: dict, cell_rows: list[dict]) -> str:
     out += ["### Solver time (wall clock, one thread, shared machine: indicative only)", "",
             "| Family | n | Median (s) | 90% (s) | Max (s) | Ran out of time |", "|---|---|---|---|---|---|"]
     for family in FAMILIES:
-        for n, v in m["margins"][family]["n"].items():
+        for n, v in sorted(m["margins"][family]["n"].items(), key=lambda kv: int(kv[0])):
             sec = v["seconds"]
             out.append(f"| `{family}` | {n} | {fmt(sec['median'], 3)} | {fmt(sec['p90'], 3)} | {fmt(sec['max'], 2)} | "
                        f"{v['time_limited']} of {v['instances']} |")
