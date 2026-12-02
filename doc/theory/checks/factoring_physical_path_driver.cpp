@@ -25,6 +25,11 @@ int main() {
       for(auto d:ins.d) if(d>(max-100)/2) throw std::invalid_argument("central-flight overflow risk");
       if(expectedMakespan<0 || expectedMakespan>max/2 || expectedCost<0)
         throw std::invalid_argument("unsafe witness bound");
+      // Match the theorem's central table exactly, rather than the library's
+      // default sum-plus-100 table. The guards above make these sums safe.
+      ins.central=std::vector<std::vector<zeno::Time>>(n,std::vector<zeno::Time>(n,0));
+      for(int i=0;i<n;++i) for(int j=0;j<n;++j)
+        if(i!=j) (*ins.central)[i][j]=ins.d[i]+ins.d[j];
       const auto reduced=zeno::reduce(ins);
       std::vector<int> rev(n,-1);
       for(int j=0;j<reduced.n();++j) rev.at(reduced.original.at(j))=j;
