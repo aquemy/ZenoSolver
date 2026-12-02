@@ -53,12 +53,31 @@ refuted, forward relays, chain covers).
             `nowin`, without the windows). `fully search tmin tmax k` (needs ortools): CP-SAT for flows in which
             the chain of Proposition 14.6 has no forward swap (counter_search), every flow found checked by
             check_counter (with `pifwd`, the other chains on forward flights)
+  scale     §15 (scaling; Conjecture 2.1 refuted; no backward ride). Linear programs by GLOP and integer programs by
+            CP-SAT (ortools), with flowplan's flow model on tables that may be directed. `scale example`: Proposition
+            15.3 and the other counterexamples to Conjecture 2.1: without a solver, (AΔ), the plans written in the
+            paper simulated and the fronts against every forward chain; with ortools, the least number of planes per
+            passenger of the classes, the fractional plan made exact and multiplied by its denominator (Proposition
+            15.1), an exact bound for forward passengers (Corollary 15.2), CP-SAT at the pairs (t, p), the least
+            makespans, the ride that every plan needs; Example 15.8 (the relaxation is not integral; with `highs`,
+            its integer programs by HiGHS); and Example 14.5's instance (no fractional gap, in fractions). `scale small
+            n K`: every instance with n cities and hub durations up to K, the least t inside a fractional gap of the
+            forward class, confirmed by CP-SAT, with and without ties. `scale lp`: the fractional kill test on a
+            family, classes fwd and nb (not backward, Definition 15.4) against all plans at every level (with `five`,
+            also goal, away, nondom; with `highs`, HiGHS in place of GLOP, its own process); a level where nb needs
+            more is scaled and confirmed by CP-SAT; `out=` writes the instances where fwd needs more. `scale int`:
+            integrality and the integer kill test: the least makespans of all plans, of class nb and of forward
+            passengers from the least fractional level up (with `tmpl`, class NB in template order by the layered
+            model). `scale nb`: on the instances of a file written by `scale lp`, plans with (t, p), t <= tmax,
+            inside the gaps of fwd: all rides, class nb, forward passengers. `scale fronts`: fronts with costs on
+            such instances, FW and NB against all plans
 
 Classes are those of relay_checks.py (layered CP-SAT model, one worker per solve): R = split crossings and
 shuttles with forward passengers in template order (Conjecture 6.1 of the relay paper); R2 = relays alternating
 between two cities, same restrictions; A2 = relays alternating between two cities; FW = every word, forward
 passengers, template order (Conjecture 2.1). `exact` and `exactFW` add equality constraints (passengers =
-planes) on the forward flights (Conjecture 2.4).
+planes) on the forward flights (Conjecture 2.4). NB = every word, no passenger on a backward flight (Definition
+15.4), template order (Conjecture 15.5); nb, the same without template order.
 
 Locations: 0 = C_I, 1..n central, n+1 = C_G. Tables symmetric without diagonal (flowplan's convention).
 
@@ -81,7 +100,16 @@ usage: python3 general_checks.py refute [kmax]
        python3 general_checks.py fully dominate <n> <K> <extra> <maxlegs> [processes]
        python3 general_checks.py fully relax <K> <Mmax> [processes] [nowin]
        python3 general_checks.py fully search <tmin> <tmax> <k> [processes] [pifwd]
-families: line, l1, metric, tree, chord, and each with the suffix _total (cities pairwise crossed)
+       python3 general_checks.py scale example [highs]      (highs: Example 15.8 by HiGHS, its own process)
+       python3 general_checks.py scale small <n> <K> [processes] [noties]
+       python3 general_checks.py scale lp <family> <count> <seed> <processes> <nmin> <nmax> <K> [five] [highs]
+                                          [rmin=a/b] [out=<file>]
+       python3 general_checks.py scale int <family> <count> <seed> <processes> <nmin> <nmax> <K> [pmax=6] [ratio=3]
+                                           [limit=120] [tmpl]       (file=<file> in place of the family: its instances)
+       python3 general_checks.py scale nb file=<file> <tmax> <processes>
+       python3 general_checks.py scale fronts file=<file> <count> <seed> <processes>
+families: line, l1, metric, tree, chord, and each with the suffix _total (cities pairwise crossed); for `scale`
+also `any` (independent hub durations) and each with the suffix _dir (a directed central table)
 """
 import itertools
 import json
@@ -150,8 +178,11 @@ def classes(inst, names):
     d, db = inst["d"], inst["db"]
     n = len(d)
     fwd = (lambda a, b: RC.before(d, db, a, b))
+    nb = (lambda a, b: d[a - 1] < d[b - 1] or db[b - 1] < db[a - 1])  # not backward (Definition 15.4)
     W = RC.Grammar("walk", d, db)
     allc = {
+        "NB": (W, dict(pax_ok=nb, phases=True)),
+        "nb": (W, dict(pax_ok=nb)),
         "R": (RC.Grammar("split+shuttle", d, db), dict(pax_ok=fwd, phases=True)),
         "R2": (RC.Grammar("alt", d, db), dict(pax_ok=fwd, phases=True)),
         "A2": (RC.Grammar("alt", d, db), {}),
@@ -2637,6 +2668,1267 @@ def main_search(tmin, tmax, k, procs, pifwd=False):
 
 
 
+# --- §15: scaling (a fractional gap is an integer counterexample), the class NB, kill tests -----------------
+
+RIDE_CLASSES = ("fwd", "nb", "goal", "away", "nondom", "all")
+EPS = 1e-7  # two values of a linear program within EPS are taken as equal (they are fractions of small denominator)
+
+
+def phi0(inst):
+    return min(u + v for u, v in zip(inst["d"], inst["db"]))
+
+
+def dur_fn(inst):
+    """The durations of an instance. With inst['directed'] the central table is read as given, d_c(x, y) =
+    D[x - 1][y - 1]; otherwise it is symmetric (flowplan.durations)."""
+    if not inst.get("directed"):
+        return FP.durations(list(inst["d"]), list(inst["db"]), inst["D"])
+    d, db, D = inst["d"], inst["db"], inst["D"]
+    G = len(d) + 1
+
+    def dur(a, b):
+        if a == b or (a in (0, G) and b in (0, G)):
+            return None
+        if a == 0 or b == 0:
+            return d[a + b - 1]
+        if a == G or b == G:
+            return db[a + b - G - 1]
+        return D[a - 1][b - 1]
+    return dur
+
+
+def atri_dir(d, db, D):
+    """(AΔ) for a directed central table without diagonal, every flight at least 1: the triangles through C_I
+    (|d_x - d_y| <= d_c(x, y) <= d_x + d_y), through C_G, and through a third city."""
+    n = len(d)
+    for i in range(n):
+        if d[i] < 1 or db[i] < 1:
+            return False
+        for j in range(n):
+            if i == j:
+                continue
+            v = D[i][j]
+            if v < max(1, abs(d[i] - d[j]), abs(db[i] - db[j])) or v > min(d[i] + d[j], db[i] + db[j]):
+                return False
+            if any(v > D[i][k] + D[k][j] for k in range(n) if k not in (i, j)):
+                return False
+    return True
+
+
+def simulate_any(inst, t, p, routes, journeys):
+    """The checks of flowplan.simulate (routes from C_I at 0 to C_G, every leg a flight of its duration, journeys
+    from C_I to C_G on distinct legs, hand-overs in time), written again for a table that may be directed. Returns
+    the makespan. On a symmetric table the result is compared with flowplan.simulate."""
+    n = len(inst["d"])
+    G = n + 1
+    dur = dur_fn(inst)
+    need(len(routes) == p and len(journeys) == t, "simulate: wrong number of routes or journeys")
+    makespan = 0
+    for legs in routes:
+        here, clock = 0, 0
+        for (a, b, ta, tb) in legs:
+            need(a == here and dur(a, b) is not None and ta >= clock and tb == ta + dur(a, b), "simulate: a bad leg")
+            here, clock = b, tb
+        need(here == G, "simulate: a route does not end in C_G")
+        makespan = max(makespan, clock)
+    seen = set()
+    for legs in journeys:
+        here, clock = 0, 0
+        for (q, j) in legs:
+            need((q, j) not in seen, "simulate: two passengers on a leg")
+            seen.add((q, j))
+            a, b, ta, tb = routes[q][j]
+            need(a == here and ta >= clock, "simulate: a journey is not contiguous")
+            here, clock = b, tb
+        need(here == G, "simulate: a journey does not end in C_G")
+    if not inst.get("directed"):
+        c = [0] * n
+        need(FP.simulate(list(inst["d"]), list(inst["db"]), c, inst["D"], t, p, routes, journeys) == (0, makespan),
+             "simulate: flowplan.simulate disagrees")
+    return makespan
+
+
+def ride_ok(inst, cls):
+    """The passenger flights of a class: every flight out of C_I and every flight into C_G, and the central flights
+    x -> y with: 'fwd' d_x < d_y and dbar_y < dbar_x (forward, Definition 0.1); 'nb' d_x < d_y or dbar_y < dbar_x
+    (not backward, Definition 15.4); 'goal' dbar_y < dbar_x; 'away' d_x < d_y; 'nondom' d_y < d_x or dbar_y <
+    dbar_x (never to a city that is no better on either side); 'all' every one. `cls` may also be a set of
+    forbidden central flights (x, y)."""
+    d, db = inst["d"], inst["db"]
+    G = len(d) + 1
+
+    def f(a, b):
+        if b == 0 or a == G or a == b:
+            return False
+        if a == 0 or b == G or cls == "all":
+            return True
+        if not isinstance(cls, str):
+            return (a, b) not in cls
+        x, y = a - 1, b - 1
+        goal, away = db[y] < db[x], d[y] > d[x]
+        if cls == "fwd":
+            return goal and away
+        if cls == "nb":
+            return goal or away
+        if cls == "goal":
+            return goal
+        if cls == "away":
+            return away
+        if cls == "nondom":
+            return d[y] < d[x] or db[y] < db[x]
+        raise ValueError(cls)
+    return f
+
+
+def scale_arcs(inst, M):
+    """The arcs (a, ta, b, tb, flight) of the time-expanded network N_M and the index of its nodes."""
+    n = len(inst["d"])
+    arcs = FP.build_arcs(n, dur_fn(inst), M)
+    nodes = sorted({(a, ta) for (a, ta, b, tb, fl) in arcs} | {(b, tb) for (a, ta, b, tb, fl) in arcs})
+    return arcs, {v: i for i, v in enumerate(nodes)}
+
+
+def _glop_planes(arcs, nid, src, snk, ubs, cert, params=None):
+    """The linear program of frac_planes by GLOP, one solve per vector of upper bounds of C (the model is kept
+    and the bounds changed). A value is None (no fractional plan), a number, or 'abnormal' (GLOP gave up)."""
+    from ortools.linear_solver import pywraplp
+    N = len(nid)
+    s = pywraplp.Solver.CreateSolver("GLOP")
+    if params:
+        s.SetSolverSpecificParametersAsString(params)
+    inf = s.infinity()
+    Y = [s.NumVar(0.0, inf, "") for _ in arcs]
+    C = [s.NumVar(0.0, ub, "") for ub in ubs[0]]
+    P = s.NumVar(0.0, inf, "")
+    cy = [s.Constraint(0.0, 0.0) for _ in range(N)]
+    cc = [s.Constraint(0.0, 0.0) for _ in range(N)]
+    cpl = {}
+    for k, (a, ta, b, tb, fl) in enumerate(arcs):
+        u, v = nid[(a, ta)], nid[(b, tb)]
+        cy[u].SetCoefficient(Y[k], 1.0)
+        cy[v].SetCoefficient(Y[k], -1.0)
+        cc[u].SetCoefficient(C[k], 1.0)
+        cc[v].SetCoefficient(C[k], -1.0)
+        if fl:
+            ct = s.Constraint(-inf, 0.0)
+            ct.SetCoefficient(C[k], 1.0)
+            ct.SetCoefficient(Y[k], -1.0)
+            cpl[k] = ct
+    cy[src].SetCoefficient(P, -1.0)
+    cy[snk].SetCoefficient(P, 1.0)
+    cc[src].SetBounds(1.0, 1.0)
+    cc[snk].SetBounds(-1.0, -1.0)
+    s.Minimize(P)
+    out, cur = [], ubs[0]
+    for ub in ubs:
+        for k in range(len(arcs)):
+            if ub[k] != cur[k]:
+                C[k].SetUb(ub[k])
+        cur = ub
+        st = s.Solve()
+        if st == pywraplp.Solver.INFEASIBLE:
+            out.append(None)
+        elif st != pywraplp.Solver.OPTIMAL:
+            out.append("abnormal")
+        elif cert:
+            out.append((s.Objective().Value(), (arcs, [v.solution_value() for v in Y], [v.solution_value() for v in C],
+                                                {k: abs(ct.dual_value()) for k, ct in cpl.items()})))
+        else:
+            out.append(s.Objective().Value())
+    return out
+
+
+def frac_planes(inst, M, classes, backend="glop", cert=False):
+    """rho_A(M) for each class A of `classes`: the least number of planes per passenger of a fractional plan at
+    level M whose passengers ride flights of A only (a linear program: Y a flow of rho units from (C_I, 0) to
+    (C_G, M), C a flow of one unit on the waiting arcs and the passenger arcs of A, C <= Y on the flight arcs).
+    None where no chain of the class exists. backend 'glop' (ortools) or 'highs' (highspy; not in a process that
+    runs ortools). With cert, each value comes with (arcs, Y, C, w): a primal solution and the duals of the rows
+    C <= Y, taken nonnegative. The classes but the last are solved on one model, by changing bounds, and the last
+    one (the class the others are compared with: take 'all' last) on a model of its own. When GLOP gives
+    up on a solve (status ABNORMAL, seen on a few models after a change of bounds), the class is solved again on a
+    fresh model, then with the dual simplex, then without preprocessing."""
+    n = len(inst["d"])
+    G = n + 1
+    arcs, nid = scale_arcs(inst, M)
+    N, nA = len(nid), len(arcs)
+    oks = [ride_ok(inst, cls) for cls in classes]
+    ubs = [[1.0 if (not fl or ok(a, b)) else 0.0 for (a, ta, b, tb, fl) in arcs] for ok in oks]
+    src, snk = nid[(0, 0)], nid[(G, M)]
+    out = []
+    if backend == "glop":
+        first = [ubs.index(ub) for ub in ubs]  # classes with the same flights are solved once
+        ref = first[-1]  # the last class (the one the others are compared with) is solved on a model of its own,
+        chain = sorted(set(first) - {ref})  # so that a solve that kept the previous basis could not hide a gap
+        res = dict(zip(chain, _glop_planes(arcs, nid, src, snk, [ubs[i] for i in chain], cert) if chain else []))
+        res[ref] = _glop_planes(arcs, nid, src, snk, [ubs[ref]], cert)[0]
+        for i in res:
+            for params in (None, "use_dual_simplex: true", "use_preprocessing: false"):
+                if isinstance(res[i], str):
+                    res[i] = _glop_planes(arcs, nid, src, snk, [ubs[i]], cert, params)[0]
+            need(not isinstance(res[i], str), "GLOP did not finish", inst, M, classes[i])
+        out = [res[i] for i in first]
+        _check_nested(inst, M, classes, ubs, out, cert)
+        return out
+    import highspy
+    import numpy as np
+    inf = highspy.kHighsInf
+    row, R = {}, 2 * N
+    for k, arc in enumerate(arcs):
+        if arc[4]:
+            row[k] = R
+            R += 1
+    start, index, value = [0], [], []
+    for off, sign in ((0, -1.0), (N, 1.0)):
+        for k, (a, ta, b, tb, fl) in enumerate(arcs):
+            index += [off + nid[(a, ta)], off + nid[(b, tb)]]
+            value += [1.0, -1.0]
+            if fl:
+                index.append(row[k])
+                value.append(sign)
+            start.append(len(index))
+    index += [src, snk]
+    value += [-1.0, 1.0]
+    start.append(len(index))
+    nC = 2 * nA + 1
+    lo, hi = np.zeros(R), np.zeros(R)
+    lo[N + src] = hi[N + src] = 1.0
+    lo[N + snk] = hi[N + snk] = -1.0
+    lo[2 * N:] = -inf
+    cost = np.zeros(nC)
+    cost[-1] = 1.0
+    cup = np.full(nC, inf)
+    cup[nA:2 * nA] = ubs[0]
+    lp = highspy.HighsLp()
+    lp.num_col_, lp.num_row_ = nC, R
+    lp.col_cost_, lp.col_lower_, lp.col_upper_ = cost, np.zeros(nC), cup
+    lp.row_lower_, lp.row_upper_ = lo, hi
+    lp.a_matrix_.format_ = highspy.MatrixFormat.kColwise
+    lp.a_matrix_.start_ = np.array(start, dtype=np.int32)
+    lp.a_matrix_.index_ = np.array(index, dtype=np.int32)
+    lp.a_matrix_.value_ = np.array(value)
+    h = highspy.Highs()
+    h.setOptionValue("output_flag", False)
+    h.passModel(lp)
+    cur = ubs[0]
+    for j, ub in enumerate(ubs):
+        if j == len(ubs) - 1 and j > 0:  # as with GLOP: the last class on a model of its own
+            cup[nA:2 * nA] = ub
+            lp.col_upper_ = cup
+            h = highspy.Highs()
+            h.setOptionValue("output_flag", False)
+            h.passModel(lp)
+        else:
+            for k in range(nA):
+                if ub[k] != cur[k]:
+                    h.changeColBounds(nA + k, 0.0, ub[k])
+        cur = ub
+        h.run()
+        st = h.getModelStatus()
+        if st == highspy.HighsModelStatus.kInfeasible:
+            out.append(None)
+            continue
+        need(st == highspy.HighsModelStatus.kOptimal, "HiGHS", h.modelStatusToString(st))
+        val = h.getInfo().objective_function_value
+        if cert:
+            sol = h.getSolution()
+            x = sol.col_value
+            out.append((val, (arcs, list(x[:nA]), list(x[nA:2 * nA]), {k: abs(sol.row_dual[r]) for k, r in row.items()})))
+        else:
+            out.append(val)
+    _check_nested(inst, M, classes, ubs, out, cert)
+    return out
+
+
+def _check_nested(inst, M, classes, ubs, out, cert):
+    """A class whose flights are among those of the last class needs at least as many planes per passenger."""
+    val = lambda v: None if v is None else (v[0] if cert else v)  # noqa: E731
+    last = val(out[-1])
+    for i in range(len(out) - 1):
+        if all(a <= b for a, b in zip(ubs[i], ubs[-1])):
+            need(last is not None and (val(out[i]) is None or val(out[i]) >= last - EPS),
+                 "a class needs fewer planes per passenger than a larger one", inst, M, classes[i], classes[-1])
+
+
+def certify_plan(inst, M, cls, arcs, Y, C, den=20000):
+    """A fractional plan in exact arithmetic: Y and C rounded to fractions; checked: C is a flow of one unit from
+    (C_I, 0) to (C_G, M), zero on the flights outside the class, Y a flow of rho units, C <= Y on every flight arc.
+    Returns (rho, L, y, z): L the least common denominator, y = L Y and z = L C integer flows of L rho and L units
+    (a plan of the flow model with L passengers and L rho planes: Proposition 15.1). None if the rounding fails."""
+    from fractions import Fraction as Fr
+    G = len(inst["d"]) + 1
+    ok = ride_ok(inst, cls)
+    Yf = [Fr(v).limit_denominator(den) for v in Y]
+    Cf = [Fr(v).limit_denominator(den) for v in C]
+    balY, balC = Counter(), Counter()
+    for k, (a, ta, b, tb, fl) in enumerate(arcs):
+        if Yf[k] < 0 or Cf[k] < 0 or (fl and (Cf[k] > Yf[k] or (Cf[k] and not ok(a, b)))):
+            return None
+        balY[(a, ta)] += Yf[k]
+        balY[(b, tb)] -= Yf[k]
+        balC[(a, ta)] += Cf[k]
+        balC[(b, tb)] -= Cf[k]
+    rho = balY[(0, 0)]
+    for node in set(balY) | set(balC):
+        if balY[node] != (rho if node == (0, 0) else (-rho if node == (G, M) else 0)):
+            return None
+        if balC[node] != (1 if node == (0, 0) else (-1 if node == (G, M) else 0)):
+            return None
+    L = 1
+    for v in Yf + Cf:
+        L = L * v.denominator // math.gcd(L, v.denominator)
+    return rho, L, [int(v * L) for v in Yf], [int(v * L) for v in Cf]
+
+
+def certify_bound(inst, M, cls, arcs, w, den=20000):
+    """An exact lower bound on rho_A(M) from weights w >= 0 on the flight arcs (rounded to fractions; any
+    nonnegative weights give a bound): (the least weight of a chain of the class) / (the largest weight of a route),
+    since sum w C <= sum w Y for a fractional plan (Y, C)."""
+    from fractions import Fraction as Fr
+    G = len(inst["d"]) + 1
+    ok = ride_ok(inst, cls)
+    wf = {k: Fr(v).limit_denominator(den) for k, v in w.items()}
+    best_route, best_chain = {(0, 0): Fr(0)}, {(0, 0): Fr(0)}
+    for k in sorted(range(len(arcs)), key=lambda k: arcs[k][1]):
+        a, ta, b, tb, fl = arcs[k]
+        x = wf.get(k, Fr(0)) if fl else Fr(0)
+        if (a, ta) in best_route:
+            v = best_route[(a, ta)] + x
+            best_route[(b, tb)] = max(best_route.get((b, tb), v), v)
+        if (a, ta) in best_chain and (not fl or ok(a, b)):
+            v = best_chain[(a, ta)] + x
+            best_chain[(b, tb)] = min(best_chain.get((b, tb), v), v)
+    if (G, M) not in best_chain:
+        return math.inf
+    return best_chain[(G, M)] / best_route[(G, M)] if best_route[(G, M)] > 0 else Fr(0)
+
+
+def scaled_plan(inst, M, cls="all", backend="glop"):
+    """Proposition 15.1 on an instance: a fractional plan of the class with the least number of planes per
+    passenger (the linear program), made exact (certify_plan), multiplied by its common denominator L, decomposed
+    into L rho routes and L journeys and simulated. Returns (rho, L, routes, journeys), or None if the rounding of
+    the solver's solution fails."""
+    (val, (arcs, Y, C, w)), = frac_planes(inst, M, (cls,), backend, cert=True)
+    got = certify_plan(inst, M, cls, arcs, Y, C) or certify_plan(inst, M, cls, arcs, Y, C, den=2000000)
+    if got is None:  # (a vertex with a denominator above 20,000 was met once: 34,404, on a line with five cities)
+        return None
+    rho, L, y, z = got
+    t, p = L, int(rho * L)
+    need(rho * L == p, "scaled plan: the number of planes is not an integer")
+    routes, journeys = FP.decompose(len(inst["d"]), arcs, y, z, p, t, M)
+    need(simulate_any(inst, t, p, routes, journeys) <= M, "scaled plan: makespan")
+    ok = ride_ok(inst, cls)
+    need(all(ok(*routes[q][j][:2]) for jr in journeys for (q, j) in jr), "scaled plan: a ride outside the class")
+    return rho, L, routes, journeys
+
+
+def class_bound(inst, M, cls, backend="glop"):
+    """An exact lower bound on rho_A(M) (certify_bound on the solver's duals)."""
+    (res,) = frac_planes(inst, M, (cls,), backend, cert=True)
+    if res is None:
+        return math.inf
+    val, (arcs, Y, C, w) = res
+    return certify_bound(inst, M, cls, arcs, w)
+
+
+def pairs_between(lo, hi, tmax, tmin=1):
+    """The pairs (t, p), tmin <= t <= tmax, with lo <= p / t < hi (fractions), by increasing t."""
+    out = []
+    for t in range(tmin, tmax + 1):
+        p = -((-lo.numerator * t) // lo.denominator)
+        while p * hi.denominator < hi.numerator * t and p <= t:
+            if p >= 1:
+                out.append((t, p))
+            p += 1
+    return out
+
+
+def flow_plan(inst, t, p, M, cls="all", limit=600.0, fewest=None):
+    """A feasible plan with t passengers and p planes of makespan at most M whose passengers ride flights of the
+    class only: the flow model of flowplan.py (planes Y, passengers C, C <= Y on flight arcs) by CP-SAT, one worker;
+    the plan is decomposed and simulated. Returns (routes, journeys), None if there is none; raises RC.Unfinished.
+    With `fewest` (a class), the number of passengers' rides outside that class is minimised first."""
+    from ortools.sat.python import cp_model
+    n = len(inst["d"])
+    G = n + 1
+    arcs = FP.build_arcs(n, dur_fn(inst), M)
+    ok = ride_ok(inst, cls)
+    out_arcs, in_arcs = {}, {}
+    for k, (a, ta, b, tb, fl) in enumerate(arcs):
+        out_arcs.setdefault((a, ta), []).append(k)
+        in_arcs.setdefault((b, tb), []).append(k)
+    m = cp_model.CpModel()
+    y = [m.NewIntVar(0, p, "") for _ in arcs]
+    z = [m.NewIntVar(0, t if (not fl or ok(a, b)) else 0, "") for (a, ta, b, tb, fl) in arcs]
+    for var, units in ((y, p), (z, t)):
+        for node in set(out_arcs) | set(in_arcs):
+            rhs = units if node == (0, 0) else (-units if node == (G, M) else 0)
+            m.Add(sum(var[k] for k in out_arcs.get(node, [])) - sum(var[k] for k in in_arcs.get(node, [])) == rhs)
+    for k, arc in enumerate(arcs):
+        if arc[4]:
+            m.Add(z[k] <= y[k])
+    if fewest is not None:
+        ok2 = ride_ok(inst, fewest)
+        m.Minimize(sum(z[k] for k, (a, ta, b, tb, fl) in enumerate(arcs) if fl and ok(a, b) and not ok2(a, b)))
+    sv = cp_model.CpSolver()
+    sv.parameters.num_workers = 1
+    sv.parameters.max_time_in_seconds = limit
+    st = sv.Solve(m)
+    if st == cp_model.INFEASIBLE:
+        return None
+    if st != cp_model.OPTIMAL and not (st == cp_model.FEASIBLE and fewest is None):
+        raise RC.Unfinished(f"CP-SAT did not finish (t = {t}, p = {p}, M = {M}, class {cls})")
+    routes, journeys = FP.decompose(n, arcs, [sv.Value(v) for v in y], [sv.Value(v) for v in z], p, t, M)
+    need(simulate_any(inst, t, p, routes, journeys) <= M, "a plan of the flow model does not simulate")
+    need(all(ok(*routes[q][j][:2]) for jr in journeys for (q, j) in jr), "a ride outside the class")
+    return routes, journeys
+
+
+def central_rides(inst, routes, journeys, cls="fwd"):
+    """The central flights x -> y outside the class that carry a passenger, with the number of passengers."""
+    n = len(inst["d"])
+    ok = ride_ok(inst, cls)
+    c = Counter()
+    for jr in journeys:
+        for (q, j) in jr:
+            a, b = routes[q][j][:2]
+            if 1 <= a <= n and 1 <= b <= n and not ok(a, b):
+                c[(a, b)] += 1
+    return dict(sorted(c.items()))
+
+
+def has_ties(inst):
+    """Two cities with the same duration to C_I or the same duration to C_G."""
+    n = len(inst["d"])
+    return len(set(inst["d"])) < n or len(set(inst["db"])) < n
+
+
+def small_instances(n, K, noties=False):
+    """Every instance with n cities, hub durations in [1, K], a crossed pair and a pair that is not crossed, and a
+    symmetric central table under (AΔ) with flights of at least 1: one per order of the cities, and one of an
+    instance and its time reversal when their cities differ. With noties, only the instances without ties."""
+    types = [(a, b) for a in range(1, K + 1) for b in range(1, K + 1)]
+    for cities in itertools.combinations_with_replacement(types, n):
+        d, db = [c[0] for c in cities], [c[1] for c in cities]
+        ncr = len(RC.crossed_pairs(d, db))
+        if ncr == 0 or ncr == n * (n - 1) // 2 or tuple(sorted((b, a) for a, b in cities)) < cities:
+            continue
+        if noties and (len(set(d)) < n or len(set(db)) < n):
+            continue
+        pairs = list(itertools.combinations(range(n), 2))
+        rng = [range(max(1, abs(d[i] - d[j]), abs(db[i] - db[j])), min(d[i] + d[j], db[i] + db[j]) + 1) for i, j in pairs]
+        for vals in itertools.product(*rng):
+            D = [[0] * n for _ in range(n)]
+            for (i, j), v in zip(pairs, vals):
+                D[i][j] = D[j][i] = v
+            if RC.atri_sym(d, db, D):
+                yield dict(d=d, db=db, D=D)
+
+
+def frac_levels(inst, classes, rmin=1 / 3, cap=6, backend="glop"):
+    """[(M, rho_A(M) for A in classes)] for M = Phi_0, Phi_0 + 1, ... up to the first level where the last class
+    (take 'all' last) needs at most rmin planes per passenger, and at most cap * Phi_0."""
+    P = phi0(inst)
+    rows = []
+    for M in range(P, cap * P + 1):
+        vals = frac_planes(inst, M, classes, backend)
+        rows.append((M, vals))
+        if vals[-1] is not None and vals[-1] <= rmin + EPS:
+            break
+    return rows
+
+
+def frac_gaps(rows, i, j=-1):
+    """The levels of `rows` where class i needs more planes per passenger than class j: [(M, rho_j, rho_i)]."""
+    return [(M, v[j], v[i]) for M, v in rows if v[j] is not None and (v[i] is None or v[i] > v[j] + EPS)]
+
+
+def small_one(args):
+    """The fractional gaps of the forward class on one instance, and for each the pairs (t, p), t <= tmax, with
+    rho_all(M) <= p / t < rho_fwd(M); the gaps of class nb (none expected); the number of levels."""
+    from fractions import Fraction as Fr
+    inst, tmax = args
+    out = []
+    rows = frac_levels(inst, ("fwd", "nb", "all"))
+    for (M, a, f) in frac_gaps(rows, 0):
+        lo = Fr(a).limit_denominator(2000)
+        hi = Fr(f).limit_denominator(2000) if f is not None else Fr(2)
+        for (t, p) in pairs_between(lo, hi, tmax):
+            out.append((t, p, M, str(lo), str(hi)))
+    return inst, out, frac_gaps(rows, 1), len(rows)
+
+
+def confirm_fw_counterexample(inst, M, t, p, limit=600.0):
+    """Is (instance, M, t, p) a counterexample to Conjecture 2.1 and to Question 3.4? An exact bound: rho_fwd(M) >
+    p / t (weights on the flight arcs, certify_bound); CP-SAT: a plan with all rides (simulated), none with forward
+    passengers. Returns (bound, plan) or None when no plan with all rides exists (an integrality gap)."""
+    from fractions import Fraction as Fr
+    bound = class_bound(inst, M, "fwd")
+    need(bound > Fr(p, t), "confirm: the exact bound does not exclude forward passengers")
+    plan = flow_plan(inst, t, p, M, "all", limit, fewest="fwd")
+    if plan is None:
+        return None
+    need(flow_plan(inst, t, p, M, "fwd", limit) is None, "confirm: CP-SAT finds a forward plan below the bound")
+    return bound, plan
+
+
+def show_plan(inst, routes, journeys, indent="      "):
+    """Routes and chains with their multiplicities."""
+    G = len(inst["d"]) + 1
+    nm = lambda a: "I" if a == 0 else ("G" if a == G else str(a))  # noqa: E731
+    leg = lambda a, b, s, e: f"{nm(a)}>{nm(b)}[{s},{e}]"  # noqa: E731
+    for r, k in sorted(Counter(tuple(r) for r in routes).items()):
+        print(f"{indent}{k} x plane: " + " ".join(leg(*x) for x in r))
+    for r, k in sorted(Counter(tuple(routes[q][j] for q, j in jr) for jr in journeys).items()):
+        print(f"{indent}{k} x passenger: " + " ".join(leg(*x) for x in r))
+
+
+def main_small(n, K, procs, tmax=24, limit=600.0, noties=False):
+    """The smallest counterexamples to Conjecture 2.1 among the instances of small_instances(n, K): the fractional
+    gaps of the forward class at every level, the least t in each gap, and CP-SAT confirmation by increasing t,
+    for instances with ties and without. Also the fractional kill test of class nb on every one of these instances."""
+    from concurrent.futures import ProcessPoolExecutor
+    insts = list(small_instances(n, K, noties))
+    cands = {True: [], False: []}
+    ngap = Counter()
+    kills, levels = [], 0
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        for inst, out, nbgaps, nlev in ex.map(small_one, [(x, tmax) for x in insts], chunksize=50):
+            tie = has_ties(inst)
+            levels += nlev
+            if nbgaps:
+                kills.append((inst, nbgaps))
+            ngap[("instances", tie)] += 1
+            if out:
+                ngap[("with a gap", tie)] += 1
+            for (t, p, M, lo, hi) in out:
+                cands[tie].append((t, p, M, sum(inst["d"]) + sum(inst["db"]), inst, lo, hi))
+    print(f"scale small: n = {n}, hub durations up to {K}: {len(insts)} instances; with ties {ngap[('instances', True)]} "
+          f"({ngap[('with a gap', True)]} with a pair (t, p), t <= {tmax}, inside a gap of the forward class), without "
+          f"{ngap[('instances', False)]} ({ngap[('with a gap', False)]}); {levels} levels in all (down to 1/3 plane per "
+          f"passenger); class nb needs more planes per passenger than all plans on {len(kills)} instances", flush=True)
+    for inst, g in kills:
+        print(f"   NB NEEDS MORE PLANES PER PASSENGER on {inst_str(inst)} at the levels {g}", flush=True)
+    for tie in (False, True):
+        cands[tie].sort(key=lambda c: (c[0], c[1], c[2], c[3], str(c[4])))
+        found = None
+        tried = 0
+        for (t, p, M, _, inst, lo, hi) in cands[tie]:
+            if found is not None and t > found[0]:
+                break
+            tried += 1
+            got = confirm_fw_counterexample(inst, M, t, p, limit)
+            if got is None:
+                continue
+            if found is None:
+                found = (t, [])
+            found[1].append((inst, M, t, p, lo, hi, got))
+        label = "with ties" if tie else "without ties"
+        if found is None:
+            print(f"   {label}: no counterexample with t <= {tmax}")
+            continue
+        print(f"   {label}: least t = {found[0]}, on {len(found[1])} (instance, level, p), "
+              f"{len({inst_key(x[0]) for x in found[1]})} instances ({tried} candidates with t <= {found[0]} tried by CP-SAT, "
+              f"every pair of every gap)")
+        for (inst, M, t, p, lo, hi, (bound, plan)) in found[1][:6]:
+            print(f"      d = {inst['d']}, dbar = {inst['db']}, D = {inst['D']}, M = {M}, t = {t}, p = {p}: rho_all = {lo}, "
+                  f"rho_fwd >= {bound} (exact); a plan (simulated) with rides not forward {central_rides(inst, *plan)}, "
+                  f"none with forward passengers (CP-SAT)", flush=True)
+        inst, M, t, p, lo, hi, (bound, plan) = found[1][0]
+        show_plan(inst, *plan)
+    return 1 if kills else 0
+
+
+def make_directed(rng, inst, tries=30):
+    """A directed central table on the cities of a symmetric instance under (AΔ): some flights x -> y made longer
+    (up to min(d_x + d_y, dbar_x + dbar_y)), then shortest routes through the cities; (AΔ) is checked (atri_dir).
+    None if every try gives a symmetric table."""
+    d, db, D = inst["d"], inst["db"], inst["D"]
+    n = len(d)
+    for _ in range(tries):
+        E = [row[:] for row in D]
+        for i in range(n):
+            for j in range(n):
+                if i != j and rng.random() < 0.5:
+                    E[i][j] = rng.randint(E[i][j], max(E[i][j], min(d[i] + d[j], db[i] + db[j])))
+        for k in range(n):
+            for i in range(n):
+                for j in range(n):
+                    if len({i, j, k}) == 3:
+                        E[i][j] = min(E[i][j], E[i][k] + E[k][j])
+        if any(E[i][j] != E[j][i] for i in range(n) for j in range(i)) and atri_dir(d, db, E):
+            return dict(d=list(d), db=list(db), D=E, directed=True)
+    return None
+
+
+def draw_scale(fam, rng, nmin, nmax, K):
+    """An instance for the runs of §15 (no t, no p; costs 0). The families of draw_family (line, l1, metric, tree,
+    chord, also with _total); `any`: hub durations drawn independently in [1, K] and a random symmetric central
+    table under (AΔ) (two cities may have the same durations, and no pair need be crossed); with the suffix
+    `_dir`, a directed central table on the cities of the family (make_directed)."""
+    if fam.endswith("_dir"):
+        while True:
+            x = make_directed(rng, draw_scale(fam[:-4], rng, nmin, nmax, K))
+            if x is not None:
+                return x
+    if fam == "any":
+        while True:
+            n = rng.randint(nmin, nmax)
+            d = [rng.randint(1, K) for _ in range(n)]
+            db = [rng.randint(1, K) for _ in range(n)]
+            D = RC.central(rng, d, db, rng.random() < 0.3)
+            if D is not None and RC.atri_sym(d, db, D):
+                return dict(d=d, db=db, D=D)
+    x = draw_family(fam, rng, nmin, nmax, K)
+    return dict(d=list(x["d"]), db=list(x["db"]), D=[list(r) for r in x["D"]])
+
+
+def inst_key(inst):
+    return json.dumps([inst["d"], inst["db"], inst["D"]])
+
+
+def inst_str(inst):
+    return (f"d = {tuple(inst['d'])}, dbar = {tuple(inst['db'])}, D = {inst['D']}"
+            + (" (directed)" if inst.get("directed") else ""))
+
+
+def check_inst(inst):
+    """(AΔ) with every flight at least 1."""
+    return (atri_dir if inst.get("directed") else RC.atri_sym)(inst["d"], inst["db"], inst["D"])
+
+
+def confirm_counterexample(inst, M, cls, limit=600.0, tmax=None):
+    """Corollary 15.2 on a level where a class needs more planes per passenger than all plans: the scaled plan
+    (t, p) = (L, L rho_all(M)) of scaled_plan, simulated; an exact bound rho_cls(M) > p / t (certify_bound); and
+    CP-SAT: no plan of the class with t passengers and p planes at M. Returns (t, p, rho_all, bound), or None if
+    the exact rounding fails or (with tmax) t > tmax."""
+    from fractions import Fraction as Fr
+    got = scaled_plan(inst, M, "all")
+    if got is None:
+        return None
+    rho, L, routes, journeys = got
+    t, p = L, int(rho * L)
+    bound = class_bound(inst, M, cls)
+    need(bound > Fr(p, t), "confirm: the exact bound does not separate the class from the scaled plan")
+    if tmax is not None and t > tmax:
+        return None
+    need(flow_plan(inst, t, p, M, cls, limit) is None, "confirm: CP-SAT finds a plan of the class below the bound")
+    return t, p, rho, bound
+
+
+def lp_sweep_one(args):
+    """The levels of one instance. With `exact`, at each level also a proof in fractions that nb needs no more
+    planes per passenger than all plans: a fractional plan of class nb (certify_plan) whose value is an exact lower
+    bound for all plans (certify_bound). Returns (instance, rows, levels so proved, levels where this was not
+    obtained: the rounding of the solver's values failed, or the two exact values differ)."""
+    inst, classes, backend, rmin, exact = args
+    rows = frac_levels(inst, classes, rmin=rmin, backend=backend)
+    P = phi0(inst)
+    proved = failed = 0
+    for M, v in rows:  # Remark 15.7: the work bound holds for fractional plans
+        need(v[-1] >= P / ((M + P) // 2) - EPS, "a fractional plan below the work bound", inst, M)
+        if exact:
+            got = scaled_plan(inst, M, "nb", backend)
+            if got is not None and got[0] == class_bound(inst, M, "all", backend):
+                proved += 1
+            else:
+                failed += 1
+    return inst, rows, proved, failed
+
+
+def main_scale_lp(fam, count, seed, procs, nmin, nmax, K, five=False, backend="glop", out=None, rmin=1 / 3):
+    """Kill test, fractional: on `count` instances of a family, at every level from Phi_0 up to the first level
+    where all plans need at most rmin planes per passenger (at most 6 Phi_0), the least number of planes per
+    passenger of the classes fwd and nb (with `five`, also goal, away, nondom) against all plans. A level where nb
+    needs more is a counterexample to Conjecture 15.5 after scaling (Corollary 15.2), and on pairwise crossed
+    instances, where nb = fwd, to Conjecture 2.1 there: each is made exact, scaled and confirmed by CP-SAT. The
+    gaps of fwd elsewhere (counterexamples to Conjecture 2.1 as stated) are counted and written to `out`."""
+    from concurrent.futures import ProcessPoolExecutor
+    from fractions import Fraction as Fr
+    rng = random.Random(seed)
+    classes = (("fwd", "goal", "away", "nondom", "nb", "all") if five else ("fwd", "nb", "all"))
+    insts, seen = [], set()
+    while len(insts) < count:
+        x = draw_scale(fam, rng, nmin, nmax, K)
+        need(check_inst(x), "an instance violates (AΔ)")
+        if inst_key(x) not in seen:
+            seen.add(inst_key(x))
+            insts.append(x)
+    tally = {True: Counter(), False: Counter()}
+    noise, kills, fwgaps, done = 0.0, [], [], 0
+    proved = failed = 0
+    t0 = time.time()
+    jobs = [(x, classes, backend, rmin, k % 20 == 0) for k, x in enumerate(insts)]  # one instance in 20 in fractions
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        for inst, rows, pr, fl in ex.map(lp_sweep_one, jobs, chunksize=8):
+            tot = totally_crossed(inst)
+            tally[tot]["instances"] += 1
+            tally[tot]["levels"] += len(rows)
+            done += 1
+            proved += pr
+            failed += fl
+            for i, cls in enumerate(classes[:-1]):
+                g = frac_gaps(rows, i)
+                tally[tot][cls] += len(g)
+                tally[tot][cls + " (instances)"] += bool(g)
+                if cls == "nb" and g:
+                    kills.append((inst, g))
+                if cls == "fwd" and g and not tot:
+                    fwgaps.append((inst, g))
+            for M, v in rows:
+                for x in v[:-1]:
+                    if x is not None and abs(x - v[-1]) <= EPS:
+                        noise = max(noise, abs(x - v[-1]))
+                if tot:
+                    need(v[0] is not None and abs(v[0] - v[classes.index("nb")]) <= EPS,
+                         "fwd and nb differ on a pairwise crossed instance")
+    name = (f"scale lp {fam}, seed {seed}, n {nmin}..{nmax}, K = {K}, levels down to {rmin:.3f} planes per passenger"
+            + (", HiGHS" if backend == "highs" else ""))
+    print(f"{name}: {done} instances, [{time.time() - t0:.0f} s]; levels where a class needs more planes per passenger "
+          f"than all plans (differences up to {noise:.1e} taken as none):")
+    for tot in (True, False):
+        c = tally[tot]
+        print(f"   {'every two cities crossed' if tot else 'the others':24s}: {c['instances']} instances, {c['levels']} "
+              f"levels; " + ", ".join(f"{cls} {c[cls]} ({c[cls + ' (instances)']} inst.)" for cls in classes[:-1]))
+    print(f"   in fractions, on one instance in 20: nb needs exactly as many planes per passenger as all plans at {proved} "
+          f"levels ({failed} levels where this was not obtained: the rounding of the solver's values failed, or the "
+          f"exact value of the plan is not the exact bound)")
+    if out is not None:
+        with open(out, "w") as f:
+            for inst, g in fwgaps:
+                f.write(json.dumps(dict(inst=inst, gaps=g)) + "\n")
+        print(f"   {len(fwgaps)} instances with a gap of fwd written to {out}")
+    if fwgaps:
+        sizes = [(f if f is not None else 2) - a for inst, g in fwgaps for (M, a, f) in g]
+        print(f"   gaps of fwd: the smallest {min(sizes):.2e}, the largest {max(sizes):.2e}; "
+              f"{sum(1 for inst, g in fwgaps for (M, a, f) in g if a < 0.5 - EPS)} of the levels below 1/2 plane per "
+              f"passenger")
+    best = []
+    for inst, g in fwgaps:
+        for (M, a, f) in g:
+            ps = pairs_between(Fr(a).limit_denominator(2000), Fr(f).limit_denominator(2000) if f else Fr(2), 60)
+            if ps:
+                best.append((ps[0], M, has_ties(inst), inst_str(inst)))
+    for tie in (False, True):
+        b = sorted(x for x in best if x[2] == tie)[:2]
+        for (t, p), M, _, s in b:
+            print(f"   least t in a gap of fwd ({'ties' if tie else 'no ties'}): t = {t}, p = {p}, M = {M} on {s}")
+    if backend == "glop" and fwgaps:  # Corollary 15.2 on every instance where fwd needs more, at its largest gap
+        exact = cpsat = 0
+        for k, (inst, g) in enumerate(fwgaps):
+            M, a, f = max(g, key=lambda x: (x[2] or 2) - x[1])
+            got = scaled_plan(inst, M, "all")
+            if got is None or not class_bound(inst, M, "fwd") > got[0]:
+                continue
+            exact += 1
+            t, p = got[1], int(got[0] * got[1])
+            if k < 10 and t <= 60:
+                need(flow_plan(inst, t, p, M, "fwd") is None, "CP-SAT finds a forward plan below the exact bound")
+                cpsat += 1
+        print(f"   fwd, in fractions: on {exact} of the {len(fwgaps)} instances a fractional plan with all rides (times its "
+              f"denominator, a plan, simulated) has fewer planes per passenger than an exact lower bound for forward "
+              f"passengers; no forward plan at the scaled (t, p) by CP-SAT on {cpsat} of the first ten", flush=True)
+    for inst, g in kills:
+        print(f"   NB NEEDS MORE PLANES PER PASSENGER on {inst_str(inst)} at the levels {g}", flush=True)
+        if backend == "glop":
+            M, a, f = max(g, key=lambda x: (x[2] or 2) - x[1])
+            print(f"      scaled and confirmed (CP-SAT): {confirm_counterexample(inst, M, 'nb')}", flush=True)
+    print(f"   kill test: nb needs more than all plans on {len(kills)} instances")
+    return 1 if kills else 0
+
+
+def int_pairs(pmax, ratio):
+    return [(t, p) for p in range(1, pmax + 1) for t in range(p + 1, ratio * p + 1)]
+
+
+def int_one(args):
+    """Integrality on one instance: for each (t, p), the least level Mf at which a fractional plan with p / t
+    planes per passenger exists (all plans, and class nb), and the least makespans Ms with t passengers and p
+    planes (CP-SAT, from Mf up); whether forward passengers reach the least makespan. Rows (t, p, Mf_all, Mf_nb,
+    Ms_all, Ms_nb, fwd reaches Ms_all, margin, NB in template order reaches Ms_all), the last two None when not
+    tested or not finished; or (t, p, reason) when a solve for all plans or for nb did not finish. A pair (kt, kp)
+    is not solved when (t, p) has a plan of the class at the same fractional level (k copies of that plan are a
+    plan)."""
+    inst, pairs, limit, cap, tmpl = args
+    P = phi0(inst)
+    rmin = min(p / t for t, p in pairs)
+    rows = []
+    for M in range(P, cap * P + 1):
+        v = frac_planes(inst, M, ("nb", "all"))
+        need(v[1] >= P / ((M + P) // 2) - EPS, "a fractional plan below the work bound", inst, M)
+        rows.append((M, v))
+        if v[0] <= rmin + EPS:
+            break
+    out = []
+    feas, tmpl_ok = {}, {}
+
+    def has(cls, t, p, M):
+        g = math.gcd(t, p)
+        for k in sorted({k for k in range(1, g + 1) if g % k == 0}, reverse=True):  # a divisor's plan, if solved
+            if feas.get((cls, t // k, p // k, M)):
+                return True
+        if (cls, t, p, M) not in feas:
+            feas[(cls, t, p, M)] = flow_plan(inst, t, p, M, cls, limit) is not None
+        return feas[(cls, t, p, M)]
+
+    for (t, p) in sorted(pairs):
+        r = p / t
+        mf = [next((M for M, v in rows if v[i] <= r + EPS), None) for i in (1, 0)]
+        if None in mf:
+            out.append((t, p, "beyond the levels"))
+            continue
+        margin = min([v[1] - r for M, v in rows if M == mf[0] - 1] + [v[0] - r for M, v in rows if M == mf[1] - 1] + [1.0])
+        try:
+            if mf[0] == mf[1] and has("nb", t, p, mf[1]):
+                ms = [mf[0], mf[1]]
+            else:
+                ms = [mf[0], None]
+                while not has("all", t, p, ms[0]):
+                    ms[0] += 1
+                    need(ms[0] <= mf[0] + 3 * P, "no plan three Phi_0 above the fractional level")
+                ms[1] = max(ms[0], mf[1])
+                while not has("nb", t, p, ms[1]):
+                    ms[1] += 1
+                    need(ms[1] <= mf[0] + 4 * P, "no plan of nb four Phi_0 above the fractional level")
+        except RC.Unfinished:
+            out.append((t, p, "unfinished"))
+            continue
+        fw = tm = None  # None: not tested, or a solve that did not finish; the row stays
+        try:
+            fw = has("fwd", t, p, ms[0])
+            if tmpl and not inst.get("directed"):  # class NB of Conjecture 15.5: not backward, in template order
+                g = math.gcd(t, p)
+                if (t // g, p // g, ms[0]) not in tmpl_ok:  # k copies of a plan in template order are one
+                    tmpl_ok[(t // g, p // g, ms[0])] = feasible(dict(inst, t=t // g, p=p // g, c=[0] * len(inst["d"])),
+                                                              ms[0], "NB", limit)
+                tm = tmpl_ok[(t // g, p // g, ms[0])] or feasible(dict(inst, t=t, p=p, c=[0] * len(inst["d"])),
+                                                                 ms[0], "NB", limit)
+        except RC.Unfinished:
+            pass
+        out.append((t, p, mf[0], mf[1], ms[0], ms[1], fw, margin, tm))
+    return inst, out
+
+
+def main_scale_int(source, count, seed, procs, nmin, nmax, K, pmax=6, ratio=3, limit=120.0, pairs=None, tmpl=False):
+    """Kill test, integrality: on instances of a family (or of a file written by `scale lp ... out=`), for every
+    (t, p) with p <= pmax and p < t <= ratio * p (or the given pairs): is the least makespan the least level of
+    the fractional relaxation, for all plans and for class nb? And does class nb reach the least makespan of all
+    plans?"""
+    from concurrent.futures import ProcessPoolExecutor
+    if os.path.exists(source):
+        insts = [json.loads(line)["inst"] for line in open(source)][:count]
+    else:
+        rng = random.Random(seed)
+        insts, seen = [], set()
+        while len(insts) < count:
+            x = draw_scale(source, rng, nmin, nmax, K)
+            if inst_key(x) not in seen:
+                seen.add(inst_key(x))
+                insts.append(x)
+    pairs = pairs or int_pairs(pmax, ratio)
+    c = Counter()
+    gaps = {"all": [], "nb": [], "kill": [], "fracnb": [], "tmpl": []}
+    fwmiss = Counter()
+    margin = 1.0
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        for inst, out in ex.map(int_one, [(x, pairs, limit, 8, tmpl) for x in insts], chunksize=2):
+            c["instances"] += 1
+            c["pairwise crossed"] += totally_crossed(inst)
+            for row in out:
+                if len(row) == 3:
+                    c[row[2]] += 1
+                    if row[2] == "unfinished" and c["unfinished"] <= 5:
+                        print(f"   unfinished (a solve for all plans or for nb): t = {row[0]}, p = {row[1]} on "
+                              f"{inst_str(inst)}", flush=True)
+                    continue
+                t, p, mfa, mfn, msa, msn, fw, mg, tm = row
+                c["pairs"] += 1
+                margin = min(margin, mg)
+                c["template order tested"] += tm is not None
+                if tm is False:
+                    gaps["tmpl"].append((t, p, msa, msa, inst))
+                if msa > mfa:
+                    gaps["all"].append((t, p, mfa, msa, inst))
+                if msn > mfn:
+                    gaps["nb"].append((t, p, mfn, msn, inst))
+                if mfn > mfa:
+                    gaps["fracnb"].append((t, p, mfa, mfn, inst))
+                if msn > msa:
+                    gaps["kill"].append((t, p, msa, msn, inst))
+                c["fwd unfinished"] += fw is None
+                if fw is False:
+                    fwmiss[(t, p)] += 1
+                    c["fwd misses"] += 1
+                    c["fwd misses, pairwise crossed"] += totally_crossed(inst)
+    size = lambda g: (sum(g[4]["d"]) + sum(g[4]["db"]), g[0], g[1])  # noqa: E731
+    print(f"scale int {source}, seed {seed}, n {nmin}..{nmax}, K = {K}: {c['instances']} instances ({c['pairwise crossed']} "
+          f"pairwise crossed), {c['pairs']} (instance, t, p) with p <= {max(p for t, p in pairs)}, t <= {max(t for t, p in pairs)} "
+          f"({c['unfinished']} unfinished, {c['beyond the levels']} beyond 8 Phi_0) [{time.time() - t0:.0f} s]; least margin of "
+          f"a fractional level {margin:.2e}")
+    for key, label in (("all", "least makespan above the least fractional level, all plans"),
+                       ("nb", "least makespan above the least fractional level, class nb"),
+                       ("fracnb", "least fractional level of nb above that of all plans"),
+                       ("kill", "CLASS NB MISSES THE LEAST MAKESPAN"),
+                       ("tmpl", f"class nb in template order misses the least makespan (tested at {c['template order tested']})")):
+        g = gaps[key]
+        print(f"   {label}: {len(g)}" + (f", on {len({inst_key(x[4]) for x in g})} instances, (t, p) "
+              f"{dict(sorted(Counter((x[0], x[1]) for x in g).items()))}" if g else ""))
+        for (t, p, a, b, inst) in sorted(g, key=size)[:3]:
+            print(f"      t = {t}, p = {p}: {a} -> {b} on {inst_str(inst)}")
+    print(f"   forward passengers miss the least makespan at {c['fwd misses']} (instance, t, p) ({c['fwd misses, pairwise crossed']}"
+          f" on pairwise crossed instances; {c['fwd unfinished']} not finished): {dict(sorted(fwmiss.items()))}")
+    return 1 if gaps["kill"] or gaps["fracnb"] or gaps["tmpl"] or c["fwd misses, pairwise crossed"] else 0
+
+
+def nb_one(args):
+    """On an instance where forward passengers need more planes per passenger at some levels: at each such level
+    M, for some (t, p) with rho_all(M) <= p / t < rho_fwd(M) and t <= tmax (the two least t and the largest), a plan
+    with all rides, with class nb, with forward passengers (CP-SAT). Rows (M, t, p, all, nb, fwd), a value being
+    True, False or None (unfinished)."""
+    from fractions import Fraction as Fr
+    inst, gaps, tmax, limit, per = args
+    todo = []
+    for (M, a, f) in gaps:
+        ps = pairs_between(Fr(a).limit_denominator(2000), Fr(f).limit_denominator(2000) if f else Fr(2), tmax)
+        for tp in ps[:2] + ps[-1:]:
+            if (M,) + tp not in todo:
+                todo.append((M,) + tp)
+    todo.sort(key=lambda x: (x[1], x[0]))
+    todo = todo[:per - 1] + todo[-1:] if len(todo) > per else todo
+    out = []
+    for (M, t, p) in todo:
+        res = []
+        for cls in ("all", "nb", "fwd"):
+            try:
+                res.append(None if (cls == "nb" and res[0] is False) else flow_plan(inst, t, p, M, cls, limit) is not None)
+            except RC.Unfinished:
+                res.append(None)
+        out.append((M, t, p) + tuple(res))
+    return inst, out
+
+
+def main_scale_nb(path, tmax, procs, limit=300.0, per=6):
+    """Kill test, integer, at larger (t, p): on the instances of a file written by `scale lp ... out=` (forward
+    passengers need more planes per passenger at some level), for (t, p) with t <= tmax inside each gap: when a
+    plan with t passengers and p planes exists at the level, is there one of class nb? (None with forward
+    passengers: the bound of Corollary 15.2, checked again by CP-SAT.)"""
+    from concurrent.futures import ProcessPoolExecutor
+    jobs = [json.loads(line) for line in open(path)]
+    c = Counter()
+    kills, largest, least_ = [], (0, 0), None
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        for inst, out in ex.map(nb_one, [(j["inst"], j["gaps"], tmax, limit, per) for j in jobs], chunksize=1):
+            c["instances"] += 1
+            c["instances with a plan at some pair and no forward plan"] += any(a and fw is False for (M, t, p, a, nb, fw) in out)
+            for (M, t, p, a, nb, fw) in out:
+                c["levels and (t, p)"] += 1
+                if a is None:
+                    c["unfinished"] += 1
+                elif not a:
+                    c["no plan at all (integrality)"] += 1
+                else:
+                    c["a plan"] += 1
+                    largest = max(largest, (t, p))
+                    if least_ is None or (t, p, M) < least_[:3]:
+                        least_ = (t, p, M, inst_str(inst))
+                    c["nb unfinished"] += nb is None
+                    c["a plan of nb"] += nb is True
+                    c["no forward plan (CP-SAT)"] += fw is False
+                    c["forward unfinished"] += fw is None
+                    need(fw is not True, "a forward plan inside a fractional gap", inst, M, t, p)
+                    if nb is False:
+                        kills.append((inst, M, t, p))
+    print(f"scale nb {path}, t <= {tmax}: {dict(c)}; largest (t, p) with a plan {largest} [{time.time() - t0:.0f} s]")
+    if least_ is not None:
+        print(f"   least (t, p) with a plan and none with forward passengers: t = {least_[0]}, p = {least_[1]}, M = {least_[2]} "
+              f"on {least_[3]}")
+    for (inst, M, t, p) in kills:
+        print(f"   CLASS NB HAS NO PLAN where a plan exists: t = {t}, p = {p}, M = {M} on {inst_str(inst)}")
+    print(f"   kill test: class nb has no plan where a plan exists at {len(kills)} (instance, level, t, p)")
+    return 1 if kills else 0
+
+
+def main_scale_fronts(path, count, seed, procs, tmax=12):
+    """The front form of Conjecture 15.5 where forward passengers fail: on the examples of §15.2 and on instances of
+    a file written by `scale lp ... out=` (symmetric tables), with (t, p) the least pair inside a gap of the forward
+    class (t <= tmax) and two random cost vectors (0 to 9): the front of all plans (flowplan's CP-SAT model) and, at
+    every front point, the least cost of class FW and of class NB (no backward ride, template order; the layered
+    model of relay_checks)."""
+    from concurrent.futures import ProcessPoolExecutor
+    from fractions import Fraction as Fr
+    rng = random.Random(seed)
+    todo = [(inst, pairs[0]) for name, inst, M, pairs, fr, pl in scale_examples() if pairs[0][0] <= tmax]
+    for line_ in open(path):
+        j = json.loads(line_)
+        if j["inst"].get("directed") or len(todo) >= count:
+            continue
+        ps = [pairs_between(Fr(a).limit_denominator(2000), Fr(f).limit_denominator(2000) if f else Fr(2), tmax)[:1]
+              for (M, a, f) in j["gaps"]]
+        ps = sorted(q[0] for q in ps if q)
+        if ps:
+            todo.append((j["inst"], ps[0]))
+    insts = [dict(inst, t=t, p=p, c=[rng.randint(0, 9) for _ in inst["d"]]) for inst, (t, p) in todo for _ in range(2)]
+    c = Counter()
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        for r in ex.map(front_one, [(x, ["FW", "NB"]) for x in insts]):
+            if "err" in r:
+                c["unfinished"] += 1
+                continue
+            c["instances with costs"] += 1
+            for (M, F, vals) in r["front"]:
+                c["front points"] += 1
+                c["FW has no plan"] += vals["FW"] is None
+                c["FW costs more"] += vals["FW"] is not None and vals["FW"] > F
+                if vals["NB"] != F:
+                    c["NB misses"] += 1
+                    print(f"   NB MISSES A FRONT POINT: {r['inst']} at M = {M}: F = {F}, NB {vals['NB']}", flush=True)
+    print(f"scale fronts {path}, seed {seed}: {dict(c)}; class NB reaches the cost of all plans at every front point"
+          if not c["NB misses"] else f"scale fronts: {dict(c)}")
+    return 1 if c["NB misses"] else 0
+
+
+def expand_plan(planes, passengers):
+    """Routes and journeys from lists of (multiplicity, legs), a leg being (a, b, depart, arrive): each leg of a
+    passenger is given to a plane that flies it and carries nobody yet."""
+    routes = [list(legs) for k, legs in planes for _ in range(k)]
+    flying = {}
+    for q, legs in enumerate(routes):
+        for j, leg in enumerate(legs):
+            flying.setdefault(leg, []).append((q, j))
+    used, journeys = set(), []
+    for k, legs in passengers:
+        for _ in range(k):
+            jr = []
+            for leg in legs:
+                pick = next((x for x in flying.get(leg, []) if x not in used), None)
+                need(pick is not None, "explicit plan: no free plane on the leg", leg)
+                used.add(pick)
+                jr.append(pick)
+            journeys.append(jr)
+    return routes, journeys
+
+
+def is_front(inst, M, T):
+    n = len(inst["d"])
+    G = n + 1
+    dur = dur_fn(inst)
+    return (len(T) == n + 2 and all(-1 <= v <= M for v in T) and T[0] >= 0 and T[G] <= M - 1
+            and all(dur(a, b) is None or T[b] <= T[a] + dur(a, b) for a in range(n + 2) for b in range(n + 2)))
+
+
+def fronts_bound(inst, M, fronts):
+    """The hand bound of Example 11.1(b) on any instance: k fronts such that every forward chain waits across at
+    most one of them (every forward chain enumerated) give rho_fwd(M) >= (k - 1) / k. Returns the number of
+    forward chains."""
+    need(all(is_front(inst, M, T) for T in fronts), "not a front")
+    FC = forward_chains(inst, M)
+    need(max(sum(1 for T in fronts if not leaves_by_flight(c, T)) for c in FC) <= 1,
+         "a forward chain waits across two of the fronts")
+    return len(FC)
+
+
+def scale_examples():
+    """The counterexamples of §15.2 to Conjecture 2.1: (name, instance, M, the pairs (t, p), fronts for the bound
+    on forward passengers or None, an explicit plan for the first pair or None)."""
+    I, G3, G4 = 0, 4, 5
+    return [
+        ("Example 11.1 (no ties)", dict(d=[5, 9, 8], db=[9, 5, 2], D=[[0, 4, 7], [4, 0, 3], [7, 3, 0]]), 22,
+         [(23, 17), (27, 20), (46, 34), (69, 51)],
+         [(6, 1, -1, -1, -1), (12, 7, 3, 4, 2), (12, 13, 10, 7, 5), (12, 13, 17, 14, 12)],
+         ([(6, [(I, 1, 1, 6), (1, I, 6, 11), (I, 3, 11, 19), (3, G3, 19, 21)]),
+           (6, [(I, 2, 0, 9), (2, 1, 9, 13), (1, G3, 13, 22)]),
+           (3, [(I, 3, 0, 8), (3, 2, 8, 11), (2, 3, 11, 14), (3, 2, 14, 17), (2, G3, 17, 22)]),
+           (2, [(I, 3, 0, 8), (3, G3, 8, 10), (G3, 3, 10, 12), (3, G3, 12, 14), (G3, 3, 14, 16), (3, G3, 16, 18),
+                (G3, 3, 18, 20), (3, G3, 20, 22)])],
+          [(6, [(I, 1, 1, 6), (1, G3, 13, 22)]),
+           (1, [(I, 2, 0, 9), (2, 3, 11, 14), (3, G3, 16, 18)]),
+           (2, [(I, 2, 0, 9), (2, 3, 11, 14), (3, G3, 19, 21)]),
+           (3, [(I, 2, 0, 9), (2, G3, 17, 22)]),
+           (2, [(I, 3, 0, 8), (3, G3, 8, 10)]),
+           (2, [(I, 3, 0, 8), (3, G3, 12, 14)]),
+           (1, [(I, 3, 0, 8), (3, G3, 16, 18)]),
+           (4, [(I, 3, 11, 19), (3, G3, 19, 21)]),
+           (2, [(I, 3, 11, 19), (3, G3, 20, 22)])])),
+        ("three cities, no ties, the smallest found", dict(d=[1, 3, 5], db=[5, 6, 3], D=[[0, 2, 5], [2, 0, 3], [5, 3, 0]]),
+         14, [(7, 5)],
+         [(5, 4, 2, 1, 4), (9, 9, 7, 4, 5), (9, 10, 8, 5, 5), (11, 12, 11, 11, 8)],
+         ([(2, [(I, 1, 0, 1), (1, I, 1, 2), (I, 1, 2, 3), (1, G3, 3, 8), (G3, 3, 8, 11), (3, G3, 11, 14)]),
+           (1, [(I, 2, 0, 3), (2, 1, 3, 5), (1, 2, 5, 7), (2, 1, 7, 9), (1, G3, 9, 14)]),
+           (2, [(I, 3, 0, 5), (3, 2, 5, 8), (2, G3, 8, 14)])],
+          [(2, [(I, 1, 0, 1), (1, G3, 3, 8)]),
+           (1, [(I, 1, 2, 3), (1, 2, 5, 7), (2, G3, 8, 14)]),
+           (1, [(I, 1, 2, 3), (1, G3, 9, 14)]),
+           (1, [(I, 2, 0, 3), (2, G3, 8, 14)]),
+           (2, [(I, 3, 0, 5), (3, G3, 11, 14)])])),
+        ("four cities, ties",
+         dict(d=[1, 4, 3, 6], db=[6, 9, 6, 3], D=[[0, 3, 2, 5], [3, 0, 3, 6], [2, 3, 0, 3], [5, 6, 3, 0]]), 15, [(7, 5)],
+         [(5, 4, 5, 2, -1, -1), (8, 9, 6, 7, 4, 3), (8, 9, 6, 9, 6, 3), (8, 9, 6, 9, 12, 9)],
+         ([(2, [(I, 1, 0, 1), (1, I, 1, 2), (I, 1, 2, 3), (1, G4, 3, 9), (G4, 4, 9, 12), (4, G4, 12, 15)]),
+           (1, [(I, 3, 0, 3), (3, 1, 3, 5), (1, 3, 5, 7), (3, 1, 7, 9), (1, G4, 9, 15)]),
+           (2, [(I, 4, 0, 6), (4, 3, 6, 9), (3, 4, 9, 12), (4, G4, 12, 15)])],
+          [(2, [(I, 1, 0, 1), (1, G4, 3, 9)]),
+           (1, [(I, 1, 2, 3), (1, 3, 5, 7), (3, 4, 9, 12), (4, G4, 12, 15)]),
+           (1, [(I, 1, 2, 3), (1, G4, 9, 15)]),
+           (1, [(I, 3, 0, 3), (3, 4, 9, 12), (4, G4, 12, 15)]),
+           (2, [(I, 4, 0, 6), (4, G4, 12, 15)])])),
+        ("three cities, ties, hub durations up to 3", dict(d=[2, 3, 3], db=[3, 2, 3], D=[[0, 4, 1], [4, 0, 3], [1, 3, 0]]), 9,
+         [(9, 7)],
+         [(3, 1, 2, 2, 4), (5, 3, 2, 2, 4), (5, 6, 2, 5, 4), (7, 7, 4, 7, 4), (9, 8, 7, 8, 5)],
+         ([(2, [(I, 1, 0, 2), (1, I, 2, 4), (I, 2, 4, 7), (2, G3, 7, 9)]),
+           (2, [(I, 1, 0, 2), (1, G3, 2, 5), (G3, 2, 5, 7), (2, G3, 7, 9)]),
+           (2, [(I, 2, 0, 3), (2, 3, 3, 6), (3, G3, 6, 9)]),
+           (1, [(I, 3, 0, 3), (3, 1, 3, 4), (1, 3, 4, 5), (3, 1, 5, 6), (1, G3, 6, 9)])],
+          [(1, [(I, 1, 0, 2), (1, 3, 4, 5), (3, G3, 6, 9)]),
+           (2, [(I, 1, 0, 2), (1, G3, 2, 5)]),
+           (1, [(I, 1, 0, 2), (1, G3, 6, 9)]),
+           (2, [(I, 2, 0, 3), (2, G3, 7, 9)]),
+           (2, [(I, 2, 4, 7), (2, G3, 7, 9)]),
+           (1, [(I, 3, 0, 3), (3, G3, 6, 9)])])),
+        ("four cities, no ties (a line with a chord)",
+         dict(d=[5, 8, 12, 11], db=[15, 13, 9, 6], D=[[0, 3, 7, 9], [3, 0, 4, 7], [7, 4, 0, 3], [9, 7, 3, 0]]), 29,
+         [(11, 9)], None, None),
+        ("four cities, ties (a graph metric)",
+         dict(d=[5, 5, 1, 2], db=[1, 3, 6, 6], D=[[0, 4, 5, 6], [4, 0, 4, 3], [5, 4, 0, 1], [6, 3, 1, 0]]), 14,
+         [(10, 7)], None, None),
+        ("four cities, ties, four planes (a line with chords)",
+         dict(d=[3, 4, 6, 6], db=[11, 7, 5, 4], D=[[0, 4, 6, 7], [4, 0, 2, 3], [6, 2, 0, 1], [7, 3, 1, 0]]), 26,
+         [(7, 4)], None, None),
+    ]
+
+
+def pair_kinds(inst):
+    """The pairs of cities: crossed (x before y), strictly dominated (y is closer to both hubs), tied."""
+    d, db = inst["d"], inst["db"]
+    n = len(d)
+    out = []
+    for x in range(1, n + 1):
+        for y in range(x + 1, n + 1):
+            a, b = (d[x - 1], db[x - 1]), (d[y - 1], db[y - 1])
+            if a[0] < b[0] and b[1] < a[1]:
+                out.append(f"{x} before {y}")
+            elif b[0] < a[0] and a[1] < b[1]:
+                out.append(f"{y} before {x}")
+            elif a[0] == b[0] or a[1] == b[1]:
+                out.append(f"{x}, {y} tied")
+            else:
+                out.append(f"{x if a < b else y} dominates {y if a < b else x}")
+    return ", ".join(out)
+
+
+# Example 15.8: cities at (1, 3), (1, 4), (1, 6), (0, 7) of the plane, L = 10, L1 durations; level, least makespan,
+# (t, p), planes per passenger one level below
+GAP_EXAMPLE = (dict(d=[4, 5, 7, 7], db=[8, 7, 5, 3], D=[[0, 1, 3, 5], [1, 0, 2, 4], [3, 2, 0, 2], [5, 4, 2, 0]]),
+               22, 24, (3, 2), (5, 7))
+
+
+def gap_example(highs=False):
+    """Example 15.8: the relaxation is not integral. At the level M, all plans need p / t planes per passenger (a
+    fractional plan, exact; times its denominator k, a plan with kt passengers and kp planes, simulated), but no
+    plan with t passengers and p planes has makespan below M2 (CP-SAT; with highs, the integer programs of
+    flowplan.min_cost by HiGHS, its own process); class nb and forward passengers likewise."""
+    from fractions import Fraction as Fr
+    inst, M, M2, (t, p), below = GAP_EXAMPLE
+    pts = plane_inst(10, [(1, 3), (1, 4), (1, 6), (0, 7)], 0, 0)
+    need(check_inst(inst) and all(pts[k] == inst[k] for k in ("d", "db", "D")), "Example 15.8: the instance")
+    n = len(inst["d"])
+    if highs:
+        args = (list(inst["d"]), list(inst["db"]), [0] * n, inst["D"])
+        for m in range(M, M2):
+            need(FP.min_cost(*args, t, p, m) is None, "Example 15.8: HiGHS finds a plan at", m)
+        r = FP.min_cost(*args, t, p, M2)
+        need(r is not None and FP.simulate(*args, t, p, r[1], r[2])[1] <= M2, "Example 15.8: HiGHS, no plan at", M2)
+        print(f"Example 15.8 (HiGHS): no plan with t = {t}, p = {p} at the levels {M}..{M2 - 1}, one at {M2} (simulated)")
+        return 0
+    rho, L, routes, journeys = scaled_plan(inst, M, "all")
+    need(rho == Fr(p, t) and L % t == 0 and class_bound(inst, M, "all") == rho, "Example 15.8: the fractional plan")
+    need(class_bound(inst, M - 1, "all") == Fr(*below) == scaled_plan(inst, M - 1, "all")[0] > Fr(p, t),
+         "Example 15.8: the level below")
+    for cls in ("all", "nb", "fwd"):
+        lm = next(m for m in range(M, 2 * M2) if flow_plan(inst, t, p, m, cls) is not None)
+        need(lm == M2, "Example 15.8: least makespan of", cls, lm)
+    k = L // t
+    need(flow_plan(inst, k * t, k * p, M, "nb") is not None, "Example 15.8: no plan of nb for the multiple")
+    lm3 = next(m for m in range(M, 2 * M2) if flow_plan(inst, (k + 1) * t, (k + 1) * p, m, "all") is not None)
+    need(lm3 == M2, "Example 15.8: the next multiple")
+    print(f"Example 15.8: {inst_str(inst)}; (AΔ) holds; at M = {M} all plans need exactly {rho} planes per passenger (a "
+          f"fractional plan, exact; times {L}: a plan with {L} passengers and {int(rho * L)} planes, simulated), and exactly "
+          f"{Fr(*below)} one level below; with t = {t}, p = {p} the least makespan is {M2}, for all plans, for class nb and with forward "
+          f"passengers (CP-SAT); with t = {k * t}, p = {k * p} class nb has a plan at {M}; with t = {(k + 1) * t}, "
+          f"p = {(k + 1) * p} the least makespan is {lm3}")
+    return 0
+
+
+def main_scale_example():
+    """§15.2: the counterexamples to Conjecture 2.1 and Question 3.4. Without a solver: (AΔ), the explicit plans
+    simulated, the fronts against every forward chain. With ortools: rho of the classes (GLOP), the scaled plan of
+    Proposition 15.1 and the exact bound of Corollary 15.2, and CP-SAT at the pairs (t, p): a plan, none with
+    forward passengers, one of class nb; for Example 11.1, none without a ride 2 -> 3. Last, Example 14.5's
+    instance: forward passengers need no more planes per passenger at any level, though domination fails."""
+    from fractions import Fraction as Fr
+    for name, inst, M, pairs, fronts, plan in scale_examples():
+        need(check_inst(inst), "an example violates (AΔ)")
+        print(f"{name}: {inst_str(inst)}, M = {M}; (AΔ) holds; {pair_kinds(inst)}", flush=True)
+        t, p = pairs[0]
+        if plan is not None:
+            routes, journeys = expand_plan(*plan)
+            need(simulate_any(inst, t, p, routes, journeys) <= M, "explicit plan: makespan")
+            print(f"   the plan of the paper with t = {t}, p = {p}: simulated, makespan at most {M}, rides that are not "
+                  f"forward {central_rides(inst, routes, journeys)}, backward rides {central_rides(inst, routes, journeys, 'nb') or 'none'}")
+        if fronts is not None:
+            k = len(fronts)
+            nfc = fronts_bound(inst, M, fronts)
+            need(all(k * q < (k - 1) * s for s, q in pairs), "the fronts do not exclude a pair")
+            print(f"   {k} fronts, each of the {nfc} forward chains waits across at most one: forward passengers need "
+                  f"p >= {k - 1} t / {k}, which excludes {pairs}")
+        if not _has_ortools():
+            continue
+        v = frac_planes(inst, M, ("fwd", "nb", "all"))
+        rho, L, routes, journeys = scaled_plan(inst, M, "all")
+        bound = class_bound(inst, M, "fwd")
+        need(abs(v[2] - rho) <= EPS and abs(v[0] - bound) <= EPS and abs(v[1] - v[2]) <= EPS, "example: the values")
+        need(class_bound(inst, M, "all") == rho and scaled_plan(inst, M, "fwd")[0] == bound
+             and scaled_plan(inst, M, "nb")[0] == rho, "example: the values are not exact")
+        print(f"   planes per passenger at M = {M}, exactly (a fractional plan and weights on the flight arcs, in "
+              f"fractions): all plans {rho} (times {L}: a plan with t = {L}, p = {int(rho * L)}, simulated), forward "
+              f"passengers {bound}, class nb {rho}")
+        for (s, q) in pairs:
+            need(Fr(q, s) >= rho and Fr(q, s) < bound, "example: a pair outside the gap")
+            a = flow_plan(inst, s, q, M, "all", fewest="fwd")
+            need(a is not None and flow_plan(inst, s, q, M, "fwd") is None, "example: CP-SAT")
+            b = flow_plan(inst, s, q, M, "nb")
+            need(b is not None, "example: no plan of nb")
+            print(f"   t = {s}, p = {q}: a plan (CP-SAT, simulated) with the fewest rides that are not forward "
+                  f"{central_rides(inst, *a)}; none with forward passengers; one of class nb", flush=True)
+        lm = [next(m for m in range(phi0(inst), 3 * M) if flow_plan(inst, t, p, m, cls) is not None)
+              for cls in ("all", "nb", "fwd")]
+        need(lm[0] == M and lm[1] == M and lm[2] > M, "example: least makespans", lm)
+        print(f"   t = {t}, p = {p}: least makespan {M} for all plans and for class nb, {lm[2]} with forward passengers "
+              f"(CP-SAT)")
+        forced = [(x, y) for x, y in central_rides(inst, *flow_plan(inst, t, p, M, "all", fewest="fwd"))
+                  if flow_plan(inst, t, p, M, {(x, y)}) is None]
+        need(len(forced) == 1, "example: the ride that every plan needs", forced)
+        print(f"   t = {t}, p = {p}: no plan of makespan {M} without a passenger on the flight {forced[0][0]} -> "
+              f"{forced[0][1]} (CP-SAT)")
+        others = {cls: class_bound(inst, M, cls) for cls in ("goal", "away", "nondom")}
+        need(all(b >= rho for b in others.values()), "example: a class below all plans")
+        if any(b > rho for b in others.values()):
+            print(f"   classes that need more than {rho} planes per passenger at M = {M} (exact lower bounds): "
+                  + ", ".join(f"{cls} {b}" for cls, b in others.items() if b > rho))
+    if _has_ortools():
+        gap_example()
+        x = example_dominate()[0]
+        rows = frac_levels(x, ("fwd", "all"), rmin=0.2, cap=10)
+        need(not frac_gaps(rows, 0), "Example 14.5's instance: a gap")
+        for M, v in rows:  # in fractions: a forward fractional plan whose value is a lower bound for all plans
+            need(scaled_plan(x, M, "fwd")[0] == class_bound(x, M, "all"), "Example 14.5's instance: not exact at", M)
+        print(f"Example 14.5's instance: forward passengers need exactly as many planes per passenger as all plans at the "
+              f"levels {rows[0][0]}..{rows[-1][0]} (in fractions; down to {rows[-1][1][1]:.3f}), although a chain at M = 8 "
+              f"is dominated by no forward chain")
+    return 0
+
+
 def _has_ortools():
     try:
         import ortools  # noqa: F401
@@ -2700,6 +3992,28 @@ def main():
             return main_relax(x[0], x[1], x[2] if len(x) > 2 else 4, nowin=flag)
         if a[0] == "search":
             return main_search(x[0], x[1], x[2], x[3] if len(x) > 3 else 4, pifwd=flag)
+    if mode == "scale" and a:
+        kw = dict(v.split("=", 1) for v in a[1:] if "=" in v)
+        flags = [v for v in a[1:] if "=" not in v and not v.lstrip("-").isdigit()]
+        x = [int(v) for v in a[1:] if v.lstrip("-").isdigit()]
+        if a[0] == "example":
+            return gap_example(highs=True) if "highs" in flags else main_scale_example()
+        if a[0] == "small":
+            return main_small(x[0], x[1], x[2] if len(x) > 2 else 4, noties="noties" in flags)
+        if a[0] == "lp":
+            from fractions import Fraction as Fr
+            return main_scale_lp(flags[0], x[0], x[1], x[2], x[3], x[4], x[5], five="five" in flags,
+                                 backend="highs" if "highs" in flags else "glop", out=kw.get("out"),
+                                 rmin=float(Fr(kw.get("rmin", "1/3"))))
+        if a[0] == "int":
+            return main_scale_int(kw["file"] if "file" in kw else flags[0], x[0], x[1], x[2], x[3], x[4], x[5],
+                                  pmax=int(kw.get("pmax", 6)), ratio=int(kw.get("ratio", 3)),
+                                  limit=float(kw.get("limit", 120)), tmpl="tmpl" in flags,
+                                  pairs=[tuple(int(u) for u in s.split("/")) for s in kw["pairs"].split(",")] if "pairs" in kw else None)
+        if a[0] == "nb":
+            return main_scale_nb(kw["file"], x[0], x[1], limit=float(kw.get("limit", 300)))
+        if a[0] == "fronts":
+            return main_scale_fronts(kw["file"], x[0], x[1], x[2])
     print(__doc__)
     return 2
 

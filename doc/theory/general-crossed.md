@@ -7,6 +7,13 @@ template order). The plan of this paper was to prove it first when every cost is
 of the line paper's Theorem 12.4 (a plan of makespan $M$ gives an exact plan of makespan at most $M$), with a
 global circulation argument in place of the path-by-path re-pairing of the aligned proof. This paper reports:
 
+> **Refuted as stated (2 December 2026).** Conjecture 2.1 is false, already at costs 0 and without template order:
+> on the instance $d = (1, 3, 5)$, $\bar d = (5, 6, 3)$, $d_c = 2, 5, 3$, which satisfies (AΔ), with 7 passengers and
+> 5 planes, some plan has makespan 14 and none has forward passengers (Proposition 15.3, by hand); so are Conjecture
+> 2.4 and Question 3.4. Every counterexample found has two cities that are not crossed. On pairwise crossed instances
+> the three statements stay open, and the corrected statement is Conjecture 15.5 (no passenger on a *backward*
+> flight, class NB, which is FW on pairwise crossed instances). See §15.
+
 1. **Conjecture 6.1 is false, already for the makespan** (Proposition 1.1, by hand). On the line instance
    with $L = 12$, cities at 1, 4, 8, 11, two planes and three passengers, the least makespan is 24, and every
    plan of makespan at most 25 has a plane that flies one segment from $C_I$ to $C_G$ landing at 4, 1, 11, 8
@@ -21,7 +28,8 @@ global circulation argument in place of the path-by-path re-pairing of the align
    points, the least makespan of 3,136 line instances, 150 near-line instances and 668 random crossed
    instances, and the 441 front points of 214 line instances with costs (§2). On line instances its makespan
    form (costs 0) without template order is proved (Corollary 2.3, from the line paper's Theorem 12.4):
-   forward passengers, with every forward flight full.
+   forward passengers, with every forward flight full. *False as stated on instances with a pair of cities that is
+   not crossed (§15); open on pairwise crossed instances.*
 4. **Chain covers** (Lemma 3.1, proved for every instance). The circulation half of the line paper's
    Theorem 12.4 generalises: $t$ chains of passengers can be flown by $p$ planes iff at most $p$ of them leave
    by a flight every region under a front $T$, a function that rises along no flight faster than the flight
@@ -33,7 +41,8 @@ global circulation argument in place of the path-by-path re-pairing of the align
    to start at its head. Neither holds in general: a plan's own planes may be unable to carry its passengers forward
    (Example 4.2), so the planes must be rebuilt, which Lemma 3.1 does once forward chains are chosen; how to choose
    them is open (Question 3.4). The conclusion of Theorem 12.4 itself (passengers only on forward flights, every
-   forward flight full) held at the least makespan of every instance where it was tested (Conjecture 2.4).
+   forward flight full) held at the least makespan of every instance where it was tested (Conjecture 2.4). *Both are
+   false as stated (§15).*
 
 6. **One chain at a time** (§§10–13, a second round). Question 3.4 would follow from replacing one chain of a
    passenger flow at a time (Lemma 10.3, with the critical fronts of a chain, which form a lattice). This route fails:
@@ -43,7 +52,9 @@ global circulation argument in place of the path-by-path re-pairing of the align
    two chains at once does (Proposition 10.7, computed). Fractional plans can need rides that are not forward (Example
    11.1: the bound by hand, the plan certified in exact arithmetic), so a proof must use integrality. Every failure
    found in the runs involves two cities that are not crossed; on pairwise crossed instances every forward swap tried
-   there succeeded (Conjecture 12.1). Question 3.4 stays open.
+   there succeeded (Conjecture 12.1). Question 3.4 stays open. *The conclusion drawn from Example 11.1 was wrong:
+   multiplied by 23, its fractional plan is a plan with 23 passengers and 17 planes, so the example answers Question
+   3.4 negatively (§15).*
 7. **Pairwise crossed cities** (§14, a third round). Conjecture 12.1 is false: on two crossed cities ($d = (1, 2)$,
    $\bar d = (2, 1)$, $d_c(1, 2) = 2$), with $t = 7$, $p = 3$ and $M = 14$, a chain $C_I \to 2 \to 1 \to C_G$ of a
    flow that meets the cut condition has no forward swap (Proposition 14.6, computed; the plan by hand). When the
@@ -53,6 +64,15 @@ global circulation argument in place of the path-by-path re-pairing of the align
    (Theorem 14.3, proved); so Question 3.4 holds there, also for real flows (Corollary 14.4), which gives the forward
    passengers of Corollary 2.3 on lines again, without the line paper's Theorem 12.4. Without tightness domination
    can fail (Example 14.5, by hand).
+8. **Scaling, and no backward ride** (§15, a fourth round). A fractional plan with rational entries, multiplied by a
+   common denominator, is a plan with more passengers and planes at the same level (Proposition 15.1); so a class of
+   rides that needs more planes per passenger than all plans in the fractional relaxation fails at an explicit
+   integer $(t, p)$ (Corollary 15.2). Hence Conjecture 2.1, Conjecture 2.4 and Question 3.4 are false as stated
+   (Proposition 15.3, by hand: three cities, 7 passengers, 5 planes; and Example 11.1's instance with 23 passengers
+   and 17 planes). The corrected statement forbids only *backward* rides, to a city no farther from $C_I$ and no
+   closer to $C_G$ (Conjecture 15.5, class NB); on pairwise crossed instances it is Conjecture 2.1. Its fractional
+   half has a dual form (Proposition 15.6), weaker than domination; the relaxation is not integral (Example 15.8).
+   The tests of §15.5, made to kill it before any proof, did not.
 
 Phase 2 (the costs) was not attempted: phase 1 did not close. §5 says what the data say with costs.
 
@@ -78,6 +98,13 @@ allowed) with forward passengers and template order. So R $\subseteq$ R2 $\subse
 On a line instance $x \prec y$ iff $a_x < a_y$: every two cities are crossed, and a flight is forward iff it
 flies forward along the line.
 
+> **Refuted as stated (2 December 2026).** Conjecture 2.1 is false, already at costs 0 and without template order:
+> on the instance $d = (1, 3, 5)$, $\bar d = (5, 6, 3)$, $d_c = 2, 5, 3$, which satisfies (AΔ), with 7 passengers and
+> 5 planes, some plan has makespan 14 and none has forward passengers (Proposition 15.3, by hand); so are Conjecture
+> 2.4 and Question 3.4. Every counterexample found has two cities that are not crossed. On pairwise crossed instances
+> the three statements stay open, and the corrected statement is Conjecture 15.5 (no passenger on a *backward*
+> flight, class NB, which is FW on pairwise crossed instances). See §15.
+
 **Conjecture 2.1 (forward relays).** Assume (AΔ) and $1 \le p \le t$. Then $F(M) = F_{\rm FW}(M)$ for every
 $M$. With durations at least 1, equivalently (Proposition 4.3 of the relay paper), the front is the Pareto set
 of the points $(c(S), \tau(S))$ of the relay configurations $S$ with forward passengers in template order.
@@ -95,13 +122,13 @@ durations.
 | Corollary 1.3(a): Conjecture 6.1 is false, for R and R2, and at every cost vector | (AΔ), $p = 2 \le t$ | proved |
 | Proposition 1.2: least makespan $L + 2k$; every plan within $L + 2k + 1$ has a segment landing at $2k$ distinct cities | the line instances $L = k(k+2)$, $p = k + 2$, $t = k + 3$, every $k \ge 2$ | proved (by hand; enumeration for $k \le 5$, two solvers for $k \le 3$) |
 | Corollary 1.3(b): no class with a bounded number of cities (or of central flights) per segment reproduces the least makespan | (AΔ) | proved |
-| Conjecture 2.1: FW reproduces the front | (AΔ), $p \le t$ | **open**; holds at every point tested (§2) |
+| Conjecture 2.1: FW reproduces the front | (AΔ), $p \le t$ | **false as stated** (Proposition 15.3: an instance with a pair of cities that is not crossed, $t = 7$, $p = 5$); held at every point tested in §2 ($p \le 5$); **open** on pairwise crossed instances, where it is Conjecture 15.5 |
 | Corollary 2.3: on a line, some plan of the least makespan has forward passengers and every forward flight full | line instance, $p \le t$ | proved (the line paper's Theorem 12.4) |
-| Conjecture 2.4: at every makespan, an exact plan (passengers on forward flights only, every forward flight full) in template order | (AΔ), $p \le t$ | **open**; holds at the least makespan of every instance where it was tested (2,482 instances, §2); on lines without template order it is Corollary 2.3; proved for $p = 1$ and for $t = p$ (Remark 2.5) |
+| Conjecture 2.4: at every makespan, an exact plan (passengers on forward flights only, every forward flight full) in template order | (AΔ), $p \le t$ | **false as stated** (Proposition 15.3); **open** on pairwise crossed instances; holds at the least makespan of every instance where it was tested (2,482 instances, §2); on lines without template order it is Corollary 2.3; proved for $p = 1$ and for $t = p$ (Remark 2.5) |
 | Lemma 3.1: $t$ chains are flown by $p$ planes iff at most $p$ leave every front region by a flight | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved (Hoffman's circulation theorem) |
 | Corollary 3.2: the least makespan is a property of passenger flows | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved |
 | Lemma 3.3: Lemma 3.1 with some flight arcs full (the form Theorem 12.4 uses) | any instance, durations $\ge 1$, $p \le t$ | proved |
-| Question 3.4: does every passenger flow that satisfies the cut condition give a forward one? | (AΔ), durations $\ge 1$, $1 \le p \le t$ | **open**; equivalent to Conjecture 2.1 at costs 0 without template order; holds on lines, aligned instances, $p = 1$, $t = p$ (§12), and pairwise crossed instances with a tight table (Corollary 14.4); a given chain need not have a forward swap, also when every two cities are crossed (Propositions 10.4, 14.6), and single swaps do not suffice (Propositions 10.5, 10.7); false for fractional flows (Example 11.1) |
+| Question 3.4: does every passenger flow that satisfies the cut condition give a forward one? | (AΔ), durations $\ge 1$, $1 \le p \le t$ | **no** (Proposition 15.3); **open** on pairwise crossed instances; equivalent to Conjecture 2.1 at costs 0 without template order; holds on lines, aligned instances, $p = 1$, $t = p$ (§12), and pairwise crossed instances with a tight table (Corollary 14.4); a given chain need not have a forward swap, also when every two cities are crossed (Propositions 10.4, 14.6), and single swaps do not suffice (Propositions 10.5, 10.7); false for fractional flows (Example 11.1), hence for integral ones (Corollary 15.2) |
 | Lemma 4.1: the raising step of the line paper's Lemma 12.3 holds for a full flight $x \to y$ when every free flight $z \to x$ has a free flight $z \to y$ | (AΔ) | proved; with the forward flights full, the hypothesis fails on every instance with a crossed pair (§4.2) |
 | A plan's own planes can carry its passengers forward | (AΔ) | false: Example 4.2 (by hand), and 66 of the 100 levels of the `own` run where a plan with a backward ride was found (§4.1) |
 | Lemma 10.1: fronts form a lattice on which $W_C$ is modular; a chain's waiting fronts form a sublattice | any instance, durations $\ge 1$ | proved |
@@ -116,6 +143,13 @@ durations.
 | Example 14.5: a chain that no forward chain dominates | two cities, $d = (1, 2)$, $\bar d = (2, 1)$, $d_c(1, 2) = 2$, $M = 8$ | proved (by hand) |
 | Proposition 14.6: a chain of a flow that meets the cut condition, with no forward swap | the instance of Example 14.5, $t = 7$, $p = 3$, $M = 14$ | computed (minimum cuts, front enumeration, CP-SAT; a certificate of ten critical fronts); the plan by hand |
 | Lemma 14.7: an excursion $x \to y \to x$ of a chain can be removed, keeping the cut condition and the forward chains that can replace it | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved |
+| Proposition 15.1: a fractional plan with rational entries, times a common denominator, is a plan; the least number of planes per passenger of a class of rides in the fractional relaxation is the least $p/t$ over the integer $(t, p)$ with a plan of the class | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved |
+| Corollary 15.2: a class of rides that needs more planes per passenger than another at some level has no plan at an explicit integer $(t, p)$ where the other has one | the same | proved |
+| Proposition 15.3: a plan of makespan 14, and none with forward passengers; the same at $M = 22$ on the instance of Example 11.1 with $t = 23$, $p = 17$ | $d = (1, 3, 5)$, $\bar d = (5, 6, 3)$, $d_c = 2, 5, 3$ ((AΔ) holds, no ties, city 1 dominates city 2), $t = 7$, $p = 5$ | proved (by hand; also exact linear programming and CP-SAT) |
+| Conjecture 15.5: NB (every word, no passenger on a backward flight, template order) reproduces the front | (AΔ), $p \le t$ | **open**; on pairwise crossed instances it is Conjecture 2.1; its makespan form holds on aligned instances, for $p = 1$, for $t = p$ and on tight pairwise crossed tables; not killed by the tests of §15.5 |
+| Proposition 15.6: $1 - \rho_A(M)$ is the value of the game of chains against fronts; the fractional half of Conjecture 15.5 in dual form; domination implies it | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved (linear-programming duality); it does not imply domination: Example 14.5's instance (computed, in fractions) |
+| Remark 15.7: the work bound holds for fractional plans; with one plane the least makespan is the least level of the relaxation | (AΔ) | proved |
+| Example 15.8: the least makespan can exceed the least level of the fractional relaxation, and is not a function of $p/t$ | an instance that satisfies (AΔ) (§15.4), $t = 3$, $p = 2$ | computed (CP-SAT and HiGHS; the fractional plan and its bound exact) |
 
 ## 1. Conjecture 6.1 fails
 
@@ -236,6 +270,12 @@ None was found with three cities.
 
 ## 2. The corrected conjecture
 
+> **Refuted as stated (2 December 2026).** Conjecture 2.1 and Conjecture 2.4 below are false on instances with a
+> pair of cities that is not crossed (Proposition 15.3, with $t = 7$ and $p = 5$: inside the tested range of
+> Conjecture 2.1, where the runs of this section have $p \le 4$ apart from 71 instances and the relay paper's
+> points). Their evidence stands for what it tested, and on pairwise crossed instances, lines among them, both stay
+> open. The corrected statement is Conjecture 15.5.
+
 Conjecture 2.1 is stated in §0. It keeps the two restrictions of R (forward passengers, template order) and
 drops the restriction on the words. The templates of Propositions 1.1 and 1.2 are plans of FW: their passengers
 ride forward only (every forward sweep carries one passenger, no backward sweep carries one), and the canonical
@@ -270,6 +310,9 @@ makespan of every instance where it was tested (below):
 **Conjecture 2.4 (exact plans).** Assume (AΔ) and $1 \le p \le t$. If some feasible plan has makespan at most
 $M$, then some feasible plan of makespan at most $M$, in template order, carries passengers on forward flights
 only and a passenger on every forward flight.
+
+*False as stated (Proposition 15.3: no plan with passengers on forward flights only); open on pairwise crossed
+instances. No analogue with the rides of Conjecture 15.5 is proposed.*
 
 *Tested range*: the line instances of the two `sweep` runs (1,664), the near-line instances (150) and the random
 crossed instances (299 in the repository's run, 369 in scratch runs) of §2, at costs 0; not the scratch line
@@ -419,6 +462,11 @@ condition is its Lemma 12.3, and the construction of its Theorem 12.4 is this le
 **Question 3.4 (forward chains).** Assume (AΔ), every flight between two different locations at least 1, $1 \le p
 \le t$ and $M \ge \Phi_0$. If a passenger flow satisfies (b) of Lemma 3.1, does a passenger flow on the forward flights
 (Definition 0.1) satisfy (b), at the same $M$?
+
+> **Answered (2 December 2026).** The answer is no: Proposition 15.3 gives an instance under (AΔ) with a pair of
+> cities that is not crossed, $t = 7$, $p = 5$ and $M = 14$, where a passenger flow satisfies (b) and none on the
+> forward flights does. The question stays open when every two cities are crossed, and for the flights that are not
+> backward in place of the forward ones (the makespan form of Conjecture 15.5).
 
 By Corollary 3.2 (and since the chains of Lemma 3.2(a) of the note use only flights that the plan's passengers ride),
 a positive answer at every $M$ is the statement that some plan of the least makespan has forward passengers, that is
@@ -633,7 +681,8 @@ mistake; the summary row of Question 3.4 lacked its hypotheses; §6 said that no
 needs (AΔ); three of the seven instances of the fronts run are named in §7, not §1; the random instances' central
 flights reach 24, not 12; and two docstrings of the script.
 
-**Open points.**
+**Open points.** *(Since §15: Conjecture 2.1 and Question 3.4 are false as stated, and open on pairwise crossed
+instances; the open statement in general is Conjecture 15.5.)*
 
 * **Conjecture 2.1** (FW reproduces the front) and its makespan form; on lines, the template-order half of its
   makespan form.
@@ -654,7 +703,8 @@ some passenger flows have no forward replacement of any of their chains, in any 
 in both examples a swap of a forward chain by another, made first, opens the way, but from a third flow no sequence
 of single swaps reaches a forward flow, while replacing two chains at once does (Proposition 10.7). §11 shows that
 no argument on
-fractional flows answers the question either (Example 11.1). All the examples are lines with one shorter route
+fractional flows answers the question either (Example 11.1) *(wrongly: scaled, Example 11.1 answers the question
+itself, negatively; §15)*. All the examples are lines with one shorter route
 added, which makes a city dominate its neighbour; on instances whose cities are pairwise crossed, the runs of §12
 met none of these failures.
 
@@ -955,7 +1005,17 @@ conservation, $C \le Y$ on flight arcs, no passenger into $C_I$ or out of $C_G$)
 fractions, as weights. By (b), every such plan has a unit on a flight that is not forward; in the one HiGHS returned
 it is $2 \to 3$, from a city to one that dominates it.
 
-So a proof of Question 3.4 has to use integrality: of $p$, or of the flows. In the `lp` runs of §12 the relaxations
+So a proof of Question 3.4 has to use integrality: of $p$, or of the flows.
+
+> **Corrected (2 December 2026).** This conclusion is wrong. The numbers $t$ and $p$ are parameters of Question 3.4,
+> and 23 times the fractional plan of (a), taken with one unit of passengers, is a pair of integral flows: a feasible
+> plan with 23 passengers and 17 planes at $M = 22$, while by (b) forward passengers need $4p \ge 3t$ (Proposition
+> 15.3(c)). In general the real version of the question is implied by the integer one (Corollary 15.2): a class of
+> rides that fails in the fractional relaxation fails at some integer $(t, p)$. So Example 11.1 does not say how
+> Question 3.4 must be proved; it answers it, negatively. The remark below, that the gaps never separated two
+> integers, holds for the small $t$ of those runs ($t \le 7$) only.
+
+In the `lp` runs of §12 the relaxations
 (all passenger flights, forward ones, exact ones) differed only on instances with two cities that are not crossed,
 and never by enough to separate two integers. In scratch runs that are not in the script (350 random instances with
 $p \in \{2, 3\}$, with and without such pairs) the least level at which the relaxation with $p$ planes is feasible was
@@ -995,7 +1055,8 @@ for real $p$).
 
 **What is known about Question 3.4.** It holds on line instances (Corollary 2.3), on instances without a crossed pair
 (aligned instances: Theorem 5.12 of the note, machine-checked there, gives a plan without central flights), and for
-$p = 1$ or $t = p$ (Remark 2.5). In general it is open; it is Conjecture 2.1 at costs 0 without template order, and
+$p = 1$ or $t = p$ (Remark 2.5). In general it is open *(no longer: its answer is no, Proposition 15.3; it is open on
+pairwise crossed instances)*; it is Conjecture 2.1 at costs 0 without template order, and
 Conjecture 2.4 is stronger (template order, every forward flight full). The new runs add 2,286 random instances of
 four families and every two-city crossed instance with hub durations up to 6 (847 instances, five $(p, t)$ each),
 without a counterexample.
@@ -1011,7 +1072,9 @@ after neutral ones. What is known about this route:
    forward flow, while replacing two chains at once does (Proposition 10.7, computed), so form (b) is false too. A
    proof by swaps has to replace several chains together (§4.1 anticipated it), or to choose the flow it starts from;
    no rule for either is known, and whether a bounded number of chains always suffices is open.
-3. Arguments on real flows cannot work (Example 11.1): the integrality of the flows or of $p$ must enter.
+3. Arguments on real flows cannot work (Example 11.1): the integrality of the flows or of $p$ must enter. *(Wrong:
+   by Corollary 15.2 a class that fails on real flows fails on integral ones, at a larger $(t, p)$; what Example 11.1
+   shows is that the forward class is too small. See §15.)*
 
 Every failure found in the runs involves two cities that are not crossed, and the four examples have the same shape:
 a line with one shorter route added (from $C_I$ to its last city, or from its first city to $C_G$), which makes a city
@@ -1043,7 +1106,8 @@ not forward that no forward swap removes (Propositions 10.4, 10.5), or that no s
 (Proposition 10.7), and fractional plans can need such rides (Example 11.1).
 
 Since Question 3.4 stays open, neither Conjecture 2.4 nor Conjecture 2.1 is proved at costs 0 here, and the costs
-(§5) were not attempted in this round either.
+(§5) were not attempted in this round either. *(§15: on instances with a pair of cities that is not crossed all three
+are false as stated.)*
 
 
 ## 13. Review of §§10–12
@@ -1456,3 +1520,657 @@ is no longer a chain of the new flow (it now says "of $\pi_1$", what the script 
 merged into one paragraph; the search with the other chains forward is complete only within its model and was not run
 beyond $t = 5$; and, in the script, a flag of one `fully` mode was accepted by the other, the flow at level 11 was not
 checked to be made of chains, and the count of 22 chains with a forward swap was printed, not asserted.
+
+## 15. Scaling: Conjecture 2.1 and Question 3.4 are false as stated; no backward ride
+
+*Added in a fourth round of work (2 December 2026).* The numbers $t$ of passengers and $p$ of planes are parameters of
+Conjecture 2.1 and of Question 3.4, and a fractional plan with rational entries, multiplied by a common denominator, is
+a plan with more passengers and more planes, at the same level, in the same ratio. So the gap of Example 11.1 does not
+constrain the proofs of Question 3.4, as §11 concluded: it answers the question, negatively. This section
+
+1. proves the scaling principle (Proposition 15.1) and its corollary: a class of rides that needs more planes per
+   passenger than all plans, at some level of the fractional relaxation, has no plan at an explicit integer $(t, p)$
+   where a plan exists (Corollary 15.2);
+2. refutes Conjecture 2.1, Conjecture 2.4 and Question 3.4 as stated (Proposition 15.3, by hand): on an instance with
+   three cities, 7 passengers, 5 planes and $M = 14$, and on the instance of Example 11.1 with 23 passengers, 17 planes
+   and $M = 22$; other instances are computed. Each has a pair of cities that is not crossed;
+3. corrects §§0–14 accordingly (§15.3);
+4. states what the data now support (Conjecture 15.5): passengers never ride a *backward* flight, one that takes them
+   no farther from $C_I$ and no closer to $C_G$. On pairwise crossed instances this is Conjecture 2.1, which stays
+   open there;
+5. splits its makespan form into a fractional statement, given in dual form (Proposition 15.6), and an integer one,
+   which the equality of the fractional values does not give by itself since the relaxation is not integral (Example
+   15.8), and reports the tests made to kill either before any proof is attempted (§15.5). None did.
+
+Throughout §15 every flight between two different locations lasts at least 1 and $M \ge \Phi_0$; (AΔ) is assumed
+only where stated (every instance named below satisfies it).
+
+### 15.1 Scaling
+
+A *class of rides* is a set $A$ of flights that contains every flight out of $C_I$ and every flight into $C_G$, and no
+flight into $C_I$ or out of $C_G$: the largest one, *all*, has every central flight; the *forward* one has the central
+flights $x \to y$ with $x \prec y$ (Definition 0.1). A flow $C$ is *on* $A$ if it vanishes on the flight arcs of the
+flights outside $A$. A plan is *of the class* if no leg that carries a passenger between two central cities is a
+flight outside $A$; for the forward class this is the restriction "forward passengers" of the relay paper (its
+Definition 0.3), which says nothing of the legs to or from a hub. The flow of the passengers' chains of such a plan
+is on $A$: a chain of Lemma 3.2(a) of the note is made of legs that carry the passenger, none into $C_I$ or out of
+$C_G$.
+
+A *fractional plan* at level $M$ (§11) is a pair $(Y, C)$ of nonnegative real flows of $N_M$ from $(C_I, 0)$ to $(C_G,
+M)$, $C$ on the waiting arcs and the passenger arcs, with $C(a) \le Y(a)$ on every flight arc; the value $t$ of $C$ and
+the value $p$ of $Y$ are positive reals. Let
+$$\rho_A(M) = \min\{\text{value of } Y : (Y, C) \text{ a fractional plan at level } M,\ C \text{ on } A \text{ of value }
+1\},$$
+the *least number of planes per passenger* of the class at level $M$. The minimum is that of a linear program with
+integer coefficients, which is feasible (as $M \ge \Phi_0$, the chain $C_I \to x \to C_G$ through a city with $d_x +
+\bar d_x = \Phi_0$ exists and is on $A$; take $Y = C$ equal to it) and bounded below; so $0 < \rho_A(M) \le 1$
+($Y \ge C \ne 0$ on some flight arc), $\rho_A$ does not increase with $M$ (wait in $C_G$), and $\rho_B \le \rho_A$ when
+$A \subseteq B$.
+
+**Proposition 15.1 (scaling).** Let $A$ be a class of rides and $M \ge \Phi_0$.
+
+* (a) If a feasible plan of the class with $t$ passengers and $p$ planes has makespan at most $M$, then $p \ge
+  \rho_A(M)\,t$.
+* (b) $\rho_A(M)$ is rational, and there is an integer $L \ge 1$ such that, for every integer $k \ge 1$ and every
+  integer $p \ge kL\,\rho_A(M)$, a feasible plan of the class with $kL$ passengers and $p$ planes has makespan at most
+  $M$.
+
+So $\rho_A(M)$ is the least value of $p / t$ over the pairs of integers $(t, p)$ for which a feasible plan of the
+class with $t$ passengers and $p$ planes has makespan at most $M$.
+
+*Proof.* Both parts use the identification of §3 (the exactness of the flow model): the feasible plans of makespan at
+most $M$ with $t$ passengers and $p$ planes correspond to the pairs $(Y, C)$ of *integral* flows of values $p$ and $t$
+with $C \le Y$ on the flight arcs. A plan gives the flow $C$ of its passengers' chains, whose legs are legs that carry
+them; a pair of flows gives a plan whose passengers ride exactly the flight arcs on which $C$ is positive.
+
+(a) The pair $(Y, C)$ of the plan, divided by $t$, is a fractional plan with $C / t$ on $A$ of value 1 and $Y / t$ of
+value $p / t$.
+
+(b) The linear program has an optimal basic solution $(Y^*, C^*)$, whose entries are rational (its constraints have
+integer coefficients). Let $L$ be a common denominator of the entries. Then $kLY^*$ and $kLC^*$ are integral flows
+with $kLC^* \le kLY^*$ on the flight arcs, $kLC^*$ is on $A$ and has value $kL$, and $kLY^*$ has value $kL\,\rho_A(M)$,
+an integer (the value of a flow is a sum of its entries). Add $p - kL\,\rho_A(M)$ units to $kLY^*$ along the path of
+any chain. The result is a pair of integral flows of values $p$ and $kL$, that is a feasible plan of the class of
+makespan at most $M$. $\square$
+
+No rounding is involved: the plan of (b) is the fractional plan itself, with every entry multiplied by $kL$. The proof
+does not use Lemma 3.1; with it (in the real form of §11), $\rho_A(M)$ is also the least real $p$ for which some real
+passenger flow on $A$ of one unit meets the cut condition with $p$, and (b) says that some integral passenger flow on
+$A$ of $kL$ units meets it with $kL\,\rho_A(M)$.
+
+**Corollary 15.2 (a fractional gap is an integer counterexample).** Let $A \subseteq B$ be classes of rides and $M \ge
+\Phi_0$ a level with $\rho_A(M) > \rho_B(M)$, and let $L$ be the integer of Proposition 15.1(b) for $B$. For $(t, p) =
+(L,\ L\,\rho_B(M))$, and more generally for $t = kL$ and every integer $p$ with $kL\,\rho_B(M) \le p < kL\,\rho_A(M)$:
+$1 \le p < t$, some feasible plan of class $B$ with $t$ passengers and $p$ planes has makespan at most $M$, and no
+feasible plan of class $A$ has. Equivalently (Corollary 3.2) some passenger flow of $t$ units on $B$ satisfies (b) of
+Lemma 3.1 with $p$, and none on $A$ does.
+
+*Proof.* Proposition 15.1(b) for $B$ and (a) for $A$; $p \ge 1$ as $\rho_B(M) > 0$, and $p < kL\,\rho_A(M) \le t$.
+$\square$
+
+So, for a class $A$, the statement "for all integers $1 \le p \le t$ and every $M$, if a plan with $t$ passengers and
+$p$ planes has makespan at most $M$, so has a plan of class $A$" implies its real version, $\rho_A(M) = \rho_{\rm
+all}(M)$ for every $M$. The real version does not give the integer statement back by itself: at a given $(t, p)$ a
+level with $\rho_A(M) \le p / t$ need not have a plan (Example 15.8). For the forward class the real version is what
+Example 11.1 refutes.
+
+### 15.2 Conjecture 2.1 and Question 3.4 are false as stated
+
+**Proposition 15.3 (forward passengers do not suffice).** Let $n = 3$, $d = (1, 3, 5)$, $\bar d = (5, 6, 3)$, $d_c(1, 2)
+= 2$, $d_c(2, 3) = 3$, $d_c(1, 3) = 5$: the line $C_I, 1, 2, 3, C_G$ with gaps 1, 2, 3, 3, a direct route of length 5
+from $C_I$ to city 3 and one of length 5 from city 1 to $C_G$, every duration the length of a shortest route. The
+instance satisfies (AΔ); no two cities have the same $d$ or the same $\bar d$; $1 \prec 3$ and $2 \prec 3$, while
+city 1 dominates city 2 ($d_1 < d_2$ and $\bar d_1 < \bar d_2$). Let $t = 7$, $p = 5$ and $M = 14$.
+
+* (a) Some feasible plan has makespan 14.
+* (b) A feasible plan of makespan at most 14 with forward passengers (no leg carries a passenger between two cities
+  unless it is forward) and $t'$ passengers has at least $3t'/4$ planes. So none exists with 7 passengers and 5
+  planes.
+* (c) On the instance of Example 11.1 ($d = (5, 9, 8)$, $\bar d = (9, 5, 2)$, $d_c = 4, 7, 3$), with $t = 23$, $p =
+  17$ and $M = 22$: some feasible plan has makespan 22, and none of makespan at most 22 has forward passengers.
+
+Hence, on both instances and for every cost vector, $F(M) < \infty = F_{\rm FW}(M)$: **Conjecture 2.1 is false as
+stated**, already at costs 0 and without template order; so is Conjecture 2.4, whose plans carry passengers on forward
+flights only, hence have forward passengers; and **the answer to Question 3.4 is no**: the passenger flow of the plan
+of (a) satisfies (b) of Lemma 3.1 with $p = 5$, and no passenger flow of 7 units on the forward flights does
+(Corollary 3.2).
+
+*Proof.* (a) Two planes fly $C_I \to 1$ $[0, 1]$, $1 \to C_I$ $[1, 2]$, $C_I \to 1$ $[2, 3]$, $1 \to C_G$ $[3, 8]$,
+$C_G \to 3$ $[8, 11]$, $3 \to C_G$ $[11, 14]$ (*type A*). One plane flies $C_I \to 2$ $[0, 3]$, $2 \to 1$ $[3, 5]$,
+$1 \to 2$ $[5, 7]$, $2 \to 1$ $[7, 9]$, $1 \to C_G$ $[9, 14]$ (*type B*). Two planes fly $C_I \to 3$ $[0, 5]$, $3 \to
+2$ $[5, 8]$, $2 \to C_G$ $[8, 14]$ (*type C*). Every leg lasts its duration and leaves where and after the previous
+one arrived. The passengers:
+
+* two ride $C_I \to 1$ $[0, 1]$ and $1 \to C_G$ $[3, 8]$ (the planes of type A);
+* one rides $C_I \to 1$ $[2, 3]$ (type A), $1 \to 2$ $[5, 7]$ (type B) and $2 \to C_G$ $[8, 14]$ (type C);
+* one rides $C_I \to 1$ $[2, 3]$ (type A) and $1 \to C_G$ $[9, 14]$ (type B);
+* one rides $C_I \to 2$ $[0, 3]$ (type B) and $2 \to C_G$ $[8, 14]$ (type C);
+* two ride $C_I \to 3$ $[0, 5]$ (type C) and $3 \to C_G$ $[11, 14]$ (type A).
+
+Each of the nine flights named carries as many passengers as planes fly it (2, 2, 2, 1, 2, 1, 1, 2, 2), every
+hand-over is in time (at 1: arrivals at 1 and 3, departures at 3, 5 and 9; at 2: arrivals at 3 and 7, departure at 8;
+at 3: arrival at 5, departure at 11), and the seven journeys end in $C_G$ by 14. One ride is not forward: $1 \to 2$
+$[5, 7]$, from city 1 to a city that it dominates.
+
+(b) Take the four maps, given at $C_I, 1, 2, 3, C_G$,
+$$G_1 = (5, 4, 2, 1, 4), \quad G_2 = (9, 9, 7, 4, 5), \quad G_3 = (9, 10, 8, 5, 5), \quad G_4 = (11, 12, 11, 11, 8).$$
+The durations are 1, 3, 5 from $C_I$, then 2, 5, 3 between 1 and 2, 1 and 3, 2 and 3, then 5, 6, 3 to $C_G$; the
+corresponding differences are $(1, 3, 4, 2, 3, 1, 0, 2, 3)$, $(0, 2, 5, 2, 5, 3, 4, 2, 1)$, $(1, 1, 4, 2, 5, 3, 5, 3,
+0)$ and $(1, 0, 0, 1, 1, 0, 4, 3, 3)$ in absolute value, each within the duration: the four maps are fronts. Give each
+flight arc the weight $1/4$ times the number of these four regions that it leaves. A route of a plane leaves each
+region once, so it weighs at most 1.
+
+The forward central flights are $1 \to 3$ and $2 \to 3$, so a forward chain follows $C_I\,x\,C_G$ ($x = 1, 2, 3$),
+$C_I\,1\,3\,C_G$ or $C_I\,2\,3\,C_G$, routes that last 6, 9, 8, 9 and 9. It reaches $C_G$ by 14; so it leaves $C_I$
+by 8, leaves city 1 by 9, city 2 by 8 (from 2 every forward route to $C_G$ lasts 6) and city 3 by 11, and it reaches
+city 1 at 1, city 2 at 3, city 3 at 5 and $C_G$ at 6 at the earliest. It waits across a front $G$ iff it is on the
+ground at some location $a$ over $[G(a), G(a) + 1]$. Hence it waits
+
+* across $G_1$ iff it leaves $C_I$ at 6 or later, or is at 1 over $[4, 5]$ (it is not at 2 by 2, at 3 by 1 or in
+  $C_G$ by 4);
+* across $G_2$ iff it is at 2 over $[7, 8]$ (it has left $C_I$ by 9 and city 1 by 9, and is not at 3 by 4 or in
+  $C_G$ by 5);
+* across $G_3$ iff it is at 3 over $[5, 6]$, which means that it flies $C_I \to 3$ at 0 and leaves 3 at 6 or later
+  (it has left $C_I$ by 9, city 1 by 10 and city 2 by 8, and is not in $C_G$ by 5);
+* across $G_4$ iff it reaches $C_G$ by 8 (it has left $C_I$ by 11, city 1 by 12, city 2 by 11 and city 3 by 11).
+
+It waits across at most one of them. If it waits across $G_1$: leaving $C_I$ at 6 or later, it reaches 1 at 7, 2 at
+9, 3 at 11 and $C_G$ at 12 at the earliest; being at 1 over $[4, 5]$, it never lands at 2, and reaches 3 and $C_G$ at
+10 at the earliest; in both cases it waits across none of $G_2$, $G_3$, $G_4$. If it is at 2 over $[7, 8]$, it
+reaches 3 at 11 and $C_G$ at 14 at the earliest. If it is at 3 at 6, it reaches $C_G$ at 9 at the earliest. So every
+forward chain leaves at least three of the four regions by a flight, and weighs at least $3/4$. For a plan with
+forward passengers, with the flow $Y$ of its $p'$ routes and the flow $C$ of its $t'$ passengers' chains, which are
+forward chains (§15.1): $3t'/4 \le \sum_a w(a)\,C(a) \le \sum_a w(a)\,Y(a) \le p'$. With $t' = 7$: $p' \ge 21/4 > 5$.
+
+(c) The proof of Example 11.1(b) gives $3t'/4 \le p'$ for every pair of flows $(Y, C)$ with $C \le Y$ on the flight
+arcs and $C$ of $t'$ units on forward flights, whatever $t'$: no plan with forward passengers has 23 passengers and 17
+planes at $M = 22$, as $3 \cdot 23 > 4 \cdot 17$. A plan with all rides: six planes fly $C_I \to 1$ $[1, 6]$, $1 \to
+C_I$ $[6, 11]$, $C_I \to 3$ $[11, 19]$, $3 \to C_G$ $[19, 21]$ (*type A*); six fly $C_I \to 2$ $[0, 9]$, $2 \to 1$
+$[9, 13]$, $1 \to C_G$ $[13, 22]$ (*type B*); three fly $C_I \to 3$ $[0, 8]$, $3 \to 2$ $[8, 11]$, $2 \to 3$ $[11,
+14]$, $3 \to 2$ $[14, 17]$, $2 \to C_G$ $[17, 22]$ (*type C*); two fly $C_I \to 3$ $[0, 8]$ and then shuttle $3 \to
+C_G$ at 8, 12, 16 and 20, with $C_G \to 3$ at 10, 14 and 18 (*type D*). The passengers:
+
+* six ride $C_I \to 1$ $[1, 6]$ (A) and $1 \to C_G$ $[13, 22]$ (B);
+* three ride $C_I \to 2$ $[0, 9]$ (B) and $2 \to 3$ $[11, 14]$ (C), then $3 \to C_G$ $[16, 18]$ (D) for one of them
+  and $[19, 21]$ (A) for the two others;
+* three ride $C_I \to 2$ $[0, 9]$ (B) and $2 \to C_G$ $[17, 22]$ (C);
+* five ride $C_I \to 3$ $[0, 8]$ (C and D), then $3 \to C_G$ $[8, 10]$ for two of them, $[12, 14]$ for two and $[16,
+  18]$ for one (D);
+* six ride $C_I \to 3$ $[11, 19]$ (A), then $3 \to C_G$ $[19, 21]$ (A) for four of them and $[20, 22]$ (D) for two.
+
+The flights $C_I \to 1$ $[1, 6]$, $C_I \to 2$ $[0, 9]$, $C_I \to 3$ $[0, 8]$ and $[11, 19]$, $1 \to C_G$ $[13, 22]$,
+$2 \to 3$ $[11, 14]$, $2 \to C_G$ $[17, 22]$ and $3 \to C_G$ at 8, 12, 16, 19, 20 are flown by 6, 6, 5, 6, 6, 3, 3,
+2, 2, 2, 6, 2 planes and carry as many passengers; every passenger leaves a city no earlier than it arrived there;
+the 23 journeys end in $C_G$ by 22. $\square$
+
+The plan of (c) is the fractional plan of Example 11.1(a) made integral by Proposition 15.1: the linear program of
+§11 with one unit of passengers has the value $17/23$, a solution with denominator 23, and 23 times this solution is
+the plan above (`general_checks.py scale example` builds it this way, and simulates both plans as written here). The
+three rides $2 \to 3$ go to a city that dominates city 2; the ride $1 \to 2$ of (a) goes to a city that city 1
+dominates. *Computed besides* (CP-SAT, `scale example`): the least makespans with these $(t, p)$ are 14 and 22 for
+all plans, 15 and 24 with forward passengers; every plan of (c) has a passenger on the flight $2 \to 3$; on the
+instance of Example 11.1 the pairs $(27, 20)$, $(46, 34)$ and $(69, 51)$ behave as $(23, 17)$.
+
+**Other instances (computed).** In each row, with $t$ passengers and $p$ planes: a plan of makespan $M$ exists (CP-SAT,
+simulated; in the first five rows it is also the fractional plan of the least number of planes per passenger, exact,
+times its denominator $t$; in the last two that denominator is $2t$), none has forward passengers (an exact bound
+from weights on the flight arcs, `certify_bound`; and CP-SAT), one has no backward ride (Definition 15.4; CP-SAT),
+and none avoids the ride of the last column (CP-SAT). The two values $\rho$ are exact (a fractional plan and weights,
+in fractions). All instances satisfy (AΔ).
+
+| Instance | Pairs of cities | $M$ | $(t, p)$ | $\rho_{\rm all}$, $\rho_{\rm fwd}$ | The ride that every plan has |
+|---|---|---|---|---|---|
+| $d = (1, 3, 5)$, $\bar d = (5, 6, 3)$, $d_c = 2, 5, 3$ (Proposition 15.3) | no ties; 1 dominates 2 | 14 | $(7, 5)$ | $5/7$, $3/4$ | $1 \to 2$, to a dominated city |
+| $d = (5, 9, 8)$, $\bar d = (9, 5, 2)$, $d_c = 4, 7, 3$ (Example 11.1) | no ties; 3 dominates 2 | 22 | $(23, 17)$ | $17/23$, $3/4$ | $2 \to 3$, to a dominating city |
+| $d = (2, 3, 3)$, $\bar d = (3, 2, 3)$, $d_c = 4, 1, 3$ | $\bar d_1 = \bar d_3$, $d_2 = d_3$ | 9 | $(9, 7)$ | $7/9$, $4/5$ | $1 \to 3$ ($\bar d$ equal, $d$ larger) |
+| $d = (1, 4, 3, 6)$, $\bar d = (6, 9, 6, 3)$, $D$ as in the script | $\bar d_1 = \bar d_3$; 1 and 3 dominate 2 | 15 | $(7, 5)$ | $5/7$, $3/4$ | $1 \to 3$ ($\bar d$ equal, $d$ larger) |
+| $d = (5, 8, 12, 11)$, $\bar d = (15, 13, 9, 6)$, $D$ as in the script | no ties; 4 dominates 3 | 29 | $(11, 9)$ | $9/11$, $5/6$ | $3 \to 4$, to a dominating city |
+| $d = (5, 5, 1, 2)$, $\bar d = (1, 3, 6, 6)$, $D$ as in the script | $d_1 = d_2$, $\bar d_3 = \bar d_4$ | 14 | $(10, 7)$ | $7/10$, $5/7$ | $3 \to 4$ ($\bar d$ equal, $d$ larger) |
+| $d = (3, 4, 6, 6)$, $\bar d = (11, 7, 5, 4)$, $D$ as in the script | $d_3 = d_4$; every other pair crossed | 26 | $(7, 4)$ | $4/7$, $11/19$ | $3 \to 4$ ($d$ equal, $\bar d$ smaller) |
+
+($d_c$ is listed as $d_c(1, 2), d_c(1, 3), d_c(2, 3)$.) For the third and fourth rows the script also has fronts as in
+Proposition 15.3(b) (five and four of them, every forward chain enumerated) and a plan written out.
+
+**How small.** Seven passengers are the fewest found, with five planes when no two cities are tied (Proposition 15.3)
+and with four on an instance with a tie (the last row, found by the runs of §15.5). `scale small` enumerates every
+instance with three cities, a crossed pair and a pair that is not crossed, under (AΔ) with a symmetric table, once per
+order of the cities (an instance and its time reversal are both listed only when they have the same cities): over hub
+durations up to 6 without ties (44,461 instances), the least $t$ for which some level has a pair $(t, p)$ with
+$\rho_{\rm all} \le p/t < \rho_{\rm fwd}$ and a plan (CP-SAT) is 7, on three instances, the first being that of
+Proposition 15.3; over hub durations up to 4 with or without ties (7,363 instances), it is 9, on the third row above
+and 17 other enumerated instances, all with ties, mirror images counted separately (without ties no gap there contains
+a pair with $t \le 24$). This search sees only the counterexamples that the fractional relaxation sees. The integer
+runs of §15.5, which compute the least makespans at every $(t, p)$ with $p \le 6$ and $t \le 3p$ (or $2p$), found
+forward passengers missing the least makespan at the pairs $(7, 4)$, $(9, 4)$, $(7, 5)$, $(8, 5)$, $(9, 5)$ and $(11,
+6)$ only: no counterexample with fewer than 7 passengers or fewer than 4 planes is known.
+
+**Why the earlier runs missed it.** Not by their range: the pairs $(7, 4)$ and $(7, 5)$ lie inside the ranges of §2
+($p \le 4$ with $t \le \min(8, 2p + 1)$ in the `random` runs, $p \le 5$ in the relay paper's study), and the instance
+of the last row has four cities and hub durations up to 11. They missed it by sampling: in the integer runs of §15.5,
+on instances drawn from the same kinds of families, forward passengers miss the least makespan at 5 of 131,998
+(instance, $t$, $p$). The runs of §12 on the families where it occurs (`q34`, `pairs`) have $p \le 3$, where no
+counterexample is known. The `lp` runs of §12 did see the gaps (four levels), and §11 misread them.
+
+### 15.3 What changes in §§0–14
+
+* **Conjecture 2.1** (§0, §2), **Conjecture 2.4** (§2) and **Question 3.4** (§3) are false as stated, on instances
+  with a pair of cities that is not crossed. They are annotated where they are stated, in the summary of §0, in the
+  open points of §9 and in §12. The pair $(t, p) = (7, 5)$ of Proposition 15.3 lies inside the tested range that §0
+  gives for Conjecture 2.1 ($2 \le p \le 5$, $p < t \le 10$), as the counterexample to the relay paper's Conjecture
+  6.1 lay inside its own: the range was sampled, on instances of other families, and mostly with $p \le 4$.
+* **§11, "a proof of Question 3.4 has to use integrality"**, and item 3 of "the precise gap" in §12 ("arguments on
+  real flows cannot work"): wrong, and corrected in place. By Corollary 15.2 the real version of a statement of this
+  kind is a *necessary condition* for the integer one; Example 11.1 refutes the real version for the forward class,
+  hence the integer one. In the other direction, the equality of the fractional values does not by itself give the
+  integer statement, since the relaxation is not integral (Example 15.8); an argument on real flows that keeps
+  integrality, as the replacement chain by chain of Corollary 14.4(a) does, gives both.
+* **What stands.** Every result proved in §§1–14, under its hypotheses; the data of §§2 and 12 for the instances and
+  the $(t, p)$ they tested; and everything said of pairwise crossed instances (§14), where a flight is forward iff it
+  is not backward (Definition 15.4): there Conjecture 2.1, Conjecture 2.4 and Question 3.4 are open as before, outside
+  the cases of Remark 2.5 and Corollary 14.4. The swaps of §10 were studied for forward chains; Propositions 10.4, 10.5
+  and 10.7 stand as statements about forward swaps, on instances where a forward flow exists at the level considered.
+  Swaps towards chains without backward ride were not studied.
+* **The relay paper** called Conjecture 2.1 "the corrected conjecture"; its pointer now says that the open statement
+  is Conjecture 15.5.
+* No statement of the note, of the ledger or of the Lean development is concerned.
+
+### 15.4 No backward ride
+
+**Definition 15.4 (backward flights; the class NB).** A central flight $x \to y$ between two different cities is
+*backward* if $d_y \le d_x$ and $\bar d_y \ge \bar d_x$: it lands no farther from $C_I$ and no closer to $C_G$ than it
+took off. The flights that are *not backward* are those with $d_y > d_x$ or $\bar d_y < \bar d_x$, together with every
+flight out of $C_I$ and into $C_G$; they form a class of rides (§15.1), written nb in the script, and $\rho_{\rm
+nb}(M)$ is its least number of planes per passenger. NB is the class of plans with every word allowed whose
+passengers ride no backward flight, in template order (FW with "not backward" in place of "forward").
+
+A forward flight ($d_x < d_y$ and $\bar d_y < \bar d_x$) is not backward, and its reverse is backward. So:
+
+* when every two cities are crossed, a central flight is forward or backward, and NB = FW;
+* between two cities of which one is closer to both hubs (strictly), neither flight is forward and neither is
+  backward: passengers of NB may ride both, towards the dominating city (as in Example 11.1) and towards the
+  dominated one (as in Proposition 15.3);
+* between two tied cities, with $d_x = d_y$ the flight towards the smaller $\bar d$ is not backward and its reverse
+  is, with $\bar d_x = \bar d_y$ the flight towards the larger $d$ is not backward and its reverse is, and with both
+  equal both flights are backward.
+
+Time reversal (Remark 14.2, which applies to every instance: exchange the hubs, $d$ and $\bar d$, reverse every
+flight) maps backward flights to backward flights: the reverse $y \to x$ of $x \to y$ is backward in the reversed
+instance iff $\bar d_x \le \bar d_y$ and $d_x \ge d_y$. So the class is its own mirror image, as the forward class is.
+Its two halves are not: "closer to $C_G$" ($\bar d_y < \bar d_x$) and "farther from $C_I$" ($d_y > d_x$) are exchanged,
+and each alone fails, as does "never to a city that is no better on either side" (§15.5).
+
+**Conjecture 15.5 (no backward ride).** Assume (AΔ) and $1 \le p \le t$. Then $F(M) = F_{\rm NB}(M)$ for every $M$.
+Its *makespan form*, at costs 0 and without template order: with every flight between two different locations at
+least 1 and $M \ge \Phi_0$, if a passenger flow satisfies (b) of Lemma 3.1, so does a passenger flow on the flights
+that are not backward, at the same $M$; equivalently (Corollary 3.2), if some feasible plan has makespan at most $M$,
+some feasible plan of makespan at most $M$ has no passenger on a backward flight.
+
+On pairwise crossed instances Conjecture 15.5 is Conjecture 2.1, and its makespan form is Question 3.4. *Tested range*
+(§15.5): the makespan form in its fractional version at every level down to $1/2$ plane per passenger on 59,180
+instances with 2 to 6 cities, 300 of them with 7 or 8 (down to $1/3$ on 9,380 of them), symmetric and directed tables;
+in its integer version at $p \le 6$ and $t \le 3p$ ($2p$ on the larger instances) on 4,548 instances, and at the $(t,
+p)$ with $t \le 40$ where forward passengers fail in the relaxation; template order at $p \le 3$ on instances with two
+or three cities; costs only at the front points of 79 instances where forward passengers fail, and where FW was tested
+with costs (§§2, 5: as FW $\subseteq$ NB, $F \le F_{\rm NB} \le F_{\rm FW}$). Not tested: zero durations, more than
+eight cities, costs in general.
+
+**What is proved.** The makespan form holds when no two cities are crossed (Theorem 5.12 of the note gives a plan
+without central flights), for $p = 1$ and for $t = p$ (Remark 2.5, with template order), and on pairwise crossed
+instances with a tight table (Corollary 14.4), lines among them. It splits into two statements.
+
+* *Fractional.* $\rho_{\rm nb}(M) = \rho_{\rm all}(M)$ for every $M \ge \Phi_0$. By Corollary 15.2 this is necessary:
+  a level where it fails gives an integer counterexample.
+* *Integer.* For integers $1 \le p \le t$, if an integral passenger flow of $t$ units satisfies (b) of Lemma 3.1 with
+  $p$, so does an integral one on the flights that are not backward. Where the relaxation of the class is integral at
+  $(t, p, M)$, meaning that $\rho_{\rm nb}(M) \le p/t$ gives a plan of the class with $t$ passengers and $p$ planes,
+  this follows from the fractional statement. The relaxation is not always integral (Example 15.8); there the integer
+  statement needs more than the equality of the two values (a proof of the fractional statement that replaces
+  integral flows by integral flows, as Corollary 14.4(a) does on tight tables, would give it).
+
+**Proposition 15.6 (the fractional statement in dual form).** Let $A$ be a class of rides and $M \ge \Phi_0$; fronts
+are those of Definition 3.0 with $T(C_I) \ge 0$ and $T(C_G) \le M - 1$. Then
+$$1 - \rho_A(M) \;=\; \max_{\mu}\ \min_{T}\ \mu\{\kappa : \kappa \text{ waits across } T\} \;=\; \min_{\nu}\
+\max_{\kappa \text{ on } A}\ \nu\{T : \kappa \text{ waits across } T\},$$
+where $\mu$ ranges over the probability distributions on the chains on $A$ and $\nu$ over those on the fronts.
+Consequently the following are equivalent:
+
+* (i) $\rho_A(M) = \rho_{\rm all}(M)$;
+* (ii) for every probability distribution $\nu$ on the fronts, some chain on $A$ waits across fronts of total
+  probability at least $1 - \rho_{\rm all}(M)$;
+* (iii) for some probability distribution $\nu$ on the fronts, no chain at all waits across fronts of total
+  probability more than $1 - \rho_A(M)$.
+
+*Proof.* By Lemma 3.1 for real flows (§11), a real passenger flow $C$ of one unit is flown by a real plane flow of
+value $p$ iff $W_C(T) \ge 1 - p$ at every front; so the least such $p$ is $1 - \min_T W_C(T)$ (the constant map $0$
+is a front), and $1 - \rho_A(M)$ is the largest value of $\min_T W_C(T)$ over the flows $C$ of one unit on $A$. Such
+a flow is a convex combination $\sum_\kappa \mu(\kappa)\,\kappa$ of chains on $A$ ($N_M$ has no cycle), and then
+$W_C(T) = \mu\{\kappa : \kappa \text{ waits across } T\}$. This is the first equality. The second is the minimax
+theorem (linear-programming duality) for the matrix with a row for each chain on $A$, a column for each front, and
+the entry 1 where the chain waits across the front. (i) $\Leftrightarrow$ (ii): $\rho_A \ge \rho_{\rm all}$ always,
+and $1 - \rho_A(M) \ge 1 - \rho_{\rm all}(M)$ says that the minimum over $\nu$ on the right is at least $1 -
+\rho_{\rm all}(M)$. (i) $\Rightarrow$ (iii): take $\nu$ optimal for the class of all rides. (iii) $\Rightarrow$ (i):
+with this $\nu$, $1 - \rho_{\rm all}(M) \le \max_\kappa \nu\{T : \kappa \text{ waits across } T\} \le 1 - \rho_A(M)$.
+$\square$
+
+In Example 11.1 the uniform distribution on the four fronts $F_1, \dots, F_4$ is a $\nu$ against which no forward
+chain waits across more than $1/4$, while against every $\nu$ some chain waits across at least $1 - 17/23 = 6/23 >
+1/4$; in Proposition 15.3(b) the same with $G_1, \dots, G_4$ and $2/7$.
+
+*Relation to domination.* Three statements about a class $A$ at a level $M$, each implying the next:
+
+* (D) every chain is dominated by a chain on $A$ (Definition 14.1);
+* (D') for every distribution $\nu$ on the fronts, some chain on $A$ waits across as much of $\nu$ as any chain;
+* (F) $\rho_A(M) = \rho_{\rm all}(M)$, that is (ii): against every $\nu$, some chain on $A$ waits across as much as
+  all chains can guarantee against the worst distribution.
+
+(D) and (D') are equivalent: given a chain $\kappa$, apply (D') to the uniform distribution on the fronts that
+$\kappa$ waits across (if there is none, every chain dominates $\kappa$); some chain on $A$ waits across all of them.
+Randomising does not help either: if a distribution $\mu'$ on the chains on $A$ has $\mu'\{\kappa' : \kappa' \text{
+waits across } T\} \ge 1$ at every front that $\kappa$ waits across, every chain of its support dominates $\kappa$.
+So comparing the classes one distribution of fronts at a time, or one chain at a time, is domination: Theorem 14.3
+on tight tables, false on the two cities of Example 14.5. (F) asks less, and holds on that instance at every level
+from 3 to 27 (computed in fractions, `scale example`: a forward fractional plan whose value is a lower bound for all
+plans). In terms of flows, (D) replaces a real flow $C$ by a flow $C'$ on $A$ with
+$W_{C'} \ge W_C$ at every front (Corollary 14.4(a)), while (F) asks only $\min_T W_{C'}(T) \ge \min_T W_C(T)$: the
+replacement may lose waiting at the fronts where $C$ has some to spare, and it has to treat several chains of $C$
+together, as the integer swaps of §10 had to.
+
+**Remark 15.7 (the work bound holds for fractional plans; one plane).** Under (AΔ), $\rho_{\rm all}(M) \ge \Phi_0 /
+\lfloor (M + \Phi_0)/2 \rfloor$. Indeed the proof of Proposition 3.7 of the note is linear in the flows: with its
+potential $\psi$ ($0$ in $C_I$, $\min(d_x, \Phi_0)$ in $x$, $\Phi_0$ in $C_G$, which changes along every flight by at
+most the duration), let $r(a) \ge 0$ be the rise of $\psi$ along the flight arc $a$. A chain rises by at least
+$\Phi_0$ in all. A route of a plane rises by $R$ and falls by $B$ with $R - B = \Phi_0$ and $R + B \le M$, so $R \le
+\lfloor (M + \Phi_0)/2 \rfloor$. For a fractional plan $(Y, C)$ with one unit of passengers, decomposed into chains
+and routes, $\Phi_0 \le \sum_a r(a)\,C(a) \le \sum_a r(a)\,Y(a) \le \lfloor (M + \Phi_0)/2 \rfloor$ times the value of
+$Y$. Hence a fractional plan with $t$ passengers and one plane needs $\lfloor (M + \Phi_0)/2 \rfloor \ge t\,\Phi_0$,
+that is $M \ge (2t - 1)\Phi_0$, the makespan of the plan of Remark 2.5, which has no central flight. So with one
+plane, and with $t = p$ (level $\Phi_0$), the least makespan is the least level of the relaxation, for all plans and
+for every class of rides: one plane cannot relay with itself, and cutting it into fractions that relay with each other
+does not help. The script checks the bound at every linear program of the runs of §15.5.
+
+**Example 15.8 (the relaxation is not integral; computed).** Four cities at the points $(1, 3)$, $(1, 4)$, $(1, 6)$,
+$(0, 7)$ of the plane, with the $L^1$ durations of `near` (§2) and $L = 10$: $d = (4, 5, 7, 7)$, $\bar d = (8, 7, 5,
+3)$, $d_c$ the $L^1$ distance; (AΔ) holds, $1 \prec 2 \prec 3$, $1 \prec 4$, $2 \prec 4$, and cities 3 and 4 are tied
+($d_3 = d_4$). At $M = 22$ all plans need exactly $2/3$ planes per passenger: a fractional plan with 3 passengers and
+2 planes whose entries are halves of integers, exact, which doubled is a plan with 6 passengers and 4 planes
+(simulated), and weights that give the bound $2/3$; at $M = 21$ they need $5/7$. But with 3 passengers and 2 planes no
+plan has makespan 22 or 23: the least makespan is 24 (CP-SAT, and HiGHS on the same integer program), for all plans,
+for class nb and with forward passengers alike. With 6 passengers and 4 planes it is 22; with 9 and 6 it is 24 again.
+So the least makespan is not a function of $p / t$, and a level with $\rho_{\rm all}(M) \le p / t$ need not have a
+plan: the integer statement of Conjecture 15.5 cannot be read off the equality of the fractional values. With one
+plane this cannot happen (Remark 15.7); two planes suffice. The integer runs (`scale int`) of §15.5 met 10 such cases
+among 135,106, on 8 instances, one of them pairwise crossed; at each of them class nb has the same least makespan as
+all plans. The runs `scale nb` met 31 more levels with $\rho_{\rm all}(M) \le p / t$ and no plan, inside the gaps of
+fwd.
+
+### 15.5 Kill tests
+
+These runs were made before any attempt at a proof, to kill Conjecture 15.5, its fractional half, or Conjecture 2.1 on
+pairwise crossed instances. None did. They are computations on samples, not proofs. Commands are those of
+`general_checks.py`, from `doc/theory/checks`, with their seeds; the families are those of §12 (`line`, `l1`,
+`metric`, `tree`, `chord`, with `_total` for pairwise crossed instances), `any` (hub durations drawn independently
+from 1 to $K$, a random table under (AΔ): two cities may have the same durations, and no pair need be crossed), and
+each with the suffix `_dir`: a *directed* central table under (AΔ) (some flights $x \to y$ made longer, up to
+$\min(d_x + d_y, \bar d_x + \bar d_y)$, then shortest routes through the cities). The linear programs are solved by
+GLOP, the integer programs by CP-SAT with one worker (both of OR-Tools), on at most six processes; every plan is
+decomposed and simulated, for a directed table by a simulator written for it and compared with `flowplan.simulate` on
+symmetric ones. In every family but `any` each instance has a backward flight, so nb is a proper restriction. In the
+`any` runs some instances have none, and there the test says nothing: 658 of the 5,000 of `any 5000 1506` (1,444 of
+which have two cities), 167 of 1,000 and 269 of 2,000 in the two other runs with $K \ge 8$, 7 of the 3,000 of `any
+3000 1527`, 52 of the 2,000 of `any_dir 2000 1528`, and 126 of the 800 of the integer run `any 800 1531`. Cities with
+the same two durations, between which both flights are backward, occur only in the `any` runs: 382 of the 5,000
+instances of the first, and 1,874 of the 3,000 of `any 3000 1527` ($K = 3$).
+
+**Fractional** (`scale lp`). On each instance, at every level from $\Phi_0$ up to the first level where all plans need
+at most $r$ planes per passenger ($r = 1/2$, or $1/3$ in the rows without `rmin`): $\rho_{\rm fwd}$, $\rho_{\rm nb}$
+and $\rho_{\rm all}$. The class of all rides is solved on a model of its own, the two others on one model by changing
+bounds. Two values within $10^{-7}$ are taken as equal; over all the runs the largest difference so discarded was $1.6
+\cdot 10^{-15}$, and the smallest difference counted as a gap $9.4 \cdot 10^{-6}$ (of fwd). A level where nb needs
+more than all would be scaled (Corollary 15.2) and confirmed by CP-SAT; there was none. On one instance in 20 each
+level is also proved in fractions: a fractional plan of class nb whose value is an exact lower bound for all plans
+(64,847 levels in the runs below). The work bound of Remark 15.7 held at every level, and no class needed fewer planes
+per passenger than all plans.
+
+| Run (`python3 general_checks.py scale lp ...`) | Instances | Pairwise crossed: instances / levels | fwd (= nb) above all there | The others: instances / levels | fwd above all: levels (instances) | nb above all | Levels proved in fractions |
+|---|---|---|---|---|---|---|---|
+| `line 3000 1501 5 3 6 8 rmin=1/2 out=gaps_line.json` | 3,000 | 3,000 / 73,758 | 0 | 0 / 0 | 0 (0) | 0 | 3,742 |
+| `l1 6000 1502 5 3 6 7 rmin=1/2 out=gaps_l1.json` | 6,000 | 248 / 6,026 | 0 | 5,752 / 107,994 | 322 (147) | 0 | 5,690 |
+| `metric 6000 1503 5 3 6 8 rmin=1/2 out=gaps_metric.json` | 6,000 | 277 / 6,393 | 0 | 5,723 / 87,521 | 65 (48) | 0 | 4,686 |
+| `tree 5000 1504 5 3 6 6 rmin=1/2 out=gaps_tree.json` | 5,000 | 181 / 5,767 | 0 | 4,819 / 111,717 | 0 (0) | 0 | 6,310 |
+| `chord 5000 1505 5 3 6 4 rmin=1/2 out=gaps_chord.json` | 5,000 | 1,634 / 43,998 | 0 | 3,366 / 70,530 | 176 (104) | 0 | 5,646 |
+| `any 5000 1506 5 2 5 8 rmin=1/2 out=gaps_any.json` | 5,000 | 667 / 11,675 | 0 | 4,333 / 60,883 | 32 (19) | 0 | 3,574 |
+| `metric_dir 2000 1507 5 3 5 8 rmin=1/2 out=gaps_metric_dir.json` | 2,000 | 126 / 2,880 | 0 | 1,874 / 29,770 | 6 (5) | 0 | 1,636 |
+| `l1_dir 2000 1508 5 3 5 7 rmin=1/2 out=gaps_l1_dir.json` | 2,000 | 129 / 3,123 | 0 | 1,871 / 35,529 | 32 (20) | 0 | 1,906 |
+| `chord_dir 2000 1509 5 3 5 4 rmin=1/2 out=gaps_chord_dir.json` | 2,000 | 764 / 18,518 | 0 | 1,236 / 22,564 | 24 (16) | 0 | 2,036 |
+| `line_dir 1000 1510 5 3 5 8 rmin=1/2 out=gaps_line_dir.json` | 1,000 | 1,000 / 20,104 | 0 | 0 / 0 | 0 (0) | 0 | 962 |
+| `l1_total 2000 1511 5 3 5 7 rmin=1/2 out=gaps_l1_total.json` | 2,000 | 2,000 / 49,930 | 0 | 0 / 0 | 0 (0) | 0 | 2,478 |
+| `metric_total 2000 1512 5 3 5 8 rmin=1/2 out=gaps_metric_total.json` | 2,000 | 2,000 / 45,118 | 0 | 0 / 0 | 0 (0) | 0 | 2,260 |
+| `chord_total 1500 1513 5 3 5 4 rmin=1/2 out=gaps_chord_total.json` | 1,500 | 1,500 / 37,306 | 0 | 0 / 0 | 0 (0) | 0 | 1,923 |
+| `tree_total 1500 1514 5 3 5 6 rmin=1/2 out=gaps_tree_total.json` | 1,500 | 1,500 / 46,954 | 0 | 0 / 0 | 0 (0) | 0 | 2,489 |
+| `l1 1000 1515 5 3 5 16 rmin=1/2 out=gaps_l1_big.json` | 1,000 | 154 / 5,592 | 0 | 846 / 23,098 | 116 (50) | 0 | 1,446 |
+| `metric 1000 1516 5 3 5 20 rmin=1/2 out=gaps_metric_big.json` | 1,000 | 79 / 3,577 | 0 | 921 / 31,147 | 13 (7) | 0 | 1,696 |
+| `chord 500 1517 5 3 4 10 rmin=1/2 out=gaps_chord_big.json` | 500 | 266 / 12,222 | 0 | 234 / 8,424 | 16 (7) | 0 | 1,057 |
+| `any 1000 1518 5 2 5 16 rmin=1/2 out=gaps_any_big.json` | 1,000 | 188 / 6,138 | 0 | 812 / 21,080 | 6 (3) | 0 | 1,382 |
+| `chord 120 1 5 3 4 6 five out=gaps_five_chord.json` | 120 | 55 / 3,527 | 0 | 65 / 2,825 | 11 (3) | 0 | 210 |
+| `metric 120 2 5 3 4 6 five out=gaps_five_metric.json` | 120 | 10 / 314 | 0 | 110 / 2,834 | 3 (2) | 0 | 186 |
+| `l1 120 3 5 3 4 6 five out=gaps_five_l1.json` | 120 | 10 / 418 | 0 | 110 / 4,078 | 10 (3) | 0 | 266 |
+| `tree 120 4 5 3 4 6 five out=gaps_five_tree.json` | 120 | 8 / 536 | 0 | 112 / 4,980 | 0 (0) | 0 | 298 |
+| `l1 1000 1521 5 3 5 6 out=gaps_l1_deep.json` | 1,000 | 62 / 2,754 | 0 | 938 / 32,906 | 72 (24) | 0 | 1,838 |
+| `metric 1000 1522 5 3 5 8 out=gaps_metric_deep.json` | 1,000 | 60 / 2,708 | 0 | 940 / 29,420 | 35 (13) | 0 | 1,558 |
+| `chord 800 1523 5 3 5 4 out=gaps_chord_deep.json` | 800 | 306 / 14,522 | 0 | 494 / 17,634 | 17 (9) | 0 | 1,696 |
+| `tree 600 1524 5 3 5 5 out=gaps_tree_deep.json` | 600 | 33 / 1,717 | 0 | 567 / 21,879 | 0 (0) | 0 | 1,210 |
+| `any 2000 1525 5 2 5 8 out=gaps_any_deep.json` | 2,000 | 260 / 8,688 | 0 | 1,740 / 47,436 | 30 (13) | 0 | 2,756 |
+| `metric_dir 500 1526 5 3 5 8 out=gaps_metric_dir_deep.json` | 500 | 32 / 1,340 | 0 | 468 / 14,260 | 1 (1) | 0 | 721 |
+| `any 3000 1527 5 3 6 3` | 3,000 | 4 / 68 | 0 | 2,996 / 35,972 | 3 (3) | 0 | 1,774 |
+| `any_dir 2000 1528 5 3 5 6 rmin=1/2` | 2,000 | 48 / 674 | 0 | 1,952 / 21,348 | 2 (2) | 0 | 1,126 |
+| `metric 200 1530 5 7 8 8 rmin=1/2` | 200 | 0 / 0 | 0 | 200 / 2,422 | 1 (1) | 0 | 136 |
+| `chord 100 1529 5 7 8 3 rmin=1/2` | 100 | 16 / 588 | 0 | 84 / 2,148 | 8 (6) | 0 | 153 |
+
+In all, 59,180 instances (distinct within each run) and 1,287,332 levels; 9,500 of the instances
+have a directed table, 9,380 are taken down to $1/3$, and 300 have seven or eight cities (the last two rows):
+
+* **nb needs more planes per passenger than all plans at no level**; on one instance in 20 this is proved in
+  fractions at every level, 64,847 levels in all, with no failure;
+* on the 16,617 pairwise crossed instances (436,933 levels), where nb = fwd, **fwd needs more at no level**;
+* on the 42,563 others (850,399 levels), fwd needs more at 1,001 levels of 506 instances (none in the
+  `tree` runs), 90 of these levels below $1/2$ plane per passenger.
+
+On each of these 506 instances the script makes the largest gap exact: a fractional plan with all rides in
+fractions, which multiplied by its denominator is a plan (simulated), and above its number of planes per passenger an
+exact lower bound for forward passengers. So each is a counterexample to Conjecture 2.1 at the scaled $(t, p)$
+(Corollary 15.2); on 135 of them (the first ten of each run with $t \le 60$) CP-SAT also finds no plan with forward
+passengers there. The first 28 runs were first made before the review, with the three classes solved on one model;
+repeated with the script as it is now, they give the same counts in every column, and the same instances and levels
+where fwd needs more. The same linear programs solved by HiGHS on the first 1,000 instances of the second row give
+the same counts (`scale lp l1 1000 1502 5 3 6 7 rmin=1/2` with and without `highs`: fwd needs more at 60 levels of 27
+instances, nb at none, with both solvers).
+
+*Five classes* (the four runs with `five`, 480 instances, levels down to $1/3$): besides fwd and nb, the central rides
+$x \to y$ with $\bar d_y < \bar d_x$ only (goal), with $d_y > d_x$ only (away), and with $d_y < d_x$ or $\bar d_y <
+\bar d_x$ (nondom: never to a city that is no better on either side). On the instances with a pair that is not
+crossed: of 397 such instances and 14,717 levels, fwd needs more at 24 levels (8 instances), goal at 11 (4), away at
+13 (4), nondom at 11 (4), nb at none. On the pairwise crossed ones no class needs more. So each half of "not backward"
+fails alone, and so does nondom; the union of the two halves is the only one of the five that the runs do not kill.
+
+**Integrality and the integer statement** (`scale int`). On each instance and for each $(t, p)$ with $p \le 6$ and $p
+< t \le 3p$ (or $t \le 2p$ with `ratio=2`): the least level $M_f$ at which the relaxation has $p/t$ planes per
+passenger, for all plans and for nb; then the least makespans by CP-SAT from $M_f$ up, for all plans and for class nb;
+and whether forward passengers reach the least makespan. A pair $(kt, kp)$ is not solved when $(t, p)$ has a plan at
+the same level ($k$ copies of it). The least margin $\rho(M_f - 1) - p/t$ over the runs was $9.4 \cdot 10^{-4}$, so no
+level is decided by the tolerance.
+
+| Run (`python3 general_checks.py scale int ...`) | Instances (pairwise crossed) | (instance, $t$, $p$) | Least makespan above $M_f$: all plans / class nb | Class nb misses the least makespan | Forward passengers miss it (on pairwise crossed instances) |
+|---|---|---|---|---|---|
+| `any 800 1531 5 2 4 6` | 800 (108) | 33,600 | 0 / 0 | 0 | 1 (0) |
+| `chord 300 1532 5 3 4 3` | 300 (110) | 12,600 | 0 / 0 | 0 | 0 (0) |
+| `l1 300 1533 5 3 4 5` | 300 (25) | 12,598 | 0 / 0 | 0 | 1 (0) |
+| `metric 200 1534 5 3 4 6` | 200 (12) | 8,400 | 0 / 0 | 0 | 0 (0) |
+| `line 150 1536 5 3 4 6` | 150 (150) | 6,300 | 0 / 0 | 0 | 0 (0) |
+| `any 200 1544 5 3 5 3` | 200 (0) | 8,400 | 0 / 0 | 0 | 0 (0) |
+| `l1 600 1538 5 4 6 7 ratio=2` | 600 (5) | 12,600 | 0 / 0 | 0 | 0 (0) |
+| `metric 600 1539 5 4 6 8 ratio=2` | 600 (4) | 12,600 | 1 / 1 | 0 | 0 (0) |
+| `chord 400 1540 5 4 6 4 ratio=2` | 400 (119) | 8,400 | 3 / 3 | 0 | 2 (0) |
+| `any 400 1541 5 4 6 8 ratio=2` | 400 (2) | 8,400 | 0 / 0 | 0 | 1 (0) |
+| `l1_dir 300 1542 5 4 5 7 ratio=2` | 300 (3) | 6,300 | 0 / 0 | 0 | 0 (0) |
+| `file=gaps_l1.json 100 0 5 0 0 0 ratio=2` | 100 (0) | 2,100 | 6 / 6 | 0 | 7 (0) |
+| `file=gaps_metric.json 48 0 5 0 0 0 ratio=2` | 48 (0) | 1,008 | 0 / 0 | 0 | 5 (0) |
+| `any 150 1543 5 2 3 5 pmax=3 tmpl` | 150 (26) | 1,800 | 0 / 0 | 0 | 0 (0) |
+
+(The two `file=` runs take the first instances of the files of the `l1` and `metric` runs above, where fwd fails in
+the relaxation. In the third run 2 of the 12,600 cases were left out, a solve not finished in 120 seconds.) In all,
+4,548 instances, 564 of them pairwise crossed, and 135,106 (instance, $t$, $p$):
+
+* **class nb reaches the least makespan of all plans at every one**, and its least fractional level is that of all
+  plans;
+* the least makespan is above the least level of the relaxation at 10 of them, on 8 instances, by the same amount
+  for all plans and for class nb: at $(3, 2)$ (two instances, Example 15.8 among them), $(4, 3)$ (three instances,
+  one of them pairwise crossed: $d = (4, 6, 7, 9, 11, 14)$, $\bar d = (13, 11, 10, 9, 7, 4)$, a line with chords,
+  levels 30 and 31), $(5, 4)$, $(9, 6)$ (twice) and $(11, 6)$ (twice). Everywhere else the relaxation is integral;
+* forward passengers miss the least makespan at 17 of them: at $(7, 4)$, $(9, 4)$, $(8, 5)$, $(9, 5)$, at $(7, 5)$ (11
+  times) and at $(11, 6)$ (twice); **never on a pairwise crossed instance, and never with $p \le 3$**. Twelve of the
+  17 are on the instances of the two files; on the instances drawn from the families there are 5 in 131,998 cases.
+
+**Integer, larger $(t, p)$, where forward passengers fail** (`scale nb file=gaps_....json 40 5`, once for each file
+written with `out=` by the first 28 runs above). On every instance of these runs where fwd needs more planes per
+passenger at some level, at each such level $M$ and for the two least $t$ and the largest $t \le 40$ with a $p$ such
+that $\rho_{\rm all}(M) \le p/t < \rho_{\rm fwd}(M)$ (at most six pairs per instance): a plan with all rides, one of
+class nb, one with forward passengers (CP-SAT).
+
+On the 494 instances this makes 2,030 (instance, level, $t$, $p$); 41 of the instances have no pair with $t \le 40$
+inside a gap and contribute none. At 31 of them no plan exists at all (the relaxation is not integral there, Example
+15.8). At the 1,999 others a plan exists, **one of class nb exists at each**, and none has forward passengers (CP-SAT
+at each, besides the bound of Corollary 15.2). The largest pair with a plan is $(40, 34)$; the least is $(7, 4)$, on
+the last row of the table of §15.2 and on two other instances.
+
+**Costs and template order.** `scale fronts` (two runs: `scale fronts file=gaps_l1.json 60 1551 5` and `scale fronts
+file=gaps_metric.json 40 1552 5`) takes the six rows of the table of §15.2 with $t \le 12$ and the first instances of
+the `l1` and `metric` files that have a pair $(t, p)$ with $t \le 12$ inside a gap of fwd (47 and 26 instances), each
+with its least such pair and two random cost vectors (costs 0 to 9): 170 instances with costs, 818 front points of all
+plans (flowplan's CP-SAT model). At each front point the least cost of class FW and of class NB (no backward ride,
+template order; the layered model of the relay paper): FW has no plan at 170 of them (102 and 68 in the two runs) and
+reaches $F$ at the 648 others; **NB reaches $F$ at all 818**. Template order at the least makespan, costs 0 (the last
+run of the table above, with `tmpl`): class NB, in template order, reaches the least makespan of all plans at each of
+the 1,800 cases ($p \le 3$, $t \le 3p$; 150 instances, 79 with two cities and 71 with three, 31 of them without a
+backward flight).
+
+**What the tests do not cover.** More than eight cities, and seven or eight beyond 300 instances; zero durations;
+levels below $1/3$ plane per passenger (below $1/2$ in the larger runs); integer programs beyond $p = 6$ except inside
+the gaps of fwd; costs and template order beyond the two runs above. The fractional test is exhaustive only on
+instances with three cities: hub durations up to 4, and up to 6 without ties (§15.6: 7,363 and 44,461 enumerated
+instances, 148,515 and 1,097,773 levels down to $1/3$, class nb above all plans at none).
+
+### 15.6 Numerical checks
+
+`general_checks.py scale ...` (commands from `doc/theory/checks`; `ortools` for the linear and integer programs):
+
+| Run | Cases | Result |
+|---|---|---|
+| `python3 general_checks.py scale example` (without `ortools`: the first two items of each instance) | Proposition 15.3, the other rows of the table of §15.2, Example 14.5's instance, Example 15.8 | (AΔ); the plans written in §15.2 (and two more) simulated; the fronts of Proposition 15.3(b), of Example 11.1 and of two more instances against every forward chain (206, 511, 285 and 44 chains): each waits across at most one. With `ortools`: $\rho_{\rm all}$, $\rho_{\rm fwd}$ and $\rho_{\rm nb}$ exactly (a fractional plan and weights on the flight arcs, in fractions); the fractional plan times its denominator simulated; exact lower bounds above $\rho_{\rm all}$ for the classes goal and nondom on the instance of Proposition 15.3 ($3/4 > 5/7$) and for away on that of Example 11.1 ($3/4 > 17/23$); at each $(t, p)$ a plan, none with forward passengers, one of class nb; the least makespans; no plan without the ride named in the table; on Example 14.5's instance, in fractions, as many planes per passenger for forward passengers as for all plans at the levels 3 to 27; Example 15.8 as stated |
+| `python3 general_checks.py scale example highs` (needs `highspy`, its own process) | Example 15.8 | no plan with 3 passengers and 2 planes at 22 and 23, one at 24 (HiGHS, simulated) |
+| `python3 general_checks.py scale small 3 6 5 noties` | every instance with three cities, hub durations up to 6, no ties, a crossed pair and a pair that is not (44,461 instances; 1,097,773 levels down to $1/3$) | class nb needs more planes per passenger than all plans on none; 25 instances with a pair $(t, p)$, $t \le 24$, inside a gap of fwd; the least $t$ inside such a gap with a plan (CP-SAT, every pair of every gap) is 7, on three instances, the first that of Proposition 15.3 |
+| `python3 general_checks.py scale small 3 4 5` | the same with hub durations up to 4, ties allowed (7,363 instances, 6,317 with ties; 148,515 levels down to $1/3$) | class nb needs more planes per passenger than all plans on none; without ties no pair $(t, p)$ with $t \le 24$ inside a gap of fwd; with ties the least $t$ inside a gap with a plan (CP-SAT, every pair of every gap) is 9, on 18 instances, the first that of the third row of the table of §15.2 |
+| `scale lp`, `scale int`, `scale nb`, `scale fronts` | §15.5 | see the tables of §15.5 |
+
+Not checked by the script: Proposition 15.1 and Corollary 15.2 beyond the instances where they are applied (every
+scaled plan is simulated and every bound recomputed in fractions); Proposition 15.6 (it is linear-programming
+duality; the linear program solved is the primal one, and its duals are the weights of the exact bounds).
+
+### 15.7 Review of §15
+
+**Independent adversarial review.** A reviewer who had not taken part in the work was given the paper, the script and
+the outputs of the runs, asked to check every proof of §15 step by step and to probe the claims with code of its own.
+It found no error in Proposition 15.1, Corollary 15.2, Proposition 15.3, Definition 15.4, Proposition 15.6, Remark
+15.7 or Example 15.8 (as it then was), and none of its attempts killed Conjecture 15.5. With its own simulator it
+checked the two plans of Proposition 15.3 from the text (routes, durations, loads of the nine and of the twelve
+flights named, hand-overs), the differences of the four fronts, and every "iff" of the case analysis on each of the
+206 forward chains (511 for Example 11.1's fronts). With its own linear programs (HiGHS, a model of its own, a plan
+and a bound in fractions) it recomputed $\rho_{\rm all}$, $\rho_{\rm nb}$ and $\rho_{\rm fwd}$ on every row of the
+table of §15.2, on Example 15.8, and at the 987 levels of the 494 instances where fwd needs more ($\rho_{\rm nb} =
+\rho_{\rm all} < \rho_{\rm fwd}$ exactly at each); solved the game of Proposition 15.6 from both sides on two
+instances (every chain against every front: $2/5$ for forward and all chains on Example 14.5's instance at $M = 8$,
+where none of the 77 forward chains dominates the chain of the example; $1/4$ and $2/7$ on the instance of Proposition
+15.3, 7,974 fronts); repeated two of the `five` runs with the classes solved in the other order (same counts); and
+compared every number of the tables with the logs. Its own attempts on Conjecture 15.5, none of which succeeded: 1,248
+instances with many cities of equal durations (18,560 levels), 922 directed tables (18,634 levels), every three-city
+instance with hub durations up to 3 down to $1/3$ (4,444 instances, 69,780 levels), 485 mutations of the instances
+where fwd fails (11,873 levels; fwd fails on 291 of them), 154 lines with chords and 7 or 8 cities (3,242 levels),
+integer programs at small $(t, p)$ on 1,657 instances (4,971 cases; forward passengers miss the least makespan at $(7,
+5)$ and $(9, 7)$ only), and 3,633 front points with costs, without template order, on 1,737 instances (a weak test:
+forward passengers do not fail there either). Its findings, all taken into account:
+
+1. *Error.* "FW has no plan at 170 front points, the least makespans": the two runs have 102 and 68 such points for
+   106 and 64 instances with costs, so they are not one per instance. Reworded.
+2. *Error.* "The instances above need $p \ge 5$" contradicted the row $(7, 4)$ of the same table, which lies inside the
+   ranges of §2: the earlier runs missed the counterexamples by sampling, not by range. Rewritten, with the frequency
+   that the integer runs give.
+3. *Overclaim.* "An argument on real flows cannot be the whole proof" repeated, the other way round, the inference
+   that §15 corrects in §11: Example 15.8 shows that the equality of the fractional values does not by itself give
+   the integer statement, not that a proof on real flows cannot (Corollary 14.4(a) is one, and keeps integrality).
+   Reworded in §15.3, §15.4 and in the list at the head of §15.
+4. *Gap.* "A plan of the class" asked every ride to be in $A$, while "forward passengers" (the relay paper's
+   Definition 0.3) restricts only the legs between two central cities; so $F_{\rm FW}(M) = \infty$ did not follow as
+   written. A plan of the class is now one with no passenger on a central flight outside $A$, and the chains of Lemma
+   3.2(a) of the note carry the argument (§15.1, Proposition 15.3).
+5. *Claims that the script did not establish as worded.* "Each of the 494 instances is a counterexample at the scaled
+   $(t, p)$" rested on floating-point values except on 123 of them; the script now makes each one exact (a fractional
+   plan and a bound in fractions). "Each half of not backward fails alone, and so does nondom" rested on floating-point
+   counts; the script now has exact bounds on the instances of Proposition 15.3 (goal and nondom need $3/4 > 5/7$) and
+   of Example 11.1 (away needs $3/4 > 17/23$). The summary called "weaker than domination" proved; the strictness is
+   a computation on Example 14.5's instance, now in fractions, and the summary says so.
+6. *Numbers that could not be traced.* The smallest gap of fwd and the count of gap levels below $1/2$ are now
+   printed by `scale lp`; "at one level below" and "with the triple pair" of Example 15.8 are now asserted; the result
+   of the search with hub durations up to 4 was stated before its run was in the table; the table of §15.2 said that
+   every listed plan was the scaled fractional plan, which is so for five rows of seven; "the least is $(7, 4)$, on
+   the last row" (it is also on two other instances); "three instances" against "three (instance, level) pairs".
+7. *Script.* `scale small` tried only the least pair of each gap, and skipped a gap whose least pair has no plan; it
+   now tries every pair of every gap by increasing $t$. Both searches were repeated (the one without ties, up to 6,
+   after the second round), with the same least $t$ on the same instances.
+8. *Script.* The fractional kill test had no protection against a solve that would keep the previous basis: the
+   classes were solved on one model by relaxing bounds, nothing checked that a smaller class is not below a larger
+   one, and no exact certificate was taken. Now the class of all rides is solved on a model of its own, so that such a
+   failure could only create a gap, never hide one; the order of the values is checked; and on one instance in 20
+   every level is proved in fractions (a fractional plan of class nb whose value is an exact lower bound for all
+   plans). Every `scale lp` run was repeated with these changes, with the same counts (§15.5).
+9. *Script.* In `scale int` a solve for forward passengers or for template order that did not finish dropped the whole
+   row, with the result for class nb already computed. The row is now kept, and the rows where a solve for all plans
+   or for nb does not finish are printed. Of the runs of the table of §15.5, the first three and the five that
+   follow the sixth were made before this change; one of them has rows left out (2 of 12,600, in the third), for
+   which it is not known which solve did not finish.
+10. *Partly vacuous cases.* In the run `any 5000 1506`, 658 instances have no backward flight (nb is the class of all
+    rides) and 1,444 have two cities; cities with the same two durations occur only in the `any` family (382 of these
+    5,000). §15.5 now says so, and has a run where most instances have such cities.
+11. *Script.* Two results of `scale example` were printed and not asserted (the ride that every plan has; the least
+    makespan of the triple pair of Example 15.8); they are asserted.
+12. *Wording.* "Up to the order of the cities and time reversal": an instance and its time reversal are both
+    enumerated when they have the same cities (44,461 enumerated instances without ties are 42,783 distinct ones; with
+    ties, cities with the same two durations add duplicates: 7,363 enumerated are 6,432 distinct). Reworded.
+
+*After the first round.* Example 15.8 was replaced by a smaller instance that the integer runs met: three passengers
+and two planes on four cities, in place of five passengers and four planes on five cities ($d = (3, 5, 8, 9, 10)$,
+$\bar d = (6, 6, 5, 4, 5)$, levels 17 and 19), which is the one the reviewer had verified in the first round and
+which remains among the 10 cases of §15.5.
+
+*Second round.* The same reviewer checked the revision. With its own linear program in fractions and its own integer
+program (HiGHS without presolve) it verified the new Example 15.8: $5/7$ planes per passenger at 20 and 21, $2/3$ at 22
+and 23, $3/5$ at 24, for all plans, nb and fwd alike; with $(3, 2)$ no plan at 20 to 23 and one at 24; with $(6, 4)$
+one at 22; with $(9, 6)$ none before 24. It verified the same way four more of the cases where the least makespan is
+above the least fractional level, among them the pairwise crossed one ($7/9$, $3/4$, $11/15$ at 29, 30, 31; with $(4,
+3)$ no plan at 29 or 30 and one at 31; its table is tight on neither side). It compared every number of the integer
+tables and of the search with hub durations up to 4 with the logs, replicated the run `any 3000 1527` with its own
+linear program (same counts), checked every statement of the case analysis of Example 11.1(b) on each of its 511
+forward chains, and read the changes of the script: a solve that kept a previous basis can now create a gap but not
+hide one, and "in fractions" is justified (an exact plan of class nb whose value is an exact lower bound for all
+plans). It found every finding of the first round addressed, with leftovers, now fixed: "both searches were repeated"
+(one was); sentences that anticipated the repetition of the fractional runs, then still running, and a paragraph of
+§15.5 that described the output of the script before its change (§15.5 is now written from the repeated runs, and the
+two more runs it cited are in its table); "the runs of §15.5 met 10 such cases", where the runs `scale nb` met 31
+more; "template order at $p \le 3$" without the size of the instances; the number of instances without a backward
+flight, given for one `any` run only; the protection of finding 8, missing for the HiGHS backend; a label and a
+strict comparison in the output of `scale lp`; "at $M = 21$ they need $5/7$", asserted as a lower bound only; and the
+mirror images counted separately among the 18 instances of the search with ties.
+
+*After the second round.* In the repeated runs one level of one instance (a line with five cities, at $M = 102$) was
+at first not proved in fractions: the solver's fractional plan there has the denominator 34,404, above the bound
+20,000 of the rounding. The rounding now tries a larger bound, the level is proved ($21/61$ planes per passenger for
+nb and for all plans), and that run was repeated. The search without ties with hub durations up to 6 was repeated with
+the script as it is now (§15.6): the same three instances, and class nb tested at each of its 1,097,773 levels.

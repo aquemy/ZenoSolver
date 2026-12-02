@@ -85,8 +85,10 @@ R $\subseteq$ R2 $\subseteq$ A2, and S $\subseteq$ P $\subseteq$ X, P $\subseteq
 > **Refuted (1 December 2026).** Conjecture 6.1 is false, already at costs 0: on the line instance $L = 12$,
 > cities at 1, 4, 8, 11, $p = 2$, $t = 3$, some plan has makespan 24, every plan of makespan at most 25 has a
 > segment landing at four cities, and class R first has a plan at 26. See Proposition 1.1 of
-> `doc/theory/general-crossed.md`, which also states the corrected Conjecture 2.1 (class FW). The study of
-> §5 did not meet such an instance: its generator almost never draws line instances.
+> `doc/theory/general-crossed.md`. The Conjecture 2.1 stated there (class FW) is itself false as stated on
+> instances with a pair of cities that is not crossed (§15 there); the statement now open is its Conjecture
+> 15.5 (class NB: no passenger on a backward flight), which is Conjecture 2.1 on pairwise crossed instances.
+> The study of §5 did not meet such an instance: its generator almost never draws line instances.
 
 **Conjecture 6.1 (relays: split crossings and shuttles).** Assume (AΔ) and $1 \le p \le t$. Then $F(M) =
 F_{\rm R}(M)$ for every $M$. With durations at least 1, equivalently (Proposition 4.3), the front is the
@@ -508,8 +510,10 @@ nothing to impose it (the class "all words with forward passengers" reaches ever
 > **Refuted (1 December 2026).** Conjecture 6.1 is false, already at costs 0: on the line instance $L = 12$,
 > cities at 1, 4, 8, 11, $p = 2$, $t = 3$, some plan has makespan 24, every plan of makespan at most 25 has a
 > segment landing at four cities, and class R first has a plan at 26. See Proposition 1.1 of
-> `doc/theory/general-crossed.md`, which also states the corrected Conjecture 2.1 (class FW). The study of
-> §5 did not meet such an instance: its generator almost never draws line instances.
+> `doc/theory/general-crossed.md`. The Conjecture 2.1 stated there (class FW) is itself false as stated on
+> instances with a pair of cities that is not crossed (§15 there); the statement now open is its Conjecture
+> 15.5 (class NB: no passenger on a backward flight), which is Conjecture 2.1 on pairwise crossed instances.
+> The study of §5 did not meet such an instance: its generator almost never draws line instances.
 
 **Conjecture 6.1** (restated). Assume (AΔ) and $1 \le p \le t$. Then $F(M) = F_{\rm R}(M)$ for every $M$:
 every feasible plan of cost $C$ and makespan $M$ is weakly dominated by the template of a relay
