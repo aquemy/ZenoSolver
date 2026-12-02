@@ -1,0 +1,232 @@
+{
+  "cycle": [
+    {
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": true,
+      "admissible": true
+    },
+    {
+      "values": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": true,
+      "admissible": true
+    },
+    {
+      "values": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "outputs": [
+        0,
+        1
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "outputs": [
+        0,
+        1
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "outputs": [
+        1,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "outputs": [
+        1,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "outputs": [
+        0,
+        0
+      ],
+      "consistent": true,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "outputs": [
+        0,
+        1
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "outputs": [
+        1,
+        0
+      ],
+      "consistent": false,
+      "admissible": true
+    },
+    {
+      "values": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "outputs": [
+        1,
+        1
+      ],
+      "consistent": true,
+      "admissible": true
+    }
+  ],
+  "connector": {
+    "populations_tested": 351,
+    "populations_repaired": 351
+  }
+}
