@@ -4,9 +4,9 @@
 algorithm for symmetric MultiZenoTravel (MZT) yield a new classical algorithm
 that recovers a nontrivial factor of an integer N?
 
-**Target.** A quasi-polynomial bound in the input bit length L, or a new useful
-pseudo-polynomial bound with every construction, search and recovery cost
-included. Polynomial dependence on N alone is not a breakthrough: elementary
+**Target.** A new useful pseudo-polynomial integer-factorization algorithm,
+with every construction, search and recovery cost included. A quasi-polynomial
+bound in the input bit length L would be a stronger result, not a requirement. Polynomial dependence on N alone is not a breakthrough: elementary
 trial division is already pseudo-polynomial in this sense.
 
 The dedicated branch is `research/factoring`. This note is its entry point.
@@ -15,9 +15,20 @@ not Lean formalizations, and literature novelty is not established.
 
 ## Current result
 
-We can now compose changing arithmetic states correctly in actual symmetric
-MZT. We cannot yet do it with a sufficiently small state representation to
-improve factoring.
+We now have a complete deterministic arithmetic factoring candidate:
+[exact moment-based search](factoring-moment-search.md). It represents many
+possible factor pairs by a modular lattice inside a rational triangle,
+computes six exact moments without point enumeration, and recovers factors
+when those moments certify a common line. Otherwise it refines either the
+interval or the residue. Both choices have one shared depth bound, giving
+O(N^(1/3) log² N) arithmetic operations for a factor search.
+
+This is a candidate new algorithmic combination, not an established novelty
+claim or a new asymptotic record. Its arithmetic primitives have prior art.
+It does not invoke the C++ MZT DP. The connection to the planning work is the
+use of exact moment structure and independently checked closure to replace
+explicit state lists. The previous MZT composition result remains useful
+background, described below.
 
 The [transition-path theorem](factoring-transition-path.md) translates an
 explicit layered state machine into a makespan/cost query. Every accepted
@@ -34,7 +45,8 @@ from shuffled canonical groups.
 | Actual temporal witnesses are feasible | Generated canonical paths become valid physical plans | [Seven plan-builder/validator checks](factoring-physical-witnesses.md), 550 legs, 14 rejected mutations |
 | Unrestricted external connectors are unsafe | Extra gate connections can erase isolated copy constraints | [Parity-interface proof and exhaustive examples](factoring-parity-interfaces.md) |
 | Ordinary prefix tables grow exponentially | Low product bits leave every odd prefix possible; many prefixes require different next-block answers | [Fixed-target arithmetic derivation](factoring-prefix-interfaces.md) |
-| A new efficient factoring algorithm | Still open | No claimed running-time improvement |
+| Complete moment-based factor search | Exact arithmetic candidate with a policy-independent pseudo-polynomial bound | [Proof, implementation and controls](factoring-moment-search.md) |
+| Established novelty or improved factoring complexity | Still open | Known arithmetic primitives and faster asymptotic methods remain the comparison |
 
 The [earlier consistency note](factoring-consistency.md) retains the isolated
 copy construction, restricted one-plane lower bound and first counterexamples.
@@ -84,51 +96,35 @@ odd targets. The bound follows before most output checks occur: all nontrivial
 odd choices of the second factor remain distinct, and reading the next bit of
 the first factor doubles them. Thus this implementation is exponential in m.
 
-## The next research milestone
+## The current constructive direction
 
-The target is an **exact compact representation of multiplication continuations**.
-For M=2^k and an odd low prefix a, the matching prefix is
-b=N a^(-1) mod M. The next blocks A,B must satisfy
+The [moment-search milestone](factoring-moment-search.md) follows the previous
+plan for compact multiplication continuations: define the represented set,
+implement exact operations, recover factors, and bound the entire search.
+It does not merge all concrete continuation functions. It computes a fixed
+number of exact aggregates over one region and refines only when they cannot
+resolve factor recovery.
 
-    B = s_a A + h_a (mod M),
-    s_a = -N a^(-2) (mod M),
-    h_a = (floor(N/M)-floor(ab/M)) a^(-1) (mod M).
+The next research questions are now specific:
 
-There are exponentially many distinct concrete continuation relations. That
-prevents one particular deterministic state-merging strategy; it does not
-prevent representing a whole family symbolically.
-
-1. **Specify the representation.** Start with this family of modular affine
-   relations, factor intervals and already fixed high/low product bits. Record
-   the exact meaning of one represented set and how its size is measured.
-2. **Prove closure or expose failure.** Work out intersection, next-block update,
-   elimination of temporary variables and witness recovery. Compare every
-   operation with complete small-instance enumeration. A short formula alone
-   is insufficient if emptiness or recovery remains expensive.
-3. **Account for all growth.** Bound representation size, numeric magnitudes,
-   update work and branching across the complete computation. Test adversarial
-   targets as well as easy examples. A bound for one block is not a bound for
-   the whole algorithm.
-4. **Connect a successful representation to MZT.** Either show that it produces
-   only quasi-polynomially many explicit states, or prove a stronger construction
-   that works directly on the compressed relations. The current compiler
-   requires explicit states and supplies no symbolic operations automatically.
-5. **State a factoring theorem only after recovery and cost are proved.** Cover
-   arbitrary factor sizes, handle even inputs, and recover factors rather than
-   merely decide compositeness. Compare the resulting bound with primary
-   literature before making a novelty claim.
-
-A useful next positive result would be a closure theorem for such relations
-with quasi-polynomial total size and recovery cost. A useful negative result
-would identify a precise representation/operation pair that necessarily
-expands. Neither outcome should be presented as a lower bound for all factoring
-algorithms.
+1. Establish whether this exact rank-based factor-search combination and its
+   policy-independent refinement theorem are new relative to the closest
+   Lenstra, Hiary and integer-hull methods.
+2. Reduce the cost per moment query and compare complete runtimes, including
+   lookahead, memory and factor recovery, on fixed input families.
+3. Find arithmetic structure that bounds the number of rank-two regions more
+   sharply than the area argument. A better local test alone does not prove
+   a better global exponent.
+4. Determine whether the symbolic operations have a useful direct MZT
+   realization. The existing explicit-state compiler does not provide one.
 
 ## Reproduction
 
 From the repository root:
 
 ```sh
+python3 doc/theory/checks/factoring_adaptive.py 4623071
+python3 doc/theory/checks/factoring_search_check.py
 python3 doc/theory/checks/factoring_transition_path.py
 python3 doc/theory/checks/factoring_parity_interfaces.py > doc/theory/checks/factoring_parity_interfaces_results.json
 python3 doc/theory/checks/factoring_prefix_interfaces.py > doc/theory/checks/factoring_prefix_interfaces_results.json
