@@ -48,9 +48,10 @@ global circulation argument in place of the path-by-path re-pairing of the align
    $\bar d = (2, 1)$, $d_c(1, 2) = 2$), with $t = 7$, $p = 3$ and $M = 14$, a chain $C_I \to 2 \to 1 \to C_G$ of a
    flow that meets the cut condition has no forward swap (Proposition 14.6, computed; the plan by hand). When the
    central table is tight on one side ($d_c(x, y) = |d_x - d_y|$ for all cities, or $|\bar d_x - \bar d_y|$), every
-   chain is dominated by a forward chain, the chain through its records (Theorem 14.3, proved); so Question 3.4
-   holds there, also for real flows (Corollary 14.4), which gives the forward passengers of Corollary 2.3 on lines
-   again, without the line paper's Theorem 12.4. Without tightness domination fails (Example 14.5, by hand).
+   chain is dominated by a forward chain, the chain through its records (on the side of $C_G$, its time reversal)
+   (Theorem 14.3, proved); so Question 3.4 holds there, also for real flows (Corollary 14.4), which gives the forward
+   passengers of Corollary 2.3 on lines again, without the line paper's Theorem 12.4. Without tightness domination
+   can fail (Example 14.5, by hand).
 
 Phase 2 (the costs) was not attempted: phase 1 did not close. §5 says what the data say with costs.
 
@@ -109,11 +110,11 @@ durations.
 | Proposition 10.7: a passenger flow from which no sequence of single swaps that keep the cut condition reaches a forward flow (four flows are reachable), at the least makespan; a swap of two chains at once does | an instance that satisfies (AΔ) (§10), $t = 7$, $p = 3$, $M = 42$ | computed (minimum cuts and enumeration; CP-SAT for the least makespan); the plans by hand |
 | Example 11.1: fractional plans need rides that are not forward ($51/23$ planes against at least $9/4$) | an instance that satisfies (AΔ) (§11), $t = 3$, $M = 22$ | the bound $9/4$ by hand; the plan with $51/23$ computed (HiGHS), checked in rational arithmetic |
 | Conjecture 12.1: on pairwise crossed instances every chain with a ride that is not forward has a forward swap | (AΔ), every two cities crossed, durations $\ge 1$, $1 \le p \le t$, $M \ge \Phi_0$ | **false**: Proposition 14.6 |
-| Theorem 14.3: the record chain of every chain is forward and dominates it (waits across every front the chain waits across) | (AΔ), every two cities crossed, durations $\ge 1$, $d_c(x, y) = \lvert d_x - d_y\rvert$ for all cities (or $\lvert \bar d_x - \bar d_y\rvert$, by time reversal) | proved |
-| Corollary 14.4: Question 3.4 and Conjecture 12.1 hold, for integral and real flows; some plan of the least makespan has forward passengers | the hypotheses of Theorem 14.3, $M \ge \Phi_0$, $1 \le p \le t$ | proved |
+| Theorem 14.3: the record chain of every chain (on the side of $C_G$, its time reversal) is forward and dominates it (waits across every front the chain waits across) | (AΔ), every two cities crossed, durations $\ge 1$, $d_c(x, y) = \lvert d_x - d_y\rvert$ for all cities (or $\lvert \bar d_x - \bar d_y\rvert$, by time reversal) | proved |
+| Corollary 14.4: Question 3.4 holds (also for real flows) and Conjecture 12.1 holds; some plan of the least makespan has forward passengers | the hypotheses of Theorem 14.3, $M \ge \Phi_0$, $1 \le p \le t$ | proved |
 | Example 14.5: a chain that no forward chain dominates | two cities, $d = (1, 2)$, $\bar d = (2, 1)$, $d_c(1, 2) = 2$, $M = 8$ | proved (by hand) |
-| Proposition 14.6: a chain of a flow that meets the cut condition, with no forward swap | the instance of Example 14.5, $t = 7$, $p = 3$, $M = 14$ | computed (minimum cuts, front enumeration, CP-SAT); the plan by hand |
-| Lemma 14.7: an excursion $x \to y \to x$ of a chain can be removed, keeping the cut condition and the existence of a forward swap | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved |
+| Proposition 14.6: a chain of a flow that meets the cut condition, with no forward swap | the instance of Example 14.5, $t = 7$, $p = 3$, $M = 14$ | computed (minimum cuts, front enumeration, CP-SAT; a certificate of ten critical fronts); the plan by hand |
+| Lemma 14.7: an excursion $x \to y \to x$ of a chain can be removed, keeping the cut condition and the forward chains that can replace it | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved |
 
 ## 1. Conjecture 6.1 fails
 
@@ -1114,22 +1115,26 @@ Question 3.4 on a family of pairwise crossed instances that contains the line in
    on the side of $C_I$* if $d_c(x, y) = |d_x - d_y|$ for every two cities, and *on the side of $C_G$* if $d_c(x, y)
    = |\bar d_x - \bar d_y|$. On such an instance every chain $\kappa$ is *dominated* by a forward chain, one that
    waits across every front that $\kappa$ waits across: the chain through the *records* of $\kappa$, the cities it
-   never goes below afterwards. So a passenger flow that meets the cut condition can be replaced, all its chains at
+   never returns to nor goes below afterwards (on the side of $C_G$, the time reversal of this construction). So a
+   passenger flow that meets the cut condition can be replaced, all its chains at
    once, by a flow on forward flights that meets it too, for real flows as well (Corollary 14.4). Line instances are
    tight on both sides: this proves the forward passengers of Corollary 2.3 a second time, without the line paper's
    Theorem 12.4.
-2. **Domination fails otherwise** (Example 14.5, by hand). With two cities, $d = (1, 2)$, $\bar d = (2, 1)$,
+2. **Without tightness, domination can fail** (Example 14.5, by hand). With two cities, $d = (1, 2)$, $\bar d = (2, 1)$,
    $d_c(1, 2) = 2$ and $M = 8$, the chain $C_I \to 2 \to 1 \to C_G$ leaving at 0, 3 and 6 is dominated by no forward
    chain: six of the fronts across which it waits block every forward chain.
 3. **Conjecture 12.1 is false** (Proposition 14.6, computed; the plan by hand). On the instance of Example 14.5,
    with $t = 7$, $p = 3$ and $M = 14$, a passenger flow that meets the cut condition has a chain $C_I \to 2 \to 1 \to
-   C_G$ (leaving at 3, 6 and 9) with no forward swap that keeps it. Up to the hypotheses of a relaxation (§14.3) it
-   is the only failure on two-city instances with hub durations up to 4 at $M \le 14$, for any $t$ and $p$.
-4. **What remains.** On the flow of Proposition 14.6 another chain has a forward swap, after which this chain has
-   one: form (a) of Lemma 10.3 holds there. Question 3.4 on pairwise crossed instances stays open outside the tight
-   tables, and Conjectures 2.1 and 2.4 at costs 0 stay open on all of them (template order, full forward flights). A
-   proof by swaps has to choose the chain, as on the instances of §10; Theorem 14.3 is what the choice of the
-   replacement alone gives.
+   C_G$ (leaving at 3, 6 and 9) with no forward swap that keeps it. By a relaxation solved over every two-city
+   instance with hub durations up to 4 and every $M \le 14$ (§14.3), up to the solver and for $t \le 1001$, this chain
+   is the only chain $C_I \to 2 \to 1 \to C_G$ that can fail there, and every failure there reduces to it (Lemma
+   14.7).
+4. **What remains.** The flow of Proposition 14.6 has forward swaps: 22 of the 23 chains of it (in any
+   decomposition) that ride a flight that is not forward have one, and after any forward swap of another chain this
+   chain has one. Question 3.4 on pairwise crossed instances stays open outside the tight tables, and Conjectures 2.1
+   and 2.4 at costs 0 stay open on this class, tight or not (template order, full forward flights; Remark 2.5 covers
+   $p = 1$ and $t = p$). A proof by swaps has to choose the chain, as on the instances of §10; Theorem 14.3 is what the
+   choice of the replacement alone gives.
 
 Throughout §14 the instance satisfies (AΔ), every two cities are crossed, every flight between two different
 locations lasts at least 1, $M \ge \Phi_0$, and fronts are those of Definition 3.0 with $T(C_I) \ge 0$ and
@@ -1151,7 +1156,8 @@ $\rho(\kappa)$ leaves $x_{j-1}$ at $\beta_{r_{j-1}}$, flies directly to $x_j$, a
 \beta_{r_{j-1}} + \mathrm{dur}(x_{j-1}, x_j)$, and waits there until $\beta_{r_j}$ ($j = 1, \dots, m$; it waits at
 $C_I$ until $\beta_0$).
 
-$\rho(\kappa)$ is a forward chain: its flights go up, none arrives in $C_I$ or leaves $C_G$, and $\sigma_j \le
+$\rho(\kappa)$ is a forward chain: its flights go up, none arrives in $C_I$ or leaves $C_G$, none joins $C_I$ to $C_G$
+(the last city $\ell_k$ is a record, and $k \ge 1$ as no flight joins the hubs), and $\sigma_j \le
 \alpha_{r_j}$, since $\kappa$ goes from $x_{j-1}$ (leaving at $\beta_{r_{j-1}}$) to $x_j$ (arriving at
 $\alpha_{r_j}$) along a route that lasts at least $\mathrm{dur}(x_{j-1}, x_j)$, by (AΔ). For a stretch $i$, the first
 record $r_J \ge i$ is at the lowest city of $\ell_i, \ell_{i+1}, \dots$: if $j^*$ is the last index $j \ge i$ with
@@ -1191,10 +1197,11 @@ $$T(x_J) \ge T(\ell_i) - d_c(x_J, \ell_i) \ge \beta_{r_{J-1}} + (d_{\ell_i} - d_
 \beta_{r_{J-1}} + \mathrm{dur}(x_{J-1}, x_J) = \sigma_J.$$
 The side of $C_G$ follows by Remark 14.2. $\square$
 
-The proof uses tightness only through $\mathrm{dur}(x_{J-1}, \ell_i) \ge \mathrm{dur}(x_{J-1}, x_J) + d_c(x_J,
-\ell_i)$ for $x_{J-1} \prec x_J \prec \ell_i$ (with (AΔ), equality): flying from $x_{J-1}$ to a higher city and back
-down to $x_J$ is no faster than flying to $x_J$ directly. Example 14.5 shows that without it no forward chain need
-dominate.
+The proof uses tightness through $\mathrm{dur}(x_{J-1}, \ell_i) \ge \mathrm{dur}(x_{J-1}, x_J) + d_c(x_J, \ell_i)$
+for $x_{J-1} \prec x_J \prec \ell_i$ (with (AΔ), equality): $x_J$ lies on a shortest route from $x_{J-1}$ to
+$\ell_i$. As $x_{J-1} = C_I$ and any pair $x_J \prec \ell_i$ occur (in the chains $C_I \to \ell_i \to x_J \to C_G$),
+the proof uses this inequality in exactly the strength of the tightness on the side of $C_I$; Example 14.5 shows that
+without tightness no forward chain at all need dominate.
 
 **Corollary 14.4 (Question 3.4 on tight tables).** Under the hypotheses of Theorem 14.3 (either side), with $M \ge
 \Phi_0$ and $1 \le p \le t$:
@@ -1221,10 +1228,11 @@ increases.
 
 *What it gives a solver.* On these instances the least makespan (costs 0) is computed by the flow model with the
 passenger arcs restricted to forward flights (Corollary 3.2): every chain then goes up in the order of the cities and
-visits each at most once, and the LP relaxation of that model is as strong as that of the full one. A finite search
-for the fastest point is the least $M$ at which this restricted model has a plan (each level is a finite flow
-problem). Template order is not proved, so the least makespan is not shown to be a template value of class FW, even
-here (on lines this is the open part of §2).
+visits each at most once, and the least number of planes of a fractional plan (the linear program of §11) is the same
+with and without the restriction. A finite search for the fastest point is the least $M$ at which this restricted
+model has a plan (at each level an integer program with two coupled flows, $C \le Y$, on a finite network). Template
+order is not proved, so the least makespan is not shown to be a template value of class FW, even here (on lines this
+is the open part of §2).
 
 ### 14.3 Where domination fails, and the counterexample
 
@@ -1254,9 +1262,11 @@ the earliest. Let it leave $C_I$ at $\sigma$.
 It is the first failure of domination found. Over every pairwise crossed instance with two cities and hub durations
 up to 7 (levels up to $\Phi_0 + 6$) and with three cities and hub durations up to 5 (levels up to $\Phi_0 + 5$), and
 every chain of at most five legs that rides a flight that is not forward (`fully dominate`): on the tight tables the
-record chain dominates each of the 25,465 and 24,770 chains (Theorem 14.3); on the others 205 of 4,396 chains with two
-cities and 690 of 158,314 with three are dominated by no forward chain, the first of them at $M = 8$ (this example)
-and $M = 9$. In Lemma 10.3 the critical fronts, which depend on the other chains, are therefore needed; Conjecture
+record chain, or on the side of $C_G$ its time reversal, dominates each of the 25,465 and 24,770 chains (Theorem 14.3;
+the plain record chain fails on some chains of the tables tight on the side of $C_G$ only); on the others 205 of
+4,396 chains with two cities and 690 of 158,314 with three are dominated by no forward chain, the first of them at $M
+= 8$ (this example) and $M = 9$. So domination can fail, on a minority of the chains tested. In Lemma 10.3 the
+critical fronts, which depend on the other chains, are therefore needed; Conjecture
 12.1 asked whether they always let a forward chain through.
 
 **Proposition 14.6 (Conjecture 12.1 is false; computed).** On the instance of Example 14.5 let $t = 7$, $p = 3$ and
@@ -1289,67 +1299,85 @@ has no forward swap: Conjecture 12.1 is false.
 
 *Status.* The plan is given in full and can be checked by hand (hand-overs: $\pi_1$ at 1 from 1 to 5 and from 9 to
 12, $\kappa$ at 2 from 5 to 6 and at 1 from 8 to 9, $\pi_2$ at 2 from 2 to 5, $\pi_3$ at 1 from 2 to 8, $\pi_4$ at
-1 from 3 to 8, $\pi_5$ at 1 from 5 to 12, $\pi_6$ at 2 from 6 to 12). (b) is a computation by the three methods of Proposition 10.5
-(`general_checks.py fully example`): the minimum cuts and the search of Lemma 10.3; every front enumerated (474), the
-86 critical for $\kappa$, and each of the 442 forward chains leaving one of them by a flight; and CP-SAT with the six
-other chains fixed and the seventh a unit of flow on forward flights, infeasible. No fewer than ten critical fronts
-block every forward chain (CP-SAT), so no hand proof in the style of Proposition 10.4(b) is given. The least makespan
-of this instance with $t = 7$, $p = 3$ is 11, for all plans and for plans with forward passengers (CP-SAT); at 14,
-$\pi_1$ has a forward swap, after which $\kappa$ has one, and the resulting flow on forward flights is flown by three
-planes (simulated).
+1 from 3 to 8, $\pi_5$ at 1 from 5 to 12, $\pi_6$ at 2 from 6 to 12). (b) is a computation by the three methods of
+Proposition 10.5 (`general_checks.py fully example`): the minimum cuts and the search of Lemma 10.3; every front
+enumerated (474), the 86 critical for $\kappa$, and each of the 442 forward chains leaving one of them by a flight;
+and CP-SAT with the six other chains fixed and the seventh a unit of flow on forward flights, infeasible. A
+certificate that can be checked without a solver: the ten fronts, at $(T(C_I), T(1), T(2), T(C_G))$,
+$$(1, 0, -1, -1),\ (2, 1, 0, -1),\ (4, 3, 5, 4),\ (6, 5, 5, 4),\ (7, 7, 5, 5),\ (9, 8, 7, 6),\ (9, 8, 8, 7),\
+(9, 8, 10, 9),\ (11, 12, 12, 11),\ (11, 12, 13, 12)$$
+are critical for $\kappa$ (exactly $t - p - 1 = 3$ of the $\pi_j$ wait across each, and $\kappa$ does), and every
+forward chain leaves one of them by a flight (checked by the script over the 442 forward chains; a case analysis by
+route as in Example 14.5 is possible but long); no fewer than ten critical fronts do (CP-SAT). Moreover no chain at
+all, forward or not, other than $\kappa$ itself can take its place (`all_replacements`, minimum cuts).
+
+The least makespan of this instance with $t = 7$ and $p = 3$ is 11, for all plans and for plans with forward
+passengers: 11 is the work bound $\lceil (2t - p)\Phi_0 / p \rceil$ of Remark 2.5 ($\Phi_0 = 3$), and the forward
+chains $C_I \to 2$ $[4, 6]$, $2 \to C_G$ $[6, 7]$; $C_I \to 1$ $[6, 7]$, $1 \to C_G$ $[7, 9]$; $C_I \to 2$ $[2, 4]$,
+$2 \to C_G$ $[10, 11]$; $C_I \to 2$ $[0, 2]$, $2 \to C_G$ $[2, 3]$; $C_I \to 2$ $[0, 2]$, $2 \to C_G$ $[4, 5]$; $C_I
+\to 1$ $[0, 1]$, $1 \to C_G$ $[9, 11]$; $C_I \to 1$ $[8, 9]$, $1 \to C_G$ $[9, 11]$ meet the cut condition with three
+planes at $M = 11$ (a minimum cut; Lemma 3.1); CP-SAT agrees. At 14, 22 of the 23 chains of $C$ (in any
+decomposition) that ride a flight that is not forward have a forward swap, $\kappa$ alone has none, each of the 8
+forward swaps of $\pi_1$ leaves $\kappa$ with one, and two swaps reach a flow on forward flights flown by three planes
+(simulated).
 
 *How it was found, and how small it is.* Every counterexample on two cities reduces to a chain of the shape of
 $\kappa$:
 
 **Lemma 14.7 (excursions).** Let $C$ meet the cut condition with $p$, and let a chain $\kappa$ of $C$ fly $x \to y$
 and then $y \to x$ ($x \ne y$ cities) as two consecutive legs. The chain $\tilde\kappa$ that stays at $x$ instead
-keeps the cut condition ($C - \kappa + \tilde\kappa$ meets it), and $\kappa$ has a forward swap iff $\tilde\kappa$
-has.
+keeps the cut condition ($C - \kappa + \tilde\kappa$ meets it), and the chains $\kappa'$ for which $C - \kappa +
+\kappa'$ meets the cut condition are the same whether they replace $\kappa$ in $C$ or $\tilde\kappa$ in $C - \kappa +
+\tilde\kappa$.
 
 *Proof.* The flight arcs of $\tilde\kappa$ are flight arcs of $\kappa$, and none of these leaves the region of a
 front critical for $\kappa$ (Lemma 10.3, as $C$ meets the cut condition); so $\tilde\kappa$ waits across every such
 front, and $C - \kappa + \tilde\kappa$ meets the cut condition (Lemma 10.3). The fronts critical for $\tilde\kappa$ in
-$C - \kappa + \tilde\kappa$ are those critical for $\kappa$ in $C$ (both are defined by $C - \kappa$), and a forward
-swap is a forward chain that waits across all of them (Lemma 10.3). $\square$
+$C - \kappa + \tilde\kappa$ are those critical for $\kappa$ in $C$ (both are defined by $C - \kappa$), and a chain can
+replace either iff it waits across all of them (Lemma 10.3). $\square$
 
 On two cities $1 \prec 2$ a chain that rides $2 \to 1$ loses, by Lemma 14.7, every leg $2 \to 1$ preceded by $1 \to 2$
-or followed by $1 \to 2$; what is left either is forward (then $\kappa$ had a forward swap) or is $C_I \to 2 \to 1 \to
-C_G$. For such a chain, a flow $C = \Pi + \kappa$ in which it has no forward swap gives a function $w_a(\tau) \ge 0$,
-the number of units of $\Pi$ waiting at $a$ over $[\tau, \tau + 1]$, with: $w_a(\tau) = 0$ unless a chain can wait
-there ($\tau \le M - \Phi_0 - 1$ at $C_I$, $d_a \le \tau \le M - \bar d_a - 1$ at a city $a$, $\tau \ge \Phi_0$ at
-$C_G$, by (AΔ)); $W = \sum_a w_a(T(a)) \ge q = t - p - 1$ at every front, and $\ge q + 1$ at the fronts that
-$\kappa$ leaves by a flight; and every forward chain leaves by a flight some front with $W = q$. The relaxation that
-keeps only these conditions on $w$ (any nonnegative values) is a mixed integer program (`fully relax`, HiGHS, values of
-$w$ at most 1000; an actual flow has $w \le t - 1$ and $W \le 4(t - 1)$, so it is a necessary condition for $t \le
-250$). Over every pairwise crossed instance with two cities and hub durations up to 4, every $M \le 14$ and every chain
-$C_I \to 2 \to 1 \to C_G$ (12,618 chains at 1,168 pairs of an instance and a level), it is feasible only for the
-chain $\kappa$ of Proposition 14.6 at $M = 14$. So, up to the solver, no two-city instance with hub durations up to 4
-has a counterexample to Conjecture 12.1 at a level below 14, and at 14 only this one, for any $t \le 250$ and any $p$.
-For this chain at $M = 14$, CP-SAT (`fully search`, a model whose blocking sets have at most twelve fronts, each flow
-found checked by minimum cuts and front enumeration) finds flows without forward swap of $\kappa$ for $(t, p) = (5,
-3), (6, 3), (6, 4), (7, 3), (7, 4), (7, 5), (8, 4), (8, 5), (8, 6)$, and none for the other pairs with $t \le 8$: five
-passengers are the fewest it needs with this chain (within that model). The relaxation without the windows ($w$
-allowed everywhere) is feasible already at $M = 10$ on two-city instances with hub durations up to 3, for other chains
-(a scratch run, not in the script): that the waiting counts come from a flow matters. Proposition 14.6 was found this
-way: the relaxation flagged its chain, and `counter_search` with that chain fixed found the flow. It is
-three levels above the least makespan of its $t$ and $p$; the `every` runs of §12 drew flows at the least makespan and
-one level above, with three to five cities.
+or followed by $1 \to 2$; what is left either is forward (then it is a forward chain that can replace $\kappa$) or is
+$C_I \to 2 \to 1 \to C_G$. For such a chain, a flow $C = \Pi + \kappa$ in which it has no forward swap gives a
+function $w_a(\tau) \ge 0$, the number of units of $\Pi$ waiting at $a$ over $[\tau, \tau + 1]$, with: $w_a(\tau) = 0$
+unless a chain can wait there ($\tau \le M - \Phi_0 - 1$ at $C_I$, $d_a \le \tau \le M - \bar d_a - 1$ at a city $a$,
+$\tau \ge \Phi_0$ at $C_G$, by (AΔ)); $W = \sum_a w_a(T(a)) \ge q = t - p - 1$ at every front, and $\ge q + 1$ at the
+fronts that $\kappa$ leaves by a flight; and every forward chain leaves by a flight some front with $W = q$. The
+relaxation that keeps only these conditions on $w$ (any nonnegative values) is a mixed integer program (`fully relax`,
+HiGHS, values of $w$ at most 1000; an actual flow has $W \le t - 1$, as each unit waits across a front at most once,
+so it is a necessary condition for $t \le 1001$; the chains that some forward chain dominates, all but 1,091 of those
+below, are decided without the integer program). Over every pairwise crossed instance with two cities and hub
+durations up to 4, every $M \le 14$ and every chain $C_I \to 2 \to 1 \to C_G$ (12,618 chains at 1,168 pairs of an
+instance and a level), it is feasible only for the chain $\kappa$ of Proposition 14.6 at $M = 14$. So, up to the
+solver, no two-city instance with hub durations up to 4 has a counterexample to Conjecture 12.1 at a level below 14,
+and at 14 every counterexample is on this instance and reduces by Lemma 14.7 to this chain, for any $t \le 1001$ and
+any $p$. For this chain at $M = 14$, CP-SAT (`fully search`, a model whose blocking sets have at most twelve fronts,
+each flow found checked by minimum cuts and front enumeration) finds flows without forward swap of $\kappa$ for $(t,
+p) = (5, 3), (6, 3), (6, 4), (7, 3), (7, 4), (7, 5), (8, 4), (8, 5), (8, 6)$, and none for the other pairs with $t \le
+8$: five passengers are the fewest it needs with this chain (within that model). The relaxation without the windows
+($w$ allowed everywhere) is feasible already at $M = 10$, and not below, on two-city instances with hub durations up
+to 3, for four other chains (`fully relax 3 10 nowin`): that the waiting counts come from a flow matters. Proposition
+14.6 was found this way: the relaxation flagged its chain, and `counter_search` with that chain fixed found the flow.
+It is three levels above the least makespan of its $t$ and $p$; the `every` runs of §12 drew flows at the least
+makespan and one level above, with three to five cities.
 
 ### 14.4 What remains
 
 * **Question 3.4 on pairwise crossed instances** is open outside the tight tables of Theorem 14.3. With Conjecture
-  12.1 false, the route of Lemma 10.3 needs the choice of the chain (form (a)) or neutral swaps first (form (b)), as on
-  the instances of §10; on the flow of Proposition 14.6 form (a) holds. No pairwise crossed flow without any forward
-  swap is known: the `swap` and `every` runs of §12 met none, and a CP-SAT search (scratch, `counter_search` with the flow
-  of the other chains on forward flights) for a flow in which $\kappa$ of Proposition 14.6 is the only unit on a
-  flight that is not forward and has no forward swap found none for $t \le 5$ at $M = 14$ (not finished above).
-* **What domination needs.** Theorem 14.3 uses one inequality, $\mathrm{dur}(a, c) \ge \mathrm{dur}(a, b) + d_c(b,
-  c)$ for $a \prec b \prec c$ (or its mirror). Example 14.5 and Proposition 14.6 have $d_c(1, 2) = 2 > |d_1 - d_2| =
-  |\bar d_1 - \bar d_2| = 1$: the cities lie on a line of length 3 from $C_I$ to $C_G$ but the central flight is
-  slower than the line. Whether Question 3.4 holds on all pairwise crossed instances is the question that remains; on
-  the evidence (§12, and here) it may, by a choice of the chain that Conjecture 12.1 tried to avoid.
-* **Conjectures 2.1 and 2.4 at costs 0** on pairwise crossed instances are not proved (Corollary 14.4(c) gives the
-  forward passengers on tight tables, not template order nor full forward flights).
+  12.1 false, the route of Lemma 10.3 needs the choice of the chain (form (a)) or neutral swaps first (form (b)), as
+  on the instances of §10; the flow of Proposition 14.6 has forward swaps of other chains. No pairwise crossed flow
+  without any forward swap is known: the `swap` and `every` runs of §12 met none, and a CP-SAT search (`fully search 2
+  5 12 pifwd`, the other chains on forward flights) for a flow in which $\kappa$ of Proposition 14.6 is the only unit
+  on a flight that is not forward and has no forward swap finds none for $t \le 5$ at $M = 14$ (larger $t$ not
+  finished). * **What the record chain needs.** Theorem 14.3 uses $\mathrm{dur}(a, c) \ge \mathrm{dur}(a, b) + d_c(b,
+  c)$ for $a \prec b \prec c$, which under (AΔ) is the tightness on the side of $C_I$ (or its mirror); whether some
+  other forward chain dominates is a question about each chain, and Example 14.5 shows that the answer can be no.
+  Example 14.5 and Proposition 14.6 have $d_c(1, 2) = 2 > |d_1 - d_2| = |\bar d_1 - \bar d_2| = 1$: the cities lie on
+  a line of length 3 from $C_I$ to $C_G$ but the central flight is slower than the line. Whether Question 3.4 holds on
+  all pairwise crossed instances is the question that remains; on the evidence (§12, and here) it may, by a choice of
+  the chain that Conjecture 12.1 tried to avoid. * **Conjectures 2.1 and 2.4 at costs 0** on pairwise crossed
+  instances are not proved (Corollary 14.4(c) gives the forward passengers on tight tables, not template order nor
+  full forward flights).
 
 ### 14.5 Numerical checks
 
@@ -1357,8 +1385,61 @@ one level above, with three to five cities.
 
 | Run | Cases | Result |
 |---|---|---|
-| `python3 general_checks.py fully example` (CP-SAT parts need `ortools`) | Example 14.5, Proposition 14.6 | as stated: the six fronts against the 77 forward chains; the plan simulated, minimum cuts, the 474 fronts and the 86 critical ones against the 442 forward chains; CP-SAT with the other chains fixed, the least blocking set (ten fronts), least makespans 11 and 11, a swap of $\pi_1$ then of $\kappa$ reaching a forward flow flown by three planes |
+| `python3 general_checks.py fully example` (CP-SAT parts need `ortools`) | Example 14.5, Proposition 14.6 | as stated: the six fronts against the 77 forward chains; the plan simulated, minimum cuts, the 474 fronts and the 86 critical ones against the 442 forward chains, the ten listed fronts already blocking them; no other chain can replace $\kappa$; the work bound 11 reached by the listed forward flow (minimum cut); 22 of the 23 chains of the flow that ride a flight that is not forward with a forward swap, each of the 8 forward swaps of $\pi_1$ leaving one for $\kappa$; CP-SAT with the other chains fixed, the least blocking set (ten fronts), least makespans 11 and 11, two swaps reaching a forward flow flown by three planes |
 | `python3 general_checks.py fully dominate 2 7 6 5` | every pairwise crossed two-city instance with hub durations up to 7, levels $\Phi_0$ to $\Phi_0 + 6$, every chain of at most five legs with a ride that is not forward | tight tables: 2,933 (instance, level) pairs, 25,465 chains, each dominated by its record chain (or the reversal); the others: 9,604 pairs, 4,396 chains, 205 dominated by no forward chain, the first at $M = 8$ (Example 14.5) |
-| `python3 general_checks.py fully dominate 3 5 5 5` | the same with three cities, hub durations up to 5, levels up to $\Phi_0 + 5$ | tight tables: 468 pairs, 24,770 chains, each dominated by its record chain; the others: 24,144 pairs, 158,314 chains, 690 dominated by no forward chain, the first at $M = 9$ |
-| `python3 general_checks.py fully relax 4 14` (needs `highspy`, its own process) | every two-city pairwise crossed instance with hub durations up to 4, levels $\Phi_0$ to 14, every chain $C_I \to 2 \to 1 \to C_G$: 1,168 pairs, 12,618 chains | the windowed relaxation admits a block for one chain only: that of Proposition 14.6, at $M = 14$ |
+| `python3 general_checks.py fully dominate 3 5 5 5` | the same with three cities, hub durations up to 5, levels up to $\Phi_0 + 5$ | tight tables: 468 pairs, 24,770 chains, each dominated by its record chain (or the reversal); the others: 24,144 pairs, 158,314 chains, 690 dominated by no forward chain, the first at $M = 9$ |
+| `python3 general_checks.py fully dominate 4 5 2 4` | four cities, hub durations up to 5, levels up to $\Phi_0 + 2$, chains of at most four legs | tight tables: 57 pairs, 134 chains, each dominated by its record chain (or the reversal); the others: 99,963 pairs, 22,229 chains, each dominated by some forward chain |
+| `python3 general_checks.py fully relax 4 14` (needs `highspy`, its own process) | every two-city pairwise crossed instance with hub durations up to 4, levels $\Phi_0$ to 14, every chain $C_I \to 2 \to 1 \to C_G$: 1,168 pairs, 12,618 chains | 1,091 chains dominated by no forward chain go to the integer program; the windowed relaxation admits a block for one chain only: that of Proposition 14.6, at $M = 14$ |
+| `python3 general_checks.py fully relax 3 10 nowin` (needs `highspy`) | the same with hub durations up to 3 and $M \le 10$, without the windows | blocks for four chains, all at $M = 10$ |
 | `python3 general_checks.py fully search 2 8 12` (needs `ortools`) | the chain of Proposition 14.6 at $M = 14$, $2 \le t \le 8$, $1 \le p < t$, CP-SAT with twelve fronts | flows without forward swap for $(t, p) = (5, 3), (6, 3), (6, 4), (7, 3), (7, 4), (7, 5), (8, 4), (8, 5), (8, 6)$, each checked by minimum cuts and front enumeration; none for the other pairs |
+| `python3 general_checks.py fully search 2 5 12 pifwd` (needs `ortools`) | the same with $t \le 5$ and the other chains on forward flights | none |
+
+### 14.6 Review of §14
+
+**Independent adversarial review.** A reviewer who had not taken part in the work was given the paper and the script
+(the solver outputs given to it), asked to check every proof of §14 step by step and to probe the claims with scripts of
+its own in pure Python. It found the proofs of Theorem 14.3 (both sides, including the case $J - 1 = 0$), Remark 14.2,
+Corollary 14.4 (with real flows), Example 14.5 (every difference of the six fronts, the three routes by hand, 77
+forward chains: 35, 21 and 21 by route), Lemma 14.7 and the necessity of the windowed relaxation correct; checked the
+plan of Proposition 14.6 by hand (routes, rides, hand-overs, one passenger per leg); with its own code recounted the 474
+fronts, the least value 4 of $W_C$ (the cut condition), the 86 critical fronts and the 442 forward chains, each blocked,
+and the least blocking set (ten fronts, by its own branch and bound); recounted the `dominate` and `relax` totals; and
+tested Theorem 14.3 on every chain of any length with two cities (hub durations up to 5, levels up to $\Phi_0 + 8$;
+72,876 chains) and three cities (hub durations up to 4; 10,290 chains), and on 8,456 random chains of tight instances
+with three to six cities (a front-existence check by Bellman-Ford, validated against enumeration), without failure.
+Its findings, all taken into account:
+
+1. *Overclaim.* "The record chain dominates" was said of every tight table; on a table tight on the side of $C_G$ only
+   the plain record chain can fail (two cities, $d = (1, 2)$, $\bar d = (3, 1)$, $d_c(1, 2) = 2$, $M = 8$: 330 of the
+   1,558 such chains with two cities and 54 of 5,193 with three); its time reversal does not. Theorem 14.3 said so;
+   the introduction, item 1 of §14, the summary row, §14.3, the table and the script's output now say "or its time
+   reversal".
+2. *Error in a gloss.* The inequality used by the proof was described as "a detour through a higher city is no
+   faster", which is the triangle inequality; it is that $x_J$ lies on a shortest route from $x_{J-1}$ to $\ell_i$,
+   and, as $x_{J-1} = C_I$ and every pair occur, it is the tightness itself. Corrected in §14.2 and §14.4 (now "what
+   the record chain needs").
+3. *Overclaim.* "Domination fails otherwise" became "can fail", with the proportions of the runs.
+4. *Overclaim.* Item 3 of §14 said "the only failure, for any $t$ and $p$"; the relaxation decides the chains $C_I \to 2
+   \to 1 \to C_G$ for $t$ up to its bound, and many flows fail with this chain. Reworded; the bound is $t \le 1001$,
+   since an actual flow has $W \le t - 1$ (each unit waits across a front at most once), not $t \le 250$.
+5. *Error.* Lemma 14.7 said "$\kappa$ has a forward swap iff $\tilde\kappa$ has", false when $\tilde\kappa$ is forward
+   (a forward swap replaces a chain that rides a flight that is not forward). It now says that the chains that can
+   replace $\kappa$ and $\tilde\kappa$ are the same; the summary row too.
+6. *Gap, closed.* Proposition 14.6(b) said that no hand proof was given because ten fronts are needed; the reviewer gave
+   ten critical fronts as a certificate, now in the status with the check that each is critical and that they block
+   every forward chain. The least makespan 11, a CP-SAT result, is now proved: the work bound of Remark 2.5 and a
+   forward flow at 11 that meets the cut condition (a minimum cut), both from the reviewer.
+7. The summary row of Corollary 14.4 claimed Conjecture 12.1 "for real flows", where it is not defined; now "Question
+   3.4 holds (also for real flows) and Conjecture 12.1 holds".
+8. "Form (a) of Lemma 10.3 holds there" was said of one flow; replaced by what is shown, stronger: 22 of the 23 chains
+   of the flow that ride a flight that is not forward have a forward swap, $\kappa$ alone has none, each forward swap
+   of $\pi_1$ leaves one for $\kappa$, and no chain at all other than $\kappa$ can take its place (all checked by the
+   script now).
+9. *Wording.* Conjectures 2.1 and 2.4 at costs 0 are proved for $p = 1$ and $t = p$ (Remark 2.5), so "open on all of
+   them" became "open on this class"; a record is a city the chain never returns to nor goes below; the solver
+   paragraph now names the linear program of §11 and says that a level is an integer program with two coupled flows;
+   Definition 14.1 now says why the record chain has no flight $C_I \to C_G$ (the last city is a record).
+10. *Script.* `record_chain` checked $\sigma_j \le \beta_{r_j}$ where the text claims $\sigma_j \le \alpha_{r_j}$; it now
+    checks the latter. The CP-SAT search with the other chains on forward flights and the relaxation without windows,
+    first run as scratch, are now options of the script (`fully search ... pifwd`, `fully relax ... nowin`), and the
+    `relax` output counts the chains that reach the integer program.
