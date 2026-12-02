@@ -1,0 +1,59 @@
+{
+  "recorded_utc_date": "2026-12-02",
+  "python": "3.15.2",
+  "system": "Darwin",
+  "machine": "arm64",
+  "protocol": "Three serial repetitions per method and target; cyclic method order; perf_counter around complete divisor search; ordinary tracing disabled. Local descriptive timing, not a CI equality target. Fixed auto modulus is the standalone geometric baseline; area ablation retains the moment kernel.",
+  "observations": [
+    {
+      "n": 4623071,
+      "seconds": {
+        "rank": [
+          0.05253583297599107,
+          0.051621667051222175,
+          0.05542762501863763
+        ],
+        "area": [
+          0.08677783404709771,
+          0.0868744170293212,
+          0.08461983397137374
+        ],
+        "fixed_auto": [
+          0.00017987500177696347,
+          0.0001473750453442335,
+          0.0001370839891023934
+        ]
+      },
+      "median_seconds": {
+        "rank": 0.05253583297599107,
+        "area": 0.08677783404709771,
+        "fixed_auto": 0.0001473750453442335
+      }
+    },
+    {
+      "n": 1000000007,
+      "seconds": {
+        "rank": [
+          0.575218916987069,
+          0.5732693749596365,
+          0.5685033749905415
+        ],
+        "area": [
+          0.9094303749734536,
+          0.9168920000083745,
+          0.9182271250174381
+        ],
+        "fixed_auto": [
+          0.008951624971814454,
+          0.008692417002748698,
+          0.008895375009160489
+        ]
+      },
+      "median_seconds": {
+        "rank": 0.5732693749596365,
+        "area": 0.9168920000083745,
+        "fixed_auto": 0.008895375009160489
+      }
+    }
+  ]
+}

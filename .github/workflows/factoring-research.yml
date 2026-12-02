@@ -41,6 +41,8 @@ jobs:
           python3 doc/theory/checks/factoring_prefix_interfaces.py > doc/theory/checks/factoring_prefix_interfaces_results.json
           python3 doc/theory/checks/factoring_register_multiplier.py
           python3 doc/theory/checks/factoring_register_controls.py --output doc/theory/checks/factoring_register_controls_results.json
+      - name: Reproduce complete symbolic factor search and certificate checks
+        run: python3 doc/theory/checks/factoring_search_check.py
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
