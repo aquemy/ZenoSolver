@@ -25,7 +25,7 @@ refuted, forward relays, chain covers).
             and the largest number of rides that are not forward there); then plans of the least makespan, and
             of two more, with as many passengers as possible on central flights that are not forward (proved
             optimal); whether the plan's own planes can carry every passenger on forward flights (a max-flow)
-  swap      §10. `swap example`: Propositions 10.4, 10.5 and 10.7 (plans simulated, fronts enumerated, every forward
+  swap      §10. `swap example`: Propositions 10.4, 10.5 and 10.7 (the closure under single swaps for 10.7; plans simulated, fronts enumerated, every forward
             chain checked against the critical fronts, the minimum-cut search, with ortools CP-SAT with the other
             chains fixed). Otherwise, on a family (see draw_family), plans with as many rides that are not forward
             as possible (levels M*, M* + 1, ...): the chains with such a ride replaced one at a time, by the
@@ -1217,7 +1217,7 @@ def main_swap_example():
     print(out, flush=True)
 
 
-def chains_in_flow(inst, M, chains, limit=20000, forward=False):
+def chains_in_flow(inst, M, chains, limit=20000, forward=False, every=False):
     """The chains contained in the passenger flow of `chains` (paths of its support, so the chains of every
     decomposition) that ride a flight that is not forward, or with forward, those that are forward (at most
     `limit`, by depth-first search)."""
@@ -1236,7 +1236,7 @@ def chains_in_flow(inst, M, chains, limit=20000, forward=False):
             return
         c, s = node
         if node == (G, M):
-            if bad != forward:
+            if every or bad != forward:
                 res.append(legs)
             return
         if w[(c, s)] > 0:
@@ -1244,7 +1244,7 @@ def chains_in_flow(inst, M, chains, limit=20000, forward=False):
         for (b, r) in out_f.get(node, []):
             rec((b, r), legs + [(c, b, s, r)], bad or not fo(c, b))
     rec((0, 0), [], False)
-    need(forward or len(res) < limit, "chains_in_flow: limit reached")
+    need(forward or len(res) < limit, "chains_in_flow: limit reached")  # the random search may truncate
     return res
 
 
@@ -1282,8 +1282,8 @@ def swapped_flow(inst, M, chains, kappa, k2):
 def neutral_then_forward(inst, M, chains, p, rng, candidates=60, tries=3):
     """A neutral swap (a forward chain of the flow replaced by another forward chain, keeping the cut condition)
     after which the flow has a forward swap: (pi, pi', kappa, kappa'), or None if none was found among
-    `candidates` random forward chains of the flow and `tries` random replacements of each (a search, not a
-    proof of absence)."""
+    `candidates` random forward chains of the flow (drawn from at most 5000) and `tries` random replacements of
+    each (a search, not a proof of absence)."""
     G = len(inst["d"]) + 1
     t = len(chains)
     w = waiting_counts(chains, M, G)
@@ -1419,6 +1419,75 @@ def main_flow_example():
     print(out, flush=True)
 
 
+def all_replacements(inst, M, w_rest, t, p, cap=100000):
+    """Every chain kappa' (any passenger chain, forward or not) such that the flow with waiting counts w_rest plus
+    kappa' meets the cut condition with p: the passenger flight arcs that leave the region of a critical front are
+    forbidden (Lemma 10.3), and every chain on the others is enumerated (at most cap)."""
+    n = len(inst["d"])
+    G = n + 1
+    dur = FP.durations(list(inst["d"]), list(inst["db"]), inst["D"])
+    crit = min_waitcross(inst, M, None, w=w_rest) == t - p - 1
+    succ = {}
+    for a in range(n + 1):
+        for b in range(1, n + 2):
+            w = dur(a, b)
+            if w is None:
+                continue
+            for s in range(M + 1 - w):
+                if not crit or min_waitcross(inst, M, None, ins=[(a, s)], outs=[(b, s + w)], w=w_rest) > t - p - 1:
+                    succ.setdefault((a, s), []).append((b, s + w))
+    moves = lambda u: ([(u[0], u[1] + 1)] if u[1] < M else []) + succ.get(u, [])  # noqa: E731
+    good = set()
+    for tau in range(M, -1, -1):
+        for c in range(n + 2):
+            if (c, tau) == (G, M) or any(v in good for v in moves((c, tau))):
+                good.add((c, tau))
+    res = []
+
+    def rec(u, legs):
+        need(len(res) < cap, "all_replacements: cap reached")
+        if u == (G, M):
+            res.append(legs)
+            return
+        for v in moves(u):
+            if v in good:
+                rec(v, legs + ([(u[0], v[0], u[1], v[1])] if v[0] != u[0] else []))
+    if (0, 0) in good:
+        rec((0, 0), [])
+    return res
+
+
+def swap_closure(inst, M, chains, p, limit=1000):
+    """The flows reachable from the flow of `chains` by single swaps (any chain of the current flow, in any
+    decomposition, replaced by any passenger chain) that keep the cut condition with p, by breadth-first search;
+    returns the list of flows (as decompositions). Stops with need() beyond `limit` flows."""
+    G = len(inst["d"]) + 1
+    t = len(chains)
+
+    def key(ch):
+        return (tuple(sorted(Counter((a, s, b, r) for c in ch for (a, b, s, r) in c).items())),
+                tuple(sorted(waiting_counts(ch, M, G).items())))
+    seen = {key(chains): chains}
+    queue = deque([chains])
+    while queue:
+        cur = queue.popleft()
+        w = waiting_counts(cur, M, G)
+        for kappa in chains_in_flow(inst, M, cur, every=True):
+            wk = waiting_counts([kappa], M, G)
+            w_rest = Counter({x: w[x] - wk[x] for x in w if w[x] - wk[x] > 0})
+            for k2 in all_replacements(inst, M, w_rest, t, p):
+                if k2 == kappa:
+                    continue
+                new = swapped_flow(inst, M, cur, kappa, k2)
+                kk = key(new)
+                if kk not in seen:
+                    need(t - min_waitcross(inst, M, new) <= p, "swap_closure: the cut condition")
+                    seen[kk] = new
+                    need(len(seen) <= limit, "swap_closure: limit reached")
+                    queue.append(new)
+    return list(seen.values())
+
+
 def sequence_cpsat(inst, M, chains, p, q, limit=1800.0):
     """CP-SAT, complete: is there a sequence of q neutral swaps followed by a forward swap, each chain taken from the
     current flow (any decomposition), every flow on the way flown by p planes? True / False (None: not finished)."""
@@ -1482,7 +1551,8 @@ def example_flow2():
                (G, 1, 24, 33), (1, G, 33, 42)]]
     journeys = [[(1, 0), (1, 1)], [(0, 0), (0, 3)], [(2, 0), (1, 4), (0, 11)], [(0, 2), (2, 2), (1, 6)], [(2, 5), (2, 6)],
                 [(0, 6), (0, 9)], [(0, 8), (2, 8)]]
-    return dict(inst=inst, M=42, chains=chains, routes=routes, journeys=journeys)
+    pair = [[(0, 1, 2, 3), (1, G, 7, 16)], [(0, 2, 26, 30), (2, 3, 32, 38), (3, G, 38, 42)]]  # for chains 3 and 4
+    return dict(inst=inst, M=42, chains=chains, routes=routes, journeys=journeys, pair=pair)
 
 
 def main_flow2_example():
@@ -1490,27 +1560,55 @@ def main_flow2_example():
     inst, M, C = E["inst"], E["M"], E["chains"]
     d, db, D, t, p = inst["d"], inst["db"], inst["D"], inst["t"], inst["p"]
     n = len(d)
+    G = n + 1
     fo = fwd_flight(inst)
     need(RC.atri_sym(d, db, D) and RC.crossed_pairs(d, db) == [(1, 3), (2, 3)], "Proposition 10.7: the instance")
     cc, mm = FP.simulate(d, db, [0] * n, D, t, p, E["routes"], E["journeys"])
     need(mm == M and [[E["routes"][q][j] for (q, j) in jr] for jr in E["journeys"]] == C, "Proposition 10.7: plan")
     need(sum(1 for c in C for (a, b, s, r) in c if not fo(a, b)) == 1, "Proposition 10.7: one ride not forward")
-    need(t - min_waitcross(inst, M, C) == p, "Proposition 10.7: least number of planes")
+    allT = all_fronts(inst, M)
+    need(max(sum(1 for legs in C if leaves_by_flight(legs, T)) for T in allT) == p == t - min_waitcross(inst, M, C),
+         "Proposition 10.7: least number of planes")
+    # (a) no forward swap: every chain of the flow that rides 1 -> 2, two methods
+    FC = forward_chains(inst, M)
     kappas = chains_in_flow(inst, M, C)
-    need(flow_swap(inst, M, C, p) is None, "Proposition 10.7: a forward swap")
+    fl = Counter((a, s, b, r) for c in C for (a, b, s, r) in c)
+    w = waiting_counts(C, M, G)
+    ncrit = []
+    for kap in kappas:
+        f2 = Counter(fl)
+        for (a, b, s, r) in kap:
+            f2[(a, s, b, r)] -= 1
+        w2 = Counter(w)
+        for x, v in waiting_counts([kap], M, G).items():
+            w2[x] -= v
+        rest = decompose_flow(inst, M, +f2, +w2)
+        crit = [T for T in allT if sum(1 for legs in rest if not leaves_by_flight(legs, T)) == t - p - 1]
+        need(all(any(leaves_by_flight(f, T) for T in crit) for f in FC), "Proposition 10.7: a forward replacement")
+        need(forward_replacement(inst, M, rest + [kap], t - 1, p) is None, "Proposition 10.7: the search")
+        ncrit.append(len(crit))
+    # (b) the flows reachable by single swaps of any kind
+    closure = swap_closure(inst, M, C, p)
+    need(len(closure) == 4, "Proposition 10.7: the closure", len(closure))
+    need(not any(all(fo(a, b) for c in f for (a, b, s, r) in c) for f in closure), "Proposition 10.7: forward flow")
+    # (c) the fourth and fifth chains replaced together
+    two = C[:3] + E["pair"] + C[5:]
+    need(all(fo(a, b) for c in two for (a, b, s, r) in c), "Proposition 10.7: the pair is not forward")
+    need(t - min_waitcross(inst, M, two) <= p, "Proposition 10.7: the pair breaks the cut condition")
     out = (f"Proposition 10.7: the plan simulated (3 planes, makespan {M}), one unit on a flight that is not forward, "
-           f"{len(kappas)} chains of the flow ride it, none has a forward swap (minimum cuts)")
+           f"{len(kappas)} chains of the flow ride it; for each, every one of the {len(FC)} forward chains leaves the "
+           f"region of a critical front by a flight (critical fronts {ncrit} of {len(allT)}), and the minimum-cut "
+           f"search finds no replacement; the flows reachable by single swaps of any kind that keep the cut "
+           f"condition: {len(closure)}, none on forward flights; the fourth and fifth chains replaced together give a "
+           f"forward flow that meets it (minimum cut)")
     if _has_ortools():
         M0 = least(lambda m: feasible(inst, m, "all"), work_lb(inst))
         need(M0 == M, "Proposition 10.7: least makespan", M0)
-        seq = [sequence_cpsat(inst, M, C, p, q) for q in (0, 1, 2, 3)]
-        need(seq == [False] * 4, "Proposition 10.7: a sequence of swaps", seq)
-        need(cpsat_with_fixed(inst, M, C, set(range(t)), p), "Proposition 10.7: no forward flow")
-        pairs = [j for j in range(t) if j != 3 and cpsat_with_fixed(inst, M, C, {3, j}, p)]
-        need(pairs, "Proposition 10.7: no swap of two chains")
-        out += (f"; CP-SAT: least makespan {M0}; no sequence of q neutral swaps followed by a forward swap for q = 0, "
-                f"1, 2, 3; a flow on forward flights flown by 3 planes exists; the chain swapped together with chain(s) "
-                f"{pairs}")
+        need(cpsat_with_fixed(inst, M, two, set(), p, plan=True) is not None, "Proposition 10.7: the pair's plan")
+        seq = [sequence_cpsat(inst, M, C, p, q) for q in (0, 1, 2)]
+        need(seq == [False] * 3, "Proposition 10.7: a sequence of swaps", seq)
+        out += (f"; CP-SAT: least makespan {M0}, the flow of the pair flown by 3 planes (simulated), and as a cross-check "
+                f"no sequence of q neutral swaps followed by a forward swap for q = 0, 1, 2")
     print(out, flush=True)
 
 
@@ -1684,16 +1782,18 @@ def swap_one(args):
     return inst, rows
 
 
-def every_chain(inst, M, chains, limit=300):
-    """Conjecture 12.1 on one flow: every chain of the flow (any decomposition, at most `limit`) that rides a flight
-    that is not forward, against the search of Lemma 10.3. Returns (p(C), chains tested, chains with critical
+def every_chain(inst, M, chains, limit=3000):
+    """Conjecture 12.1 on one flow: every chain of the flow (any decomposition; fails if there are more than `limit`)
+    that rides a flight that is not forward, against the search of Lemma 10.3. Returns (p(C), chains tested, chains with critical
     fronts, chains without forward replacement)."""
     G = len(inst["d"]) + 1
     t = len(chains)
     pc = t - min_waitcross(inst, M, chains)
     w = waiting_counts(chains, M, G)
     tested = withcrit = bad = 0
-    for kappa in chains_in_flow(inst, M, chains)[:limit]:
+    ks = chains_in_flow(inst, M, chains)
+    need(len(ks) <= limit, "every_chain: more chains than the limit", len(ks))
+    for kappa in ks:
         wk = waiting_counts([kappa], M, G)
         w_rest = Counter({x: w[x] - wk[x] for x in w if w[x] - wk[x] > 0})
         tested += 1
