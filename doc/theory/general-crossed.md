@@ -35,6 +35,16 @@ global circulation argument in place of the path-by-path re-pairing of the align
    them is open (Question 3.4). The conclusion of Theorem 12.4 itself (passengers only on forward flights, every
    forward flight full) held at the least makespan of every instance where it was tested (Conjecture 2.4).
 
+6. **One chain at a time** (§§10–13, a second round). Question 3.4 would follow from replacing one chain of a
+   passenger flow at a time (Lemma 10.3, with the critical fronts of a chain, which form a lattice). This route fails:
+   a chain with a ride that is not forward need not have a forward replacement (Proposition 10.4, by hand); a flow can
+   have none for any of its chains, in any decomposition (Proposition 10.5, computed), where a swap of a forward chain
+   made first opens the way; and from another flow no sequence of single swaps reaches a forward flow, while replacing
+   two chains at once does (Proposition 10.7, computed). Fractional plans can need rides that are not forward (Example
+   11.1: the bound by hand, the plan certified in exact arithmetic), so a proof must use integrality. Every failure
+   found in the runs involves two cities that are not crossed; on pairwise crossed instances every forward swap tried
+   there succeeded (Conjecture 12.1). Question 3.4 stays open.
+
 Phase 2 (the costs) was not attempted: phase 1 did not close. §5 says what the data say with costs.
 
 Nothing here is machine-checked. Definitions, lemmas and numbers of `doc/theory/exact-front.md` (revision 3)
@@ -82,9 +92,16 @@ durations.
 | Lemma 3.1: $t$ chains are flown by $p$ planes iff at most $p$ leave every front region by a flight | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved (Hoffman's circulation theorem) |
 | Corollary 3.2: the least makespan is a property of passenger flows | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved |
 | Lemma 3.3: Lemma 3.1 with some flight arcs full (the form Theorem 12.4 uses) | any instance, durations $\ge 1$, $p \le t$ | proved |
-| Question 3.4: does every passenger flow that satisfies the cut condition give a forward one? | (AΔ), durations $\ge 1$, $1 \le p \le t$ | **open**; equivalent to Conjecture 2.1 at costs 0 without template order |
+| Question 3.4: does every passenger flow that satisfies the cut condition give a forward one? | (AΔ), durations $\ge 1$, $1 \le p \le t$ | **open**; equivalent to Conjecture 2.1 at costs 0 without template order; holds on lines, aligned instances, $p = 1$, $t = p$ (§12); single swaps do not suffice (Propositions 10.4, 10.5, 10.7); false for fractional flows (Example 11.1) |
 | Lemma 4.1: the raising step of the line paper's Lemma 12.3 holds for a full flight $x \to y$ when every free flight $z \to x$ has a free flight $z \to y$ | (AΔ) | proved; with the forward flights full, the hypothesis fails on every instance with a crossed pair (§4.2) |
 | A plan's own planes can carry its passengers forward | (AΔ) | false: Example 4.2 (by hand), and 66 of the 100 levels of the `own` run where a plan with a backward ride was found (§4.1) |
+| Lemma 10.1: fronts form a lattice on which $W_C$ is modular; a chain's waiting fronts form a sublattice | any instance, durations $\ge 1$ | proved |
+| Lemma 10.3: a swap keeps the cut condition iff the new chain waits across every critical front; forward swaps, possibly after neutral ones, from every flow would answer Question 3.4 | any instance, durations $\ge 1$, $M \ge \Phi_0$ | proved; both hypotheses are false in general (Propositions 10.5, 10.7) |
+| Proposition 10.4: a chain with a ride that is not forward and no forward replacement; another decomposition, or a neutral swap first, gives one | an instance that satisfies (AΔ) (§10), $t = 4$, $p = 3$, $M = 18$ | proved (by hand; (d) and the side remarks computed) |
+| Proposition 10.5: a passenger flow with no forward swap in any decomposition, at the least makespan; a neutral swap then a forward swap reach a forward flow | an instance that satisfies (AΔ) (§10), $t = 7$, $p = 3$, $M = 37$ | computed (minimum cuts and enumeration; CP-SAT); the plan by hand |
+| Proposition 10.7: a passenger flow from which no sequence of single swaps that keep the cut condition reaches a forward flow (four flows are reachable), at the least makespan; a swap of two chains at once does | an instance that satisfies (AΔ) (§10), $t = 7$, $p = 3$, $M = 42$ | computed (minimum cuts and enumeration; CP-SAT for the least makespan); the plans by hand |
+| Example 11.1: fractional plans need rides that are not forward ($51/23$ planes against at least $9/4$) | an instance that satisfies (AΔ) (§11), $t = 3$, $M = 22$ | the bound $9/4$ by hand; the plan with $51/23$ computed (HiGHS), checked in rational arithmetic |
+| Conjecture 12.1: on pairwise crossed instances every chain with a ride that is not forward has a forward swap | (AΔ), every two cities crossed, durations $\ge 1$, $1 \le p \le t$, $M \ge \Phi_0$ | **open**; held in the runs of §12 (tested range there) |
 
 ## 1. Conjecture 6.1 fails
 
@@ -514,6 +531,9 @@ full flights) and `line_checks.py` (line configurations, canonical orders, templ
 | `python3 general_checks.py near 150 3 6` | 150 near-line instances (§2) | R misses 98; the others none |
 | `python3 general_checks.py fronts 200 3 6` | 214 line instances with costs, 441 front points | FW reaches $F$ at every front point; R costs more at 14, all at the least makespan |
 | `python3 general_checks.py own 60 5 6` | Example 4.2; 60 random crossed instances, 180 levels | Example 4.2 as stated (the plan simulated, two passengers at most on forward flights by a max-flow, least makespan 13 where no plan has a ride that is not forward, CP-SAT optimal); a plan with a ride that is not forward at 100 levels, whose planes cannot carry every passenger forward at 66, where a plan with forward passengers exists |
+| `python3 general_checks.py swap example` | Propositions 10.4, 10.5 and 10.7 | as stated in §10 (plans simulated, fronts enumerated, every forward chain against the critical fronts, the minimum-cut search, the swaps and sequences of swaps, CP-SAT) |
+| `python3 general_checks.py lp example` (needs `highspy`, its own process) | Example 11.1 | as stated in §11: the four fronts against every forward chain, the fractional plan and the duals checked in rational arithmetic |
+| `swap`, `every`, `q34`, `pairs`, `lp` on families | §12 | see the table of §12 |
 
 Not checked separately: Lemma 3.3 (it is Hoffman's theorem as Lemma 3.1 is; Lemma 3.1 is checked); Lemma 4.1 (a
 three-line computation).
@@ -602,7 +622,470 @@ flights reach 24, not 12; and two docstrings of the script.
 
 * **Conjecture 2.1** (FW reproduces the front) and its makespan form; on lines, the template-order half of its
   makespan form.
-* **Question 3.4** (forward chains), equivalently Conjecture 2.1 at costs 0 without template order.
+* **Question 3.4** (forward chains), equivalently Conjecture 2.1 at costs 0 without template order. §§10–12 reduce it
+  to swaps of one chain (Lemma 10.3), show that single swaps do not suffice (Propositions 10.5, 10.7) and that real
+  flows do not (Example 11.1); Conjecture 12.1 is the next target, on pairwise crossed instances.
 * **The relay paper's Conjecture 6.1** is refuted (Corollary 1.3); its ledger candidacy (the relay paper's §8)
   falls. The relay paper's statements about the data of its study stand: they concern the instances it drew.
 * **Ledger.** No entry is changed. Candidates: Propositions 1.1 and 1.2 (proved by hand), Lemma 3.1.
+
+## 10. Question 3.4, one chain at a time
+
+*Added in a second round of work on Question 3.4 at costs 0.* It does not answer the question. It reduces it to
+replacing one chain of a passenger flow at a time (Lemma 10.3), and shows that the direct form of this reduction
+fails: a chain that rides a flight that is not forward need not have a forward replacement (Proposition 10.4), and
+some passenger flows have no forward replacement of any of their chains, in any decomposition (Proposition 10.5);
+in both examples a swap of a forward chain by another, made first, opens the way, but from a third flow no sequence
+of single swaps reaches a forward flow, while replacing two chains at once does (Proposition 10.7). §11 shows that
+no argument on
+fractional flows answers the question either (Example 11.1). All the examples are lines with one shorter route
+added, which makes a city dominate its neighbour; on instances whose cities are pairwise crossed, the runs of §12
+met none of these failures.
+
+Throughout §§10–11, every flight between two different locations lasts at least 1, $M \ge \Phi_0$, and *front*
+means a front of Definition 3.0 with $T(C_I) \ge 0$ and $T(C_G) \le M - 1$. For a passenger flow $C$ and a front
+$T$, $W_C(T) = \sum_a C(a, T(a))$ is the number of units of $C$ that wait across $T$, where $C(a, \tau)$ is the value
+of $C$ on the waiting arc $(a, \tau) \to (a, \tau + 1)$, and $0$ if $\tau \in \{-1, M\}$. $C$ *meets the cut condition
+with* $p$ if $W_C(T) \ge t - p$ for every front: condition (b') of Lemma 3.1. A *chain of* $C$ is a chain on all of
+whose arcs $C \ge 1$; then $C - \kappa$ is a flow of $t - 1$ units, and $C - \kappa + \kappa'$ a passenger flow for
+every chain $\kappa'$. A *decomposition* of $C$ is a list of $t$ chains whose sum is $C$; the chains of $C$ are
+those of its decompositions. A chain is *forward* if all its flights are (Definition 0.1). A city $y$ *dominates* a
+city $x$ if $d_y \le d_x$ and $\bar d_y \le \bar d_x$; two different cities are not crossed iff one of them
+dominates the other.
+
+**Lemma 10.1 (the lattice of fronts).** (a) The pointwise minimum $T \wedge T'$ and maximum $T \vee T'$ of two fronts
+are fronts, with $U_{T \wedge T'} = U_T \cap U_{T'}$ and $U_{T \vee T'} = U_T \cup U_{T'}$.
+(b) For every function $C \ge 0$ on the waiting arcs (a passenger flow, or $C - \kappa$), $W_C(T \wedge T') +
+W_C(T \vee T') = W_C(T) + W_C(T')$. Hence the fronts at which $W_C$ is least form a sublattice.
+(c) For a chain $\kappa$, the fronts that $\kappa$ waits across form a sublattice, and so do the fronts that it
+leaves by a flight.
+
+*Proof.* (a) If $T(b) \le T(a) + \mathrm{dur}(a, b)$ and $T'(b) \le T'(a) + \mathrm{dur}(a, b)$, the same holds for
+the minima and for the maxima. The range $\{-1, \dots, M\}$ and the bounds at the hubs are kept, and the regions
+compare node by node. (b) At each location, $T \wedge T'$ and $T \vee T'$ take the values $T(a)$ and $T'(a)$, in some
+order. If $W_C(T) = W_C(T') = m$ is the least value, the two terms on the left are at least $m$ and add up to $2m$.
+(c) A chain starts in every region, ends outside, and leaves each region at exactly one arc, after which it stays
+outside (no arc enters a region, §3). So it leaves $U_T \cap U_{T'}$ at the earlier of the arcs at which it leaves
+$U_T$ and $U_{T'}$, and $U_T \cup U_{T'}$ at the later one. If both are waiting arcs, so are these; the same for
+flight arcs. $\square$
+
+**Definition 10.2 (critical fronts, swaps).** Let $C$ meet the cut condition with $p$, and let $\kappa$ be a chain of
+$C$. A front $T$ is *critical for* $\kappa$ if $W_{C - \kappa}(T) = t - p - 1$. A *swap* replaces $\kappa$ by a chain
+$\kappa'$, giving $C - \kappa + \kappa'$. The swap is *forward* if $\kappa$ rides a flight that is not forward and
+$\kappa'$ is forward, and *neutral* if both are forward.
+
+As $W_C \ge t - p$ and $\kappa$ waits across a front at most once, $W_{C - \kappa} \ge t - p - 1$. The critical
+fronts are the fronts across which $\kappa$ waits and exactly $t - p$ units of $C$ wait. When there are any, they are
+the fronts at which $W_{C - \kappa}$ is least, so they form a sublattice (Lemma 10.1(b)). They depend on the path
+$\kappa$, which $C$ does not determine: two chains of a decomposition that meet at a node can exchange their
+suffixes there, and this gives other chains of $C$.
+
+**Lemma 10.3 (swaps).** Let $C$ meet the cut condition with $p$, and let $\kappa$ be a chain of $C$. For a chain
+$\kappa'$, the flow $C - \kappa + \kappa'$ meets the cut condition with $p$ iff $\kappa'$ waits across every front
+critical for $\kappa$, iff no flight arc of $\kappa'$ leaves the region of a front critical for $\kappa$.
+Consequently, for a fixed instance, $p$ and $M$: (a) if every passenger flow that meets the cut condition with $p$ and
+has a unit on a flight that is not forward has a forward swap that keeps the cut condition, and more generally (b) if
+from every such flow finitely many neutral swaps that keep the cut condition lead to a flow with such a forward swap,
+then the answer to Question 3.4 is positive there.
+
+*Proof.* $W_{C - \kappa + \kappa'}(T) = W_{C - \kappa}(T) + [\kappa' \text{ waits across } T]$, which is at least
+$t - p$ at every front iff $\kappa'$ waits across every front where $W_{C - \kappa} = t - p - 1$. A chain crosses
+each front once, by waiting or by a flight arc that leaves the region. For (a) and (b), start from the passenger flow
+that Question 3.4 gives. A neutral swap keeps the number of units of the flow on flight arcs whose flight is not
+forward; a forward swap removes a chain with at least one such unit and adds a chain with none, so the number drops.
+So after finitely many swaps the flow lies on forward flights, and it still meets the cut condition. $\square$
+
+Whether a forward swap exists is a finite question. By Lemma 10.3 the forward flight arcs that leave the region of a
+critical front are forbidden, and a forward replacement exists iff a forward chain avoids them, which a search from
+$(C_I, 0)$ decides. Whether a flight arc leaves the region of some critical front is a minimum cut in the closure
+network of the proof of Lemma 3.1 (the regions are its closed sets). `general_checks.py swap` does this (§12).
+
+Form (a) fails, in two steps. First, a given chain need not have a forward replacement.
+
+**Proposition 10.4 (a chain without forward replacement).** Take the line $C_I, 1, 2, 3, C_G$ with gaps 3, 3, 3, 1,
+add a direct route of length 6 from $C_I$ to city 3, and let every duration be the length of a shortest route:
+$d = (3, 6, 6)$, $\bar d = (7, 4, 1)$, $d_c(1, 2) = d_c(2, 3) = 3$, $d_c(1, 3) = 6$. This instance satisfies (AΔ)
+(durations of shortest routes); $1 \prec 2$ and $1 \prec 3$, while 2 and 3 are not crossed ($d_2 = d_3$). Let $t = 4$,
+$p = 3$, $M = 18$, and let $C$ be the sum of the chains
+
+* $\pi_1$: $C_I \to 1$ $[8, 11]$, $1 \to C_G$ $[11, 18]$;
+* $\pi_2$: $C_I \to 1$ $[2, 5]$, $1 \to C_G$ $[11, 18]$;
+* $\kappa$: $C_I \to 1$ $[0, 3]$, $1 \to 2$ $[4, 7]$, $2 \to 3$ $[12, 15]$, $3 \to C_G$ $[17, 18]$;
+* $\pi_4$: $C_I \to 1$ $[0, 3]$, $1 \to 3$ $[3, 9]$, $3 \to C_G$ $[15, 16]$.
+
+(a) $C$ is the passenger flow of a feasible plan with three planes and makespan 18. Of the four chains, only
+$\kappa$ rides a flight that is not forward ($2 \to 3$).
+(b) No forward chain $\kappa'$ makes $C - \kappa + \kappa'$ meet the cut condition with $p = 3$.
+(c) Exchanging the suffixes of $\kappa$ and $\pi_4$ at the node $(3, 15)$ gives another decomposition of $C$, with
+$\kappa^\circ$: $C_I \to 1$ $[0, 3]$, $1 \to 2$ $[4, 7]$, $2 \to 3$ $[12, 15]$, $3 \to C_G$ $[15, 16]$ and
+$\pi_4^\circ$: $C_I \to 1$ $[0, 3]$, $1 \to 3$ $[3, 9]$, $3 \to C_G$ $[17, 18]$. In it, the forward swap of
+$\kappa^\circ$ by $\kappa''$: $C_I \to 1$ $[0, 3]$, $1 \to 2$ $[4, 7]$, $2 \to C_G$ $[12, 16]$ keeps the cut
+condition.
+(d) In the first decomposition, the neutral swap of $\pi_4$ by $C_I \to 3$ $[0, 6]$, $3 \to C_G$ $[6, 7]$, then the
+forward swap of $\kappa$ by $C_I \to 1$ $[0, 3]$, $1 \to 2$ $[3, 6]$, $2 \to C_G$ $[11, 15]$, keep the cut condition
+(computed: minimum cuts).
+
+*Proof.* (a) Plane A flies $C_I \to 1$ $[2, 5]$, $1 \to C_I$ $[5, 8]$, $C_I \to 1$ $[8, 11]$, $1 \to C_G$ $[11, 18]$;
+plane B flies $C_I \to 1$ $[0, 3]$, $1 \to 2$ $[4, 7]$, $2 \to 1$ $[7, 10]$, $1 \to C_G$ $[11, 18]$; plane C flies
+$C_I \to 1$ $[0, 3]$, $1 \to 3$ $[3, 9]$, $3 \to 2$ $[9, 12]$, $2 \to 3$ $[12, 15]$, $3 \to C_G$ $[15, 16]$,
+$C_G \to 3$ $[16, 17]$, $3 \to C_G$ $[17, 18]$. $\pi_1$ rides A's last two legs; $\pi_2$ A's first leg and B's last;
+$\kappa$ B's first two legs, then C's $2 \to 3$ and C's last leg; $\pi_4$ C's first two legs and its $3 \to C_G$
+$[15, 16]$. Every leg lasts its duration and leaves where the previous leg of its plane arrived, no earlier; no leg
+carries two passengers; the hand-overs are in time ($\pi_2$ at 1: arrives 5, leaves 11; $\kappa$ at 2: 7 and 12).
+The only flight carrying a passenger that is not forward is C's $2 \to 3$ $[12, 15]$.
+
+(b) Consider the three maps, given by their values at $C_I, 1, 2, 3, C_G$:
+$$T_1 = (8, 11, 8, 5, 4), \qquad T_2 = (9, 11, 10, 7, 6), \qquad T_3 = (11, 11, 14, 15, 14).$$
+Each is a front: the durations of the nine flights between different locations are 3, 6, 6 (from $C_I$ to 1, 2, 3),
+3, 6, 3 (between 1 and 2, 1 and 3, 2 and 3) and 7, 4, 1 (from 1, 2, 3 to $C_G$), and the corresponding differences
+are $(3, 0, 3, 3, 6, 3, 7, 4, 1)$, $(2, 1, 2, 1, 4, 3, 5, 4, 1)$ and $(0, 3, 4, 3, 4, 1, 3, 0, 1)$.
+Only $\kappa$ waits across each of them:
+
+* $\pi_1$ waits at $C_I$ until 8 and $\pi_2$ at 1 from 5 to 11; both are in the three regions until they reach
+  $(1, 11)$ ($T(C_I) \ge 8$, $T(1) = 11$) and leave them by their flight $1 \to C_G$ $[11, 18]$, as $T(C_G) \le 14$;
+* $\pi_4$ leaves $U_{T_1}$ and $U_{T_2}$ by its flight $1 \to 3$ $[3, 9]$ ($T(1) = 11$, $T(3) \le 7$); it waits at 3
+  from 9 to 15 and leaves $U_{T_3}$ by its flight $3 \to C_G$ $[15, 16]$ ($T_3(3) = 15$, $T_3(C_G) = 14$);
+* $\kappa$ waits at 2 from 7 to 12, so across $T_1$ (over $[8, 9]$) and $T_2$ (over $[10, 11]$); it stays in
+  $U_{T_3}$ until it reaches 3 at 15 ($T_3(2) = 14 \ge 12$, $T_3(3) = 15$) and waits across $T_3$ over $[15, 16]$.
+
+So $W_{C - \kappa}(T_i) = 0 = t - p - 1$: the three fronts are critical for $\kappa$. By Lemma 10.3 it suffices that
+every forward chain leaves one of the three regions by a flight. A forward chain waits across $T$ iff it is on the
+ground at some location $a$ over $[T(a), T(a) + 1]$. Here this means:
+
+* for $T_1$: it leaves $C_I$ at 9 or later, or is at 1 over $[11, 12]$, at 2 over $[8, 9]$ or at 3 over $[5, 6]$;
+* for $T_2$: it leaves $C_I$ at 10 or later, or is at 1 over $[11, 12]$, at 2 over $[10, 11]$ or at 3 over $[7, 8]$;
+* for $T_3$: it leaves $C_I$ at 12 or later, or is at 1 over $[11, 12]$, at 2 over $[14, 15]$, at 3 over
+  $[15, 16]$, or at $C_G$ by 14.
+
+(No chain reaches $C_G$ by 6: $d_x + \bar d_x \ge 7$.) A forward chain lands at cities in increasing $\prec$ order,
+and 2, 3 are not crossed, so its route is $C_I\,x\,C_G$ ($x = 1, 2, 3$), $C_I\,1\,2\,C_G$ or $C_I\,1\,3\,C_G$; it
+reaches $C_G$ by 18.
+
+* $C_I\,1\,C_G$ leaves 1 by $18 - 7 = 11$, so it is never at 1 over $[11, 12]$. For $T_3$ it must then reach $C_G$
+  by 14 (leaving $C_I$ at 12 or later, it reaches 1 at 15), so it leaves 1 by 7. For $T_1$ it must then leave $C_I$
+  at 9 or later, and reaches 1 at 12: a contradiction.
+* $C_I\,2\,C_G$ leaves 2 by 14. For $T_3$ it must reach $C_G$ by 14 (leaving $C_I$ at 12 or later it reaches 2 at 18;
+  being at 2 over $[14, 15]$ means leaving it at 15), so it leaves 2 by 10. For $T_2$ it must then leave $C_I$ at 10
+  or later, and reaches 2 at 16: a contradiction.
+* $C_I\,3\,C_G$ reaches 3 at 6 or later, so not over $[5, 6]$: for $T_1$ it leaves $C_I$ at 9 or later and reaches 3
+  at 15 or later, so not over $[7, 8]$: for $T_2$ it leaves $C_I$ at 10 or later, reaches 3 at 16 or later and $C_G$
+  at 17 or later. For $T_3$ it would have to leave $C_I$ at 12 or later (then it reaches $C_G$ at 19), or be at 3
+  over $[15, 16]$, or at $C_G$ by 14: a contradiction.
+* $C_I\,1\,2\,C_G$ leaves 2 by 14 and reaches 2 at least 3 after leaving 1. For $T_3$: leaving $C_I$ at 12 or later
+  it reaches 2 at 18; being at 1 over $[11, 12]$ it reaches 2 at 15 or later; being at 2 over $[14, 15]$ it leaves 2
+  at 15. So it reaches $C_G$ by 14, and leaves 2 by 10, 1 by 7 and $C_I$ by 4. Then it is neither at $C_I$ at 10,
+  nor at 1 over $[11, 12]$, nor at 2 over $[10, 11]$, and leaves $T_2$ by a flight.
+* $C_I\,1\,3\,C_G$ reaches 3 at least 6 after leaving 1, at 9 at the earliest, so not over $[5, 6]$; for $T_1$ it
+  leaves $C_I$ at 9 or later or is at 1 over $[11, 12]$, and in both cases it leaves 1 at 12 or later, reaches 3 at
+  18 or later and $C_G$ at 19 or later: a contradiction.
+
+(c) The suffixes of $\kappa$ and $\pi_4$ from $(3, 15)$ are exchanged; both chains are at 3 at 15, so this is a
+decomposition of $C$. The plan of (a) with C's legs $2 \to 3$ $[12, 15]$ and $3 \to C_G$ $[15, 16]$ replaced by
+$2 \to C_G$ $[12, 16]$ (the route $2, 3, C_G$ is a shortest route, of length 4) is feasible: $\kappa''$ rides B's
+first two legs and C's $2 \to C_G$; $\pi_4^\circ$ rides C's first two legs and its last; $\pi_1$, $\pi_2$ as before.
+Its passenger flow is $C - \kappa^\circ + \kappa''$, and three planes fly it. (d) is a computation
+(`general_checks.py swap example`), found by the first review. $\square$
+
+In the decomposition $\kappa, \pi_4$, the shortcut $2 \to C_G$ of $\kappa$ removes its wait at 3 from 15 to 17, which
+$T_3$ needs; in the decomposition $\kappa^\circ, \pi_4^\circ$ that wait belongs to $\pi_4^\circ$ and stays (the
+aligned paper's normal form exchanges the futures of planes in an analogous way). In this instance the least makespan
+is 16, for all plans and for plans with forward passengers, and at 18 replacing $\kappa$ together with any one of the
+three other chains by two forward chains keeps the cut condition (CP-SAT).
+
+Second, a flow can have no forward swap at all.
+
+**Proposition 10.5 (a flow without forward swap; computed).** Take the line $C_I, 1, 2, 3, C_G$ with gaps 2, 6, 2, 1
+and a direct route of length 8 from $C_I$ to city 3: $d = (2, 8, 8)$, $\bar d = (9, 3, 1)$, $d_c(1, 2) = 6$,
+$d_c(2, 3) = 2$, $d_c(1, 3) = 8$. Again $1 \prec 2$, $1 \prec 3$, and 2, 3 are not crossed. Let $t = 7$, $p = 3$ and
+$M = 37$, the least makespan of this instance, and let $C$ be the sum of the chains
+
+* $C_I \to 1$ $[0, 2]$, $1 \to 2$ $[14, 20]$, $2 \to C_G$ $[26, 29]$;
+* $C_I \to 2$ $[0, 8]$, $2 \to C_G$ $[12, 15]$;
+* $C_I \to 3$ $[0, 8]$, $3 \to C_G$ $[8, 9]$;
+* $C_I \to 2$ $[4, 12]$, $2 \to 3$ $[18, 20]$, $3 \to C_G$ $[36, 37]$;
+* $C_I \to 2$ $[18, 26]$, $2 \to C_G$ $[32, 35]$;
+* $C_I \to 3$ $[28, 36]$, $3 \to C_G$ $[36, 37]$, twice.
+
+Three planes fly them: $C_I\,1\,C_I\,2\,C_G\,2\,3\,C_I\,3\,C_G$ (legs at 0, 2, 4, 12, 15, 18, 20, 28, 36),
+$C_I\,2\,1\,2\,1\,C_I\,3\,C_G$ (at 0, 8, 14, 20, 26, 28, 36) and $C_I\,3\,C_G\,3\,C_I\,2\,C_G\,3\,2\,C_G\,3\,C_G$
+(at 0, 8, 9, 10, 18, 26, 29, 30, 32, 35, 36), each leg leaving at the time given and lasting its duration. The
+first chain rides the first plane's first leg, the second plane's $1 \to 2$ and the third plane's $2 \to C_G$
+$[26, 29]$; the second rides the second plane's first leg and the first plane's $2 \to C_G$ $[12, 15]$; the third
+rides the third plane's first two legs; the fourth the first plane's $C_I \to 2$, $2 \to 3$ and last leg; the fifth
+the third plane's $C_I \to 2$ and $2 \to C_G$ $[32, 35]$; the last two the first plane's $C_I \to 3$ with the second
+plane's last leg, and the second plane's $C_I \to 3$ with the third plane's last leg. $C$ has one unit on a flight
+that is not forward, $2 \to 3$ $[18, 20]$, and two chains of $C$ ride it: the fourth chain above, and $C_I \to 2$
+$[0, 8]$, $2 \to 3$ $[18, 20]$, $3 \to C_G$ $[36, 37]$ (the first legs of the second and of the fourth chain
+exchanged at $(2, 12)$, where both are). For neither of them does a forward swap keep the cut condition with
+$p = 3$: $C$ has no forward swap. A neutral swap and then a forward swap lead to a flow on forward flights that meets
+the cut condition: exchange the last legs of the first and fifth chains at $(2, 26)$, replace the chain $C_I \to 2$
+$[18, 26]$, $2 \to C_G$ $[26, 29]$ by $C_I \to 3$ $[20, 28]$, $3 \to C_G$ $[28, 29]$, then the fourth chain by
+$C_I \to 3$ $[4, 12]$, $3 \to C_G$ $[16, 17]$.
+
+*Status.* The plan is given in full and can be checked by hand. That no forward swap exists is a computation, by two
+independent methods (`general_checks.py swap example`): the minimum cuts and the search of Lemma 10.3, and every
+front enumerated with every forward chain checked against the critical fronts (32,108 fronts, 8,499 forward
+chains); and CP-SAT with the six other chains fixed and the seventh a unit of flow on forward flights, infeasible for
+both chains. The two swaps that follow are checked by minimum cuts, and the final flow is flown by three planes
+(CP-SAT, simulated); this sequence was found by the first review (§13). The least makespan 37 is a CP-SAT result.
+
+So form (a) of Lemma 10.3 fails, at the least makespan of an instance. In the `swap` runs of §12 two flows had no
+forward swap; at one (this proposition comes from it) the search of the script found a neutral swap after which a
+forward swap exists, at the other (Proposition 10.7 below comes from it) it found none.
+
+**Remark 10.6 (the shortcut through the critical waits).** The natural forward replacement keeps the waits of
+$\kappa$ that matter: the forward chain through the locations where $\kappa$ waits across a critical front, in the
+order of $\kappa$, waiting at each from the first to the last such time and flying directly in between, as late as
+possible. By (AΔ) the route of $\kappa$ between two of these locations is no shorter than the direct flight, so the
+timing works, and the chain waits across every critical front whenever consecutive locations are joined by a forward
+flight. (When they are $C_I$ and $C_G$, no flight joins them: the chain flies through the first city $x$ of $\kappa$,
+and $d_x + \bar d_x$ is at most the duration of $\kappa$'s route from $C_I$ to $C_G$, again by (AΔ).) Consecutive
+locations need not be joined by a forward flight, also on line instances; the search of Lemma 10.3 then looks for
+another forward replacement, which waits elsewhere. The runs of §12 count these cases.
+
+Third, single swaps may not reach a forward flow at all. A second flow found by the runs (§12), reduced to the three
+cities it uses:
+
+**Proposition 10.7 (no short sequence of swaps; computed).** Take the line $C_I, 1, 2, 3, C_G$ with gaps 1, 3, 6, 4
+and a direct route of length 9 from city 1 to $C_G$: $d = (1, 4, 10)$, $\bar d = (9, 10, 4)$, $d_c(1, 2) = 3$,
+$d_c(1, 3) = 9$, $d_c(2, 3) = 6$. It satisfies (AΔ); $1 \prec 3$ and $2 \prec 3$, while city 1 dominates city 2. Let
+$t = 7$, $p = 3$ and $M = 42$, the least makespan of this instance, and let $C$ be the sum of the chains
+
+* $C_I \to 1$ $[0, 1]$, $1 \to C_G$ $[1, 10]$;
+* $C_I \to 1$ $[0, 1]$, $1 \to C_G$ $[3, 12]$;
+* $C_I \to 2$ $[0, 4]$, $2 \to 3$ $[20, 26]$, $3 \to C_G$ $[38, 42]$;
+* $C_I \to 1$ $[2, 3]$, $1 \to 2$ $[7, 10]$, $2 \to C_G$ $[32, 42]$;
+* $C_I \to 1$ $[14, 15]$, $1 \to C_G$ $[15, 24]$;
+* $C_I \to 1$ $[22, 23]$, $1 \to C_G$ $[25, 34]$;
+* $C_I \to 1$ $[24, 25]$, $1 \to C_G$ $[33, 42]$.
+
+Three planes fly them: $C_I\,1\,C_I\,1\,C_G\,1\,C_I\,1\,C_I\,1\,C_G\,3\,C_G$ (legs at 0, 1, 2, 3, 12, 21, 22, 23,
+24, 25, 34, 38), $C_I\,1\,C_G\,3\,2\,3\,2\,C_G$ (at 0, 1, 10, 14, 20, 26, 32) and $C_I\,2\,1\,2\,1\,C_I\,1\,C_G\,1\,C_G$
+(at 0, 4, 7, 10, 13, 14, 15, 24, 33); the first chain rides the second plane's first two legs, the second the first
+plane's first and fourth legs, the third the third plane's first leg, the second plane's $2 \to 3$ and the first
+plane's last leg, the fourth the first plane's third leg, the third plane's $1 \to 2$ and the second plane's last
+leg, the fifth the third plane's $C_I \to 1$ and $1 \to C_G$ $[15, 24]$, the sixth the first plane's legs at 22 and
+25, and the seventh the first plane's leg at 24 and the third plane's last leg. $C$ has one unit on a flight that is
+not forward, $1 \to 2$ $[7, 10]$, from a city to one it dominates. Then:
+
+* (a) no chain of $C$ that rides it (in any decomposition) has a forward swap that keeps the cut condition with
+  $p = 3$;
+* (b) the flows reachable from $C$ by single swaps that keep the cut condition at every step, each replacing any chain
+  of the current flow (any decomposition) by any passenger chain, forward or not, are four: $C$; $C$ with the third
+  chain's suffix replaced, $C_I \to 2$ $[0, 4]$, $2 \to 3$ $[32, 38]$, $3 \to C_G$ $[38, 42]$ for the chain $C_I \to 2$
+  $[0, 4]$, $2 \to C_G$ $[32, 42]$ of another decomposition; and two flows with one more unit on $1 \to 2$ $[1, 4]$.
+  None lies on forward flights;
+* (c) replacing the fourth and fifth chains together by $C_I \to 1$ $[2, 3]$, $1 \to C_G$ $[7, 16]$ and $C_I \to 2$
+  $[26, 30]$, $2 \to 3$ $[32, 38]$, $3 \to C_G$ $[38, 42]$ gives a flow on forward flights that meets the cut condition.
+
+*Status.* The plan can be checked by hand. (a) is a computation by the two methods of Proposition 10.5 (88,848 fronts,
+10,421 forward chains; the four chains that ride $1 \to 2$ $[7, 10]$ have 9,321, 9,170, 9,410 and 9,259 critical
+fronts). (b) is a breadth-first search over flows: for each flow and each of its chains, the passenger flight arcs that
+leave the region of a critical front are found by minimum cuts and every chain on the others is enumerated
+(`swap_closure`). For (c) the cut condition is checked by a minimum cut and the flow is flown by three planes
+(CP-SAT, simulated). The least makespan 42 is a CP-SAT result. A complete CP-SAT model of sequences of $q$ neutral
+swaps followed by a forward swap (`sequence_cpsat`) is infeasible for $q = 0, 1, 2$, a cross-check of (b). The first
+review found the flow, the second the closure and the pair of (c); `general_checks.py swap example` checks all.
+
+So both forms of Lemma 10.3 are false: on this flow, at the least makespan, no sequence of single swaps of any kind
+that keeps the cut condition reaches a flow on forward flights, while replacing two chains at once does. A proof by
+swaps has to replace several chains together, as §4.1 anticipated, or to choose its starting flow.
+
+## 11. The fractional relaxation
+
+Hoffman's theorem holds for real bounds, so Lemma 3.1 holds for real flows: a real passenger flow $C$ of $t$ units is
+flown by a real plane flow of value $p$ iff $W_C(T) \ge t - p$ at every front, for every real $p$. An argument that
+uses only the polyhedral structure of the set of passenger flows that meet the cut condition (a polymatroid or a
+submodular flow polytope, a forward point from its extreme points or from linear-programming duality), and not the
+integrality of $p$ or of the flows, would prove the real version: for every real $p$, if some real passenger flow
+meets the cut condition with $p$, some real flow on forward flights does. The real version is false.
+
+**Example 11.1 (fractional plans need rides that are not forward).** Take the line $C_I, 1, 2, 3, C_G$ with gaps
+5, 4, 3, 2 and a direct route of length 8 from $C_I$ to city 3: $d = (5, 9, 8)$, $\bar d = (9, 5, 2)$,
+$d_c(1, 2) = 4$, $d_c(2, 3) = 3$, $d_c(1, 3) = 7$; it satisfies (AΔ), $1 \prec 2$, $1 \prec 3$, and city 3
+dominates city 2 ($d_3 < d_2$, $\bar d_3 < \bar d_2$). Let $t = 3$ and $M = 22$. Then
+
+* (a) some fractional plan with all passenger flights has $51/23 \approx 2.217$ planes;
+* (b) every fractional plan whose passengers ride forward flights only has at least $9/4$ planes.
+
+So for $p = 51/23$ a real passenger flow meets the cut condition and no real flow on forward flights does.
+
+*Proof of (b).* Take the four fronts, given at $C_I, 1, 2, 3, C_G$,
+$$F_1 = (6, 1, -1, -1, -1), \quad F_2 = (12, 7, 3, 4, 2), \quad F_3 = (12, 13, 10, 7, 5), \quad
+F_4 = (12, 13, 17, 14, 12)$$
+(the durations are 5, 9, 8 from $C_I$, 4, 7, 3 between 1 and 2, 1 and 3, 2 and 3, and 9, 5, 2 to $C_G$; every
+difference is within them), and give each flight arc the weight $1/4$ times the number of these regions it leaves.
+A route of a plane crosses each front once, so it weighs at most 1. A forward chain leaves $C_I$ by 12, since
+$\Phi_0 = 10$; it waits across $F$ iff it is on the ground at some $a$ over $[F(a), F(a) + 1]$, and it never is at 1
+over $[13, 14]$ (from 1 every forward route to $C_G$ lasts at least 9), nor at 2 over $[17, 18]$ ($\bar d_2 = 5$).
+A location where a front takes the value $-1$ never counts (nothing waits over $[-1, 0]$). So it waits across $F_1$
+iff it leaves $C_I$ at 7 or later (it reaches 1 at 5 at the earliest); across $F_2$ iff it is at 1 over $[7, 8]$ (it
+cannot be at 2 by 3, at 3 by 4, at $C_G$ by 2, or still at $C_I$ at 13); across $F_3$ iff it is at 2 over $[10, 11]$
+(it cannot be at 3 by 7, since $d_3 = 8$, nor at $C_G$ by 5, nor still at $C_I$ at 13); across $F_4$ iff it is at 3
+over $[14, 15]$ or reaches $C_G$ by 12. It waits across at most one of them:
+leaving $C_I$ at 7 or later it reaches 1 at 12, 2 at 16 and 3 at 15 at the earliest, and $C_G$ at 17; at 1 over
+$[7, 8]$ it reaches 2 at 12, 3 at 15 and $C_G$ at 17 at the earliest; at 2 over $[10, 11]$ it cannot go to 3 (2
+and 3 are not crossed) and reaches $C_G$ at 16. So every forward chain leaves at least three regions by a flight and
+weighs at least $3/4$. For a fractional plan $(Y, C)$ with forward passengers, summing the weights over the flight
+arcs, $3 \cdot 3/4 \le \sum w\,C \le \sum w\,Y \le p$ (decompose $C$ into $t$ units of forward chains and $Y$ into
+$p$ units of routes). $\square$
+
+*(a) is a computation, certified in exact arithmetic* (`general_checks.py lp example`). HiGHS solves the linear
+program of the least number of planes of a fractional plan: $2.2174$ with all passenger flights, $2.25$ with forward
+ones (the same when every forward flight must also be full). The script rounds HiGHS's first solution to fractions
+(they come out with denominator 23) and checks in rational arithmetic that it is a fractional plan (flow
+conservation, $C \le Y$ on flight arcs, no passenger into $C_I$ or out of $C_G$) with $51/23$ planes. It also checks
+(b) twice: the four fronts against every forward chain, and HiGHS's duals of the rows $C \le Y$, rounded to
+fractions, as weights. By (b), every such plan has a unit on a flight that is not forward; in the one HiGHS returned
+it is $2 \to 3$, from a city to one that dominates it.
+
+So a proof of Question 3.4 has to use integrality: of $p$, or of the flows. In the `lp` runs of §12 the relaxations
+(all passenger flights, forward ones, exact ones) differed only on instances with two cities that are not crossed,
+and never by enough to separate two integers. In scratch runs that are not in the script (350 random instances with
+$p \in \{2, 3\}$, with and without such pairs) the least level at which the relaxation with $p$ planes is feasible was
+the least makespan with $p$ planes, for all plans and for exact plans, on every instance.
+
+## 12. Evidence and what remains
+
+**Runs** (`general_checks.py`, commands from `doc/theory/checks`; CP-SAT one worker per solve, HiGHS in its own
+process). Families of crossed instances under (AΔ), costs 0, $2 \le p \le 3$, $p < t \le 2p + 1$: `line` (line
+instances), `l1` (cities at points of the plane with the $L^1$ durations, as `near`, offsets up to 4), `metric`
+(shortest routes in random weighted graphs), `tree` (tree metrics), `chord` (a line with up to three shorter routes
+added, as in §§10–11); the suffix `_total` keeps instances whose cities are pairwise crossed.
+
+| Run | Cases | Result |
+|---|---|---|
+| `python3 general_checks.py swap line 300 4 2 3 5 8 3` | 300 line instances, $3 \le n \le 5$, $L \le 14$; 512 plans with as many rides that are not forward as possible (CP-SAT, proved optimal), at $M^*$, $M^* + 1$, $M^* + 2$ | 893 forward swaps; the shortcut of Remark 10.6 was not forward 30 times, and the search found another forward replacement each time; no other decomposition needed; every final forward system flown by $p(C)$ planes and simulated |
+| `python3 general_checks.py swap l1_total 300 5 2 3 5 7 3` | 300 pairwise crossed $L^1$ instances, $3 \le n \le 5$; 396 plans | 571 forward swaps; shortcut not forward 14 times; no other decomposition needed; all flown and simulated |
+| `python3 general_checks.py swap metric_total 300 6 2 3 4 8 3` | 300 pairwise crossed graph metrics, $3 \le n \le 4$; 399 plans | 614 forward swaps; shortcut not forward 11 times; no other decomposition needed; all flown and simulated |
+| `python3 general_checks.py swap l1 400 7 2 3 6 7 3` | 400 $L^1$ instances, $3 \le n \le 6$; 692 plans | 1,091 forward swaps; shortcut not forward 12 times; another decomposition needed 4 times; no forward swap in any decomposition 2 times, both with $t = 7$, $p = 3$: at the first a neutral swap first gave one (Proposition 10.5, with the two cities the flow does not use deleted), at the second the search found none (Proposition 10.7, likewise reduced); a swap of two chains at both |
+| `python3 general_checks.py every line 200 21 2 3 5 8 2` | 200 line instances, $3 \le n \le 5$; 174 flows of plans as above, at $M^*$ and $M^* + 1$ | 613 chains of these flows (any decomposition) that ride a flight that is not forward, 608 with critical fronts: each has a forward swap |
+| `python3 general_checks.py every l1_total 200 22 2 3 5 7 2` | 200 pairwise crossed $L^1$ instances, $3 \le n \le 5$; 132 flows | 762 such chains, 753 with critical fronts: each has a forward swap |
+| `python3 general_checks.py every metric_total 200 23 2 3 4 8 2` | 200 pairwise crossed graph metrics, $3 \le n \le 4$; 113 flows | 510 such chains, 482 with critical fronts: each has a forward swap |
+| `python3 general_checks.py swap metric 400 3 2 3 5 8 3` | 400 graph metrics, $3 \le n \le 5$; 598 plans | 999 forward swaps; shortcut not forward 9 times; no other decomposition needed; all flown and simulated |
+| `python3 general_checks.py swap chord 300 12 2 3 5 3 3` | 300 lines with chords, $3 \le n \le 5$, gaps up to 3; 548 plans | 928 forward swaps; shortcut not forward 5 times; another decomposition needed once; all flown and simulated |
+| `python3 general_checks.py q34 metric 600 2 2 3 5 8` | 600 graph metrics, $3 \le n \le 5$ | forward passengers reach the least makespan on all |
+| `python3 general_checks.py q34 l1 600 3 2 3 6 7` | 600 $L^1$ instances, $3 \le n \le 6$; 3 left out (a solve not finished) | the same on the 597 others |
+| `python3 general_checks.py q34 tree 600 4 2 3 5 6` | 600 tree metrics, $3 \le n \le 5$; 4 left out | forward passengers reach the least makespan on the 596 others |
+| `python3 general_checks.py q34 chord 500 11 2 3 6 3` | 500 lines with chords, $3 \le n \le 6$, gaps up to 3; 7 left out | the same on the 493 others |
+| `python3 general_checks.py pairs 6 2` | every two-city crossed instance under (AΔ) with hub durations up to 6 (847), with $(p, t) \in \{(2, 3), (2, 4), (2, 5), (3, 4), (3, 5)\}$: 4,235 | forward passengers reach the least makespan on all |
+| `python3 general_checks.py lp l1 300 5 2 2 5 6` (needs `highspy`) | 300 $L^1$ instances, $2 \le n \le 5$, $3 \le t \le 7$, about 13 sampled levels each between $\Phi_0$ and $3\Phi_0$ | pairwise crossed: 749 levels, the three relaxations agree at all; the others: 3,215 levels, forward above all at 3, exact above forward at none; the least integer above the two values never differs |
+| `python3 general_checks.py lp metric 300 8 2 2 4 8` (needs `highspy`) | 300 graph metrics, $2 \le n \le 4$ | pairwise crossed: 1,175 levels, no difference; the others: 2,562 levels, forward above all at 1, exact above forward at none; the integers never differ |
+
+**Hypotheses.** Lemmas 10.1 and 10.3 need no assumption on the durations beyond those of Lemma 3.1 (durations at least
+1, $M \ge \Phi_0$); Remark 10.6 uses (AΔ) for its timing. The instances of Propositions 10.4, 10.5, 10.7 and Example
+11.1 satisfy (AΔ), have a crossed pair and $p \le t$, so they lie within the hypotheses of Question 3.4 (Example 11.1
+for real $p$).
+
+**What is known about Question 3.4.** It holds on line instances (Corollary 2.3), on instances without a crossed pair
+(aligned instances: Theorem 5.12 of the note, machine-checked there, gives a plan without central flights), and for
+$p = 1$ or $t = p$ (Remark 2.5). In general it is open; it is Conjecture 2.1 at costs 0 without template order, and
+Conjecture 2.4 is stronger (template order, every forward flight full). The new runs add 2,286 random instances of
+four families and every two-city crossed instance with hub durations up to 6 (847 instances, five $(p, t)$ each),
+without a counterexample.
+
+**The precise gap.** By Lemma 10.3, Question 3.4 would follow from forward swaps of one chain at a time, possibly
+after neutral ones. What is known about this route:
+
+1. A given chain with a ride that is not forward need not have a forward swap (Proposition 10.4, proved by hand).
+   Another decomposition of the flow, or a neutral swap of another chain made first, can provide one.
+2. A flow can have no forward swap at all, at the least makespan of its instance (Proposition 10.5, computed), so form
+   (a) of Lemma 10.3 is false; a neutral swap followed by a forward swap reaches a forward flow there. From another
+   flow, also at the least makespan, no sequence of single swaps of any kind that keep the cut condition reaches a
+   forward flow, while replacing two chains at once does (Proposition 10.7, computed), so form (b) is false too. A
+   proof by swaps has to replace several chains together (§4.1 anticipated it), or to choose the flow it starts from;
+   no rule for either is known, and whether a bounded number of chains always suffices is open.
+3. Arguments on real flows cannot work (Example 11.1): the integrality of the flows or of $p$ must enter.
+
+Every failure found in the runs involves two cities that are not crossed, and the four examples have the same shape:
+a line with one shorter route added (from $C_I$ to its last city, or from its first city to $C_G$), which makes a city
+dominate its neighbour. On instances whose cities
+are pairwise crossed, the runs found a forward swap for every chain they tried, and the relaxations always agreed
+(the `line`, `_total`, `every` and `lp` runs above: 1,307 plans and 2,078 forward swaps; 1,885 chains of 419 flows;
+1,924 levels). This suggests the next target:
+
+**Conjecture 12.1 (forward swaps, pairwise crossed cities).** Assume (AΔ), every two cities crossed, every flight
+between two different locations at least 1, $1 \le p \le t$ and $M \ge \Phi_0$. If a passenger flow meets the cut
+condition with $p$, every chain of it that rides a flight that is not forward has a forward swap that keeps the cut
+condition.
+
+*Tested range* (the `line`, `_total` and `every` runs above): plans with as many rides that are not forward as
+possible, at the least makespan and above, $p = p(C)$ (the least number of planes of the flow; for a larger $p$ no
+front is critical and every chain has a forward swap); in the `swap` runs, at every step, the first chain of the
+current decomposition that rides a flight that is not forward; in the `every` runs, every chain of the flow (any
+decomposition) that does; $3 \le n \le 5$, $2 \le p \le 3$, $t \le 2p + 1$, symmetric tables. Not tested: larger
+instances, directed tables, flows that are not those of such plans.
+
+By Lemma 10.3 it implies Question 3.4 on such instances, which contain the line instances (where Question 3.4 is
+Corollary 2.3). It is stated for every chain, so that, there, the decomposition would not matter. On lines the line
+paper's chain of last crossings is the natural replacement; in general a forward chain chosen from $\kappa$ alone can
+leave a front that $\kappa$ waits across (§4.1), so the critical fronts, which depend on the other chains, have to
+enter. Instances with pairs of cities that are not crossed need a separate idea: when no pair is crossed, the aligned
+theorem makes central rides useless, but when both kinds of pairs are present a given flow can have a ride that is
+not forward that no forward swap removes (Propositions 10.4, 10.5), or that no sequence of single swaps removes
+(Proposition 10.7), and fractional plans can need such rides (Example 11.1).
+
+Since Question 3.4 stays open, neither Conjecture 2.4 nor Conjecture 2.1 is proved at costs 0 here, and the costs
+(§5) were not attempted in this round either.
+
+
+## 13. Review of §§10–12
+
+**Independent adversarial review.** A reviewer who had not taken part in the work was given the paper and the script,
+asked to check every proof step by step and to probe the claims with scripts of its own in pure Python (the solver
+outputs were given to it). It found Lemmas 10.1 and 10.3, the proof of Proposition 10.4 and the logic of the
+certificate of Example 11.1 correct. It checked by hand every leg and hand-over of the plans of Propositions 10.4
+and 10.5, the nine differences of each front, which chain crosses which front and how, and the five forward routes
+of Proposition 10.4(b); with its own code it recounted the fronts (15,060 and 32,108), the forward chains (498 and
+8,499), the critical fronts (1,038; 5,636 and 4,836) and the replacements of $\kappa^\circ$ (9, $\kappa''$ among them);
+it solved the two linear programs of Example 11.1 exactly (fractions, its own minimum cut), getting $51/23$ and $9/4$;
+and it tested Conjecture 12.1 on every chain of the flows of random plans (lines: 8,085 chains; pairwise crossed,
+$n \le 4$: 4,819; no counterexample; one on 5,894 chains of lines with chords, as a calibration). Its findings, all
+taken into account:
+
+1. *Error.* The paper concluded from Proposition 10.5 that "some flows need two chains replaced at once". False: a
+   neutral swap followed by a forward swap reaches a forward flow there (the sequence now in Proposition 10.5). Lemma
+   10.3 now has two forms, (a) forward swaps only, which Proposition 10.5 refutes, and (b) with neutral swaps first,
+   which no example refutes; §§0, 10 and 12 were rewritten accordingly.
+2. *Overclaim.* "The chain has to be chosen with a decomposition" was too strong: in Proposition 10.4 a neutral swap
+   of $\pi_4$ first also works; now part (d). The aligned paper's normal form exchanges the futures of planes, so it
+   is called analogous; the critical fronts depend on the path $\kappa$, not on a decomposition of $C - \kappa$.
+3. *Overclaim.* "A given flow can need [rides that are not forward]": both flows have forward flows at the same $p$
+   and $M$; now "a ride that no forward swap removes".
+4. *Overclaim.* Statements about the runs read as facts ("every failure involves…", "always worked"); now said of
+   the runs of §12.
+5. *Gap.* Conjecture 12.1 had no tested range, and the `swap` runs test only the first chain of the current
+   decomposition at each step. A tested range was added, with $p = p(C)$ explained, and the mode `every` tests every
+   chain of a flow (§12).
+6. *Script.* The claim of Proposition 10.5 about replacing two chains was not checked by `swap example`; it now checks
+   the sequence of swaps, the plan of the final flow and the swaps of two chains.
+7. Conjecture 2.4 was called an equivalent form of Question 3.4; it is stronger.
+8. "Dominate" was not defined (and $d_2 = d_3$ in Propositions 10.4 and 10.5); defined in §10, weakly.
+9. Lemma 10.1(b) is used for $C - \kappa$; now stated for any nonnegative function on waiting arcs. Lemma 10.3's
+   conclusion is now at a fixed instance, $p$ and $M$, and starts from the flow that Question 3.4 gives.
+10. Remark 10.6 now says how the shortcut goes from $C_I$ to $C_G$ (through $\kappa$'s first city, by (AΔ)).
+11. §11 described HiGHS's outputs (denominator 23, weights in quarters, the rider of $2 \to 3$) as if the script
+    enforced them; reworded. The reviewer's four fronts of weight $1/4$ replace the dual certificate as the proof of
+    (b), now by hand; the scratch observation is labelled as not in the script, and the relaxations compared are named.
+12. *Script.* `q34 example` ran the LP example, `lp example` printed an empty summary line, a docstring cited Lemma
+    10.2 for 10.3, and the `chord` family can draw a plain line (§12 now says "up to three shorter routes").
+13. §0: hypotheses of the new rows completed; "(AΔ)" for a fixed instance now reads "satisfies (AΔ)".
+
+*After the review.* Finding 1 led to Proposition 10.7: the second flow without forward swap of the runs, reduced to
+three cities, was checked for sequences of neutral swaps followed by a forward swap (a complete CP-SAT model).
+
+*Second round.* The same reviewer checked the revision (the plans of Propositions 10.5 and 10.7 again, the hand proof
+of Example 11.1(b), the new code, the totals of §12, the completeness of the CP-SAT model of sequences) and found:
+
+1. *Understatement.* Proposition 10.7 claimed only "no sequence of at most three neutral swaps"; the reviewer computed
+   the closure of the flow under single swaps of any kind that keep the cut condition (four flows, none forward,
+   cross-checked against the script's minimum cuts), which refutes form (b) of Lemma 10.3 and makes the round-one
+   statement "some flows need two chains replaced at once" true for this flow. Proposition 10.7 now states it, the
+   script computes the closure independently (`swap_closure`, the same four flows), and §§0, 9, 10, 12 were rewritten.
+2. The forward flow of Proposition 10.7 can be given by hand: the swap of two chains now in (c).
+3. Proposition 10.7(a) is now checked by front enumeration as well as by minimum cuts (the counts agree with the
+   reviewer's).
+4. Example 11.1(b): three exclusions were tacit (reaching $C_G$ by 2 or by 5, being at 3 over $[7, 8]$, the values
+   $-1$); now stated.
+5. *Script.* `every_chain` silently tested only the first 300 chains of a flow; it now fails above 3,000, and the `every`
+   runs were repeated. The truncation in `neutral_then_forward`'s random search is documented.
