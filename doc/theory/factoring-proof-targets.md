@@ -298,6 +298,14 @@ portfolio. Neither application is established, and partial-information factoring
 already has relevant methods, including [1]; a certificate alone is not novel.
 No cryptographic-size capability follows from the current exponent or timings.
 
+The subsequent [CRT investigation](factoring-crt-results.md) has now tested a
+group-aware rounded recurrence. It produces real combined exclusions, but its
+identical direct DP has the same pruning power without proof overhead, and
+many tested coarse representations cannot exclude any interval. Do not repeat
+this candidate by increasing its budget. Any successor must state a distinct
+source of arithmetic compression or an explicit reuse benefit before integration.
+The broader targets below remain obligations, not achieved results.
+
 Proceed in this order:
 
 1. Build on the direct arithmetic-to-tight-fill transfer and shared scalar

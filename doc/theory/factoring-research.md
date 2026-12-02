@@ -13,6 +13,16 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
+## Latest certificate investigation
+
+The [combined modular experiment](factoring-crt-results.md) preserves one choice
+per CRT group and obtains independently checked joint exclusions. Its rounded
+multiple-choice DP has the same pruning power as a direct rolling calculation,
+with additional certificate overhead. The 120-query development cohort and
+query-independent envelope-coverage audit establish no useful factoring
+advantage. This generator is stopped as an acceleration candidate; the broader
+research target remains open.
+
 ## Current result
 
 We now have a complete deterministic arithmetic factoring candidate:

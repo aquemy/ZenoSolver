@@ -62,6 +62,11 @@ jobs:
           python3 doc/theory/checks/factoring_modular_price_control.py --output doc/theory/checks/factoring_modular_price_results.json
           python3 -O doc/theory/checks/factoring_modular_price_control.py --output /tmp/factoring-modular-optimized.json
           cmp doc/theory/checks/factoring_modular_price_results.json /tmp/factoring-modular-optimized.json
+      - name: Reproduce joint CRT certificates and arithmetic comparisons
+        run: |
+          python3 doc/theory/checks/factoring_crt_controls.py --output doc/theory/checks/factoring_crt_results.json
+          python3 -O doc/theory/checks/factoring_crt_controls.py --output /tmp/factoring-crt-optimized.json
+          cmp doc/theory/checks/factoring_crt_results.json /tmp/factoring-crt-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
