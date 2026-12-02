@@ -741,9 +741,11 @@ the Lean `zeno-check` accepts 39,995, exceeds 120 s on 14 (all aligned controls 
 exited with an error on one: `ns-aligned`, n = 12, p = 6, t = 18, draw 13, an aligned control, not a
 crossed instance. `run.py` counts any non-zero exit as a rejection and did not keep the checker's
 output. Run again three times, this instance gives one and the same certificate, which `zeno check`
-accepts and on which the Lean checker does not finish in 600 s. So the rejection is not reproduced,
-and a checker killed under load is the likely cause, but this is not established. `summary.json`
-says `passed: false` for this reason alone.
+accepts. Left to finish, the Lean checker accepts it too, after 50 minutes and with 32.7 GB of
+memory at its peak (11 `balanced` and 18 `roles` gaps). So the rejection is not reproduced. A
+checker killed for memory before its 120 s, while others ran beside it, is the likely cause; the
+run kept no trace that would establish it. `summary.json` says `passed: false` for this reason
+alone, and it is left as the run wrote it.
 
 **What zeno certifies is true, on everything checked.** The flow model contradicts none of the 1,292
 certified bounds it checked on 536 sampled instances, and for one plane zeno's points are the front
