@@ -21,7 +21,7 @@ crossed pairs included. This paper states them.
 4. **The table** of what is guaranteed for $(n, p, t)$ (§5), and what the solver `zeno` reports and certifies of it
    today (§6).
 5. **The first rung, $t = p + 1$** (§7). With one more passenger than planes, a plan is $p$ routes and one *return
-   thread*: a sequence of empty flights from $C_G$ back to $C_I$, each leaving no later than the previous one arrives
+   thread* (and possibly closed walks of empty flights, which can be deleted): a sequence of empty flights from $C_G$ back to $C_I$, each leaving no later than the previous one arrives
    unless a plane waits there in between. This gives a third lower bound, the *return bound* $B$, a bottleneck over
    the routes from $C_G$ to $C_I$, valid for every $t > p$; it is the least makespan as soon as $p \ge n + 1$. For
    every $p$, under (AΔ), the front is the Pareto set of a finite list of *run configurations* with closed-form
@@ -54,7 +54,7 @@ a plan without central flight (Definition 1.1).
 | Corollary 4.2: the cheapest point is that of the plans without central flight | $c_{\min} > 0$ and any table; or (T) and no two crossed cities both of cost 0 | proved |
 | Proposition 4.3: $t\gamma_w(M) + r\gamma_e(M) \le F(M) \le s\gamma_1(M)$, and $F((2\lceil t/p\rceil - 1)M) \le (2 - p/t)F(M)$ | (T) | proved |
 | Example 4.4: with $p \mid t$ the front between its two ends need not be that of the plans without central flight | five cities, (AΔ), $t = 4$, $p = 2$ | computed (the flow model); the plan by hand |
-| Lemma 7.1: with $t = p + 1$, a plan is $p$ routes and one return thread | flights at least 1 | proved (the flow model) |
+| Lemma 7.1: with $t = p + 1$, a plan is $p$ routes and one return thread, and closed walks of empty flights | flights at least 1 | proved (the flow model) |
 | Theorem 7.2: every plan with $t > p$ has makespan at least the return bound $B$ | (T), flights at least 1 | proved |
 | Proposition 7.3, Corollary 7.4: chain plans; $t = p + 1$ and $p \ge n + 1$: the least makespan is $B$ | (T), flights at least 1 | proved |
 | Lemma 7.6: a plan with $t = p + 1$ gives one, with landings among its own, whose return thread visits every location once | flights at least 1 | proved |
@@ -472,7 +472,7 @@ of cost 0. The rows that use $B$ need every flight between two different locatio
 | crossed pairs, $p \mid t$, $t \ge 2p$ | (T), hub durations $\ge 1$ | fastest point exact: $((2t - p)c_0, (2t/p - 1)\Phi_0)$; cheapest point exact; front exact below $C_\times$; elsewhere the envelope of §4, and central flights can pay there (Example 4.4) | Theorems 3.2, 4.1, Corollary 4.2, Proposition 4.3 |
 | crossed pairs, $p \nmid t$ | (T) | fastest makespan in $[\max(L, B), M^*_{\rm NS}]$, with $M^*_{\rm NS}/L \le (2\lceil t/p\rceil - 1)/(2t/p - 1)$ and the forms of Corollary 2.7; exact if a city is closest to both hubs; cheapest point exact; front exact below $C_\times$; elsewhere the envelope | Theorems 2.6, 4.1, 7.2, Corollaries 2.7, 4.2 |
 | $t = p + 1$, $p \ge n + 1$ | (T), flights $\ge 1$ | fastest makespan exact: the return bound $B$ | Corollary 7.4 |
-| $t = p + 1$, any $p$ | (AΔ), flights $\ge 1$ | whole front exact: the Pareto set of the run configurations, a finite list with closed-form makespans; fastest makespan in $[\max(B, W^+), B_p]$, and equal to $B$ when a best return route has at most $p$ flights | Theorem 7.7, Theorem 7.2, Proposition 7.3 |
+| $t = p + 1$, any $p$ | (AΔ), flights $\ge 1$ | whole front exact: the Pareto set of the run configurations, a finite list with closed-form makespans; for $p \ge 2$, fastest makespan in $[\max(B, W^+), B_p]$, and equal to $B$ when a best return route has at most $p$ flights | Theorem 7.7, Theorem 7.2, Proposition 7.3 |
 
 *What $n$ changes.* Nothing for $p = 1$, for $t = p$, or in the bounds $L$ and $U$ beyond the choice of the cities
 that attain $\Phi_0$, $d_{\min}$, $\bar d_{\min}$ and $\min_x M_x$. Otherwise $n$ acts through the crossed pairs: with
@@ -580,7 +580,8 @@ A reversed waiting arc is a passenger who waits without a plane, and a flight ar
 sequence of flights, the first out of $C_G$ and the last into $C_I$, each leaving where the previous one arrives,
 either no later than that arrival (a passenger left by the later flight's plane waits there for the earlier flight's
 plane), or later, with planes on the ground there in between. This is the *return thread*: with $r = 1$ the backward
-flow is one path, and the forward flow $C$ is $t$ journeys.
+flow is one path, besides closed walks of empty flights and waits, which Lemma 7.6 removes, and the forward flow $C$
+is $t$ journeys.
 
 **Theorem 7.2 (the return bound).** Assume (T). On the locations, give the flights the weights
 $$\omega(C_G \to y) = \Phi_0 + 2\bar d_y,\qquad \omega(y \to x) = d_y + d_c(y, x) + \bar d_x,\qquad \omega(y \to C_I)
@@ -675,7 +676,8 @@ $$\mathrm{dep}_{i+1} \;\le\; \mathrm{dep}_i + \ell_i \qquad (1 \le i < m).$$
 The *makespan* of the configuration is the least latest arrival over its timetables ($\infty$ if it has none), and its
 *cost* that of the landings of its planes.
 
-The timetables are the solutions of a system of difference constraints, so the makespan is the largest weight of a
+(If a block has $e_i$ and then $e_{i+1}$, the plane flies them one after the other and $\mathrm{dep}_{i+1} =
+\mathrm{dep}_i + \ell_i$.) The timetables are the solutions of a system of difference constraints, so the makespan is the largest weight of a
 path in a graph on the flights of the route: a maximum of finitely many sums of durations, a closed form for each
 configuration. The chain plans are the configurations with blocks of one flight, where it is the formula of
 Proposition 7.3. The plan of Example 5.10 of the note is the configuration with the route $C_G \to 2 \to 1 \to C_I$,
@@ -703,8 +705,8 @@ Y'$ on them. It contains a path: a contradiction. So the nodes of $P'$ at each l
 then left by at most one flight of $P'$, so the flights of $P'$ form a walk from $C_G$ to $C_I$ that repeats no
 location. The last claim is Lemma 7.1, and the landings of the plan are those of $Y'$. $\square$
 
-In the second case the planes of the loop stay on the ground: the loop's flights were empty, and $C = Y' - \chi_{P'}
-= Y'' - \chi_{P''}$ is the same passenger flow, on fewer flights. The proof does not use the central table.
+In the second case the planes of the loop stay on the ground: the loop's flights were empty, and, when the walk
+obtained is a path $P''$, $C = Y' - \chi_{P'} = Y'' - \chi_{P''}$ is the same passenger flow, on fewer flights. The proof does not use the central table.
 
 **Theorem 7.7 (run configurations give the front for $t = p + 1$).** Let $t = p + 1$.
 
@@ -724,7 +726,9 @@ $H(Y)$ without repeated node, the cities being distinct. Lemma 7.1 gives the pas
 
 (b) By Lemma 7.6 we may take the plan's $Y$ and a thread $P$ whose nodes at each location are consecutive. The *runs*
 of $P$ are its maximal sub-paths of flight arcs and forward waiting arcs, $R_1, \dots, R_q$ in the order of $P$, with
-$R_i$ from $(u_i, \mathrm{dep}_i)$ to $(v_i, \mathrm{arr}_i)$. Each contains a flight arc, as $P$ repeats no node; $u_1
+$R_i$ from $(u_i, \mathrm{dep}_i)$ to $(v_i, \mathrm{arr}_i)$. Each contains a flight arc: a run of forward waits alone would lie between two waits back at one location, and $P$
+repeats no node; and $P$ neither begins nor ends with a forward arc, as no arc leaves $(C_G, M)$ or enters $(C_I,
+0)$ forward, flights lasting at least 1. So $u_1
 = C_G$, $v_q = C_I$, $v_i = u_{i+1}$, the locations $u_1, v_1, \dots, v_q$ are distinct, and consecutive runs are
 separated by reversed waiting arcs: $\mathrm{dep}_{i+1} < \mathrm{arr}_i$.
 
@@ -765,7 +769,8 @@ only; the key step, Lemma 7.6, was found by the reviewer (§11).
 
 **What is proved, and what is not.** For $t = p + 1$ under (AΔ) the front is that of the run configurations, and the
 least makespan is their least makespan: $B$ when a best return route has at most $p$ flights (Corollary 7.4, under (T)
-alone), and otherwise a value in $[\max(B, L), B_p]$ for which no formula simpler than the list is known. The list is
+alone), and otherwise, for $p \ge 2$, a value in $[\max(B, W^+), B_p]$ (the segment bound is at most $B$ here) for which no
+formula simpler than the list is known; for $p = 1$ it is $3\Phi_0$. The list is
 finite but long: the return routes are the sequences of distinct cities, and the blocks the partitions of their
 flights into ordered lists. Theorem 7.7 does not say that few flights per plane suffice: with $p \le n$ a plane may
 fly several flights of the route, as in Example 5.10 of the note. Under (T) alone part (b) is not proved: a direct
@@ -820,7 +825,8 @@ and Theorem 7.2.
 * **$p \le t$:** everywhere ($r \ge 0$; (N1); (N4)).
 * **Hub durations at least 1:** Theorem 3.2 only (a city with $d_x = 0$ and $\bar d_x > \Phi_0$ is reached from $C_I$
   by a leg that is tight for both potentials).
-* **Every flight at least 1, no flight $x \to x$:** §7, for the time-expanded network to have no cycle.
+* **Every flight at least 1, no flight $x \to x$:** §7, for the time-expanded network to have no cycle, and for a
+  thread to begin and end with a wait back.
 * **(AΔ):** Theorem 7.7(b) only (direct flights are shortest routes). Theorem 7.2, Proposition 7.3 and Corollary 7.4
   need (T); Lemmas 7.1 and 7.6 and Theorem 7.7(a) no assumption on the table.
 * **Integrality of the durations and of the times** is used in the roundings of Proposition 2.1 and Lemma 2.4(d), and
@@ -843,7 +849,7 @@ statements and prove none.
 |---|---|---|
 | `sched` | $C^*(r, p; a, b)$ for $a, b \le 7$, $p \le 5$, $r \le 3p$: 3,150 cases, against a dynamic programme | Lemma 2.4(b), (c), (d) at each; $C^*$ is the lower bound of (d) on 2,731 and the upper bound on 2,528; $C^*(3, 2; 4, 6) = 16$, strictly between 15 and 17 |
 | `onecity 40 7 3` | 1,600 random role configurations at one city ($d, \bar d \le 6$, $p \le 6$, up to 8 links); 960 (city, $t$, $p$) with $p \le 4$, $t \le 3p$ | each configuration scheduled by the sorted matching and its template simulated: the makespan is the largest role load (Lemma 2.3); the least makespan of the flow model is $w + 2C^*$ (no plan one below), and the template of an optimal configuration is simulated (Proposition 2.5(b)) |
-| `fastest F 30 11 3`, F = `line`, `l1`, `metric`, `tree`, `chord`, `map`, `tight`, `loose` | 240 instances (47 with a city closest to both hubs, 26 aligned), $p \le 4$, $p \le t \le 3p$: 5,753 (instance, $t$, $p$), and 7 left out (a solve not finished in 120 s) | the search for $M^*$ starts at the bound $W$ of the note. $\max(L, B) \le M^* \le M^*_{\rm NS} \le U$ at each. $p \mid t$ (2,875 cases): $L = M^* = U$. A city closest to both hubs: segment bound $= M^* = U$. $p \nmid t$ (2,878 cases): the bracket $[\max(L, B), M^*_{\rm NS}]$ closes at 2,035; $M^* = \max(L, B)$ at 2,376; $M^* = M^*_{\rm NS}$ at 2,494; the largest lower bound is the work bound at 2,148, the segment bound at 1,035, the return bound at 930; $W^+ = W + 1$ at 1,284. Largest ratios for $1 < t/p < 2$ and for $2 < t/p < 3$: $M^*_{\rm NS}/\max(L, B)$ 1.400 and 1.278; $M^*/\max(L, B)$ 1.286 and 1.240; $M^*_{\rm NS}/M^*$ 1.400 and 1.182; $U/W^+$ 1.792 and 1.286 (proved bounds 3 and 5/3) |
+| `fastest F 30 11 3`, F = `line`, `l1`, `metric`, `tree`, `chord`, `map`, `tight`, `loose` | 240 instances (47 with a city closest to both hubs, 26 aligned), $p \le 4$, $p \le t \le 3p$: 5,751 (instance, $t$, $p$), and 9 left out (a solve not finished in 120 s; their number depends on the load of the machine) | the search for $M^*$ starts at the bound $W$ of the note. $\max(L, B) \le M^* \le M^*_{\rm NS} \le U$ at each. $p \mid t$ (2,873 cases): $L = M^* = U$. A city closest to both hubs: segment bound $= M^* = U$. $p \nmid t$ (2,878 cases): the bracket $[\max(L, B), M^*_{\rm NS}]$ closes at 2,035; $M^* = \max(L, B)$ at 2,376; $M^* = M^*_{\rm NS}$ at 2,494; the largest lower bound is the work bound at 2,148, the segment bound at 1,035, the return bound at 930; $W^+ = W + 1$ at 1,284. Largest ratios for $1 < t/p < 2$ and for $2 < t/p < 3$: $M^*_{\rm NS}/\max(L, B)$ 1.400 and 1.278; $M^*/\max(L, B)$ 1.286 and 1.240; $M^*_{\rm NS}/M^*$ 1.400 and 1.182; $U/W^+$ 1.792 and 1.286 (proved bounds 3 and 5/3) |
 | `exact F 30 12 3`, F = `chord`, `map`, `l1`, `tight`, `loose` | 150 instances with costs 0 to 9; $t = p \le 4$ at every crossing weight and one below: 2,712 levels; $(t, p) = (4, 2), (6, 2), (6, 3)$: 450 cases | $F(M) = t\,\gamma_w(M)$ at each level (Theorem 3.1); no plan below $(2q - 1)\Phi_0$ and $F = s\,c_0$ there, at each case (Theorem 3.2) |
 | `envelope F 30 13 3`, F = `line`, `l1`, `metric`, `chord`, `map`, `tight`, `loose`; `envelope F 30 17 3 1`, F = `chord`, `map`, `tight` (costs 1 to 9) | 300 instances, $(t, p) = (2, 1), (3, 2), (4, 2), (4, 3), (5, 3), (5, 2)$: 1,800 cases, 9,718 levels from the least makespan to the cheapest point | $F \le F_{\rm NS}$ and Theorem 4.1 at every level: $F < F_{\rm NS}$ at 659 levels, each with $F \ge C_\times$, and $F = F_{\rm NS} \le C_\times$ at 3,709; the cheapest point is that of the plans without central flight at each of the 1,794 cases under the hypothesis of Corollary 4.2; Proposition 4.3: both envelopes at every level, and $s\,\gamma_1(\kappa M) \le (s/t)\,F(M)$ at 9,057 |
 | `more F 30 18 3`, F = `line`, `l1`, `metric`, `tree`, `chord`, `map`; `more hside 40 18 3` | 2,160 chain plans on random routes, crossing cities and costs; 720 (instance, $t$, $p$) with one cheapest city; 40 tables that are least for (H), 29 of them violating (T): 585 levels with $t = p$ and 240 (instance, $t$, $p$) | Proposition 7.3: the cost and the makespan of each plan, simulated; Corollary 4.2: $M_{\rm cheap} = w_z + 2C^*$; under (H) alone: Theorem 3.1 at each level, and $L \le M^* \le M^*_{\rm NS} \le U$ with equality when $p \mid t$ |
@@ -860,7 +866,10 @@ processes, which does not change its result.)
 
 *What the checks rest on.* Every mode but `fastest` and `more hside` starts its search for the least makespan at the
 bound $L$ of Theorem 2.6, so it rests on that bound; `fastest` and `more hside` start at the bound $W$ of the note and
-so test $L$. In `solver` the truth for $p = 1$ is `zeno front --no-handover`, the C++ counterpart of the verified
+so test $L$. The oracle restricts the passengers to the flights that neither arrive in $C_I$ nor leave $C_G$ (the model of
+the general paper, which loses no plan), reads the central table as symmetric, and gives the return bound by
+shortest routes, which is the closed form of Theorem 7.2 by the second half of its proof: the script does not test
+that half, nor directed tables (the second reviewer did, §11). In `solver` the truth for $p = 1$ is `zeno front --no-handover`, the C++ counterpart of the verified
 `solveFrontNH`, not the flow model. The families under (AΔ) have a crossed pair and no two cities with the same pair
 $(d, \bar d)$; aligned instances and such ties occur in `tight`, `loose` and `hside` only.
 
@@ -943,16 +952,31 @@ then Conjecture 7.7 on 35,226 least makespans and 2,210 fronts. Its findings, al
     Corollary 2.7; integrality in §8; "is not" for "need not be" in Example 4.4. Corrected.
 
 *Before the review.* The samples of §6 and of `divisible` suggested that central flights never pay when $p$ divides
-$t$: the two fronts were the same on 820 cases. The fractional relaxation was run as a kill test, as §15 of the
+$t$: the two fronts were the same on 720 cases. The fractional relaxation was run as a kill test, as §15 of the
 general paper asks, found a gap on 3 of 200 instances, and CP-SAT confirmed each at an integer $(t, p)$: Example 4.4.
 No statement was made from the samples.
 
-*Second round.* A second reviewer was given the rewritten §7; its report is pending.
+**Second round.** A second reviewer, who had seen neither the first report nor the earlier text, was given §7 as
+rewritten, with Lemma 7.6 named as the step to attack, and the four corrections of findings 1, 2, 6 and Example 4.4.
+It found no error in Lemma 7.1, Theorem 7.2, Proposition 7.3, Corollary 7.4, Lemma 7.6 or Theorem 7.7, re-derived by
+hand (the bound on the shortest routes under (T) and the order of the two replacements in Theorem 7.2; the three
+sub-cases of $Y'' \ge 1$ on the wait $W$ in Lemma 7.6; the three uses of (AΔ) in Theorem 7.7(b), which needs no
+symmetry of $d_c$), and no counterexample: with a flow model of its own for directed tables, the front of all plans
+was that of the run configurations on 351 fronts of 117 instances under (AΔ), 104 of them with $d_c(i, j) \ne d_c(j,
+i)$; on tables under (T) that violate (AΔ), where Theorem 7.7(b) is not claimed, the closed-form $B$ was a lower
+bound at 680 cases, and the least makespan was that of the run configurations at all 510 with $p \le 3$. Its
+findings, all taken into account: the closed walks of empty flights were dropped where Lemma 7.1 is paraphrased; the
+remark after Lemma 7.6 held only when the walk is a path; $B_p$ is not defined for $p = 1$, and two brackets were
+written with $W^+$ and with $L$; "each run contains a flight" needed two more facts, one of which is a use of
+"flights at least 1" that §8 did not list; a block with two consecutive flights of the route was not explained in
+Definition 7.5; open point 1 doubted directed tables without reason; and §9 did not say that the script's oracle
+restricts the passengers' flights, reads the table as symmetric, and does not test the second half of the proof of
+Theorem 7.2. It notes that $n = 5$ with $p \le n$ and $M^* > B$ is nearly untested (12 cases, 11 with $M^* = B$).
 
 **Open points.**
 
-1. Theorem 7.7 under (T) alone, and for directed tables beyond what its proof gives; and all of §7 in Lean, where
-   there is no flow model.
+1. Theorem 7.7(b) under (T) alone (no failure was found, §11); and all of §7 in Lean, where there is no flow model.
+   The proofs of §7 do not use the symmetry of $d_c$.
 2. The least makespan for $t = p + 1$ and $p \le n$ in closed form: it is the least run configuration, and no
    formula in $(d, \bar d, d_c, p)$ simpler than the list is known.
 3. The cost at the fastest makespan when $p$ does not divide $t$, and the front between $C_\times$ and the fastest
