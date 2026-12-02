@@ -13,15 +13,34 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest certificate investigation
+## Latest relation and nonlinear-certificate probes
 
-The [combined modular experiment](factoring-crt-results.md) preserves one choice
-per CRT group and obtains independently checked joint exclusions. Its rounded
-multiple-choice DP has the same pruning power as a direct rolling calculation,
-with additional certificate overhead. The 120-query development cohort and
-query-independent envelope-coverage audit establish no useful factoring
-advantage. This generator is stopped as an acceleration candidate; the broader
-research target remains open.
+The [bounded relation experiment](factoring-relations-results.md) refutes the
+proposed scalar dominance rule and implements an exact replacement. All three
+matched methods return the same 701 bounded candidates and 345 smooth relations
+across 56 queries. A dependency-basis proof establishes factor existence within
+a fixed collection for odd inputs with a unit factor base. It does not guarantee
+enough useful relations. The range join takes 134.051 ms against 89.785 ms for
+the informed residue comparator in the small local timing diagnostic.
+
+The [nonlinear modular certificate](factoring-signature-certificate.md) connects
+exact arithmetic moments with a squared polynomial majorant of modular survivors.
+Degree two excludes 8 of 9 held-out empty queries surviving every single-prime
+and two-prime test. Its generation and independent checking take about 150.7 times
+the direct interval sieve in the separate local diagnostic. The independence
+model also exposes a low-degree limitation. These are correct arithmetic results,
+with no established novelty or useful factoring acceleration.
+
+Both naive implementations are stopped as acceleration candidates. The next
+proposal must make joint arithmetic information cheaper: a sound block exclusion
+for relation search, or affordable low-degree correlation computations with a
+proved advantage on a growing input family. Merely reducing candidate counts or
+increasing polynomial degree does not satisfy that requirement.
+
+The earlier [combined CRT experiment](factoring-crt-results.md) likewise provides
+checkable joint exclusions, but its rounded multiple-choice DP has the same
+pruning power as a direct rolling calculation with additional proof overhead.
+The broader research target remains open.
 
 ## Current result
 

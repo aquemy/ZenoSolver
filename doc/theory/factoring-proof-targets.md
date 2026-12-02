@@ -15,6 +15,23 @@ This specification is dated 2026-12-02 and audits implementation commit
 established. No new performance run is reported here. Existing mathematical
 results are informal proofs; the arithmetic search is not Lean-formalized.
 
+## Latest bounded probes
+
+The subsequent [relation-search milestone](factoring-relations-results.md) and
+[nonlinear-certificate diagnostic](factoring-signature-certificate.md) execute
+separately frozen small protocols. Their records do not constitute the broader
+factorization evaluation proposed in section 7. Scalar relation dominance is
+refuted; exact relation joins and joint modular exclusions are validated. Neither
+prototype beats its stronger matched direct arithmetic comparator locally.
+
+The next theorem target is now narrower: identify an explicit growing family
+where productive relation blocks or low-degree modular correlations can be
+computed cheaply enough that total saved work exceeds construction and checking.
+Preserve relation dependencies, charge failed probes, and compare with the same
+arithmetic information available to the baseline. The certificate's independent-
+bit model rules out assuming exponential sieve savings from fixed polynomial
+degree alone. No new general factoring bound follows from these probes.
+
 ## 1. Problem and cost model
 
 Let N >= 2 and L = floor(log2 N)+1. Keep three output contracts separate:
