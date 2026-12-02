@@ -1,8 +1,8 @@
 # Count-first comparator supplement
 
 This supplement is fixed after the original three-method exhaustive correctness
-run, but before any complete-search timing run and before implementation of the
-additional comparator. It strengthens the protocol in section 8 of
+run, before inspection of any complete-search timing results and before
+implementation of the additional comparator. It strengthens the protocol in section 8 of
 [factoring-convex-closure-barrier.md](factoring-convex-closure-barrier.md).
 
 An independent implementation review identified a possible attribution problem:
@@ -25,13 +25,19 @@ rank-plus-four variants must have identical visited node counts; peeling must
 visit no more nodes than either. Include mutation controls for the new mode.
 
 Use the original fifteen integers, timeout, full-cost definition and five
-repetitions, now cycling all four methods. No complete-search timing has yet
-been observed. Preserve all methods, queries and raw repetitions, including
-failures; do not select a winner's test order or threshold afterwards. Report
+repetitions in a separate follow-up cycling all four methods. No complete-search
+timing result had been inspected when this amendment was selected. Preserve the
+original three-method timing run separately, as well as every method, query and
+raw repetition in the follow-up, including failures; do not select a winner's test order or threshold afterwards. Report
 both rank-plus-four schedules rather than treating the added comparator as
 universally stronger.
 
-**Protocol amendment:** the original three-method timing rotation becomes a
-four-method rotation following independent code review. This is a documented
-pre-timing amendment, not an unchanged original protocol or an independent new
-input cohort. No input generation, degree, refinement policy or timeout changes.
+**Chronology correction and protocol amendment:** the original three-method
+timing process started concurrently with preparing this supplement, before the
+implementing agent received its committed notification. The initial supplement
+therefore incorrectly stated that no timing run had started. No timing results
+were inspected before the amendment or the fourth implementation. Retain the
+original three-method run, then perform a separate four-method rotation. This
+is a review-driven follow-up on the same inputs, not an unchanged original
+protocol or an independent new input cohort. No input generation, degree,
+refinement policy or timeout changes.
