@@ -13,7 +13,55 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest results: cheap screening and a curvature obstruction
+## Latest results: support acquisition and arithmetic filtering
+
+This cycle implements exact support queries, charges their complete acquisition,
+and tests two arithmetic representations in separate frozen experiments. The
+[latest complete comparison](factoring-sparse-results.md) has 500 checked
+queries on sixteen fresh 25–39-bit inputs. All 100 distinct outcomes reproduce
+in the independent evidence audit. The broader goal of a novel useful factorer
+remains open.
+
+- **Projected support is now exact and independently checked.** Distinct
+  physical positions are counted by two point queries and an explicit dense
+  middle interval. Rank and range queries support a separate cover checker.
+  The [frozen structural grid](factoring-projection-results.md) covers 90 settings
+  and 2646 panel contexts. Summed level ranges shrink 7.24% for affine support
+  and 28.12% for quadratic support. These are structural counts, not speedups.
+  The [acquisition bound](factoring-support-acquisition.md) charges complete
+  explicit residue visits; the [occupied-level argument](factoring-occupied-levels.md)
+  identifies oracles that already contain factor discovery. Both limits have
+  stated models and do not constitute general factoring lower bounds.
+- **A weak sieve loses its saving through fragmentation.** The first
+  [500-query comparison](factoring-sieved-results.md) reduces levels but increases
+  baby-plus-giant lists. Modulo 3 is essentially tied overall and its sole
+  per-input win comes from an earlier order gcd. Modulo 15 is 1.318 times slower.
+- **The exact local hyperbola image supplies a stronger cheap filter.** When
+  3 does not divide N, the line Ax+By=C+4k permits only
+  k in {A+BN-C,-A-BN-C} modulo 3. This retains at most two residues even when
+  the discriminant test is vacuous. A [shared sparse construction](factoring-sparse-babies.md)
+  gives B+G <= 2sqrt(2S/3)+2+5P/3 for its uniform punctured layout, where S is
+  original levels and P original groups. Generic polynomial derivative
+  checks certify the union's separation, including cross-family collisions.
+  The result concerns list size; the sieve and sharing ingredients have close
+  established precedents.
+- **Keeping the existing evaluator is the useful implementation choice.** On
+  the fresh complete workload, the stronger filter with residue splitting takes
+  25.372 ms versus 27.936 ms for original global batching, a 1.101-fold ratio.
+  Exit mechanisms match the original method. On the twelve composites the
+  times are 12.085 ms versus 12.269 ms, only a 1.015-fold ratio; the elementary
+  rho reference takes 0.793 ms. Sparse sharing improves its matched generic
+  dense control by 1.276-fold but remains 7.055 times slower than the original
+  geometric evaluator. Its smaller lists do not pay for the new arithmetic.
+
+The surviving implementation direction is inexpensive arithmetic exclusion
+inside the existing shared geometric evaluator. A next claim must survive on
+longer complete covers, with fixed policies and all checking charged. The
+measured gain is chiefly in prime-exclusion certification; it does not establish
+competitive factor finding, literature novelty, or a new complexity exponent.
+The methods, proofs, rejected alternatives and raw timing records are retained.
+
+## Previous cycle: cheap screening and a curvature obstruction
 
 The [fresh complete comparison](factoring-inexpensive-results.md) tests two
 ways to reduce overhead. All 660 prospectively fixed queries complete and pass

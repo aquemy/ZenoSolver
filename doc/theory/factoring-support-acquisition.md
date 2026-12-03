@@ -214,8 +214,9 @@ deterministic factoring-or-primality algorithm in
     O(A(N,Theta(N)) log N + poly(log N))                     (15)
 
 bit operations, interpreted with a uniform worst-case bound over the
-queried panels and prefixes. Repeating for factors adds only logarithmic
-or subpolynomial overhead. For the quadratic family restricted to Q=M^3
+queried panels and prefixes. For full prime factorization, also assume a
+uniform bound for subinputs Nprime<=N, or replace A by a monotone majorant.
+Repeating on proper factors then adds only logarithmic overhead. For the quadratic family restricted to Q=M^3
 with M a power of four, choose the next power of 64 instead; Q<=64N and
 the same exponent conclusion holds.
 
