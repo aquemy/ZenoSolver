@@ -13,8 +13,9 @@ hub to a goal hub through intermediate cities. Each landing in an intermediate c
 and the cheap cities are the far ones. A plan is judged on its **cost**, the sum of its landing
 prices, and on its **makespan**, the time at which the last plane reaches the goal. No plan is best
 on both counts, so the answer is a **Pareto front**: every (cost, makespan) pair that some plan
-achieves and that no other plan matches or beats on both. ZenoSolver computes it exactly in the
-settings listed under [What is proved](#proved), and brackets it in the others.
+achieves and that no other plan matches or beats on both. ZenoSolver reports the front as exact,
+with a certificate, only when it can prove it, and a bracket otherwise;
+[What is proved](#proved) lists the settings in which Lean proves what the front is.
 
 ## The model {#model}
 
@@ -188,8 +189,10 @@ cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}})
 | symmetric | (H) | exact; a solver proved in Lean computes it | {{< node "Theorem 4.5" >}}, {{< node "Theorem 6.9" >}} |
 | non-symmetric | (A1-NS) | exact | {{< node "Corollary 5.6" >}} |
 | non-symmetric, aligned | (T) | exact, whatever the central flights within (T) | {{< node "Theorem 5.12" >}}, {{< node "Corollary 5.13" >}} |
-| any, with one plane | (H) | exact, crossed or not; `zeno --no-handover` computes it | {{< node "Corollary 5.18" >}} |
-| non-symmetric, with a crossed pair, two planes or more | some flight shorter than both detours through the hubs: (A1-NS) fails | open: zeno prints a bracket, which closes on some instances | {{< node "Example 5.10" >}} |
+| any, with one plane | (H) | exact, crossed or not; zeno computes it and certifies it | {{< node "Corollary 5.18" >}}, {{< node "Theorem 8.11" >}} |
+| any, with as many planes as passengers ($p = t$) | (H) | exact: the minimal points $(t\,c_x,\ d_x + \bar d_x)$ over the central cities | {{< node "Theorem 5.21" >}} |
+| any, when $p$ divides $t$ | (T), every duration at least 1 | the fastest point: makespan $(2t/p - 1)\min_x (d_x + \bar d_x)$, and its least cost | {{< node "Theorem 5.22" >}} |
+| non-symmetric, with a crossed pair, $2 \le p < t$ | some flight shorter than both detours through the hubs: (A1-NS) fails | open: zeno prints a bracket, which closes on some instances | {{< node "Example 5.10" >}} |
 
 The last row is open because a short flight between two crossed cities can save time that no plan
 through the hubs saves. In {{< node "Example 5.10" >}} ($d = (1, 3)$, $\bar d = (3, 1)$,
@@ -205,7 +208,8 @@ bracket can close into an exact front ([E13](results.qmd#work), [E14](results.qm
 [E15](results.qmd#coverage) measures how often, over $n$, $p$ and $t$.
 
 Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
-Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}}).
+Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}},
+{{< node "Theorem 8.10" >}}, {{< node "Theorem 8.11" >}}).
 An aligned instance whose central flights violate (A1-NS) is on the
 [known fronts](instances/known-fronts.qmd#checked) page.
 
