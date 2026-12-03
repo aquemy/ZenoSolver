@@ -5,7 +5,7 @@
 
 * `site/_results-*.md`: the figures of the results page, computed from the committed baselines
   (`bench/baselines/*/apple-m4-max/*.json`) and, for the aligned experiments, from
-  `experiments/results/E1[1-5]_*/summary.json`, never typed by hand;
+  `experiments/results/E1[1-6]_*/summary.json`, never typed by hand;
 * `site/solver/_zeno-help.md`: the output of `zeno --help`, when a built `zeno` is found (the
   committed copy is kept otherwise);
 * `site/solver/_certificate-format.md`: `doc/certificate-format.md` without its title;
@@ -480,6 +480,40 @@ def coverage_experiment() -> None:
     (SITE / "_results-coverage.md").write_text("\n".join(out) + "\n")
 
 
+def one_plane_experiment() -> None:
+    """E16, one plane under (H), from its summary.json (never typed by hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E16_one_plane" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E16_one_plane did not pass its criterion; the results page says it did")
+    m, z = s["metrics"], s["sizes"]
+    fams = z["families"]
+    order = {"crossed": 0, "aligned": 1, "symmetric": 2}
+    names = sorted(fams, key=lambda f: (order[fams[f]["role"]], f))
+    rows = ["| Family | Kind | Instances | Exact before | Exact after | Certificates accepted by both "
+            "checkers, after | Median time, before and after (indicative) |", "|---|---|--:|--:|--:|--:|---|"]
+    for f in names:
+        b, a = m["families"][f]["before"], m["families"][f]["after"]
+        both = min(a["cpp_check"].get("accepted", 0), a["lean_check"].get("accepted", 0))
+        rows.append(f"| `{f}` | {fams[f]['role']} | {a['instances']:,} | {b['exact']['count']:,} | "
+                    f"{a['exact']['count']:,} | {both:,} of {a['certificates']:,} | "
+                    f"{seconds(1000 * b['seconds']['median'])}, {seconds(1000 * a['seconds']['median'])} |")
+    same = all(v["same"] for v in m["e15_committed"].values())
+    mu, tr = m["mutants"], m["truth"]
+    rows += ["",
+             f"Cells: {z['cells']}. *Before* is the solver of E15"
+             + (", and its counts equal E15's committed ones" if same else
+                ", and its counts differ from E15's committed ones") + "; *after* is the default command, "
+             f"whose certificates use the `odd` bound under `H`.",
+             "",
+             "| Question | Instances | Result |", "|---|--:|---|",
+             f"| Does a checker accept a mutated certificate that must be rejected? | {mu['must_reject']:,} of "
+             f"{mu['generated']:,} mutants of {mu['bases']:,} certificates | {mu['unsound_acceptances']:,} "
+             f"accepted |",
+             f"| Does the flow model of all plans contradict an `odd` bound? | {tr['instances']:,} sampled, "
+             f"{tr['items']:,} gaps and fastest points | {len(tr['contradictions']):,} contradictions |"]
+    (SITE / "_results-one-plane.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -522,6 +556,7 @@ def main() -> None:
     work_bound_experiment()
     price_bound_experiment()
     coverage_experiment()
+    one_plane_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()

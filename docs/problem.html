@@ -443,7 +443,7 @@ window.Quarto = {
 <!-- The example instance, its front and its plans come from zeno: site/gen_problem.py writes
      site/problem/plans.json and site/_problem-example.md. The figure site/images/multizenotravel.svg
      is drawn for the same instance (site/problem/example.dat). -->
-<p>MultiZenoTravel is a planning problem with two objectives. Planes carry passengers from a start hub to a goal hub through intermediate cities. Each landing in an intermediate city has a price, and the cheap cities are the far ones. A plan is judged on its <strong>cost</strong>, the sum of its landing prices, and on its <strong>makespan</strong>, the time at which the last plane reaches the goal. No plan is best on both counts, so the answer is a <strong>Pareto front</strong>: every (cost, makespan) pair that some plan achieves and that no other plan matches or beats on both. ZenoSolver computes it exactly in the settings listed under <a href="#proved">What is proved</a>, and brackets it in the others.</p>
+<p>MultiZenoTravel is a planning problem with two objectives. Planes carry passengers from a start hub to a goal hub through intermediate cities. Each landing in an intermediate city has a price, and the cheap cities are the far ones. A plan is judged on its <strong>cost</strong>, the sum of its landing prices, and on its <strong>makespan</strong>, the time at which the last plane reaches the goal. No plan is best on both counts, so the answer is a <strong>Pareto front</strong>: every (cost, makespan) pair that some plan achieves and that no other plan matches or beats on both. ZenoSolver reports the front as exact, with a certificate, only when it can prove it, and a bracket otherwise; <a href="#proved">What is proved</a> lists the settings in which Lean proves what the front is.</p>
 <section id="model" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="model">The model</h2>
 <div class="zs-figure page-columns page-full">
@@ -601,11 +601,23 @@ Front, as (cost, makespan): (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36
 <tr class="even">
 <td>any, with one plane</td>
 <td>(H)</td>
-<td>exact, crossed or not; <code>zeno --no-handover</code> computes it</td>
-<td><p><a href="./proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span></p></td>
+<td>exact, crossed or not; zeno computes it and certifies it</td>
+<td><a href="./proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-11" title="Theory note, §8">Theorem 8.11</a> <span class="badge ok">machine-checked</span></td>
 </tr>
 <tr class="odd">
-<td>non-symmetric, with a crossed pair, two planes or more</td>
+<td>any, with as many planes as passengers (<span class="math inline">\(p = t\)</span>)</td>
+<td>(H)</td>
+<td>exact: the minimal points <span class="math inline">\((t\,c_x,\ d_x + \bar d_x)\)</span> over the central cities</td>
+<td><p><a href="./proofs.html#node-theorem-5-21" title="Theory note, §5">Theorem 5.21</a> <span class="badge ok">machine-checked</span></p></td>
+</tr>
+<tr class="even">
+<td>any, when <span class="math inline">\(p\)</span> divides <span class="math inline">\(t\)</span></td>
+<td>(T), every duration at least 1</td>
+<td>the fastest point: makespan <span class="math inline">\((2t/p - 1)\min_x (d_x + \bar d_x)\)</span>, and its least cost</td>
+<td><p><a href="./proofs.html#node-theorem-5-22" title="Theory note, §5">Theorem 5.22</a> <span class="badge ok">machine-checked</span></p></td>
+</tr>
+<tr class="odd">
+<td>non-symmetric, with a crossed pair, <span class="math inline">\(2 \le p &lt; t\)</span></td>
 <td>some flight shorter than both detours through the hubs: (A1-NS) fails</td>
 <td>open: zeno prints a bracket, which closes on some instances</td>
 <td><p><a href="./proofs.html#node-example-5-10" title="Theory note, §5">Example 5.10</a> <span class="badge ok">machine-checked</span></p></td>
@@ -613,7 +625,7 @@ Front, as (cost, makespan): (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36
 </tbody>
 </table>
 <p>The last row is open because a short flight between two crossed cities can save time that no plan through the hubs saves. In <a href="./proofs.html#node-example-5-10" title="Theory note, §5">Example 5.10</a> <span class="badge ok">machine-checked</span> (<span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), a plan of cost 15 and makespan 8 uses the central flight, and Lean proves that no configuration of the kind the theorems above use reaches makespan 8 (<a href="./proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>). On that instance zeno, whose plans do not use central flights, prints only (4, 10), names the crossed pair, and reports a bracket rather than a front. It also proves that no plan is faster than 8, with the work bound of <a href="./proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>, which needs no assumption on the central flights; the plan through the central flight reaches that bound. On other crossed instances, the work bound and, when the central flights satisfy (T), the price bound of <a href="./proofs.html#node-proposition-3-8" title="Theory note, §3">Proposition 3.8</a> <span class="badge ok">machine-checked</span> certify the fastest point and close gaps, and the bracket can close into an exact front (<a href="./results.html#work">E13</a>, <a href="./results.html#price">E14</a>). <a href="./results.html#coverage">E15</a> measures how often, over <span class="math inline">\(n\)</span>, <span class="math inline">\(p\)</span> and <span class="math inline">\(t\)</span>.</p>
-<p>Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in Lean accept it (<a href="./proofs.html#node-theorem-8-2" title="Theory note, §8">Theorem 8.2</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-7" title="Theory note, §8">Theorem 8.7</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-8" title="Theory note, §8">Theorem 8.8</a> <span class="badge ok">machine-checked</span>). An aligned instance whose central flights violate (A1-NS) is on the <a href="./instances/known-fronts.html#checked">known fronts</a> page.</p>
+<p>Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in Lean accept it (<a href="./proofs.html#node-theorem-8-2" title="Theory note, §8">Theorem 8.2</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-7" title="Theory note, §8">Theorem 8.7</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-8" title="Theory note, §8">Theorem 8.8</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-10" title="Theory note, §8">Theorem 8.10</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-11" title="Theory note, §8">Theorem 8.11</a> <span class="badge ok">machine-checked</span>). An aligned instance whose central flights violate (A1-NS) is on the <a href="./instances/known-fronts.html#checked">known fronts</a> page.</p>
 <script src="js/fronts.js"></script>
 <script src="js/plan-viewer.js"></script>
 

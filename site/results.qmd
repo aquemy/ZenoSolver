@@ -94,11 +94,18 @@ divide $t$, the fastest point is often left open, and the sample counts how ofte
 through central flights exists there. `zeno`'s plans do not use central flights, so it reports a
 bracket rather than a guess.
 
+### One plane {#one-plane}
+
 With one plane, {{< node "Corollary 5.18" >}} gives the front of all plans under the hub triangles
-(H), crossed or not, and `zeno --no-handover` computes it ([CLI](solver/cli.qmd)). The table
-above compares `zeno`'s points with that front on every instance with one plane. Its certificates
-do not use the corollary, however, so a one-plane front counts as exact only where the price bound
-closes it.
+(H), crossed or not. E15 ran before `zeno` used it. The table above compares `zeno`'s points with
+that front on every instance with one plane, but E15 counts a one-plane front as exact only where
+the bounds of the time closed it, so its shares are those of the solver before the change. `zeno` now
+certifies these fronts with the `odd` bound under the assumption `H`
+({{< node "Theorem 8.11" >}}, [CLI](solver/cli.qmd)). Experiment E16 solves E15's one-plane
+instances again, before and after that change. Its numbers come from
+`experiments/results/E16_one_plane/summary.json`:
+
+{{< include _results-one-plane.md >}}
 
 ## The test and timing suites
 
