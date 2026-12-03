@@ -5,7 +5,7 @@
 
 * `site/_results-*.md`: the figures of the results page, computed from the committed baselines
   (`bench/baselines/*/apple-m4-max/*.json`) and, for the aligned experiments, from
-  `experiments/results/E1[1-6]_*/summary.json`, never typed by hand;
+  `experiments/results/E1[1-7]_*/summary.json`, never typed by hand;
 * `site/solver/_zeno-help.md`: the output of `zeno --help`, when a built `zeno` is found (the
   committed copy is kept otherwise);
 * `site/solver/_certificate-format.md`: `doc/certificate-format.md` without its title;
@@ -514,6 +514,61 @@ def one_plane_experiment() -> None:
     (SITE / "_results-one-plane.md").write_text("\n".join(rows) + "\n")
 
 
+def run_configs_experiment() -> None:
+    """E17, plans with central flights for t = p + 1, from its summary.json (never typed by hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E17_run_configs" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E17_run_configs did not pass its criterion; the results page says it did")
+    m, z = s["metrics"], s["sizes"]
+    fams = z["families"]
+    names = sorted(fams, key=lambda f: (fams[f]["role"] != "crossed", f))
+    rows = ["| Family | Kind | Instances | Whole front exact, before → after | Fastest point certified, "
+            "before → after | Fronts the new plans change | Certificates that list central flights | "
+            "Median time, before → after (indicative) |", "|---|---|--:|--:|--:|--:|--:|---|"]
+    total = both = plans = 0
+    for f in names:
+        F = m["families"][f]
+        b, a = F["before"], F["after"]
+        total += a["certificates"]
+        both += min(a["cpp_check"].get("accepted", 0), a["lean_check"].get("accepted", 0))
+        if fams[f]["role"] == "crossed":
+            plans += F["run_configurations"]["plans_resimulated"]
+        rows.append(f"| `{f}` | {fams[f]['role']} | {a['instances']:,} | {b['certified_exact']['count']:,} → "
+                    f"{a['certified_exact']['count']:,} | {b['fastest_certified']['count']:,} → "
+                    f"{a['fastest_certified']['count']:,} | {F['transitions']['improved']['count']:,} | "
+                    f"{a['certificates_with_central_flights']:,} | {seconds(1000 * b['seconds']['median'])} → "
+                    f"{seconds(1000 * a['seconds']['median'])} |")
+    same = all(v["same"] for v in m["e15_committed"].values())
+    accepted = f"all {total:,}" if both == total else f"{both:,} of {total:,}"
+    rows += ["",
+             f"Cells: {z['cells'].replace('>=', '≥')}. *Before* is `--switches run-configs=off`, the solver of E15"
+             + (", and its counts equal E15's committed ones" if same else
+                ", and its counts differ from E15's committed ones") + "; *after* is the default command. "
+             f"A front counts as exact when `zeno` reports it exact and both checkers accept its certificate; "
+             f"they accept {accepted} certificates of the after arm.",
+             "",
+             "| Question | Instances | Result |", "|---|--:|---|"]
+    for f in names:
+        if f not in m["truth"]:
+            continue
+        b, a = m["truth"][f]["before"], m["truth"][f]["after"]
+        rows.append(f"| Are the points the front of all plans, central flights included (flow model, `{f}`)? | "
+                    f"{a['instances']:,} sampled | before {b['true_front']['count']:,}, "
+                    f"after {a['true_front']['count']:,} |")
+    contra = sum(len(m["truth"][f][arm]["contradictions"]) for f in m["truth"] for arm in ("before", "after"))
+    items = sum(sum(m["truth"][f][arm]["items"].values()) for f in m["truth"] for arm in ("before", "after"))
+    mu = m["mutants"]
+    rows += [f"| Does the flow model contradict a certified gap or fastest point, in either arm? | "
+             f"{items:,} gaps and fastest points | {contra:,} contradictions |",
+             f"| Does a plan fail a simulator written in the experiment, which knows the central flights? | "
+             f"{plans:,} plans of the crossed families | " + ("none" if m["problems"] == 0 else
+                                                              f"{m['problems']:,} problems") + " |",
+             f"| Does a checker accept a mutated certificate that must be rejected? | {mu['must_reject']:,} of "
+             f"{mu['generated']:,} mutants of {mu['bases']:,} certificates that list central flights | "
+             f"{mu['unsound_acceptances']:,} accepted |"]
+    (SITE / "_results-run-configs.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -557,6 +612,7 @@ def main() -> None:
     price_bound_experiment()
     coverage_experiment()
     one_plane_experiment()
+    run_configs_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()
