@@ -116,6 +116,33 @@ jobs:
           python3 doc/theory/checks/factoring_quadratic_support_controls.py --output doc/theory/checks/factoring_quadratic_support_results.json
           python3 -O doc/theory/checks/factoring_quadratic_support_controls.py --output /tmp/factoring-quadratic-support-optimized.json
           cmp doc/theory/checks/factoring_quadratic_support_results.json /tmp/factoring-quadratic-support-optimized.json
+      - name: Reproduce projected support and independently checked covers
+        run: |
+          python3 doc/theory/checks/factoring_projection_support_controls.py --output doc/theory/checks/factoring_projection_support_results.json
+          python3 -O doc/theory/checks/factoring_projection_support_controls.py --output /tmp/factoring-projection-support-optimized.json
+          cmp doc/theory/checks/factoring_projection_support_results.json /tmp/factoring-projection-support-optimized.json
+          python3 doc/theory/checks/factoring_projected_cover_controls.py --output doc/theory/checks/factoring_projected_cover_results.json
+          python3 -O doc/theory/checks/factoring_projected_cover_controls.py --output /tmp/factoring-projected-cover-optimized.json
+          cmp doc/theory/checks/factoring_projected_cover_results.json /tmp/factoring-projected-cover-optimized.json
+          python3 doc/theory/checks/factoring_projected_independent_audit.py --output doc/theory/checks/factoring_projected_independent_audit_results.json
+          python3 -O doc/theory/checks/factoring_projected_independent_audit.py --output /tmp/factoring-projected-audit-optimized.json
+          cmp doc/theory/checks/factoring_projected_independent_audit_results.json /tmp/factoring-projected-audit-optimized.json
+          python3 doc/theory/checks/factoring_projection_probe.py --output doc/theory/checks/factoring_projection_probe_results.json
+          python3 -O doc/theory/checks/factoring_projection_probe.py --output /tmp/factoring-projection-probe-optimized.json
+          cmp doc/theory/checks/factoring_projection_probe_results.json /tmp/factoring-projection-probe-optimized.json
+      - name: Reproduce explicit support-acquisition controls
+        run: |
+          python3 doc/theory/checks/factoring_support_acquisition_controls.py --output doc/theory/checks/factoring_support_acquisition_controls_results.json
+          python3 -O doc/theory/checks/factoring_support_acquisition_controls.py --output /tmp/factoring-support-acquisition-optimized.json
+          cmp doc/theory/checks/factoring_support_acquisition_controls_results.json /tmp/factoring-support-acquisition-optimized.json
+      - name: Reproduce complete small-prime sieve and frozen-comparison controls
+        run: |
+          python3 doc/theory/checks/factoring_sieved_batching_controls.py --output doc/theory/checks/factoring_sieved_batching_results.json
+          python3 -O doc/theory/checks/factoring_sieved_batching_controls.py --output /tmp/factoring-sieved-batching-optimized.json
+          cmp doc/theory/checks/factoring_sieved_batching_results.json /tmp/factoring-sieved-batching-optimized.json
+          python3 doc/theory/checks/factoring_sieved_comparison.py --output doc/theory/checks/factoring_sieved_comparison_results.json
+          python3 -O doc/theory/checks/factoring_sieved_comparison.py --output /tmp/factoring-sieved-comparison-optimized.json
+          cmp doc/theory/checks/factoring_sieved_comparison_results.json /tmp/factoring-sieved-comparison-optimized.json
       - name: Reproduce larger confirmation and complete reference controls
         run: |
           python3 doc/theory/checks/factoring_confirmation_controls.py --output doc/theory/checks/factoring_confirmation_results.json

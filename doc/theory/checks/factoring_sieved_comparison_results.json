@@ -1,0 +1,90 @@
+{
+  "all_algorithms_receive": "N alone",
+  "cohort": [
+    {
+      "exponent": 10,
+      "family": "close_balanced",
+      "n": 25992559
+    },
+    {
+      "exponent": 10,
+      "family": "separated_balanced",
+      "n": 25332401
+    },
+    {
+      "exponent": 10,
+      "family": "prime",
+      "n": 25997941
+    },
+    {
+      "exponent": 10,
+      "family": "unbalanced",
+      "n": 21336311
+    },
+    {
+      "exponent": 13,
+      "family": "close_balanced",
+      "n": 150800497
+    },
+    {
+      "exponent": 13,
+      "family": "separated_balanced",
+      "n": 191701157
+    },
+    {
+      "exponent": 13,
+      "family": "prime",
+      "n": 150805883
+    },
+    {
+      "exponent": 13,
+      "family": "unbalanced",
+      "n": 343495631
+    },
+    {
+      "exponent": 16,
+      "family": "close_balanced",
+      "n": 4848257137
+    },
+    {
+      "exponent": 16,
+      "family": "separated_balanced",
+      "n": 7069634371
+    },
+    {
+      "exponent": 16,
+      "family": "prime",
+      "n": 4848262541
+    },
+    {
+      "exponent": 16,
+      "family": "unbalanced",
+      "n": 14312416201
+    },
+    {
+      "exponent": 19,
+      "family": "close_balanced",
+      "n": 279197883823
+    },
+    {
+      "exponent": 19,
+      "family": "separated_balanced",
+      "n": 417242890271
+    },
+    {
+      "exponent": 19,
+      "family": "prime",
+      "n": 279197889241
+    },
+    {
+      "exponent": 19,
+      "family": "unbalanced",
+      "n": 296086188583
+    }
+  ],
+  "complete_searches": 1855,
+  "protocol": "doc/theory/factoring-sieved-protocol.md",
+  "rejected_invalid_inputs": 70,
+  "result_sha256": "0f51d93d302cc863f6434cbdc604914d3be043c34fb90ed2547cde3917647be4",
+  "schema_version": 1
+}

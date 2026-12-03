@@ -12,18 +12,18 @@ to pay for subgroup construction, order checks and independent verification?
 Research methods, in canonical order:
 1. `global_dyadic_width`: unchanged existing global dyadic width implementation.
 2. `sieve_q1`: new wrapper with no level filtering, to measure wrapper overhead.
-3. `sieve_q3`: same wrapper, filter discriminant modulo3, common level step12.
-4. `sieve_q15`: same wrapper, filter modulo3and5, common level step60.
+3. `sieve_q3`: same wrapper, filter discriminant modulo 3, common level step 12.
+4. `sieve_q15`: same wrapper, filter modulo 3 and 5, common level step 60.
 
-All new wrappers first test small primes3and5 in the same order, regardless ofQ.
+All new wrappers first test small primes3 and 5 in the same order, regardless of Q.
 All use the same dyadic panels and width directions, base2, original shared
 kernel, and complete width52 fallback on unresolved order conditions. Enumerate
-all allowed residues per panel. No adaptiveQ selection or tuning after seeing
+all allowed residues per panel. No adaptive Q selection or tuning after seeing
 results. Preserve all zero-length and failed work in diagnostics.
 
 References on the predetermined composites: existing `odd_trial`,
-`bounded_fermat_trial` (4096steps then trial), and `bounded_rho_trial`
-(constants1through8,4096steps each then trial). These elementary references are
+`bounded_fermat_trial` (4096 steps then trial), and `bounded_rho_trial`
+(constants 1 through 8,4096 steps each then trial). These elementary references are
 not state-of-the-art large-input factorers.
 
 ## Fresh fixed cohort
@@ -50,10 +50,10 @@ from the prior complete-comparison cohorts. Algorithms receive N alone.
 
 Commit methods and correctness controls before running timings. Use five complete
 repetitions, rotating canonical method order left by repetition index. Within a
-method preserve cohort order. All four research methods receive all16inputs;
-references receive the fixed12composites:500queries in total.
+method preserve cohort order. All four research methods receive all 16 inputs;
+references receive the fixed 12 composites: 500 queries in total.
 
-A5second per-query deadline covers search plus final verification. Report search,
+A 5 second per-query deadline covers search plus final verification. Report search,
 verification and total separately. Include small-prime tests, geometry, every
 mask trial, subgroup construction, failed probes, order tests, polynomial work,
 factor recovery, fallback and verification. Exclude imports, cohort generation,
