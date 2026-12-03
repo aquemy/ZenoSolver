@@ -51,8 +51,9 @@ This file verifies:
   the price bound of that table holds (`Network.PriceBounded`): under (T), and under schedulable
   domination.
 
-The other v2 kind (`forest`) is parsed but given no bound, so a certificate that uses it is
-rejected.
+The other v2 kinds are parsed but given no bound here, so `check` rejects a certificate that
+uses them: `forest`, and `odd`, the kind of the one-plane certificates, which
+`Cert2.checkOdd` verifies (CheckerOnePlane.lean, Theorem 8.11).
 
 **Schedulable domination** (`SchedDominated`, NSFront.lean) is the conclusion of Theorem 5.3:
 every feasible plan gives a valid scheduled configuration with `2t − p` landings, taken among
@@ -116,7 +117,8 @@ open Finset
 `balanced`, `search`, `work`, `price`) and for the gaps (`relaxed`, `forest`, `roles`,
 `lagrangian` with one multiplier per city, `balanced`, `search`, `price`). A `price` kind holds
 its level, its denominator `q` and its prices `(from, to, price)`, locations numbered by
-`Loc.code`. -/
+`Loc.code`. The kind `odd` (fastest point and gaps) is the bound of the one-plane certificates;
+`Cert2.check` gives it no bound, and `Cert2.checkOdd` (CheckerOnePlane.lean) verifies it. -/
 inductive Kind2 where
   | closed
   | relaxed
@@ -127,6 +129,7 @@ inductive Kind2 where
   | search
   | work
   | price (level q : ℕ) (prices : List (ℕ × ℕ × ℕ))
+  | odd
   deriving DecidableEq, Repr
 
 /-- The name of a kind, as in the file. -/
@@ -140,6 +143,7 @@ def Kind2.name : Kind2 → String
   | .search => "search"
   | .work => "work"
   | .price .. => "price"
+  | .odd => "odd"
 
 /-- Whether a kind is `price`. -/
 def Kind2.isPrice : Kind2 → Bool

@@ -156,6 +156,7 @@ def kind2 (num : ℕ) : String → ParseM Kind2
   | "balanced" => pure .balanced
   | "search" => pure .search
   | "work" => pure .work
+  | "odd" => pure .odd
   | other => throw s!"certificate, line {num}: unknown bound '{other}'"
 
 /-- One v2 gap: `i <kind>`, `i lagrangian mu_1 … mu_n`, or `i price <level> <q> <k> …`. -/
@@ -185,7 +186,7 @@ inductive AnyCert where
   | v2 (C : Cert2)
 
 /-- The assumptions a certificate may list (`doc/certificate-format.md`). -/
-def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS", "T+AL", "T"]
+def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS", "T+AL", "T", "H"]
 
 /-- A whole certificate. -/
 def anyCert : ParseM AnyCert := do

@@ -824,6 +824,16 @@ lean_partial = "ZenoFront.Network.PriceBounded, ZenoFront.walkBoundOK, ZenoFront
 paper        = "Theorem 8.10, doc/theory/exact-front.md §8"
 created      = "2026-11-30"
 
+[claims.thm-checker-v2-one-plane]
+label        = "Theorem 8.11"
+kind         = "theorem"
+statement    = "Theorem 8.11 (v2 checker, one-plane certificates, H3): Let `Cert2.checkOdd` accept a certificate of format v2. (a) The certificate has one plane, and it lists `H`; so a certificate with two planes or more is rejected. (b) Its points are the Pareto front of the feasible plans of its instance for every central table that satisfies (H), whatever d̄: aligned or crossed durations, with or without (A1-NS). In particular for every central table that satisfies (T), or (AΔ). (c) They are also the Pareto front for every central table that satisfies (A1-NS). More generally, for every central table under which every feasible plan gives a multiset of 2t − 1 of its landings with w(X) at most its makespan, the `odd` bound below a point of makespan M is at most the cost of every feasible plan of makespan below M, and the points are the Pareto front. Lean form: (H) is `Network.ATriHub`; `Cert2.checkOdd` tests the header (`Cert2.headerOK`), p = 1, `H` listed (`Cert2.hubAssumed`), strict monotonicity, the plans, the last cost, `fastest odd` with an infinite bound below M_1 or M_1 = 0, and every gap of the kind `odd` with its bound at least C_i; the `odd` bound below M is `Cert2.oddBound M`, the entry G[s][⌊(M − 1)/g⌋] of the one-plane table for the weights (d + d̄)/g, g their gcd; the multiset is an odd partition into `C.p` groups (`Groups C.n C.p`), one group as p = 1."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Cert2.one_of_checkOdd, ZenoFront.Cert2.hub_of_checkOdd, ZenoFront.Cert2.checkOdd_eq_false_of_two_planes, ZenoFront.Cert2.checkOdd_sound, ZenoFront.Cert2.checkOdd_sound_hub2, ZenoFront.Cert2.checkOdd_sound_ATri, ZenoFront.Cert2.checkOdd_sound_A1NS, ZenoFront.Cert2.oddBound_le, ZenoFront.Cert2.checkOdd_sound_of_oddPartition"
+lean_partial = "ZenoFront.Cert2.checkOdd, ZenoFront.Cert2.oddBound, ZenoFront.Cert2.oddBoundsCheck_eq, ZenoFront.Cert2.hubAssumed, ZenoFront.Cert2.wcross, ZenoFront.Cert2.checkOdd_sound_minimal, ZenoFront.Cert2.le_of_checkOdd, ZenoFront.noHandover_of_eq_one"
+paper        = "Theorem 8.11, doc/theory/exact-front.md §8"
+created      = "2026-12-03"
+
 # ===========================================================================
 # Refuted claims: of the 2015/2023 papers, and of revision 2 of the note
 # ===========================================================================

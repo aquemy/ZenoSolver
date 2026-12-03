@@ -44,7 +44,10 @@ function. Corollary 5.19 and Example 5.20, at the end of §5, come from the work
 pick-up waits harmfully, on every instance, so under (A1-NS), or under (T) for an aligned instance, the
 front is that of the points (cost, largest role load) of the role configurations; with five planes
 harmful waiting occurs within the triangle inequality, which refutes Conjecture 6.5 of revision 2 under
-its own hypothesis. No result is renumbered.
+its own hypothesis. Theorem 8.11, at the end of §8, states what the v2 checker accepts for one plane by
+Corollary 5.18: the kind `odd`, for the fastest point and for every gap, under the new assumption `H`,
+the hub triangles through $C_I$, for any durations to $C_G$; the checker tests that there is one plane.
+No result is renumbered.
 
 ## 0. Status
 
@@ -60,6 +63,7 @@ its own hypothesis. No result is renumbered.
 | Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
 | H3 with the price bound | Theorem 8.10 | (T), and (A1-NS) when `A1-NS` is listed (v2); a certificate that uses `price` lists `T` or `T+AL` | `Cert2.check_sound_price`, `Cert2.price_of_check` |
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
+| H3 for one plane | Theorem 8.11 | (H) when `H` is listed (v2), any $\bar d$; the checker tests $p = 1$ | `Cert2.checkOdd_sound`, `Cert2.one_of_checkOdd` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 
@@ -2288,6 +2292,10 @@ or `search` that is $\infty$ at the level of $M_1$, for `work`, $M_1 = W = \lcei
   `T` or `T+AL`: the price bound of Proposition 3.8 at the level $M$, which must be $M_{i+1} - 1$ for a
   gap and $M_1 - 1$ for the fastest point, computed and checked on the least central table that (T)
   allows (Theorem 8.10);
+* `odd`, for gaps and for the fastest point, if the certificate has one plane and lists `H`: the least
+  cost of a multiset of $2t - 1$ landings of weight $d + \bar d$ within the level (Corollary 5.18). It is
+  the bound of the one-plane certificates, which a separate function, `Cert2.checkOdd`, verifies
+  (Theorem 8.11); `Cert2.check` gives it no bound;
 * `forest` is read, but the Lean v2 checker gives it no bound, so it never accepts a `forest` gap.
 
 **Proposition 8.3 (`roles` bound).** At level $T$, the `roles` bound is the larger of (A) the plane-by-plane
@@ -2551,6 +2559,61 @@ So a certificate that uses `price` holds for every table that satisfies (T), and
 (T) for such a certificate: the least table that (T) allows is not below a table that satisfies only
 one family of hub triangles.
 
+*One plane.* Corollary 5.18 gives the front of one plane under (H) alone, whatever $\bar d$: for an
+instance with a crossed pair of cities whose central flights violate (A1-NS), none of the bounds above
+on role configurations holds, and lemma R, the work bound and the price bound need not close every gap.
+The kind `odd` states the corollary as a bound. Let $w_x = d_x + \bar d_x$, $g$ the gcd of the $w_x$ (1
+if they are all 0) and $s = 2t - 1$. Below a point of makespan $M$, the `odd` bound is $G_{w/g}[s][\lfloor
+(M - 1)/g \rfloor]$, the least cost of a multiset of $s$ landings with $w(X) \le M - 1$ (Lemma 6.1), and
+$+\infty$ if there is none; it is $E_{\rm odd}(M - 1)$ of Proposition 6.10 for $p = 1$. A *one-plane
+certificate* has the kind `odd` for its fastest point and for every gap, and lists the assumption `H`:
+the hub triangles through $C_I$, $d_{ij} \ge |d_i - d_j|$ for every central flight, a property of the
+central table, which the certificate does not contain. That there is one plane is a property of the
+certificate, so it is tested. The function `Cert2.checkOdd` accepts a certificate of format v2 when its
+header passes as for `Cert2.check`, $p = 1$, `H` is listed, the points are strictly monotone,
+obligations (1) and (4) hold as for `Cert2.check`, the `fastest` kind is `odd` and the `odd` bound below
+$M_1$ is $+\infty$ (or $M_1 = 0$), and every gap has the kind `odd` with a bound at least $C_i$ below
+$M_{i+1}$. `Cert2.check` gives the kind `odd` no bound, so the statements of Theorems 8.7 to 8.10 are
+unchanged; the Lean program runs `Cert2.checkOdd` on a certificate that uses `odd`, and `Cert2.check`
+on the others. `zeno` writes a one-plane certificate for an instance with one plane whose central table
+satisfies (H), with the front of the function of Theorem 6.11, and `zeno check` reads `odd` as
+`Cert2.checkOdd` does.
+
+**Theorem 8.11 (v2 checker, one-plane certificates, H3).** Let `Cert2.checkOdd` accept a certificate of
+format v2.
+
+* (a) The certificate has one plane, and it lists `H`; so a certificate with two planes or more is
+  rejected.
+* (b) Its points are the Pareto front of the feasible plans of its instance for every central table that
+  satisfies (H), whatever $\bar d$: aligned or crossed durations, with or without (A1-NS). In particular
+  for every central table that satisfies (T), or (AΔ).
+* (c) They are also the Pareto front for every central table that satisfies (A1-NS). More generally, for
+  every central table under which every feasible plan gives a multiset of $2t - 1$ of its landings with
+  $w(X)$ at most its makespan, the `odd` bound below a point of makespan $M$ is at most the cost of every
+  feasible plan of makespan below $M$, and the points are the Pareto front.
+
+*Lean:* `Cert2.checkOdd`, `Cert2.oddBound`, `Cert2.oddBoundsCheck_eq`, `Cert2.one_of_checkOdd`,
+`Cert2.hub_of_checkOdd`, `Cert2.checkOdd_eq_false_of_two_planes`, `Cert2.oddBound_le`,
+`Cert2.checkOdd_sound_of_oddPartition`, `Cert2.checkOdd_sound`, `Cert2.checkOdd_sound_hub2`,
+`Cert2.checkOdd_sound_ATri`, `Cert2.checkOdd_sound_A1NS`, `Cert2.checkOdd_sound_minimal`,
+`noHandover_of_eq_one` (CheckerOnePlane.lean).
+
+*Proof.* (a) The tests of `Cert2.checkOdd`. (c) Let a feasible plan of makespan below $M$ give a multiset
+$X$ of $s$ of its landings with $w(X)$ at most its makespan. Then $w(X) \le M - 1$, so in units of $g$
+its weight is at most $\lfloor (M - 1)/g \rfloor$, and $c(X)$ is at least the `odd` bound (Lemma 6.1; the
+checker reads the table through the combination of Lemma 3.5 for one group of $s \ge 1$ landings). As $X$
+is taken among the plan's landings, the plan costs at least $c(X)$. So obligation (3) holds for every
+gap, all of the kind `odd`, and obligation (2) holds: a plan faster than $M_1 > 0$ would cost at least
+$+\infty$. Obligation (1) is the simulation of the plans, and obligation (4) is Lemma 3.2, as in Theorem
+8.7. Theorem 8.1 concludes. Under (A1-NS), the plan has no hand-over since $p = 1$, and the converse of
+Theorem 5.17 under (A1-NS) gives $X$, as $p \le t$ by the header test. (b) Under (H), the converse of
+Theorem 5.17 under (H) gives $X$ (this is Corollary 5.18), and (c) applies. (T) contains (H), and (AΔ)
+implies (T) (Lemma 1.5). $\square$
+
+So for one plane a certificate exists whenever the central table satisfies (H): the front of Theorem
+6.11 passes the checker, since each of its points $(C_i, M_i)$ has $E_{\rm odd}(M_i) = C_i$ and
+$E_{\rm odd}(M_{i+1} - 1) = C_i$, and $E_{\rm odd}(M_1 - 1) = +\infty$. No bracket is involved.
+
 ## Changes from revision 2
 
 *Model.* §1 now describes the model that Lean encodes: natural-number durations, times and costs, with
@@ -2623,6 +2686,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 8.9 (v2 checker, the work bound), added to revision 3 |
 | — | Proposition 3.8 (price bound), added to revision 3 |
 | — | Theorem 8.10 (v2 checker, the price bound), added to revision 3 |
+| — | Theorem 8.11 (v2 checker, one-plane certificates), added to revision 3 |
 | — | Corollary 5.19 (two planes) and Example 5.20 (harmful waiting under (AΔ)), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
