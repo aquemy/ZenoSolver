@@ -132,4 +132,122 @@ CP-SAT 120 s per model, HiGHS 300 s per program. Every finished instance of ever
 
 ## Results
 
-Not run yet.
+The tables are in `../results/E18_gap_diagnosis/tables.md` and the items in `items.csv`, both
+written by `run.py`; the numbers below are theirs. Shares are given with 95% Wilson intervals in
+the tables.
+
+The run passed: 0 contradictions, 0 problems, no instance failed. 4,680 instances; `zeno` certifies
+the whole front on 1,761 of the 3,000 random tables and 984 of the 1,680 maps (59% each). The
+other 1,935 fronts have 6,718 uncertified items, of 21,967. The stages took 44 s (`zeno`), 14
+minutes (linear programs), 5 hours (CP-SAT) and 8 minutes (splits) of processor time, about 90
+minutes on 4 processes.
+
+**The classes.**
+
+| | Items | a: plan missing | b1: prices of Prop. 3.8 exist | b2: prices on the instance's table | b3: fractional flow model only | c: beyond the fractional model | d: undecided |
+|---|---|---|---|---|---|---|---|
+| all | 6,718 | 344 (5%) | 3,687 (55%) | 539 (8%) | 0 | 2,112 (31%) | 36 (1%) |
+| `ns-crossed` | 5,140 | 178 (3%) | 2,680 (52%) | 206 (4%) | 0 | 2,040 (40%) | 36 (1%) |
+| `asymmetric-between-hubs` | 1,578 | 166 (11%) | 1,007 (64%) | 333 (21%) | 0 | 72 (5%) | 0 |
+| fastest point | 777 | 185 (24%) | 301 (39%) | 290 (37%) | 0 | 1 | 0 |
+| first gap | 967 | 44 (5%) | 657 (68%) | 103 (11%) | 0 | 163 (17%) | 0 |
+| later gaps | 4,974 | 115 (2%) | 2,729 (55%) | 146 (3%) | 0 | 1,948 (39%) | 36 (1%) |
+| r = 1 | 787 | 0 | 236 (30%) | 445 (57%) | 0 | 106 (13%) | 0 |
+| r = 2 | 1,465 | 260 (18%) | 913 (62%) | 66 (5%) | 0 | 226 (15%) | 0 |
+| r = 3 | 2,258 | 55 (2%) | 1,305 (58%) | 14 (1%) | 0 | 883 (39%) | 1 |
+| r = 4 | 2,208 | 29 (1%) | 1,233 (56%) | 14 (1%) | 0 | 897 (41%) | 35 (2%) |
+| p = 2 | 2,826 | 9 (0%) | 1,551 (55%) | 85 (3%) | 0 | 1,151 (41%) | 30 (1%) |
+| p = 3 | 2,385 | 107 (4%) | 1,349 (57%) | 230 (10%) | 0 | 693 (29%) | 6 |
+| p = 4 | 1,507 | 228 (15%) | 787 (52%) | 224 (15%) | 0 | 268 (18%) | 0 |
+| p divides t | 2,630 | 8 (0%) | 1,689 (64%) | 5 (0%) | 0 | 899 (34%) | 29 (1%) |
+| p does not divide t | 4,088 | 336 (8%) | 1,998 (49%) | 534 (13%) | 0 | 1,213 (30%) | 7 |
+| fronts of 1 or 2 points | 387 | 116 (30%) | 151 (39%) | 118 (30%) | 0 | 2 | 0 |
+| fronts of 9 points or more | 4,240 | 66 (2%) | 2,230 (53%) | 94 (2%) | 0 | 1,814 (43%) | 36 (1%) |
+
+By n the shares move little: class c is 30%, 52%, 50%, 38% and 32% of the items of the random
+tables for n = 2 to 6, and 6%, 5% and 4% of the map's for n = 2 to 4 (`tables.md` has every group,
+per family too).
+
+**b: prices.** At 3,687 items (301 fastest points and 3,386 gaps) prices of Proposition 3.8 that
+close the item exist, and `zeno` did not find them. The extraction from the dual succeeds at all
+3,687: `zeno::evaluatePrice` accepts the prices and its bound closes the item. The denominator is
+1 at 2,716 items (74%), one of `zeno`'s (1, 2, 3, 4, 6, 8, 12) at 3,333 (90%), and at most 360; the
+largest price is 36 at the median, 184 at the 90% quantile and 4,680 at most (26, 168 and 1,074
+once divided by the denominator); 15 flights have a price at the median, 32 at most. `zeno`'s own
+search, at the same items and without its work limits, finds prices with 5,000 iterations at 3,042
+of them (83%), with 20,000 at 481 more, with 100,000 at 37 more, and not at 127 (3%). Its default
+is 1,000. No instance of the run exhausted the time limit of the price search.
+
+At 539 more items (b2) the program of Proposition 3.8 proves the bound on the instance's central
+table and not on the least table that (T) allows, which is the table of the checkers: 290 of them
+are fastest points (37% of the uncertified fastest points) and 445 are in the cells with t = p + 1.
+No item needs the fractional flow model itself (b3 is empty): on the 6,718 items its value differs
+from that of the program of Proposition 3.8 on the same table at 8 items, and never enough to
+change the rounded bound. Timing the passengers adds nothing here.
+
+**c: beyond the fractional model.** 2,112 items, all gaps but one, 2,040 of them on the random
+tables, where they are 45% of the uncertified later gaps. The fractional value is close: the cost
+to prove minus the fractional optimum is 1.67 at the median and 3.5 at the 90% quantile (1 and 3
+once the optimum is rounded up; 5% and 13% of the cost), and the three programs have the same
+value at 2,101 of these items. One case split closes 1,642 of them (78%): on the number of
+landings in a city at 1,548 (73%), on the arrivals in C_G by a time at 373, on the departures from
+C_I by a time at 365, on whether a central flight is flown at 36. With the program of Proposition
+3.8 in both cases, so that prices close each case, one split closes 1,630 (77%), 1,540 of them on
+the landings in a city. No search met its limit. The one fastest point of this class (a random
+table) is closed by none of the four; on Example 15.8 the fastest point is closed by a split on the
+departures from C_I by time 9 (at most 2, or at least 3) or on the arrivals in C_G by time 11, and
+not by the two others. There the least makespan is 24 and a fractional plan exists at 22.
+
+**a: plans.** 344 items on 250 fronts. None has t = p + 1: with the run configurations `zeno` has
+every plan there, as E17 found. They are at r = 2 (260 items; 22% of the map's uncertified items
+at r = 2 and 13% of the tables'), r = 3 (55) and r = 4 (29); with 4 planes (228), 3 (107), 2 (9);
+at the fastest point (185, a quarter of the uncertified fastest points), the first gap (44) and
+later gaps (115). Every one of the 344 better plans flies between two cities, and none exists with
+hub flights only. The true fastest makespan is below `zeno`'s by 4 at the median on the map (14 at
+most) and by 2 on the tables (4 at most).
+
+**d.** 36 items on 15 fronts of the random tables, 33 of them with n = 5 or 6 and 35 at r = 4:
+CP-SAT did not finish within 120 s and the fractional model does not prove the bound.
+
+**The fronts.** Of all instances, certified if every uncertified item of the front were closed by:
+
+| | `ns-crossed` (3,000) | `asymmetric-between-hubs` (1,680) | both (4,680) |
+|---|---|---|---|
+| nothing more (`zeno` now) | 1,761 (59%) | 984 (59%) | 2,745 (59%) |
+| `zeno`'s search with 5,000 iterations | 2,102 (70%) | 1,204 (72%) | 3,306 (71%) |
+| `zeno`'s search with 20,000 iterations | 2,185 (73%) | 1,274 (76%) | 3,459 (74%) |
+| the best prices of Proposition 3.8 (extracted, verified by `zeno::evaluatePrice`) | 2,218 (74%) | 1,284 (76%) | 3,502 (75%) |
+| the best prices, also on the instance's central table | 2,355 (78%) | 1,521 (91%) | 3,876 (83%) |
+| the best prices of Proposition 3.8, and one split closed by such prices | 2,531 (84%) | 1,321 (79%) | 3,852 (82%) |
+| any bound of the fractional model, and one split | 2,682 (89%) | 1,566 (93%) | 4,248 (91%) |
+
+Of the 1,935 fronts that `zeno` does not certify, 757 (39%) lack only prices that exist, 374 (19%)
+lack a bound that the fractional model has on every item but not always on the least table, 540
+(28%) have an item beyond the fractional model and no plan missing, 250 (13%) lack a plan, and 14
+are undecided.
+
+**Safety.** CP-SAT agrees with all 1,511 certified items it was given and has every plan of
+`zeno`. The fractional model proves all 14,915 items that `zeno` certified by the work or the price
+bound, and the program of b1 all 13,155 that it certified by prices, so the programs written here
+agree with the solver where both speak. No prices accepted by `zeno::evaluatePrice` exceed the
+least cost of a plan. Of the CP-SAT models at uncertified items, 38 did not finish: 36 are class d
+and 2 are in class b by the linear program.
+
+**Reading.** Three things are missing, in this order of size. Prices: more than half of what
+`zeno` leaves open is closed by prices that exist. A linear program finds them all, the present
+search finds five in six with five times its iterations, and both stay within the present
+certificate. Then bounds that no price can give: on the random tables two uncertified gaps in five
+need integrality, and one split on the landings of a city, with prices in each case, closes three
+quarters of those; on the map this class is small, and the bound that is missing is the price bound
+on the instance's own central flights, above all at the fastest point and for t = p + 1. Plans are
+the smallest part: missing only for t ≥ p + 2, always with a central flight, mostly at r = 2 and
+with 4 planes.
+
+**What E18 does not show.** The sizes stop at n = 6 (random tables) and n = 4 (map), p ≤ 4 and
+t ≤ 8; beyond, the flow model does not finish. The items of one front are not independent. The
+classes b2 and c rest on the optimum of a linear program in floating point, compared with a
+tolerance of 10⁻⁶; only the prices of b1 are checked in exact arithmetic, by `zeno`'s evaluation. A
+split that closes an item is two linear programs, not a certificate: stating it, checking it and
+proving its soundness are not done here, and a front may need a different split for each of its
+gaps. The search at more iterations was run through E14's probe, without the work limits of the
+default command. Both families satisfy the triangle inequality.
