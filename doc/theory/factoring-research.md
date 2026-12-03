@@ -13,9 +13,59 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest results: direct selection, width and stronger arithmetic support
+## Latest results: arithmetic batching and quadratic curve certificates
 
-The latest cycle implements the two proposed directions and tests them against
+This cycle produces a stronger local certificate and a faster complete research
+implementation. It does not establish a new general factoring exponent,
+practical superiority over established methods, or literature novelty.
+
+- **One curve can replace an unbounded number of straight layers.** The
+  [quadratic level certificate](factoring-quadratic-closure.md) uses exact LLL
+  reduction to find a polynomial whose modular levels cover every possible
+  factor in a panel. Independent range checks certify coverage; cubic root
+  isolation recovers every represented factor. On a proved family of actual
+  panels, one curve suffices while minimum straight lattice width grows as
+  (3/32+o(1))sqrt(M). Positive constructed controls through 178-bit inputs
+  recover their planted factors, including a panel with width above 6,144.
+  These families also lie in an established Coppersmith small-root regime.
+  This proves a separation from our straight-layer certificate, not an
+  advantage over known small-root algorithms or a hard factoring benchmark.
+- **Batched arithmetic improves the complete implementation.** The
+  [checked baby-step/giant-step bridge](factoring-layer-bsgs.md) searches many
+  geometric layers through modular collisions. It validates every required
+  multiplicative-order condition and falls back to the existing complete
+  width search when a condition fails. On a prospectively fixed cohort of
+  sixteen inputs through 45 bits, the corrected sorted-lookup implementation
+  takes 0.124441 seconds against 2.905477 for width52, a 23.35-fold gain in
+  the median of five full-workload repetitions. On twelve composites it is
+  still 33.75 times slower than the fixed elementary Pollard rho reference.
+  All 340 timed queries pass checking. The [measurement report](factoring-batching-results.md)
+  retains both the original run and the unchanged-cohort correction.
+- **The complexity improvement is conditional and uses known ingredients.**
+  If the order checks succeed throughout, batching gives an
+  N^(1/4+o(1)) bit-cost template with fast multiplication. The complete
+  fixed-base wrapper retains the previous N^(1/3) bound up to logarithmic
+  factors because unresolved cases use that fallback. It gives no
+  quasi-polynomial bound in log(N); stronger general bounds are already known.
+- **Quadratic support can be counted without expanding every lifted lattice.**
+  The [compact root classification](factoring-quadratic-layers.md) represents
+  all roots of an arbitrary quadratic modulo 2^k by at most two disjoint
+  arithmetic progressions, including singular cases. Exact clipping counts
+  support on W+1 geometric layers in O((W+1)H) arithmetic operations, with
+  bit costs stated separately. This avoids the sqrt(M) component expansion
+  when width is small; direct line/hyperbola solving already handles those
+  layers for factor recovery, so counting alone is not a faster factorer.
+
+The next research target is a complete-search gain that survives both the
+cost of covering all panels and comparison with established small-root and
+batched arithmetic methods. The precise opportunity is favorable polynomial
+coefficients or shared arithmetic across panels; neither has yet yielded a
+new general bound. Local certificate expressiveness and a measured gain over
+our own previous implementation are established separately.
+
+## Previous cycle: direct selection, width and stronger arithmetic support
+
+The preceding cycle implements two proposed directions and tests them against
 stronger controls. The [full measurement report](factoring-selection-results.md)
 separates implementation proofs, local speedups and the open general goal.
 
@@ -47,10 +97,9 @@ separates implementation proofs, local speedups and the open general goal.
   cold preprocessing. The family is easy to factor; this is not a factoring
   lower bound or a barrier against algebraic aggregation of different states.
 
-The remaining ambitious target is a sub-sqrt(M) exact aggregation mechanism,
-with witness recovery and every context's preprocessing charged, or a different
-complete-search argument that improves the global bound. A useful general
-factoring improvement and literature novelty remain unestablished.
+This cycle motivated the compact roots, batching and nonlinear level tests
+above. A useful general factoring improvement and literature novelty remain
+unestablished.
 
 ## Earlier structural results and measured limits
 

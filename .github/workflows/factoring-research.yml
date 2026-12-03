@@ -121,6 +121,26 @@ jobs:
           python3 doc/theory/checks/factoring_confirmation_controls.py --output doc/theory/checks/factoring_confirmation_results.json
           python3 -O doc/theory/checks/factoring_confirmation_controls.py --output /tmp/factoring-confirmation-optimized.json
           cmp doc/theory/checks/factoring_confirmation_results.json /tmp/factoring-confirmation-optimized.json
+      - name: Reproduce compact quadratic roots and layer counts
+        run: |
+          python3 doc/theory/checks/factoring_quadratic_layers_controls.py --output doc/theory/checks/factoring_quadratic_layers_results.json
+          python3 -O doc/theory/checks/factoring_quadratic_layers_controls.py --output /tmp/factoring-quadratic_layers-optimized.json
+          cmp doc/theory/checks/factoring_quadratic_layers_results.json /tmp/factoring-quadratic_layers-optimized.json
+      - name: Reproduce conditional geometric-layer batching
+        run: |
+          python3 doc/theory/checks/factoring_layer_bsgs_controls.py --output doc/theory/checks/factoring_layer_bsgs_results.json
+          python3 -O doc/theory/checks/factoring_layer_bsgs_controls.py --output /tmp/factoring-layer_bsgs-optimized.json
+          cmp doc/theory/checks/factoring_layer_bsgs_results.json /tmp/factoring-layer_bsgs-optimized.json
+      - name: Reproduce complete batched factor search and safe fallback
+        run: |
+          python3 doc/theory/checks/factoring_batching_controls.py --output doc/theory/checks/factoring_batching_results.json
+          python3 -O doc/theory/checks/factoring_batching_controls.py --output /tmp/factoring-batching-optimized.json
+          cmp doc/theory/checks/factoring_batching_results.json /tmp/factoring-batching-optimized.json
+      - name: Reproduce quadratic level covers and cubic factor recovery
+        run: |
+          python3 doc/theory/checks/factoring_quadratic_closure_controls.py --output doc/theory/checks/factoring_quadratic_closure_results.json
+          python3 -O doc/theory/checks/factoring_quadratic_closure_controls.py --output /tmp/factoring-quadratic-closure-optimized.json
+          cmp doc/theory/checks/factoring_quadratic_closure_results.json /tmp/factoring-quadratic-closure-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
