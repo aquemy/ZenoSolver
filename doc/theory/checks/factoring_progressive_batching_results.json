@@ -1,0 +1,1991 @@
+{
+  "controls": {
+    "actual_width_fallbacks": 1,
+    "complete_queries": 1039,
+    "early_exit_guards": 1,
+    "generator_independence_controls": 2,
+    "literal_negative_covers": 173,
+    "negative_results": 175,
+    "positive_results": 864,
+    "rejected_fallback_corruptions": 4,
+    "rejected_malformed_inputs": 10,
+    "rejected_result_corruptions": 40
+  },
+  "deterministic_digest": "bec5e5e1a8ee77a48382dd355c3485ab62f418a85567a74732642cc7924263ac",
+  "early_exit_prepared_intervals": [
+    [
+      2,
+      3
+    ]
+  ],
+  "extra_inputs": [
+    27,
+    45,
+    81,
+    105,
+    225,
+    315,
+    385,
+    1001,
+    65537,
+    131071,
+    1000003,
+    1022117,
+    1524599,
+    177147,
+    1953125,
+    3000009
+  ],
+  "extra_records": [
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 3,
+      "n": 27,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "fd39d54ac95b0b36f2f74f0fdbc7bf88dd7f94d09fec94239bf37e5f87414c27",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 37,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 38,
+              "packed_output_bits_total": 37,
+              "polynomial_products": 1,
+              "power_exponent_bits": 11,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 3
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 37,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 38,
+          "packed_output_bits_total": 37,
+          "polynomial_products": 1,
+          "power_exponent_bits": 11,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 15,
+      "n": 45,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "9fee6aec86e0d260541c07b6666398998f6645d2f8ba60016e6da00dc6d4ff11",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 37,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 38,
+              "packed_output_bits_total": 37,
+              "polynomial_products": 1,
+              "power_exponent_bits": 12,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 3
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 37,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 38,
+          "packed_output_bits_total": 37,
+          "polynomial_products": 1,
+          "power_exponent_bits": 12,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [],
+      "factor": 9,
+      "n": 81,
+      "reason": "square",
+      "result_sha256": "7516fbbad78bcea9a3cdbc90163857e2b0086c3bd462e042e55b1cd9e6cbb42c",
+      "work": {
+        "baby_length_total": 0,
+        "batches_attempted": 0,
+        "chunk_work": [],
+        "chunks_excluded": 0,
+        "chunks_prepared": 0,
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "giant_bound_total": 0,
+        "kernel": {},
+        "layer_total": 0,
+        "maximum_chunk_layers": 0,
+        "maximum_chunk_panels": 0,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 15,
+      "n": 105,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "675eb356cdce09de5d1ae0797d22e8c46d3ada2d6a47257b3e04ee2d8f777064",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 37,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 38,
+              "packed_output_bits_total": 37,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 37,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 38,
+          "packed_output_bits_total": 37,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [],
+      "factor": 15,
+      "n": 225,
+      "reason": "square",
+      "result_sha256": "f28a98159b9e63f2dee452386fd9b215d8ce027a76d3d7697f848986aa1ba7bf",
+      "work": {
+        "baby_length_total": 0,
+        "batches_attempted": 0,
+        "chunk_work": [],
+        "chunks_excluded": 0,
+        "chunks_prepared": 0,
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "giant_bound_total": 0,
+        "kernel": {},
+        "layer_total": 0,
+        "maximum_chunk_layers": 0,
+        "maximum_chunk_panels": 0,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 15,
+      "n": 315,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "12fcb349c6a1b2cc3b11486d72bf3f3a38358f2456e479fce0040cdada9c9e9b",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 53,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 54,
+              "packed_output_bits_total": 53,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 53,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 54,
+          "packed_output_bits_total": 53,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 5,
+      "n": 385,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "fde37018887657f9384fb3dcc7307cad77a649a01212dad0baab40d60b476acc",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 53,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 54,
+              "packed_output_bits_total": 53,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 53,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 54,
+          "packed_output_bits_total": 53,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1,
+        2
+      ],
+      "factor": 91,
+      "n": 1001,
+      "reason": "progressive_localized_gcd",
+      "result_sha256": "ed8842888050c412923f50f702ecb1bbcc28d8e1e8a58b7a338db97d6261a2e9",
+      "work": {
+        "baby_length_total": 4,
+        "batches_attempted": 2,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 53,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 54,
+              "packed_output_bits_total": 53,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 3,
+            "giant_bound": 3,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 3,
+              "coefficient_visits": 35,
+              "collision_localizations": 1,
+              "gcds": 6,
+              "giant_steps": 3,
+              "layer_groups": 2,
+              "layer_total": 6,
+              "maximum_packed_bits": 210,
+              "maximum_polynomial_degree": 8,
+              "modular_multiplications": 38,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 334,
+              "packed_output_bits_total": 332,
+              "polynomial_products": 3,
+              "power_exponent_bits": 20,
+              "retained_giants": 3
+            },
+            "layer_total": 6,
+            "panel_budget": 2,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 1,
+        "chunks_prepared": 2,
+        "geometry": {
+          "width_direction_tests": 48,
+          "width_gauss_steps": 6
+        },
+        "giant_bound_total": 4,
+        "kernel": {
+          "baby_length": 4,
+          "coefficient_visits": 42,
+          "collision_localizations": 1,
+          "gcds": 8,
+          "giant_steps": 4,
+          "layer_groups": 3,
+          "layer_total": 7,
+          "maximum_packed_bits": 210,
+          "maximum_polynomial_degree": 8,
+          "modular_multiplications": 52,
+          "modular_power_calls": 13,
+          "packed_input_bits_total": 388,
+          "packed_output_bits_total": 385,
+          "polynomial_products": 4,
+          "power_exponent_bits": 30,
+          "retained_giants": 4
+        },
+        "layer_total": 7,
+        "maximum_chunk_layers": 6,
+        "maximum_chunk_panels": 2,
+        "prepared_panels": 3,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 3,
+      "n": 27,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "fd39d54ac95b0b36f2f74f0fdbc7bf88dd7f94d09fec94239bf37e5f87414c27",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 37,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 38,
+              "packed_output_bits_total": 37,
+              "polynomial_products": 1,
+              "power_exponent_bits": 11,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 3
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 37,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 38,
+          "packed_output_bits_total": 37,
+          "polynomial_products": 1,
+          "power_exponent_bits": 11,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 15,
+      "n": 45,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "9fee6aec86e0d260541c07b6666398998f6645d2f8ba60016e6da00dc6d4ff11",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 37,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 38,
+              "packed_output_bits_total": 37,
+              "polynomial_products": 1,
+              "power_exponent_bits": 12,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 3
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 37,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 38,
+          "packed_output_bits_total": 37,
+          "polynomial_products": 1,
+          "power_exponent_bits": 12,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [],
+      "factor": 9,
+      "n": 81,
+      "reason": "square",
+      "result_sha256": "7516fbbad78bcea9a3cdbc90163857e2b0086c3bd462e042e55b1cd9e6cbb42c",
+      "work": {
+        "baby_length_total": 0,
+        "batches_attempted": 0,
+        "chunk_work": [],
+        "chunks_excluded": 0,
+        "chunks_prepared": 0,
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "giant_bound_total": 0,
+        "kernel": {},
+        "layer_total": 0,
+        "maximum_chunk_layers": 0,
+        "maximum_chunk_panels": 0,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 15,
+      "n": 105,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "675eb356cdce09de5d1ae0797d22e8c46d3ada2d6a47257b3e04ee2d8f777064",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 37,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 38,
+              "packed_output_bits_total": 37,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 37,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 38,
+          "packed_output_bits_total": 37,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [],
+      "factor": 15,
+      "n": 225,
+      "reason": "square",
+      "result_sha256": "f28a98159b9e63f2dee452386fd9b215d8ce027a76d3d7697f848986aa1ba7bf",
+      "work": {
+        "baby_length_total": 0,
+        "batches_attempted": 0,
+        "chunk_work": [],
+        "chunks_excluded": 0,
+        "chunks_prepared": 0,
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "giant_bound_total": 0,
+        "kernel": {},
+        "layer_total": 0,
+        "maximum_chunk_layers": 0,
+        "maximum_chunk_panels": 0,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 15,
+      "n": 315,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "12fcb349c6a1b2cc3b11486d72bf3f3a38358f2456e479fce0040cdada9c9e9b",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 53,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 54,
+              "packed_output_bits_total": 53,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 53,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 54,
+          "packed_output_bits_total": 53,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 5,
+      "n": 385,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "fde37018887657f9384fb3dcc7307cad77a649a01212dad0baab40d60b476acc",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 53,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 54,
+              "packed_output_bits_total": 53,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 53,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 54,
+          "packed_output_bits_total": 53,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1,
+        2
+      ],
+      "factor": 91,
+      "n": 1001,
+      "reason": "progressive_localized_gcd",
+      "result_sha256": "ed8842888050c412923f50f702ecb1bbcc28d8e1e8a58b7a338db97d6261a2e9",
+      "work": {
+        "baby_length_total": 4,
+        "batches_attempted": 2,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 53,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 54,
+              "packed_output_bits_total": 53,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 3,
+            "giant_bound": 3,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 3,
+              "coefficient_visits": 35,
+              "collision_localizations": 1,
+              "gcds": 6,
+              "giant_steps": 3,
+              "layer_groups": 2,
+              "layer_total": 6,
+              "maximum_packed_bits": 210,
+              "maximum_polynomial_degree": 8,
+              "modular_multiplications": 38,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 334,
+              "packed_output_bits_total": 332,
+              "polynomial_products": 3,
+              "power_exponent_bits": 20,
+              "retained_giants": 3
+            },
+            "layer_total": 6,
+            "panel_budget": 2,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 1,
+        "chunks_prepared": 2,
+        "geometry": {
+          "width_direction_tests": 48,
+          "width_gauss_steps": 6
+        },
+        "giant_bound_total": 4,
+        "kernel": {
+          "baby_length": 4,
+          "coefficient_visits": 42,
+          "collision_localizations": 1,
+          "gcds": 8,
+          "giant_steps": 4,
+          "layer_groups": 3,
+          "layer_total": 7,
+          "maximum_packed_bits": 210,
+          "maximum_polynomial_degree": 8,
+          "modular_multiplications": 52,
+          "modular_power_calls": 13,
+          "packed_input_bits_total": 388,
+          "packed_output_bits_total": 385,
+          "polynomial_products": 4,
+          "power_exponent_bits": 30,
+          "retained_giants": 4
+        },
+        "layer_total": 7,
+        "maximum_chunk_layers": 6,
+        "maximum_chunk_panels": 2,
+        "prepared_panels": 3,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1,
+        2,
+        4
+      ],
+      "factor": null,
+      "n": 65537,
+      "reason": "width_fallback",
+      "result_sha256": "fc14de257e4b68708cef21c4121585297cc406e9bad51c0c7821b73fe3af2962",
+      "work": {
+        "baby_length_total": 14,
+        "batches_attempted": 3,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 85,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 86,
+              "packed_output_bits_total": 85,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 3,
+            "giant_bound": 3,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 3,
+              "coefficient_visits": 22,
+              "exact_collisions": 1,
+              "gcds": 6,
+              "giant_steps": 3,
+              "layer_groups": 2,
+              "layer_total": 6,
+              "maximum_packed_bits": 268,
+              "maximum_polynomial_degree": 6,
+              "modular_multiplications": 33,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 351,
+              "packed_output_bits_total": 349,
+              "padding_collisions": 1,
+              "polynomial_products": 2,
+              "power_exponent_bits": 19,
+              "retained_giants": 2
+            },
+            "layer_total": 6,
+            "panel_budget": 2,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 10,
+            "giant_bound": 11,
+            "intervals": 4,
+            "kernel": {
+              "baby_length": 10,
+              "gcds": 9,
+              "layer_groups": 4,
+              "layer_total": 88,
+              "modular_multiplications": 8,
+              "modular_power_calls": 1,
+              "power_exponent_bits": 3
+            },
+            "layer_total": 88,
+            "panel_budget": 4,
+            "prepared_panels": 4,
+            "singleton_checks": 0,
+            "status": "unresolved"
+          }
+        ],
+        "chunks_excluded": 2,
+        "chunks_prepared": 3,
+        "geometry": {
+          "width_direction_tests": 112,
+          "width_gauss_steps": 15
+        },
+        "giant_bound_total": 15,
+        "kernel": {
+          "baby_length": 14,
+          "coefficient_visits": 29,
+          "exact_collisions": 1,
+          "gcds": 17,
+          "giant_steps": 4,
+          "layer_groups": 7,
+          "layer_total": 95,
+          "maximum_packed_bits": 268,
+          "maximum_polynomial_degree": 6,
+          "modular_multiplications": 55,
+          "modular_power_calls": 14,
+          "packed_input_bits_total": 437,
+          "packed_output_bits_total": 434,
+          "padding_collisions": 1,
+          "polynomial_products": 3,
+          "power_exponent_bits": 32,
+          "retained_giants": 3
+        },
+        "layer_total": 95,
+        "maximum_chunk_layers": 88,
+        "maximum_chunk_panels": 4,
+        "prepared_panels": 7,
+        "singleton_checks": 0,
+        "used_width_fallback": true
+      }
+    },
+    {
+      "chunk_sizes": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "factor": null,
+      "n": 131071,
+      "reason": "complete_prime_exclusion",
+      "result_sha256": "48f2ba71a0830cf5daa141116600f35fa2ac9455e9ead60a5f9c3d19bb57dc8e",
+      "work": {
+        "baby_length_total": 19,
+        "batches_attempted": 4,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 85,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 86,
+              "packed_output_bits_total": 85,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 3,
+            "giant_bound": 3,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 3,
+              "coefficient_visits": 35,
+              "gcds": 6,
+              "giant_steps": 3,
+              "layer_groups": 2,
+              "layer_total": 6,
+              "maximum_packed_bits": 341,
+              "maximum_polynomial_degree": 8,
+              "modular_multiplications": 38,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 546,
+              "packed_output_bits_total": 543,
+              "polynomial_products": 3,
+              "power_exponent_bits": 20,
+              "retained_giants": 3
+            },
+            "layer_total": 6,
+            "panel_budget": 2,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 11,
+            "giant_bound": 11,
+            "intervals": 4,
+            "kernel": {
+              "baby_length": 11,
+              "coefficient_visits": 51,
+              "exact_collisions": 8,
+              "gcds": 22,
+              "giant_steps": 11,
+              "layer_groups": 4,
+              "layer_total": 109,
+              "line_checks": 6,
+              "maximum_packed_bits": 655,
+              "maximum_polynomial_degree": 16,
+              "modular_multiplications": 94,
+              "modular_power_calls": 9,
+              "packed_input_bits_total": 860,
+              "packed_output_bits_total": 857,
+              "padding_collisions": 2,
+              "polynomial_products": 3,
+              "power_exponent_bits": 51,
+              "retained_giants": 3
+            },
+            "layer_total": 109,
+            "panel_budget": 4,
+            "prepared_panels": 4,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 4,
+            "giant_bound": 3,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 4,
+              "coefficient_visits": 37,
+              "gcds": 8,
+              "giant_steps": 3,
+              "layer_groups": 1,
+              "layer_total": 10,
+              "maximum_packed_bits": 373,
+              "maximum_polynomial_degree": 9,
+              "modular_multiplications": 44,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 578,
+              "packed_output_bits_total": 575,
+              "polynomial_products": 3,
+              "power_exponent_bits": 29,
+              "retained_giants": 3
+            },
+            "layer_total": 10,
+            "panel_budget": 8,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          }
+        ],
+        "chunks_excluded": 4,
+        "chunks_prepared": 4,
+        "geometry": {
+          "width_direction_tests": 128,
+          "width_gauss_steps": 18
+        },
+        "giant_bound_total": 18,
+        "kernel": {
+          "baby_length": 19,
+          "coefficient_visits": 130,
+          "exact_collisions": 8,
+          "gcds": 38,
+          "giant_steps": 18,
+          "layer_groups": 8,
+          "layer_total": 126,
+          "line_checks": 6,
+          "maximum_packed_bits": 655,
+          "maximum_polynomial_degree": 16,
+          "modular_multiplications": 190,
+          "modular_power_calls": 28,
+          "packed_input_bits_total": 2070,
+          "packed_output_bits_total": 2060,
+          "padding_collisions": 2,
+          "polynomial_products": 10,
+          "power_exponent_bits": 110,
+          "retained_giants": 10
+        },
+        "layer_total": 126,
+        "maximum_chunk_layers": 109,
+        "maximum_chunk_panels": 4,
+        "prepared_panels": 8,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1,
+        2,
+        4,
+        2
+      ],
+      "factor": null,
+      "n": 1000003,
+      "reason": "complete_prime_exclusion",
+      "result_sha256": "ea75f68ee7f3b37063335f31ad14904155e3d11a77f8e5086882b3a24c99dd53",
+      "work": {
+        "baby_length_total": 31,
+        "batches_attempted": 4,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 101,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 102,
+              "packed_output_bits_total": 101,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 3,
+            "giant_bound": 3,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 3,
+              "coefficient_visits": 35,
+              "gcds": 6,
+              "giant_steps": 3,
+              "layer_groups": 2,
+              "layer_total": 6,
+              "maximum_packed_bits": 422,
+              "maximum_polynomial_degree": 8,
+              "modular_multiplications": 38,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 667,
+              "packed_output_bits_total": 664,
+              "polynomial_products": 3,
+              "power_exponent_bits": 20,
+              "retained_giants": 3
+            },
+            "layer_total": 6,
+            "panel_budget": 2,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 11,
+            "giant_bound": 12,
+            "intervals": 4,
+            "kernel": {
+              "baby_length": 11,
+              "coefficient_visits": 192,
+              "gcds": 22,
+              "giant_steps": 12,
+              "layer_groups": 4,
+              "layer_total": 120,
+              "maximum_packed_bits": 1665,
+              "maximum_polynomial_degree": 34,
+              "modular_multiplications": 140,
+              "modular_power_calls": 9,
+              "packed_input_bits_total": 3800,
+              "packed_output_bits_total": 3788,
+              "polynomial_products": 12,
+              "power_exponent_bits": 49,
+              "retained_giants": 12
+            },
+            "layer_total": 120,
+            "panel_budget": 4,
+            "prepared_panels": 4,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 16,
+            "giant_bound": 16,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 16,
+              "coefficient_visits": 270,
+              "gcds": 32,
+              "giant_steps": 16,
+              "layer_groups": 2,
+              "layer_total": 244,
+              "maximum_packed_bits": 2294,
+              "maximum_polynomial_degree": 47,
+              "modular_multiplications": 194,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 5397,
+              "packed_output_bits_total": 5381,
+              "polynomial_products": 16,
+              "power_exponent_bits": 52,
+              "retained_giants": 16
+            },
+            "layer_total": 244,
+            "panel_budget": 8,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          }
+        ],
+        "chunks_excluded": 4,
+        "chunks_prepared": 4,
+        "geometry": {
+          "width_direction_tests": 144,
+          "width_gauss_steps": 19
+        },
+        "giant_bound_total": 32,
+        "kernel": {
+          "baby_length": 31,
+          "coefficient_visits": 504,
+          "gcds": 62,
+          "giant_steps": 32,
+          "layer_groups": 9,
+          "layer_total": 371,
+          "maximum_packed_bits": 2294,
+          "maximum_polynomial_degree": 47,
+          "modular_multiplications": 386,
+          "modular_power_calls": 29,
+          "packed_input_bits_total": 9966,
+          "packed_output_bits_total": 9934,
+          "polynomial_products": 32,
+          "power_exponent_bits": 131,
+          "retained_giants": 32
+        },
+        "layer_total": 371,
+        "maximum_chunk_layers": 244,
+        "maximum_chunk_panels": 4,
+        "prepared_panels": 9,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1,
+        2,
+        4
+      ],
+      "factor": 1013,
+      "n": 1022117,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "43ee85916f575dd2210f255557c1ed911a77abdd8d0e6aaddc40ef4c043d1d99",
+      "work": {
+        "baby_length_total": 15,
+        "batches_attempted": 3,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 101,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 102,
+              "packed_output_bits_total": 101,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 3,
+            "giant_bound": 3,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 3,
+              "coefficient_visits": 35,
+              "gcds": 6,
+              "giant_steps": 3,
+              "layer_groups": 2,
+              "layer_total": 6,
+              "maximum_packed_bits": 421,
+              "maximum_polynomial_degree": 8,
+              "modular_multiplications": 38,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 665,
+              "packed_output_bits_total": 663,
+              "polynomial_products": 3,
+              "power_exponent_bits": 20,
+              "retained_giants": 3
+            },
+            "layer_total": 6,
+            "panel_budget": 2,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 11,
+            "giant_bound": 12,
+            "intervals": 4,
+            "kernel": {
+              "baby_length": 11,
+              "coefficient_visits": 192,
+              "gcds": 15,
+              "giant_steps": 12,
+              "layer_groups": 4,
+              "layer_total": 120,
+              "maximum_packed_bits": 1672,
+              "maximum_polynomial_degree": 34,
+              "modular_multiplications": 140,
+              "modular_power_calls": 9,
+              "packed_input_bits_total": 3806,
+              "packed_output_bits_total": 3795,
+              "polynomial_products": 12,
+              "power_exponent_bits": 49,
+              "retained_giants": 12
+            },
+            "layer_total": 120,
+            "panel_budget": 4,
+            "prepared_panels": 4,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 2,
+        "chunks_prepared": 3,
+        "geometry": {
+          "width_direction_tests": 112,
+          "width_gauss_steps": 14
+        },
+        "giant_bound_total": 16,
+        "kernel": {
+          "baby_length": 15,
+          "coefficient_visits": 234,
+          "gcds": 23,
+          "giant_steps": 16,
+          "layer_groups": 7,
+          "layer_total": 127,
+          "maximum_packed_bits": 1672,
+          "maximum_polynomial_degree": 34,
+          "modular_multiplications": 192,
+          "modular_power_calls": 22,
+          "packed_input_bits_total": 4573,
+          "packed_output_bits_total": 4559,
+          "polynomial_products": 16,
+          "power_exponent_bits": 79,
+          "retained_giants": 16
+        },
+        "layer_total": 127,
+        "maximum_chunk_layers": 120,
+        "maximum_chunk_panels": 4,
+        "prepared_panels": 7,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1,
+        2,
+        4
+      ],
+      "factor": 1009,
+      "n": 1524599,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "3df9e7a35bcab4d3d7a4e7a616a580e83f2f8eff6be1e59d8f365334b2ed3bea",
+      "work": {
+        "baby_length_total": 15,
+        "batches_attempted": 3,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 101,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 102,
+              "packed_output_bits_total": 101,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 3,
+            "giant_bound": 3,
+            "intervals": 2,
+            "kernel": {
+              "baby_length": 3,
+              "coefficient_visits": 35,
+              "gcds": 6,
+              "giant_steps": 3,
+              "layer_groups": 2,
+              "layer_total": 6,
+              "maximum_packed_bits": 417,
+              "maximum_polynomial_degree": 8,
+              "modular_multiplications": 38,
+              "modular_power_calls": 7,
+              "packed_input_bits_total": 661,
+              "packed_output_bits_total": 659,
+              "polynomial_products": 3,
+              "power_exponent_bits": 20,
+              "retained_giants": 3
+            },
+            "layer_total": 6,
+            "panel_budget": 2,
+            "prepared_panels": 2,
+            "singleton_checks": 0,
+            "status": "no_prime_factor"
+          },
+          {
+            "baby_length": 11,
+            "giant_bound": 12,
+            "intervals": 4,
+            "kernel": {
+              "baby_length": 11,
+              "coefficient_visits": 192,
+              "gcds": 19,
+              "giant_steps": 12,
+              "layer_groups": 4,
+              "layer_total": 120,
+              "maximum_packed_bits": 1670,
+              "maximum_polynomial_degree": 34,
+              "modular_multiplications": 140,
+              "modular_power_calls": 9,
+              "packed_input_bits_total": 3805,
+              "packed_output_bits_total": 3793,
+              "polynomial_products": 12,
+              "power_exponent_bits": 49,
+              "retained_giants": 12
+            },
+            "layer_total": 120,
+            "panel_budget": 4,
+            "prepared_panels": 4,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 2,
+        "chunks_prepared": 3,
+        "geometry": {
+          "width_direction_tests": 112,
+          "width_gauss_steps": 14
+        },
+        "giant_bound_total": 16,
+        "kernel": {
+          "baby_length": 15,
+          "coefficient_visits": 234,
+          "gcds": 27,
+          "giant_steps": 16,
+          "layer_groups": 7,
+          "layer_total": 127,
+          "maximum_packed_bits": 1670,
+          "maximum_polynomial_degree": 34,
+          "modular_multiplications": 192,
+          "modular_power_calls": 22,
+          "packed_input_bits_total": 4568,
+          "packed_output_bits_total": 4553,
+          "polynomial_products": 16,
+          "power_exponent_bits": 79,
+          "retained_giants": 16
+        },
+        "layer_total": 127,
+        "maximum_chunk_layers": 120,
+        "maximum_chunk_panels": 4,
+        "prepared_panels": 7,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 3,
+      "n": 177147,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "21c73a39e6027d7845e84fb345aa2e48adc366dfcea61f227b3269b926f7a725",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 85,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 86,
+              "packed_output_bits_total": 85,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 85,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 86,
+          "packed_output_bits_total": 85,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 5,
+      "n": 1953125,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "d8ca1101f11d1c847e74c574fe2fc68aa4a8c943739b2e7196a0cfec38d66e48",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 101,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 102,
+              "packed_output_bits_total": 101,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 101,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 102,
+          "packed_output_bits_total": 101,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "chunk_sizes": [
+        1
+      ],
+      "factor": 3,
+      "n": 3000009,
+      "reason": "progressive_polynomial_gcd",
+      "result_sha256": "705025da75c5a71c1ddef3a52c2d341d1a4fa9e941c1b6d503788f6922e4013f",
+      "work": {
+        "baby_length_total": 1,
+        "batches_attempted": 1,
+        "chunk_work": [
+          {
+            "baby_length": 1,
+            "giant_bound": 1,
+            "intervals": 1,
+            "kernel": {
+              "baby_length": 1,
+              "coefficient_visits": 7,
+              "gcds": 2,
+              "giant_steps": 1,
+              "layer_groups": 1,
+              "layer_total": 1,
+              "maximum_packed_bits": 101,
+              "maximum_polynomial_degree": 2,
+              "modular_multiplications": 14,
+              "modular_power_calls": 6,
+              "packed_input_bits_total": 102,
+              "packed_output_bits_total": 101,
+              "polynomial_products": 1,
+              "power_exponent_bits": 10,
+              "retained_giants": 1
+            },
+            "layer_total": 1,
+            "panel_budget": 1,
+            "prepared_panels": 1,
+            "singleton_checks": 0,
+            "status": "factor"
+          }
+        ],
+        "chunks_excluded": 0,
+        "chunks_prepared": 1,
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 2
+        },
+        "giant_bound_total": 1,
+        "kernel": {
+          "baby_length": 1,
+          "coefficient_visits": 7,
+          "gcds": 2,
+          "giant_steps": 1,
+          "layer_groups": 1,
+          "layer_total": 1,
+          "maximum_packed_bits": 101,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 14,
+          "modular_power_calls": 6,
+          "packed_input_bits_total": 102,
+          "packed_output_bits_total": 101,
+          "polynomial_products": 1,
+          "power_exponent_bits": 10,
+          "retained_giants": 1
+        },
+        "layer_total": 1,
+        "maximum_chunk_layers": 1,
+        "maximum_chunk_panels": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "used_width_fallback": false
+      }
+    }
+  ],
+  "policy": "doubling_dyadic_panels",
+  "real_fallback_n": 65537,
+  "schema_version": 1,
+  "small_range": [
+    2,
+    1024
+  ],
+  "timing_claim": false
+}
