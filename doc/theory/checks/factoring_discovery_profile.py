@@ -276,7 +276,7 @@ def controls():
 def _cohort(path):
     data=json.loads(path.read_text())
     if type(data) is dict:
-        for key in ('cohort','cases','inputs'):
+        for key in ('cohort','rows','cases','inputs'):
             if key in data:
                 data=data[key]
                 break

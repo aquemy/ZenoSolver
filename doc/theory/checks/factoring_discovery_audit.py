@@ -53,6 +53,8 @@ def audit(replay_native=False):
     need(doc['cohort']==inputs and doc['manifest_sha256']==MANIFEST_SHA256,'input metadata changed')
     expected=[(rep,method,row) for rep in range(5) for method in METHODS[rep:]+METHODS[:rep] for row in inputs]
     need([(r['repetition'],r['method'],{k:r[k] for k in ('size','family','sample','n')}) for r in rows]==expected,'query order changed')
+    from factoring_discovery_comparison import source_hashes
+    need(doc['source_sha256']==source_hashes(),'measured source closure is incomplete or changed')
     for name,expected_hash in doc['source_sha256'].items():
         need(sha256((BASE/name).read_bytes()).hexdigest()==expected_hash,f'measured source changed: {name}')
     grouped=defaultdict(list)
@@ -94,12 +96,16 @@ def audit(replay_native=False):
                 need(claim['raw_seconds'][method][stage]==sums,'incorrect aggregate sum')
                 need(claim['median_seconds'][method][stage]==middle,'incorrect aggregate median')
     from factoring_discovery_comparison import search
+    native_replay_details=None
     if replay_native:
         from factoring_native_baseline import setup
         active=setup()
         expected_native=doc['native']['metadata']
         for key in ('library_version','api','max_tries','max_iters','seeds','word_bits'):
             need(active[key]==expected_native[key],'native replay contract changed')
+        native_replay_details=dict(library_sha256=active['library_sha256'],
+            recorded_binary_match=active['library_sha256']==expected_native['library_sha256'],
+            recorded_dependencies_match=active['dependencies']==expected_native['dependencies'])
     reproduced=[]
     for (method,n),records in grouped.items():
         good=[r for r in records if r['status']=='completed']
@@ -121,8 +127,8 @@ def audit(replay_native=False):
                 total+=median(r['total_seconds'] for r in ar)<median(r['total_seconds'] for r in br)
         return dict(wins=total,eligible=eligible)
     mechanisms={m:dict(Counter(r.get('reason','native') for r in rows if r['method']==m and r['repetition']==0)) for m in METHODS}
-    return dict(schema_version=1,status='passed',raw_rows=len(rows),distinct_queries=len(grouped),
-                replayed_queries=len(reproduced),native_replayed=replay_native,
+    return dict(schema_version=1,status='passed' if all(r['status']=='completed' for r in rows) else 'consistent_with_query_failures',raw_rows=len(rows),distinct_queries=len(grouped),
+                replayed_queries=len(reproduced),native_replayed=replay_native,native_replay_details=native_replay_details,
                 native_replay_contract='same pinned FLINT version, API and fixed budgets; platform binaries may differ',
                 failures=[{k:r[k] for k in ('method','n','repetition','status')} for r in rows if r['status']!='completed'],
                 manifest_sha256=MANIFEST_SHA256,raw_sha256=sha256(raw_bytes).hexdigest(),
