@@ -418,6 +418,7 @@ window.Quarto = {
   <li><a href="#aligned" id="toc-aligned" class="nav-link" data-scroll-target="#aligned">Aligned instances</a></li>
   <li><a href="#work" id="toc-work" class="nav-link" data-scroll-target="#work">The work bound</a></li>
   <li><a href="#price" id="toc-price" class="nav-link" data-scroll-target="#price">The price bound</a></li>
+  <li><a href="#coverage" id="toc-coverage" class="nav-link" data-scroll-target="#coverage">Coverage over n, p and t</a></li>
   <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
   <li><a href="#per-instance" id="toc-per-instance" class="nav-link" data-scroll-target="#per-instance">Per instance</a></li>
@@ -609,6 +610,243 @@ window.Quarto = {
 </tbody>
 </table>
 <p>0 of the 300 instances are left unresolved.</p>
+</section>
+<section id="coverage" class="level2">
+<h2 class="anchored" data-anchor-id="coverage">Coverage over n, p and t</h2>
+<p>For two planes or more, no theorem gives the front of a crossed instance whose central flights violate (A1-NS) (<a href="./problem.html#proved">what is proved</a>). <code>zeno</code> then certifies a point or a gap only with the bounds that hold for these flights: the relaxation, the work bound (<a href="./proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>) and the price bound (<a href="./proofs.html#node-proposition-3-8" title="Theory note, §3">Proposition 3.8</a> <span class="badge ok">machine-checked</span>). Experiment E15 measures how often that is enough: the share of instances whose whole front <code>zeno</code> certifies, cell by cell over the number of central cities <span class="math inline">\(n\)</span>, of planes <span class="math inline">\(p\)</span> and of passengers <span class="math inline">\(t\)</span>. Two families of random instances are crossed. Four are controls whose fronts are exact by theorem: aligned (<a href="./proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>) and symmetric (<a href="./proofs.html#node-theorem-4-5" title="Theory note, §4">Theorem 4.5</a> <span class="badge ok">machine-checked</span>). The numbers come from <code>experiments/results/E15_coverage/summary.json</code>. The <a href="https://github.com/aquemy/ZenoSolver/blob/master/experiments/E15_coverage/README.md">experiment’s README</a> gives the design and the tables cell by cell.</p>
+<p>62,720 random instances in 1,344 cells, 100 per cell for the crossed families and 20 for the controls; grid: n in [2, 3, 4, 5, 6, 8, 12], p in [1, 2, 3, 4, 6], t = p + r for r in [0, 1, 2, 3, 4, 6] and t in 2p, 3p: 224 cells. One thread and 10 s of refinement per instance; every certificate goes through both checkers, the Lean one with 120 s per certificate.</p>
+<p>A share reads: percent [95% Wilson interval].</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Kind</th>
+<th style="text-align: right;">Instances</th>
+<th>Whole front exact</th>
+<th>Fastest point certified</th>
+<th style="text-align: right;">Ran out of time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>asymmetric-between-hubs</code></td>
+<td>crossed, map</td>
+<td style="text-align: right;">22,400</td>
+<td>44.0% [43.4, 44.7]</td>
+<td>70.9% [70.3, 71.5]</td>
+<td style="text-align: right;">536</td>
+</tr>
+<tr class="even">
+<td><code>ns-crossed</code></td>
+<td>crossed, random table</td>
+<td style="text-align: right;">22,400</td>
+<td>55.1% [54.4, 55.7]</td>
+<td>85.9% [85.4, 86.3]</td>
+<td style="text-align: right;">371</td>
+</tr>
+<tr class="odd">
+<td><code>asymmetric-beyond-goal</code></td>
+<td>aligned, map</td>
+<td style="text-align: right;">4,480</td>
+<td>98.1% [97.7, 98.5]</td>
+<td>99.9% [99.7, 100.0]</td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr class="even">
+<td><code>ns-aligned</code></td>
+<td>aligned, random table</td>
+<td style="text-align: right;">4,480</td>
+<td>99.2% [98.9, 99.4]</td>
+<td>100.0% [99.9, 100.0]</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="odd">
+<td><code>sym-metric</code></td>
+<td>symmetric, random points</td>
+<td style="text-align: right;">4,480</td>
+<td>100.0% [99.9, 100.0]</td>
+<td>100.0% [99.9, 100.0]</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td><code>symmetric-line</code></td>
+<td>symmetric, map</td>
+<td style="text-align: right;">4,480</td>
+<td>100.0% [99.9, 100.0]</td>
+<td>100.0% [99.9, 100.0]</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The crossed families by t and p, then by the number of points of the front:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Crossed</th>
+<th style="text-align: right;">map: whole front</th>
+<th style="text-align: right;">fastest point</th>
+<th style="text-align: right;">instances</th>
+<th style="text-align: right;">random table: whole front</th>
+<th style="text-align: right;">fastest point</th>
+<th style="text-align: right;">instances</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t = p</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">3,500</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">3,500</td>
+</tr>
+<tr class="even">
+<td>p divides t</td>
+<td style="text-align: right;">62.2%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">13,300</td>
+<td style="text-align: right;">64.3%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">13,300</td>
+</tr>
+<tr class="odd">
+<td>p does not divide t</td>
+<td style="text-align: right;">17.5%</td>
+<td style="text-align: right;">28.5%</td>
+<td style="text-align: right;">9,100</td>
+<td style="text-align: right;">41.7%</td>
+<td style="text-align: right;">65.2%</td>
+<td style="text-align: right;">9,100</td>
+</tr>
+<tr class="even">
+<td>1 point</td>
+<td style="text-align: right;">85.2%</td>
+<td style="text-align: right;">85.2%</td>
+<td style="text-align: right;">8,117</td>
+<td style="text-align: right;">88.5%</td>
+<td style="text-align: right;">88.5%</td>
+<td style="text-align: right;">9,596</td>
+</tr>
+<tr class="odd">
+<td>2 points</td>
+<td style="text-align: right;">44.7%</td>
+<td style="text-align: right;">49.2%</td>
+<td style="text-align: right;">2,585</td>
+<td style="text-align: right;">69.8%</td>
+<td style="text-align: right;">72.5%</td>
+<td style="text-align: right;">1,776</td>
+</tr>
+<tr class="even">
+<td>3–4 points</td>
+<td style="text-align: right;">38.8%</td>
+<td style="text-align: right;">60.9%</td>
+<td style="text-align: right;">3,176</td>
+<td style="text-align: right;">61.2%</td>
+<td style="text-align: right;">83.7%</td>
+<td style="text-align: right;">2,201</td>
+</tr>
+<tr class="odd">
+<td>5–8 points</td>
+<td style="text-align: right;">16.4%</td>
+<td style="text-align: right;">62.2%</td>
+<td style="text-align: right;">3,245</td>
+<td style="text-align: right;">31.9%</td>
+<td style="text-align: right;">84.1%</td>
+<td style="text-align: right;">2,935</td>
+</tr>
+<tr class="even">
+<td>9–16 points</td>
+<td style="text-align: right;">0.6%</td>
+<td style="text-align: right;">63.3%</td>
+<td style="text-align: right;">3,105</td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;">83.8%</td>
+<td style="text-align: right;">3,271</td>
+</tr>
+<tr class="odd">
+<td>17–32 points</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">76.5%</td>
+<td style="text-align: right;">1,666</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">89.6%</td>
+<td style="text-align: right;">1,856</td>
+</tr>
+<tr class="even">
+<td>33+ points</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">506</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">96.7%</td>
+<td style="text-align: right;">765</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th style="text-align: right;">Instances</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does the flow model of all plans contradict a bound <code>zeno</code> certified?</td>
+<td style="text-align: right;">536 sampled, 1,292 certified bounds</td>
+<td>0 contradictions</td>
+</tr>
+<tr class="even">
+<td>One plane: are <code>zeno</code>’s points the front that <a href="./proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span> gives?</td>
+<td style="text-align: right;">11,760</td>
+<td>11,760</td>
+</tr>
+<tr class="odd">
+<td>Is a fastest point below the work bound?</td>
+<td style="text-align: right;">62,720</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Do the checkers accept <code>zeno</code>’s certificates?</td>
+<td style="text-align: right;">40,010 written</td>
+<td><code>zeno check</code> 40,010, Lean <code>zeno-check</code> 39,995, 0 rejected, 15 not finished within 120 s</td>
+</tr>
+<tr class="odd">
+<td>Crossed, p divides t: is the fastest point certified?</td>
+<td style="text-align: right;">26,600</td>
+<td>26,600</td>
+</tr>
+<tr class="even">
+<td>Crossed, out of time at 10 s: exact with 60 s?</td>
+<td style="text-align: right;">60 run again</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Over the crossed families, when t = p the whole front is exact on every one of the 7,000 instances, and when p divides t the fastest point is certified on every one of the 26,600 instances, so in every cell of the grid.</p>
+<p>On the sample, the flow model of all plans (CP-SAT) solved 296 fronts that <code>zeno</code> does not certify. 185 of them (62.5% [56.9, 67.8]) lack only the bound: <code>zeno</code>’s points are the front of all plans. 111 (37.5% [32.2, 43.1]) lack a plan, at the fastest point in 97 and in a gap in 23. Of the 133 levels where a better plan exists, hub flights alone reach it at 0 of them; the others need central flights. Of the 139 sampled fastest points that <code>zeno</code> leaves open, 97 have a faster plan and 42 lack only the bound.</p>
+<p>The shares hold for this grid and these families, not for crossed instances in general: E15 proves nothing about the instances it did not draw. The machine was shared, so the times, and the verdicts that depend on the time limit, are indicative.</p>
+<p>Coverage falls as the front grows, because every gap needs its own price bound. When <span class="math inline">\(p\)</span> does not divide <span class="math inline">\(t\)</span>, the fastest point is often left open, and the sample counts how often a faster plan through central flights exists there. <code>zeno</code>’s plans do not use central flights, so it reports a bracket rather than a guess.</p>
+<p>With one plane, <a href="./proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span> gives the front of all plans under the hub triangles (H), crossed or not, and <code>zeno --no-handover</code> computes it (<a href="./solver/cli.html">CLI</a>). The table above compares <code>zeno</code>’s points with that front on every instance with one plane. Its certificates do not use the corollary, however, so a one-plane front counts as exact only where the price bound closes it.</p>
 </section>
 <section id="the-test-and-timing-suites" class="level2">
 <h2 class="anchored" data-anchor-id="the-test-and-timing-suites">The test and timing suites</h2>
@@ -1920,8 +2158,8 @@ window.Quarto = {
       &nbsp;
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p>© Hother. Text and data <a href="https://github.com/aquemy/ZenoSolver/blob/master/LICENSES/CC-BY-4.0.txt">CC BY 4.0</a>, code <a href="https://github.com/aquemy/ZenoSolver/blob/master/LICENSE">Apache 2.0</a>; exceptions in <a href="https://github.com/aquemy/ZenoSolver/blob/master/NOTICE">NOTICE</a>.</p>
+</div>
   </div>
 </footer>
 
