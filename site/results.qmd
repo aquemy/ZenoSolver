@@ -91,8 +91,9 @@ that depend on the time limit, are indicative.
 
 Coverage falls as the front grows, because every gap needs its own price bound. When $p$ does not
 divide $t$, the fastest point is often left open, and the sample counts how often a faster plan
-through central flights exists there. `zeno`'s plans do not use central flights, so it reports a
-bracket rather than a guess.
+through central flights exists there. In E15, `zeno`'s plans flew no central flight, so it reported
+a bracket rather than a guess. For one passenger more than planes it now builds plans through
+central flights as well ([below](#run-configs)).
 
 ### One plane {#one-plane}
 
@@ -106,6 +107,28 @@ instances again, before and after that change. Its numbers come from
 `experiments/results/E16_one_plane/summary.json`:
 
 {{< include _results-one-plane.md >}}
+
+### One passenger more than planes {#run-configs}
+
+For $t = p + 1$, two planes or more and central flights that violate (A1-NS), `zeno` now also
+builds plans that fly between central cities, the *run configurations* of the working note
+[`doc/theory/guarantees.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md)
+(Definition 7.5), and checks each by simulation ([command line](solver/cli.qmd#front)). They add
+achieved points and no bound, so a front is still exact only when the bounds close it. When the
+plans of an exact front fly between central cities, its certificate lists those flights, and the
+checkers accept it for every central table that agrees with them and satisfies the listed
+assumptions ({{< node "Theorem 8.12" >}}). Experiment E17 solves E15's instances with $t = p + 1$
+and $p \ge 2$ again, without and with these plans. Its numbers come from
+`experiments/results/E17_run_configs/summary.json`, and
+[its tables](https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E17_run_configs/tables.md)
+give each family by $n$ and by $p$:
+
+{{< include _results-run-configs.md >}}
+
+The flow model is solved only on E15's smallest cells with $t = p + 1$: $n \le 4$ and
+$(p, t) = (2, 3)$ or $(3, 4)$. Its rows hold for those cells, not for larger ones. That these plans
+give the whole front for $t = p + 1$ under the triangle inequality is a theorem of the working note
+proved on paper, not in Lean, and nothing `zeno` reports rests on it.
 
 ## The test and timing suites
 

@@ -121,22 +121,61 @@ one plane, and the central flights satisfy the hub triangles through C_I (H): th
 non-symmetric instance: 6 achieved points; fastest makespan certified; 5 of 5 gaps certified; the front is exact, assuming H
 ```
 
-With two planes or more and a crossed pair of cities, if the table violates (A1-NS) as well, only the relaxation (lemma R), the work bound ({{< node "Proposition 3.7" >}})
-and, under (T), the price bound ({{< node "Proposition 3.8" >}}) count, and the front is reported as
-a bracket unless they close it: with a crossed pair, a plan
-through a central flight can beat every point listed ({{< node "Example 5.10" >}}). On the instance
-of that example:
+With two planes or more and a crossed pair of cities, if the table violates (A1-NS) as well, only
+the relaxation (lemma R), the work bound ({{< node "Proposition 3.7" >}}) and, under (T), the price
+bound ({{< node "Proposition 3.8" >}}) count, and the front is reported as a bracket unless they
+close it. With a crossed pair, a plan through a central flight can beat every plan that flies hub
+flights only ({{< node "Example 5.10" >}}). So when there is one passenger more than planes
+($t = p + 1$), `zeno` also builds plans that fly between central cities: the *run configurations*
+of [`doc/theory/guarantees.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md)
+(Definition 7.5), each checked by simulation. They add achieved points and no bound, and a line
+says how many of the points they gave. On the instance of that example
+(`tests/aligned/example-5-10.dat`: $d = (1, 3)$, $\bar d = (3, 1)$, $c = (6, 1)$, a central flight of
+2):
 
+```sh
+zeno -n 2 -t 3 -p 2 -d tests/aligned/example-5-10.dat --plans
+```
 ```text
 hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 < 3, dbar 3 > 1)
 warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R, the work bound (Proposition 3.7) and the price bound (Proposition 3.8) count below (under (AΔ) alone, short central flights can beat role configurations: Example 5.10). Theorem 5.12 does not apply either: the durations are not aligned
-non-symmetric instance: 1 achieved points; fastest makespan not certified (no plan is faster than 8, and the bound that reaches 10 needs (A1-NS), or (T) and aligned durations); 0 of 0 gaps certified; the front is a bracket
-  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 10
+non-symmetric instance: 2 achieved points; fastest makespan certified; 1 of 1 gaps certified; the front is exact, assuming T
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 8, so W certifies it
+  run configurations (t = p + 1; doc/theory/guarantees.md, Definition 7.5): 1 of the 2 achieved points is the plan of a run configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing
+  gap between makespans 8 and 10 certified by the price bound (Proposition 3.8): a plan with makespan < 10 costs at least 15 (achieved: 15; prices on 5 flights, denominator 3, verified on the least central table that the hub triangles (T) allow)
 ```
 
-Here the work bound is tight: the plan of Example 5.10 takes 8, through the central flight that
-`zeno`'s plans do not use. Where the price bound certifies a gap, a line names it, instead of the
-open gap line below; on `--metric plane --hubs apart --seed 5 -n 6 -t 5 -p 2 --random-costs 1,20`,
+The plan of the point (15, 8), from the standard output:
+
+```text
+# cost 15, makespan 8
+plane 1: CI->c1[0,1]p1 c1->CI[1,2] CI->c2[2,5]p2 c2->CG[5,6]p2 CG->c2[6,7] c2->CG[7,8]p3
+plane 2: CI->c2[0,3]p3 c2->c1[3,5] c1->CG[5,8]p1
+```
+
+Plane 2 drops passenger 3 in city 2, flies the central flight to city 1, and carries passenger 1
+from there; plane 1 picks passenger 3 up on its last leg. This plan reaches the work bound, through
+the central flight. The certificate of this front lists that flight
+([format](certificates.qmd#central)). When no run configuration improves the points, the line says
+`none improves the achieved points`. When the enumeration stops at its work limit (`runWork`,
+[below](#limits)), it adds
+`(the enumeration stopped at its work limit, after every return route through at most R cities)`.
+
+One kind of front whose bounds close has no certificate: when the work bound of the instance's own
+central table certifies the fastest point and that table violates the hub triangles (T), a checker
+cannot recompute the bound. `zeno` then does not report the front as exact. The end of its report
+on such an instance:
+
+```sh
+zeno -n 3 -t 6 -p 3 -d tests/aligned/work-no-t.dat
+```
+```text
+non-symmetric instance: 1 achieved points; fastest makespan certified; 0 of 0 gaps certified; the bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 12, so W certifies it
+  no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of this instance, which a certificate does not hold, and they violate the hub triangles (T), under which a checker could recompute it
+```
+
+Where the price bound certifies a gap, a line names it, instead of the open gap line below; on `--metric plane --hubs apart --seed 5 -n 6 -t 5 -p 2 --random-costs 1,20`,
 it certifies 3 of 42 gaps, the first one as:
 
 ```text
@@ -213,8 +252,10 @@ command also gives, with a certificate. With `--plans`,
 `--certificate FILE`
 : Write a certificate of the front to `FILE` ([format](certificates.qmd)): version 1 for
   symmetric instances, version 2 for non-symmetric ones. A non-symmetric front gets a certificate
-  only when its bracket is exact; otherwise `zeno` stops with
-  `no certificate: the front is a bracket with open gaps`. Implies building the plans.
+  only when it is reported exact, and it lists the central flights its plans fly, if any; otherwise
+  `zeno` stops with a line that starts with `no certificate:` and says why: open gaps, a fastest
+  makespan that is not certified, or a work bound that no certificate can state
+  ([above](#front)). Implies building the plans.
 
 `--stats`
 : Print solver statistics on stderr:
@@ -238,15 +279,18 @@ command also gives, with a certificate. With `--plans`,
   - `seconds`: time in the one-plane table, the bracket, the chains bound, the exact DP and the
     plans.
 
-  On a non-symmetric instance, three more lines follow: `gap proofs`, how many gaps each kind of
+  On a non-symmetric instance, five more lines follow: `gap proofs`, how many gaps each kind of
   bound closed, and `open`; `flights`, whether the central flights satisfy (A1-NS) and (T), whether
   the durations are aligned, and the number of crossed pairs; `work bound`, the bounds on the
   fastest makespan ($\Phi$ and $W$ of {{< node "Proposition 3.7" >}}, the one-city $\Phi$ and $W$
   that a certificate can state under (T), lemma R, the bracket's bound and the larger of them), the
-  fastest makespan achieved, and whether $W$ certifies it. A fourth line, `price bound`, says
-  whether the price search ran, how many gaps it tried and certified, whether it tried and
-  certified the fastest point, what its size caps and time budget skipped, and its iterations,
-  evaluations and seconds.
+  fastest makespan achieved, and whether $W$ certifies it; `run configurations`, whether the plans
+  through central flights of $t = p + 1$ were built ([above](#front)), how many timetables were
+  solved, whether the enumeration finished within its work limit, the most cities its return routes
+  went through, the points they gave and those with central flights, and the plans the simulation
+  rejected; `price bound`, whether the price search ran, how many gaps it tried and certified,
+  whether it tried and certified the fastest point, what its size caps and time budget skipped, and
+  its iterations, evaluations and seconds.
 
 `--stats-json FILE`
 : Write the same statistics to `FILE` as one JSON object, with the front, whether it is
@@ -265,11 +309,14 @@ command also gives, with a certificate. With `--plans`,
 
 `--switches LIST`
 : Turn algorithmic optimisations on or off, for ablation: `name=on|off,...`, applied left to
-  right, where `all` sets every switch. Each switch is exact: the front does not change, only the
-  time. The symmetric solver has `forest-prune`, `forest-merge`, `step-functions`, `table-merge` and
-  `thread-pool`, the non-symmetric bracket `role-dp`, `schedule-search` and `gap-search`
-  (`include/zeno/switches.hpp`). All are on by default but `thread-pool`. Their measured effect is
-  on the [results page](../results.qmd#ablation).
+  right, where `all` sets every switch. Each optimisation is exact: the front does not change, only
+  the time. The symmetric solver has `forest-prune`, `forest-merge`, `step-functions`, `table-merge`
+  and `thread-pool`, the non-symmetric bracket `role-dp`, `schedule-search` and `gap-search`
+  (`include/zeno/switches.hpp`). Three switches turn off a part of the non-symmetric solver rather
+  than an optimisation: `price-bound` and `one-plane` drop bounds, so fewer gaps may be certified,
+  and `run-configs` drops the plans through central flights of $t = p + 1$ from the achieved points.
+  All are on by default but `thread-pool`. The measured effect of the optimisations is on the
+  [results page](../results.qmd#ablation).
 
 ## `check`: verify a certificate {#check}
 
@@ -287,7 +334,10 @@ needed (`S`: symmetric durations; `A1`: central flights no faster than through a
 `forest` gaps; `A1-NS`, or `T+AL`, for the version 2 kinds other than `relaxed`; `T`, for the
 `work` bound on the fastest point and the `price` gaps; `H`, for the `odd` bounds of one plane,
 with a line saying that the certificate has one plane and that the Lean checker is proved sound for
-such tables). A certificate that lists `T+AL` states
+such tables). For a certificate that lists central flights, a line starting with `central:` says
+that the plans fly the listed flights with the listed durations, that no entry contradicts a listed
+assumption, and that the points are the front for the central tables that agree with the listed
+flights and satisfy the assumptions ({{< node "Theorem 8.12" >}}). A certificate that lists `T+AL` states
 that its durations are aligned: `zeno check` tests it, and rejects the certificate if a pair of
 cities is crossed. When a certificate uses `price` gaps, it also says that it verified their prices
 on the least central table that the hub triangles (T) allow. On failure it prints one
@@ -336,6 +386,7 @@ the defaults for the others; the [library](api.qmd) can change all of them.
 | `roleWork` | 50,000,000 | Transitions of the exact balanced role program, per level. |
 | `refineSeconds` | 30 | Time after which the refinement of open gaps stops; the remaining gaps stay open, with their lower bounds. |
 | `searchWork` | 20,000,000 | Work of the exhaustive gap search (role configurations with exact schedules), per gap. |
+| `runWork` | 2,000,000 | Timetables solved and route extensions tried by the enumeration of the run configurations ($t = p + 1$). It does not read the clock. |
 
 A gap left open by a limit is reported as such (`the exact balanced program gave up`). It is not
 an error: the printed points are still achieved by simulated plans, and the reported lower bounds

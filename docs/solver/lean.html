@@ -513,9 +513,9 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 </tr>
 <tr class="even">
 <td>2 (non-symmetric)</td>
-<td><code>relaxed</code>, <code>roles</code>, <code>lagrangian</code>, <code>balanced</code>, <code>search</code></td>
-<td><code>closed</code>, <code>relaxed</code>, <code>roles</code>, <code>balanced</code>, <code>search</code></td>
-<td><a href="../proofs.html#node-theorem-8-7"><code>Cert2.check_sound</code></a>: the same for every feasible plan; under (A1-NS) when a kind other than <code>relaxed</code> is used. For a certificate that lists <code>T+AL</code> instead, <a href="../proofs.html#node-theorem-8-8"><code>Cert2.check_sound_aligned</code></a>: under the hub triangles (T), the checker having tested that the durations are aligned. <code>search</code> rests on <code>schedulableDomination_all</code>, the Lean form of <a href="../proofs.html#node-theorem-5-3">Theorem 5.3</a> for every plan.</td>
+<td><code>relaxed</code>, <code>roles</code>, <code>lagrangian</code>, <code>balanced</code>, <code>search</code>, <code>price</code>, <code>odd</code></td>
+<td><code>closed</code>, <code>relaxed</code>, <code>roles</code>, <code>balanced</code>, <code>search</code>, <code>work</code>, <code>price</code>, <code>odd</code></td>
+<td><a href="../proofs.html#node-theorem-8-7"><code>Cert2.check_sound</code></a>: the same for every feasible plan; under (A1-NS) when a kind other than <code>relaxed</code> is used. For a certificate that lists <code>T+AL</code> instead, <a href="../proofs.html#node-theorem-8-8"><code>Cert2.check_sound_aligned</code></a>: under the hub triangles (T), the checker having tested that the durations are aligned. <code>search</code> rests on <code>schedulableDomination_all</code>, the Lean form of <a href="../proofs.html#node-theorem-5-3">Theorem 5.3</a> for every plan. <code>work</code> and <code>price</code> under <code>T</code>: <a href="../proofs.html#node-theorem-8-9"><code>Cert2.check_sound_work</code></a> and <a href="../proofs.html#node-theorem-8-10"><code>Cert2.check_sound_price</code></a>. <code>odd</code>, one plane under <code>H</code>: <a href="../proofs.html#node-theorem-8-11"><code>Cert2.checkOdd_sound</code></a>. A certificate that lists central flights: <a href="../proofs.html#node-theorem-8-12"><code>CentralCert.check_sound_listed</code></a>, for the central tables that agree with them.</td>
 </tr>
 </tbody>
 </table>

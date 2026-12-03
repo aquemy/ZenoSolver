@@ -746,7 +746,16 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
 1. *Upper points.* Plans built from link forests in which every plane picks up at most once, or,
    by time reversal, drops off at most once, and from the cheapest balanced role configurations
    found inside gaps. All are scheduled and simulated with their waiting, so every printed point is
-   a real plan.
+   a real plan. With one passenger more than planes ($t = p + 1$), two planes or more and central
+   flights that violate (A1-NS), also the plans of the *run configurations* of
+   [`doc/theory/guarantees.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md)
+   (Definition 7.5), which may fly between central cities: a return route
+   $C_G \to y_1 \to \dots \to y_k \to C_I$ through distinct cities, flown empty in pieces by at
+   most $p$ planes, with a city for every crossing from $C_I$ to $C_G$. The least makespan of each
+   is a longest path over the flights of its route, and its plan is simulated with its central
+   flights. They add points and no bound; the enumeration stops at the `runWork` limit
+   ([command line](cli.qmd#limits)), and E17 measures what they add
+   ([results](../results.qmd#run-configs)).
 2. *Lower bounds per gap*, for every plan of makespan below the next point:
    - `relaxed`: the relaxation of {{< node "Lemma 3.5" text="Lemma 3.5" >}} with each landing
      weighted $\min(2d_i, 2\bar d_i)$, which needs no assumption on central flights;
@@ -800,8 +809,12 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    {{< node "Theorem 8.9" >}}. Its kind `price`, for gaps and for the fastest point, carries the
    level, the denominator and the prices; the checkers recompute the walk and route bounds on the
    least table that (T) allows and check them, so it lists `T` (or `T+AL`) too
-   {{< node "Theorem 8.10" >}}.
-3. *Report.* The front is exact when the fastest makespan is certified and every gap is closed.
+   {{< node "Theorem 8.10" >}}. When the plans fly between central cities, the certificate lists
+   those flights, and its points are the front for every table that agrees with them and satisfies
+   the listed assumptions {{< node "Theorem 8.12" >}}.
+3. *Report.* The front is exact when the fastest makespan is certified, every gap is closed, and a
+   certificate can state the bounds: one that rests on the work bound of a central table that
+   violates (T) cannot, so `zeno` says that the bounds close the front but does not report it exact.
    Otherwise `zeno` lists each open gap with its proved lower bound and the reason it stays open,
    rather than print a front it cannot prove ([command line](cli.qmd#front)). The refinement of
    open gaps stops after `refineSeconds`.
