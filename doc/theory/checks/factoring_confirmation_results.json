@@ -1,0 +1,1654 @@
+{
+  "aggregate": {
+    "bounded_fermat_trial": {
+      "negatives": 172,
+      "nodes": 0,
+      "positives": 863,
+      "searches": 1035
+    },
+    "bounded_rho_trial": {
+      "negatives": 172,
+      "nodes": 0,
+      "positives": 863,
+      "searches": 1035
+    },
+    "count_first_rank_four": {
+      "negatives": 176,
+      "nodes": 176594,
+      "positives": 863,
+      "searches": 1039
+    },
+    "odd_trial": {
+      "negatives": 172,
+      "nodes": 0,
+      "positives": 863,
+      "searches": 1035
+    },
+    "width_52": {
+      "negatives": 176,
+      "nodes": 21327,
+      "positives": 863,
+      "searches": 1039
+    }
+  },
+  "all_algorithms_receive": "N alone; no family labels or precomputed factors",
+  "checked_searches": 5183,
+  "cohort": [
+    {
+      "exponent": 9,
+      "family": "close_balanced",
+      "n": 563347
+    },
+    {
+      "exponent": 9,
+      "family": "separated_balanced",
+      "n": 576833
+    },
+    {
+      "exponent": 9,
+      "family": "prime",
+      "n": 563987
+    },
+    {
+      "exponent": 9,
+      "family": "unbalanced",
+      "n": 846077
+    },
+    {
+      "exponent": 13,
+      "family": "close_balanced",
+      "n": 71294921
+    },
+    {
+      "exponent": 13,
+      "family": "separated_balanced",
+      "n": 103438589
+    },
+    {
+      "exponent": 13,
+      "family": "prime",
+      "n": 71295557
+    },
+    {
+      "exponent": 13,
+      "family": "unbalanced",
+      "n": 78150053
+    },
+    {
+      "exponent": 17,
+      "family": "close_balanced",
+      "n": 17250176831
+    },
+    {
+      "exponent": 17,
+      "family": "separated_balanced",
+      "n": 25820619197
+    },
+    {
+      "exponent": 17,
+      "family": "prime",
+      "n": 17250177467
+    },
+    {
+      "exponent": 17,
+      "family": "unbalanced",
+      "n": 11643459733
+    },
+    {
+      "exponent": 21,
+      "family": "close_balanced",
+      "n": 4399120295663
+    },
+    {
+      "exponent": 21,
+      "family": "separated_balanced",
+      "n": 6597767088071
+    },
+    {
+      "exponent": 21,
+      "family": "prime",
+      "n": 4399120296301
+    },
+    {
+      "exponent": 21,
+      "family": "unbalanced",
+      "n": 2381559597413
+    }
+  ],
+  "fresh_records": [
+    {
+      "expected_smallest_factor": 613,
+      "exponent": 9,
+      "family": "close_balanced",
+      "n": 563347,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 919,
+          "factor": 613,
+          "result_sha256": "0c725fe7bd288204bdc2b1bc3860efb876a7bd9c8c69744a98c12c6862214fcd",
+          "work": {
+            "fermat_steps": 16,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 613,
+          "factor": 919,
+          "result_sha256": "fdc19a26004d3a2f1f10d1c260c182d7f6ce6fa80eac6826962e247231fc7577",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 14,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 919,
+          "factor": 613,
+          "nodes": 120,
+          "result_sha256": "61a465d4d44ef1e2a30d85010a17e48afb9e4a0ebdf80a75596e6de3866d80ec",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 120,
+            "covers": 64,
+            "depth_bound": 7,
+            "empty_leaves": 13,
+            "exception_leaves": 40,
+            "interval_splits": 56,
+            "line_leaves": 11,
+            "max_depth": 4,
+            "moment_calls": 67,
+            "n": 563347,
+            "nodes": 120,
+            "panels": 120,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 429,
+              "sampled_points": 78,
+              "select_requests": 78,
+              "select_steps": 183
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 919,
+          "factor": 613,
+          "result_sha256": "02ef6962e83fe07396067b88e70a75f414ce97fb7eb3a71fd28b30c18607aa66",
+          "work": {
+            "trial_divisions": 306
+          }
+        },
+        "width_52": {
+          "cofactor": 919,
+          "factor": 613,
+          "nodes": 13,
+          "result_sha256": "cb3d8f6cdf6e66b858bd0b205783cf1a10dabcae66a03d696df55449147ebb19",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 13,
+            "covers": 11,
+            "depth_bound": 7,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 2,
+            "line_leaves": 11,
+            "max_depth": 1,
+            "moment_calls": 0,
+            "n": 563347,
+            "nodes": 13,
+            "panels": 13,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 208,
+              "width_gauss_steps": 29,
+              "width_layer_count": 396,
+              "width_panel_count_queries": 11
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 613,
+      "exponent": 9,
+      "family": "separated_balanced",
+      "n": 576833,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 941,
+          "factor": 613,
+          "result_sha256": "18e3c5396a2dbecaff0335735b572e80da0c700e7fe723a289d06a1242fa6b19",
+          "work": {
+            "fermat_steps": 18,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 613,
+          "factor": 941,
+          "result_sha256": "3a2148874ac72afa9fd9cea73fb6837a4fcfcf98388a1e808f99d830b2f158d6",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 10,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 941,
+          "factor": 613,
+          "nodes": 116,
+          "result_sha256": "1f41e49f0adbccd4d805294a321f10d5554f48372beeccb4a6b35ea52570badb",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 116,
+            "covers": 62,
+            "depth_bound": 7,
+            "empty_leaves": 13,
+            "exception_leaves": 37,
+            "interval_splits": 54,
+            "line_leaves": 12,
+            "max_depth": 4,
+            "moment_calls": 66,
+            "n": 576833,
+            "nodes": 116,
+            "panels": 116,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 489,
+              "sampled_points": 88,
+              "select_requests": 88,
+              "select_steps": 222
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 941,
+          "factor": 613,
+          "result_sha256": "a4f89fd8b092a642c7666afb196b0ae5e0d5d88029bd944af98e0d209cb55741",
+          "work": {
+            "trial_divisions": 306
+          }
+        },
+        "width_52": {
+          "cofactor": 941,
+          "factor": 613,
+          "nodes": 13,
+          "result_sha256": "e64f64493a24ecf5c832b48738ae064b5f7482cbf3769be4da43b3ee5f7fdd9f",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 13,
+            "covers": 11,
+            "depth_bound": 7,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 2,
+            "line_leaves": 11,
+            "max_depth": 1,
+            "moment_calls": 0,
+            "n": 576833,
+            "nodes": 13,
+            "panels": 13,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 208,
+              "width_gauss_steps": 30,
+              "width_layer_count": 402,
+              "width_panel_count_queries": 11
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 9,
+      "family": "prime",
+      "n": 563987,
+      "outcomes": {
+        "count_first_rank_four": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 121,
+          "result_sha256": "5626387a1c46da1876ce99da60fe886dcc5490cb6f36483cd4ac99837446bb46",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 121,
+            "covers": 65,
+            "depth_bound": 7,
+            "empty_leaves": 11,
+            "exception_leaves": 41,
+            "interval_splits": 56,
+            "line_leaves": 13,
+            "max_depth": 4,
+            "moment_calls": 69,
+            "n": 563987,
+            "nodes": 121,
+            "panels": 121,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 473,
+              "sampled_points": 83,
+              "select_requests": 83,
+              "select_steps": 209
+            }
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 13,
+          "result_sha256": "b011c6790c93d06082b56ba206473296362226b3bb11b6f47db8007448c72467",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 13,
+            "covers": 11,
+            "depth_bound": 7,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 2,
+            "line_leaves": 11,
+            "max_depth": 1,
+            "moment_calls": 0,
+            "n": 563987,
+            "nodes": 13,
+            "panels": 13,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 208,
+              "width_gauss_steps": 29,
+              "width_layer_count": 397,
+              "width_panel_count_queries": 11
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 101,
+      "exponent": 9,
+      "family": "unbalanced",
+      "n": 846077,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 8377,
+          "factor": 101,
+          "result_sha256": "91ea2b033fc5d04a93df2e84e01c36cc43b72a860a43ba37669681a4b8b3f6cc",
+          "work": {
+            "fermat_steps": 3320,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 8377,
+          "factor": 101,
+          "result_sha256": "918e47be48c3ec0e34483ae73b0f3ee51887429ec98e68d320363a3144b47f12",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 9,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 8377,
+          "factor": 101,
+          "nodes": 48,
+          "result_sha256": "1e04a5460db6f3f60c28e37d6c3f16a84dc1378d90825caaaa3cf8c64629823b",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 48,
+            "covers": 26,
+            "depth_bound": 7,
+            "empty_leaves": 3,
+            "exception_leaves": 11,
+            "interval_splits": 22,
+            "line_leaves": 12,
+            "max_depth": 4,
+            "moment_calls": 34,
+            "n": 846077,
+            "nodes": 48,
+            "panels": 48,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 90,
+              "sampled_points": 21,
+              "select_requests": 21,
+              "select_steps": 21
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 8377,
+          "factor": 101,
+          "result_sha256": "be0d7e026cc2ac9e24ad11fe715477b7df060a9b1cc04e5986fa7b893a74c503",
+          "work": {
+            "trial_divisions": 50
+          }
+        },
+        "width_52": {
+          "cofactor": 8377,
+          "factor": 101,
+          "nodes": 6,
+          "result_sha256": "6484eb1ec92623102e249e927993cdf5798228840bc59761f6cfe91e092ae495",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 6,
+            "covers": 6,
+            "depth_bound": 7,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 0,
+            "line_leaves": 6,
+            "max_depth": 0,
+            "moment_calls": 0,
+            "n": 846077,
+            "nodes": 6,
+            "panels": 6,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 96,
+              "width_gauss_steps": 12,
+              "width_layer_count": 63,
+              "width_panel_count_queries": 6
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 8293,
+      "exponent": 13,
+      "family": "close_balanced",
+      "n": 71294921,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 8597,
+          "factor": 8293,
+          "result_sha256": "f082a69ab9143a5fd165a350d4b5d908d28a30cc0bdd4415820a2683b3f48d9b",
+          "work": {
+            "fermat_steps": 2,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 8293,
+          "factor": 8597,
+          "result_sha256": "355322fb9152913b8f67cd1e59f7b25853037cbb65aa4e93ba83b2a1021715b5",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 48,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 8597,
+          "factor": 8293,
+          "nodes": 836,
+          "result_sha256": "12322c52c158c51d3a8a521ed5373975ea208a89527bd54c288c66a5138d0858",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 836,
+            "covers": 424,
+            "depth_bound": 9,
+            "empty_leaves": 66,
+            "exception_leaves": 296,
+            "interval_splits": 412,
+            "line_leaves": 62,
+            "max_depth": 7,
+            "moment_calls": 474,
+            "n": 71294921,
+            "nodes": 836,
+            "panels": 836,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 3521,
+              "sampled_points": 565,
+              "select_requests": 565,
+              "select_steps": 1687
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 8597,
+          "factor": 8293,
+          "result_sha256": "858dcebf6d13673a2d86424348fee2852fdf2bb8546fbd4e656753b329df3877",
+          "work": {
+            "trial_divisions": 4146
+          }
+        },
+        "width_52": {
+          "cofactor": 8597,
+          "factor": 8293,
+          "nodes": 91,
+          "result_sha256": "72de7df29705bf4a47334b9413ac21ac70bfc3263cd53ad2f79a16f6e556bc1a",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 91,
+            "covers": 52,
+            "depth_bound": 9,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 39,
+            "line_leaves": 52,
+            "max_depth": 4,
+            "moment_calls": 0,
+            "n": 71294921,
+            "nodes": 91,
+            "panels": 91,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 1456,
+              "width_gauss_steps": 235,
+              "width_layer_count": 8936,
+              "width_panel_count_queries": 52
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 8293,
+      "exponent": 13,
+      "family": "separated_balanced",
+      "n": 103438589,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 12473,
+          "factor": 8293,
+          "result_sha256": "a3a41fb777201fd1b3e37d2c24a13bff0d64d1dc9d626a8d231f69a039308907",
+          "work": {
+            "fermat_steps": 213,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 12473,
+          "factor": 8293,
+          "result_sha256": "d33433518e02a42b849984fe376abf15f8c0d2d8d7c703e87bf067415fe32805",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 80,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 12473,
+          "factor": 8293,
+          "nodes": 907,
+          "result_sha256": "08811a63731597362926d872a57b78e2ff6bdaa18b2f9a2dd2a1b15bd498ddef",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 907,
+            "covers": 458,
+            "depth_bound": 9,
+            "empty_leaves": 90,
+            "exception_leaves": 287,
+            "interval_splits": 449,
+            "line_leaves": 81,
+            "max_depth": 7,
+            "moment_calls": 530,
+            "n": 103438589,
+            "nodes": 907,
+            "panels": 907,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 3467,
+              "sampled_points": 557,
+              "select_requests": 557,
+              "select_steps": 1584
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 12473,
+          "factor": 8293,
+          "result_sha256": "ba86e5fdc462f5068690a3bc6b1806dfa7de8c488dca9cdc7fc28d599360a59b",
+          "work": {
+            "trial_divisions": 4146
+          }
+        },
+        "width_52": {
+          "cofactor": 12473,
+          "factor": 8293,
+          "nodes": 107,
+          "result_sha256": "292ecb5e553ddafd08ff1df9e8681458eec0e226140677f0b4a048cd3ff0aaee",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 107,
+            "covers": 59,
+            "depth_bound": 9,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 48,
+            "line_leaves": 59,
+            "max_depth": 4,
+            "moment_calls": 0,
+            "n": 103438589,
+            "nodes": 107,
+            "panels": 107,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 1712,
+              "width_gauss_steps": 280,
+              "width_layer_count": 10450,
+              "width_panel_count_queries": 59
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 13,
+      "family": "prime",
+      "n": 71295557,
+      "outcomes": {
+        "count_first_rank_four": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 825,
+          "result_sha256": "7109e46c9c4063599fcabe9eae0b9b78bc271009cfe5db1a10a048f0a2da9893",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 825,
+            "covers": 419,
+            "depth_bound": 9,
+            "empty_leaves": 86,
+            "exception_leaves": 266,
+            "interval_splits": 406,
+            "line_leaves": 67,
+            "max_depth": 7,
+            "moment_calls": 473,
+            "n": 71295557,
+            "nodes": 825,
+            "panels": 825,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 3416,
+              "sampled_points": 545,
+              "select_requests": 545,
+              "select_steps": 1626
+            }
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 91,
+          "result_sha256": "2b5f54982939705e5c5fabd804279e80e15ff614b036dd3fdd91e4d0ead3ad8b",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 91,
+            "covers": 52,
+            "depth_bound": 9,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 39,
+            "line_leaves": 52,
+            "max_depth": 4,
+            "moment_calls": 0,
+            "n": 71295557,
+            "nodes": 91,
+            "panels": 91,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 1456,
+              "width_gauss_steps": 235,
+              "width_layer_count": 8936,
+              "width_panel_count_queries": 52
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 149,
+      "exponent": 13,
+      "family": "unbalanced",
+      "n": 78150053,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 524497,
+          "factor": 149,
+          "result_sha256": "d59d6098bba92a87a2100ec93e722f85f7e075349b512bd8d261e4158cf8cb77",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 74,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 524497,
+          "factor": 149,
+          "result_sha256": "44784c7eeb2dcf8251e250a78181af0cd92d1fe2a09605dbb145cb022f307b64",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 14,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 524497,
+          "factor": 149,
+          "nodes": 72,
+          "result_sha256": "eb79fac98427bccad250b46b6cdc7a517b17e1696dd95575b3644f8da45ed5a9",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 72,
+            "covers": 38,
+            "depth_bound": 9,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 34,
+            "line_leaves": 37,
+            "max_depth": 5,
+            "moment_calls": 71,
+            "n": 78150053,
+            "nodes": 72,
+            "panels": 72,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 72,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 524497,
+          "factor": 149,
+          "result_sha256": "7488e86124a17021697b164809bfad5790d8f67a932d72d61d0f031ddcc0ada0",
+          "work": {
+            "trial_divisions": 74
+          }
+        },
+        "width_52": {
+          "cofactor": 524497,
+          "factor": 149,
+          "nodes": 8,
+          "result_sha256": "8eb3acbcc6f39453bf629dbb6d2709da06763691c1294a35ef742b3d1c395eca",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 8,
+            "covers": 7,
+            "depth_bound": 9,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 1,
+            "line_leaves": 7,
+            "max_depth": 1,
+            "moment_calls": 0,
+            "n": 78150053,
+            "nodes": 8,
+            "panels": 8,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 128,
+              "width_gauss_steps": 16,
+              "width_layer_count": 159,
+              "width_panel_count_queries": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 131203,
+      "exponent": 17,
+      "family": "close_balanced",
+      "n": 17250176831,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 131477,
+          "factor": 131203,
+          "result_sha256": "f9920fb757f56826060d4b533e7fed2a0812928d7eff4065fc4da4b6664dd2f3",
+          "work": {
+            "fermat_steps": 1,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 131203,
+          "factor": 131477,
+          "result_sha256": "7f147a5ffac7b7790b2c485cc00dd644be7500218bde6bae8aea2693ad7724f2",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 6,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 131477,
+          "factor": 131203,
+          "nodes": 6475,
+          "result_sha256": "4c8f1926d103e490b1c9e5e6b7e0c4d711ee7728e09285e053f02dbf968ee2e8",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 6475,
+            "covers": 3246,
+            "depth_bound": 12,
+            "empty_leaves": 619,
+            "exception_leaves": 2164,
+            "interval_splits": 3229,
+            "line_leaves": 463,
+            "max_depth": 10,
+            "moment_calls": 3692,
+            "n": 17250176831,
+            "nodes": 6475,
+            "panels": 6475,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 29132,
+              "sampled_points": 4229,
+              "select_requests": 4229,
+              "select_steps": 15031
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 131477,
+          "factor": 131203,
+          "result_sha256": "86e1c073221204f9d9e99cc7a385b973f26ee79088b602fbf89f74c809037094",
+          "work": {
+            "trial_divisions": 65601
+          }
+        },
+        "width_52": {
+          "cofactor": 131477,
+          "factor": 131203,
+          "nodes": 715,
+          "result_sha256": "ab747c7b4d894ad1be2a2949eae570cc5bf43cdc4a936839b2e2f7cde536e5c0",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 715,
+            "covers": 366,
+            "depth_bound": 12,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 349,
+            "line_leaves": 366,
+            "max_depth": 7,
+            "moment_calls": 0,
+            "n": 17250176831,
+            "nodes": 715,
+            "panels": 715,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 11440,
+              "width_gauss_steps": 2030,
+              "width_layer_count": 180454,
+              "width_panel_count_queries": 366
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 131203,
+      "exponent": 17,
+      "family": "separated_balanced",
+      "n": 25820619197,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 196799,
+          "factor": 131203,
+          "result_sha256": "8e64b5386514c0b85adefa5073d2b1a5c41a20b61a18a0760ec39d5dfb2fb7b8",
+          "work": {
+            "fermat_steps": 3314,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 196799,
+          "factor": 131203,
+          "result_sha256": "189b881a85e4953e5ff6cbfe296c2f8893315d940d3771902ffec196dd44944a",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 186,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 196799,
+          "factor": 131203,
+          "nodes": 7162,
+          "result_sha256": "02d43d77d19d44269c7f2d6099c7610a0b3cf441e790c53064feb32df6c63dc1",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 7162,
+            "covers": 3586,
+            "depth_bound": 12,
+            "empty_leaves": 610,
+            "exception_leaves": 2431,
+            "interval_splits": 3576,
+            "line_leaves": 545,
+            "max_depth": 10,
+            "moment_calls": 4121,
+            "n": 25820619197,
+            "nodes": 7162,
+            "panels": 7162,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 31829,
+              "sampled_points": 4700,
+              "select_requests": 4700,
+              "select_steps": 16224
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 196799,
+          "factor": 131203,
+          "result_sha256": "6d854f8e4322f2a7010ed9632b39ab60c3a8dc1bc3cfd9ea9b0ee11f669787a4",
+          "work": {
+            "trial_divisions": 65601
+          }
+        },
+        "width_52": {
+          "cofactor": 196799,
+          "factor": 131203,
+          "nodes": 811,
+          "result_sha256": "5361afce1c474972c247300c9b441766e019e30180c225df2e0fd90443fc4bab",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 811,
+            "covers": 412,
+            "depth_bound": 12,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 399,
+            "line_leaves": 412,
+            "max_depth": 7,
+            "moment_calls": 0,
+            "n": 25820619197,
+            "nodes": 811,
+            "panels": 811,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 12976,
+              "width_gauss_steps": 2298,
+              "width_layer_count": 209708,
+              "width_panel_count_queries": 412
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 17,
+      "family": "prime",
+      "n": 17250177467,
+      "outcomes": {
+        "count_first_rank_four": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 6447,
+          "result_sha256": "052317c5959b47c52da82be462d92357b718d54d8e36fdb444202b547680ae5f",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 6447,
+            "covers": 3232,
+            "depth_bound": 12,
+            "empty_leaves": 595,
+            "exception_leaves": 2172,
+            "interval_splits": 3215,
+            "line_leaves": 465,
+            "max_depth": 10,
+            "moment_calls": 3680,
+            "n": 17250177467,
+            "nodes": 6447,
+            "panels": 6447,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 29336,
+              "sampled_points": 4266,
+              "select_requests": 4266,
+              "select_steps": 15180
+            }
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 715,
+          "result_sha256": "eccda52a3dd90b10fa1507eb594d99e735d7868aa865caacb1ff57bbaf1c5424",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 715,
+            "covers": 366,
+            "depth_bound": 12,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 349,
+            "line_leaves": 366,
+            "max_depth": 7,
+            "moment_calls": 0,
+            "n": 17250177467,
+            "nodes": 715,
+            "panels": 715,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 11440,
+              "width_gauss_steps": 2030,
+              "width_layer_count": 180453,
+              "width_panel_count_queries": 366
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 347,
+      "exponent": 17,
+      "family": "unbalanced",
+      "n": 11643459733,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 33554639,
+          "factor": 347,
+          "result_sha256": "428e5e23d6adddd38e9a429f85fa91d30837db8f39ff504e108e2ee0805b8d11",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 173,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 33554639,
+          "factor": 347,
+          "result_sha256": "e2b208ec5d3d6a2ff357517c3a83eea552f2a96fb51602250817350237cad57a",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 22,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 33554639,
+          "factor": 347,
+          "nodes": 171,
+          "result_sha256": "f83248b2cdc7e5b5c18e5f1ad19723d48e2aa67802f4dafd7a8795024eb8afc9",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 171,
+            "covers": 88,
+            "depth_bound": 12,
+            "empty_leaves": 2,
+            "exception_leaves": 1,
+            "interval_splits": 83,
+            "line_leaves": 85,
+            "max_depth": 7,
+            "moment_calls": 168,
+            "n": 11643459733,
+            "nodes": 171,
+            "panels": 171,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 172,
+              "sampled_points": 1,
+              "select_requests": 1,
+              "select_steps": 0
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 33554639,
+          "factor": 347,
+          "result_sha256": "e2009c65a39e687f78f6972cc6afba179449a5a94365dd8709cfac93787335af",
+          "work": {
+            "trial_divisions": 173
+          }
+        },
+        "width_52": {
+          "cofactor": 33554639,
+          "factor": 347,
+          "nodes": 13,
+          "result_sha256": "3e7b3e72e24ede7edc229508b867e608090dc80216d7afdbbb373f2ae1ffbe16",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 13,
+            "covers": 10,
+            "depth_bound": 12,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 3,
+            "line_leaves": 10,
+            "max_depth": 2,
+            "moment_calls": 0,
+            "n": 11643459733,
+            "nodes": 13,
+            "panels": 13,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 208,
+              "width_gauss_steps": 26,
+              "width_layer_count": 447,
+              "width_panel_count_queries": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 2097257,
+      "exponent": 21,
+      "family": "close_balanced",
+      "n": 4399120295663,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 2097559,
+          "factor": 2097257,
+          "result_sha256": "8e27bf901b158d98af82d52e9ff015770bf9154990deac59fa19b64cc7b8396d",
+          "work": {
+            "fermat_steps": 1,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 2097257,
+          "factor": 2097559,
+          "result_sha256": "02c79981e4d340843dd794f33b987b921f47b0a18d20ae811b0c1f4ad55fdb32",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 2265,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 2097559,
+          "factor": 2097257,
+          "nodes": 48455,
+          "result_sha256": "166f6a3bae95be4a887fa80fab1c2d25f84a0b63b44d9034371b8d4920061e9b",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 48455,
+            "covers": 24238,
+            "depth_bound": 15,
+            "empty_leaves": 3952,
+            "exception_leaves": 17046,
+            "interval_splits": 24217,
+            "line_leaves": 3240,
+            "max_depth": 12,
+            "moment_calls": 27457,
+            "n": 4399120295663,
+            "nodes": 48455,
+            "panels": 48455,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 258130,
+              "sampled_points": 34009,
+              "select_requests": 34009,
+              "select_steps": 146830
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 2097559,
+          "factor": 2097257,
+          "result_sha256": "1a854cb79774126a378eb4f4f6834258d3210a8468f64bad3538f9a004100336",
+          "work": {
+            "trial_divisions": 1048628
+          }
+        },
+        "width_52": {
+          "cofactor": 2097559,
+          "factor": 2097257,
+          "nodes": 5619,
+          "result_sha256": "0cdf744b5f8b0e9af304b4ef838a490ae333f6a8df78331d6a0537314de33961",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 5619,
+            "covers": 2820,
+            "depth_bound": 15,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 2799,
+            "line_leaves": 2820,
+            "max_depth": 9,
+            "moment_calls": 0,
+            "n": 4399120295663,
+            "nodes": 5619,
+            "panels": 5619,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 89904,
+              "width_gauss_steps": 17484,
+              "width_layer_count": 3218071,
+              "width_panel_count_queries": 2820
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 2097257,
+      "exponent": 21,
+      "family": "separated_balanced",
+      "n": 6597767088071,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 3145903,
+          "factor": 2097257,
+          "result_sha256": "ffd14e3e9ed8e5ca2c23c3012d4018f9655a6e178ff5d3e52479c3287592c0c7",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 1048628,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 2097257,
+          "factor": 3145903,
+          "result_sha256": "2e647013a2c906e2c39674747f0138184c9d0cbee08652106137b1cbae0e229f",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 1963,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 3145903,
+          "factor": 2097257,
+          "nodes": 54416,
+          "result_sha256": "778f252974addcc250d148a3a425dc3a943d5a6a0cf2e12b53ddb9d868617557",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 54416,
+            "covers": 27214,
+            "depth_bound": 15,
+            "empty_leaves": 4642,
+            "exception_leaves": 18851,
+            "interval_splits": 27202,
+            "line_leaves": 3721,
+            "max_depth": 13,
+            "moment_calls": 30923,
+            "n": 6597767088071,
+            "nodes": 54416,
+            "panels": 54416,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 279945,
+              "sampled_points": 37354,
+              "select_requests": 37354,
+              "select_steps": 156672
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 3145903,
+          "factor": 2097257,
+          "result_sha256": "b8890189ac1475eecca4008243acd14cdbbe56058a207c01ecab8030243d69a0",
+          "work": {
+            "trial_divisions": 1048628
+          }
+        },
+        "width_52": {
+          "cofactor": 3145903,
+          "factor": 2097257,
+          "nodes": 6279,
+          "result_sha256": "736c016cdfc8685fce76e0711776a5c15f50afbdea29479d5d6bc9060e54340d",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 6279,
+            "covers": 3147,
+            "depth_bound": 15,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 3132,
+            "line_leaves": 3147,
+            "max_depth": 10,
+            "moment_calls": 0,
+            "n": 6597767088071,
+            "nodes": 6279,
+            "panels": 6279,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 100464,
+              "width_gauss_steps": 19395,
+              "width_layer_count": 3720857,
+              "width_panel_count_queries": 3147
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 21,
+      "family": "prime",
+      "n": 4399120296301,
+      "outcomes": {
+        "count_first_rank_four": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 48411,
+          "result_sha256": "98c7d414b1b40bedda6e3aecd1c394056ff80bec270bd0b1566c26032b134780",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 48411,
+            "covers": 24216,
+            "depth_bound": 15,
+            "empty_leaves": 4087,
+            "exception_leaves": 16817,
+            "interval_splits": 24195,
+            "line_leaves": 3312,
+            "max_depth": 12,
+            "moment_calls": 27507,
+            "n": 4399120296301,
+            "nodes": 48411,
+            "panels": 48411,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 254482,
+              "sampled_points": 33488,
+              "select_requests": 33488,
+              "select_steps": 144267
+            }
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "nodes": 5621,
+          "result_sha256": "0eb1c6e36fd182415ab9c94959e9bf0422a8b00ad59e6a6ba83d9f81ce70a60e",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 5621,
+            "covers": 2821,
+            "depth_bound": 15,
+            "empty_leaves": 2,
+            "exception_leaves": 0,
+            "interval_splits": 2800,
+            "line_leaves": 2820,
+            "max_depth": 9,
+            "moment_calls": 0,
+            "n": 4399120296301,
+            "nodes": 5621,
+            "panels": 5621,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 89936,
+              "width_gauss_steps": 17489,
+              "width_layer_count": 3218167,
+              "width_panel_count_queries": 2821
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 1109,
+      "exponent": 21,
+      "family": "unbalanced",
+      "n": 2381559597413,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 2147483857,
+          "factor": 1109,
+          "result_sha256": "a5ccf85fcf05aa3576441b4f1b22b1ff9cf65c7d1cb3713dbf32a58b3b4cd754",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 554,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 2147483857,
+          "factor": 1109,
+          "result_sha256": "640fd7cd6607d7e5d80db1aded61b3925636f93523bcbe23c9c14e338f1cc4f5",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 17,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "count_first_rank_four": {
+          "cofactor": 2147483857,
+          "factor": 1109,
+          "nodes": 551,
+          "result_sha256": "cec2587c1814404630a059b6d7da2d8b27dfd8f5d3ce7c7d7be6bdf2bf2cf67f",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 551,
+            "covers": 278,
+            "depth_bound": 14,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 273,
+            "line_leaves": 277,
+            "max_depth": 8,
+            "moment_calls": 550,
+            "n": 2381559597413,
+            "nodes": 551,
+            "panels": 551,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 551,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0
+            }
+          }
+        },
+        "odd_trial": {
+          "cofactor": 2147483857,
+          "factor": 1109,
+          "result_sha256": "e92474911d62e9020f0970ca2cd341681edbead9126ef137f005ffc531d74aae",
+          "work": {
+            "trial_divisions": 554
+          }
+        },
+        "width_52": {
+          "cofactor": 2147483857,
+          "factor": 1109,
+          "nodes": 37,
+          "result_sha256": "5d1ca4d5b38b33e31673092e07bab9da0d8aaeb57246da619566d36019e6e95b",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 37,
+            "covers": 22,
+            "depth_bound": 14,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 15,
+            "line_leaves": 22,
+            "max_depth": 4,
+            "moment_calls": 0,
+            "n": 2381559597413,
+            "nodes": 37,
+            "panels": 37,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 592,
+              "width_gauss_steps": 74,
+              "width_layer_count": 2623,
+              "width_panel_count_queries": 22
+            }
+          }
+        }
+      }
+    }
+  ],
+  "malformed_failure_rows_retained": 5,
+  "methods": [
+    "width_52",
+    "count_first_rank_four",
+    "odd_trial",
+    "bounded_fermat_trial",
+    "bounded_rho_trial"
+  ],
+  "protocol": "doc/theory/factoring-confirmation-protocol.md",
+  "reference_budgets": {
+    "fermat_steps": 4096,
+    "rho_constants": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "rho_steps_per_constant": 4096
+  },
+  "rejected_invalid_inputs": 50,
+  "rejected_positive_corruptions": 10,
+  "rejected_reference_false_negatives": 3,
+  "schema_version": 1,
+  "scope": "larger certification confirmation and elementary-reference correctness",
+  "small_range": [
+    2,
+    1024
+  ],
+  "small_records_sha256": "43bafa9f594989f6e8ff9c1ef57c36ba1229a91877dbe49a992dd8c014873e08",
+  "width_node_dominances": 1039
+}
