@@ -61,3 +61,70 @@ the front of the *before* arm and of `zeno --no-handover`, which reports (H). No
 certificate of either arm. No checker accepts a mutant that must be rejected. On the sample, the flow
 model contradicts no gap and no fastest point, and leaves none unresolved. The shares are
 measurements.
+
+## Results
+
+Run from commit `a4fb930` (seed 0, 3 processes); `experiments/results/E16_one_plane/summary.json` holds
+every number. The run passes.
+
+**Certified share, one plane** (E15's measure: zeno reports the front exact, writes a certificate, and
+`zeno check` and the Lean `zeno-check` accept it), with 95% Wilson intervals:
+
+| Family | Role | Instances | Before (bracket) | After (default command) |
+|---|---|---|---|---|
+| `asymmetric-between-hubs` | crossed, map | 4200 | 2381, 57% [55, 58] | 4200, 100% [99.9, 100] |
+| `ns-crossed` | crossed, random table | 4200 | 2421, 58% [56, 59] | 4200, 100% [99.9, 100] |
+| `asymmetric-beyond-goal` | aligned, map | 840 | 840, 100% | 840, 100% |
+| `ns-aligned` | aligned, random table | 840 | 840, 100% | 840, 100% |
+
+The *before* arm repeats E15's committed counts for the crossed families exactly (2381 and 2421 of
+4200). Over the two crossed families: 4802 of 8400 before (57%, [56, 58]), 8400 of 8400 after.
+
+Before, the share fell with n and with t; after, it is 100% in every cell:
+
+| | n = 2 | 3 | 4 | 5 | 6 | 8 | 12 | t = 1 | 2 | 3 | 4 | 5 | 7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `asymmetric-between-hubs`, before | 70% | 60% | 56% | 55% | 53% | 51% | 52% | 100% | 54% | 45% | 48% | 46% | 48% |
+| `ns-crossed`, before | 76% | 60% | 59% | 54% | 53% | 50% | 51% | 100% | 60% | 50% | 46% | 43% | 47% |
+
+- Every certificate of the *after* arm (10,080) lists `H` alone, with `fastest odd` and `odd` gaps
+  (36,560 and 36,957 gaps in the crossed families), and both checkers accept every one. In the
+  *before* arm the crossed certificates listed `T` (work and price bounds) and the aligned ones
+  `T+AL`; 34,683 and 27,684 gaps of the crossed families were closed only by the role bound, which
+  does not hold for their central flights.
+- On every instance the two arms print the same points, which are the front of `zeno --no-handover`,
+  and that command reports (H). No instance of these families violates (H): their central flights
+  are within the triangle inequality.
+- zeno's wall time: median 3 ms in both arms; at most 8.8 s and 3.7 s before (the refinement and the
+  price search), 8 ms and 14 ms after. The machine was shared.
+
+**Mutants.** 423 certificates (420 fresh, 3 of the corpus), 3,830 mutants, 3,128 that must be
+rejected: none accepted by either checker.
+
+| Mutation | Mutants | Must be rejected | Rejected by `zeno check` | by the Lean checker |
+|---|---|---|---|---|
+| `drop-point` | 279 | 279 | 279 | 279 |
+| `lower-cost` | 384 | 384 | 384 | 384 |
+| `lower-makespan` | 422 | 422 | 422 | 422 |
+| `shift-leg` | 422 | 422 | 422 | 422 |
+| `change-passenger` | 352 | 352 | 352 | 352 |
+| `drop-H` | 423 | 423 | 423 | 423 |
+| `other-token` | 423 | 423 | 423 | 423 |
+| `two-planes` | 423 | 423 | 423 | 423 |
+| `weaken-gap` | 279 | 0 | 275 | 279 |
+| `fastest-relaxed` | 423 | 0 | 420 | 421 |
+
+The checkers disagree on 5 mutants, all where either verdict is allowed: 4 `weaken-gap` and 1
+`fastest-relaxed` mutants whose `relaxed` bound holds, which `zeno check` accepts and the Lean
+checker rejects because it takes the kind `odd` for the fastest point and every gap or not at all.
+Two `fastest-relaxed` mutants are accepted by both: their first makespan is 0.
+
+**The flow model.** 135 instances of the 9 small cells (295 items: 160 gaps and 135 fastest points):
+on every item the least cost of a plan within the level is the cost zeno reports, and no plan is
+faster than the first point. No contradiction, no model unresolved.
+
+**What this does not show.** The 100% is the theorem (Corollary 5.18, Theorem 8.11), not a finding of
+the sample: the run checks the implementation, on instances that all satisfy (H). For an instance
+with one plane whose central flights violate (H), zeno brackets the front as before
+(`tests/aligned/one-plane-short.dat`: the fastest point is not certified and no certificate is
+written).
