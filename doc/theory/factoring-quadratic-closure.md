@@ -176,6 +176,41 @@ Adding this test to the existing complete search retains its previous node
 bound and incurs polynomial-in-log(N) work per attempted panel. A stronger
 local certificate alone does not prove a better global factoring exponent.
 
+### 4.1 Nonuniform panels do not improve this sufficient-condition route
+
+The preceding cubic-root estimate is not just an artifact of equal panel
+widths. Fix a level cap T. Consider an explicit cover of every odd integer x
+in the balanced slab [ceil(sqrt(N)/2),floor(sqrt(N))]. Each nonsingleton leaf
+uses an interval [a,b] contained in that slab and one odd residue r modulo M.
+Require that its closure be justified solely by the sufficient norm criterion
+above, and charge at least one unit for processing each leaf. Direct singleton
+tests are also allowed and cost at least one unit.
+
+Put Delta=b-a and kappa_T=54 sqrt(2)/(16T³). The sufficient criterion requires
+
+    M⁶ > kappa_T N Delta⁵/[ab(a+b)].                        (13)
+
+For a lower bound we may weaken this to a non-strict inequality. Since
+ab(a+b)≤2N^(3/2) and Delta≤sqrt(N)/2, each leaf covers at most
+
+    Delta/M+1
+    ≤ (2/kappa_T)^(1/6) N^(1/12) Delta^(1/6)+1
+    ≤ kappa_T^(-1/6) N^(1/6)+1                            (14)
+
+integer abscissas in its residue class. There are Theta(sqrt(N)) odd
+abscissas to cover. Even when leaves overlap and each residue has its own
+interval widths, moduli and refinement order, (14) therefore forces
+Omega(N^(1/3)) leaves and work. Singletons satisfy the same coverage bound.
+
+This is a lower bound for an explicitly specified coverage model, not for
+actual polynomial success or integer factorization. It does not constrain
+short polynomials found outside the sufficient norm criterion, simultaneous
+processing of many residue contexts, implicit covers with sublinear cost per
+leaf, early factor discovery, or other arithmetic exclusions. Its implication
+is limited but useful: changing panel sizes alone cannot turn this conservative
+uniform guarantee into a better general exponent. Those other mechanisms need
+a separate proof and complete-cost comparison.
+
 ## 5. Actual panels with one quadratic level and unbounded straight width
 
 Let j≥3, L=2^j, M=L², and choose
