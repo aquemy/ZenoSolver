@@ -45,6 +45,11 @@ The [factoring research](../factoring-research.md) is separate from the Lean-ver
 | `factoring_register_multiplier.py`, `factoring_register_controls.py` | instruction-derived multiplication, canonical-group reverse decoder, bounded-factor controls | [arithmetic program](../factoring-register-multiplier.md); explicit state enumeration, no efficient factoring claim |
 | `factoring_physical_path_check.py`, `factoring_physical_path_driver.cpp` | generated paths through actual `buildPlan`/`checkPlan`, including corrupted controls | [physical witnesses](../factoring-physical-witnesses.md); no horizon DP |
 | `factoring_arithmetic.py` | local arithmetic truth tables, homogeneous repetition, false product 31, explicit gate-attachment counterexample | local correctness and failure of naive composition |
+| `factoring_direct_select_controls.py` | exhaustive signed strips, modular and unimodular stress, exact prefixes with count/select disabled | [direct selection](../factoring-direct-selection.md), O(L) arithmetic proof, informal |
+| `factoring_width_controls.py` | complete bounded direction oracle, shears, exact layer covers, recovery and corruptions | [width closure](../factoring-width-closure.md), established geometry comparator |
+| `factoring_selection_search_controls.py` | five complete methods, exhaustive small inputs, identical selector certificates and fresh full-cost comparisons | [selection results](../factoring-selection-results.md), local performance only |
+| `factoring_quadratic_support_controls.py` | four exact counters on full frontiers, physical witnesses and cache obstruction family | [quadratic support](../factoring-quadratic-support.md), sqrt(M) baseline and negligible exact-state sharing |
+| `factoring_confirmation_controls.py` | larger disjoint cohort, complete negative covers, common positive checker and elementary references | [frozen confirmation](../factoring-confirmation-protocol.md), certification and composite factor-finding reported separately |
 
 These scripts print or save JSON. Their recorded outputs use the same basename followed by `_results.json`.
 Build and run instructions are in the research note. No improved factoring algorithm is claimed.

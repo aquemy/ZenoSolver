@@ -13,9 +13,48 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest structural results and measured limits
+## Latest results: direct selection, width and stronger arithmetic support
 
-The latest explore–focus cycle produced two exact search mechanisms and a
+The latest cycle implements the two proposed directions and tests them against
+stronger controls. The [full measurement report](factoring-selection-results.md)
+separates implementation proofs, local speedups and the open general goal.
+
+- **Direct witness selection is implemented and proved.** The
+  [Euclidean selector](factoring-direct-selection.md) finds a fixed prefix outside
+  at most two lines in O(L) arithmetic operations on O(L)-bit integers. Its
+  own bit bound is O(L D(L)), with multiplication and division charged. It
+  removes one logarithmic factor from the conservative peeling bound, giving
+  O(N^(1/3) log² N) arithmetic work. It does not improve the numeric exponent.
+  The selector preserves the old ordered certificates and complete search trees.
+- **Exact width closure is substantially cheaper in the first fixed cohort.**
+  The [52-layer comparator](factoring-width-closure.md) takes 0.189131 seconds
+  against 2.138041 for the previous count-first rank baseline on twenty fresh
+  inputs, an 11.30-fold local gain. Direct selection alone improves peeling by
+  10.0%, while slightly slowing rank closure. Established flatness results imply
+  that width52 includes every peel-two closure; its checker does not trust the
+  width optimizer. These are known geometric ingredients, not a priority claim.
+- **The larger confirmation retains the gain but rejects practical superiority.**
+  On sixteen disjoint inputs through 43 bits, width takes 1.816475 seconds versus
+  23.768098 for rank, about 13.08 times faster. On the twelve fixed composites,
+  width takes 1.148404 seconds, trial division 0.092177 and elementary Pollard
+  rho 0.001999. All 340 timed queries complete and pass checking. This is a
+  stronger research baseline, with no demonstrated practical factoring gain.
+- **Stronger modular support is exact, but ordinary state caching fails.** The
+  [quadratic condition](factoring-quadratic-support.md) xy=N modulo M³ is exactly
+  a union of sqrt(M) ordinary affine lattices. Across 40,120 queries, identical
+  Euclidean-state caching saves only 15 of 122,376 expansions. An explicit
+  family proves Omega(sqrt(M)) top-level work for that representation, including
+  cold preprocessing. The family is easy to factor; this is not a factoring
+  lower bound or a barrier against algebraic aggregation of different states.
+
+The remaining ambitious target is a sub-sqrt(M) exact aggregation mechanism,
+with witness recovery and every context's preprocessing charged, or a different
+complete-search argument that improves the global bound. A useful general
+factoring improvement and literature novelty remain unestablished.
+
+## Earlier structural results and measured limits
+
+The preceding explore–focus cycle produced two exact search mechanisms and a
 limitation theorem. Their local guarantees are established by informal proofs
 and exact controls; they do not establish a faster general factoring algorithm.
 
