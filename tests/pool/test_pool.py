@@ -190,6 +190,25 @@ class Spec(unittest.TestCase):
         self.assertEqual([getattr(r, "name") for r in regimes], list(cast(tuple[str, ...], getattr(pool, "REGIMES"))))
 
 
+class CheckerVerdicts(unittest.TestCase):
+    """A checker that exits non-zero rejects the certificate; one ended by a signal (a memory ceiling's
+    SIGKILL) has not judged it, and its verdict says so."""
+
+    def test_accepted_rejected_killed_timeout(self):
+        verdict_of = fn("verdict_of")
+        py = [sys.executable, "-c"]
+        cases = [
+            ("print('ok')", "accepted", "ok"),
+            ("import sys; print('bad level 3'); sys.exit(1)", "rejected", "bad level 3"),
+            ("import os, signal, sys; sys.stderr.write('memwrap: killed\\n'); sys.stderr.flush(); "
+             "os.kill(os.getpid(), signal.SIGKILL)", "killed", "memwrap: killed"),
+            ("import os, signal; os.kill(os.getpid(), signal.SIGKILL)", "killed", f"killed by signal {9}"),
+        ]
+        for code, verdict, output in cases:
+            self.assertEqual(verdict_of([*py, code], 30), {"verdict": verdict, "output": output}, code)
+        self.assertEqual(verdict_of([*py, "import time; time.sleep(5)"], 0.2), {"verdict": "timeout", "output": ""})
+
+
 class Constructions(unittest.TestCase):
     def test_e12_construction_unchanged(self):
         """pool's copy of E12's construction gives E12's tables and verdicts, from the same random state."""
