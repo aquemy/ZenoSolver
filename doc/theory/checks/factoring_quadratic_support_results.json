@@ -1,0 +1,4593 @@
+{
+  "correctness": {
+    "factor_witness_checks": 368,
+    "floor_sum_evaluations": 1200,
+    "floor_sum_problems": 600,
+    "full_count_comparisons": 1836,
+    "independent_component_constructions": 740,
+    "literal_panels": 459,
+    "literal_points": 348,
+    "rank_select_comparisons": 1392,
+    "rejected_invalid_inputs": 9,
+    "rejected_invalid_ranks": 5508,
+    "signed_coordinate_equivalences": 2000,
+    "slab_count_comparisons": 840,
+    "witness_checks": 1392
+  },
+  "counters": "distinct arithmetic categories, not interchangeable time units; diagnostic sets add instrumentation storage",
+  "distinct_root_family": [
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 8,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 1,
+      "interval": [
+        32,
+        63
+      ],
+      "j": 1,
+      "lifted_components": 2,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 6,
+          "distinct_nonterminal_roots": 2,
+          "distinct_normalized_states": 8,
+          "distinct_root_states": 6,
+          "expansions": 2,
+          "gcd_reductions": 4,
+          "maximum_argument_bits": 20,
+          "normalized_requests": 8,
+          "reciprocal_steps": 2,
+          "stored_values": 2,
+          "terminal_returns": 6
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 2,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 2,
+          "component_visits": 2,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 4,
+      "n": 16385,
+      "nonterminal_root_lower_bound": 0,
+      "old_count": 19,
+      "residue": 1,
+      "stronger_count": 3,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 2,
+        "distinct_nonterminal_roots": 0,
+        "distinct_normalized_states": 2,
+        "distinct_root_states": 2,
+        "expansions": 0,
+        "gcd_reductions": 2,
+        "maximum_argument_bits": 20,
+        "normalized_requests": 2,
+        "reciprocal_steps": 0,
+        "stored_values": 0,
+        "terminal_returns": 2
+      }
+    },
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 16,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 2,
+      "interval": [
+        256,
+        511
+      ],
+      "j": 2,
+      "lifted_components": 4,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 12,
+          "distinct_nonterminal_roots": 6,
+          "distinct_normalized_states": 21,
+          "distinct_root_states": 12,
+          "expansions": 9,
+          "gcd_reductions": 8,
+          "maximum_argument_bits": 32,
+          "normalized_requests": 21,
+          "reciprocal_steps": 9,
+          "stored_values": 9,
+          "terminal_returns": 12
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 4,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 4,
+          "component_visits": 4,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 16,
+      "n": 4194305,
+      "nonterminal_root_lower_bound": 1,
+      "old_count": 87,
+      "residue": 1,
+      "stronger_count": 6,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 4,
+        "distinct_nonterminal_roots": 2,
+        "distinct_normalized_states": 8,
+        "distinct_root_states": 4,
+        "expansions": 4,
+        "gcd_reductions": 4,
+        "maximum_argument_bits": 30,
+        "normalized_requests": 8,
+        "reciprocal_steps": 4,
+        "stored_values": 4,
+        "terminal_returns": 4
+      }
+    },
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 32,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 4,
+      "interval": [
+        2048,
+        4095
+      ],
+      "j": 3,
+      "lifted_components": 8,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 24,
+          "distinct_nonterminal_roots": 14,
+          "distinct_normalized_states": 42,
+          "distinct_root_states": 24,
+          "expansions": 18,
+          "gcd_reductions": 16,
+          "maximum_argument_bits": 45,
+          "normalized_requests": 42,
+          "reciprocal_steps": 18,
+          "stored_values": 18,
+          "terminal_returns": 24
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 8,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 8,
+          "component_visits": 8,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 64,
+      "n": 1073741825,
+      "nonterminal_root_lower_bound": 2,
+      "old_count": 341,
+      "residue": 1,
+      "stronger_count": 6,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 8,
+        "distinct_nonterminal_roots": 6,
+        "distinct_normalized_states": 17,
+        "distinct_root_states": 8,
+        "expansions": 9,
+        "gcd_reductions": 8,
+        "maximum_argument_bits": 43,
+        "normalized_requests": 17,
+        "reciprocal_steps": 9,
+        "stored_values": 9,
+        "terminal_returns": 8
+      }
+    },
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 64,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 8,
+      "interval": [
+        16384,
+        32767
+      ],
+      "j": 4,
+      "lifted_components": 16,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 48,
+          "distinct_nonterminal_roots": 27,
+          "distinct_normalized_states": 82,
+          "distinct_root_states": 48,
+          "expansions": 34,
+          "gcd_reductions": 32,
+          "maximum_argument_bits": 57,
+          "normalized_requests": 82,
+          "reciprocal_steps": 34,
+          "stored_values": 34,
+          "terminal_returns": 48
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 16,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 16,
+          "component_visits": 16,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 256,
+      "n": 274877906945,
+      "nonterminal_root_lower_bound": 4,
+      "old_count": 1365,
+      "residue": 1,
+      "stronger_count": 2,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 16,
+        "distinct_nonterminal_roots": 13,
+        "distinct_normalized_states": 35,
+        "distinct_root_states": 16,
+        "expansions": 19,
+        "gcd_reductions": 16,
+        "maximum_argument_bits": 55,
+        "normalized_requests": 35,
+        "reciprocal_steps": 19,
+        "stored_values": 19,
+        "terminal_returns": 16
+      }
+    },
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 128,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 16,
+      "interval": [
+        131072,
+        262143
+      ],
+      "j": 5,
+      "lifted_components": 32,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 96,
+          "distinct_nonterminal_roots": 48,
+          "distinct_normalized_states": 157,
+          "distinct_root_states": 96,
+          "expansions": 61,
+          "gcd_reductions": 64,
+          "maximum_argument_bits": 69,
+          "normalized_requests": 157,
+          "reciprocal_steps": 61,
+          "stored_values": 61,
+          "terminal_returns": 96
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 32,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 32,
+          "component_visits": 32,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 1024,
+      "n": 70368744177665,
+      "nonterminal_root_lower_bound": 8,
+      "old_count": 5461,
+      "residue": 1,
+      "stronger_count": 2,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 32,
+        "distinct_nonterminal_roots": 25,
+        "distinct_normalized_states": 68,
+        "distinct_root_states": 32,
+        "expansions": 36,
+        "gcd_reductions": 32,
+        "maximum_argument_bits": 68,
+        "normalized_requests": 68,
+        "reciprocal_steps": 36,
+        "stored_values": 36,
+        "terminal_returns": 32
+      }
+    },
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 256,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 32,
+      "interval": [
+        1048576,
+        2097151
+      ],
+      "j": 6,
+      "lifted_components": 64,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 192,
+          "distinct_nonterminal_roots": 103,
+          "distinct_normalized_states": 322,
+          "distinct_root_states": 192,
+          "expansions": 130,
+          "gcd_reductions": 128,
+          "maximum_argument_bits": 81,
+          "normalized_requests": 322,
+          "reciprocal_steps": 130,
+          "stored_values": 130,
+          "terminal_returns": 192
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 64,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 64,
+          "component_visits": 64,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 4096,
+      "n": 18014398509481985,
+      "nonterminal_root_lower_bound": 16,
+      "old_count": 21845,
+      "residue": 1,
+      "stronger_count": 1,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 64,
+        "distinct_nonterminal_roots": 53,
+        "distinct_normalized_states": 138,
+        "distinct_root_states": 64,
+        "expansions": 74,
+        "gcd_reductions": 64,
+        "maximum_argument_bits": 80,
+        "normalized_requests": 138,
+        "reciprocal_steps": 74,
+        "stored_values": 74,
+        "terminal_returns": 64
+      }
+    },
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 512,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 64,
+      "interval": [
+        8388608,
+        16777215
+      ],
+      "j": 7,
+      "lifted_components": 128,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 384,
+          "distinct_nonterminal_roots": 204,
+          "distinct_normalized_states": 641,
+          "distinct_root_states": 384,
+          "expansions": 257,
+          "gcd_reductions": 256,
+          "maximum_argument_bits": 93,
+          "normalized_requests": 641,
+          "reciprocal_steps": 257,
+          "stored_values": 257,
+          "terminal_returns": 384
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 128,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 128,
+          "component_visits": 128,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 16384,
+      "n": 4611686018427387905,
+      "nonterminal_root_lower_bound": 32,
+      "old_count": 87381,
+      "residue": 1,
+      "stronger_count": 2,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 128,
+        "distinct_nonterminal_roots": 105,
+        "distinct_normalized_states": 274,
+        "distinct_root_states": 128,
+        "expansions": 146,
+        "gcd_reductions": 128,
+        "maximum_argument_bits": 92,
+        "normalized_requests": 274,
+        "reciprocal_steps": 146,
+        "stored_values": 146,
+        "terminal_returns": 128
+      }
+    },
+    {
+      "direct_report": {
+        "floor": null,
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 0,
+          "lifted_components": 0,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 0,
+          "component_visits": 0,
+          "count_queries": 1,
+          "direct_columns": 1024,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "distinct_lifted_slopes": 128,
+      "interval": [
+        67108864,
+        134217727
+      ],
+      "j": 8,
+      "lifted_components": 256,
+      "lifted_report": {
+        "floor": {
+          "cache_hits": 0,
+          "calls": 768,
+          "distinct_nonterminal_roots": 410,
+          "distinct_normalized_states": 1281,
+          "distinct_root_states": 768,
+          "expansions": 513,
+          "gcd_reductions": 512,
+          "maximum_argument_bits": 105,
+          "normalized_requests": 1281,
+          "reciprocal_steps": 513,
+          "stored_values": 513,
+          "terminal_returns": 768
+        },
+        "preprocessing": {
+          "base_modular_inversions": 1,
+          "lift_modular_inversions": 1,
+          "lifted_components": 256,
+          "period_entries": 0,
+          "quadratic_coefficients": 3
+        },
+        "work": {
+          "component_panels": 256,
+          "component_visits": 256,
+          "count_queries": 1,
+          "direct_columns": 0,
+          "period_columns": 0,
+          "rank_requests": 0,
+          "rank_steps": 0
+        }
+      },
+      "modulus": 65536,
+      "n": 1180591620717411303425,
+      "nonterminal_root_lower_bound": 64,
+      "old_count": 349525,
+      "residue": 1,
+      "stronger_count": 4,
+      "upper_floor": {
+        "cache_hits": 0,
+        "calls": 256,
+        "distinct_nonterminal_roots": 212,
+        "distinct_normalized_states": 548,
+        "distinct_root_states": 256,
+        "expansions": 292,
+        "gcd_reductions": 256,
+        "maximum_argument_bits": 104,
+        "normalized_requests": 548,
+        "reciprocal_steps": 292,
+        "stored_values": 292,
+        "terminal_returns": 256
+      }
+    }
+  ],
+  "frontier_parameters": {
+    "depths": [
+      0,
+      1
+    ],
+    "moduli": [
+      4,
+      16,
+      64,
+      256
+    ],
+    "numbers": [
+      4097,
+      4113,
+      1048577,
+      1048593,
+      268435457,
+      268435473,
+      4294967297,
+      4294967313
+    ],
+    "residues": "all odd residues at each modulus"
+  },
+  "frontiers": [
+    {
+      "contexts": 2,
+      "empty_after": 16,
+      "empty_before": 13,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 87,
+            "distinct_nonterminal_roots": 11,
+            "distinct_normalized_states": 92,
+            "distinct_root_states": 80,
+            "expansions": 12,
+            "gcd_reductions": 67,
+            "maximum_argument_bits": 21,
+            "normalized_requests": 99,
+            "reciprocal_steps": 12,
+            "stored_values": 12,
+            "terminal_returns": 87
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 37,
+            "component_visits": 37,
+            "count_queries": 26,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 26,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 87,
+            "distinct_nonterminal_roots": 11,
+            "distinct_normalized_states": 92,
+            "distinct_root_states": 80,
+            "expansions": 12,
+            "gcd_reductions": 67,
+            "maximum_argument_bits": 21,
+            "normalized_requests": 99,
+            "reciprocal_steps": 12,
+            "stored_values": 0,
+            "terminal_returns": 87
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 37,
+            "component_visits": 37,
+            "count_queries": 26,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 26,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 4097,
+      "old_candidate_sum": 41,
+      "outcome_sha256": "0142debd06e67144c343cbeaaa88c44c1f25d5c4477ad99996a6030cf32a9427",
+      "panel_queries": 26,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 10,
+      "stronger_candidate_sum": 17
+    },
+    {
+      "contexts": 8,
+      "empty_after": 102,
+      "empty_before": 101,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 101,
+            "maximum_argument_bits": 24,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 104,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 104,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 101,
+            "maximum_argument_bits": 24,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 104,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 104,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 4097,
+      "old_candidate_sum": 3,
+      "outcome_sha256": "a24a17876b60a185609615e46c9917893e2735702639c74a0198857d19fd1154",
+      "panel_queries": 104,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 1,
+      "stronger_candidate_sum": 2
+    },
+    {
+      "contexts": 32,
+      "empty_after": 414,
+      "empty_before": 414,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 101,
+            "maximum_argument_bits": 30,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 416,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 416,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 101,
+            "maximum_argument_bits": 30,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 416,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 1984,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 416,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 4097,
+      "old_candidate_sum": 2,
+      "outcome_sha256": "33b9b4a03cc012b42764c0ec4f68c26546fcb8a42c7a9280a3daabf9bff3cf45",
+      "panel_queries": 416,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 0,
+      "stronger_candidate_sum": 2
+    },
+    {
+      "contexts": 128,
+      "empty_after": 1662,
+      "empty_before": 1662,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 101,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 1664,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1664,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 101,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 1664,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 7936,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1664,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 4097,
+      "old_candidate_sum": 2,
+      "outcome_sha256": "bec7fefc429f6f61a6f473d301584e3dc4c20134259edf0418f617043e21a366",
+      "panel_queries": 1664,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 0,
+      "stronger_candidate_sum": 2
+    },
+    {
+      "contexts": 2,
+      "empty_after": 19,
+      "empty_before": 12,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 87,
+            "distinct_nonterminal_roots": 13,
+            "distinct_normalized_states": 94,
+            "distinct_root_states": 80,
+            "expansions": 14,
+            "gcd_reductions": 73,
+            "maximum_argument_bits": 21,
+            "normalized_requests": 101,
+            "reciprocal_steps": 14,
+            "stored_values": 14,
+            "terminal_returns": 87
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 37,
+            "component_visits": 37,
+            "count_queries": 26,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 26,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 87,
+            "distinct_nonterminal_roots": 13,
+            "distinct_normalized_states": 94,
+            "distinct_root_states": 80,
+            "expansions": 14,
+            "gcd_reductions": 73,
+            "maximum_argument_bits": 21,
+            "normalized_requests": 101,
+            "reciprocal_steps": 14,
+            "stored_values": 0,
+            "terminal_returns": 87
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 37,
+            "component_visits": 37,
+            "count_queries": 26,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 26,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 4113,
+      "old_candidate_sum": 44,
+      "outcome_sha256": "1f6af215d1a6ef42522815905e93b2272a385e630b2e86da31d01b76d06cd182",
+      "panel_queries": 26,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 12,
+      "stronger_candidate_sum": 9
+    },
+    {
+      "contexts": 8,
+      "empty_after": 101,
+      "empty_before": 101,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 107,
+            "maximum_argument_bits": 24,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 104,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 104,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 107,
+            "maximum_argument_bits": 24,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 104,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 104,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 4113,
+      "old_candidate_sum": 3,
+      "outcome_sha256": "27c3fb80fbc844a320c22c34741d0e72aa427982ca32fbd7d00079264c187ee2",
+      "panel_queries": 104,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 0,
+      "stronger_candidate_sum": 3
+    },
+    {
+      "contexts": 32,
+      "empty_after": 413,
+      "empty_before": 413,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 107,
+            "maximum_argument_bits": 30,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 416,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 416,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 107,
+            "maximum_argument_bits": 30,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 416,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 1984,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 416,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 4113,
+      "old_candidate_sum": 3,
+      "outcome_sha256": "68a62b014cbfc939a2ec9127b4090757d2ea9ff190f8744ba27a027782477dcb",
+      "panel_queries": 416,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 0,
+      "stronger_candidate_sum": 3
+    },
+    {
+      "contexts": 128,
+      "empty_after": 1661,
+      "empty_before": 1661,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 107,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 1664,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1664,
+            "direct_columns": 61,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 122,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 108,
+            "distinct_root_states": 108,
+            "expansions": 0,
+            "gcd_reductions": 107,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 122,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 122
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 31,
+            "lifted_components": 31,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 61,
+            "component_visits": 61,
+            "count_queries": 1664,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 7936,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1664,
+            "direct_columns": 0,
+            "period_columns": 61,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 4113,
+      "old_candidate_sum": 3,
+      "outcome_sha256": "56c0476d2185496588d48bd68c812e5d4106e8f0b74ad88188b414ed0ee3255e",
+      "panel_queries": 1664,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 0,
+      "stronger_candidate_sum": 3
+    },
+    {
+      "contexts": 2,
+      "empty_after": 9,
+      "empty_before": 9,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 231,
+            "distinct_nonterminal_roots": 137,
+            "distinct_normalized_states": 478,
+            "distinct_root_states": 224,
+            "expansions": 260,
+            "gcd_reductions": 163,
+            "maximum_argument_bits": 33,
+            "normalized_requests": 491,
+            "reciprocal_steps": 260,
+            "stored_values": 260,
+            "terminal_returns": 231
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 85,
+            "component_visits": 85,
+            "count_queries": 50,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 50,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 231,
+            "distinct_nonterminal_roots": 137,
+            "distinct_normalized_states": 478,
+            "distinct_root_states": 224,
+            "expansions": 260,
+            "gcd_reductions": 163,
+            "maximum_argument_bits": 33,
+            "normalized_requests": 491,
+            "reciprocal_steps": 260,
+            "stored_values": 0,
+            "terminal_returns": 231
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 85,
+            "component_visits": 85,
+            "count_queries": 50,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 50,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 1048577,
+      "old_candidate_sum": 23868,
+      "outcome_sha256": "23e65fc785ff9f4258555ddf94e901582348dada8cf7261b3f3e99f5834d4730",
+      "panel_queries": 50,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 41,
+      "stronger_candidate_sum": 5965
+    },
+    {
+      "contexts": 8,
+      "empty_after": 149,
+      "empty_before": 69,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 1027,
+            "distinct_nonterminal_roots": 299,
+            "distinct_normalized_states": 1341,
+            "distinct_root_states": 964,
+            "expansions": 381,
+            "gcd_reductions": 754,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 1408,
+            "reciprocal_steps": 381,
+            "stored_values": 381,
+            "terminal_returns": 1027
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 413,
+            "component_visits": 413,
+            "count_queries": 200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 200,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 1027,
+            "distinct_nonterminal_roots": 299,
+            "distinct_normalized_states": 1341,
+            "distinct_root_states": 964,
+            "expansions": 381,
+            "gcd_reductions": 754,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 1408,
+            "reciprocal_steps": 381,
+            "stored_values": 0,
+            "terminal_returns": 1027
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 413,
+            "component_visits": 413,
+            "count_queries": 200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 200,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 1048577,
+      "old_candidate_sum": 1485,
+      "outcome_sha256": "034ba6c5981c05798389882d8afe6f47bdca3261c1974e0627cfb74fe3574d48",
+      "panel_queries": 200,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 131,
+      "stronger_candidate_sum": 88
+    },
+    {
+      "contexts": 32,
+      "empty_after": 798,
+      "empty_before": 727,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1663,
+            "maximum_argument_bits": 39,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 800,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 800,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1663,
+            "maximum_argument_bits": 39,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 800,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 2048,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 800,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 1048577,
+      "old_candidate_sum": 88,
+      "outcome_sha256": "349fd3f9d82a2b4e1ee23b9815ee750bf9a28e19f5fc4b9821211c9039fa4a8f",
+      "panel_queries": 800,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 71,
+      "stronger_candidate_sum": 2
+    },
+    {
+      "contexts": 128,
+      "empty_after": 3198,
+      "empty_before": 3183,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1663,
+            "maximum_argument_bits": 44,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 511,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 3200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 3200,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1663,
+            "maximum_argument_bits": 44,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 511,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 3200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 32768,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 3200,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 1048577,
+      "old_candidate_sum": 17,
+      "outcome_sha256": "8345b71128baee0166e1cd3fdbc2d2e3a262fa86deeef8b1a0ae21e272340c8b",
+      "panel_queries": 3200,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 15,
+      "stronger_candidate_sum": 2
+    },
+    {
+      "contexts": 2,
+      "empty_after": 6,
+      "empty_before": 6,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 231,
+            "distinct_nonterminal_roots": 139,
+            "distinct_normalized_states": 485,
+            "distinct_root_states": 224,
+            "expansions": 265,
+            "gcd_reductions": 185,
+            "maximum_argument_bits": 33,
+            "normalized_requests": 496,
+            "reciprocal_steps": 265,
+            "stored_values": 265,
+            "terminal_returns": 231
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 85,
+            "component_visits": 85,
+            "count_queries": 50,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 50,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 231,
+            "distinct_nonterminal_roots": 139,
+            "distinct_normalized_states": 485,
+            "distinct_root_states": 224,
+            "expansions": 265,
+            "gcd_reductions": 185,
+            "maximum_argument_bits": 33,
+            "normalized_requests": 496,
+            "reciprocal_steps": 265,
+            "stored_values": 0,
+            "terminal_returns": 231
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 85,
+            "component_visits": 85,
+            "count_queries": 50,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 50,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 1048593,
+      "old_candidate_sum": 23873,
+      "outcome_sha256": "e87971380a38e72479135a0153a8db9159160006a744fbf491e8e432cdadabe1",
+      "panel_queries": 50,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 41,
+      "stronger_candidate_sum": 5976
+    },
+    {
+      "contexts": 8,
+      "empty_after": 134,
+      "empty_before": 65,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 1027,
+            "distinct_nonterminal_roots": 292,
+            "distinct_normalized_states": 1335,
+            "distinct_root_states": 964,
+            "expansions": 378,
+            "gcd_reductions": 840,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 1405,
+            "reciprocal_steps": 378,
+            "stored_values": 378,
+            "terminal_returns": 1027
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 413,
+            "component_visits": 413,
+            "count_queries": 200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 200,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 1027,
+            "distinct_nonterminal_roots": 292,
+            "distinct_normalized_states": 1335,
+            "distinct_root_states": 964,
+            "expansions": 378,
+            "gcd_reductions": 840,
+            "maximum_argument_bits": 36,
+            "normalized_requests": 1405,
+            "reciprocal_steps": 378,
+            "stored_values": 0,
+            "terminal_returns": 1027
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 413,
+            "component_visits": 413,
+            "count_queries": 200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 200,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 1048593,
+      "old_candidate_sum": 1493,
+      "outcome_sha256": "007b102b88c28b1efc01a5dfe54b919e9cb056d5a31149fdd7a0956c3b9055a3",
+      "panel_queries": 200,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 131,
+      "stronger_candidate_sum": 98
+    },
+    {
+      "contexts": 32,
+      "empty_after": 771,
+      "empty_before": 721,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1772,
+            "maximum_argument_bits": 39,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 800,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 800,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1772,
+            "maximum_argument_bits": 39,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 800,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 2048,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 800,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 1048593,
+      "old_candidate_sum": 98,
+      "outcome_sha256": "5c91fe2062197528731f4fddfd610dba966265fb1270d57386f3c9a187cdcf20",
+      "panel_queries": 800,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 54,
+      "stronger_candidate_sum": 29
+    },
+    {
+      "contexts": 128,
+      "empty_after": 3171,
+      "empty_before": 3170,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1772,
+            "maximum_argument_bits": 44,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 511,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 3200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 3200,
+            "direct_columns": 1021,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2042,
+            "distinct_nonterminal_roots": 0,
+            "distinct_normalized_states": 1796,
+            "distinct_root_states": 1796,
+            "expansions": 0,
+            "gcd_reductions": 1772,
+            "maximum_argument_bits": 44,
+            "normalized_requests": 2042,
+            "reciprocal_steps": 0,
+            "stored_values": 0,
+            "terminal_returns": 2042
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 511,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 1021,
+            "component_visits": 1021,
+            "count_queries": 3200,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 32768,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 3200,
+            "direct_columns": 0,
+            "period_columns": 1021,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 1048593,
+      "old_candidate_sum": 30,
+      "outcome_sha256": "b408529c7b633df06dc173406ccb24fb57a1a0015eedd846037c83a5cd1a15db",
+      "panel_queries": 3200,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 1,
+      "stronger_candidate_sum": 29
+    },
+    {
+      "contexts": 2,
+      "empty_after": 9,
+      "empty_before": 9,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 375,
+            "distinct_nonterminal_roots": 278,
+            "distinct_normalized_states": 1103,
+            "distinct_root_states": 368,
+            "expansions": 741,
+            "gcd_reductions": 259,
+            "maximum_argument_bits": 45,
+            "normalized_requests": 1116,
+            "reciprocal_steps": 741,
+            "stored_values": 741,
+            "terminal_returns": 375
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 133,
+            "component_visits": 133,
+            "count_queries": 74,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 74,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 375,
+            "distinct_nonterminal_roots": 278,
+            "distinct_normalized_states": 1103,
+            "distinct_root_states": 368,
+            "expansions": 741,
+            "gcd_reductions": 259,
+            "maximum_argument_bits": 45,
+            "normalized_requests": 1116,
+            "reciprocal_steps": 741,
+            "stored_values": 0,
+            "terminal_returns": 375
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 133,
+            "component_visits": 133,
+            "count_queries": 74,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 74,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 268435457,
+      "old_candidate_sum": 9657506,
+      "outcome_sha256": "60b64752cf3608e53325dbd6a04f2a07c71df9769f6160055c476fef6d5f70b8",
+      "panel_queries": 74,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 65,
+      "stronger_candidate_sum": 2414372
+    },
+    {
+      "contexts": 8,
+      "empty_after": 64,
+      "empty_before": 63,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2179,
+            "distinct_nonterminal_roots": 1386,
+            "distinct_normalized_states": 5182,
+            "distinct_root_states": 2116,
+            "expansions": 3101,
+            "gcd_reductions": 1522,
+            "maximum_argument_bits": 48,
+            "normalized_requests": 5280,
+            "reciprocal_steps": 3101,
+            "stored_values": 3101,
+            "terminal_returns": 2179
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 797,
+            "component_visits": 797,
+            "count_queries": 296,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 296,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2179,
+            "distinct_nonterminal_roots": 1386,
+            "distinct_normalized_states": 5182,
+            "distinct_root_states": 2116,
+            "expansions": 3101,
+            "gcd_reductions": 1522,
+            "maximum_argument_bits": 48,
+            "normalized_requests": 5280,
+            "reciprocal_steps": 3101,
+            "stored_values": 0,
+            "terminal_returns": 2179
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 797,
+            "component_visits": 797,
+            "count_queries": 296,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 296,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 268435457,
+      "old_candidate_sum": 603590,
+      "outcome_sha256": "6c4c3cb9990f66e6192c94cea8125ee441542f20fdf63b0ed45aaf5a4bff2742",
+      "panel_queries": 296,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 233,
+      "stronger_candidate_sum": 37770
+    },
+    {
+      "contexts": 32,
+      "empty_after": 852,
+      "empty_before": 410,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 10573,
+            "distinct_nonterminal_roots": 4469,
+            "distinct_normalized_states": 16512,
+            "distinct_root_states": 10044,
+            "expansions": 6586,
+            "gcd_reductions": 7595,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 17159,
+            "reciprocal_steps": 6586,
+            "stored_values": 6586,
+            "terminal_returns": 10573
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 4093,
+            "component_visits": 4093,
+            "count_queries": 1184,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1184,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 10573,
+            "distinct_nonterminal_roots": 4469,
+            "distinct_normalized_states": 16512,
+            "distinct_root_states": 10044,
+            "expansions": 6586,
+            "gcd_reductions": 7595,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 17159,
+            "reciprocal_steps": 6586,
+            "stored_values": 0,
+            "terminal_returns": 10573
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 4093,
+            "component_visits": 4093,
+            "count_queries": 1184,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 2048,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1184,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 268435457,
+      "old_candidate_sum": 37770,
+      "outcome_sha256": "09d578f2b72164a52fcce266bdc0b1ff38a5bee358b2ec8adb3719a40ec03604",
+      "panel_queries": 1184,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 774,
+      "stronger_candidate_sum": 595
+    },
+    {
+      "contexts": 128,
+      "empty_after": 4718,
+      "empty_before": 3620,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 30031,
+            "distinct_nonterminal_roots": 1396,
+            "distinct_normalized_states": 28135,
+            "distinct_root_states": 26739,
+            "expansions": 1396,
+            "gcd_reductions": 23911,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 31427,
+            "reciprocal_steps": 1396,
+            "stored_values": 1396,
+            "terminal_returns": 30031
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 14333,
+            "component_visits": 14333,
+            "count_queries": 4736,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 4736,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 30031,
+            "distinct_nonterminal_roots": 1396,
+            "distinct_normalized_states": 28135,
+            "distinct_root_states": 26739,
+            "expansions": 1396,
+            "gcd_reductions": 23911,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 31427,
+            "reciprocal_steps": 1396,
+            "stored_values": 0,
+            "terminal_returns": 30031
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 14333,
+            "component_visits": 14333,
+            "count_queries": 4736,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 32768,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 4736,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 268435457,
+      "old_candidate_sum": 2360,
+      "outcome_sha256": "eed44ae322fe1fa4ac21e3620d6ae2298c72bf61c4c6317929838c1245b8a533",
+      "panel_queries": 4736,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 1112,
+      "stronger_candidate_sum": 18
+    },
+    {
+      "contexts": 2,
+      "empty_after": 8,
+      "empty_before": 8,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 375,
+            "distinct_nonterminal_roots": 274,
+            "distinct_normalized_states": 1095,
+            "distinct_root_states": 368,
+            "expansions": 736,
+            "gcd_reductions": 297,
+            "maximum_argument_bits": 45,
+            "normalized_requests": 1111,
+            "reciprocal_steps": 736,
+            "stored_values": 736,
+            "terminal_returns": 375
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 133,
+            "component_visits": 133,
+            "count_queries": 74,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 74,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 375,
+            "distinct_nonterminal_roots": 274,
+            "distinct_normalized_states": 1095,
+            "distinct_root_states": 368,
+            "expansions": 736,
+            "gcd_reductions": 297,
+            "maximum_argument_bits": 45,
+            "normalized_requests": 1111,
+            "reciprocal_steps": 736,
+            "stored_values": 0,
+            "terminal_returns": 375
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 133,
+            "component_visits": 133,
+            "count_queries": 74,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 74,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 268435473,
+      "old_candidate_sum": 9657508,
+      "outcome_sha256": "8737a38905ed8a4bb475e941cd9fb21559b44b60658592bbd3cc269b4b5c8ee8",
+      "panel_queries": 74,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 65,
+      "stronger_candidate_sum": 2414392
+    },
+    {
+      "contexts": 8,
+      "empty_after": 62,
+      "empty_before": 62,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2179,
+            "distinct_nonterminal_roots": 1407,
+            "distinct_normalized_states": 5212,
+            "distinct_root_states": 2116,
+            "expansions": 3142,
+            "gcd_reductions": 1736,
+            "maximum_argument_bits": 48,
+            "normalized_requests": 5321,
+            "reciprocal_steps": 3142,
+            "stored_values": 3142,
+            "terminal_returns": 2179
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 797,
+            "component_visits": 797,
+            "count_queries": 296,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 296,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2179,
+            "distinct_nonterminal_roots": 1407,
+            "distinct_normalized_states": 5212,
+            "distinct_root_states": 2116,
+            "expansions": 3142,
+            "gcd_reductions": 1736,
+            "maximum_argument_bits": 48,
+            "normalized_requests": 5321,
+            "reciprocal_steps": 3142,
+            "stored_values": 0,
+            "terminal_returns": 2179
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 797,
+            "component_visits": 797,
+            "count_queries": 296,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 296,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 268435473,
+      "old_candidate_sum": 603600,
+      "outcome_sha256": "caf5d040672ec2bbe323e65bc18e300cde18c0ab36c460155711eca797be3411",
+      "panel_queries": 296,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 233,
+      "stronger_candidate_sum": 37781
+    },
+    {
+      "contexts": 32,
+      "empty_after": 845,
+      "empty_before": 409,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 10573,
+            "distinct_nonterminal_roots": 4428,
+            "distinct_normalized_states": 16513,
+            "distinct_root_states": 10044,
+            "expansions": 6567,
+            "gcd_reductions": 8545,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 17140,
+            "reciprocal_steps": 6567,
+            "stored_values": 6567,
+            "terminal_returns": 10573
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 4093,
+            "component_visits": 4093,
+            "count_queries": 1184,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1184,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 10573,
+            "distinct_nonterminal_roots": 4428,
+            "distinct_normalized_states": 16513,
+            "distinct_root_states": 10044,
+            "expansions": 6567,
+            "gcd_reductions": 8545,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 17140,
+            "reciprocal_steps": 6567,
+            "stored_values": 0,
+            "terminal_returns": 10573
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 4093,
+            "component_visits": 4093,
+            "count_queries": 1184,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 2048,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1184,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 268435473,
+      "old_candidate_sum": 37781,
+      "outcome_sha256": "5126808277885c0c3e685f134e5383b633dd631cdd0ec22369512fc448fb0f20",
+      "panel_queries": 1184,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 774,
+      "stronger_candidate_sum": 599
+    },
+    {
+      "contexts": 128,
+      "empty_after": 4726,
+      "empty_before": 3629,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 30031,
+            "distinct_nonterminal_roots": 1364,
+            "distinct_normalized_states": 28103,
+            "distinct_root_states": 26739,
+            "expansions": 1364,
+            "gcd_reductions": 25666,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 31395,
+            "reciprocal_steps": 1364,
+            "stored_values": 1364,
+            "terminal_returns": 30031
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 14333,
+            "component_visits": 14333,
+            "count_queries": 4736,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 4736,
+            "direct_columns": 16381,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 30031,
+            "distinct_nonterminal_roots": 1364,
+            "distinct_normalized_states": 28103,
+            "distinct_root_states": 26739,
+            "expansions": 1364,
+            "gcd_reductions": 25666,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 31395,
+            "reciprocal_steps": 1364,
+            "stored_values": 0,
+            "terminal_returns": 30031
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 14333,
+            "component_visits": 14333,
+            "count_queries": 4736,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 32768,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 4736,
+            "direct_columns": 0,
+            "period_columns": 16381,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 268435473,
+      "old_candidate_sum": 2333,
+      "outcome_sha256": "39e8f5e97104f5aa2de566fb687965085b75c1630b9e8eda86258ff8c7d58bf0",
+      "panel_queries": 4736,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 1102,
+      "stronger_candidate_sum": 10
+    },
+    {
+      "contexts": 2,
+      "empty_after": 9,
+      "empty_before": 9,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 447,
+            "distinct_nonterminal_roots": 343,
+            "distinct_normalized_states": 1383,
+            "distinct_root_states": 440,
+            "expansions": 947,
+            "gcd_reductions": 307,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 1394,
+            "reciprocal_steps": 947,
+            "stored_values": 947,
+            "terminal_returns": 447
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 157,
+            "component_visits": 157,
+            "count_queries": 86,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 86,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 447,
+            "distinct_nonterminal_roots": 343,
+            "distinct_normalized_states": 1383,
+            "distinct_root_states": 440,
+            "expansions": 947,
+            "gcd_reductions": 307,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 1394,
+            "reciprocal_steps": 947,
+            "stored_values": 0,
+            "terminal_returns": 447
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 157,
+            "component_visits": 157,
+            "count_queries": 86,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 86,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 4294967297,
+      "old_candidate_sum": 182955000,
+      "outcome_sha256": "dccfeec599660902d588bfd78c34fc3e6efe81250c23a1a344acf463dc096553",
+      "panel_queries": 86,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 77,
+      "stronger_candidate_sum": 45738741
+    },
+    {
+      "contexts": 8,
+      "empty_after": 63,
+      "empty_before": 63,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2755,
+            "distinct_nonterminal_roots": 1983,
+            "distinct_normalized_states": 8153,
+            "distinct_root_states": 2692,
+            "expansions": 5503,
+            "gcd_reductions": 1906,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 8258,
+            "reciprocal_steps": 5503,
+            "stored_values": 5503,
+            "terminal_returns": 2755
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 989,
+            "component_visits": 989,
+            "count_queries": 344,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 344,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2755,
+            "distinct_nonterminal_roots": 1983,
+            "distinct_normalized_states": 8153,
+            "distinct_root_states": 2692,
+            "expansions": 5503,
+            "gcd_reductions": 1906,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 8258,
+            "reciprocal_steps": 5503,
+            "stored_values": 0,
+            "terminal_returns": 2755
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 989,
+            "component_visits": 989,
+            "count_queries": 344,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 344,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 4294967297,
+      "old_candidate_sum": 11434649,
+      "outcome_sha256": "0c4cd40ed3de4fe2357b22b9760cc5f4104e3f18b604c5be773d320072551403",
+      "panel_queries": 344,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 281,
+      "stronger_candidate_sum": 714634
+    },
+    {
+      "contexts": 32,
+      "empty_after": 460,
+      "empty_before": 405,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 9,
+            "calls": 15181,
+            "distinct_nonterminal_roots": 8886,
+            "distinct_normalized_states": 32165,
+            "distinct_root_states": 14652,
+            "expansions": 17767,
+            "gcd_reductions": 10667,
+            "maximum_argument_bits": 57,
+            "normalized_requests": 32948,
+            "reciprocal_steps": 17767,
+            "stored_values": 17767,
+            "terminal_returns": 15172
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 5629,
+            "component_visits": 5629,
+            "count_queries": 1376,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1376,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 15181,
+            "distinct_nonterminal_roots": 8886,
+            "distinct_normalized_states": 32165,
+            "distinct_root_states": 14652,
+            "expansions": 17776,
+            "gcd_reductions": 10667,
+            "maximum_argument_bits": 57,
+            "normalized_requests": 32957,
+            "reciprocal_steps": 17776,
+            "stored_values": 0,
+            "terminal_returns": 15181
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 5629,
+            "component_visits": 5629,
+            "count_queries": 1376,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 2048,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1376,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 4294967297,
+      "old_candidate_sum": 714634,
+      "outcome_sha256": "aa4fd37637e89bdce4b10ba6c89b2f4eeac86cf941694016e58561ceb4c95a20",
+      "panel_queries": 1376,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 971,
+      "stronger_candidate_sum": 11081
+    },
+    {
+      "contexts": 128,
+      "empty_after": 5349,
+      "empty_before": 2474,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 66192,
+            "distinct_nonterminal_roots": 19402,
+            "distinct_normalized_states": 86117,
+            "distinct_root_states": 61945,
+            "expansions": 24534,
+            "gcd_reductions": 48487,
+            "maximum_argument_bits": 60,
+            "normalized_requests": 90726,
+            "reciprocal_steps": 24534,
+            "stored_values": 24534,
+            "terminal_returns": 66192
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 26621,
+            "component_visits": 26621,
+            "count_queries": 5504,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 5504,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 66192,
+            "distinct_nonterminal_roots": 19402,
+            "distinct_normalized_states": 86117,
+            "distinct_root_states": 61945,
+            "expansions": 24534,
+            "gcd_reductions": 48487,
+            "maximum_argument_bits": 60,
+            "normalized_requests": 90726,
+            "reciprocal_steps": 24534,
+            "stored_values": 0,
+            "terminal_returns": 66192
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 26621,
+            "component_visits": 26621,
+            "count_queries": 5504,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 32768,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 5504,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 4294967297,
+      "old_candidate_sum": 44948,
+      "outcome_sha256": "60e70c08bc63d0c125e1a06f5de72e7d3ffd623560b8c81d9b1aac1b58146038",
+      "panel_queries": 5504,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 3028,
+      "stronger_candidate_sum": 170
+    },
+    {
+      "contexts": 2,
+      "empty_after": 6,
+      "empty_before": 6,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 447,
+            "distinct_nonterminal_roots": 345,
+            "distinct_normalized_states": 1386,
+            "distinct_root_states": 440,
+            "expansions": 955,
+            "gcd_reductions": 353,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 1402,
+            "reciprocal_steps": 955,
+            "stored_values": 955,
+            "terminal_returns": 447
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 157,
+            "component_visits": 157,
+            "count_queries": 86,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 86,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 447,
+            "distinct_nonterminal_roots": 345,
+            "distinct_normalized_states": 1386,
+            "distinct_root_states": 440,
+            "expansions": 955,
+            "gcd_reductions": 353,
+            "maximum_argument_bits": 51,
+            "normalized_requests": 1402,
+            "reciprocal_steps": 955,
+            "stored_values": 0,
+            "terminal_returns": 447
+          },
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 2,
+            "lifted_components": 4,
+            "period_entries": 0,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 157,
+            "component_visits": 157,
+            "count_queries": 86,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 2,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 8,
+            "quadratic_coefficients": 6
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 86,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 4,
+      "n": 4294967313,
+      "old_candidate_sum": 182955005,
+      "outcome_sha256": "2b14987567ee0c2c99877c12d739a64aaa0a49874bce85f8b5c7c81c53d28a71",
+      "panel_queries": 86,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 77,
+      "stronger_candidate_sum": 45738814
+    },
+    {
+      "contexts": 8,
+      "empty_after": 60,
+      "empty_before": 60,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2755,
+            "distinct_nonterminal_roots": 1964,
+            "distinct_normalized_states": 8126,
+            "distinct_root_states": 2692,
+            "expansions": 5482,
+            "gcd_reductions": 2184,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 8237,
+            "reciprocal_steps": 5482,
+            "stored_values": 5482,
+            "terminal_returns": 2755
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 989,
+            "component_visits": 989,
+            "count_queries": 344,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 344,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 2755,
+            "distinct_nonterminal_roots": 1964,
+            "distinct_normalized_states": 8126,
+            "distinct_root_states": 2692,
+            "expansions": 5482,
+            "gcd_reductions": 2184,
+            "maximum_argument_bits": 54,
+            "normalized_requests": 8237,
+            "reciprocal_steps": 5482,
+            "stored_values": 0,
+            "terminal_returns": 2755
+          },
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 8,
+            "lifted_components": 32,
+            "period_entries": 0,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 989,
+            "component_visits": 989,
+            "count_queries": 344,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 8,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 128,
+            "quadratic_coefficients": 24
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 344,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 16,
+      "n": 4294967313,
+      "old_candidate_sum": 11434692,
+      "outcome_sha256": "04e44969b646a0b0abfc715b53c0a29f11e74659a98c7b524a81d6cbed37bbc2",
+      "panel_queries": 344,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 281,
+      "stronger_candidate_sum": 714699
+    },
+    {
+      "contexts": 32,
+      "empty_after": 459,
+      "empty_before": 402,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 6,
+            "calls": 15181,
+            "distinct_nonterminal_roots": 8935,
+            "distinct_normalized_states": 32119,
+            "distinct_root_states": 14652,
+            "expansions": 17735,
+            "gcd_reductions": 12129,
+            "maximum_argument_bits": 57,
+            "normalized_requests": 32916,
+            "reciprocal_steps": 17735,
+            "stored_values": 17735,
+            "terminal_returns": 15175
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 5629,
+            "component_visits": 5629,
+            "count_queries": 1376,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1376,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 15181,
+            "distinct_nonterminal_roots": 8935,
+            "distinct_normalized_states": 32119,
+            "distinct_root_states": 14652,
+            "expansions": 17741,
+            "gcd_reductions": 12129,
+            "maximum_argument_bits": 57,
+            "normalized_requests": 32922,
+            "reciprocal_steps": 17741,
+            "stored_values": 0,
+            "terminal_returns": 15181
+          },
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 32,
+            "lifted_components": 256,
+            "period_entries": 0,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 5629,
+            "component_visits": 5629,
+            "count_queries": 1376,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 32,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 2048,
+            "quadratic_coefficients": 96
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 1376,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 64,
+      "n": 4294967313,
+      "old_candidate_sum": 714699,
+      "outcome_sha256": "47d5283f9a779f3b3a50b79968a4b7bca220afe5155dceb5996bc3e4a08dbe0b",
+      "panel_queries": 1376,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 971,
+      "stronger_candidate_sum": 11175
+    },
+    {
+      "contexts": 128,
+      "empty_after": 5356,
+      "empty_before": 2471,
+      "frontier_depths": [
+        0,
+        1
+      ],
+      "methods": {
+        "cached": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 66192,
+            "distinct_nonterminal_roots": 19353,
+            "distinct_normalized_states": 86122,
+            "distinct_root_states": 61945,
+            "expansions": 24495,
+            "gcd_reductions": 54045,
+            "maximum_argument_bits": 60,
+            "normalized_requests": 90687,
+            "reciprocal_steps": 24495,
+            "stored_values": 24495,
+            "terminal_returns": 66192
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 26621,
+            "component_visits": 26621,
+            "count_queries": 5504,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "columns": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 5504,
+            "direct_columns": 65533,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "lifted": {
+          "floor": {
+            "cache_hits": 0,
+            "calls": 66192,
+            "distinct_nonterminal_roots": 19353,
+            "distinct_normalized_states": 86122,
+            "distinct_root_states": 61945,
+            "expansions": 24495,
+            "gcd_reductions": 54045,
+            "maximum_argument_bits": 60,
+            "normalized_requests": 90687,
+            "reciprocal_steps": 24495,
+            "stored_values": 0,
+            "terminal_returns": 66192
+          },
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 128,
+            "lifted_components": 2048,
+            "period_entries": 0,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 26621,
+            "component_visits": 26621,
+            "count_queries": 5504,
+            "direct_columns": 0,
+            "period_columns": 0,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        },
+        "period": {
+          "preprocessing": {
+            "base_modular_inversions": 128,
+            "lift_modular_inversions": 0,
+            "lifted_components": 0,
+            "period_entries": 32768,
+            "quadratic_coefficients": 384
+          },
+          "work": {
+            "component_panels": 0,
+            "component_visits": 0,
+            "count_queries": 5504,
+            "direct_columns": 0,
+            "period_columns": 65533,
+            "rank_requests": 0,
+            "rank_steps": 0
+          }
+        }
+      },
+      "modulus": 256,
+      "n": 4294967313,
+      "old_candidate_sum": 44560,
+      "outcome_sha256": "1cb93d5bd993449335d270b1b745e3648d777064f0b0a9f33b56bc9fcfbc7dbd",
+      "panel_queries": 5504,
+      "singleton_abscissas_per_depth": {
+        "0": 1,
+        "1": 3
+      },
+      "strict_reductions": 3030,
+      "stronger_candidate_sum": 164
+    }
+  ],
+  "mode_contract": "all methods return complete counts; no existence-query early stopping",
+  "preprocessing_scope": "charged separately for every N, M, r and method; reused only within its frontier",
+  "schema_version": 1,
+  "scope": "exact support and operation/scaling records; no timing or factoring speedup claim"
+}
