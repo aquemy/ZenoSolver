@@ -46,7 +46,9 @@ Canonical order:
 4. `bounded_rho_trial`: unchanged elementary Python reference, constants1..8,
    at most4096 iterations each, then odd trial division.
 5. `native_brent`: FLINT bounded native one-factor Pollard-Brent, fixed seeds,
-   eight tries and at most2^20 iterations per try. No trial or complete-factor
+   eight tries and native max_iters=2^20 per try. The reviewed FLINT source
+   uses this as a doubling-cycle cap, not an exact polynomial-evaluation count.
+   No trial or complete-factor
    fallback. Record unresolved as an unsuccessful query, never as primality.
    Pin the library, adapter, seed values and build metadata in a method commit
    before timing. If unavailable, retain an explicit unavailable entry rather
@@ -63,7 +65,10 @@ repetitions rotating the five-method order by one per repetition, with cohort
 order fixed within each method:1200 planned queries. No warmup, discarded
 repetition, replacement run, or overwritten evidence. Use one interpreter for
 all methods. A30second combined search-plus-check deadline applies to each
-query. The native call also has its explicit iteration cap. Preserve every
+query. Python search is interrupted with SIGALRM. A ctypes native call may
+return before Python can deliver that signal: any overdeadline return is
+recorded as a timeout, and the native cycle cap supplies its execution bound.
+This is not a process-enforced native wall kill. Preserve every
 failure and suppress any incomplete full-workload median.
 
 The clock includes validation, prechecks, geometry, residue masks, powers,
@@ -93,6 +98,10 @@ and orchestration/instrumentation residual. Reconcile phase sums to walltime.
 Do not use profiled times as speed comparisons or subtract timer overhead to
 claim gains. If instrumentation changes an outcome, retain that failure and
 withhold the associated attribution. No second tuning round on this cohort.
+
+Pre-measurement API clarification: the native max_iters parameter above is
+a cycle limit. Its value and all fixed methods remain unchanged. This
+clarification precedes the method commit and every new-cohort search.
 
 ## Mathematical track
 

@@ -1,0 +1,1448 @@
+{
+  "counts": {
+    "actual_complete_fallbacks": 391,
+    "actual_nested_width_fallbacks": 2,
+    "complete_queries": 2064,
+    "early_before_complete_checks": 2,
+    "generator_independent_checks": 6,
+    "literal_line_checks": 4044,
+    "literal_schedule_checks": 2064,
+    "negative_results": 354,
+    "positive_results": 1710,
+    "reason_complete_fallback": 391,
+    "reason_early_fermat_line": 80,
+    "reason_early_width_line": 75,
+    "reason_even": 1024,
+    "reason_small_prime": 478,
+    "reason_square": 16,
+    "rejected_certificate_corruptions": 74,
+    "rejected_factor_corruptions": 14,
+    "rejected_malformed_inputs": 24,
+    "rejected_nested_fallback_corruptions": 8,
+    "signed_minimum_oracles": 9000,
+    "terminal_partition_oracles": 4095
+  },
+  "evidence_sha256": "354697d90b4f30b0f9a96fdbd39660632f92231d200b35e2467f5aaedf652817",
+  "schema_version": 1,
+  "scope": "untimed bounded early-recovery controls",
+  "selected_records": [
+    {
+      "factor": null,
+      "fallback_reason": "complete_prime_exclusion",
+      "n": 4093,
+      "policy": "terminal_width16",
+      "probes": [
+        {
+          "allowed": [
+            0,
+            1
+          ],
+          "kind": "width",
+          "layer": [
+            1,
+            1,
+            130,
+            8
+          ],
+          "minimum_ceiling": 128,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 32,
+            "lower": 32,
+            "normal": [
+              1,
+              1
+            ],
+            "right": 63,
+            "upper": 39
+          },
+          "start": 0,
+          "tested": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "allowed": [
+            0,
+            1
+          ],
+          "kind": "width",
+          "layer": [
+            2,
+            0,
+            34,
+            8
+          ],
+          "minimum_ceiling": 32,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 16,
+            "lower": 8,
+            "normal": [
+              1,
+              0
+            ],
+            "right": 31,
+            "upper": 15
+          },
+          "start": 0,
+          "tested": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 4,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 80,
+            "width_gauss_steps": 11
+          },
+          "giant_bound": 8,
+          "kernel": {
+            "baby_length": 4,
+            "coefficient_visits": 110,
+            "gcds": 8,
+            "giant_steps": 8,
+            "layer_groups": 8,
+            "layer_total": 16,
+            "maximum_packed_bits": 630,
+            "maximum_polynomial_degree": 19,
+            "modular_multiplications": 74,
+            "modular_power_calls": 13,
+            "packed_input_bits_total": 1412,
+            "packed_output_bits_total": 1405,
+            "polynomial_products": 8,
+            "power_exponent_bits": 72,
+            "retained_giants": 8
+          },
+          "layer_total": 23,
+          "layout": {
+            "admitted_residues": 10,
+            "mask_trials": 15,
+            "modular_line_tests": 30,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 8,
+            "split_residue_trials": 15
+          },
+          "list_size": 12,
+          "prepared_panels": 5,
+          "retained_layer_total": 16,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 32,
+          "width_gauss_steps": 5
+        },
+        "line_checks": 12,
+        "mask_trials": 16,
+        "minimum_bound_calls": 2,
+        "parity_checks": 1,
+        "prepared_panels": 2,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": null,
+      "fallback_reason": "complete_prime_exclusion",
+      "n": 4093,
+      "policy": "terminal_fermat16",
+      "probes": [
+        {
+          "kind": "fermat",
+          "start": 128,
+          "tested": [
+            128,
+            130,
+            132,
+            134,
+            136,
+            138,
+            140,
+            142,
+            144,
+            146,
+            148,
+            150,
+            152,
+            154,
+            156,
+            158
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 4,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 80,
+            "width_gauss_steps": 11
+          },
+          "giant_bound": 8,
+          "kernel": {
+            "baby_length": 4,
+            "coefficient_visits": 110,
+            "gcds": 8,
+            "giant_steps": 8,
+            "layer_groups": 8,
+            "layer_total": 16,
+            "maximum_packed_bits": 630,
+            "maximum_polynomial_degree": 19,
+            "modular_multiplications": 74,
+            "modular_power_calls": 13,
+            "packed_input_bits_total": 1412,
+            "packed_output_bits_total": 1405,
+            "polynomial_products": 8,
+            "power_exponent_bits": 72,
+            "retained_giants": 8
+          },
+          "layer_total": 23,
+          "layout": {
+            "admitted_residues": 10,
+            "mask_trials": 15,
+            "modular_line_tests": 30,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 8,
+            "split_residue_trials": 15
+          },
+          "list_size": 12,
+          "prepared_panels": 5,
+          "retained_layer_total": 16,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "line_checks": 16,
+        "mask_trials": 0,
+        "minimum_bound_calls": 0,
+        "parity_checks": 1,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": null,
+      "fallback_reason": "complete_prime_exclusion",
+      "n": 65537,
+      "policy": "terminal_width16",
+      "probes": [
+        {
+          "kind": "singleton",
+          "left": 256,
+          "right": 256
+        },
+        {
+          "allowed": [
+            2
+          ],
+          "kind": "width",
+          "layer": [
+            1,
+            1,
+            514,
+            32
+          ],
+          "minimum_ceiling": 513,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 128,
+            "lower": 128,
+            "normal": [
+              1,
+              1
+            ],
+            "right": 255,
+            "upper": 159
+          },
+          "start": 0,
+          "tested": [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17,
+            20,
+            23
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 8,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 112,
+            "width_gauss_steps": 15
+          },
+          "giant_bound": 14,
+          "kernel": {
+            "baby_length": 8,
+            "coefficient_visits": 17,
+            "exact_collisions": 14,
+            "gcds": 16,
+            "giant_steps": 14,
+            "layer_groups": 11,
+            "layer_total": 52,
+            "line_checks": 6,
+            "maximum_packed_bits": 285,
+            "maximum_polynomial_degree": 7,
+            "modular_multiplications": 64,
+            "modular_power_calls": 16,
+            "packed_input_bits_total": 286,
+            "packed_output_bits_total": 285,
+            "padding_collisions": 8,
+            "polynomial_products": 1,
+            "power_exponent_bits": 85,
+            "retained_giants": 0
+          },
+          "layer_total": 95,
+          "layout": {
+            "admitted_residues": 13,
+            "mask_trials": 21,
+            "modular_line_tests": 42,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 11,
+            "split_residue_trials": 21
+          },
+          "list_size": 22,
+          "prepared_panels": 7,
+          "retained_layer_total": 52,
+          "singleton_checks": 1,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 3
+        },
+        "line_checks": 8,
+        "mask_trials": 24,
+        "minimum_bound_calls": 1,
+        "parity_checks": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 1,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": null,
+      "fallback_reason": "complete_prime_exclusion",
+      "n": 65537,
+      "policy": "terminal_fermat16",
+      "probes": [
+        {
+          "kind": "fermat",
+          "start": 514,
+          "tested": [
+            514,
+            516,
+            518,
+            520,
+            522,
+            524,
+            526,
+            528,
+            530,
+            532,
+            534,
+            536,
+            538,
+            540,
+            542,
+            544
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 8,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 112,
+            "width_gauss_steps": 15
+          },
+          "giant_bound": 14,
+          "kernel": {
+            "baby_length": 8,
+            "coefficient_visits": 17,
+            "exact_collisions": 14,
+            "gcds": 16,
+            "giant_steps": 14,
+            "layer_groups": 11,
+            "layer_total": 52,
+            "line_checks": 6,
+            "maximum_packed_bits": 285,
+            "maximum_polynomial_degree": 7,
+            "modular_multiplications": 64,
+            "modular_power_calls": 16,
+            "packed_input_bits_total": 286,
+            "packed_output_bits_total": 285,
+            "padding_collisions": 8,
+            "polynomial_products": 1,
+            "power_exponent_bits": 85,
+            "retained_giants": 0
+          },
+          "layer_total": 95,
+          "layout": {
+            "admitted_residues": 13,
+            "mask_trials": 21,
+            "modular_line_tests": 42,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 11,
+            "split_residue_trials": 21
+          },
+          "list_size": 22,
+          "prepared_panels": 7,
+          "retained_layer_total": 52,
+          "singleton_checks": 1,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "line_checks": 16,
+        "mask_trials": 0,
+        "minimum_bound_calls": 0,
+        "parity_checks": 1,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": null,
+      "fallback_reason": "complete_prime_exclusion",
+      "n": 1000003,
+      "policy": "terminal_width16",
+      "probes": [
+        {
+          "allowed": [
+            1,
+            2
+          ],
+          "kind": "width",
+          "layer": [
+            1,
+            1,
+            2004,
+            116
+          ],
+          "minimum_ceiling": 2001,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 512,
+            "lower": 500,
+            "normal": [
+              1,
+              1
+            ],
+            "right": 1000,
+            "upper": 615
+          },
+          "start": 0,
+          "tested": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ]
+        },
+        {
+          "allowed": [
+            0,
+            1
+          ],
+          "kind": "width",
+          "layer": [
+            2,
+            0,
+            514,
+            128
+          ],
+          "minimum_ceiling": 512,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 256,
+            "lower": 128,
+            "normal": [
+              1,
+              0
+            ],
+            "right": 511,
+            "upper": 255
+          },
+          "start": 0,
+          "tested": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 16,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 144,
+            "width_gauss_steps": 19
+          },
+          "giant_bound": 26,
+          "kernel": {
+            "baby_length": 16,
+            "coefficient_visits": 464,
+            "gcds": 32,
+            "giant_steps": 26,
+            "layer_groups": 16,
+            "layer_total": 247,
+            "maximum_packed_bits": 3254,
+            "maximum_polynomial_degree": 67,
+            "modular_multiplications": 254,
+            "modular_power_calls": 21,
+            "packed_input_bits_total": 9353,
+            "packed_output_bits_total": 9327,
+            "polynomial_products": 26,
+            "power_exponent_bits": 162,
+            "retained_giants": 26
+          },
+          "layer_total": 371,
+          "layout": {
+            "admitted_residues": 18,
+            "mask_trials": 27,
+            "modular_line_tests": 54,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 16,
+            "split_residue_trials": 27
+          },
+          "list_size": 42,
+          "prepared_panels": 9,
+          "retained_layer_total": 247,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 32,
+          "width_gauss_steps": 5
+        },
+        "line_checks": 16,
+        "mask_trials": 23,
+        "minimum_bound_calls": 2,
+        "parity_checks": 1,
+        "prepared_panels": 2,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": null,
+      "fallback_reason": "complete_prime_exclusion",
+      "n": 1000003,
+      "policy": "terminal_fermat16",
+      "probes": [
+        {
+          "kind": "fermat",
+          "start": 2002,
+          "tested": [
+            2002,
+            2004,
+            2006,
+            2008,
+            2010,
+            2012,
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024,
+            2026,
+            2028,
+            2030,
+            2032
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 16,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 144,
+            "width_gauss_steps": 19
+          },
+          "giant_bound": 26,
+          "kernel": {
+            "baby_length": 16,
+            "coefficient_visits": 464,
+            "gcds": 32,
+            "giant_steps": 26,
+            "layer_groups": 16,
+            "layer_total": 247,
+            "maximum_packed_bits": 3254,
+            "maximum_polynomial_degree": 67,
+            "modular_multiplications": 254,
+            "modular_power_calls": 21,
+            "packed_input_bits_total": 9353,
+            "packed_output_bits_total": 9327,
+            "polynomial_products": 26,
+            "power_exponent_bits": 162,
+            "retained_giants": 26
+          },
+          "layer_total": 371,
+          "layout": {
+            "admitted_residues": 18,
+            "mask_trials": 27,
+            "modular_line_tests": 54,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 16,
+            "split_residue_trials": 27
+          },
+          "list_size": 42,
+          "prepared_panels": 9,
+          "retained_layer_total": 247,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "line_checks": 16,
+        "mask_trials": 0,
+        "minimum_bound_calls": 0,
+        "parity_checks": 1,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": 1009,
+      "fallback_reason": null,
+      "n": 1022117,
+      "policy": "terminal_width16",
+      "probes": [
+        {
+          "allowed": [
+            0
+          ],
+          "kind": "width",
+          "layer": [
+            1,
+            1,
+            2022,
+            122
+          ],
+          "minimum_ceiling": 2022,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 512,
+            "lower": 505,
+            "normal": [
+              1,
+              1
+            ],
+            "right": 1010,
+            "upper": 626
+          },
+          "start": 0,
+          "tested": [
+            0
+          ]
+        }
+      ],
+      "reason": "early_width_line",
+      "work": {
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 16,
+          "width_gauss_steps": 3
+        },
+        "line_checks": 1,
+        "mask_trials": 1,
+        "minimum_bound_calls": 1,
+        "parity_checks": 1,
+        "prepared_panels": 1,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": false
+      }
+    },
+    {
+      "factor": 1009,
+      "fallback_reason": null,
+      "n": 1022117,
+      "policy": "terminal_fermat16",
+      "probes": [
+        {
+          "kind": "fermat",
+          "start": 2022,
+          "tested": [
+            2022
+          ]
+        }
+      ],
+      "reason": "early_fermat_line",
+      "work": {
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "line_checks": 1,
+        "mask_trials": 0,
+        "minimum_bound_calls": 0,
+        "parity_checks": 1,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": false
+      }
+    },
+    {
+      "factor": 101,
+      "fallback_reason": "kernel_polynomial_gcd",
+      "n": 101909,
+      "policy": "terminal_width16",
+      "probes": [
+        {
+          "allowed": [
+            0
+          ],
+          "kind": "width",
+          "layer": [
+            1,
+            1,
+            642,
+            4
+          ],
+          "minimum_ceiling": 639,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 256,
+            "lower": 160,
+            "normal": [
+              1,
+              1
+            ],
+            "right": 319,
+            "upper": 163
+          },
+          "start": 0,
+          "tested": [
+            0,
+            3
+          ]
+        },
+        {
+          "allowed": [
+            1,
+            2
+          ],
+          "kind": "width",
+          "layer": [
+            3,
+            1,
+            1044,
+            35
+          ],
+          "minimum_ceiling": 1106,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 128,
+            "lower": 260,
+            "normal": [
+              2,
+              1
+            ],
+            "right": 255,
+            "upper": 294
+          },
+          "start": 16,
+          "tested": [
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 9,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 128,
+            "width_gauss_steps": 18
+          },
+          "giant_bound": 17,
+          "kernel": {
+            "baby_length": 9,
+            "coefficient_visits": 256,
+            "exact_collisions": 1,
+            "gcds": 15,
+            "giant_steps": 17,
+            "layer_groups": 13,
+            "layer_total": 67,
+            "line_checks": 1,
+            "maximum_packed_bits": 1628,
+            "maximum_polynomial_degree": 40,
+            "modular_multiplications": 153,
+            "modular_power_calls": 18,
+            "packed_input_bits_total": 4218,
+            "packed_output_bits_total": 4203,
+            "polynomial_products": 16,
+            "power_exponent_bits": 133,
+            "retained_giants": 16
+          },
+          "layer_total": 102,
+          "layout": {
+            "admitted_residues": 15,
+            "mask_trials": 24,
+            "modular_line_tests": 48,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 13,
+            "split_residue_trials": 24
+          },
+          "list_size": 26,
+          "prepared_panels": 8,
+          "retained_layer_total": 67,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 32,
+          "width_gauss_steps": 6
+        },
+        "line_checks": 10,
+        "mask_trials": 15,
+        "minimum_bound_calls": 2,
+        "parity_checks": 1,
+        "prepared_panels": 2,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": 101,
+      "fallback_reason": "kernel_polynomial_gcd",
+      "n": 101909,
+      "policy": "terminal_fermat16",
+      "probes": [
+        {
+          "kind": "fermat",
+          "start": 640,
+          "tested": [
+            640,
+            642,
+            644,
+            646,
+            648,
+            650,
+            652,
+            654,
+            656,
+            658,
+            660,
+            662,
+            664,
+            666,
+            668,
+            670
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 9,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 128,
+            "width_gauss_steps": 18
+          },
+          "giant_bound": 17,
+          "kernel": {
+            "baby_length": 9,
+            "coefficient_visits": 256,
+            "exact_collisions": 1,
+            "gcds": 15,
+            "giant_steps": 17,
+            "layer_groups": 13,
+            "layer_total": 67,
+            "line_checks": 1,
+            "maximum_packed_bits": 1628,
+            "maximum_polynomial_degree": 40,
+            "modular_multiplications": 153,
+            "modular_power_calls": 18,
+            "packed_input_bits_total": 4218,
+            "packed_output_bits_total": 4203,
+            "polynomial_products": 16,
+            "power_exponent_bits": 133,
+            "retained_giants": 16
+          },
+          "layer_total": 102,
+          "layout": {
+            "admitted_residues": 15,
+            "mask_trials": 24,
+            "modular_line_tests": 48,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 13,
+            "split_residue_trials": 24
+          },
+          "list_size": 26,
+          "prepared_panels": 8,
+          "retained_layer_total": 67,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "line_checks": 16,
+        "mask_trials": 0,
+        "minimum_bound_calls": 0,
+        "parity_checks": 1,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": 127,
+      "fallback_reason": "kernel_order_gcd",
+      "n": 128143,
+      "policy": "terminal_width16",
+      "probes": [
+        {
+          "allowed": [
+            0,
+            2
+          ],
+          "kind": "width",
+          "layer": [
+            1,
+            1,
+            716,
+            11
+          ],
+          "minimum_ceiling": 716,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 256,
+            "lower": 178,
+            "normal": [
+              1,
+              1
+            ],
+            "right": 357,
+            "upper": 188
+          },
+          "start": 0,
+          "tested": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "allowed": [
+            1,
+            2
+          ],
+          "kind": "width",
+          "layer": [
+            3,
+            1,
+            1182,
+            51
+          ],
+          "minimum_ceiling": 1241,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 128,
+            "lower": 294,
+            "normal": [
+              2,
+              1
+            ],
+            "right": 255,
+            "upper": 344
+          },
+          "start": 15,
+          "tested": [
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 10,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 128,
+            "width_gauss_steps": 18
+          },
+          "giant_bound": 18,
+          "kernel": {
+            "baby_length": 10,
+            "gcds": 8,
+            "layer_groups": 14,
+            "layer_total": 83,
+            "modular_multiplications": 7,
+            "modular_power_calls": 1,
+            "power_exponent_bits": 4
+          },
+          "layer_total": 125,
+          "layout": {
+            "admitted_residues": 16,
+            "mask_trials": 24,
+            "modular_line_tests": 48,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 14,
+            "split_residue_trials": 24
+          },
+          "list_size": 28,
+          "prepared_panels": 8,
+          "retained_layer_total": 83,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 32,
+          "width_gauss_steps": 6
+        },
+        "line_checks": 15,
+        "mask_trials": 23,
+        "minimum_bound_calls": 2,
+        "parity_checks": 1,
+        "prepared_panels": 2,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": 127,
+      "fallback_reason": "kernel_order_gcd",
+      "n": 128143,
+      "policy": "terminal_fermat16",
+      "probes": [
+        {
+          "kind": "fermat",
+          "start": 716,
+          "tested": [
+            716,
+            718,
+            720,
+            722,
+            724,
+            726,
+            728,
+            730,
+            732,
+            734,
+            736,
+            738,
+            740,
+            742,
+            744,
+            746
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 10,
+          "fallback": {},
+          "geometry": {
+            "width_direction_tests": 128,
+            "width_gauss_steps": 18
+          },
+          "giant_bound": 18,
+          "kernel": {
+            "baby_length": 10,
+            "gcds": 8,
+            "layer_groups": 14,
+            "layer_total": 83,
+            "modular_multiplications": 7,
+            "modular_power_calls": 1,
+            "power_exponent_bits": 4
+          },
+          "layer_total": 125,
+          "layout": {
+            "admitted_residues": 16,
+            "mask_trials": 24,
+            "modular_line_tests": 48,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 14,
+            "split_residue_trials": 24
+          },
+          "list_size": 28,
+          "prepared_panels": 8,
+          "retained_layer_total": 83,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": false
+        },
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "line_checks": 16,
+        "mask_trials": 0,
+        "minimum_bound_calls": 0,
+        "parity_checks": 1,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": null,
+      "fallback_reason": "width_fallback",
+      "n": 2147483647,
+      "policy": "terminal_width16",
+      "probes": [
+        {
+          "allowed": [
+            0,
+            2
+          ],
+          "kind": "width",
+          "layer": [
+            1,
+            1,
+            92684,
+            1405
+          ],
+          "minimum_ceiling": 92682,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 32768,
+            "lower": 23170,
+            "normal": [
+              1,
+              1
+            ],
+            "right": 46340,
+            "upper": 24574
+          },
+          "start": 0,
+          "tested": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ]
+        },
+        {
+          "allowed": [
+            1,
+            2
+          ],
+          "kind": "width",
+          "layer": [
+            3,
+            1,
+            152922,
+            6826
+          ],
+          "minimum_ceiling": 160530,
+          "panel": {
+            "kind": "prime_exclusion",
+            "left": 16384,
+            "lower": 38229,
+            "normal": [
+              2,
+              1
+            ],
+            "right": 32767,
+            "upper": 45054
+          },
+          "start": 1902,
+          "tested": [
+            1903,
+            1904,
+            1906,
+            1907,
+            1909,
+            1910,
+            1912,
+            1913
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 105,
+          "fallback": {
+            "abscissas": 0,
+            "analyses": 329,
+            "covers": 172,
+            "depth_bound": 11,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 157,
+            "line_leaves": 172,
+            "max_depth": 6,
+            "moment_calls": 0,
+            "n": 2147483647,
+            "nodes": 329,
+            "panels": 329,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 5264,
+              "width_gauss_steps": 895,
+              "width_layer_count": 56443,
+              "width_panel_count_queries": 172
+            }
+          },
+          "geometry": {
+            "width_direction_tests": 240,
+            "width_gauss_steps": 32
+          },
+          "giant_bound": 122,
+          "kernel": {
+            "baby_length": 105,
+            "gcds": 32,
+            "layer_groups": 28,
+            "layer_total": 10947,
+            "modular_multiplications": 31,
+            "modular_power_calls": 1,
+            "power_exponent_bits": 4
+          },
+          "layer_total": 16422,
+          "layout": {
+            "admitted_residues": 30,
+            "mask_trials": 45,
+            "modular_line_tests": 90,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 28,
+            "split_residue_trials": 45
+          },
+          "list_size": 227,
+          "prepared_panels": 15,
+          "retained_layer_total": 10947,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": true
+        },
+        "geometry": {
+          "width_direction_tests": 32,
+          "width_gauss_steps": 6
+        },
+        "line_checks": 16,
+        "mask_trials": 24,
+        "minimum_bound_calls": 2,
+        "parity_checks": 1,
+        "prepared_panels": 2,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    },
+    {
+      "factor": null,
+      "fallback_reason": "width_fallback",
+      "n": 2147483647,
+      "policy": "terminal_fermat16",
+      "probes": [
+        {
+          "kind": "fermat",
+          "start": 92682,
+          "tested": [
+            92682,
+            92684,
+            92686,
+            92688,
+            92690,
+            92692,
+            92694,
+            92696,
+            92698,
+            92700,
+            92702,
+            92704,
+            92706,
+            92708,
+            92710,
+            92712
+          ]
+        }
+      ],
+      "reason": "complete_fallback",
+      "work": {
+        "fallback": {
+          "baby_length": 105,
+          "fallback": {
+            "abscissas": 0,
+            "analyses": 329,
+            "covers": 172,
+            "depth_bound": 11,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 157,
+            "line_leaves": 172,
+            "max_depth": 6,
+            "moment_calls": 0,
+            "n": 2147483647,
+            "nodes": 329,
+            "panels": 329,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 5264,
+              "width_gauss_steps": 895,
+              "width_layer_count": 56443,
+              "width_panel_count_queries": 172
+            }
+          },
+          "geometry": {
+            "width_direction_tests": 240,
+            "width_gauss_steps": 32
+          },
+          "giant_bound": 122,
+          "kernel": {
+            "baby_length": 105,
+            "gcds": 32,
+            "layer_groups": 28,
+            "layer_total": 10947,
+            "modular_multiplications": 31,
+            "modular_power_calls": 1,
+            "power_exponent_bits": 4
+          },
+          "layer_total": 16422,
+          "layout": {
+            "admitted_residues": 30,
+            "mask_trials": 45,
+            "modular_line_tests": 90,
+            "modular_pair_trials": 9,
+            "nonempty_split_groups": 28,
+            "split_residue_trials": 45
+          },
+          "list_size": 227,
+          "prepared_panels": 15,
+          "retained_layer_total": 10947,
+          "singleton_checks": 0,
+          "small_prime_checks": 2,
+          "used_width_fallback": true
+        },
+        "geometry": {
+          "width_direction_tests": 0,
+          "width_gauss_steps": 0
+        },
+        "line_checks": 16,
+        "mask_trials": 0,
+        "minimum_bound_calls": 0,
+        "parity_checks": 1,
+        "prepared_panels": 0,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "square_checks": 1,
+        "used_fallback": true
+      }
+    }
+  ],
+  "status": "pass"
+}
