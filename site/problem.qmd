@@ -192,24 +192,26 @@ cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}})
 | any, with one plane | (H) | exact, crossed or not; zeno computes it and certifies it | {{< node "Corollary 5.18" >}}, {{< node "Theorem 8.11" >}} |
 | any, with as many planes as passengers ($p = t$) | (H) | exact: the minimal points $(t\,c_x,\ d_x + \bar d_x)$ over the central cities | {{< node "Theorem 5.21" >}} |
 | any, when $p$ divides $t$ | (T), every duration at least 1 | the fastest point: makespan $(2t/p - 1)\min_x (d_x + \bar d_x)$, and its least cost | {{< node "Theorem 5.22" >}} |
-| non-symmetric, with a crossed pair, $2 \le p < t$ | some flight shorter than both detours through the hubs: (A1-NS) fails | open: zeno prints a bracket, which closes on some instances | {{< node "Example 5.10" >}} |
+| non-symmetric, with a crossed pair, $2 \le p < t$ | some flight shorter than both detours through the hubs: (A1-NS) fails | open: zeno prints a bracket, which closes on some instances; for $t = p + 1$ it also builds plans through central flights | {{< node "Example 5.10" >}} |
 
 The last row is open because a short flight between two crossed cities can save time that no plan
 through the hubs saves. In {{< node "Example 5.10" >}} ($d = (1, 3)$, $\bar d = (3, 1)$,
 $c = (6, 1)$, $t = 3$, $p = 2$, a central flight of 2), a plan of cost 15 and makespan 8 uses the
 central flight, and Lean proves that no configuration of the kind the theorems above use reaches
-makespan 8 ({{< node "Theorem 5.12" >}}). On that instance zeno, whose plans do not use central
-flights, prints only (4, 10), names the crossed pair, and reports a bracket rather than a front. It
-also proves that no plan is faster than 8, with the work bound of {{< node "Proposition 3.7" >}},
-which needs no assumption on the central flights; the plan through the central flight reaches that
-bound. On other crossed instances, the work bound and, when the central flights satisfy (T), the
-price bound of {{< node "Proposition 3.8" >}} certify the fastest point and close gaps, and the
-bracket can close into an exact front ([E13](results.qmd#work), [E14](results.qmd#price)).
-[E15](results.qmd#coverage) measures how often, over $n$, $p$ and $t$.
+makespan 8 ({{< node "Theorem 5.12" >}}). zeno finds that plan: when $t = p + 1$ it also builds plans
+that fly between central cities, and checks each by simulation. It then proves the front exact under
+(T): the work bound of {{< node "Proposition 3.7" >}} shows that no plan is faster than 8, and the
+price bound of {{< node "Proposition 3.8" >}} that no plan faster than 10 costs less than 15. Its
+certificate lists the central flight, and the checkers accept it for every central table that gives
+that flight the same duration and satisfies (T) ({{< node "Theorem 8.12" >}}). No theorem gives
+the front of the class: on other crossed instances, these bounds certify the fastest point and close
+gaps, and the bracket can close into an exact front ([E13](results.qmd#work),
+[E14](results.qmd#price)). [E15](results.qmd#coverage) measures how often, over $n$, $p$ and $t$, and
+[E17](results.qmd#run-configs) what the plans through central flights add when $t = p + 1$.
 
 Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
 Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}},
-{{< node "Theorem 8.10" >}}, {{< node "Theorem 8.11" >}}).
+{{< node "Theorem 8.10" >}}, {{< node "Theorem 8.11" >}}, {{< node "Theorem 8.12" >}}).
 An aligned instance whose central flights violate (A1-NS) is on the
 [known fronts](instances/known-fronts.qmd#checked) page.
 
