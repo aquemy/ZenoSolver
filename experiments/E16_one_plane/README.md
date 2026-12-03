@@ -117,7 +117,9 @@ rejected: none accepted by either checker.
 The checkers disagree on 5 mutants, all where either verdict is allowed: 4 `weaken-gap` and 1
 `fastest-relaxed` mutants whose `relaxed` bound holds, which `zeno check` accepts and the Lean
 checker rejects because it takes the kind `odd` for the fastest point and every gap or not at all.
-Two `fastest-relaxed` mutants are accepted by both: their first makespan is 0.
+Two `fastest-relaxed` mutants are accepted by both: the corpus's certificate with a first makespan of 0,
+below which nothing is faster whatever the kind, and a front of one point, which has no `odd` bound left
+and whose `relaxed` bound `Cert2.check` verifies.
 
 **The flow model.** 135 instances of the 9 small cells (295 items: 160 gaps and 135 fastest points):
 on every item the least cost of a plan within the level is the cost zeno reports, and no plan is

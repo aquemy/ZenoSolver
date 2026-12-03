@@ -244,7 +244,7 @@ def main (args : List String) : IO UInt32 := do
     if usesOdd C then
       if C.checkOdd then
         IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
-          plans (version 2, one plane, fastest odd, {C.gaps.length} odd gap(s): for every central \
+          plans (version 2, one plane, fastest {C.fastest.name}, {C.gaps.length} odd gap(s): for every central \
           flight table satisfying the hub triangles through C_I (H); \
           ZenoFront.Cert2.checkOdd_sound)"
         return 0
