@@ -13,7 +13,39 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest results: global costs and exact-curve certificates
+## Latest results: cheap screening and a curvature obstruction
+
+The [fresh complete comparison](factoring-inexpensive-results.md) tests two
+ways to reduce overhead. All 660 prospectively fixed queries complete and pass
+checking, and an independent audit regenerates all 132 distinct outcomes.
+
+- **Four points bound every genuinely quadratic range certificate.** The
+  [curvature theorem](factoring-curve-curvature.md) gives
+  R>=3|c|V³/(2 Xbar), independently of the reciprocal coefficient d. For a
+  dense balanced-region cover using only c!=0 certificates, the specified
+  batching estimate P+sqrt(sum K_i) is Omega(N^(1/4)), even with different
+  moduli and overlapping panels. This is a limitation of that certificate
+  class and cost model, not a lower bound for factoring. Mixed linear and
+  quadratic covers, sparse certified support, and different sharing remain open.
+- **Cheaper generation helps, but still costs more than it saves.** Four
+  direct candidates with exact Taylor and rational Bernstein screens make the
+  curve hybrid 4.011 times faster than its predecessor. It is still 2.008 times
+  slower than width52 on this fresh cohort. No LLL is needed, and the final
+  certificate checker is unchanged. [Construction and proof](factoring-cheap-curve-research.md).
+- **Progressive sharing helps some early exits.** Doubling chunks improve
+  three of four unbalanced inputs relative to global dyadic batching, but
+  cost 1.374 times more over the full workload. Global dyadic remains the
+  fastest research method, and still loses to the elementary rho reference
+  by 18.79 times on the fixed composites.
+
+These results rule out increasing quadratic coefficients as a way around the
+full-coordinate range obstruction. The next target must justify a smaller
+certified support domain, a useful mixed cover, or arithmetic sharing outside
+the stated cost model. [Budgeted discovery](factoring-budgeted-cover-research.md)
+records proposals for controlling exploration costs; they are not implemented
+or measured. A new useful factorer and literature novelty remain unestablished.
+
+## Previous cycle: global costs and exact-curve certificates
 
 The [new complete comparison](factoring-global-results.md) separates the power
 of a certificate from the cost of generating it. All 660 fixed timing queries
@@ -38,10 +70,9 @@ complete and pass checking. The protocol predates the measurements.
   by 33.47% but is 8.030 times slower. Even the fastest research policy is
   26.49 times slower than elementary rho on the measured composites.
 
-Keep global dyadic batching as the research comparator. Focus next on a cheap
-way to predict useful curve compression and choose a cover by total cost,
-including failed discovery attempts. Literature novelty and a competitive new
-factorization algorithm remain unestablished.
+This cycle motivated the cheap screens and progressive sharing tested above.
+Global dyadic batching remains the research comparator; failed discovery
+attempts and total cover costs remain part of every complete comparison.
 
 ## Previous cycle: arithmetic batching and quadratic curve certificates
 
