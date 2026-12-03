@@ -1,7 +1,9 @@
 #include <zeno/plan.hpp>
 
 #include <algorithm>
+#include <functional>
 #include <map>
+#include <optional>
 #include <stdexcept>
 #include <string>
 
@@ -122,7 +124,51 @@ Plan mirrorPlan(const Plan& plan, int n)
     return out;
 }
 
+namespace
+{
+/// The duration of the central flight between two different cities (0-based),
+/// or nothing if the plan may not fly it.
+using CentralDuration = std::function<std::optional<Time>(int, int)>;
+
+PlanCheck simulate(const Instance& instance, const Plan& plan, bool centralAllowed, const CentralDuration& centralDuration);
+} // namespace
+
 PlanCheck checkPlan(const Instance& instance, const Plan& plan, CentralLegs centralLegs)
+{
+    return simulate(instance, plan, centralLegs == CentralLegs::Allow,
+                    [&](int i, int j) -> std::optional<Time> { return instance.centralFlight(i, j); });
+}
+
+PlanCheck checkPlan(const Instance& instance, const Plan& plan, const std::vector<CentralEntry>& listed)
+{
+    return simulate(instance, plan, true, [&](int i, int j) -> std::optional<Time> {
+        for(const CentralEntry& e : listed)
+            if((e.i == i && e.j == j) || (e.i == j && e.j == i))
+                return e.duration;
+        return std::nullopt;
+    });
+}
+
+std::vector<CentralEntry> centralFlightsOf(const Instance& instance, const std::vector<Plan>& plans)
+{
+    const int n = instance.n();
+    std::vector<CentralEntry> out;
+    for(const Plan& plan : plans)
+        for(const auto& legs : plan.planes)
+            for(const Leg& leg : legs)
+                if(leg.from >= 1 && leg.from <= n && leg.to >= 1 && leg.to <= n && leg.from != leg.to)
+                {
+                    const int i = std::min(leg.from, leg.to) - 1, j = std::max(leg.from, leg.to) - 1;
+                    out.push_back({i, j, instance.centralFlight(i, j)});
+                }
+    std::ranges::sort(out);
+    out.erase(std::unique(out.begin(), out.end()), out.end());
+    return out;
+}
+
+namespace
+{
+PlanCheck simulate(const Instance& instance, const Plan& plan, bool centralAllowed, const CentralDuration& centralDuration)
 {
     PlanCheck result;
     const int n = instance.n(), goal = n + 1;
@@ -157,11 +203,15 @@ PlanCheck checkPlan(const Instance& instance, const Plan& plan, CentralLegs cent
             Time length = 0;
             if(central(leg.from) && central(leg.to))
             {
-                if(centralLegs == CentralLegs::Reject)
+                if(!centralAllowed)
                     return fail(who + " flies between two central cities");
                 if(leg.from == leg.to)
                     return fail(who + " flies from a central city to itself");
-                length = instance.centralFlight(leg.from - 1, leg.to - 1);
+                const std::optional<Time> listed = centralDuration(leg.from - 1, leg.to - 1);
+                if(!listed)
+                    return fail(who + " flies between central cities " + std::to_string(leg.from) + " and " + std::to_string(leg.to) +
+                                ", a flight that is not listed");
+                length = *listed;
             }
             else if(central(leg.from) == central(leg.to))
                 return fail(who + " flies between C_I and C_G, or stays put");
@@ -222,6 +272,7 @@ PlanCheck checkPlan(const Instance& instance, const Plan& plan, CentralLegs cent
     result.makespan = makespan;
     return result;
 }
+} // namespace
 
 bool fliesCentral(const Plan& plan, int n)
 {

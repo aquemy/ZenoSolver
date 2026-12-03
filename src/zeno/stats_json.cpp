@@ -365,7 +365,11 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                        {"price", byPrice(i) ? Json(priceRecord(*result.gapPrice[i], true)) : Json()},
                                        {"open_reason", std::move(reason)}});
     }
-    o.emplace_back("certified", fastest && uncertified.empty());
+    // The verdict of standard error: exact when the bounds close and a
+    // certificate can state it (noCertificateReason).
+    const bool closedByBounds = fastest && uncertified.empty();
+    o.emplace_back("certified", closedByBounds && !noCertificateReason(instance, result));
+    o.emplace_back("closed_by_bounds", closedByBounds);
     o.emplace_back("uncertified_gaps", std::move(uncertified));
     o.emplace_back("fastest", Json::Object{{"makespan", fastestMakespan},
                                            {"lower_bound", fastestBound},

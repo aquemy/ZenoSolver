@@ -194,14 +194,19 @@ set_tests_properties(aligned/certificate PROPERTIES LABELS "certificate" TIMEOUT
 
 # Crossed durations (Example 5.10, t = p + 1): the pair is named. The run configurations give the
 # plan of makespan 8 that flies the central flight; the work bound and prices certify the two
-# points, so the front is exact, assuming T. No certificate is written: its format holds no central
-# flights, so no checker could verify that plan.
+# points, so the front is exact, assuming T. Its certificate lists the central flight 1 2.
 add_test(NAME aligned/crossed
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
-            "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/example-5-10.dat|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/example-5-10.cert" -DCODE=1
-            "-DEXPECT=hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 < 3, dbar 3 > 1)@warning: central flights violate (A1-NS)@Theorem 5.12 does not apply either: the durations are not aligned@non-symmetric instance: 2 achieved points; fastest makespan certified; 1 of 1 gaps certified; the front is exact, assuming T@the fastest plan found takes 8, so W certifies it@1 of the 2 achieved points is the plan of a run configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing@gap between makespans 8 and 10 certified by the price bound (Proposition 3.8): a plan with makespan < 10 costs at least 15@no certificate: the plan of an achieved point flies between central cities, and a certificate holds no central flights"
-            "-DREJECT=the front is a bracket@violates the hub triangles"
+            "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/example-5-10.dat|--stats" -DCODE=0
+            "-DEXPECT=hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 < 3, dbar 3 > 1)@warning: central flights violate (A1-NS)@Theorem 5.12 does not apply either: the durations are not aligned@non-symmetric instance: 2 achieved points; fastest makespan certified; 1 of 1 gaps certified; the front is exact, assuming T@the fastest plan found takes 8, so W certifies it@1 of the 2 achieved points is the plan of a run configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing@gap between makespans 8 and 10 certified by the price bound (Proposition 3.8): a plan with makespan < 10 costs at least 15"
+            "-DREJECT=the front is a bracket@violates the hub triangles@no certificate"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME aligned/crossed-certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/example-5-10.dat"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/example-5-10.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(aligned/crossed-certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[\r\n]+central: the plans fly 1 listed central flight")
 
 # The same with the switch run-configs off: the points of the plans without central flight, nothing
 # but lemma R and the work bound counts at the fast end, and the front is a bracket.
@@ -291,6 +296,17 @@ add_test(NAME work/certificate
             -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
 set_tests_properties(work/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
     PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[^+]")
+# aligned/work-no-t.dat: t = 6, p = 3, a central flight of 3 between d = (6, 1), dbar = (1, 3) that
+# violates (T). The work bound of this table (12) is the makespan of the only point, so the bounds
+# close; a certificate holds no table and could state the bound under (T) only, so none can be
+# written, and the front is not reported as exact.
+add_test(NAME work/no-certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|3|-t|6|-p|3|-d|${ZS_ALIGNED_DIR}/work-no-t.dat|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/work-no-t.cert" -DCODE=1
+            "-DEXPECT=fastest makespan certified; 0 of 0 gaps certified; the bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact@  no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of this instance@zeno: no certificate: "
+            "-DREJECT=the front is exact"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
 # t = p + 1: the run configurations fly the central flight of 1 and bring the fastest plan found
 # from 28 to 19; W = 6 stays below it, so the front is a bracket.
 add_test(NAME work/shortcut

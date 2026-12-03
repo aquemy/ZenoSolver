@@ -74,6 +74,27 @@ struct PlanCheck
 enum class CentralLegs : std::uint8_t { Reject, Allow };
 [[nodiscard]] PlanCheck checkPlan(const Instance& instance, const Plan& plan, CentralLegs central = CentralLegs::Reject);
 
+/// A central flight as a certificate lists it: the flights i -> j and j -> i
+/// (0-based cities, i < j) last `duration`.
+struct CentralEntry
+{
+    int i = 0, j = 0;
+    Time duration = 0;
+    auto operator<=>(const CentralEntry&) const = default;
+};
+
+/// The simulation of a certificate that lists central flights
+/// (doc/certificate-format.md): as checkPlan with CentralLegs::Allow, but a
+/// leg between two different central cities must be one of `listed` and last
+/// the listed duration; the central table of the instance is not read. A leg
+/// between cities that are not listed is rejected.
+[[nodiscard]] PlanCheck checkPlan(const Instance& instance, const Plan& plan, const std::vector<CentralEntry>& listed);
+
+/// The central flights that the plans fly, with the durations of the
+/// instance's table: what a certificate of these plans lists. Sorted, each
+/// pair once.
+[[nodiscard]] std::vector<CentralEntry> centralFlightsOf(const Instance& instance, const std::vector<Plan>& plans);
+
 /// Whether a leg of the plan flies between two central cities (n of them).
 [[nodiscard]] bool fliesCentral(const Plan& plan, int n);
 } // namespace zeno

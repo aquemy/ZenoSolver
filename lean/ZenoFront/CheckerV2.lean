@@ -696,32 +696,25 @@ theorem fastest_price_of_check (h : C.check = true) {level q : ℕ}
   · exact .inl h0
   · exact .inr ⟨ht, hl⟩
 
-/-- **Soundness of the v2 checker, in terms of what its bounds use of the central table.** If
-`check` accepts a certificate, its points are exactly the Pareto front of every feasible plan,
-for every table `dc` of central flight durations such that
-
-* every feasible plan is dominated by a scheduled configuration (`SchedDominated`), if the
-  certificate lists `A1-NS` or `T+AL`;
-* the work bound holds (`WorkBounded`: every feasible plan has makespan at least `W`), if the
-  `fastest` kind is `work` and the certificate lists `T` or `T+AL`;
-* the price bound of the least table that (T) allows holds (`Network.PriceBounded`), if the
-  certificate uses `price` and lists `T` or `T+AL`.
-
-The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search`
-bounds schedulable domination, `fastest closed` (S), which the checker tests, `fastest work`
-the work bound, and `price` the price bound of the least table. -/
-theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+/-- **The obligations of the v2 checker, with the plans' feasibility as a hypothesis.** The
+header, the monotone points, the last cost and the bounds are the checker's; obligation 1 is
+stated for the table `dc`: one plan per point, each feasible on `C.network dc` with the point's
+cost and makespan. `check_sound_of_workBounded` gets it from the simulation of hub–central legs,
+which holds for every table; a certificate that lists central flights gets it for the tables that
+agree with them (`CentralCert.check_sound_of_workBounded`, CheckerCentral.lean). -/
+theorem sound_of_obligations (hhead : C.headerOK = true)
+    (hmono : strictlyMonotone C.front = true) (hlast : C.lastOK = true)
+    (hbounds : C.boundsCheck = true) (dc : Fin C.n → Fin C.n → ℕ)
+    (hplans : C.plans.length = C.front.length ∧ ∀ x ∈ C.plans.zip C.front,
+      Feasible (C.network dc) x.1 ∧ planCost C.c x.1 = x.2.1 ∧ planMakespan x.1 = x.2.2)
     (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
     (hW : C.fastest = .work → C.triAssumed = true → WorkBounded (C.network dc) C.t C.p)
     (hPr : C.usesPrice = true → C.triAssumed = true → (C.network dc).PriceBounded C.t C.p) :
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
-  simp only [check, Bool.and_eq_true] at h
-  obtain ⟨⟨⟨⟨hhead, hmono⟩, hplans⟩, hlast⟩, hbounds⟩ := h
   rw [boundsCheck_eq, Bool.and_eq_true] at hbounds
   obtain ⟨hfast, hgaps⟩ := hbounds
   simp only [headerOK, Bool.and_eq_true, decide_eq_true_eq] at hhead
   obtain ⟨⟨⟨⟨-, hp⟩, hpt⟩, -⟩, -⟩ := hhead
-  simp only [plansOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hplans
   -- Every bound named in the certificate is a lower bound.
   have hbound : ∀ g : Kind2, (g.isPrice = true → C.usesPrice = true) →
       ∀ {P : Plan C.n C.t C.p}, Feasible (C.network dc) P →
@@ -741,8 +734,8 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
   refine ⟨fun x hx => ?_, fun y hy => ?_, ?_⟩
   · -- 1. Every point is achieved by its plan.
     obtain ⟨P, hPx⟩ := exists_mem_zip_of_mem hplans.1 hx
-    obtain ⟨⟨hok, hcost⟩, hmk⟩ := hplans.2 _ hPx
-    exact ⟨P, planOK_feasible dc hok, Prod.ext hcost hmk⟩
+    obtain ⟨hok, hcost, hmk⟩ := hplans.2 _ hPx
+    exact ⟨P, hok, Prod.ext hcost hmk⟩
   · -- 2–4. Every feasible plan is weakly dominated.
     obtain ⟨P, hP, rfl⟩ := hy
     refine exists_le_of_gapsOK C.bound _ C.front C.gaps
@@ -817,6 +810,32 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
     refine (pairwise_of_strictlyMonotone hmono).imp fun {a b} hab => ⟨fun hle => ?_, fun hle => ?_⟩
     · exact absurd (Prod.le_def.mp hle).1 (not_le.mpr hab.2)
     · exact absurd (Prod.le_def.mp hle).2 (not_le.mpr hab.1)
+
+/-- **Soundness of the v2 checker, in terms of what its bounds use of the central table.** If
+`check` accepts a certificate, its points are exactly the Pareto front of every feasible plan,
+for every table `dc` of central flight durations such that
+
+* every feasible plan is dominated by a scheduled configuration (`SchedDominated`), if the
+  certificate lists `A1-NS` or `T+AL`;
+* the work bound holds (`WorkBounded`: every feasible plan has makespan at least `W`), if the
+  `fastest` kind is `work` and the certificate lists `T` or `T+AL`;
+* the price bound of the least table that (T) allows holds (`Network.PriceBounded`), if the
+  certificate uses `price` and lists `T` or `T+AL`.
+
+The `relaxed` bounds need no assumption, the `roles`, `lagrangian`, `balanced` and `search`
+bounds schedulable domination, `fastest closed` (S), which the checker tests, `fastest work`
+the work bound, and `price` the price bound of the least table. -/
+theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
+    (hW : C.fastest = .work → C.triAssumed = true → WorkBounded (C.network dc) C.t C.p)
+    (hPr : C.usesPrice = true → C.triAssumed = true → (C.network dc).PriceBounded C.t C.p) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
+  simp only [check, Bool.and_eq_true] at h
+  obtain ⟨⟨⟨⟨hhead, hmono⟩, hplans⟩, hlast⟩, hbounds⟩ := h
+  simp only [plansOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hplans
+  exact C.sound_of_obligations hhead hmono hlast hbounds dc
+    ⟨hplans.1, fun x hx => ⟨planOK_feasible dc (hplans.2 x hx).1.1, (hplans.2 x hx).1.2,
+      (hplans.2 x hx).2⟩⟩ hD hW hPr
 
 /-- **Soundness of the v2 checker under schedulable domination.** If `check` accepts a
 certificate, its points are exactly the Pareto front of every feasible plan, for every table

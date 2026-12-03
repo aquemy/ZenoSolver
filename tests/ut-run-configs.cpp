@@ -11,9 +11,11 @@
 //     flow-fronts.list, written by make_fixtures.py with CP-SAT): on these instances, within the
 //     triangle inequality, the achieved points are that front; with the switch off they are
 //     not always. Example 6.1 of guarantees.md and Example 5.10 of the theory note.
-//  4. Certificates: none is made of a front whose plan flies between central cities, and
-//     zeno::checkCertificate rejects one written by hand (also the Lean checker: the same text
-//     is lean/test/certificates/rejected/v2-central-leg.cert, which `--dump FILE` writes).
+//  4. Certificates: a front whose plan flies between central cities gets a certificate that
+//     lists those flights, and zeno::checkCertificate accepts it; mutants of it are rejected
+//     (the block removed, an entry changed, below a listed assumption, out of order, twice; the
+//     central leg lengthened; a passenger on two planes). `--dump FILE` writes the certificate
+//     of Example 5.10, the base of lean/test/certificates/*/v2-central-*.cert.
 #include <zeno/certificate.hpp>
 #include <zeno/flights.hpp>
 #include <zeno/ns.hpp>
@@ -530,7 +532,7 @@ void testBracket(const std::string& fixtures)
 {
     const std::vector<Fixture> cases = readFixtures(fixtures);
     check(cases.size() >= 60, "the fixtures were read: " + fixtures);
-    int applied = 0, improved = 0, wasTrue = 0, exactOn = 0, exactOff = 0, withCentral = 0, certificates = 0;
+    int applied = 0, improved = 0, wasTrue = 0, exactOn = 0, exactOff = 0, withCentral = 0, certificates = 0, withEntries = 0;
     for(const Fixture& f : cases)
     {
         const std::string where = show(f.in);
@@ -578,32 +580,32 @@ void testBracket(const std::string& fixtures)
         check(!certOff || same, "switch off: a certified front is the front of all plans: " + where);
         check(!certOff || certOn, "a front certified without the run configurations stays certified: " + where);
         withCentral += on.fliesCentral();
-        // Certificates: none with a plan that flies between central cities; the others are accepted.
-        if(on.fliesCentral())
+        // Certificates: every front that the bounds close has one (the fixtures satisfy (T)), and
+        // the checker accepts it. It lists central flights exactly when a plan flies one.
+        check(certOn == (on.exact() && !zeno::noCertificateReason(f.in, on)) || !certOn, "a closed front has a certificate: " + where);
+        if(certOn)
         {
-            bool thrown = false;
-            try
-            {
-                (void)zeno::makeBracketCertificate(f.in, on);
-            }
-            catch(const std::invalid_argument&)
-            {
-                thrown = true;
-            }
-            check(thrown, "no certificate with a central flight: " + where);
-        }
-        else if(certOn)
-        {
+            check(!zeno::noCertificateReason(f.in, on).has_value(), "no obstacle to the certificate: " + where);
+            const zeno::Certificate made = zeno::makeBracketCertificate(f.in, on);
+            check(made.central.empty() == !on.fliesCentral(), "central flights are listed exactly when flown: " + where);
+            for(const zeno::CentralEntry& e : made.central)
+                check(e.i < e.j && e.duration == f.in.centralFlight(e.i, e.j), "an entry is the table's: " + where);
             std::stringstream text;
-            zeno::writeCertificate(text, zeno::makeBracketCertificate(f.in, on));
-            const zeno::CertificateCheck verdict = zeno::checkCertificate(zeno::readCertificate(text));
-            check(verdict.ok, "a certificate without central flight is accepted: " + where);
+            zeno::writeCertificate(text, made);
+            const zeno::Certificate read = zeno::readCertificate(text);
+            check(read.central == made.central, "the central block is read back: " + where);
+            const zeno::CertificateCheck verdict = zeno::checkCertificate(read);
+            check(verdict.ok && verdict.centralFlights == made.central.size(),
+                  "the certificate is accepted: " + where + (verdict.errors.empty() ? std::string() : ": " + verdict.errors[0]));
             ++certificates;
+            withEntries += !made.central.empty();
         }
     }
     std::cerr << "flow model: " << cases.size() << " fronts, " << applied << " of instances that qualify; with the switch off " << wasTrue << " are the front of all plans and " << exactOff
               << " are certified; with it on all are that front, " << improved << " improved, " << exactOn << " certified, " << withCentral
-              << " with a plan that flies between central cities, " << certificates << " certificates accepted\n";
+              << " with a plan that flies between central cities, " << certificates << " certificates accepted, " << withEntries
+              << " of them with central flights\n";
+    check(certificates == exactOn && withEntries >= 10, "every certified front has an accepted certificate");
     check(improved >= 10, "the fixtures include fronts that central flights improve");
 }
 
@@ -671,17 +673,66 @@ void testExamples(const char* dump)
     check(asPoints(r.upper) == Points{{15, 8}, {4, 10}}, "Example 5.10:" + show(asPoints(r.upper)));
     check(certified(ex510, r) && r.fastestByWork() && r.gapPrice.size() == 1 && r.gapPrice[0].has_value(), "Example 5.10: work bound and prices");
     check(r.fliesCentral() && r.runPoint == std::vector<char>{1, 0} && r.centralFlights == std::vector<char>{1, 0}, "Example 5.10: the flags");
-    thrown = false;
-    try
+    // Its certificate lists the central flight between the two cities, and is accepted.
+    if(r.plans.size() == 2 && r.gapPrice.size() == 1 && r.gapPrice[0])
     {
-        (void)zeno::makeBracketCertificate(ex510, r);
+        const zeno::Certificate made = zeno::makeBracketCertificate(ex510, r);
+        check(made.central == std::vector<zeno::CentralEntry>{{0, 1, 2}} && made.assumptions == std::vector<std::string>{zeno::kHubTriangles},
+              "Example 5.10: the certificate lists the flight 1 2 of duration 2, and T");
+        std::stringstream out;
+        zeno::writeCertificate(out, made);
+        const std::string text = out.str();
+        const auto verdict = [](const std::string& certificate) {
+            std::stringstream in(certificate);
+            try
+            {
+                return zeno::checkCertificate(zeno::readCertificate(in));
+            }
+            catch(const std::runtime_error& e)
+            {
+                zeno::CertificateCheck parse;
+                parse.errors.push_back(e.what());
+                return parse;
+            }
+        };
+        check(verdict(text).ok, "Example 5.10: the certificate is accepted");
+        // Mutants: each replaces one piece of text, and must be rejected for the stated reason.
+        const auto mutant = [&](const std::string& from, const std::string& to, const std::string& reason, const std::string& what) {
+            const auto at0 = text.find(from);
+            check(at0 != std::string::npos, "the mutation applies: " + what);
+            if(at0 == std::string::npos)
+                return;
+            std::string changed = text;
+            changed.replace(at0, from.size(), to);
+            const zeno::CertificateCheck v = verdict(changed);
+            check(!v.ok && !v.errors.empty() && v.errors[0].find(reason) != std::string::npos,
+                  what + ": rejected for the reason given" + (v.errors.empty() ? std::string(": accepted") : ": " + v.errors[0]));
+        };
+        mutant("central 1\n1 2 2\n", "", "flies between two central cities", "the central block removed");
+        mutant("central 1\n1 2 2\n", "central 1\n1 2 3\n", "wrong duration", "the entry lengthened");
+        mutant("central 1\n1 2 2\n", "central 1\n1 2 1\n", "below what the hub triangles (T) allow", "an entry below (T), which is listed");
+        mutant("central 1\n1 2 2\n", "central 1\n2 1 2\n", "names two cities i < j", "an entry with its cities in the wrong order");
+        mutant("central 1\n1 2 2\n", "central 2\n1 2 2\n1 2 2\n", "listed twice", "an entry listed twice");
+        mutant("central 1\n1 2 2\n", "central 0\n", "at least one flight", "an empty central block");
+        mutant("central 1\n1 2 2\n", "central 1\n1 3 2\n", "names city 3", "an entry with an unknown city");
+        mutant("2 1 3 5 0\n", "2 1 3 6 0\n", "wrong duration", "the central leg lengthened");
+        mutant("2 1 3 5 0\n", "2 1 3 5 1\n", "passenger", "a passenger on the legs of two planes at once");
+        mutant("zeno-certificate 2", "zeno-certificate 1", "version 2", "a central block in version 1");
+        mutant("fastest work", "fastest odd", "odd", "the odd bound with central flights");
+        // A table that agrees with the entry but not with the plan's other legs is no concern of
+        // the format; an entry that the plans do not use is allowed.
+        zeno::Certificate extra = made;
+        extra.instance.d = {1, 3};
+        std::stringstream same;
+        zeno::writeCertificate(same, extra);
+        check(verdict(same.str()).ok, "the certificate does not depend on the solver's table");
+        if(dump)
+        {
+            std::ofstream file(dump);
+            file << text;
+        }
     }
-    catch(const std::invalid_argument&)
-    {
-        thrown = true;
-    }
-    check(thrown, "Example 5.10: no certificate");
-    // The certificate that zeno would write, made by hand: the checker rejects it for its plan.
+    // The same certificate without its central block, made by hand: rejected for its plan alone.
     if(r.plans.size() == 2 && r.gapPrice.size() == 1 && r.gapPrice[0])
     {
         zeno::Certificate forged;
@@ -698,14 +749,21 @@ void testExamples(const char* dump)
         zeno::writeCertificate(text, forged);
         const zeno::CertificateCheck verdict = zeno::checkCertificate(zeno::readCertificate(text));
         check(!verdict.ok && verdict.errors.size() == 1 && verdict.errors[0].find("flies between two central cities") != std::string::npos,
-              "the checker rejects a plan with a central flight, and nothing else of that certificate" +
+              "without its central block the plan is rejected, and nothing else of that certificate" +
                   (verdict.errors.empty() ? std::string() : ": " + verdict.errors[0]));
-        if(dump)
-        {
-            std::ofstream out(dump);
-            out << text.str();
-        }
     }
+    // What is left without certificate: the work bound of a table that violates (T). The bounds
+    // close (here on one point), and the front is not reported as exact.
+    zeno::Instance shortcut;
+    shortcut.d = {1, 9};
+    shortcut.dbar = {9, 1};
+    shortcut.c = {1, 1};
+    shortcut.t = 2;
+    shortcut.p = 2;
+    shortcut.central = zeno::FlightTable{{0, 1}, {1, 0}};
+    const zeno::BracketResult rs = zeno::solveBracket(shortcut, options);
+    if(rs.exact() && rs.fastestByWork() && rs.fastestLower != rs.upper.front().makespan)
+        check(zeno::noCertificateReason(shortcut, rs).has_value(), "the work bound of a table that violates (T) has no certificate");
 }
 } // namespace
 

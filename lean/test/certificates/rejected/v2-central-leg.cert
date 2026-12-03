@@ -1,7 +1,7 @@
-# not checkable: Example 5.10 (d = (1, 3), dbar = (3, 1), c = (6, 1), a central flight of 2, t = 3, p = 2) with the plan of
-# makespan 8 that zeno finds, whose second plane flies from city 2 to city 1 (leg `2 1 3 5 0`). The bounds are those zeno
-# computes (fastest work, a price gap). A certificate holds no central flights, so no checker can verify the duration of
-# that leg: both reject the plan. Written by `ut-run-configs FIXTURES --dump FILE` (tests/ut-run-configs.cpp).
+# Example 5.10 (d = (1, 3), dbar = (3, 1), c = (6, 1), a central flight of 2, t = 3, p = 2): zeno's certificate, whose
+# first plan flies from city 2 to city 1 (leg `2 1 3 5 0`), with the block `central` that lists that flight.
+# corrupted: the block `central` removed. Nothing says how long the flight between cities 1 and 2 lasts, so the leg
+# cannot be checked. (Before the format had the block, this was the only certificate zeno could have written.)
 zeno-certificate 2
 instance 2 3 2
 d 1 3

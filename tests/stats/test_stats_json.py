@@ -269,10 +269,10 @@ class StatsJson(unittest.TestCase):
         self.assertTrue(data["certified"])
         self.assertEqual((data["fastest"]["kind"], [g["kind"] for g in data["gaps"]]), ("work", ["price"]))
         self.assertIn("1 of the 2 achieved points is the plan of a run configuration", run.stderr.decode())
-        # No certificate can state a plan that flies between central cities.
-        _, _, refused = self.solve(args, certificate=True, code=1)
-        self.assertIn("no certificate: the plan of an achieved point flies between central cities", refused.stderr.decode())
-        self.assertFalse((self.dir / "front.cert").exists() and (self.dir / "front.cert").stat().st_size)
+        # The certificate lists the central flight that the plan flies.
+        _, cert, _ = self.solve(args, certificate=True)
+        self.assertIn("central 1\n1 2 2\n", (self.dir / "front.cert").read_text())
+        self.assertTrue(data["closed_by_bounds"])
         # Default table, or p = 1, or t != p + 1: not applied.
         for other in (["-n", "2", "-t", "4", "-p", "2", "-d", str(ALIGNED / "example-5-10.dat")],
                       ["-n", "2", "-t", "2", "-p", "1", "-d", str(ALIGNED / "example-5-10.dat")]):
@@ -294,6 +294,16 @@ class StatsJson(unittest.TestCase):
             self.assertIsNone(gap["bounds"]["balanced"])
             self.assertIsNone(gap["bounds"]["search"])
             self.assertIsNone(gap["balanced_below_front"])
+
+    # (3c) The bounds close, and no certificate can state it: not certified.
+    def test_closed_without_certificate(self):
+        args = ["-n", "3", "-t", "6", "-p", "3", "-d", str(ALIGNED / "work-no-t.dat")]
+        data, _, run = self.solve(args, certificate=False)
+        self.assertTrue(data["closed_by_bounds"])
+        self.assertFalse(data["certified"])
+        self.assertTrue(data["fastest"]["certified"])
+        self.assertIn("not reported as exact", run.stderr.decode())
+        self.assertNotIn("the front is exact", run.stderr.decode())
 
     # The counters are those --stats prints in the same run.
     def test_same_counters_as_stats(self):
