@@ -25,6 +25,7 @@
 | [Proposition 3.6 (lower bounds)](#node-proposition-3-6) | [machine-checked]{.badge .ok} | §3 | `prop-7-10` |
 | [Proposition 3.7 (work bound)](#node-proposition-3-7) | [machine-checked]{.badge .ok} | §3 | `prop-work-bound` |
 | [Proposition 3.8 (price bound)](#node-proposition-3-8) | [machine-checked]{.badge .ok} | §3 | `prop-price-bound` |
+| [Proposition 3.9 (the work bound rounded per plane)](#node-proposition-3-9) | [machine-checked]{.badge .ok} | §3 | `prop-work-bound-plus` |
 | [Theorem 4.1 (achievability)](#node-theorem-4-1) | [machine-checked]{.badge .ok} | §4 | `thm-4-1` |
 | [Lemma 4.2 (adding a plane)](#node-lemma-4-2) | [machine-checked]{.badge .ok} | §4 | `lem-4-6` |
 | [Lemma 4.3 (shrinking)](#node-lemma-4-3) | [machine-checked]{.badge .ok} | §4 | `lem-4-11` |
@@ -54,6 +55,8 @@
 | [Corollary 5.18 (one plane)](#node-corollary-5-18) | [machine-checked]{.badge .ok} | §5 | `cor-one-plane-front` |
 | [Corollary 5.19 (no harmful waiting with two planes)](#node-corollary-5-19) | [machine-checked]{.badge .ok} | §5 | `cor-two-planes` |
 | [Example 5.20 (harmful waiting within the triangle inequality)](#node-example-5-20) | [machine-checked]{.badge .ok} | §5 | `claim-harmful-waiting-tri` |
+| [Theorem 5.21 (as many planes as passengers)](#node-theorem-5-21) | [machine-checked]{.badge .ok} | §5 | `thm-front-t-eq-p` |
+| [Theorem 5.22 (the fastest point when $p$ divides $t$)](#node-theorem-5-22) | [machine-checked]{.badge .ok} | §5 | `thm-fastest-point-dvd` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |
@@ -78,3 +81,4 @@
 | [Theorem 8.8 (v2 checker, aligned certificates, H3)](#node-theorem-8-8) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-aligned` |
 | [Theorem 8.9 (v2 checker, the work bound, H3)](#node-theorem-8-9) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-work` |
 | [Theorem 8.10 (v2 checker, the price bound, H3)](#node-theorem-8-10) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-price` |
+| [Theorem 8.11 (v2 checker, one-plane certificates, H3)](#node-theorem-8-11) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-one-plane` |
