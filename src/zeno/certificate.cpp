@@ -2,6 +2,7 @@
 
 #include <zeno/flights.hpp>
 #include <zeno/forest.hpp>
+#include <zeno/no_handover.hpp>
 #include <zeno/ns.hpp>
 #include <zeno/ns_search.hpp>
 #include <zeno/roles.hpp>
@@ -11,6 +12,7 @@
 
 #include <algorithm>
 #include <istream>
+#include <numeric>
 #include <optional>
 #include <ostream>
 #include <sstream>
@@ -108,6 +110,7 @@ const char* kindName(GapBound kind)
         case GapBound::Closed: return "closed";
         case GapBound::Work: return "work";
         case GapBound::Price: return "price";
+        case GapBound::Odd: return "odd";
     }
     return "?";
 }
@@ -115,7 +118,7 @@ const char* kindName(GapBound kind)
 std::optional<GapBound> kindFromName(const std::string& name)
 {
     for(GapBound k : {GapBound::Relaxed, GapBound::Forest, GapBound::Roles, GapBound::Lagrangian, GapBound::Balanced, GapBound::Search, GapBound::Closed,
-                      GapBound::Work, GapBound::Price})
+                      GapBound::Work, GapBound::Price, GapBound::Odd})
         if(name == kindName(k))
             return k;
     return std::nullopt;
@@ -297,6 +300,20 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
     cert.instance = instance;
     cert.front = result.upper;
     cert.plans = result.plans;
+    if(result.onePlane())
+    {
+        // Corollary 5.18: one plane, under (H). The front is solveOnePlane's.
+        if(!onePlaneRoute(instance))
+            throw std::logic_error("makeBracketCertificate: a one-plane result for an instance off the one-plane route");
+        cert.fastest = GapBound::Odd;
+        cert.gaps.assign(result.gapProof.size(), GapBound::Odd);
+        cert.multipliers.assign(result.gapProof.size(), {});
+        cert.gapPrices.assign(result.gapProof.size(), {});
+        if(instance.symmetric())
+            cert.assumptions.push_back("S");
+        cert.assumptions.push_back(kHubTrianglesCI);
+        return cert;
+    }
     const ReducedInstance r = reduce(instance);
     bool needsA1 = false;
     // The price bound (gaps certified by prices, or the fastest point) needs (T).
@@ -309,6 +326,7 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
             case GapProof::Lagrangian: needsA1 = true; return GapBound::Lagrangian;
             case GapProof::Balanced: needsA1 = true; return GapBound::Balanced;
             case GapProof::Search: needsA1 = true; return GapBound::Search;
+            case GapProof::Odd: throw std::logic_error("makeBracketCertificate: an odd bound outside a one-plane result");
             case GapProof::Open: break;
         }
         throw std::logic_error("makeBracketCertificate: open gap in an exact bracket");
@@ -597,7 +615,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
         return report;
     }
     for(const auto& a : cert.assumptions)
-        if(a != "S" && a != "A1" && a != kA1OrTriangle && a != "A1-NS" && a != kAlignedRoute && a != kHubTriangles)
+        if(a != "S" && a != "A1" && a != kA1OrTriangle && a != "A1-NS" && a != kAlignedRoute && a != kHubTriangles && a != kHubTrianglesCI)
         {
             fail("unknown assumption '" + a + "'");
             return report;
@@ -661,7 +679,44 @@ CertificateCheck checkCertificate(const Certificate& cert)
         fail("the cheapest point's cost is not s * c_min = " + std::to_string(s * cmin));
 
     const LevelBounds bounds(in, f.back().makespan);
-    bool usedA1 = false, usedSched = false, usedTriangles = false, usedPrice = false;
+    bool usedA1 = false, usedSched = false, usedTriangles = false, usedPrice = false, usedOdd = false;
+    // The odd bound (Corollary 5.18): with one plane, under the hub triangles
+    // through C_I, which "H" states, a plan of makespan below M costs at least
+    // the cheapest multiset of s = 2t - 1 landings of crossing weight d + dbar
+    // at most M - 1. One plane is a property of the certificate: it is tested.
+    // The table is in units of the gcd of the weights, built on first use.
+    std::optional<OnePlaneTable> oddTable;
+    Time oddScale = 1;
+    const auto oddBelow = [&](Time makespan, std::string& why) -> std::optional<Cost> {
+        if(in.p != 1)
+        {
+            why = "the odd bound needs one plane, and the certificate has " + std::to_string(in.p);
+            return std::nullopt;
+        }
+        if(!assumed(kHubTrianglesCI))
+        {
+            why = std::string("the odd bound needs assumption ") + kHubTrianglesCI;
+            return std::nullopt;
+        }
+        usedOdd = true;
+        if(makespan <= 0)
+            return kInfCost;
+        if(!oddTable)
+        {
+            std::vector<Time> w(in.d.size());
+            Time g = 0;
+            for(std::size_t i = 0; i < w.size(); ++i)
+            {
+                w[i] = in.d[i] + in.dbar[i];
+                g = std::gcd(g, w[i]);
+            }
+            oddScale = std::max<Time>(g, 1);
+            for(Time& x : w)
+                x /= oddScale;
+            oddTable.emplace(w, in.c, static_cast<int>(s), std::max<Time>((f.back().makespan - 1) / oddScale, 0));
+        }
+        return oddPartitionCost(*oddTable, 1, static_cast<int>(s), (makespan - 1) / oddScale);
+    };
     // The price bound (Proposition 3.8): verified on the least central table that
     // (T) allows, so it holds for every table under (T), which "T" and "T+AL" state.
     const bool triangles = assumed(kHubTriangles) || assumed(kAlignedRoute);
@@ -718,6 +773,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
             case GapBound::Closed: break;
             case GapBound::Work: break;  // fastest point only, handled below
             case GapBound::Price: break; // handled by the callers
+            case GapBound::Odd: break;   // handled by the callers
         }
         why = "this bound does not apply here";
         return std::nullopt;
@@ -768,6 +824,15 @@ CertificateCheck checkCertificate(const Certificate& cert)
             fail("fastest point: the price bound does not rule out faster plans (p V + t rho = " + std::to_string(e.value) + " is not positive)");
         else
             usedPrice = true;
+    }
+    else if(cert.fastest == GapBound::Odd)
+    {
+        std::string why;
+        const auto bound = oddBelow(f.front().makespan, why);
+        if(!bound)
+            fail("fastest point: " + why);
+        else if(!isInf(*bound))
+            fail("fastest point: the odd bound does not rule out faster plans");
     }
     else if(cert.fastest == GapBound::Search)
     {
@@ -822,6 +887,16 @@ CertificateCheck checkCertificate(const Certificate& cert)
                 usedPrice = true;
             continue;
         }
+        if(cert.gaps[i] == GapBound::Odd)
+        {
+            const auto bound = oddBelow(f[i + 1].makespan, why);
+            if(!bound)
+                fail("gap " + std::to_string(i + 1) + ": " + why);
+            else if(*bound < f[i].cost)
+                fail("gap " + std::to_string(i + 1) + ": the odd bound " + (isInf(*bound) ? std::string("infinity") : std::to_string(*bound)) +
+                     " is below the cost " + std::to_string(f[i].cost));
+            continue;
+        }
         if(cert.gaps[i] == GapBound::Search)
         {
             if(!searchAllowed(why))
@@ -850,6 +925,9 @@ CertificateCheck checkCertificate(const Certificate& cert)
     if((usedTriangles || usedPrice) &&
        (assumed(kHubTriangles) || std::ranges::find(report.relied, std::string(kAlignedRoute)) == report.relied.end()))
         report.relied.push_back(assumed(kHubTriangles) ? kHubTriangles : kAlignedRoute);
+    if(usedOdd)
+        report.relied.push_back(kHubTrianglesCI);
+    report.reliedOdd = usedOdd;
     report.reliedWork = usedTriangles;
     report.reliedPrice = usedPrice;
     report.ok = report.errors.empty();

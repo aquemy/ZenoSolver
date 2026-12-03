@@ -33,6 +33,11 @@ enum class GapProof : std::uint8_t
                ///< plan, also with cities where d = dbar = 0)
     Balanced,  ///< the cheapest balanced role configuration (BalancedRoles): needs
                ///< Corollary 5.4 (assumption A1-NS)
+    Odd,       ///< one plane only: the cheapest odd multiset of 2t - 1 landings of crossing
+               ///< weight d + dbar within the level (E_odd, zeno/no_handover.hpp). Needs
+               ///< the hub triangles through C_I, (H): Corollary 5.18. It needs neither
+               ///< (A1-NS) nor aligned durations, and it is exact: the bracket of
+               ///< solveOnePlane has no other kind
 };
 
 /// Every lower bound the bracket computed at a gap's level T = (upper[i +
@@ -143,7 +148,11 @@ struct BracketResult
     } price;
     std::vector<GapBounds> gapBounds; ///< per gap: every bound computed
     [[nodiscard]] bool exact() const;
-    /// Assumptions the closed gaps rely on: "A1-NS" for every bound but lemma R.
+    /// The result is the exact front of one plane (solveOnePlane): the fastest
+    /// point and every gap are certified by GapProof::Odd, under (H).
+    [[nodiscard]] bool onePlane() const;
+    /// Assumptions the closed gaps rely on: "H" for a one-plane result;
+    /// otherwise "A1-NS" for every bound but lemma R.
     /// The bounds of the bracket other than the work bound do not read the
     /// central flights, so this names their assumption by its first route; when
     /// the flights violate (A1-NS) and only Theorem 5.12 applies, the
@@ -153,7 +162,30 @@ struct BracketResult
     SolveStats stats;
 };
 
+/// What GapProof::Odd relies on: the hub triangles through C_I, (H):
+/// d_c(i, j) >= |d_i - d_j| for every central flight (hubTrianglesCI,
+/// zeno/no_handover.hpp). The token of the certificate kind `odd`
+/// (doc/certificate-format.md); the Lean checker reads the same token
+/// (Cert2.checkOdd_sound, Theorem 8.11).
+inline constexpr const char* kHubTrianglesCI = "H";
+
+/// Whether solveBracket takes the one-plane route for this instance: one
+/// plane, and central flights that satisfy (H), as the default table does.
+[[nodiscard]] bool onePlaneRoute(const Instance& instance);
+
+/// The exact front of an instance with one plane whose central flights
+/// satisfy (H), whatever dbar (aligned or crossed, with or without (A1-NS)):
+/// by Corollary 5.18 it is the front of the odd multisets of 2t - 1 landings,
+/// a landing at x weighing d_x + dbar_x, which solveNoHandover computes. The
+/// result has the shape of a bracket whose fastest point and gaps are all
+/// closed by GapProof::Odd; `gapBounds` holds lemma R and the role relaxation,
+/// for the statistics. Throws
+/// std::invalid_argument unless onePlaneRoute(instance).
+[[nodiscard]] BracketResult solveOnePlane(const Instance& instance, const SolveOptions& options = {});
+
 /// Certified bracket of the front of any valid instance, symmetric or not.
-/// For symmetric instances prefer solveFront, which is exact.
+/// For symmetric instances prefer solveFront, which is exact. With one plane
+/// and central flights that satisfy (H) it is solveOnePlane's exact front
+/// (switch one-plane).
 [[nodiscard]] BracketResult solveBracket(const Instance& instance, const SolveOptions& options = {});
 } // namespace zeno

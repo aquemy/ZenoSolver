@@ -45,7 +45,12 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           (Example 4.7). For non-symmetric instances: achieved points
           (simulated plans) and, on stderr, which gaps a lower bound
           certifies, and the work bound on the fastest makespan
-          (Proposition 3.7), which holds whatever the central flights
+          (Proposition 3.7), which holds whatever the central flights.
+          Exact for a non-symmetric instance with one plane whose central
+          flights satisfy the hub triangles through C_I (H), crossed
+          durations included (Corollary 5.18; in Lean,
+          solveFrontNH_isParetoFront_one_hub): the front of the odd
+          multisets of 2t - 1 landings
 check     verify a front certificate (doc/certificate-format.md) and print
           the assumptions it relied on (S; A1|AD: central flights satisfy
           (A1) or (AΔ), as for the Lean checker, Cert.check_sound_A1 and
@@ -53,7 +58,9 @@ check     verify a front certificate (doc/certificate-format.md) and print
           hub triangles (T), for aligned durations, which the checker tests,
           Cert2.check_sound_aligned; T: central flights satisfy the hub
           triangles (T), for the work bound on the fastest point,
-          Cert2.check_sound_work)
+          Cert2.check_sound_work; H: central flights satisfy the hub
+          triangles through C_I, for one plane, which the checker tests,
+          Cert2.checkOdd_sound)
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -232,6 +239,7 @@ const char* proofName(zeno::GapProof proof)
         case zeno::GapProof::Lagrangian: return "lagrangian";
         case zeno::GapProof::Search: return "search";
         case zeno::GapProof::Balanced: return "balanced";
+        case zeno::GapProof::Odd: return "odd";
     }
     return "?";
 }
@@ -287,7 +295,13 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     const bool dominated = flights.schedDominated();
     const char* const route = flights.a1ns ? "A1-NS" : zeno::kAlignedRoute; // read when `dominated`
     const char* const needs = "(A1-NS), or (T) and aligned durations";
-    const auto proved = [&](zeno::GapProof proof) { return proof == zeno::GapProof::Relaxed || (dominated && proof != zeno::GapProof::Open); };
+    // With one plane and central flights that satisfy the hub triangles
+    // through C_I (H), the result is the exact front of Corollary 5.18
+    // (zeno::solveOnePlane): every bound is GapProof::Odd, which needs (H) alone.
+    const bool onePlane = result.onePlane();
+    const auto proved = [&](zeno::GapProof proof) {
+        return proof == zeno::GapProof::Relaxed || proof == zeno::GapProof::Odd || (dominated && proof != zeno::GapProof::Open);
+    };
     const auto city = [](int i) { return "c" + std::to_string(i + 1); };
     if(alignment.aligned)
         std::cerr << "hub durations are aligned: C_I and C_G rank no two cities in opposite orders\n";
@@ -298,7 +312,10 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                   << " of cities, for example " << city(alignment.x) << " and " << city(alignment.y) << " (d " << instance.d[x] << " < "
                   << instance.d[y] << ", dbar " << instance.dbar[x] << " > " << instance.dbar[y] << ")\n";
     }
-    if(instance.central)
+    if(onePlane)
+        std::cerr << "one plane, and the central flights satisfy the hub triangles through C_I (H): the front of all plans is the front of the "
+                     "odd multisets of 2t - 1 landings, a landing at x weighing d_x + dbar_x, whatever the durations to C_G (Corollary 5.18)\n";
+    else if(instance.central)
     {
         if(flights.a1ns)
             std::cerr << "central flights satisfy (A1-NS)\n";
@@ -357,7 +374,9 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     // lemma R's, and the fastest point's bound unless W certifies it, which
     // needs none. BracketResult names it after its first route. The price
     // bound needs (T), "T" unless the route is "T+AL", which states it.
-    const auto needsRoute = [](zeno::GapProof proof) { return proof != zeno::GapProof::Open && proof != zeno::GapProof::Relaxed; };
+    const auto needsRoute = [](zeno::GapProof proof) {
+        return proof != zeno::GapProof::Open && proof != zeno::GapProof::Relaxed && proof != zeno::GapProof::Odd;
+    };
     bool usesRoute = !fastestByWork && !fastestByPrice && needsRoute(result.fastestProof);
     bool usesPrice = fastestByPrice;
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
@@ -366,7 +385,9 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         usesPrice = usesPrice || byPrice(i);
     }
     const bool routeStatesT = usesRoute && std::string_view(route) == zeno::kAlignedRoute;
-    if(exact && (usesRoute || usesPrice))
+    if(exact && onePlane)
+        std::cerr << ", assuming " << zeno::kHubTrianglesCI;
+    else if(exact && (usesRoute || usesPrice))
     {
         std::cerr << ", assuming " << (usesRoute ? route : "");
         if(usesPrice && !routeStatesT)
@@ -549,6 +570,10 @@ int runCheck(const std::vector<std::string>& args)
         std::cout << zeno::kHubTriangles << ": the fastest makespan is the work bound ceil((2t - p) min(d + dbar) / p) (checked), which no plan beats "
                   << "when the central flights satisfy the hub triangles (T) (Proposition 3.7); the Lean checker is proved sound for such tables "
                   << "(Cert2.check_sound_work)\n";
+    if(report.reliedOdd)
+        std::cout << zeno::kHubTrianglesCI << ": one plane (checked); the bounds on the odd multisets of 2t - 1 landings hold when the central flights "
+                  << "satisfy the hub triangles through C_I (H), whatever the durations to C_G (Corollary 5.18); the Lean checker is proved sound for "
+                  << "such tables (Cert2.checkOdd_sound)\n";
     if(report.reliedPrice)
         std::cout << (reliedT ? zeno::kHubTriangles : zeno::kAlignedRoute)
                   << ": the price bounds (Proposition 3.8) are verified on the least central table that the hub triangles (T) allow (checked), "

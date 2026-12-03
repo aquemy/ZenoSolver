@@ -153,6 +153,7 @@ void checkGapBounds(const zeno::Instance& in, const zeno::BracketResult& b, cons
             case zeno::GapProof::Search:
                 check(g.relaxed < cost && g.roles < cost && !byLagrange && !byBalanced && bySearch, "search gap: " + gap);
                 break;
+            case zeno::GapProof::Odd: check(b.onePlane() && b.gapLower[i] == cost, "odd gap: the one-plane front: " + gap); break;
             case zeno::GapProof::Open:
             {
                 check(g.relaxed < cost && g.roles < cost && !byLagrange && !byBalanced && !bySearch, "open gap: no bound reaches the cost: " + gap);
@@ -194,7 +195,8 @@ void checkGapBounds(const zeno::Instance& in, const zeno::BracketResult& b, cons
             const auto proof = b.gapProof[i];
             check((kind == zeno::GapBound::Relaxed && proof == zeno::GapProof::Relaxed) || (kind == zeno::GapBound::Roles && proof == zeno::GapProof::Roles) ||
                       (kind == zeno::GapBound::Lagrangian && proof == zeno::GapProof::Lagrangian) ||
-                      (kind == zeno::GapBound::Balanced && proof == zeno::GapProof::Balanced) || (kind == zeno::GapBound::Search && proof == zeno::GapProof::Search),
+                      (kind == zeno::GapBound::Balanced && proof == zeno::GapProof::Balanced) || (kind == zeno::GapBound::Search && proof == zeno::GapProof::Search) ||
+                      (kind == zeno::GapBound::Odd && proof == zeno::GapProof::Odd),
                   "certificate kind = gap proof: " + where + " gap " + std::to_string(i + 1));
         }
     }
