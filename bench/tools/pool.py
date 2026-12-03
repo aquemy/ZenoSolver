@@ -186,7 +186,8 @@ which describe/ID.json then carries as `coordinates`: path, sha256, scale, C_I, 
      front with gaps not all certified; unproved), its assumptions, its statistics, and whether its
      report confirms the regime;
   2. when the front is exact, the same with --certificate DIR/certificates/ID.cert (timed apart),
-     then `zeno check` on the certificate and, with --check, the Lean zeno-check: their verdicts;
+     then `zeno check` on the certificate and, with --check, the Lean zeno-check: their verdicts
+     (accepted, rejected, killed by a signal such as a memory ceiling's, or timeout);
   3. describe_front.py on the instance and the front (achieved points for a bracket).
   Writes DIR/describe/ID.json (everything) and DIR/descriptors.tsv (one row per instance). Instances
   that time out or fail keep a row with their status. With --workers above 1 the timings are
@@ -1221,13 +1222,18 @@ class Options:
 
 
 def verdict_of(cmd: list[str], timeout: float | None) -> Json:
-    """The verdict of a certificate checker: accepted (exit 0) or rejected, and its first line."""
+    """The verdict of a certificate checker and its first line of output: accepted (exit 0), rejected
+    (the checker exited with a non-zero status), killed (a signal ended it: a memory ceiling or an
+    out-of-memory killer, not a judgement of the certificate) or timeout."""
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return {"verdict": "timeout", "output": ""}
     first = (out.stdout.strip() or out.stderr.strip()).splitlines()
-    return {"verdict": "accepted" if out.returncode == 0 else "rejected", "output": first[0] if first else ""}
+    line = first[0] if first else ""
+    if out.returncode < 0:
+        return {"verdict": "killed", "output": line or f"killed by signal {-out.returncode}"}
+    return {"verdict": "accepted" if out.returncode == 0 else "rejected", "output": line}
 
 
 def describe_one(directory: Path, row: dict[str, str], opts: Options) -> Json:
