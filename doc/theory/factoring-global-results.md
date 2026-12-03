@@ -186,3 +186,8 @@ with a complete count of groups and independently checked exclusions. That
 question is open here. The present positive result is a strict certificate
 separation and an internal batching improvement, with a measured explanation
 of why their naive combination does not yet yield a useful new factorer.
+
+A subsequent [fixed-degree calculation](factoring-degree-model.md) shows that
+merely increasing degree does not improve the exponent certified by this same
+uniform Taylor/determinant batching estimate. It changes no timed method and
+is not a lower bound on factoring or actual curve-certificate sizes.

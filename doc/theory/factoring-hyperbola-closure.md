@@ -166,7 +166,7 @@ The implemented exact delta=3/4 LLL reduction retains integral coefficient
 preimages. It tries every nonzero combination of the three reduced vectors
 with coefficients in {-1,0,1}, identifying opposite signs. This gives exactly
 13 candidates. It chooses a modulo M using (1), shifts a by a multiple of M
-to center the range, evaluates each candidate's exact integer-curve range, and
+to put its value at the expansion point near zero, evaluates each candidate's exact integer-curve range, and
 selects the smallest level count. Range width, coefficient bit length, and
 lexicographic coefficient order break ties deterministically.
 
@@ -324,3 +324,7 @@ class. The matched M=4 old generator exceeds its budget on these cases.
 The raw controls record exact fractions, coefficients, and recovered divisors,
 including the explicit cube-root baseline. Global search and timing records
 are separate and must include the work of constructing every visited panel.
+
+The [fixed-degree model analysis](factoring-degree-model.md) extends the uniform
+Taylor/determinant calculation: degree one minimizes the resulting exponent.
+It places no lower bound on actual certificate ranges or other factoring methods.
