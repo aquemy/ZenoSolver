@@ -1,0 +1,728 @@
+{
+  "physical_controls": {
+    "closed": 258,
+    "independently_enumerated_supported_points": 367,
+    "nonlinear_certificates": 239,
+    "outcomes_sha256": "a89b78c8ade214e77fdbac64a66cd972547b1fc5637a6a7321fccc3a22658633",
+    "panels": 258,
+    "recovered_factors": 60,
+    "rejected_corruptions": 1369
+  },
+  "positive_separation_family": [
+    {
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            1102733901824,
+            -2097153,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            3895490293295966058968396616171521,
+            1099377410048,
+            1099645845504,
+            1048576,
+            1,
+            1,
+            1048575,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        1099377410048,
+        1099645845504
+      ],
+      "j": 10,
+      "minimum_direction": [
+        3074,
+        1
+      ],
+      "minimum_width": [
+        950986973838604407691620122625,
+        9902311388463427570018287616
+      ],
+      "modulus": 1048576,
+      "n": 3895490293295966058968396616171521,
+      "planted_factor": 1099511627777,
+      "recovered": [
+        1099511627777
+      ],
+      "residue": 1
+    },
+    {
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            281681151918080,
+            -33554433,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            16334882840121661032762328611261641654273,
+            281466386776064,
+            281483566645248,
+            16777216,
+            1,
+            1,
+            16777215,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        281466386776064,
+        281483566645248
+      ],
+      "j": 12,
+      "minimum_direction": [
+        12290,
+        1
+      ],
+      "minimum_width": [
+        996986755038502495992144953681641473,
+        2596069201104899549927654620659712
+      ],
+      "modulus": 16777216,
+      "n": 16334882840121661032762328611261641654273,
+      "planted_factor": 281474976710657,
+      "recovered": [
+        281474976710657
+      ],
+      "residue": 1
+    },
+    {
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            18447588502934650880,
+            -8589934593,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            287344375413991151578318320140819221986854892105367553,
+            18446708889337462784,
+            18446779258081640448,
+            4294967296,
+            1,
+            1,
+            4294967295,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        18446708889337462784,
+        18446779258081640448
+      ],
+      "j": 16,
+      "minimum_direction": [
+        196610,
+        1
+      ],
+      "minimum_width": [
+        1096130757151180869403353119226393634767437299713,
+        178405621305878064193822282806579460279631872
+      ],
+      "modulus": 4294967296,
+      "n": 287344375413991151578318320140819221986854892105367553,
+      "planted_factor": 18446744073709551617,
+      "recovered": [
+        18446744073709551617
+      ],
+      "residue": 1
+    }
+  ],
+  "rejection_controls": {
+    "broad_unresolved_panels": 1,
+    "rejected_invalid_arguments": 8
+  },
+  "root_controls": {
+    "exhaustive_and_random_polynomials": 3400,
+    "large_translated_and_repeated_polynomials": 10,
+    "maximum_root_coordinate_bits": 514,
+    "signed_sign_partitions": 1000
+  },
+  "schema_version": 1,
+  "scope": "exactness and constructed-family separation; no performance or priority claim",
+  "separation_family": [
+    {
+      "direct_stronger_count": 0,
+      "explicit_range_over_modulus": [
+        [
+          25770590017,
+          1090519040
+        ],
+        [
+          25769017537,
+          1056964608
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            57344,
+            -1224,
+            8,
+            -8
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            25769803777,
+            4032,
+            4160,
+            64,
+            1,
+            1,
+            63,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 3,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        4032,
+        4160
+      ],
+      "j": 3,
+      "minimum_direction": [
+        25,
+        1
+      ],
+      "minimum_width": [
+        828903423,
+        1090519040
+      ],
+      "modulus": 64,
+      "n": 25769803777,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        828903423,
+        8724152320
+      ]
+    },
+    {
+      "direct_stronger_count": 0,
+      "explicit_range_over_modulus": [
+        [
+          52763673819649,
+          1108101562368
+        ],
+        [
+          52763673822721,
+          1090921693184
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            1441792,
+            -8976,
+            16,
+            -16
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            52776558133249,
+            65024,
+            66048,
+            256,
+            1,
+            1,
+            255,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 6,
+          "lll_swaps": 3,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        65024,
+        66048
+      ],
+      "j": 4,
+      "minimum_direction": [
+        49,
+        1
+      ],
+      "minimum_width": [
+        832217284607,
+        554050781184
+      ],
+      "modulus": 256,
+      "n": 52776558133249,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        832217284607,
+        8864812498944
+      ]
+    },
+    {
+      "direct_stronger_count": 1,
+      "explicit_range_over_modulus": [
+        [
+          221343162978803810305,
+          1155173304420532224
+        ],
+        [
+          221343228949501673473,
+          1150669704793161728
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            385613824,
+            -176149,
+            21,
+            -21
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            221360928884514619393,
+            16744448,
+            16809984,
+            4096,
+            1,
+            1,
+            4095,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        16744448,
+        16809984
+      ],
+      "j": 6,
+      "minimum_direction": [
+        193,
+        1
+      ],
+      "minimum_width": [
+        863566326986178561,
+        143833713099145216
+      ],
+      "modulus": 4096,
+      "n": 221360928884514619393,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        863566326986178561,
+        9205357638345293824
+      ]
+    },
+    {
+      "direct_stronger_count": 1,
+      "explicit_range_over_modulus": [
+        [
+          928436149257517742715568129,
+          1209516115424987880357888
+        ],
+        [
+          928436167632204222399774721,
+          1208335523804270469054464
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            4345298944,
+            -131073,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            928455029464035206174343169,
+            4292870144,
+            4297064448,
+            65536,
+            1,
+            1,
+            65535,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        4292870144,
+        4297064448
+      ],
+      "j": 8,
+      "minimum_direction": [
+        769,
+        1
+      ],
+      "minimum_width": [
+        906454575048014119829505,
+        37760485118883452157952
+      ],
+      "modulus": 65536,
+      "n": 928455029464035206174343169,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        906454575048014119829505,
+        9666684190434163752435712
+      ]
+    },
+    {
+      "direct_stronger_count": 1,
+      "explicit_range_over_modulus": [
+        [
+          3894202835652156685549099982782465,
+          1267805342733140074031065595904
+        ],
+        [
+          3894202840486679372386900075610113,
+          1267495857723318728962340814848
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            1102732853248,
+            -2097153,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            3894222643901120721397872246915073,
+            1099377410048,
+            1099645845504,
+            1048576,
+            1,
+            1,
+            1048575,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        1099377410048,
+        1099645845504
+      ],
+      "j": 10,
+      "minimum_direction": [
+        3073,
+        1
+      ],
+      "minimum_width": [
+        950678713101140825073810145281,
+        9902311388463427570018287616
+      ],
+      "modulus": 1048576,
+      "n": 3894222643901120721397872246915073,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        950678713101140825073810145281,
+        10139966861786549831698726518784
+      ]
+    },
+    {
+      "direct_stronger_count": null,
+      "explicit_range_over_modulus": [
+        [
+          16333532842463024640959533673051961950209,
+          1329268560604123176244654954782916608
+        ],
+        [
+          16333532843730655898374649240533409464321,
+          1329187430965708569562959165777772544
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            281681135140864,
+            -33554433,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            16333553612205046246241981156724874149889,
+            281466386776064,
+            281483566645248,
+            16777216,
+            1,
+            1,
+            16777215,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        281466386776064,
+        281483566645248
+      ],
+      "j": 12,
+      "minimum_direction": [
+        12289,
+        1
+      ],
+      "minimum_width": [
+        996905705808157281152181963088461825,
+        2596069201104899549927654620659712
+      ],
+      "modulus": 16777216,
+      "n": 16333553612205046246241981156724874149889,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        996905705808157281152181963088461825,
+        10633499447725668556503673326222180352
+      ]
+    },
+    {
+      "direct_stronger_count": null,
+      "explicit_range_over_modulus": [
+        [
+          68507867471653630306578716943793657254588186625,
+          1393807208732130225672965622497004836880384
+        ],
+        [
+          68507867471985936988612295854962261944017354753,
+          1393785941084197667018999161584040351367168
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            72070788177461248,
+            -536870913,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            68507889249886074290797726533575766546371837953,
+            72057044282114048,
+            72058143793741824,
+            268435456,
+            1,
+            1,
+            268435455,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        72057044282114048,
+        72058143793741824
+      ],
+      "j": 14,
+      "minimum_direction": [
+        49153,
+        1
+      ],
+      "minimum_width": [
+        1045343438304917974337323263512651025612801,
+        680559541545018392099120684367207202816
+      ],
+      "modulus": 268435456,
+      "n": 68507889249886074290797726533575766546371837953,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        1045343438304917974337323263512651025612801,
+        11150287528673581336151993292672322810937344
+      ]
+    },
+    {
+      "direct_stronger_count": null,
+      "explicit_range_over_modulus": [
+        [
+          287342891076347861788829163616335088491515867339685889,
+          1461504424924052734531577524681067100701120790528
+        ],
+        [
+          287342891076434974069568627004446884762699009905131521,
+          1461498849737753101875792140751498938610744295424
+        ]
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            18447588498639683584,
+            -8589934593,
+            1,
+            -1
+          ],
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            287342913912354160942190067590682971928513585409425409,
+            18446708889337462784,
+            18446779258081640448,
+            4294967296,
+            1,
+            1,
+            4294967295,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "lll_size_reductions": 5,
+          "lll_swaps": 2,
+          "panel_count_queries": 0,
+          "quadratic_levels": 1
+        }
+      },
+      "interval": [
+        18446708889337462784,
+        18446779258081640448
+      ],
+      "j": 16,
+      "minimum_direction": [
+        196609,
+        1
+      ],
+      "minimum_width": [
+        1096125182310464938681842095254665379267418783745,
+        178405621305878064193822282806579460279631872
+      ],
+      "modulus": 4294967296,
+      "n": 287342913912354160942190067590682971928513585409425409,
+      "recovered": [],
+      "residue": 1,
+      "width_over_sqrt_modulus": [
+        1096125182310464938681842095254665379267418783745,
+        11691990797902024815006337126011991508885954363392
+      ]
+    }
+  ]
+}
