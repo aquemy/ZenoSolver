@@ -391,3 +391,66 @@ rounding. The exact-hyperbola replay selects nested sparse layouts for all16
 inputs, with 2408 babies and2581 giants,4989 entries in total. Both charge
 mask construction and every candidate-layout row visit. Neither contains
 wall-clock measurements or establishes a runtime benefit.
+
+## The surviving geometric split and its finite size guarantee
+
+The exact unit mask also strengthens the earlier residue-splitting method,
+which retains the existing geometric evaluator. This uses the known
+modular-hyperbola sieve, not a new arithmetic restriction. Suppose N is
+coprime to 3, and discard empty original groups. Let P be the number of
+remaining groups and S the sum of their unfiltered lengths K_i. Every exact
+unit mask has at most two residues modulo 3. Split those residues into
+progressions of step12 as in the fixed-modulus construction. Write P' for
+the number of nonempty subgroups and S' for the sum of their lengths.
+
+For one group write K=3a+b, with b in {0,1,2}. Complete blocks retain at most
+2a indices, and the last block retains at most b. Therefore
+
+    retained(K) <= 2a+b = 2K/3+b/3 <= 2(K+1)/3.
+
+Summing and counting the possible residue subgroups gives
+
+    S' <= 2(S+P)/3,       P' <= 2P.                         (16)
+
+For S'>0 choose s'=ceil(sqrt(S')). The existing geometric kernel has at most
+G'=sum ceil(K'_i/s') giant positions before early exits and exact-match
+removal. Hence
+
+    s'+G' <= 2sqrt(S')+P'+1
+           <= 2sqrt(2(S+P)/3)+2P+1.                        (17)
+
+If S'=0, there is no collision list. For comparison, every positive dense
+baby length s has
+
+    s+sum_i ceil(K_i/s) >= 2sqrt(S).                        (18)
+
+Thus (17)<2sqrt(S) is a sufficient finite list-size crossover. In a declared
+proxy charging additional acquisition by A units, the stronger sufficient
+condition is
+
+    A+2sqrt(2(S+P)/3)+2P+1 < 2sqrt(S).                      (19)
+
+The units and weights of A must be specified. Equation (19) is not a
+wall-clock inequality and does not make upper-bound constants for different
+operations interchangeable.
+
+If S tends to infinity, P=o(sqrt(S)), and acquisition is also o(sqrt(S)) in
+the declared proxy, (16)-(18) give leading ratio at most sqrt(2/3). This
+long-row condition is directly checkable from the generated certificates.
+The original dyadic partition has O(log N) groups, so it can satisfy the
+condition when its layer total grows sufficiently faster than log^2 N.
+It is not automatic merely from the dyadic partition definition. Nor may
+one assume it for the fifth-root partition, whose number of panels is of
+the same exponent scale as the arithmetic lists.
+
+This construction still changes the common base to alpha^12. A fixed-base
+order failure, all subgroup preparation, modular powers, geometric polynomial
+work, independent checking, and complete fallback remain charged. The
+conditional dyadic quarter-exponent and the separate known fifth-exponent
+construction are unchanged. This is not a new factoring complexity bound.
+
+The narrow next target, if pursued, is to test whether the long-row crossover
+predicts a reproducible total-cost advantage on a predeclared class after
+these obligations are paid. A gain in complete negative checks must be
+reported separately from a gain in finding factors of composites. The
+current list theorem alone does not establish either practical claim.
