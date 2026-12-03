@@ -1,0 +1,415 @@
+{
+  "cohort_source_sha256": "7d3979693ab02062152ac64043ad5fa2d06cfa453d4ba28939baadf0c4c1ea6b",
+  "mask": "discriminant",
+  "nested_sparse_queries": 0,
+  "records": [
+    {
+      "babies": 39,
+      "class_levels": [
+        1569,
+        61,
+        0
+      ],
+      "dense_list_size": 89,
+      "effective_shape": "dense",
+      "exponent": 10,
+      "family": "close_balanced",
+      "giants": 49,
+      "kind": "dense",
+      "list_size": 88,
+      "n": 25992559,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 48,
+        "exponent_scan_steps": 39,
+        "mask_trials": 36,
+        "materialized_babies": 39,
+        "materialized_rows": 12
+      }
+    },
+    {
+      "babies": 40,
+      "class_levels": [
+        1542,
+        0,
+        53
+      ],
+      "dense_list_size": 87,
+      "effective_shape": "dense",
+      "exponent": 10,
+      "family": "separated_balanced",
+      "giants": 47,
+      "kind": "dense",
+      "list_size": 87,
+      "n": 25332401,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 48,
+        "exponent_scan_steps": 40,
+        "mask_trials": 36,
+        "materialized_babies": 40,
+        "materialized_rows": 12
+      }
+    },
+    {
+      "babies": 39,
+      "class_levels": [
+        1569,
+        62,
+        0
+      ],
+      "dense_list_size": 89,
+      "effective_shape": "dense",
+      "exponent": 10,
+      "family": "prime",
+      "giants": 49,
+      "kind": "dense",
+      "list_size": 88,
+      "n": 25997941,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 48,
+        "exponent_scan_steps": 39,
+        "mask_trials": 36,
+        "materialized_babies": 39,
+        "materialized_rows": 12
+      }
+    },
+    {
+      "babies": 41,
+      "class_levels": [
+        1613,
+        0,
+        17
+      ],
+      "dense_list_size": 89,
+      "effective_shape": "dense",
+      "exponent": 10,
+      "family": "unbalanced",
+      "giants": 48,
+      "kind": "dense",
+      "list_size": 89,
+      "n": 21336311,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 48,
+        "exponent_scan_steps": 41,
+        "mask_trials": 36,
+        "materialized_babies": 41,
+        "materialized_rows": 12
+      }
+    },
+    {
+      "babies": 66,
+      "class_levels": [
+        2047,
+        510,
+        1878
+      ],
+      "dense_list_size": 141,
+      "effective_shape": "dense",
+      "exponent": 13,
+      "family": "close_balanced",
+      "giants": 74,
+      "kind": "dense",
+      "list_size": 140,
+      "n": 150800497,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 6,
+        "candidate_row_visits": 104,
+        "exponent_scan_steps": 66,
+        "mask_trials": 39,
+        "materialized_babies": 66,
+        "materialized_rows": 13
+      }
+    },
+    {
+      "babies": 69,
+      "class_levels": [
+        4095,
+        0,
+        975
+      ],
+      "dense_list_size": 151,
+      "effective_shape": "dense",
+      "exponent": 13,
+      "family": "separated_balanced",
+      "giants": 81,
+      "kind": "dense",
+      "list_size": 150,
+      "n": 191701157,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 52,
+        "exponent_scan_steps": 69,
+        "mask_trials": 39,
+        "materialized_babies": 69,
+        "materialized_rows": 13
+      }
+    },
+    {
+      "babies": 66,
+      "class_levels": [
+        2047,
+        1878,
+        510
+      ],
+      "dense_list_size": 141,
+      "effective_shape": "dense",
+      "exponent": 13,
+      "family": "prime",
+      "giants": 74,
+      "kind": "dense",
+      "list_size": 140,
+      "n": 150805883,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 52,
+        "exponent_scan_steps": 66,
+        "mask_trials": 39,
+        "materialized_babies": 66,
+        "materialized_rows": 13
+      }
+    },
+    {
+      "babies": 81,
+      "class_levels": [
+        6443,
+        0,
+        71
+      ],
+      "dense_list_size": 170,
+      "effective_shape": "dense",
+      "exponent": 13,
+      "family": "unbalanced",
+      "giants": 89,
+      "kind": "dense",
+      "list_size": 170,
+      "n": 343495631,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 56,
+        "exponent_scan_steps": 81,
+        "mask_trials": 42,
+        "materialized_babies": 81,
+        "materialized_rows": 14
+      }
+    },
+    {
+      "babies": 164,
+      "class_levels": [
+        26602,
+        64,
+        0
+      ],
+      "dense_list_size": 337,
+      "effective_shape": "dense",
+      "exponent": 16,
+      "family": "close_balanced",
+      "giants": 173,
+      "kind": "dense",
+      "list_size": 337,
+      "n": 4848257137,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 64,
+        "exponent_scan_steps": 164,
+        "mask_trials": 48,
+        "materialized_babies": 164,
+        "materialized_rows": 16
+      }
+    },
+    {
+      "babies": 166,
+      "class_levels": [
+        26170,
+        1312,
+        0
+      ],
+      "dense_list_size": 342,
+      "effective_shape": "dense",
+      "exponent": 16,
+      "family": "separated_balanced",
+      "giants": 176,
+      "kind": "dense",
+      "list_size": 342,
+      "n": 7069634371,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 64,
+        "exponent_scan_steps": 166,
+        "mask_trials": 48,
+        "materialized_babies": 166,
+        "materialized_rows": 16
+      }
+    },
+    {
+      "babies": 164,
+      "class_levels": [
+        26602,
+        0,
+        64
+      ],
+      "dense_list_size": 337,
+      "effective_shape": "dense",
+      "exponent": 16,
+      "family": "prime",
+      "giants": 173,
+      "kind": "dense",
+      "list_size": 337,
+      "n": 4848262541,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 64,
+        "exponent_scan_steps": 164,
+        "mask_trials": 48,
+        "materialized_babies": 164,
+        "materialized_rows": 16
+      }
+    },
+    {
+      "babies": 207,
+      "class_levels": [
+        32767,
+        11165,
+        0
+      ],
+      "dense_list_size": 431,
+      "effective_shape": "dense",
+      "exponent": 16,
+      "family": "unbalanced",
+      "giants": 222,
+      "kind": "dense",
+      "list_size": 429,
+      "n": 14312416201,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 64,
+        "exponent_scan_steps": 207,
+        "mask_trials": 48,
+        "materialized_babies": 207,
+        "materialized_rows": 16
+      }
+    },
+    {
+      "babies": 446,
+      "class_levels": [
+        131071,
+        67604,
+        0
+      ],
+      "dense_list_size": 905,
+      "effective_shape": "dense",
+      "exponent": 19,
+      "family": "close_balanced",
+      "giants": 459,
+      "kind": "dense",
+      "list_size": 905,
+      "n": 279197883823,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 76,
+        "exponent_scan_steps": 446,
+        "mask_trials": 57,
+        "materialized_babies": 446,
+        "materialized_rows": 19
+      }
+    },
+    {
+      "babies": 456,
+      "class_levels": [
+        198173,
+        0,
+        7057
+      ],
+      "dense_list_size": 921,
+      "effective_shape": "dense",
+      "exponent": 19,
+      "family": "separated_balanced",
+      "giants": 462,
+      "kind": "dense",
+      "list_size": 918,
+      "n": 417242890271,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 76,
+        "exponent_scan_steps": 456,
+        "mask_trials": 57,
+        "materialized_babies": 456,
+        "materialized_rows": 19
+      }
+    },
+    {
+      "babies": 446,
+      "class_levels": [
+        131071,
+        67604,
+        0
+      ],
+      "dense_list_size": 905,
+      "effective_shape": "dense",
+      "exponent": 19,
+      "family": "prime",
+      "giants": 459,
+      "kind": "dense",
+      "list_size": 905,
+      "n": 279197889241,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 76,
+        "exponent_scan_steps": 446,
+        "mask_trials": 57,
+        "materialized_babies": 446,
+        "materialized_rows": 19
+      }
+    },
+    {
+      "babies": 456,
+      "class_levels": [
+        131071,
+        75836,
+        0
+      ],
+      "dense_list_size": 926,
+      "effective_shape": "dense",
+      "exponent": 19,
+      "family": "unbalanced",
+      "giants": 465,
+      "kind": "dense",
+      "list_size": 921,
+      "n": 296086188583,
+      "thresholds": null,
+      "work": {
+        "candidate_layouts": 2,
+        "candidate_row_visits": 76,
+        "exponent_scan_steps": 456,
+        "mask_trials": 57,
+        "materialized_babies": 456,
+        "materialized_rows": 19
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "post-run structural diagnostic, no timings or performance inference",
+  "totals": {
+    "babies": 2946,
+    "dense_list_size": 6061,
+    "giants": 3100,
+    "list_size": 6046
+  }
+}

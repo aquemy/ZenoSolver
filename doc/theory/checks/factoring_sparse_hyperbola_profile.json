@@ -1,0 +1,511 @@
+{
+  "cohort_source_sha256": "7d3979693ab02062152ac64043ad5fa2d06cfa453d4ba28939baadf0c4c1ea6b",
+  "mask": "hyperbola",
+  "nested_sparse_queries": 16,
+  "records": [
+    {
+      "babies": 33,
+      "class_levels": [
+        0,
+        1630,
+        0
+      ],
+      "dense_list_size": 89,
+      "effective_shape": "nested_sparse",
+      "exponent": 10,
+      "family": "close_balanced",
+      "giants": 42,
+      "kind": "sparse",
+      "list_size": 75,
+      "n": 25992559,
+      "thresholds": [
+        3,
+        48,
+        48
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 72,
+        "exponent_scan_steps": 48,
+        "mask_trials": 36,
+        "materialized_babies": 33,
+        "materialized_rows": 12,
+        "modular_line_tests": 72,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 33,
+      "class_levels": [
+        0,
+        1542,
+        53
+      ],
+      "dense_list_size": 87,
+      "effective_shape": "nested_sparse",
+      "exponent": 10,
+      "family": "separated_balanced",
+      "giants": 41,
+      "kind": "sparse",
+      "list_size": 74,
+      "n": 25332401,
+      "thresholds": [
+        3,
+        48,
+        48
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 72,
+        "exponent_scan_steps": 48,
+        "mask_trials": 36,
+        "materialized_babies": 33,
+        "materialized_rows": 12,
+        "modular_line_tests": 72,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 33,
+      "class_levels": [
+        0,
+        1631,
+        0
+      ],
+      "dense_list_size": 89,
+      "effective_shape": "nested_sparse",
+      "exponent": 10,
+      "family": "prime",
+      "giants": 42,
+      "kind": "sparse",
+      "list_size": 75,
+      "n": 25997941,
+      "thresholds": [
+        3,
+        48,
+        48
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 72,
+        "exponent_scan_steps": 48,
+        "mask_trials": 36,
+        "materialized_babies": 33,
+        "materialized_rows": 12,
+        "modular_line_tests": 72,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 33,
+      "class_levels": [
+        0,
+        1613,
+        17
+      ],
+      "dense_list_size": 89,
+      "effective_shape": "nested_sparse",
+      "exponent": 10,
+      "family": "unbalanced",
+      "giants": 42,
+      "kind": "sparse",
+      "list_size": 75,
+      "n": 21336311,
+      "thresholds": [
+        3,
+        48,
+        48
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 72,
+        "exponent_scan_steps": 48,
+        "mask_trials": 36,
+        "materialized_babies": 33,
+        "materialized_rows": 12,
+        "modular_line_tests": 72,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 55,
+      "class_levels": [
+        0,
+        2557,
+        1878
+      ],
+      "dense_list_size": 141,
+      "effective_shape": "nested_sparse",
+      "exponent": 13,
+      "family": "close_balanced",
+      "giants": 64,
+      "kind": "sparse",
+      "list_size": 119,
+      "n": 150800497,
+      "thresholds": [
+        3,
+        81,
+        81
+      ],
+      "work": {
+        "candidate_layouts": 8,
+        "candidate_row_visits": 130,
+        "exponent_scan_steps": 81,
+        "mask_trials": 39,
+        "materialized_babies": 55,
+        "materialized_rows": 13,
+        "modular_line_tests": 78,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 59,
+      "class_levels": [
+        0,
+        4095,
+        975
+      ],
+      "dense_list_size": 151,
+      "effective_shape": "nested_sparse",
+      "exponent": 13,
+      "family": "separated_balanced",
+      "giants": 66,
+      "kind": "sparse",
+      "list_size": 125,
+      "n": 191701157,
+      "thresholds": [
+        3,
+        87,
+        87
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 78,
+        "exponent_scan_steps": 87,
+        "mask_trials": 39,
+        "materialized_babies": 59,
+        "materialized_rows": 13,
+        "modular_line_tests": 78,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 55,
+      "class_levels": [
+        0,
+        3925,
+        510
+      ],
+      "dense_list_size": 141,
+      "effective_shape": "nested_sparse",
+      "exponent": 13,
+      "family": "prime",
+      "giants": 64,
+      "kind": "sparse",
+      "list_size": 119,
+      "n": 150805883,
+      "thresholds": [
+        3,
+        81,
+        81
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 78,
+        "exponent_scan_steps": 81,
+        "mask_trials": 39,
+        "materialized_babies": 55,
+        "materialized_rows": 13,
+        "modular_line_tests": 78,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 65,
+      "class_levels": [
+        0,
+        6443,
+        71
+      ],
+      "dense_list_size": 170,
+      "effective_shape": "nested_sparse",
+      "exponent": 13,
+      "family": "unbalanced",
+      "giants": 77,
+      "kind": "sparse",
+      "list_size": 142,
+      "n": 343495631,
+      "thresholds": [
+        3,
+        96,
+        96
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 84,
+        "exponent_scan_steps": 96,
+        "mask_trials": 42,
+        "materialized_babies": 65,
+        "materialized_rows": 14,
+        "modular_line_tests": 84,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 133,
+      "class_levels": [
+        0,
+        26666,
+        0
+      ],
+      "dense_list_size": 337,
+      "effective_shape": "nested_sparse",
+      "exponent": 16,
+      "family": "close_balanced",
+      "giants": 146,
+      "kind": "sparse",
+      "list_size": 279,
+      "n": 4848257137,
+      "thresholds": [
+        3,
+        198,
+        198
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 96,
+        "exponent_scan_steps": 198,
+        "mask_trials": 48,
+        "materialized_babies": 133,
+        "materialized_rows": 16,
+        "modular_line_tests": 96,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 135,
+      "class_levels": [
+        0,
+        27482,
+        0
+      ],
+      "dense_list_size": 342,
+      "effective_shape": "nested_sparse",
+      "exponent": 16,
+      "family": "separated_balanced",
+      "giants": 148,
+      "kind": "sparse",
+      "list_size": 283,
+      "n": 7069634371,
+      "thresholds": [
+        3,
+        201,
+        201
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 96,
+        "exponent_scan_steps": 201,
+        "mask_trials": 48,
+        "materialized_babies": 135,
+        "materialized_rows": 16,
+        "modular_line_tests": 96,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 133,
+      "class_levels": [
+        0,
+        26602,
+        64
+      ],
+      "dense_list_size": 337,
+      "effective_shape": "nested_sparse",
+      "exponent": 16,
+      "family": "prime",
+      "giants": 146,
+      "kind": "sparse",
+      "list_size": 279,
+      "n": 4848262541,
+      "thresholds": [
+        3,
+        198,
+        198
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 96,
+        "exponent_scan_steps": 198,
+        "mask_trials": 48,
+        "materialized_babies": 133,
+        "materialized_rows": 16,
+        "modular_line_tests": 96,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 173,
+      "class_levels": [
+        0,
+        43932,
+        0
+      ],
+      "dense_list_size": 431,
+      "effective_shape": "nested_sparse",
+      "exponent": 16,
+      "family": "unbalanced",
+      "giants": 179,
+      "kind": "sparse",
+      "list_size": 352,
+      "n": 14312416201,
+      "thresholds": [
+        3,
+        258,
+        258
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 96,
+        "exponent_scan_steps": 258,
+        "mask_trials": 48,
+        "materialized_babies": 173,
+        "materialized_rows": 16,
+        "modular_line_tests": 96,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 363,
+      "class_levels": [
+        0,
+        198675,
+        0
+      ],
+      "dense_list_size": 905,
+      "effective_shape": "nested_sparse",
+      "exponent": 19,
+      "family": "close_balanced",
+      "giants": 379,
+      "kind": "sparse",
+      "list_size": 742,
+      "n": 279197883823,
+      "thresholds": [
+        3,
+        543,
+        543
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 114,
+        "exponent_scan_steps": 543,
+        "mask_trials": 57,
+        "materialized_babies": 363,
+        "materialized_rows": 19,
+        "modular_line_tests": 114,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 369,
+      "class_levels": [
+        0,
+        198173,
+        7057
+      ],
+      "dense_list_size": 921,
+      "effective_shape": "nested_sparse",
+      "exponent": 19,
+      "family": "separated_balanced",
+      "giants": 383,
+      "kind": "sparse",
+      "list_size": 752,
+      "n": 417242890271,
+      "thresholds": [
+        3,
+        552,
+        552
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 114,
+        "exponent_scan_steps": 552,
+        "mask_trials": 57,
+        "materialized_babies": 369,
+        "materialized_rows": 19,
+        "modular_line_tests": 114,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 363,
+      "class_levels": [
+        0,
+        198675,
+        0
+      ],
+      "dense_list_size": 905,
+      "effective_shape": "nested_sparse",
+      "exponent": 19,
+      "family": "prime",
+      "giants": 379,
+      "kind": "sparse",
+      "list_size": 742,
+      "n": 279197889241,
+      "thresholds": [
+        3,
+        543,
+        543
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 114,
+        "exponent_scan_steps": 543,
+        "mask_trials": 57,
+        "materialized_babies": 363,
+        "materialized_rows": 19,
+        "modular_line_tests": 114,
+        "modular_pair_trials": 9
+      }
+    },
+    {
+      "babies": 373,
+      "class_levels": [
+        0,
+        206907,
+        0
+      ],
+      "dense_list_size": 926,
+      "effective_shape": "nested_sparse",
+      "exponent": 19,
+      "family": "unbalanced",
+      "giants": 383,
+      "kind": "sparse",
+      "list_size": 756,
+      "n": 296086188583,
+      "thresholds": [
+        3,
+        558,
+        558
+      ],
+      "work": {
+        "candidate_layouts": 4,
+        "candidate_row_visits": 114,
+        "exponent_scan_steps": 558,
+        "mask_trials": 57,
+        "materialized_babies": 373,
+        "materialized_rows": 19,
+        "modular_line_tests": 114,
+        "modular_pair_trials": 9
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "post-run structural diagnostic, no timings or performance inference",
+  "totals": {
+    "babies": 2408,
+    "dense_list_size": 6061,
+    "giants": 2581,
+    "list_size": 4989
+  }
+}

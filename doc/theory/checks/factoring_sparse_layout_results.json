@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "coprime_hyperbola_masks": 1512,
+    "dense_layouts": 884,
+    "layouts": 1333,
+    "literal_level_checks": 142829,
+    "malformed_rejections": 5,
+    "sparse_layouts": 449,
+    "strict_list_savings": 595
+  },
+  "evidence_sha256": "9ae57ad76039dc947faed3167231617e6494df69f7b3bb35b593a1b82535d6e9",
+  "schema_version": 1,
+  "seed": 202612035,
+  "status": "passed"
+}
