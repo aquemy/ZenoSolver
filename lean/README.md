@@ -120,7 +120,8 @@ Timings on an Apple-silicon laptop (M4 Max), for the compiled checker
 
 `test/certificates/` holds two groups:
 
-* `accepted/`: certificates written by the C++ solver, with `relaxed` and `forest` gaps;
+* `accepted/`: certificates written by the C++ solver, with `relaxed` and `forest` gaps (and
+  version 2 certificates, below; `v2-central-*` list central flights);
 * `rejected/`: corrupted copies, each with a comment saying what was broken:
   * a wrong cost, a wrong duration, a broken passenger route;
   * asymmetric durations, a missing `S`, non-monotone points;
@@ -138,7 +139,12 @@ Timings on an Apple-silicon laptop (M4 Max), for the compiled checker
   * version 2, one plane (`v2-odd-*`): the one-plane certificate of `accepted/v2-odd-crossed.cert`
     without `H`, with `T` in its place, with a cost or the first makespan lowered, without one of
     its points, with a gap or the fastest point as `relaxed`, and a certificate of two planes whose
-    bounds were replaced by `odd`.
+    bounds were replaced by `odd`;
+  * version 2, central flights (`v2-central-*`): the certificate of Example 5.10 that `zeno` writes
+    (`accepted/v2-central-ex510.cert`, whose first plan flies from city 2 to city 1) without its
+    block `central` (`v2-central-leg.cert`), with the central leg one longer, with the entry
+    changed, below what the listed `T` allows, with its cities out of order, listed twice, with a
+    passenger of another plane on the central leg, with `fastest odd`, and under version 1.
 
 The `v2-*` certificates are version 2 certificates of non-symmetric instances (`relaxed`,
 `roles`, `lagrangian`, `balanced` and `search` bounds; `v2-search-prop65.cert` is the
@@ -187,6 +193,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/PriceCheck.lean` | Checking the price bound in a certificate: the dynamic programs (untrusted) on the least table that (T) allows, the Boolean checks proved to imply a walk bound and a route bound, the cost bound and the infeasibility check of a use, and the tables on which they hold (Theorem 8.10(b)) | `Network.PriceBounded`, `Network.ATriHub2.priceBounded`, `SchedDominated.priceBounded`, `walkBoundOK_spec`, `routeBoundOK_spec`, `priceRun`, `priceCostBound_le`, `lt_makespan_of_priceFastOK` |
 | `ZenoFront/CheckerV2.lean` | Format v2 (non-symmetric): certificates, `check` and its test of alignment, soundness under schedulable domination and under (A1-NS), with `fastest work` under the hub triangles (Theorem 8.9), and with `price` (Theorem 8.10) | `Kind2`, `Cert2`, `Cert2.check`, `Cert2.aligned`, `Cert2.check_sound_of_workBounded`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`, `Cert2.check_sound`, `Cert2.check_sound_work`, `Cert2.priceWith_le`, `Cert2.price_of_check` |
 | `ZenoFront/CheckerOnePlane.lean` | Format v2 one-plane certificates (Theorem 8.11): the kind `odd` under `H`, the hub triangles through `C_I`, for any `d̄`; the checker tests that there is one plane | `Cert2.checkOdd`, `Cert2.oddBound_le`, `Cert2.checkOdd_sound`, `Cert2.checkOdd_sound_A1NS`, `Cert2.one_of_checkOdd`, `Cert2.checkOdd_eq_false_of_two_planes` |
+| `ZenoFront/CheckerCentral.lean` | Format v2 certificates that list central flights (Theorem 8.12): the simulation with legs between central cities of the listed durations, the test of the entries against the listed assumptions, soundness for the tables that agree with the entries, and a table that does | `CentralCert`, `CentralAgrees`, `planOKC`, `planOKC_feasible`, `CentralCert.check`, `CentralCert.check_sound_listed`, `CentralCert.check_sound_tri`, `CentralCert.exists_table` |
 | `ZenoFront/CheckerAligned.lean` | Format v2 certificates that list `T+AL` (Theorem 8.8): soundness under the hub triangles (T); every certificate, in particular one that uses `price`, under (T) (Theorem 8.10(c)) | `Cert2.check_sound_aligned`, `Cert2.check_sound_aligned_ATri`, `Cert2.check_sound_listed`, `Cert2.check_sound_price` |
 | `ZenoFront/NonSymmetric.lean` | (A1-NS), splitting central flights, role loads | `Network.A1NS`, `Feasible.split`, `RoleConfig.roleLoad` |
 | `ZenoFront/RoleBound.lean` | The `roles` bound (role relaxation), memoised | `roleLayers`, `rolesBoundAt`, `rolesBoundAt_le_totalCost` |
@@ -756,6 +763,16 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   needs `T` or `T+AL` (`Cert2.price_of_check`), and so does `fastest price` with a first makespan
   other than 0, whose level is then `M_1 − 1` (`Cert2.fastest_price_of_check`); its bound is a lower
   bound on every `Network.PriceBounded` table (`Cert2.priceWith_le`).
+* `CentralCert.check_sound_listed` (**soundness on certificates that list central flights**,
+  Theorem 8.12, `CheckerCentral.lean`): if `CentralCert.check` accepts a certificate with a block
+  `central`, its points are the Pareto front of the feasible plans for every central table that
+  agrees with the listed entries (`CentralAgrees`: `dc i j = dc j i = δ` for each) and satisfies
+  the listed assumptions. The plans may fly between central cities: `planOKC_feasible` proves an
+  accepted plan feasible for every table that agrees with the entries. The bounds are those of
+  `Cert2.check`, through `Cert2.sound_of_obligations`, the obligations of the checker with the
+  plans' feasibility as a hypothesis. `CentralCert.exists_table`: under `T` or `T+AL` some table
+  agrees with the entries and satisfies (T), since the checker rejects an entry below what a
+  listed assumption allows.
 * `Cert2.checkOdd_sound` (**soundness on one-plane certificates**, Theorem 8.11,
   `CheckerOnePlane.lean`): a one-plane certificate has the kind `odd` for its fastest point and
   every gap, and lists `H`. `Cert2.checkOdd` tests that there is one plane

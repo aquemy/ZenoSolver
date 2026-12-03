@@ -154,12 +154,18 @@ def write_data(path: Path, job) -> list[str]:
     return ["-n", str(len(job["d"])), "-t", str(job["t"]), "-p", str(job["p"]), "-d", str(path)]
 
 
+# The experiment measures zeno's bounds on the points of the plans without central flight, as the solver was
+# when it was run. Since then zeno also flies central flights when t = p + 1 (the run configurations, measured
+# in E17); the switch keeps them out, so that a rerun repeats the committed results.
+PLANS = ["--switches", "run-configs=off"]
+
+
 def run_zeno(job, tmp: Path):
     """zeno's points and the facts of its --stats report; then its certificate (None if it writes none).
 
     The two runs are separate: when no certificate can be written, zeno stops before its stats."""
     args = write_data(tmp / "instance.dat", job)
-    out = subprocess.run([str(C.ZENO), *args, "--stats"], capture_output=True, text=True, timeout=600)
+    out = subprocess.run([str(C.ZENO), *args, *PLANS, "--stats"], capture_output=True, text=True, timeout=600)
     if out.returncode != 0:
         raise RuntimeError(f"zeno failed: {out.stderr.strip()}")
     m, f = STATS.search(out.stderr), FLIGHTS.search(out.stderr)
@@ -173,7 +179,7 @@ def run_zeno(job, tmp: Path):
                  zeno_front=sorted(C.parse_front(out.stdout), key=lambda pt: pt[1]))
     cert = tmp / "front.cert"
     cert.unlink(missing_ok=True)
-    w = subprocess.run([str(C.ZENO), *args, "--certificate", str(cert)], capture_output=True, text=True, timeout=600)
+    w = subprocess.run([str(C.ZENO), *args, *PLANS, "--certificate", str(cert)], capture_output=True, text=True, timeout=600)
     text = cert.read_text() if w.returncode == 0 and cert.exists() else None
     return facts, text
 

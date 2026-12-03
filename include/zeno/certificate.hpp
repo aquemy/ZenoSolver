@@ -6,6 +6,7 @@
 #include <zeno/solve.hpp>
 
 #include <iosfwd>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -50,6 +51,13 @@ struct Certificate
     GapBound fastest = GapBound::Closed;  ///< v2: the bound below the fastest point
     std::vector<PriceProof> gapPrices;    ///< v2: per gap, the level, q and prices of a `price` gap (empty otherwise)
     PriceProof fastestPrice;              ///< v2: the level, q and prices of `fastest price`
+    /// v2: the central flights that the plans fly (the block `central`), each
+    /// pair of cities once, i < j. Empty for a certificate whose plans fly
+    /// hub flights only, which is then written and checked as before. With
+    /// entries, an accepted certificate states the front for every central
+    /// table that satisfies the listed assumptions and agrees with them
+    /// (in Lean, CentralCert.check_sound_listed, Theorem 8.12).
+    std::vector<CentralEntry> central;
 };
 
 /// What `forest` gaps rely on: the central flights satisfy (A1) or the
@@ -140,7 +148,20 @@ struct BracketResult;
 /// A one-plane result (BracketResult::onePlane, from solveOnePlane) gives the
 /// kind `odd` to the fastest point and to every gap, and lists "H" alone
 /// (with "S" for symmetric durations).
+///
+/// When the plan of a point flies between two central cities (a run
+/// configuration, BracketResult::fliesCentral), the certificate lists those
+/// flights with the durations of the instance's table (Certificate::central).
 [[nodiscard]] Certificate makeBracketCertificate(const Instance& instance, const BracketResult& result);
+
+/// Why makeBracketCertificate cannot state a bracket whose gaps and fastest
+/// point are all closed, or nothing if it can. `zeno` calls a front exact
+/// only when a certificate can state it. One case is left: the fastest point
+/// is certified by the work bound of the instance's own central table, which
+/// violates the hub triangles (T), so that no checker could recompute the
+/// bound. The result need not hold plans. Nothing for a result that is not
+/// BracketResult::exact() (the question does not arise).
+[[nodiscard]] std::optional<std::string> noCertificateReason(const Instance& instance, const BracketResult& result);
 
 void writeCertificate(std::ostream& out, const Certificate& certificate);
 /// Throws std::runtime_error with the line number on a syntax error.
@@ -154,6 +175,7 @@ struct CertificateCheck
     bool reliedWork = false;         ///< `fastest work` relied on T or T+AL
     bool reliedPrice = false;        ///< a `price` bound relied on T or T+AL
     bool reliedOdd = false;          ///< an `odd` bound relied on H (one plane, tested)
+    std::size_t centralFlights = 0;  ///< listed central flights of an accepted certificate: the front is for the tables that agree with them
 };
 
 /// Reference checker: verifies the four obligations of the format, and rejects

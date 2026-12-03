@@ -31,6 +31,10 @@ struct SolveOptions
     std::size_t roleWork = 50'000'000;
     double refineSeconds = 30;
     std::size_t searchWork = 20'000'000; ///< work limit of the exact gap search per gap
+    /// Work limit of the enumeration of the run configurations (t = p + 1;
+    /// RunConfigOptions::work in zeno/run_configs.hpp): timetables solved plus
+    /// route extensions tried. It does not read the clock.
+    std::uint64_t runWork = 2'000'000;
     /// The algorithmic optimisations, all on by default (zeno/switches.hpp).
     Switches switches;
 };

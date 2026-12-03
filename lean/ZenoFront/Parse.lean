@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ZenoFront.CheckerV2
+public import ZenoFront.CheckerCentral
 
 /-!
 # Parser for certificate formats v1 and v2 (untrusted)
@@ -180,10 +181,35 @@ def gap2 (n : ℕ) (i : ℕ) : ParseM Kind2 := do
     | .work => throw s!"certificate, line {num}: unknown lower bound 'work'"
     | k => return k
 
-/-- A parsed certificate of either version. -/
+/-- A parsed certificate of either version; `v2c` is a version 2 certificate that lists central
+flights (a `central` block). -/
 inductive AnyCert where
   | v1 (C : Cert)
   | v2 (C : Cert2)
+  | v2c (K : CentralCert)
+
+/-- A city `1..n` of a `central` entry. -/
+def city (n : ℕ) (num v : ℕ) : ParseM (Fin n) :=
+  if h : 1 ≤ v ∧ v ≤ n then pure ⟨v - 1, by omega⟩
+  else throw s!"certificate, line {num}: a central flight names city {v}, not one of 1..{n}"
+
+/-- The optional block `central k` and its `k ≥ 1` lines `i j duration`, after the line `c`: the
+flights between central cities that the plans use. Nothing is consumed if the next line is not
+`central`. -/
+def centralBlock (n : ℕ) : ParseM (List (Fin n × Fin n × ℕ)) := do
+  match ← get with
+  | (_, "central" :: _) :: _ =>
+    let (num, toks) ← nextLine "central" (some 2)
+    let k ← number num (toks.getD 1 "")
+    if k = 0 then
+      throw s!"certificate, line {num}: a central block lists at least one flight"
+    (List.range k).mapM fun _ => do
+      let (num, toks) ← nextLine "" (some 3)
+      let v ← toks.mapM (number num)
+      match v with
+      | [i, j, δ] => return (← city n num i, ← city n num j, δ)
+      | _ => throw s!"certificate, line {num}: expected 3 numbers"
+  | _ => return []
 
 /-- The assumptions a certificate may list (`doc/certificate-format.md`). -/
 def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS", "T+AL", "T", "H"]
@@ -201,6 +227,9 @@ def anyCert : ParseM AnyCert := do
   let d ← numbers "d" n
   let dbar ← numbers "dbar" n
   let c ← numbers "c" n
+  let central ← centralBlock n
+  if version == "1" && !central.isEmpty then
+    throw "certificate: a central block needs version 2"
   let (num, assume) ← nextLine "assume" none
   for a in assume.drop 1 do
     if !knownAssumptions.contains a then
@@ -237,12 +266,14 @@ def anyCert : ParseM AnyCert := do
     let gaps ← (List.range g).mapM (gap2 n)
     let _ ← nextLine "end" (some 1)
     if !(← get).isEmpty then throw "certificate: content after 'end'"
-    return .v2 { n, t, p
-                 d := fun i => d.getD i.val 0
-                 dbar := fun i => dbar.getD i.val 0
-                 c := fun i => c.getD i.val 0
-                 assumptions := assume.drop 1
-                 front, fastest, plans, gaps }
+    let C : Cert2 := { n, t, p
+                       d := fun i => d.getD i.val 0
+                       dbar := fun i => dbar.getD i.val 0
+                       c := fun i => c.getD i.val 0
+                       assumptions := assume.drop 1
+                       front, fastest, plans, gaps }
+    if central.isEmpty then return .v2 C
+    return .v2c ⟨C, central⟩
 
 end Parse
 
@@ -255,6 +286,7 @@ def parseCert (text : String) : Except String Cert :=
   match parseAnyCert text with
   | .ok (.v1 C) => .ok C
   | .ok (.v2 _) => .error "certificate: version 2, expected version 1"
+  | .ok (.v2c _) => .error "certificate: version 2, expected version 1"
   | .error e => .error e
 
 end ZenoFront

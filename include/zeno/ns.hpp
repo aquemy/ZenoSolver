@@ -82,7 +82,9 @@ struct GapBounds
 ///
 /// `upper` lists points achieved by simulated plans: link forests whose
 /// planes pick up at most once (or, by time reversal, drop off at most once),
-/// so every point is a real plan and the true front weakly dominates it.
+/// the configurations the refinement schedules, and, for t = p + 1 with a
+/// central table that violates (A1-NS), run configurations (`run` below), so
+/// every point is a real plan and the true front weakly dominates it.
 /// For the gap between upper[i] and upper[i + 1], gapLower[i] is a lower
 /// bound on the cost of every plan with makespan < upper[i + 1].makespan; the
 /// gap is closed when it reaches upper[i].cost. The front is exact when the
@@ -147,6 +149,27 @@ struct BracketResult
         double seconds = 0;
     } price;
     std::vector<GapBounds> gapBounds; ///< per gap: every bound computed
+    /// The run configurations (zeno/run_configs.hpp; switch run-configs): for
+    /// t = p + 1, two planes or more and a central table that violates
+    /// (A1-NS), plans that may fly between central cities are added to the
+    /// achieved points when no achieved point weakly dominates them. Each is
+    /// simulated (checkPlan with CentralLegs::Allow). They add points and no
+    /// bound: the gaps and the fastest point are certified by the bounds
+    /// above, or not at all.
+    struct RunStats
+    {
+        bool applied = false;         ///< the instance qualifies and the switch is on
+        std::uint64_t timetables = 0; ///< timetables solved by the enumeration
+        bool complete = true;         ///< the enumeration finished within SolveOptions::runWork
+        int routeCities = 0;          ///< every return route through at most this many cities was enumerated
+        std::uint64_t rejected = 0;   ///< plans dropped because the simulation did not confirm their point (expected 0)
+    } run;
+    std::vector<char> runPoint;       ///< per point of `upper`: its plan is that of a run configuration
+    std::vector<char> centralFlights; ///< per point of `upper`: its plan flies between two central cities
+    /// Some point's plan flies between central cities. A certificate holds no
+    /// central flights, so it cannot state such a plan (makeBracketCertificate
+    /// throws).
+    [[nodiscard]] bool fliesCentral() const;
     [[nodiscard]] bool exact() const;
     /// The result is the exact front of one plane (solveOnePlane): the fastest
     /// point and every gap are certified by GapProof::Odd, under (H).

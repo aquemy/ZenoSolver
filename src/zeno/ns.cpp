@@ -8,6 +8,7 @@
 #include <zeno/reduce.hpp>
 #include <zeno/ns_search.hpp>
 #include <zeno/roles.hpp>
+#include <zeno/run_configs.hpp>
 
 #include <algorithm>
 #include <array>
@@ -56,6 +57,11 @@ bool BracketResult::exact() const
     return true;
 }
 
+bool BracketResult::fliesCentral() const
+{
+    return std::ranges::any_of(centralFlights, [](char c) { return c != 0; });
+}
+
 bool BracketResult::onePlane() const
 {
     return fastestProof == GapProof::Odd && std::ranges::all_of(gapProof, [](GapProof g) { return g == GapProof::Odd; });
@@ -101,6 +107,8 @@ BracketResult solveOnePlane(const Instance& instance, const SolveOptions& option
     result.gapMultipliers.assign(gaps, {});
     result.openReason.assign(gaps, BracketResult::OpenReason::None);
     result.gapPrice.assign(gaps, std::nullopt);
+    result.runPoint.assign(result.upper.size(), 0);
+    result.centralFlights.assign(result.upper.size(), 0);
     // For the statistics, as solveBracket records them: lemma R and the role
     // relaxation at every gap's level, and lemma R's bound on the fastest
     // makespan. They certify nothing here.
@@ -313,6 +321,7 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             }
         }
     };
+    const auto refine = [&] {
     for(int round = 0; round < 64 && std::chrono::steady_clock::now() < refineUntil; ++round)
     {
         std::vector<Time> wanted;
@@ -478,6 +487,41 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         // Gaps closed by the balanced bound in an earlier round stay closed
         // when they are unchanged: the cache answers them at once next round.
     }
+    };
+    refine();
+
+    // 3b. Run configurations (doc/theory/guarantees.md, Definition 7.5), for
+    // t = p + 1 and a central table that violates (A1-NS): plans that may fly
+    // between central cities, each built and simulated (runConfigurations),
+    // kept when no achieved point weakly dominates them. They come after the
+    // refinement, so the bracket is what it was whenever they add nothing; in
+    // particular a front that was exact, hence the true front, is unchanged.
+    // They add points only: every bound below is one of the bounds above.
+    std::set<FrontPoint> runPoints, centralPoints;
+    if(options.switches.runConfigs && runConfigurationsApply(instance))
+    {
+        auto& rs = result.run;
+        rs.applied = true;
+        RunConfigResult found = runConfigurations(instance, result.upper, RunConfigOptions{options.runWork});
+        rs.timetables = found.evaluated;
+        rs.complete = found.complete;
+        rs.routeCities = found.routeCities;
+        rs.rejected = found.rejected;
+        for(RunPoint& point : found.points)
+        {
+            runPoints.insert(point.point);
+            if(point.central)
+                centralPoints.insert(point.point);
+            candidates.emplace_back(point.point, std::move(point.plan));
+        }
+        if(!found.points.empty())
+        {
+            rebuildUpper();
+            boundGaps();
+            reapply();
+            refine();
+        }
+    }
 
     // 4. The price bound (Proposition 3.8), under the hub triangles (T): for
     // the gaps that no bound holding for these central flights certifies, and
@@ -572,6 +616,11 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         }
         if(const auto it = searches.find({result.upper[i].cost, result.upper[i + 1].makespan}); it != searches.end())
             out.search = it->second;
+    }
+    for(const FrontPoint& point : result.upper)
+    {
+        result.runPoint.push_back(runPoints.contains(point));
+        result.centralFlights.push_back(centralPoints.contains(point));
     }
     if(options.plans)
         for(const FrontPoint& point : result.upper)

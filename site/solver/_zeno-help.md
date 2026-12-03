@@ -16,6 +16,13 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           (simulated plans) and, on stderr, which gaps a lower bound
           certifies, and the work bound on the fastest makespan
           (Proposition 3.7), which holds whatever the central flights.
+          With one passenger more than planes (t = p + 1, two planes or
+          more) and central flights that violate (A1-NS), the achieved
+          points include plans that fly between central cities (the run
+          configurations of doc/theory/guarantees.md, Definition 7.5), each
+          checked by simulation; they add points and no bound, and the
+          certificate of a front with such a plan lists the central
+          flights the plans fly.
           Exact for a non-symmetric instance with one plane whose central
           flights satisfy the hub triangles through C_I (H), crossed
           durations included (Corollary 5.18; in Lean,
@@ -30,7 +37,9 @@ check     verify a front certificate (doc/certificate-format.md) and print
           triangles (T), for the work bound on the fastest point,
           Cert2.check_sound_work; H: central flights satisfy the hub
           triangles through C_I, for one plane, which the checker tests,
-          Cert2.checkOdd_sound)
+          Cert2.checkOdd_sound). A certificate that lists central flights
+          (a `central` block) states the front for the central tables that
+          agree with them, CentralCert.check_sound_listed
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -110,6 +119,9 @@ Solver (front):
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
                        benchmarks: name=on|off,... (all=off: every one off).
-                       Each is exact: the front does not change
+                       Each is exact: the front does not change. One switch
+                       is not an optimisation: run-configs=off drops the plans
+                       that fly between central cities (t = p + 1) from the
+                       achieved points of a bracket
   -h, --help           this help
 ```

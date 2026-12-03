@@ -156,12 +156,18 @@ def write_data(path: Path, job, with_central=True) -> list[str]:
     return ["-n", str(len(job["d"])), "-t", str(job["t"]), "-p", str(job["p"]), "-d", str(path)]
 
 
+# The experiment measures zeno's bounds on the points of the plans without central flight, as the solver was
+# when it was run. Since then zeno also flies central flights when t = p + 1 (the run configurations, measured
+# in E17); the switch keeps them out, so that a rerun repeats the committed results.
+PLANS = ["--switches", "run-configs=off"]
+
+
 def run_zeno(job, tmp: Path, with_central=True):
     """zeno's points, its stderr, and its certificate (None when it writes none)."""
     args = write_data(tmp / "instance.dat", job, with_central)
     cert = tmp / "front.cert"
     cert.unlink(missing_ok=True)
-    out = subprocess.run([str(C.ZENO), *args, "--stats", "--certificate", str(cert)], capture_output=True, text=True,
+    out = subprocess.run([str(C.ZENO), *args, *PLANS, "--stats", "--certificate", str(cert)], capture_output=True, text=True,
                          timeout=600)
     text = cert.read_text() if out.returncode == 0 and cert.exists() else None
     return sorted(C.parse_front(out.stdout), key=lambda pt: pt[1]), out.stderr, text, out.returncode

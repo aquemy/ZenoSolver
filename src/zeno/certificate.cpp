@@ -162,6 +162,12 @@ public:
         throw std::runtime_error("certificate, line " + std::to_string(line_) + ": " + why);
     }
 
+    /// Whether the next line starts with `keyword`; nothing is consumed.
+    [[nodiscard]] bool peek(const std::string& keyword) const
+    {
+        return pos_ < lines_.size() && lines_[pos_].second.front() == keyword;
+    }
+
     std::int64_t number(const std::string& token) const
     {
         std::size_t used = 0;
@@ -300,6 +306,8 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
     cert.instance = instance;
     cert.front = result.upper;
     cert.plans = result.plans;
+    // The central flights the plans fly, if any: the certificate lists them.
+    cert.central = centralFlightsOf(instance, cert.plans);
     if(result.onePlane())
     {
         // Corollary 5.18: one plane, under (H). The front is solveOnePlane's.
@@ -403,6 +411,28 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
     return cert;
 }
 
+std::optional<std::string> noCertificateReason(const Instance& instance, const BracketResult& result)
+{
+    if(!result.exact())
+        return std::nullopt;
+    try
+    {
+        if(result.plans.size() == result.upper.size())
+            (void)makeBracketCertificate(instance, result);
+        else
+        {
+            BracketResult copy = result;
+            copy.plans.assign(copy.upper.size(), Plan{});
+            (void)makeBracketCertificate(instance, copy);
+        }
+    }
+    catch(const std::invalid_argument& e)
+    {
+        return std::string(e.what());
+    }
+    return std::nullopt;
+}
+
 void writeCertificate(std::ostream& out, const Certificate& cert)
 {
     const Instance& in = cert.instance;
@@ -417,6 +447,12 @@ void writeCertificate(std::ostream& out, const Certificate& cert)
     row("d", in.d);
     row("dbar", in.dbar);
     row("c", in.c);
+    if(!cert.central.empty())
+    {
+        out << "central " << cert.central.size() << "\n";
+        for(const CentralEntry& e : cert.central)
+            out << e.i + 1 << " " << e.j + 1 << " " << e.duration << "\n";
+    }
     row("assume", cert.assumptions);
     out << "front " << cert.front.size() << "\n";
     for(const auto& point : cert.front)
@@ -484,6 +520,26 @@ Certificate readCertificate(std::istream& input)
     cert.instance.d = vector("d");
     cert.instance.dbar = vector("dbar");
     cert.instance.c = vector("c");
+    // The optional block `central k` and its k >= 1 lines `i j duration`.
+    if(lines.peek("central"))
+    {
+        const auto k = lines.number(lines.next("central", 2)[1]);
+        if(cert.version < 2)
+            lines.fail("a central block needs version 2");
+        if(k == 0)
+            lines.fail("a central block lists at least one flight");
+        if(k > Lines::kMaxLegs)
+            lines.fail("too many central flights");
+        for(std::int64_t e = 0; e < k; ++e)
+        {
+            const auto& entry = lines.next("", 3);
+            const auto i = lines.number(entry[0]), j = lines.number(entry[1]), duration = lines.number(entry[2]);
+            for(const auto city : {i, j})
+                if(city < 1 || city > n)
+                    lines.fail("a central flight names city " + std::to_string(city) + ", not one of 1.." + std::to_string(n));
+            cert.central.push_back({static_cast<int>(i) - 1, static_cast<int>(j) - 1, duration});
+        }
+    }
     const auto& assume = lines.next("assume", Lines::kAny);
     cert.assumptions.assign(assume.begin() + 1, assume.end());
     const auto r = lines.number(lines.next("front", 2)[1]);
@@ -662,10 +718,56 @@ CertificateCheck checkCertificate(const Certificate& cert)
         return report;
     }
 
+    // The listed central flights: two cities i < j, each pair once, and no
+    // entry below what a listed assumption allows. An entry is a statement
+    // about the central table, and so are the assumptions: together they must
+    // not be contradictory. With entries the kind `odd` is not given (the
+    // Lean checker verifies it for certificates without entries only).
+    if(!cert.central.empty())
+    {
+        if(cert.version < 2)
+        {
+            fail("a central block needs version 2");
+            return report;
+        }
+        const int n = in.n();
+        std::vector<std::pair<int, int>> pairs;
+        for(const CentralEntry& e : cert.central)
+        {
+            const std::string name = "central flight " + std::to_string(e.i + 1) + " " + std::to_string(e.j + 1);
+            if(e.i < 0 || e.j >= n || e.i >= e.j)
+            {
+                fail(name + ": an entry names two cities i < j");
+                continue;
+            }
+            if(e.duration < 0)
+            {
+                fail(name + ": a negative duration");
+                continue;
+            }
+            pairs.emplace_back(e.i, e.j);
+            const auto x = static_cast<std::size_t>(e.i), y = static_cast<std::size_t>(e.j);
+            const Time hub = std::abs(in.d[x] - in.d[y]), goal = std::abs(in.dbar[x] - in.dbar[y]);
+            if((assumed(kHubTriangles) || assumed(kAlignedRoute)) && e.duration < std::max(hub, goal))
+                fail(name + ": the duration " + std::to_string(e.duration) + " is below what the hub triangles (T) allow, and the certificate lists T or T+AL");
+            else if(assumed("A1-NS") && e.duration < std::min(in.d[x] + in.d[y], in.dbar[x] + in.dbar[y]))
+                fail(name + ": the duration " + std::to_string(e.duration) + " violates (A1-NS), which the certificate lists");
+            else if(assumed(kHubTrianglesCI) && e.duration < hub)
+                fail(name + ": the duration " + std::to_string(e.duration) + " is below what the hub triangles through C_I (H) allow, and the certificate lists H");
+        }
+        std::ranges::sort(pairs);
+        if(std::ranges::adjacent_find(pairs) != pairs.end())
+            fail("a central flight is listed twice");
+        if(cert.fastest == GapBound::Odd || std::ranges::find(cert.gaps, GapBound::Odd) != cert.gaps.end())
+            fail("a certificate that lists central flights cannot use the odd bound");
+        if(!report.errors.empty())
+            return report;
+    }
+
     // 1. Achieved.
     for(std::size_t i = 0; i < f.size(); ++i)
     {
-        const PlanCheck check = checkPlan(in, cert.plans[i]);
+        const PlanCheck check = cert.central.empty() ? checkPlan(in, cert.plans[i]) : checkPlan(in, cert.plans[i], cert.central);
         if(!check.ok)
             fail("plan " + std::to_string(i + 1) + " is infeasible: " + check.error);
         else if(check.cost != f[i].cost || check.makespan != f[i].makespan)
@@ -930,6 +1032,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
     report.reliedOdd = usedOdd;
     report.reliedWork = usedTriangles;
     report.reliedPrice = usedPrice;
+    report.centralFlights = cert.central.size();
     report.ok = report.errors.empty();
     return report;
 }

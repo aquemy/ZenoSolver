@@ -426,7 +426,8 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(sub(result, "front")["points"], [list(q) for q in EXAMPLE_FRONT])
 
     def test_crossed_instance_is_a_bracket(self):
-        data = ROOT / "tests" / "aligned" / "example-5-10.dat"
+        # A central flight of 1 that violates the hub triangles: nothing certifies the fastest point.
+        data = ROOT / "tests" / "aligned" / "work-shortcut.dat"
         status, out, err = run_main("--zeno", self.zeno, "-n", "2", "-t", "3", "-p", "2", "-d", str(data))
         self.assertEqual(status, 0)
         result = cast(Json, json.loads(out))

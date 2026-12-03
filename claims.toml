@@ -864,6 +864,16 @@ lean_partial = "ZenoFront.Cert2.checkOdd, ZenoFront.Cert2.oddBound, ZenoFront.Ce
 paper        = "Theorem 8.11, doc/theory/exact-front.md §8"
 created      = "2026-12-03"
 
+[claims.thm-checker-v2-central]
+label        = "Theorem 8.12"
+kind         = "theorem"
+statement    = "Theorem 8.12 (v2 checker, certificates that list central flights, H3): Let `CentralCert.check` accept a certificate of format v2 that lists central flights. (a) Every plan it accepts is feasible for every central table that agrees with the listed entries. (b) Its points are the Pareto front of the feasible plans of its instance for every central table that agrees with the listed entries and satisfies the assumptions the certificate lists: (A1-NS) for `A1-NS`, the hub triangles (T) for `T+AL` and for `T`; so for every table that agrees with the entries if it lists none of them. (c) If it lists `T` or `T+AL`, some central table agrees with the entries and satisfies (T): the statement (b) is not empty."
+status       = "math.machine-checked"
+lean         = "ZenoFront.planOKC_feasible, ZenoFront.CentralCert.check_sound_of_workBounded, ZenoFront.CentralCert.check_sound_listed, ZenoFront.CentralCert.check_sound_tri, ZenoFront.CentralCert.exists_table, ZenoFront.Cert2.sound_of_obligations"
+lean_partial = "ZenoFront.CentralCert, ZenoFront.CentralAgrees, ZenoFront.centralLookup, ZenoFront.legOKC, ZenoFront.planOKC, ZenoFront.CentralCert.entriesOK, ZenoFront.CentralCert.check, ZenoFront.CentralCert.check_sound_listed_minimal, ZenoFront.CentralCert.table, ZenoFront.CentralCert.table_agrees, ZenoFront.CentralCert.lookup_of_mem"
+paper        = "Theorem 8.12, doc/theory/exact-front.md §8"
+created      = "2026-12-03"
+
 # ===========================================================================
 # Refuted claims: of the 2015/2023 papers, and of revision 2 of the note
 # ===========================================================================

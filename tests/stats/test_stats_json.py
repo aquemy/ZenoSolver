@@ -244,14 +244,40 @@ class StatsJson(unittest.TestCase):
 
     # (3) Open instances: certified is false.
     def test_crossed_instance_is_open(self):
+        # Example 5.10 without the run configurations: the plans without central flight.
         args = ["-n", "2", "-t", "3", "-p", "2", "-d", str(ALIGNED / "example-5-10.dat")]
-        data, _, _ = self.solve(args, certificate=False)
+        data, _, _ = self.solve(args, certificate=False, extra=["--switches", "run-configs=off"])
         self.check_common(data, args)
         self.assertFalse(data["certified"])
         self.assertFalse(data["fastest"]["certified"])
         self.assertEqual(data["flights"]["route"], "none")
         self.assertEqual(data["flights"]["crossed_pairs"], 1)
         self.assertFalse(data["flights"]["aligned"])
+        self.assertEqual(data["run_configurations"], {"applied": False, "timetables": 0, "complete": True, "route_cities": 0,
+                                                      "rejected": 0, "points": [], "central_points": []})
+
+    # (3b) t = p + 1 with a central table that violates (A1-NS): the run configurations add points.
+    def test_run_configurations(self):
+        args = ["-n", "2", "-t", "3", "-p", "2", "-d", str(ALIGNED / "example-5-10.dat")]
+        data, _, run = self.solve(args, certificate=False)
+        self.check_common(data, args)
+        self.assertEqual(data["front"], [{"cost": 15, "makespan": 8}, {"cost": 4, "makespan": 10}])
+        runs = data["run_configurations"]
+        self.assertTrue(runs["applied"] and runs["complete"])
+        self.assertEqual((runs["points"], runs["central_points"], runs["rejected"], runs["route_cities"]), ([0], [0], 0, 2))
+        # They add no bound: the work bound and prices certify, as they would any achieved point.
+        self.assertTrue(data["certified"])
+        self.assertEqual((data["fastest"]["kind"], [g["kind"] for g in data["gaps"]]), ("work", ["price"]))
+        self.assertIn("1 of the 2 achieved points is the plan of a run configuration", run.stderr.decode())
+        # The certificate lists the central flight that the plan flies.
+        _, cert, _ = self.solve(args, certificate=True)
+        self.assertIn("central 1\n1 2 2\n", (self.dir / "front.cert").read_text())
+        self.assertTrue(data["closed_by_bounds"])
+        # Default table, or p = 1, or t != p + 1: not applied.
+        for other in (["-n", "2", "-t", "4", "-p", "2", "-d", str(ALIGNED / "example-5-10.dat")],
+                      ["-n", "2", "-t", "2", "-p", "1", "-d", str(ALIGNED / "example-5-10.dat")]):
+            data, _, _ = self.solve(other, certificate=False)
+            self.assertFalse(data["run_configurations"]["applied"], other)
 
     def test_open_gaps(self):
         # Without refinement, Proposition 5.7 keeps open gaps; stderr reports their lower bounds.
@@ -268,6 +294,16 @@ class StatsJson(unittest.TestCase):
             self.assertIsNone(gap["bounds"]["balanced"])
             self.assertIsNone(gap["bounds"]["search"])
             self.assertIsNone(gap["balanced_below_front"])
+
+    # (3c) The bounds close, and no certificate can state it: not certified.
+    def test_closed_without_certificate(self):
+        args = ["-n", "3", "-t", "6", "-p", "3", "-d", str(ALIGNED / "work-no-t.dat")]
+        data, _, run = self.solve(args, certificate=False)
+        self.assertTrue(data["closed_by_bounds"])
+        self.assertFalse(data["certified"])
+        self.assertTrue(data["fastest"]["certified"])
+        self.assertIn("not reported as exact", run.stderr.decode())
+        self.assertNotIn("the front is exact", run.stderr.decode())
 
     # The counters are those --stats prints in the same run.
     def test_same_counters_as_stats(self):

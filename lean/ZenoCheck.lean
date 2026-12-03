@@ -99,8 +99,10 @@ def crossedPair (C : Cert2) : Option (Fin C.n × Fin C.n) :=
   (List.finRange C.n).findSome? fun x =>
     ((List.finRange C.n).find? fun y => C.d x < C.d y && C.dbar y < C.dbar x).map fun y => (x, y)
 
-/-- The failed obligations of a v2 certificate. -/
-def reasons2 (C : Cert2) : Array String := Id.run do
+/-- The failed obligations of a v2 certificate, with `why` for the plans (the reason a plan is not
+accepted with its point, if any). -/
+def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → Option String) :
+    Array String := Id.run do
   let mut errs : Array String := #[]
   if C.assumptions.contains "T+AL" && !C.aligned then
     errs := errs.push (match crossedPair C with
@@ -117,8 +119,8 @@ def reasons2 (C : Cert2) : Array String := Id.run do
   if C.plans.length != C.front.length || C.gaps.length + 1 != C.front.length then
     errs := errs.push "one plan per point and one lower bound per gap are required"
   for ((P, x), i) in (C.plans.zip C.front).zipIdx do
-    if let some why := planReason C.d C.dbar C.c i P x then
-      errs := errs.push why
+    if let some reason := why i P x then
+      errs := errs.push reason
   if !C.lastOK then
     errs := errs.push s!"the cheapest point's cost is not s * c_min = {C.s * minOf C.c}"
   if errs.isEmpty then
@@ -191,6 +193,49 @@ def reasons2 (C : Cert2) : Array String := Id.run do
       | k => errs := errs.push s!"gap {i + 1}: the {k.name} bound is not verified by the Lean \
           checker"
   return errs
+
+/-- The failed obligations of a v2 certificate. -/
+def reasons2 (C : Cert2) : Array String := reasons2With C (planReason C.d C.dbar C.c)
+
+/-- Why a plan with central flights is not accepted with its point, if it is not: as
+`planReason`, with the listed central flights. -/
+def planReasonC {n t p : ℕ} (d dbar c : Fin n → ℕ) (entries : List (Fin n × Fin n × ℕ)) (i : ℕ)
+    (P : Plan n t p) (x : ℕ × ℕ) : Option String :=
+  match (List.finRange p).find? (fun k => !planeOKC d dbar entries (P k)) with
+  | some k => some s!"plan {i + 1}: plane {k.val + 1} does not fly a route from C_I to C_G of \
+      hub–central flights and of central flights with their listed durations"
+  | none =>
+    match (List.finRange t).find? (fun π => !paxOK P π) with
+    | some π => some s!"plan {i + 1}: passenger {π.val + 1} cannot follow its legs from C_I to C_G"
+    | none =>
+      if planCost c P != x.1 || planMakespan P != x.2 then
+        some s!"plan {i + 1} has cost {planCost c P} and makespan {planMakespan P}, \
+          not {x.1} and {x.2}"
+      else none
+
+/-- The failed obligations of a certificate that lists central flights. -/
+def reasonsC (K : CentralCert) : Array String := Id.run do
+  let mut errs : Array String := #[]
+  let C := K.base
+  for e in K.central do
+    let name := s!"central flight {e.1.val + 1} {e.2.1.val + 1}"
+    if !decide (e.1 < e.2.1) then
+      errs := errs.push s!"{name}: an entry names two cities i < j"
+    else if C.triAssumed && !(K.entryHub e && K.entryGoal e) then
+      errs := errs.push s!"{name}: the duration {e.2.2} is below what the hub triangles (T) \
+        allow, and the certificate lists T or T+AL"
+    else if C.assumptions.contains "A1-NS" && !K.entryA1NS e then
+      errs := errs.push s!"{name}: the duration {e.2.2} violates (A1-NS), which the certificate \
+        lists"
+    else if K.hubListed && !K.entryHub e then
+      errs := errs.push s!"{name}: the duration {e.2.2} is below what the hub triangles through \
+        C_I (H) allow, and the certificate lists H"
+  if !decide ((K.central.map fun e => (e.1, e.2.1)).Nodup) then
+    errs := errs.push "a central flight is listed twice"
+  if C.fastest == .odd || C.gaps.any (· == .odd) then
+    errs := errs.push "a certificate that lists central flights cannot use the odd bound"
+  if !errs.isEmpty then return errs
+  return reasons2With C (planReasonC C.d C.dbar C.c K.central)
 
 /-- Whether a v2 certificate uses the kind `odd`, the bound of the one-plane certificates. -/
 def usesOdd (C : Cert2) : Bool := C.fastest == .odd || C.gaps.any (· == .odd)
@@ -291,6 +336,21 @@ def main (args : List String) : IO UInt32 := do
         plans (version 2, fastest {C.fastest.name}, {scope}; {thm})"
       return 0
     IO.println s!"rejected: {(reasons2 C).getD 0 "an obligation fails"}"
+    return 1
+  | .ok (.v2c K) =>
+    if K.check then
+      let C := K.base
+      let a1ns := C.assumptions.contains "A1-NS"
+      let tables := if C.triAssumed && a1ns then "satisfying the hub triangles (T) and A1-NS"
+        else if C.triAssumed then "satisfying the hub triangles (T)"
+        else if a1ns then "satisfying A1-NS"
+        else ""
+      IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
+        plans (version 2 with {K.central.length} central flight(s), fastest {C.fastest.name}: for \
+        every central flight table {tables}{if tables.isEmpty then "" else " "}that agrees with \
+        the listed central flights; ZenoFront.CentralCert.check_sound_listed)"
+      return 0
+    IO.println s!"rejected: {(reasonsC K).getD 0 "an obligation fails"}"
     return 1
   | .ok (.v1 C) =>
     if C.check then

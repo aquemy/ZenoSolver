@@ -534,6 +534,11 @@ section = "certificates"
 label = "Theorem 8.11"
 lean = ["ZenoFront.noHandover_of_eq_one", "ZenoFront.Cert2.wcross", "ZenoFront.Cert2.hubAssumed", "ZenoFront.Cert2.oddBound", "ZenoFront.Cert2.checkOdd", "ZenoFront.Cert2.oddBoundsCheck_eq", "ZenoFront.Cert2.one_of_checkOdd", "ZenoFront.Cert2.hub_of_checkOdd", "ZenoFront.Cert2.checkOdd_eq_false_of_two_planes", "ZenoFront.Cert2.oddBound_le", "ZenoFront.Cert2.checkOdd_sound_of_oddPartition", "ZenoFront.Cert2.checkOdd_sound", "ZenoFront.Cert2.checkOdd_sound_hub2", "ZenoFront.Cert2.checkOdd_sound_ATri", "ZenoFront.Cert2.checkOdd_sound_A1NS", "ZenoFront.Cert2.checkOdd_sound_minimal"]
 
+[[node]]
+section = "certificates"
+label = "Theorem 8.12"
+lean = ["ZenoFront.CentralCert", "ZenoFront.CentralAgrees", "ZenoFront.centralLookup", "ZenoFront.legOKC", "ZenoFront.planOKC", "ZenoFront.planOKC_feasible", "ZenoFront.CentralCert.entriesOK", "ZenoFront.CentralCert.check", "ZenoFront.Cert2.sound_of_obligations", "ZenoFront.CentralCert.check_sound_of_workBounded", "ZenoFront.CentralCert.check_sound_listed", "ZenoFront.CentralCert.check_sound_listed_minimal", "ZenoFront.CentralCert.check_sound_tri", "ZenoFront.CentralCert.table", "ZenoFront.CentralCert.table_agrees", "ZenoFront.CentralCert.exists_table"]
+
 
 # The main results, shown first on the page: the four headline theorems of §0 of the note, and the
 # two results the non-symmetric front and the solver rest on.
