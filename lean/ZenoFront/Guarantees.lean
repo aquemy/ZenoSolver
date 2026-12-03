@@ -33,6 +33,10 @@ included (no symmetry, no alignment, no (A1-NS)). `w_x = d_x + d̄_x` is the cro
   potential by exactly its duration, so every leg that leaves a hub lands in a city with
   `w_x = Φ₀` (`Feasible.wcross_eq_of_src_isHub`), and there are at least `2t − p` such legs
   (`Feasible.le_sum_hubDepartures`).
+* **The work bound rounded per plane** (`Feasible.workBoundPlus_le_makespan`). Under the hub
+  triangles through either hub, every feasible plan has makespan at least
+  `W⁺ = 2 ⌈t Φ₀ / p⌉ − Φ₀`, which is the work bound `W` of Proposition 3.7 or one more
+  (`workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ`).
 -/
 
 @[expose] public section
@@ -414,5 +418,69 @@ theorem minimal_achievable_fastest_of_dvd {N : Network n} (hT : N.ATriHub2)
   have hy2 : y.2 = (2 * q - 1) * N.wcross x₀ :=
     le_antisymm (Prod.le_def.mp hle).2 (h₂ y hy)
   exact Prod.le_def.mpr ⟨h₃ y hy hy2, h₂ y hy⟩
+
+/-! ### The work bound rounded per plane -/
+
+/-- `a ≤ ⌈a / p⌉ · p`, with `⌈a / p⌉` written `(a + p − 1) / p` in `ℕ`. -/
+theorem le_ceil_div_mul (a : ℕ) (hp : 1 ≤ p) : a ≤ (a + p - 1) / p * p := by
+  have h₁ := Nat.div_add_mod (a + p - 1) p
+  have h₂ := Nat.mod_lt (a + p - 1) (show 0 < p from hp)
+  rw [Nat.mul_comm]
+  generalize p * ((a + p - 1) / p) = u at h₁ ⊢
+  omega
+
+/-- `⌈a / p⌉ · p < a + p`. -/
+theorem ceil_div_mul_lt (a : ℕ) (hp : 1 ≤ p) : (a + p - 1) / p * p < a + p := by
+  have := Nat.div_mul_le_self (a + p - 1) p
+  omega
+
+/-- The **work bound rounded per plane**: `W⁺ = 2 ⌈t · Φ / p⌉ − Φ` with
+`Φ = min_i (d i + d̄ i)`. -/
+def workBoundPlus (d dbar : Fin n → ℕ) (t p : ℕ) : ℕ :=
+  2 * ((t * minOf (fun i => d i + dbar i) + p - 1) / p) - minOf (fun i => d i + dbar i)
+
+/-- **The work bound rounded per plane.** Under the hub triangles through `C_I` or through `C_G`,
+every feasible plan has makespan at least `W⁺ = 2 ⌈t · Φ₀ / p⌉ − Φ₀`, `Φ₀ = min_i (d i + d̄ i)`:
+a plane rises by a whole number, at most `⌊(M + Φ₀) / 2⌋`. -/
+theorem Feasible.workBoundPlus_le_makespan {N : Network n} (h : N.ATriHub ∨ N.ATriHubGoal)
+    {P : Plan n t p} (hP : Feasible N P) : workBoundPlus N.d N.dbar t p ≤ planMakespan P := by
+  have hΦ : ∀ i, minOf (fun i => N.d i + N.dbar i) ≤ N.d i + N.dbar i := minOf_le _
+  have hdiv : t * minOf (fun i => N.d i + N.dbar i) ≤
+      p * ((planMakespan P + minOf (fun i => N.d i + N.dbar i)) / 2) := by
+    rcases h with h | h
+    · exact hP.work_bound_div (h.isPotential hΦ)
+    · exact hP.work_bound_div (h.isPotential hΦ)
+  have hceil : (t * minOf (fun i => N.d i + N.dbar i) + p - 1) / p ≤
+      (planMakespan P + minOf (fun i => N.d i + N.dbar i)) / 2 :=
+    ceil_div_le_of_le_mul (by rwa [Nat.mul_comm p] at hdiv)
+  unfold workBoundPlus
+  omega
+
+/-- `W ≤ W⁺`: the bound rounded per plane is at least the work bound of Proposition 3.7. -/
+theorem workBound_le_workBoundPlus (d dbar : Fin n → ℕ) (t : ℕ) (hp : 1 ≤ p) :
+    workBound d dbar t p ≤ workBoundPlus d dbar t p := by
+  unfold workBound workBoundPlus
+  generalize minOf (fun i => d i + dbar i) = Φ
+  refine ceil_div_le_of_le_mul ?_
+  have h₁ := le_ceil_div_mul (t * Φ) hp
+  rw [Nat.sub_mul, Nat.sub_mul, Nat.mul_assoc 2 t Φ, Nat.mul_assoc 2 _ p, Nat.mul_comm p Φ]
+  omega
+
+/-- `W⁺ ≤ W + 1`: the bound rounded per plane is the work bound or one more. -/
+theorem workBoundPlus_le_workBound_succ (d dbar : Fin n → ℕ) (t : ℕ) (hp : 1 ≤ p) :
+    workBoundPlus d dbar t p ≤ workBound d dbar t p + 1 := by
+  unfold workBound workBoundPlus
+  generalize minOf (fun i => d i + dbar i) = Φ
+  have h₁ := ceil_div_mul_lt (t * Φ) hp
+  have h₂ := le_ceil_div_mul ((2 * t - p) * Φ) hp
+  generalize ((2 * t - p) * Φ + p - 1) / p = W at h₂ ⊢
+  rw [Nat.sub_mul, Nat.mul_assoc 2 t Φ] at h₂
+  generalize (t * Φ + p - 1) / p = u at h₁ ⊢
+  have h₃ : 2 * u * p < (W + Φ + 2) * p := by
+    have e₁ : 2 * u * p = 2 * (u * p) := Nat.mul_assoc 2 u p
+    have e₂ : (W + Φ + 2) * p = W * p + p * Φ + 2 * p := by ring
+    omega
+  have := Nat.lt_of_mul_lt_mul_right h₃
+  omega
 
 end ZenoFront

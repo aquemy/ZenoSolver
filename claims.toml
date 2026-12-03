@@ -293,6 +293,16 @@ lean_partial = "ZenoFront.priceWeight, ZenoFront.legWeight, ZenoFront.legPrice, 
 paper        = "Proposition 3.8, doc/theory/exact-front.md §3"
 created      = "2026-11-30"
 
+[claims.prop-work-bound-plus]
+label        = "Proposition 3.9"
+kind         = "proposition"
+statement    = "Proposition 3.9 (the work bound rounded per plane): Let Φ₀ = min_i (d_i + d̄_i) and W⁺ = 2⌈t·Φ₀/p⌉ − Φ₀. (a) Assume (H), or (H) for the durations to C_G, and p ≥ 1. Every feasible plan has makespan at least W⁺. (b) Let 1 ≤ p ≤ t and W = ⌈s·Φ₀/p⌉, the bound of Proposition 3.7(b). Then W ≤ W⁺ ≤ W + 1. Lean form: ⌈a/p⌉ is (a + p − 1)/p in ℕ and the subtractions are truncated at 0; (a) is proved for every p and (b) for every p ≥ 1, with W = ⌈(2t − p)·Φ₀/p⌉ (workBound)."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.workBoundPlus_le_makespan, ZenoFront.workBound_le_workBoundPlus, ZenoFront.workBoundPlus_le_workBound_succ"
+lean_partial = "ZenoFront.workBoundPlus, ZenoFront.le_ceil_div_mul, ZenoFront.ceil_div_mul_lt"
+paper        = "Proposition 3.9, doc/theory/exact-front.md §3; Proposition 2.1 of doc/theory/guarantees.md"
+created      = "2026-12-03"
+
 # ===========================================================================
 # 4. Symmetric front
 # ===========================================================================

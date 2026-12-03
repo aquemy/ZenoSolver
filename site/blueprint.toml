@@ -136,7 +136,8 @@ intro = '''
 Chains, counting and segment durations (§3). They hold for every plan, and give the relaxation
 $L$ and the two lower bounds that the checkers use without any assumption on central flights. The
 work bound (Proposition 3.7) bounds the makespan from a potential on the flights, and the price bound
-(Proposition 3.8) the cost from prices on the flights, for every central table.
+(Proposition 3.8) the cost from prices on the flights, for every central table. Rounded per plane, the
+work bound gains at most one (Proposition 3.9).
 '''
 
 [[node]]
@@ -178,6 +179,11 @@ lean = ["ZenoFront.Network.IsPotential", "ZenoFront.locPot", "ZenoFront.legRise"
 section = "counting"
 label = "Proposition 3.8"
 lean = ["ZenoFront.priceWeight", "ZenoFront.legWeight", "ZenoFront.legPrice", "ZenoFront.landCost_eq_locCost", "ZenoFront.sum_legWeight_priceWeight", "ZenoFront.Network.IsWalkBound", "ZenoFront.Network.IsWalkBound.wait_le", "ZenoFront.Network.IsWalkBound.route_le", "ZenoFront.Network.IsWalkBound.le_planeSum", "ZenoFront.Network.IsRouteBound", "ZenoFront.Network.IsRouteBound.route_le", "ZenoFront.Feasible.route_bound_le", "ZenoFront.Feasible.price_bound", "ZenoFront.int_ceil_div_le_of_le_mul", "ZenoFront.Feasible.price_bound_ceil", "ZenoFront.Network.IsWalkBound.mono", "ZenoFront.Network.IsWalkBound.of_dc_le", "ZenoFront.Network.duration_isSome", "ZenoFront.Network.IsRouteBound.of_network", "ZenoFront.Network.triLower", "ZenoFront.Network.aTriHub2_iff_triLower_le", "ZenoFront.Network.triLower_aTriHub2", "ZenoFront.Feasible.price_bound_hub2", "ZenoFront.Feasible.walkBound_ne_top", "ZenoFront.Feasible.lt_makespan_of_top", "ZenoFront.Feasible.lt_makespan_of_price", "ZenoFront.locCost", "ZenoFront.Shuttle.prices9", "ZenoFront.Shuttle.walkBound9", "ZenoFront.Shuttle.routeBound9", "ZenoFront.Shuttle.walkBound9_isWalkBound", "ZenoFront.Shuttle.routeBound9_isRouteBound", "ZenoFront.Shuttle.cost_ge_of_makespan_le", "ZenoFront.Shuttle.front_point"]
+
+[[node]]
+section = "counting"
+label = "Proposition 3.9"
+lean = ["ZenoFront.workBoundPlus", "ZenoFront.Feasible.workBoundPlus_le_makespan", "ZenoFront.le_ceil_div_mul", "ZenoFront.ceil_div_mul_lt", "ZenoFront.workBound_le_workBoundPlus", "ZenoFront.workBoundPlus_le_workBound_succ"]
 
 [[section]]
 id = "symmetric"

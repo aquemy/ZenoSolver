@@ -49,8 +49,10 @@ its own hypothesis. Theorems 5.21 and 5.22, at the end of §5, come from the wor
 of cities included: with as many planes as passengers, under (H) alone, the front is the set of the
 minimal points $(t\,c_x, d_x + \bar d_x)$ of the central cities; and when $p$ divides $t$, under (T)
 and with hub durations at least 1, the fastest point of the front is $(s\,c_0, (2t/p - 1)\,\Phi_0)$,
-with $\Phi_0 = \min_x (d_x + \bar d_x)$ and $c_0$ the least cost of a city that attains it. No result
-is renumbered.
+with $\Phi_0 = \min_x (d_x + \bar d_x)$ and $c_0$ the least cost of a city that attains it.
+Proposition 3.9, at the end of §3, is Proposition 2.1 of the same working paper: the work bound rounded
+per plane, $2\lceil t\,\Phi_0/p\rceil - \Phi_0$, which is the bound $W$ of Proposition 3.7(b) or one
+more. No result is renumbered.
 
 ## 0. Status
 
@@ -66,6 +68,7 @@ is renumbered.
 | Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
 | H3 with the price bound | Theorem 8.10 | (T), and (A1-NS) when `A1-NS` is listed (v2); a certificate that uses `price` lists `T` or `T+AL` | `Cert2.check_sound_price`, `Cert2.price_of_check` |
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
+| Work bound rounded per plane | Proposition 3.9 | (H) for the durations to $C_I$ or to $C_G$; $p \ge 1$ for the comparison with $W$ | `Feasible.workBoundPlus_le_makespan`, `workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 | Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
@@ -82,7 +85,7 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
   flights, fronts, aligned instances.
 * §2 Admissible partitions: parity matrices, and their integer, disjoint and link-forest forms.
 * §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$, two lower bounds, the
-  work bound and the price bound.
+  work bound and the price bound; the work bound rounded per plane.
 * §4 Symmetric front: achievability, the converse under (S) and (H), the front (H1); an optimal plan
   with extra landings, why (H) is needed, and why the papers' greedies are not exact; one partition for
   a family of objectives.
@@ -664,6 +667,29 @@ at least $s\,c_{\min} = 4$, and two landings in city 2 per plane have $2e(Y_k) =
 The prices of (d) are the duals of a linear relaxation; `doc/theory/checks/price_bound.py` computes
 such prices and checks the bound against the least cost of a plan. The solver searches prices by
 supergradient ascent, and a certificate states them in the kind `price` (Theorem 8.10).
+
+**Proposition 3.9 (the work bound rounded per plane).** Let $\Phi_0 = \min_i (d_i + \bar d_i)$ and
+$$W^+ = 2\Big\lceil \frac{t\,\Phi_0}{p} \Big\rceil - \Phi_0 .$$
+(a) Assume (H), or (H) for the durations to $C_G$, as in Proposition 3.7(b), and $p \ge 1$. Every
+feasible plan has makespan at least $W^+$. (b) Let $1 \le p \le t$, and let $W = \lceil s\,\Phi_0/p
+\rceil$ be the bound of Proposition 3.7(b). Then $W \le W^+ \le W + 1$.
+
+*Lean:* `le_ceil_div_mul`, `ceil_div_mul_lt`, `workBoundPlus`, `Feasible.workBoundPlus_le_makespan`,
+`workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ` (Guarantees.lean).
+
+*Proof.* (a) By Proposition 3.7(a) for a potential of Proposition 3.7(b) with $\Phi = \Phi_0$, a
+feasible plan with makespan $M$ has $t\,\Phi_0 \le p\,\lfloor (M + \Phi_0)/2\rfloor$. So the integer
+$\lfloor (M + \Phi_0)/2\rfloor$ is at least $u = \lceil t\,\Phi_0/p\rceil$, and $M + \Phi_0 \ge 2u$.
+
+(b) $u$ is the integer with $t\,\Phi_0 \le u\,p < t\,\Phi_0 + p$, and $W$ the one with $s\,\Phi_0 \le
+W\,p < s\,\Phi_0 + p$. As $s\,\Phi_0 = 2t\,\Phi_0 - p\,\Phi_0 \le (2u - \Phi_0)\,p$, $W \le 2u - \Phi_0
+= W^+$. As $W\,p + p\,\Phi_0 \ge 2t\,\Phi_0 > (2u - 2)\,p$, $W + \Phi_0 + 2 > 2u$, that is $W^+ \le W +
+1$. $\square$
+
+$W$ rounds once, after the sum over the planes; $W^+$ rounds the rise of each plane, which is a whole
+number, before the sum. The kind `work` of a certificate checks $W$ (Theorem 8.9), not $W^+$. In Lean,
+(a) holds for every $p$ and (b) for every $p \ge 1$, with $W$ written $\lceil (2t - p)\,\Phi_0/p\rceil$
+and the subtractions truncated at 0.
 
 ## 4. Symmetric front
 
@@ -2738,6 +2764,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 8.10 (v2 checker, the price bound), added to revision 3 |
 | — | Corollary 5.19 (two planes) and Example 5.20 (harmful waiting under (AΔ)), added to revision 3 |
 | — | Theorem 5.21 (as many planes as passengers) and Theorem 5.22 (the fastest point when $p$ divides $t$), added to revision 3 |
+| — | Proposition 3.9 (the work bound rounded per plane), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.
