@@ -22,10 +22,10 @@ default command), on the same instances, one after the other in the same process
 
 Every certificate of the default command is checked by `zeno check` and by the Lean `zeno-check`.
 
-Pass: the two arms have the same points on every instance; no item certified before is uncertified
-after; nothing certified after is in E18's class a (0 contradictions with the flow model), and
-nothing in a class where E18's program found no prices; no checker rejects a certificate; no
-checker accepts a mutant that must be rejected; no instance fails. The shares and the times are
+Pass: on every instance where neither run reached the time limit (--refine-seconds, a wall clock),
+the two arms have the same points and no item certified before is uncertified after; nothing certified after is in E18's class a (0 contradictions with the flow model), and
+nothing in a class where E18's program found no prices; zeno writes a certificate whenever it
+reports a front exact, and no checker rejects one; no checker accepts a mutant that must be rejected; no instance fails. The shares and the times are
 measurements.
 
 The design, the sizes and the limits are in README.md; the constants below are that design.
@@ -298,6 +298,29 @@ def ident(r: dict) -> str:
     return f"{r['family']}-n{r['n']}p{r['p']}t{r['t']}-{r['index']}"
 
 
+def time_limited(row: dict) -> bool:
+    """An arm reached --refine-seconds: zeno stops refining and starts no price search after it, by the
+    wall clock, so the points and the searches of such a run are not a function of the instance."""
+    return any(row[arm]["seconds"] >= E15.REFINE_SECONDS or row[arm]["price"]["out_of_time"] > 0 for arm in ARMS)
+
+
+def compare(rows: list[dict], problems: list[str], lost: list[str], limited: dict) -> None:
+    """The two arms of every instance: the same points, and nothing certified before that is not after.
+    A difference on an instance that reached the time limit is counted apart."""
+    for r in rows:
+        late = time_limited(r)
+        limited["instances"] += late
+        if not r["same_front"]:
+            if late:
+                limited["different_points"].append(ident(r))
+            else:
+                problems.append(f"{ident(r)}: the two arms have different points")
+            continue
+        for name, b, a in zip(item_names(r), r["before"]["items"], r["after"]["items"]):
+            if b[0] and not a[0]:
+                (limited["lost_items"] if late else lost).append(f"{ident(r)} item {name}")
+
+
 def item_names(row: dict) -> list[str]:
     return ["fastest", *[str(k) for k in range(len(row["after"]["items"]) - 1)]]
 
@@ -365,13 +388,12 @@ def main() -> int:
         for x in csv.DictReader(f):
             e18_items[(x["family"], int(x["n"]), int(x["p"]), int(x["t"]), int(x["index"]), x["item"])] = x
     recs, lost, unknown = [], [], 0
+    limited = {"instances": 0, "different_points": [], "lost_items": []}
+    compare(aok, problems, lost, limited)
     for r in aok:
         if not r["same_front"]:
-            problems.append(f"{ident(r)}: the two arms have different points")
             continue
         for name, b, a in zip(item_names(r), r["before"]["items"], r["after"]["items"]):
-            if b[0] and not a[0]:
-                lost.append(f"{ident(r)} item {name}")
             if b[0]:
                 continue
             x = e18_items.get((r["family"], r["n"], r["p"], r["t"], r["index"], name))
@@ -450,13 +472,7 @@ def main() -> int:
     brows = [r for cell in cached_map(cache, "e15", run_cell, [{"task": list(c), "keep": False} for c in bcells], cell_key) for r in cell]
     bfailed = [r for r in brows if r["status"] != "ok"]
     bok = [r for r in brows if r["status"] == "ok"]
-    for r in bok:
-        if not r["same_front"]:
-            problems.append(f"{ident(r)}: the two arms have different points")
-            continue
-        for name, b, a in zip(item_names(r), r["before"]["items"], r["after"]["items"]):
-            if b[0] and not a[0]:
-                lost.append(f"{ident(r)} item {name}")
+    compare(bok, problems, lost, limited)
     margins = {"family": lambda r: r["family"], "n": lambda r: r["n"], "p": lambda r: r["p"], "r = t - p": lambda r: r["t"] - r["p"],
                "family and n": lambda r: f"{r['family']}, n = {r['n']}"}
     e15 = {"all": coverage(bok), "by": {}}
@@ -478,6 +494,8 @@ def main() -> int:
                           **{f"seconds_{q}_{arm}": c[arm]["seconds"][q] for arm in ARMS for q in ("median", "p95")}})
     bchecks = checks(bok)
 
+    problems += [f"{ident(r)}: zeno reports the front exact and writes no certificate" for r in aok + bok
+                 if r["after"]["exact"] and not r["after"]["certificate"]]
     rejected = [f"{ident(r)}: {name} {r[f'{name}_tail']}" for r in aok + bok if r["after"]["certificate"] for name in ("cpp", "lean")
                 if r[f"{name}_check"] == "rejected"]
     failed = afailed + bfailed
@@ -502,6 +520,7 @@ def main() -> int:
                 "denominators_stated": program_denominators(bok)},
         "contradictions": contradictions, "problems": problems[:50], "problems_count": len(problems),
         "lost_items": lost[:50], "lost_items_count": len(lost), "rejected_certificates": rejected[:50],
+        "time_limited": limited,
         "failed": len(failed), "failed_list": [{k: r.get(k) for k in ("family", "n", "p", "t", "index", "status", "error")} for r in failed[:50]],
         "files": {"cells": "cells.csv", "items": "items.csv", "tables": "tables.md"},
     }
@@ -520,10 +539,11 @@ def main() -> int:
     fa, fb = fronts["both"], e15["all"]
     result = C.Result(
         name=NAME, claim=CLAIM, seed=SEED, passed=passed,
-        criterion="the solver with the switch price-program off and on has the same points on every instance; no fastest point or "
-                  "gap certified with the switch off is uncertified with it on; no item certified with it on is one where the flow "
-                  "model of all plans has a better plan (E18's class a), nor one where E18's program found no prices; no checker "
-                  "rejects a certificate of the default command; no checker accepts a mutant that must be rejected; no instance "
+        criterion="on every instance where neither run reached --refine-seconds, the solver with the switch price-program off and on "
+                  "has the same points, and no fastest point or gap certified with the switch off is uncertified with it on (the "
+                  "differences on the instances that reached the time limit are counted apart); no item certified with it on is one where the flow "
+                  "model of all plans has a better plan (E18's class a), nor one where E18's program found no prices; the default "
+                  "command writes a certificate whenever it reports a front exact, and no checker rejects one; no checker accepts a mutant that must be rejected; no instance "
                   "fails. The shares and the times are measurements, not a criterion",
         metrics=metrics,
         sizes={"e18": {"families": {f: {"n": [n for n in E18.NS[f] if ONLY_NS is None or n in ONLY_NS], "p_t": [list(q) for q in E18.PT[f]],
@@ -545,7 +565,8 @@ def main() -> int:
                     f"{fb['after']['exact']['count']} after; seconds per instance, median {fb['before']['seconds']['median']} before "
                     f"and {fb['after']['seconds']['median']} after, 95% quantile {fb['before']['seconds']['p95']} and "
                     f"{fb['after']['seconds']['p95']}. {len(contradictions)} contradictions, {len(problems)} problems, {len(lost)} "
-                    f"items lost, {len(rejected)} certificates rejected, {len(unsound)} mutants accepted that must be rejected. "
+                    f"items lost ({limited['instances']} instances reached the time limit: {len(limited['different_points'])} of them "
+                    f"have different points in the two arms and {len(limited['lost_items'])} items are certified before only), {len(rejected)} certificates rejected, {len(unsound)} mutants accepted that must be rejected. "
                     "Timings on a shared machine: indicative only.",
         binaries=[C.ZENO, C.LEAN_CHECK, E18.VERIFY],
     )
@@ -659,7 +680,11 @@ def write_tables() -> None:
     out += ["", f"Accepted although they must be rejected: {len(mut['unsound_acceptances'])}.", "",
             "## Verdict", "", f"Contradictions with the flow model (items certified after in E18's class a): {len(m['contradictions'])}. "
             f"Problems: {m['problems_count']}. Items certified before and not after: {m['lost_items_count']}. Certificates rejected: "
-            f"{len(m['rejected_certificates'])}. Instances failed: {m['failed']}.", ""]
+            f"{len(m['rejected_certificates'])}. Instances failed: {m['failed']}.", "",
+            f"Instances where a run reached the time limit (`--refine-seconds`), counted apart: {m['time_limited']['instances']}. Of them, "
+            f"with different points in the two arms: {len(m['time_limited']['different_points'])} "
+            f"({', '.join(m['time_limited']['different_points']) or 'none'}); items certified before and not after: "
+            f"{len(m['time_limited']['lost_items'])} ({', '.join(m['time_limited']['lost_items']) or 'none'}).", ""]
     (results / "tables.md").write_text("\n".join(out))
 
 
