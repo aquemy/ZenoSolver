@@ -293,6 +293,16 @@ lean_partial = "ZenoFront.priceWeight, ZenoFront.legWeight, ZenoFront.legPrice, 
 paper        = "Proposition 3.8, doc/theory/exact-front.md §3"
 created      = "2026-11-30"
 
+[claims.prop-work-bound-plus]
+label        = "Proposition 3.9"
+kind         = "proposition"
+statement    = "Proposition 3.9 (the work bound rounded per plane): Let Φ₀ = min_i (d_i + d̄_i) and W⁺ = 2⌈t·Φ₀/p⌉ − Φ₀. (a) Assume (H), or (H) for the durations to C_G, and p ≥ 1. Every feasible plan has makespan at least W⁺. (b) Let 1 ≤ p ≤ t and W = ⌈s·Φ₀/p⌉, the bound of Proposition 3.7(b). Then W ≤ W⁺ ≤ W + 1. Lean form: ⌈a/p⌉ is (a + p − 1)/p in ℕ and the subtractions are truncated at 0; (a) is proved for every p and (b) for every p ≥ 1, with W = ⌈(2t − p)·Φ₀/p⌉ (workBound)."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.workBoundPlus_le_makespan, ZenoFront.workBound_le_workBoundPlus, ZenoFront.workBoundPlus_le_workBound_succ"
+lean_partial = "ZenoFront.workBoundPlus, ZenoFront.le_ceil_div_mul, ZenoFront.ceil_div_mul_lt"
+paper        = "Proposition 3.9, doc/theory/exact-front.md §3; Proposition 2.1 of doc/theory/guarantees.md"
+created      = "2026-12-03"
+
 # ===========================================================================
 # 4. Symmetric front
 # ===========================================================================
@@ -577,6 +587,26 @@ lean         = "ZenoFront.TriWaiting.net_ATri, ZenoFront.TriWaiting.net_ATriHub2
 lean_partial = "ZenoFront.Sched.Valid.sum_load_eq, ZenoFront.TriWaiting.schedDominated, ZenoFront.TriWaiting.sum_load_add_three_mul_cost, ZenoFront.TriWaiting.sum_roleLoad_add_three_mul_cost, ZenoFront.TriWaiting.loads_eq_of_cost_le, ZenoFront.TriWaiting.plane_cases, ZenoFront.TriWaiting.cfg5, ZenoFront.TriWaiting.sched6, ZenoFront.TriWaiting.sched6_valid, ZenoFront.TriWaiting.sched6_tmpl"
 paper        = "Example 5.20, doc/theory/exact-front.md §5; Example 6.1 of doc/theory/flow-configurations.md"
 created      = "2026-12-01"
+
+[claims.thm-front-t-eq-p]
+label        = "Theorem 5.21"
+kind         = "theorem"
+statement    = "Theorem 5.21 (as many planes as passengers): Assume (H) and t ≥ 1; nothing else is assumed on the durations or on the central table. (a) For every number of planes, every feasible plan with cost C and makespan M has a central city x with w_x = d_x + d̄_x ≤ M and t·c_x ≤ C. (b) Let p = t. For every central city x, and without (H), (t·c_x, w_x) is the point of a feasible plan; under (H), 𝓕 = Min {(t·c_x, w_x) : x a central city}. Lean form: (b) is stated for Plan n t t, the plans of t planes and t passengers."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.exists_cross_city_mul_cost_le, ZenoFront.crossPoints_subset_achievable, ZenoFront.minimal_achievable_iff_crossPoints_of_eq"
+lean_partial = "ZenoFront.endTime_le_of_forall_arr_le, ZenoFront.Feasible.arr_le_planMakespan, ZenoFront.exists_plan_replicate, ZenoFront.Feasible.exists_pax_cross_landing, ZenoFront.crossPoints, ZenoFront.achievable_dominated_crossPoints"
+paper        = "Theorem 5.21, doc/theory/exact-front.md §5; Theorem 3.1 of doc/theory/guarantees.md"
+created      = "2026-12-03"
+
+[claims.thm-fastest-point-dvd]
+label        = "Theorem 5.22"
+kind         = "theorem"
+statement    = "Theorem 5.22 (the fastest point when p divides t): Let t = q·p with q ≥ 1 and p ≥ 1, Φ₀ = min_x w_x with w_x = d_x + d̄_x, and x₀ a central city with w_{x₀} = Φ₀. (a) For all durations and every central table, some feasible plan has makespan (2q − 1)·Φ₀ and cost s·c_{x₀}; under (H), or under (H) for the durations to C_G, every feasible plan has makespan at least (2q − 1)·Φ₀, which is the bound W of Proposition 3.7(b). (b) Assume (T), and d_x ≥ 1 and d̄_x ≥ 1 for every central city; let c₀ = min{c_x : w_x = Φ₀}. Every feasible plan of makespan at most (2q − 1)·Φ₀ costs at least s·c₀, and every leg of it that leaves a hub lands in a city x with w_x = Φ₀. So (s·c₀, (2q − 1)·Φ₀) is the point of a feasible plan, no feasible plan is faster, and no feasible plan with this makespan is cheaper: it is the point of 𝓕 with the least makespan. Lean form: the plans are Plan n (q·p) p; x₀ is a city with w_{x₀} ≤ w_i for all i, and in (b) with c_{x₀} ≤ c_i for every i with w_i = w_{x₀}, so c₀ = c_{x₀} and Φ₀ = w_{x₀}."
+status       = "math.machine-checked"
+lean         = "ZenoFront.exists_plan_replicate, ZenoFront.workBound_of_dvd, ZenoFront.fastest_makespan_of_dvd, ZenoFront.Feasible.wcross_eq_of_src_isHub, ZenoFront.Feasible.fastest_cost_of_dvd, ZenoFront.fastest_point_of_dvd, ZenoFront.minimal_achievable_fastest_of_dvd"
+lean_partial = "ZenoFront.Feasible.fastest_le_makespan_of_dvd, ZenoFront.minOf_wcross_eq, ZenoFront.Network.IsPotential.legRise_add_legFall_eq, ZenoFront.Feasible.mul_le_sum_riseSum, ZenoFront.Feasible.legRise_add_legFall_eq_of_makespan_le, ZenoFront.hubDepartures, ZenoFront.hubDepartures_add_final, ZenoFront.PlaneFeasible.hubDepartures_eq, ZenoFront.Feasible.le_sum_hubDepartures, ZenoFront.hubDepartures_mul_le_landCostSum"
+paper        = "Theorem 5.22, doc/theory/exact-front.md §5; Theorem 3.2 of doc/theory/guarantees.md"
+created      = "2026-12-03"
 
 # ===========================================================================
 # 6. Algorithm
