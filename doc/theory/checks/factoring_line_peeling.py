@@ -199,7 +199,35 @@ class Remaining:
         return u, v
 
 
-def close_panel(panel, degree=2):
+SELECTORS = ("rank", "direct")
+
+
+def select_prefix(remaining, limit, selector, extra_work):
+    """Yield a fixed lexicographic prefix; keep direct diagnostics separate."""
+    require(selector in SELECTORS, "unknown selector")
+    if selector == "rank":
+        for rank in range(1, limit + 1):
+            yield remaining.select(rank)
+        return
+    from factoring_direct_select import select_first
+    points, diagnostics = select_first(remaining.panel, remaining.lines, limit)
+    require(len(points) == limit, "direct selector returned an incomplete prefix")
+    require(points == sorted(set(points)), "direct prefix not distinct and ordered")
+    for key, value in diagnostics.items():
+        require(key.startswith("direct_") and integer(value) and value >= 0,
+                "invalid direct work counter")
+        extra_work[key] = (max(extra_work.get(key, 0), value) if key.endswith("_max_depth")
+                           else extra_work.get(key, 0) + value)
+    for point in points:
+        require(inside(remaining.panel, point)
+                and all(a * point[0] + b * point[1] != c
+                        for a, b, c in remaining.lines), "invalid direct point")
+        remaining.work.select_requests += 1
+        remaining.work.sampled_points += 1
+        yield point
+
+
+def close_panel(panel, degree=2, selector="rank"):
     """Return an exact finite-cover candidate, or an unresolved result.
 
     Work counts are selected arithmetic categories, not a time or bit-cost sum.
@@ -207,24 +235,26 @@ def close_panel(panel, degree=2):
     """
     validate_panel(panel)
     require(integer(degree) and degree >= 1)
-    work, lines, total = Work(), [], None
+    require(selector in SELECTORS, "unknown selector")
+    require(selector != "direct" or degree <= 2,
+            "direct selector supports degree at most two")
+    work, lines, total, extra_work = Work(), [], None, {}
     while True:
         remaining = Remaining(panel, lines, work)
         count = remaining.count()
         if total is None:
             total = count
         if count <= degree * degree:
-            points = [remaining.select(i) for i in range(1, count + 1)]
+            points = list(select_prefix(remaining, count, selector, extra_work))
             certificate = dict(schema_version=1, panel=identity(panel), degree_budget=degree,
                                lines=[list(line) for line in lines],
                                exception_points=[list(point) for point in points],
                                candidate_count=total)
-            return dict(status="closed", certificate=certificate, work=asdict(work))
+            return dict(status="closed", certificate=certificate, work=dict(asdict(work), **extra_work))
         if len(lines) == degree:
-            return dict(status="unresolved", certificate=None, work=asdict(work))
+            return dict(status="unresolved", certificate=None, work=dict(asdict(work), **extra_work))
         residues = {}
-        for rank in range(1, degree * degree + 2):
-            point = remaining.select(rank)
+        for point in select_prefix(remaining, degree * degree + 1, selector, extra_work):
             residue = point[0] % degree, point[1] % degree
             if residue in residues:
                 lines.append(through(residues[residue], point))

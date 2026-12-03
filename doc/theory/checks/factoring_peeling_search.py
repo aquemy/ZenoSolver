@@ -12,17 +12,18 @@ from math import isqrt
 from factoring_adaptive import make_cell, children, cell_panel
 from factoring_line_peeling import (Remaining, Work, close_panel, identity,
                                     integer, normalize_line, recover_factors,
-                                    require)
+                                    require, SELECTORS, select_prefix)
 from factoring_moments import panel_moments
 from factoring_symbolic import Panel, ceil_cuberoot, lattice_for_residue
 
 
-CLOSURES = ("peel_two", "lazy_rank_four", "count_first_rank_four")
+CLOSURES = ("peel_two", "lazy_rank_four", "count_first_rank_four", "width_52")
 
 
-def rank_four_cover(panel):
+def rank_four_cover(panel, selector="rank"):
     """Moment rank closure, plus enumeration when at most four points remain."""
     moments, work = panel_moments(panel), Work()
+    extra_work = {}
     count, lat = moments["count"], panel.lattice
     lines, points = [], []
     if count == 0:
@@ -38,35 +39,35 @@ def rank_four_cover(panel):
                                 c - a * lat.a0 - b * lat.ybase)]
     elif count <= 4:
         remaining = Remaining(panel, work=work)
-        points = [remaining.select(i) for i in range(1, count + 1)]
+        points = list(select_prefix(remaining, count, selector, extra_work))
     else:
         return None, asdict(work)
     certificate = dict(schema_version=1, panel=identity(panel), degree_budget=2,
                        lines=[list(line) for line in lines],
                        exception_points=[list(point) for point in points],
                        candidate_count=count)
-    return certificate, asdict(work)
+    return certificate, dict(asdict(work), **extra_work)
 
 
-def count_first_rank_four_cover(panel):
+def count_first_rank_four_cover(panel, selector="rank"):
     """The same rank-plus-four condition with counting before moment work."""
-    work = Work()
+    work, extra_work = Work(), {}
     remaining = Remaining(panel, work=work)
     count = remaining.count()
     if count <= 4:
-        points = [remaining.select(i) for i in range(1, count + 1)]
+        points = list(select_prefix(remaining, count, selector, extra_work))
         certificate = dict(schema_version=1, panel=identity(panel), degree_budget=2,
                            lines=[], exception_points=[list(point) for point in points],
                            candidate_count=count)
-        return certificate, asdict(work), 0
-    certificate, extra_work = rank_four_cover(panel)
+        return certificate, dict(asdict(work), **extra_work), 0
+    certificate, extra_work = rank_four_cover(panel, selector)
     combined = asdict(work)
     for key, value in extra_work.items():
-        combined[key] += value
+        combined[key] = combined.get(key, 0) + value
     return certificate, combined, 1
 
 
-def factor(n, closure="peel_two"):
+def factor(n, closure="peel_two", selector="rank"):
     """Find a proper divisor or produce a checked complete negative cover.
 
     Uses a lazy, left-first stack. The returned proof is always retained, while
@@ -75,6 +76,7 @@ def factor(n, closure="peel_two"):
     """
     require(integer(n) and n >= 2, "n must be an integer at least two")
     require(closure in CLOSURES, "unknown closure")
+    require(selector in SELECTORS, "unknown selector")
     stats = dict(n=n, nodes=0, analyses=0, panels=0, moment_calls=0,
                  interval_splits=0, covers=0, abscissas=0, max_depth=0,
                  line_leaves=0, exception_leaves=0, empty_leaves=0,
@@ -86,7 +88,8 @@ def factor(n, closure="peel_two"):
         require(divisor is None or 1 < divisor < n and n % divisor == 0)
         return dict(schema_version=1, n=n, closure=closure, factor=divisor,
                     cofactor=n // divisor if divisor is not None else None,
-                    reason=reason, stats=stats, roots=roots)
+                    reason=reason, stats=stats, roots=roots,
+                    **({"selector": selector} if selector != "rank" else {}))
 
     if n % 2 == 0:
         return done(2 if n > 2 else None, "even")
@@ -116,19 +119,29 @@ def factor(n, closure="peel_two"):
             panel = cell_panel(n, cell)
             stats["panels"] += 1
             if closure == "peel_two":
-                generated = close_panel(panel, 2)
+                generated = close_panel(panel, 2, selector)
+                certificate, work = generated["certificate"], generated["work"]
+            elif closure == "width_52":
+                from factoring_width_closure import close_panel_width
+                generated = close_panel_width(panel, max_layers=52)
                 certificate, work = generated["certificate"], generated["work"]
             elif closure == "lazy_rank_four":
-                certificate, work = rank_four_cover(panel)
+                certificate, work = rank_four_cover(panel, selector)
                 stats["moment_calls"] += 1
             else:
-                certificate, work, moment_calls = count_first_rank_four_cover(panel)
+                certificate, work, moment_calls = count_first_rank_four_cover(panel, selector)
                 stats["moment_calls"] += moment_calls
             for key, value in work.items():
-                stats["work"][key] += value
+                stats["work"][key] = (max(stats["work"].get(key, 0), value)
+                                      if key.endswith("_max_depth")
+                                      else stats["work"].get(key, 0) + value)
             if certificate is not None:
                 # Recovery invokes the independent rational-edge cover checker.
-                divisors = recover_factors(panel, certificate)
+                if closure == "width_52":
+                    from factoring_width_closure import recover_width_factors
+                    divisors = recover_width_factors(panel, certificate)
+                else:
+                    divisors = recover_factors(panel, certificate)
                 node.update(kind="cover", certificate=certificate)
                 stats["covers"] += 1
                 stats["line_leaves"] += bool(certificate["lines"])
@@ -158,6 +171,7 @@ def verify_result(n, result):
         require(integer(result["schema_version"]) and result["schema_version"] == 1)
         require(integer(result["n"]) and result["n"] == n)
         require(result["closure"] in CLOSURES)
+        require(result.get("selector", "rank") in SELECTORS)
         divisor = result["factor"]
         if divisor is not None:
             return (integer(divisor) and 1 < divisor < n and n % divisor == 0
@@ -200,9 +214,14 @@ def verify_result(n, result):
                 require(set(node) == {"cell", "kind", "certificate"} and a < b)
                 require(type(node["certificate"]) is dict
                         and integer(node["certificate"]["degree_budget"])
-                        and node["certificate"]["degree_budget"] == 2)
+                        and node["certificate"]["degree_budget"]
+                        == (52 if result["closure"] == "width_52" else 2))
                 panel = Panel(n, a, b, lattice)
-                require(not recover_factors(panel, node["certificate"]))
+                if result["closure"] == "width_52":
+                    from factoring_width_closure import recover_width_factors
+                    require(not recover_width_factors(panel, node["certificate"]))
+                else:
+                    require(not recover_factors(panel, node["certificate"]))
             else:
                 return False
         return True
