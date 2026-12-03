@@ -214,6 +214,31 @@ jobs:
           python3 doc/theory/checks/factoring_sieved_timing_audit.py --output doc/theory/checks/factoring_sieved_timing_audit_results.json
           python3 -O doc/theory/checks/factoring_sieved_timing_audit.py --output /tmp/factoring-sieved-timing-audit-optimized.json
           cmp doc/theory/checks/factoring_sieved_timing_audit_results.json /tmp/factoring-sieved-timing-audit-optimized.json
+      - name: Reproduce sparse-baby arithmetic and complete coverage
+        run: |
+          python3 doc/theory/checks/factoring_sparse_babies_controls.py --output doc/theory/checks/factoring_sparse_babies_results.json
+          python3 -O doc/theory/checks/factoring_sparse_babies_controls.py --output /tmp/factoring-sparse-babies-optimized.json
+          cmp doc/theory/checks/factoring_sparse_babies_results.json /tmp/factoring-sparse-babies-optimized.json
+          python3 doc/theory/checks/factoring_sparse_layout_controls.py --output doc/theory/checks/factoring_sparse_layout_results.json
+          python3 -O doc/theory/checks/factoring_sparse_layout_controls.py --output /tmp/factoring-sparse-layout-optimized.json
+          cmp doc/theory/checks/factoring_sparse_layout_results.json /tmp/factoring-sparse-layout-optimized.json
+          python3 doc/theory/checks/factoring_sparse_layout_controls.py --profile --output doc/theory/checks/factoring_sparse_layout_profile.json
+          python3 -O doc/theory/checks/factoring_sparse_layout_controls.py --profile --output /tmp/factoring-sparse-layout-profile-optimized.json
+          cmp doc/theory/checks/factoring_sparse_layout_profile.json /tmp/factoring-sparse-layout-profile-optimized.json
+          python3 doc/theory/checks/factoring_sparse_layout_controls.py --profile --mask hyperbola --output doc/theory/checks/factoring_sparse_hyperbola_profile.json
+          python3 -O doc/theory/checks/factoring_sparse_layout_controls.py --profile --mask hyperbola --output /tmp/factoring-sparse-hyperbola-profile-optimized.json
+          cmp doc/theory/checks/factoring_sparse_hyperbola_profile.json /tmp/factoring-sparse-hyperbola-profile-optimized.json
+          python3 doc/theory/checks/factoring_sparse_search_controls.py --output doc/theory/checks/factoring_sparse_search_controls_results.json
+          python3 -O doc/theory/checks/factoring_sparse_search_controls.py --output /tmp/factoring-sparse-search-optimized.json
+          cmp doc/theory/checks/factoring_sparse_search_controls_results.json /tmp/factoring-sparse-search-optimized.json
+          python3 doc/theory/checks/factoring_sparse_comparison.py --output doc/theory/checks/factoring_sparse_comparison_results.json
+          python3 -O doc/theory/checks/factoring_sparse_comparison.py --output /tmp/factoring-sparse-comparison-optimized.json
+          cmp doc/theory/checks/factoring_sparse_comparison_results.json /tmp/factoring-sparse-comparison-optimized.json
+      - name: Audit frozen sparse timing evidence without retiming
+        run: |
+          python3 doc/theory/checks/factoring_sparse_timing_audit.py --output doc/theory/checks/factoring_sparse_timing_audit_results.json
+          python3 -O doc/theory/checks/factoring_sparse_timing_audit.py --output /tmp/factoring-sparse-timing-audit-optimized.json
+          cmp doc/theory/checks/factoring_sparse_timing_audit_results.json /tmp/factoring-sparse-timing-audit-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
