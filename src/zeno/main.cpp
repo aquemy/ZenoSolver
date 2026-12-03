@@ -473,8 +473,10 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     writeStatsFile(statsJson, instance, result);
     if(certificate)
     {
-        if(std::ranges::any_of(result.gapProof, [](zeno::GapProof proof) { return proof == zeno::GapProof::Open; }))
-            throw std::runtime_error("no certificate: the front is a bracket with open gaps");
+        // A gap that the bracket left open and prices certify is not open (BracketResult::exact).
+        for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+            if(result.gapProof[i] == zeno::GapProof::Open && !byPrice(i))
+                throw std::runtime_error("no certificate: the front is a bracket with open gaps");
         if(!result.exact())
             throw std::runtime_error("no certificate: the front is a bracket, its fastest makespan is not certified");
         auto out = openOutput(*certificate);
