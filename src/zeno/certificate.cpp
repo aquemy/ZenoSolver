@@ -295,6 +295,10 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         throw std::invalid_argument("the front is not exact: some gaps are open, so there is no certificate");
     if(result.plans.size() != result.upper.size())
         throw std::invalid_argument("makeBracketCertificate: the result has no plans (SolveOptions::plans)");
+    // A certificate holds the hub durations only: no checker could verify
+    // the duration of a flight between two central cities.
+    if(result.fliesCentral() || std::ranges::any_of(result.plans, [&](const Plan& plan) { return fliesCentral(plan, instance.n()); }))
+        throw std::invalid_argument("makeBracketCertificate: the plan of a point flies between central cities, which a certificate cannot state");
     Certificate cert;
     cert.version = 2;
     cert.instance = instance;

@@ -4,6 +4,7 @@
 #include <zeno/instance.hpp>
 #include <zeno/reduce.hpp>
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -59,10 +60,20 @@ struct PlanCheck
 /// no code with buildPlan: every plane starts in C_I at time >= 0, chains its
 /// legs (each leg leaves where the previous one arrived, no earlier, and
 /// lasts the flight's duration) and ends in C_G; there is no C_I - C_G
-/// flight, and central-to-central flights are rejected (the front never needs
-/// them under (S) with (A1) or (AΔ), Theorem 4.5, nor under
-/// (A1-NS), Corollary 5.6); every passenger 0..t-1 starts in C_I, rides
-/// a time-ordered chain of legs and ends in C_G; a leg carries at most one
-/// passenger. Cost = sum of the landing costs, makespan = last arrival.
-[[nodiscard]] PlanCheck checkPlan(const Instance& instance, const Plan& plan);
+/// flight; every passenger 0..t-1 starts in C_I, rides a time-ordered chain
+/// of legs and ends in C_G; a leg carries at most one passenger. Cost = sum
+/// of the landing costs, makespan = last arrival.
+///
+/// Flights between central cities: with CentralLegs::Reject (the default)
+/// they are rejected, as a certificate's plans must be (a certificate holds
+/// no central flights, and the front never needs them under (S) with (A1) or
+/// (AΔ), Theorem 4.5, nor under (A1-NS), Corollary 5.6). With
+/// CentralLegs::Allow a leg between two different central cities i and j is
+/// a flight of the model and must last instance.centralFlight(i, j); a leg
+/// from a city to itself stays rejected. Nothing else changes.
+enum class CentralLegs : std::uint8_t { Reject, Allow };
+[[nodiscard]] PlanCheck checkPlan(const Instance& instance, const Plan& plan, CentralLegs central = CentralLegs::Reject);
+
+/// Whether a leg of the plan flies between two central cities (n of them).
+[[nodiscard]] bool fliesCentral(const Plan& plan, int n);
 } // namespace zeno

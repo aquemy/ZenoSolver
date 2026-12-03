@@ -122,7 +122,7 @@ Plan mirrorPlan(const Plan& plan, int n)
     return out;
 }
 
-PlanCheck checkPlan(const Instance& instance, const Plan& plan)
+PlanCheck checkPlan(const Instance& instance, const Plan& plan, CentralLegs centralLegs)
 {
     PlanCheck result;
     const int n = instance.n(), goal = n + 1;
@@ -155,15 +155,22 @@ PlanCheck checkPlan(const Instance& instance, const Plan& plan)
             if(leg.depart < time)
                 return fail(who + " leaves before it arrives");
             Time length = 0;
-            if(central(leg.from) == central(leg.to))
+            if(central(leg.from) && central(leg.to))
             {
-                if(central(leg.from))
+                if(centralLegs == CentralLegs::Reject)
                     return fail(who + " flies between two central cities");
-                return fail(who + " flies between C_I and C_G, or stays put");
+                if(leg.from == leg.to)
+                    return fail(who + " flies from a central city to itself");
+                length = instance.centralFlight(leg.from - 1, leg.to - 1);
             }
-            const int city = central(leg.from) ? leg.from : leg.to;
-            const int hub = central(leg.from) ? leg.to : leg.from;
-            length = hub == 0 ? instance.d[at(city - 1)] : instance.dbar[at(city - 1)];
+            else if(central(leg.from) == central(leg.to))
+                return fail(who + " flies between C_I and C_G, or stays put");
+            else
+            {
+                const int city = central(leg.from) ? leg.from : leg.to;
+                const int hub = central(leg.from) ? leg.to : leg.from;
+                length = hub == 0 ? instance.d[at(city - 1)] : instance.dbar[at(city - 1)];
+            }
             if(leg.arrive != leg.depart + length)
                 return fail(who + " has a flight of the wrong duration");
             if(central(leg.to))
@@ -214,5 +221,14 @@ PlanCheck checkPlan(const Instance& instance, const Plan& plan)
     result.cost = cost;
     result.makespan = makespan;
     return result;
+}
+
+bool fliesCentral(const Plan& plan, int n)
+{
+    for(const auto& legs : plan.planes)
+        for(const Leg& leg : legs)
+            if(leg.from >= 1 && leg.from <= n && leg.to >= 1 && leg.to <= n)
+                return true;
+    return false;
 }
 } // namespace zeno

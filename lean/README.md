@@ -138,7 +138,10 @@ Timings on an Apple-silicon laptop (M4 Max), for the compiled checker
   * version 2, one plane (`v2-odd-*`): the one-plane certificate of `accepted/v2-odd-crossed.cert`
     without `H`, with `T` in its place, with a cost or the first makespan lowered, without one of
     its points, with a gap or the fastest point as `relaxed`, and a certificate of two planes whose
-    bounds were replaced by `odd`.
+    bounds were replaced by `odd`;
+  * version 2, a plan with a central flight (`v2-central-leg.cert`): Example 5.10 with the plan of
+    makespan 8 that `zeno` finds and the bounds it computes. Nothing in it is false, but the format
+    holds no central flights, so `legOK` rejects the leg between two central cities.
 
 The `v2-*` certificates are version 2 certificates of non-symmetric instances (`relaxed`,
 `roles`, `lagrangian`, `balanced` and `search` bounds; `v2-search-prop65.cert` is the

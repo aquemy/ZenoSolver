@@ -10,7 +10,10 @@ namespace zeno
 /// benchmarks (bench/tools/ablation.py): the same binary times each
 /// optimisation alone, against all of them off. Every optimisation is exact:
 /// a switch changes the work done, never the front, nor the soundness of a
-/// bracket. All switches default to on, except thread-pool.
+/// bracket. All switches default to on, except thread-pool. One switch is not
+/// an optimisation: run-configs adds achieved points (simulated plans) to a
+/// bracket that is not exact; it leaves an exact front as it is, and the
+/// soundness of a bracket too.
 struct Switches
 {
     /// forest-prune: the level programs drop partial structures whose cost
@@ -57,6 +60,15 @@ struct Switches
     /// the same: the bracket's upper points of one plane are the odd
     /// multisets. Off, the gaps are certified only by the bracket's own bounds.
     bool onePlane = true;
+    /// run-configs: on a non-symmetric instance with t = p + 1, two planes or
+    /// more and a central table that violates (A1-NS), solveBracket also
+    /// builds the run configurations (zeno/run_configs.hpp), plans that may
+    /// fly between central cities, and keeps those that no achieved point
+    /// weakly dominates. Each is checked by simulation. Unlike the other
+    /// switches it changes the points of a bracket: it adds achieved points.
+    /// It adds no bound, so it certifies nothing by itself, and a front that
+    /// is exact without it is the same with it.
+    bool runConfigs = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.

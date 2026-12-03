@@ -138,6 +138,12 @@ def verdicts(data):
             "flights": data["flights"]}
 
 
+# The experiment measures zeno's bounds on the points of the plans without central flight, as the solver was
+# when it was run. Since then zeno also flies central flights when t = p + 1 (the run configurations, measured
+# in E17); the switch keeps them out, so that a rerun repeats the committed results.
+PLANS = ["--switches", "run-configs=off"]
+
+
 def run_zeno(job):
     """zeno with price-bound off and on, REPEATS times each, interleaved: the verdicts, the wall
     times, and the certificate of the run with prices when it writes one."""
@@ -146,7 +152,7 @@ def run_zeno(job):
         args = write_data(tmp / "instance.dat", job)
         out, times = {}, {"before": [], "after": []}
         for _ in range(REPEATS):
-            for name, extra in (("before", ["--switches", "price-bound=off"]), ("after", [])):
+            for name, extra in (("before", ["--switches", "price-bound=off,run-configs=off"]), ("after", PLANS)):
                 path = tmp / f"{name}.json"
                 start = time.perf_counter()
                 r = subprocess.run([str(C.ZENO), *args, *extra, "--stats-json", str(path)], capture_output=True, text=True,
@@ -158,7 +164,7 @@ def run_zeno(job):
         if out["before"][0] != out["after"][0]:
             raise RuntimeError("the price bound changed zeno's points")
         cert = tmp / "front.cert"
-        w = subprocess.run([str(C.ZENO), *args, "--certificate", str(cert)], capture_output=True, text=True, timeout=600)
+        w = subprocess.run([str(C.ZENO), *args, *PLANS, "--certificate", str(cert)], capture_output=True, text=True, timeout=600)
         text = cert.read_text() if w.returncode == 0 and cert.exists() else None
         return {"before": verdicts(out["before"][1]), "after": verdicts(out["after"][1]),
                 "seconds_before": statistics.median(times["before"]), "seconds_after": statistics.median(times["after"]),

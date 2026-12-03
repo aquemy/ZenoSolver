@@ -46,6 +46,12 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           (simulated plans) and, on stderr, which gaps a lower bound
           certifies, and the work bound on the fastest makespan
           (Proposition 3.7), which holds whatever the central flights.
+          With one passenger more than planes (t = p + 1, two planes or
+          more) and central flights that violate (A1-NS), the achieved
+          points include plans that fly between central cities (the run
+          configurations of doc/theory/guarantees.md, Definition 7.5), each
+          checked by simulation; they add points and no bound, and a front
+          with such a plan has no certificate.
           Exact for a non-symmetric instance with one plane whose central
           flights satisfy the hub triangles through C_I (H), crossed
           durations included (Corollary 5.18; in Lean,
@@ -91,7 +97,10 @@ Solver (front):
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
                        benchmarks: name=on|off,... (all=off: every one off).
-                       Each is exact: the front does not change
+                       Each is exact: the front does not change. One switch
+                       is not an optimisation: run-configs=off drops the plans
+                       that fly between central cities (t = p + 1) from the
+                       achieved points of a bracket
   -h, --help           this help
 )";
 
@@ -405,6 +414,23 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                   : fastestByBounds ? "the fastest plan found takes " + std::to_string(fastestMakespan) + ", so W certifies it too"
                                     : "the fastest plan found takes " + std::to_string(fastestMakespan) + ", so W certifies it")
               << "\n";
+    // The run configurations (t = p + 1): achieved points only.
+    const auto count = [](const std::vector<char>& flags) { return std::ranges::count_if(flags, [](char c) { return c != 0; }); };
+    if(result.run.applied)
+    {
+        const auto runs = count(result.runPoint), central = count(result.centralFlights);
+        std::cerr << "  run configurations (t = p + 1; doc/theory/guarantees.md, Definition 7.5): ";
+        if(runs == 0)
+            std::cerr << "no plan that flies between central cities improves the achieved points";
+        else
+            std::cerr << runs << " of the " << result.upper.size() << " achieved points " << (runs == 1 ? "is the plan of a run configuration, " : "are plans of run configurations, ")
+                      << central << " with flights between central cities; each is checked by simulation and "
+                      << "certifies nothing";
+        if(!result.run.complete)
+            std::cerr << " (the enumeration stopped at its work limit, after every return route through at most " << result.run.routeCities
+                      << (result.run.routeCities == 1 ? " city)" : " cities)");
+        std::cerr << "\n";
+    }
     const auto describe = [](const zeno::PriceProof& proof) {
         return "prices on " + std::to_string(proof.prices.size()) + (proof.prices.size() == 1 ? " flight" : " flights") + ", denominator " +
                std::to_string(proof.q) + ", verified on the least central table that the hub triangles (T) allow";
@@ -439,6 +465,9 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
             throw std::runtime_error("no certificate: the front is a bracket with open gaps");
         if(!result.exact())
             throw std::runtime_error("no certificate: the front is a bracket, its fastest makespan is not certified");
+        if(result.fliesCentral())
+            throw std::runtime_error("no certificate: the plan of an achieved point flies between central cities, and a certificate holds no "
+                                     "central flights, so no checker could verify it (doc/certificate-format.md)");
         auto out = openOutput(*certificate);
         zeno::writeCertificate(out, zeno::makeBracketCertificate(instance, result));
     }
@@ -470,6 +499,10 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         // The price bound (Proposition 3.8): searched under (T) for the gaps
         // and the fastest point that no other bound holding for these flights
         // certifies, within the size caps of zeno::PriceSearchOptions.
+        const auto& rs = result.run;
+        std::cerr << "run configurations: applied " << yesNo(rs.applied) << ", timetables " << rs.timetables << ", complete " << yesNo(rs.complete)
+                  << ", routes through at most " << rs.routeCities << " cities, points " << count(result.runPoint) << ", with central flights "
+                  << count(result.centralFlights) << ", rejected " << rs.rejected << "\n";
         const auto& ps = result.price;
         std::cerr << "price bound: searched " << yesNo(ps.searched) << ", gaps tried " << ps.gapsTried << ", certified " << ps.gapsCertified
                   << ", beyond the size caps " << ps.gapsSkipped << ", fastest tried " << yesNo(ps.fastestTried) << ", certified "

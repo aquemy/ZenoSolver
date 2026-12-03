@@ -140,6 +140,11 @@ struct BracketResult;
 /// A one-plane result (BracketResult::onePlane, from solveOnePlane) gives the
 /// kind `odd` to the fastest point and to every gap, and lists "H" alone
 /// (with "S" for symmetric durations).
+///
+/// Throws std::invalid_argument when the plan of a point flies between two
+/// central cities (a run configuration, BracketResult::fliesCentral): the
+/// format holds no central flights, so neither checker could verify the
+/// duration of such a leg, and both reject it.
 [[nodiscard]] Certificate makeBracketCertificate(const Instance& instance, const BracketResult& result);
 
 void writeCertificate(std::ostream& out, const Certificate& certificate);

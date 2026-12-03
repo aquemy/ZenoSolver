@@ -395,6 +395,21 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                 {"iterations", ps.iterations},
                                                 {"evaluations", ps.evaluations},
                                                 {"seconds", ps.seconds}});
+    Json::Array runPoints, centralPoints;
+    for(std::size_t i = 0; i < result.runPoint.size(); ++i)
+        if(result.runPoint[i])
+            runPoints.push_back(i);
+    for(std::size_t i = 0; i < result.centralFlights.size(); ++i)
+        if(result.centralFlights[i])
+            centralPoints.push_back(i);
+    const auto& rs = result.run;
+    o.emplace_back("run_configurations", Json::Object{{"applied", rs.applied},
+                                                      {"timetables", rs.timetables},
+                                                      {"complete", rs.complete},
+                                                      {"route_cities", rs.routeCities},
+                                                      {"rejected", rs.rejected},
+                                                      {"points", std::move(runPoints)},
+                                                      {"central_points", std::move(centralPoints)}});
     o.emplace_back("gaps", std::move(records));
     Json(std::move(o)).write(out);
     out << "\n";
