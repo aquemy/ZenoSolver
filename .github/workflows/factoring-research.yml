@@ -141,6 +141,21 @@ jobs:
           python3 doc/theory/checks/factoring_quadratic_closure_controls.py --output doc/theory/checks/factoring_quadratic_closure_results.json
           python3 -O doc/theory/checks/factoring_quadratic_closure_controls.py --output /tmp/factoring-quadratic-closure-optimized.json
           cmp doc/theory/checks/factoring_quadratic_closure_results.json /tmp/factoring-quadratic-closure-optimized.json
+      - name: Reproduce global shared arithmetic and exact partition
+        run: |
+          python3 doc/theory/checks/factoring_global_batching_controls.py --output doc/theory/checks/factoring_global_batching_results.json
+          python3 -O doc/theory/checks/factoring_global_batching_controls.py --output /tmp/factoring-global_batching-optimized.json
+          cmp doc/theory/checks/factoring_global_batching_results.json /tmp/factoring-global_batching-optimized.json
+      - name: Reproduce hyperbola-only covers and certificate separation
+        run: |
+          python3 doc/theory/checks/factoring_hyperbola_closure_controls.py --output doc/theory/checks/factoring_hyperbola_closure_results.json
+          python3 -O doc/theory/checks/factoring_hyperbola_closure_controls.py --output /tmp/factoring-hyperbola_closure-optimized.json
+          cmp doc/theory/checks/factoring_hyperbola_closure_results.json /tmp/factoring-hyperbola_closure-optimized.json
+      - name: Reproduce complete global and curve-search integration
+        run: |
+          python3 doc/theory/checks/factoring_global_search_controls.py --output doc/theory/checks/factoring_global_search_results.json
+          python3 -O doc/theory/checks/factoring_global_search_controls.py --output /tmp/factoring-global_search-optimized.json
+          cmp doc/theory/checks/factoring_global_search_results.json /tmp/factoring-global_search-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
