@@ -33,3 +33,7 @@ v2w-crossed|-n 3 -t 3 -p 2 -d @DATA@/v2w-crossed.dat
 v2w-one|-n 2 -t 4 -p 2 -d @DATA@/v2w-one.dat
 v2p-crossed|-n 3 -t 3 -p 2 -d @DATA@/v2p-crossed.dat
 v2p-fast|-n 3 -t 5 -p 3 -d @DATA@/v2p-fast.dat
+# Version 2 with central flights (Theorem 8.12): t = p + 1 and a central table that violates (A1-NS); a plan of the
+# front flies between central cities, and the certificate lists those flights in a block `central`.
+v2c-ex510|-n 2 -t 3 -p 2 -d @DATA@/v2c-ex510.dat
+v2c-n4|-n 4 -t 4 -p 3 -d @DATA@/v2c-n4.dat

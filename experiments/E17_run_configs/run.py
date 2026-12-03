@@ -5,7 +5,8 @@ without central flight, and on the flow-model sample a better plan with central 
 for most of the fronts that were not exact. zeno now also builds the run configurations of
 doc/theory/guarantees.md (Definition 7.5) when t = p + 1, with two planes or more and a central
 table that violates (A1-NS): plans that may fly between central cities, each checked by simulation.
-They add achieved points and no bound.
+They add achieved points and no bound. The certificate of a front whose plans fly such flights
+lists them (a block `central`; Theorem 8.12 of the theory note).
 
 E17 runs E15's cells with t = p + 1 and p >= 2 again, with E15's own code (its families, seeds,
 limits, `run_instance` and `truth_instance`, imported; E15's and E16's committed results are not
@@ -15,11 +16,20 @@ touched), on the two crossed families and the two aligned controls whose tables 
   central flight, as in E15;
 * *after*: the default command.
 
+The *after* arm was first run on the solver that built the plans and wrote no certificate for a
+front with a central flight (commit 9c42615); its counts are kept as PREVIOUS. This run replaces
+it with the solver that writes those certificates, and says what became of the fronts that were
+exact without one.
+
 For every instance of the *after* arm, a second run with `--plans --stats-json` gives the plans,
 which a simulator written here re-checks (central flights included, against the instance's table),
 and which points are run configurations. The return-route value B of Theorem 7.2 of guarantees.md
 (the bottleneck over the return routes, in its closed form under (T)) is computed here from the
 instance, as a number: zeno does not use it, and nothing is certified by it.
+
+Mutants: on the certificates with a `central` block of the first draws of every cell, E8's
+mutations and six for the block (a central leg lengthened, an entry removed, changed, below what
+the listed assumption allows, listed twice, a passenger put on a leg of another plane).
 
 The truth on a sample: E15's flow model (`truth_instance`, CP-SAT with the instance's central
 flights) on E15's flow cells with t = p + 1 and p >= 2, on more instances than E15 took (TRUTH), for
@@ -27,10 +37,10 @@ the fronts of both arms.
 
 Pass: no front of the *after* arm is worse than that of the *before* arm (every point of the
 before arm is weakly dominated by a point of the after arm), and none that was certified stops
-being so; every certificate written is accepted by both checkers; zeno writes a certificate
-exactly when it reports the front exact and no plan of the front flies between central cities;
-every plan of the after arm is accepted by the simulator written here with its point; no plan was
-dropped by zeno's own simulator; the aligned controls keep their fronts; the flow model contradicts
+being so; zeno writes a certificate exactly when it reports the front exact (E15's rule), and both
+checkers accept every certificate; every plan of the after arm is accepted by the simulator
+written here with its point; no plan was dropped by zeno's own simulator; the aligned controls
+keep their fronts; no checker accepts a mutant that must be rejected; the flow model contradicts
 no certified gap or fastest point of either arm; no instance fails. The shares are measurements.
 
 `ZS_EXPERIMENT_WORKERS` sets the processes (4 by default). `ZS_E15_INSTANCES` and `ZS_E15_NS` cap
@@ -43,6 +53,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import random
 import statistics
 import subprocess
 import sys
@@ -66,6 +77,7 @@ def load(name: str, path: Path):
 
 
 E15 = load("e15_run", C.EXPERIMENTS / "E15_coverage" / "run.py")  # the cells, the draws, run_instance, truth_instance
+E8 = load("e8_run", C.EXPERIMENTS / "E8_certificates" / "run.py")  # the certificate reader and the mutations
 pool = E15.pool
 
 NAME, CLAIM, SEED = "E17_run_configs", "exp-e17-run-configs", 0
@@ -81,6 +93,13 @@ ARMS = ("before", "after")
 # up to 9 and their models are small; the map's durations are three times longer.
 TRUTH = {"ns-crossed": 100, "asymmetric-between-hubs": 30}
 E15_CELLS = C.RESULTS / "E15_coverage" / "cells.csv"
+MUTANT_BASES_PER_CELL = 3  # crossed families: the first certificates with a central block of every cell
+# The after arm on the solver that wrote no certificate for a front with a central flight (this
+# experiment at commit 9c42615, results/E17_run_configs/summary.json there): fronts certified exact,
+# and fronts exact by the bounds with or without certificate, of 2,800 per family.
+PREVIOUS = {"commit": "9c42615",
+            "asymmetric-between-hubs": {"certified_exact": 506, "exact_by_the_bounds": 951},
+            "ns-crossed": {"certified_exact": 1133, "exact_by_the_bounds": 1663}}
 
 
 def before_wrapper() -> Path:
@@ -99,7 +118,7 @@ def before_wrapper() -> Path:
 
 def cache_dir() -> Path:
     design = json.dumps([CELLS, FAMILIES, {k: list(v) for k, v in E15.FAMILIES.items()}, E15.REFINE_SECONDS, E15.ZENO_TIMEOUT,
-                         E15.CHECK_TIMEOUT, E15.CAP, TRUTH, 2], sort_keys=True)
+                         E15.CHECK_TIMEOUT, E15.CAP, TRUTH, MUTANT_BASES_PER_CELL, 3], sort_keys=True)
     key = hashlib.sha256("/".join([C.sha256(ZENO), C.sha256(C.LEAN_CHECK), design]).encode())
     return WORK / key.hexdigest()[:16]
 
@@ -256,6 +275,125 @@ def sweep(cache: Path) -> dict:
     return done
 
 
+# --- mutants of the certificates that list central flights -------------------------------------------
+
+
+def central_block(cert) -> tuple[int, list[tuple[int, int, int]]]:
+    """(index of the line `central k`, its entries)."""
+    i = cert.index("central")
+    k = int(cert.lines[i].split()[1])
+    return i, [tuple(map(int, cert.lines[i + 1 + e].split())) for e in range(k)]
+
+
+def central_legs(cert) -> list[int]:
+    n = int(cert.lines[cert.index("instance")].split()[1])
+    return [i for i in cert.leg_lines() if all(1 <= int(x) <= n for x in cert.lines[i].split()[:2])]
+
+
+def set_entries(cert, entries):
+    m = cert.copy()
+    i, old = central_block(m)
+    del m.lines[i:i + 1 + len(old)]
+    if entries:
+        m.lines[i:i] = [f"central {len(entries)}", *[f"{a} {b} {d}" for a, b, d in entries]]
+    return m
+
+
+def leg_longer(cert, rng):
+    m = cert.copy()
+    i = rng.choice(central_legs(cert))
+    a, b, dep, arr, pax = map(int, m.lines[i].split())
+    m.lines[i] = f"{a} {b} {dep} {arr + 1} {pax}"
+    return m, True
+
+
+def entry_removed(cert, rng):
+    _, entries = central_block(cert)
+    k = rng.randrange(len(entries))
+    return set_entries(cert, entries[:k] + entries[k + 1:]), True  # zeno lists only the flights its plans fly
+
+
+def entry_changed(cert, rng):
+    _, entries = central_block(cert)
+    k = rng.randrange(len(entries))
+    a, b, d = entries[k]
+    return set_entries(cert, entries[:k] + [(a, b, d + rng.choice([1, 2]))] + entries[k + 1:]), True
+
+
+def entry_below(cert, rng):
+    """An entry below what (T) allows, in a certificate that lists T or T+AL: no table satisfies both."""
+    if not {"T", "T+AL"} & set(cert.assumptions()):
+        return None
+    d = list(map(int, cert.lines[cert.index("d")].split()[1:]))
+    db = list(map(int, cert.lines[cert.index("dbar")].split()[1:]))
+    _, entries = central_block(cert)
+    low = [(k, max(abs(d[a - 1] - d[b - 1]), abs(db[a - 1] - db[b - 1]))) for k, (a, b, _) in enumerate(entries)]
+    low = [(k, v) for k, v in low if v >= 1]
+    if not low:
+        return None
+    k, v = rng.choice(low)
+    a, b, _ = entries[k]
+    return set_entries(cert, entries[:k] + [(a, b, v - 1)] + entries[k + 1:]), True
+
+
+def entry_twice(cert, rng):
+    _, entries = central_block(cert)
+    return set_entries(cert, entries + [rng.choice(entries)]), True
+
+
+def passenger_two_planes(cert, rng):
+    """A leg that carries a passenger gets a passenger that another plane of the same plan carries: the
+    first one's journey is broken, and the second one would be on two planes."""
+    choices = []
+    for s, e in cert.plan_blocks():
+        planes, k = [], -1
+        for i in range(s + 1, e):
+            if cert.lines[i].startswith("plane"):
+                k += 1
+                planes.append([])
+            else:
+                planes[k].append(i)
+        carried = [{int(cert.lines[i].split()[4]) for i in legs} - {0} for legs in planes]
+        for k, legs in enumerate(planes):
+            others = set().union(*[c for j, c in enumerate(carried) if j != k]) - carried[k]
+            choices += [(i, q) for i in legs if cert.lines[i].split()[4] != "0" for q in sorted(others)]
+    if not choices:
+        return None
+    i, q = rng.choice(choices)
+    m = cert.copy()
+    m.lines[i] = " ".join(m.lines[i].split()[:4] + [str(q)])
+    return m, True
+
+
+MUTATIONS = {**{k: v for k, v in E8.MUTATIONS.items() if k in ("drop-point", "lower-cost", "lower-makespan", "weaken-gap")},
+             "central-leg-longer": leg_longer, "central-entry-removed": entry_removed, "central-entry-changed": entry_changed,
+             "central-entry-below-T": entry_below, "central-entry-twice": entry_twice, "passenger-two-planes": passenger_two_planes}
+
+
+def certificate_of(job) -> dict:
+    """The certificate of the default command for one drawn instance, with both verdicts."""
+    family, n, p, t, index = job
+    inst = pool.draw_one(E15.cell_spec(family, n, p, t), index, str(E15.zeno_wrapper()), E15.DRAW_TIMEOUT).instance
+    origin = f"{family}/n{n}p{p}t{t}/{index}"
+    with tempfile.TemporaryDirectory() as tmp:
+        data, cert = Path(tmp) / "instance.dat", Path(tmp) / "front.cert"
+        data.write_text(inst.data_file())
+        r = subprocess.run([str(ZENO), *pool.zeno_args(inst, str(data)), "--threads", "1", "--refine-seconds", str(E15.REFINE_SECONDS),
+                            "--certificate", str(cert)], capture_output=True, text=True, timeout=E15.ZENO_TIMEOUT)
+        if r.returncode != 0 or not cert.exists():
+            return {"origin": origin, "text": None}
+        return {"origin": origin, "text": cert.read_text(), **E8.verdicts(cert)}
+
+
+def mutate(job):
+    origin, text, mutation, seed = job
+    made = MUTATIONS[mutation](E8.Cert(text), random.Random(seed))
+    if made is None:
+        return origin, mutation, None, None
+    mutant, must_reject = made
+    return origin, mutation, must_reject, E8.check_text(mutant.text())
+
+
 def truth_job(job: dict) -> dict:
     """E15's truth_instance on the front of one arm; the arm is kept in the result."""
     out = E15.truth_instance(job)
@@ -275,7 +413,7 @@ def state(r: dict) -> str:
     if r.get("exact"):
         return "certified"  # a certificate, accepted by both checkers
     if r["zeno_exact"]:
-        return "exact_no_certificate"  # every bound closes; a plan flies between central cities
+        return "exact_no_certificate"  # reported exact, no accepted certificate: a problem since certificates list central flights
     if r["gaps_open"] == 0:
         return "bracket_fastest_only"  # every gap certified, the fastest point not
     if r["fastest_certified"]:
@@ -308,6 +446,8 @@ def arm_measures(rows: list[dict]) -> dict:
         "return_bound_above_work_bound": E15.share(sum(r["return_bound"] > r["work_bound"] for r in ok), n),
         "points": sum(r["points"] for r in ok),
         "cheapest_is_floor": sum(r["front"][-1][0] == r["cheapest_floor"] for r in ok),
+        "certificates": sum(bool(r["certificate"]) for r in ok),
+        "certificates_with_central_flights": sum(bool(r["certificate"]) and r.get("central_plans", 0) > 0 for r in ok),
         "cpp_check": dict(Counter(r["cpp_check"] for r in ok if r["certificate"])),
         "lean_check": dict(Counter(r["lean_check"] for r in ok if r["certificate"])),
         "seconds": {"median": round(statistics.median(seconds), 4) if seconds else None,
@@ -402,7 +542,7 @@ def pct(x: dict) -> str:
     return "—" if not x["of"] else f"{100 * x['share']:.1f}% ({x['count']} of {x['of']})"
 
 
-def render(families: dict, truth: dict, e15: dict) -> str:
+def render(families: dict, truth: dict, e15: dict, mutants: dict, previous: dict) -> str:
     out = ["# E17: the fronts of t = p + 1 before and after the run configurations", "",
            "Written by `experiments/E17_run_configs/run.py` from its results; the numbers are those of `summary.json`.",
            "*Before*: `--switches run-configs=off`. *After*: the default command. Shares with their counts.", ""]
@@ -425,7 +565,7 @@ def render(families: dict, truth: dict, e15: dict) -> str:
                 f"| zeno's wall time: median, 90%, max (s) | {b['seconds']['median']}, {b['seconds']['p90']}, {b['seconds']['max']} | "
                 f"{a['seconds']['median']}, {a['seconds']['p90']}, {a['seconds']['max']} |", ""]
         out += ["| Where a front stands | Before | After |", "|---|---|---|"]
-        names = {"certified": "certified exact", "exact_no_certificate": "exact by the bounds, no certificate (a plan flies between central cities)",
+        names = {"certified": "certified exact", "exact_no_certificate": "reported exact without certificate",
                  "bracket_fastest_only": "bracket: every gap certified, the fastest point not",
                  "bracket_gaps_only": "bracket: the fastest point certified, some gap not", "bracket_both": "bracket: neither"}
         out += [f"| {names[s]} | {b['states'][s]} | {a['states'][s]} |" for s in STATES]
@@ -465,6 +605,17 @@ def render(families: dict, truth: dict, e15: dict) -> str:
             "| Family | Cells | E15: exact | Before arm: exact | E15: fastest certified | Before arm: fastest certified |", "|---|---|---|---|---|---|"]
     out += [f"| {family} | {x['cells']} | {x['e15_exact']} | {x['before_exact']} | {x['e15_fastest_certified']} | {x['before_fastest_certified']} |"
             for family, x in e15.items()]
+    out += ["", f"## The after arm on the solver without central certificates (commit {PREVIOUS['commit']}) and now", "",
+            "| Family | Certified exact then | Exact by the bounds without certificate then | Certified exact now | "
+            "Certificates with central flights now | Exact without certificate now |", "|---|---|---|---|---|---|"]
+    out += [f"| {family} | {x['certified_exact_then']} | {x['without_certificate_then']} | {x['certified_exact_now']} | "
+            f"{x['certificates_with_central_flights_now']} | {x['exact_without_certificate_now']} |" for family, x in previous.items()]
+    out += ["", f"## Mutants of {mutants['bases']} certificates that list central flights ({mutants['bases_from_corpus']} from the corpus)", "",
+            "| Mutation | Mutants | Must be rejected | Rejected by zeno check | Rejected by the Lean checker |", "|---|---|---|---|---|"]
+    out += [f"| {name} | {x.get('mutants', 0)} | {x.get('must_reject', 0)} | {x.get('cpp_rejected', 0)} | {x.get('lean_rejected', 0)} |"
+            for name, x in mutants["by_mutation"].items()]
+    out += ["", f"Accepted although they must be rejected: {mutants['unsound_acceptances']}. Verdicts that differ between the two "
+                f"checkers: {mutants['checker_disagreements']}."]
     return "\n".join(out) + "\n"
 
 
@@ -514,10 +665,11 @@ def main() -> int:
                     problems.append(f"{where}: a checker rejects the certificate of the {arm} arm")
                 if x["certificate"] and not x["zeno_exact"]:
                     problems.append(f"{where}: a certificate without an exact front ({arm})")
-            if b["zeno_exact"] and not b["certificate"]:
-                problems.append(f"{where}: exact without certificate in the before arm")
-            if r["second_run_same"] and r["zeno_exact"] == r["second_exact"] and r["certificate"] != (r["zeno_exact"] and r["central_plans"] == 0):
-                problems.append(f"{where}: certificate {r['certificate']}, exact {r['zeno_exact']}, plans with central flights {r['central_plans']}")
+                if x["zeno_exact"] and not x["certificate"]:
+                    problems.append(f"{where}: exact without certificate ({arm})")  # E15's rule
+                if x["certificate"] and not x.get("exact"):
+                    problems.append(f"{where}: a certificate that a checker did not accept ({arm}: zeno check "
+                                    f"{x['cpp_check']}, Lean {x['lean_check']})")
             if r["plans_bad"]:
                 problems.append(f"{where}: a plan fails the simulator: {r['plans_bad'][0]}")
             if r["run_rejected"]:
@@ -539,6 +691,52 @@ def main() -> int:
                            "before_fastest_certified": now["fastest_certified"]["count"]}
             e15[family]["same"] = (e15[family]["e15_exact"] == e15[family]["before_exact"]
                                    and e15[family]["e15_fastest_certified"] == e15[family]["before_fastest_certified"])
+
+    # Mutants of the certificates that list central flights (the default command).
+    bases_jobs = []
+    for family in E15.CROSSED:
+        for n, p, t in CELLS:
+            rows = [r for r in rows_of[("after", family, n, p, t)] if r["status"] == "ok" and r["certificate"] and r["central_plans"] > 0]
+            bases_jobs += [(family, n, p, t, r["index"]) for r in rows[:MUTANT_BASES_PER_CELL]]
+    made = C.pmap(certificate_of, bases_jobs, WORKERS)
+    bases = [(b["origin"], b["text"]) for b in made if b["text"] is not None and b["cpp"] and b["lean"] and "\ncentral " in b["text"]]
+    corpus = sorted((C.REPO / "lean" / "test" / "certificates" / "accepted").glob("v2-central-*.cert"))
+    bases += [(f"corpus:{f.name}", f.read_text()) for f in corpus]
+    rng = random.Random(SEED)
+    mjobs = [(origin, text, mutation, rng.randrange(1 << 30)) for origin, text in bases for mutation in MUTATIONS]
+    table = {m: Counter() for m in MUTATIONS}
+    unsound, disagree = [], []
+    for origin, mutation, must_reject, v in C.pmap(mutate, mjobs, WORKERS):
+        if must_reject is None:
+            continue
+        tab = table[mutation]
+        tab["mutants"] += 1
+        tab["must_reject"] += must_reject
+        for checker in ("cpp", "lean"):
+            tab[f"{checker}_rejected"] += v[checker] is False
+            tab[f"{checker}_timeout"] += v[checker] is None
+            if must_reject and v[checker] is not False:
+                unsound.append({"origin": origin, "mutation": mutation, "checker": checker, "verdict": v[checker]})
+        if v["cpp"] != v["lean"]:
+            disagree.append({"origin": origin, "mutation": mutation, **v})
+    bases_bad = [b["origin"] for b in made if b["text"] is None or not (b["cpp"] and b["lean"])]
+    mutants = {"bases": len(bases), "bases_from_corpus": len(corpus), "bases_not_accepted": bases_bad,
+               "by_mutation": {m: dict(table[m]) for m in MUTATIONS},
+               "generated": sum(x["mutants"] for x in table.values()), "must_reject": sum(x["must_reject"] for x in table.values()),
+               "unsound_acceptances": len(unsound), "unsound_examples": unsound[:10],
+               "checker_disagreements": len(disagree), "disagreement_examples": disagree[:5]}
+
+    # What became of the fronts that were exact without certificate on the solver of PREVIOUS.
+    previous = {}
+    if E15.CAP is None and E15.ONLY_NS == E15.NS:
+        for family in E15.CROSSED:
+            now, was = families[family]["after"], PREVIOUS[family]
+            previous[family] = {"commit": PREVIOUS["commit"], "certified_exact_then": was["certified_exact"],
+                                "exact_by_the_bounds_then": was["exact_by_the_bounds"],
+                                "without_certificate_then": was["exact_by_the_bounds"] - was["certified_exact"],
+                                "certified_exact_now": now["certified_exact"]["count"],
+                                "certificates_with_central_flights_now": now["certificates_with_central_flights"],
+                                "exact_without_certificate_now": now["states"]["exact_no_certificate"]}
 
     # The truth on a sample: E15's flow model, for the fronts of both arms.
     jobs = []
@@ -563,7 +761,7 @@ def main() -> int:
     contradictions = [c for f in truth_by_family.values() for arm in ARMS for c in f[arm]["contradictions"]]
     truth_failed = [x for f in truth_by_family.values() for arm in ARMS for x in f[arm]["failed"]]
 
-    passed = not problems and not contradictions and not truth_failed
+    passed = not problems and not contradictions and not truth_failed and not unsound and not bases_bad
 
     fig, axes = C.new_axes(figsize=(9.6, 4.2), ncols=2)
     for ax, family in zip(axes, E15.CROSSED):
@@ -591,12 +789,12 @@ def main() -> int:
     result = C.Result(
         name=NAME, claim=CLAIM, seed=SEED, passed=passed,
         criterion="on E15's cells with t = p + 1 and p >= 2: no front of the default command is worse than without the run "
-                  "configurations and none that was certified stops being so; every certificate written is accepted by zeno check "
-                  "and the Lean zeno-check, and one is written exactly when the front is exact and no plan flies between central "
-                  "cities; every plan is accepted by a simulator written in the experiment; the aligned controls keep their fronts; "
-                  "the flow model contradicts no certified gap or fastest point on the sample",
+                  "configurations and none that was certified stops being so; a certificate is written exactly when the front is "
+                  "reported exact, and zeno check and the Lean zeno-check accept every one; every plan is accepted by a simulator "
+                  "written in the experiment; the aligned controls keep their fronts; no checker accepts a mutant that must be "
+                  "rejected; the flow model contradicts no certified gap or fastest point on the sample",
         metrics={"families": families, "crossed_total": crossed, "e15_committed": e15, "problems": len(problems),
-                 "problem_examples": problems[:20], "truth": truth_by_family,
+                 "problem_examples": problems[:20], "truth": truth_by_family, "mutants": mutants, "previous_after_arm": previous,
                  "truth_models": {"fronts": len(jobs), "distinct": len(distinct)}},
         sizes={"cells": f"E15's cells with t = p + 1 and p >= 2: n in {sorted({n for n, _, _ in CELLS})}, p in {sorted({p for _, p, _ in CELLS})}; "
                         f"{len(CELLS)} cells per family",
@@ -607,7 +805,7 @@ def main() -> int:
                "truth": f"E15's flow cells with t = p + 1 and p >= 2 (n in {list(E15.FLOW_NS)}, (p, t) in (2, 3), (3, 4)), the first "
                         f"{TRUTH} draws of each cell, both arms; CP-SAT, one thread, {E15.FLOW_SECONDS} s per model",
                "overrides": {"ZS_E15_INSTANCES": E15.CAP, "ZS_E15_NS": os.environ.get("ZS_E15_NS")}},
-        tests=[],
+        tests=["thm-checker-v2-central"],
         hypothesis="For t = p + 1 the plans, not the bounds, are what zeno lacks on crossed instances with short central flights "
                    "(E15); the run configurations of guarantees.md, Definition 7.5, are the missing plans (Theorem 7.7, proved on "
                    "paper only, which this experiment checks on a sample and does not prove).",
@@ -618,11 +816,14 @@ def main() -> int:
                     f"{crossed['after']['fastest_certified']['count']}. Flow model: "
                     + "; ".join(f"{f}: true front {truth_by_family[f]['before']['true_front']['count']} -> "
                                 f"{truth_by_family[f]['after']['true_front']['count']} of {truth_by_family[f]['after']['true_front']['of']}"
-                                for f in TRUTH) + f". {len(problems)} problems, {len(contradictions)} contradictions.",
+                                for f in TRUTH) + f". Certificates with central flights: "
+                    f"{sum(families[f]['after']['certificates_with_central_flights'] for f in E15.CROSSED)}. Mutants: {mutants['generated']} of "
+                    f"{mutants['bases']} certificates, {mutants['must_reject']} that must be rejected, {len(unsound)} accepted. "
+                    f"{len(problems)} problems, {len(contradictions)} contradictions.",
         figures=figures, binaries=[ZENO, C.LEAN_CHECK],
     )
     result.write()
-    (C.RESULTS / NAME / "tables.md").write_text(render(families, truth_by_family, e15))
+    (C.RESULTS / NAME / "tables.md").write_text(render(families, truth_by_family, e15, mutants, previous))
     verdict = "PASS" if passed else "FAIL"
     print(f"[{verdict}] {NAME} ({CLAIM}): {result.explanation}")
     for problem in problems[:20]:

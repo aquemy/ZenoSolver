@@ -73,6 +73,7 @@ No result is renumbered.
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
 | Work bound rounded per plane | Proposition 3.9 | (H) for the durations to $C_I$ or to $C_G$; $p \ge 1$ for the comparison with $W$ | `Feasible.workBoundPlus_le_makespan`, `workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ` |
 | H3 for one plane | Theorem 8.11 | (H) when `H` is listed (v2), any $\bar d$; the checker tests $p = 1$ | `Cert2.checkOdd_sound`, `Cert2.one_of_checkOdd` |
+| H3 for plans with central flights | Theorem 8.12 | the listed assumptions, for the central tables that agree with the central flights the certificate lists (v2) | `CentralCert.check_sound_listed`, `CentralCert.exists_table` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 | Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
@@ -2754,6 +2755,62 @@ implies (T) (Lemma 1.5). $\square$
 So for one plane a certificate exists whenever the central table satisfies (H): the front of Theorem
 6.11 passes the checker, since each of its points $(C_i, M_i)$ has $E_{\rm odd}(M_i) = C_i$ and
 $E_{\rm odd}(M_{i+1} - 1) = C_i$, and $E_{\rm odd}(M_1 - 1) = +\infty$. No bracket is involved.
+
+*Plans that fly between central cities.* The plans of the certificates above fly hub flights only, which
+is why their statements hold for every central table under an assumption: obligation (1) does not read
+the table. A plan with a leg between two central cities is feasible only for the tables that give that
+flight its duration. A certificate of format v2 may therefore *list central flights*: a block of entries
+$(i, j, \delta)$ with $i < j$, which says that the flights $i \to j$ and $j \to i$ last $\delta$. A
+central table $d_c$ *agrees* with the entries when $d_c(i, j) = d_c(j, i) = \delta$ for each. The
+function `CentralCert.check` accepts such a certificate when the header, the monotone points, obligation
+(4) and the bounds pass as for `Cert2.check`, with the same bounds, which do not read the entries; every
+plan passes the simulation in which a leg between two different central cities $i$ and $j$ must be
+listed and last the listed duration (`planOKC`), with the point's cost and makespan; and the entries are
+well formed and contradict no listed assumption: each names two cities $i < j$, no pair is listed twice,
+$\delta \ge \max(|d_i - d_j|, |\bar d_i - \bar d_j|)$ if `T` or `T+AL` is listed, $\delta \ge \min(d_i +
+d_j, \bar d_i + \bar d_j)$ if `A1-NS` is listed, $\delta \ge |d_i - d_j|$ if `H` is listed, and no kind is
+`odd`. The Lean program runs `CentralCert.check` on a certificate that has the block, and `Cert2.check`
+or `Cert2.checkOdd` on the others, as before, so Theorems 8.7 to 8.11 apply to those as they did. `zeno`
+writes the block for a front whose plans fly central flights (for $t = p + 1$: the run configurations of
+`doc/theory/guarantees.md`), with the durations of the instance's table, and `zeno check` reads it as
+`CentralCert.check` does.
+
+**Theorem 8.12 (v2 checker, certificates that list central flights, H3).** Let `CentralCert.check` accept
+a certificate of format v2 that lists central flights.
+
+* (a) Every plan it accepts is feasible for every central table that agrees with the listed entries.
+* (b) Its points are the Pareto front of the feasible plans of its instance for every central table that
+  agrees with the listed entries and satisfies the assumptions the certificate lists: (A1-NS) for
+  `A1-NS`, the hub triangles (T) for `T+AL` and for `T`; so for every table that agrees with the entries
+  if it lists none of them.
+* (c) If it lists `T` or `T+AL`, some central table agrees with the entries and satisfies (T): the
+  statement (b) is not empty.
+
+*Lean:* `CentralCert`, `CentralAgrees`, `centralLookup`, `legOKC`, `planOKC`, `planOKC_feasible`,
+`CentralCert.entriesOK`, `CentralCert.check`, `CentralCert.check_sound_of_workBounded`,
+`CentralCert.check_sound_listed`, `CentralCert.check_sound_listed_minimal`, `CentralCert.check_sound_tri`,
+`CentralCert.table`, `CentralCert.table_agrees`, `CentralCert.exists_table` (CheckerCentral.lean);
+`Cert2.sound_of_obligations` (CheckerV2.lean).
+
+*Proof.* (a) A leg that the simulation accepts is a hub flight of the right duration, or a leg between two
+different central cities $i$, $j$ that lasts the duration $\delta$ listed for the pair; a table that
+agrees with the entries has $d_c(i, j) = \delta$, so the leg is a flight of the network. The routes of
+the planes and of the passengers are checked as in Theorem 8.2. (b) The proof of Theorems 8.7 to 8.10
+uses the plans once, for obligation (1); the other obligations are bounds on every feasible plan of the
+network, proved for every table under the listed assumptions, and they do not depend on the plans of the
+certificate (`Cert2.sound_of_obligations` states this: the obligations of `Cert2.check` with the
+feasibility of the plans as a hypothesis). With (a) for obligation (1), Theorem 8.1 concludes. Under
+`T+AL` the header test gives aligned durations, and Theorem 5.12 schedulable domination; under `A1-NS`,
+Theorem 5.3; under `T` or `T+AL`, (T) gives the work bound and the price bound of the least table. (c)
+Take the listed duration for a listed pair and $\max(|d_i - d_j|, |\bar d_i - \bar d_j|)$ for the
+others. It agrees with the entries, as no pair is listed twice and each entry names $i < j$; it satisfies
+(T) on the listed pairs by the checker's test, and on the others by its definition. $\square$
+
+The checker's test of the entries against the listed assumptions is not needed for (b), which is about
+the tables that satisfy both; it is what makes (c) true, and it rejects a certificate that could be
+accepted only because no table satisfies its hypotheses. The entries are part of what is assumed of the
+central table, as the tokens are: a certificate with entries says less than one without, and is needed
+exactly when a plan of the front flies between central cities.
 
 ## Changes from revision 2
 

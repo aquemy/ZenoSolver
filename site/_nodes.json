@@ -572,5 +572,12 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Theorem 8.12": {
+"anchor": "node-theorem-8-12",
+"title": "Theorem 8.12 (v2 checker, certificates that list central flights, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }

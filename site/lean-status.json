@@ -404,6 +404,282 @@
     ]
    }
   },
+  "ZenoFront.CentralAgrees": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralAgrees",
+   "range": {
+    "end": [
+     52,
+     60
+    ],
+    "name": [
+     51,
+     4
+    ],
+    "start": [
+     49,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert": {
+   "axioms": [],
+   "kind": "structure",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert",
+   "range": {
+    "end": [
+     128,
+     46
+    ],
+    "name": [
+     126,
+     10
+    ],
+    "start": [
+     124,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.check": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.check",
+   "range": {
+    "end": [
+     174,
+     37
+    ],
+    "name": [
+     172,
+     4
+    ],
+    "start": [
+     170,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.check_sound_listed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.check_sound_listed",
+   "range": {
+    "end": [
+     225,
+     79
+    ],
+    "name": [
+     201,
+     8
+    ],
+    "start": [
+     195,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.check_sound_listed_minimal": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.check_sound_listed_minimal",
+   "range": {
+    "end": [
+     235,
+     60
+    ],
+    "name": [
+     228,
+     8
+    ],
+    "start": [
+     227,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.check_sound_of_workBounded": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.check_sound_of_workBounded",
+   "range": {
+    "end": [
+     193,
+     35
+    ],
+    "name": [
+     180,
+     8
+    ],
+    "start": [
+     176,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.check_sound_tri": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.check_sound_tri",
+   "range": {
+    "end": [
+     244,
+     60
+    ],
+    "name": [
+     240,
+     8
+    ],
+    "start": [
+     237,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.entriesOK": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.entriesOK",
+   "range": {
+    "end": [
+     161,
+     46
+    ],
+    "name": [
+     155,
+     4
+    ],
+    "start": [
+     150,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.exists_table": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.exists_table",
+   "range": {
+    "end": [
+     332,
+     56
+    ],
+    "name": [
+     304,
+     8
+    ],
+    "start": [
+     300,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.lookup_of_mem": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.lookup_of_mem",
+   "range": {
+    "end": [
+     293,
+     55
+    ],
+    "name": [
+     258,
+     8
+    ],
+    "start": [
+     257,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.table": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.table",
+   "range": {
+    "end": [
+     251,
+     71
+    ],
+    "name": [
+     247,
+     4
+    ],
+    "start": [
+     246,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.table_agrees": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.table_agrees",
+   "range": {
+    "end": [
+     298,
+     37
+    ],
+    "name": [
+     296,
+     8
+    ],
+    "start": [
+     295,
+     0
+    ]
+   }
+  },
   "ZenoFront.Cert": {
    "axioms": [],
    "kind": "structure",
@@ -1073,15 +1349,15 @@
    "name": "ZenoFront.Cert2.check_sound",
    "range": {
     "end": [
-     884,
+     903,
      89
     ],
     "name": [
-     878,
+     897,
      8
     ],
     "start": [
-     870,
+     889,
      0
     ]
    }
@@ -1097,15 +1373,15 @@
    "name": "ZenoFront.Cert2.check_sound_A1NS",
    "range": {
     "end": [
-     861,
+     880,
      73
     ],
     "name": [
-     857,
+     876,
      8
     ],
     "start": [
-     855,
+     874,
      0
     ]
    }
@@ -1193,15 +1469,15 @@
    "name": "ZenoFront.Cert2.check_sound_of_schedDominated",
    "range": {
     "end": [
-     853,
+     872,
      27
     ],
     "name": [
-     834,
+     853,
      8
     ],
     "start": [
-     821,
+     840,
      0
     ]
    }
@@ -1217,15 +1493,15 @@
    "name": "ZenoFront.Cert2.check_sound_of_workBounded",
    "range": {
     "end": [
-     819,
-     60
+     838,
+     35
     ],
     "name": [
-     713,
+     828,
      8
     ],
     "start": [
-     699,
+     814,
      0
     ]
    }
@@ -1265,15 +1541,15 @@
    "name": "ZenoFront.Cert2.check_sound_work",
    "range": {
     "end": [
-     920,
+     939,
      72
     ],
     "name": [
-     913,
+     932,
      8
     ],
     "start": [
-     904,
+     923,
      0
     ]
    }
@@ -1289,15 +1565,15 @@
    "name": "ZenoFront.Cert2.check_sound_work_hub2",
    "range": {
     "end": [
-     928,
+     947,
      56
     ],
     "name": [
-     924,
+     943,
      8
     ],
     "start": [
-     922,
+     941,
      0
     ]
    }
@@ -1778,6 +2054,30 @@
     ],
     "start": [
      555,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.sound_of_obligations": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.sound_of_obligations",
+   "range": {
+    "end": [
+     812,
+     60
+    ],
+    "name": [
+     705,
+     8
+    ],
+    "start": [
+     699,
      0
     ]
    }
@@ -10921,6 +11221,26 @@
     ]
    }
   },
+  "ZenoFront.centralLookup": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.centralLookup",
+   "range": {
+    "end": [
+     47,
+     84
+    ],
+    "name": [
+     46,
+     4
+    ],
+    "start": [
+     45,
+     0
+    ]
+   }
+  },
   "ZenoFront.ciDepartures_add_cgArrivals": {
    "axioms": [
     "propext",
@@ -12653,6 +12973,28 @@
     ],
     "start": [
      62,
+     0
+    ]
+   }
+  },
+  "ZenoFront.legOKC": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.legOKC",
+   "range": {
+    "end": [
+     74,
+     26
+    ],
+    "name": [
+     68,
+     4
+    ],
+    "start": [
+     66,
      0
     ]
    }
@@ -15149,6 +15491,52 @@
     ]
    }
   },
+  "ZenoFront.planOKC": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.planOKC",
+   "range": {
+    "end": [
+     111,
+     41
+    ],
+    "name": [
+     108,
+     4
+    ],
+    "start": [
+     106,
+     0
+    ]
+   }
+  },
+  "ZenoFront.planOKC_feasible": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.planOKC_feasible",
+   "range": {
+    "end": [
+     122,
+     39
+    ],
+    "name": [
+     115,
+     8
+    ],
+    "start": [
+     113,
+     0
+    ]
+   }
+  },
   "ZenoFront.planOKDur": {
    "axioms": [],
    "kind": "def",
@@ -17571,10 +17959,10 @@
   }
  },
  "library": {
-  "declarations": 6188,
-  "modules": 67,
+  "declarations": 6271,
+  "modules": 68,
   "nonstandard": [],
-  "theorems": 3794
+  "theorems": 3839
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
