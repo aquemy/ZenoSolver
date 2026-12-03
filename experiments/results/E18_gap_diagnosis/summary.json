@@ -1,0 +1,7717 @@
+{
+  "claim": "exp-e18-gap-diagnosis",
+  "criterion": "no bound that zeno counts as certified is contradicted by the flow model of all plans (flowplan.py, CP-SAT); the flow model has every plan of zeno; the linear programs are ordered and below the least cost of a plan; a bound certified by the work or the price bound is proved by the fractional model, and one certified by prices by the program of Proposition 3.8; no prices accepted by zeno's evaluation exceed the truth; Example 15.8 is in class c; no instance fails. The shares are measurements, not a criterion",
+  "experiment": "E18_gap_diagnosis",
+  "explanation": "4680 instances, 1935 fronts not certified, 6718 uncertified items: plan missing 344, a linear bound 4226 (prices of Proposition 3.8: 3687, of which 3687 extracted and accepted by zeno's evaluation; on the instance's table: 539; only the fractional flow model: 0), beyond the fractional model 2112, undecided 36. 0 contradictions, 0 problems. Timings on a shared machine: indicative only.",
+  "figures": [],
+  "hypothesis": "Where zeno does not certify a fastest point or a gap of a crossed instance, either a plan is missing, or prices that close it exist and its search did not find them, or no bound that holds for fractional plans closes it.",
+  "metrics": {
+    "beyond": {
+      "all": {
+        "by_position": {
+          "fastest point": {
+            "arrivals": 0,
+            "central": 0,
+            "departures": 0,
+            "items": 1,
+            "landings": 0,
+            "one_split_closes": 0
+          },
+          "first gap": {
+            "arrivals": 39,
+            "central": 11,
+            "departures": 36,
+            "items": 163,
+            "landings": 119,
+            "one_split_closes": 133
+          },
+          "later gaps": {
+            "arrivals": 334,
+            "central": 25,
+            "departures": 329,
+            "items": 1948,
+            "landings": 1429,
+            "one_split_closes": 1509
+          }
+        },
+        "fastest_makespan_minus_fractional_fastest": {
+          "count": 1,
+          "max": 2,
+          "median": 2,
+          "p90": 2
+        },
+        "fastest_points": 1,
+        "fastest_relative": {
+          "count": 1,
+          "max": 0.0556,
+          "median": 0.0556,
+          "p90": 0.0556
+        },
+        "gap_cost_minus_fractional_value": {
+          "count": 2111,
+          "max": 40.5,
+          "median": 1.666667,
+          "p90": 3.5
+        },
+        "gap_cost_minus_fractional_value_rounded_up": {
+          "count": 2111,
+          "max": 40,
+          "median": 1,
+          "p90": 3
+        },
+        "gap_relative": {
+          "count": 2111,
+          "max": 0.5,
+          "median": 0.0507,
+          "p90": 0.1346
+        },
+        "gaps": 2111,
+        "items": 2112,
+        "one_split_closes": {
+          "count": 1642,
+          "of": 2112,
+          "share": 0.7775,
+          "wilson95": [
+            0.7592,
+            0.7947
+          ]
+        },
+        "one_split_closes_with_prices": {
+          "count": 1630,
+          "of": 2112,
+          "share": 0.7718,
+          "wilson95": [
+            0.7534,
+            0.7892
+          ]
+        },
+        "splits": {
+          "arrivals": {
+            "closes": 373,
+            "does not close": 1739
+          },
+          "central": {
+            "closes": 36,
+            "does not close": 2076
+          },
+          "departures": {
+            "closes": 365,
+            "does not close": 1747
+          },
+          "landings": {
+            "closes": 1548,
+            "does not close": 564
+          }
+        },
+        "splits_undecided": 0,
+        "splits_with_prices": {
+          "arrivals": {
+            "closes": 364,
+            "does not close": 1748
+          },
+          "central": {
+            "closes": 30,
+            "does not close": 2082
+          },
+          "departures": {
+            "closes": 354,
+            "does not close": 1758
+          },
+          "landings": {
+            "closes": 1540,
+            "does not close": 572
+          }
+        }
+      },
+      "asymmetric-between-hubs": {
+        "by_position": {
+          "fastest point": {
+            "arrivals": 0,
+            "central": 0,
+            "departures": 0,
+            "items": 0,
+            "landings": 0,
+            "one_split_closes": 0
+          },
+          "first gap": {
+            "arrivals": 5,
+            "central": 5,
+            "departures": 6,
+            "items": 9,
+            "landings": 4,
+            "one_split_closes": 8
+          },
+          "later gaps": {
+            "arrivals": 50,
+            "central": 8,
+            "departures": 49,
+            "items": 63,
+            "landings": 51,
+            "one_split_closes": 62
+          }
+        },
+        "fastest_makespan_minus_fractional_fastest": {
+          "count": 0,
+          "max": null,
+          "median": null,
+          "p90": null
+        },
+        "fastest_points": 0,
+        "fastest_relative": {
+          "count": 0,
+          "max": null,
+          "median": null,
+          "p90": null
+        },
+        "gap_cost_minus_fractional_value": {
+          "count": 72,
+          "max": 40.5,
+          "median": 5.0,
+          "p90": 12.0
+        },
+        "gap_cost_minus_fractional_value_rounded_up": {
+          "count": 72,
+          "max": 40,
+          "median": 5,
+          "p90": 12
+        },
+        "gap_relative": {
+          "count": 72,
+          "max": 0.2564,
+          "median": 0.0431,
+          "p90": 0.1212
+        },
+        "gaps": 72,
+        "items": 72,
+        "one_split_closes": {
+          "count": 70,
+          "of": 72,
+          "share": 0.9722,
+          "wilson95": [
+            0.9043,
+            0.9923
+          ]
+        },
+        "one_split_closes_with_prices": {
+          "count": 66,
+          "of": 72,
+          "share": 0.9167,
+          "wilson95": [
+            0.8299,
+            0.9612
+          ]
+        },
+        "splits": {
+          "arrivals": {
+            "closes": 55,
+            "does not close": 17
+          },
+          "central": {
+            "closes": 13,
+            "does not close": 59
+          },
+          "departures": {
+            "closes": 55,
+            "does not close": 17
+          },
+          "landings": {
+            "closes": 55,
+            "does not close": 17
+          }
+        },
+        "splits_undecided": 0,
+        "splits_with_prices": {
+          "arrivals": {
+            "closes": 52,
+            "does not close": 20
+          },
+          "central": {
+            "closes": 8,
+            "does not close": 64
+          },
+          "departures": {
+            "closes": 52,
+            "does not close": 20
+          },
+          "landings": {
+            "closes": 53,
+            "does not close": 19
+          }
+        }
+      },
+      "ns-crossed": {
+        "by_position": {
+          "fastest point": {
+            "arrivals": 0,
+            "central": 0,
+            "departures": 0,
+            "items": 1,
+            "landings": 0,
+            "one_split_closes": 0
+          },
+          "first gap": {
+            "arrivals": 34,
+            "central": 6,
+            "departures": 30,
+            "items": 154,
+            "landings": 115,
+            "one_split_closes": 125
+          },
+          "later gaps": {
+            "arrivals": 284,
+            "central": 17,
+            "departures": 280,
+            "items": 1885,
+            "landings": 1378,
+            "one_split_closes": 1447
+          }
+        },
+        "fastest_makespan_minus_fractional_fastest": {
+          "count": 1,
+          "max": 2,
+          "median": 2,
+          "p90": 2
+        },
+        "fastest_points": 1,
+        "fastest_relative": {
+          "count": 1,
+          "max": 0.0556,
+          "median": 0.0556,
+          "p90": 0.0556
+        },
+        "gap_cost_minus_fractional_value": {
+          "count": 2039,
+          "max": 8.0,
+          "median": 1.666667,
+          "p90": 3.333333
+        },
+        "gap_cost_minus_fractional_value_rounded_up": {
+          "count": 2039,
+          "max": 8,
+          "median": 1,
+          "p90": 3
+        },
+        "gap_relative": {
+          "count": 2039,
+          "max": 0.5,
+          "median": 0.0513,
+          "p90": 0.1389
+        },
+        "gaps": 2039,
+        "items": 2040,
+        "one_split_closes": {
+          "count": 1572,
+          "of": 2040,
+          "share": 0.7706,
+          "wilson95": [
+            0.7518,
+            0.7883
+          ]
+        },
+        "one_split_closes_with_prices": {
+          "count": 1564,
+          "of": 2040,
+          "share": 0.7667,
+          "wilson95": [
+            0.7478,
+            0.7845
+          ]
+        },
+        "splits": {
+          "arrivals": {
+            "closes": 318,
+            "does not close": 1722
+          },
+          "central": {
+            "closes": 23,
+            "does not close": 2017
+          },
+          "departures": {
+            "closes": 310,
+            "does not close": 1730
+          },
+          "landings": {
+            "closes": 1493,
+            "does not close": 547
+          }
+        },
+        "splits_undecided": 0,
+        "splits_with_prices": {
+          "arrivals": {
+            "closes": 312,
+            "does not close": 1728
+          },
+          "central": {
+            "closes": 22,
+            "does not close": 2018
+          },
+          "departures": {
+            "closes": 302,
+            "does not close": 1738
+          },
+          "landings": {
+            "closes": 1487,
+            "does not close": 553
+          }
+        }
+      }
+    },
+    "classes": {
+      "all": {
+        "a": {
+          "count": 344,
+          "of": 6718,
+          "share": 0.0512,
+          "wilson95": [
+            0.0462,
+            0.0567
+          ]
+        },
+        "b": {
+          "count": 4226,
+          "of": 6718,
+          "share": 0.6291,
+          "wilson95": [
+            0.6174,
+            0.6405
+          ]
+        },
+        "b1": {
+          "count": 3687,
+          "of": 6718,
+          "share": 0.5488,
+          "wilson95": [
+            0.5369,
+            0.5607
+          ]
+        },
+        "b2": {
+          "count": 539,
+          "of": 6718,
+          "share": 0.0802,
+          "wilson95": [
+            0.074,
+            0.087
+          ]
+        },
+        "b3": {
+          "count": 0,
+          "of": 6718,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.0006
+          ]
+        },
+        "c": {
+          "count": 2112,
+          "of": 6718,
+          "share": 0.3144,
+          "wilson95": [
+            0.3034,
+            0.3256
+          ]
+        },
+        "d": {
+          "count": 36,
+          "of": 6718,
+          "share": 0.0054,
+          "wilson95": [
+            0.0039,
+            0.0074
+          ]
+        },
+        "items": 6718
+      },
+      "family": {
+        "asymmetric-between-hubs": {
+          "a": {
+            "count": 166,
+            "of": 1578,
+            "share": 0.1052,
+            "wilson95": [
+              0.091,
+              0.1213
+            ]
+          },
+          "b": {
+            "count": 1340,
+            "of": 1578,
+            "share": 0.8492,
+            "wilson95": [
+              0.8307,
+              0.866
+            ]
+          },
+          "b1": {
+            "count": 1007,
+            "of": 1578,
+            "share": 0.6381,
+            "wilson95": [
+              0.6141,
+              0.6615
+            ]
+          },
+          "b2": {
+            "count": 333,
+            "of": 1578,
+            "share": 0.211,
+            "wilson95": [
+              0.1916,
+              0.2318
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1578,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0024
+            ]
+          },
+          "c": {
+            "count": 72,
+            "of": 1578,
+            "share": 0.0456,
+            "wilson95": [
+              0.0364,
+              0.0571
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 1578,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0024
+            ]
+          },
+          "items": 1578
+        },
+        "ns-crossed": {
+          "a": {
+            "count": 178,
+            "of": 5140,
+            "share": 0.0346,
+            "wilson95": [
+              0.03,
+              0.04
+            ]
+          },
+          "b": {
+            "count": 2886,
+            "of": 5140,
+            "share": 0.5615,
+            "wilson95": [
+              0.5479,
+              0.575
+            ]
+          },
+          "b1": {
+            "count": 2680,
+            "of": 5140,
+            "share": 0.5214,
+            "wilson95": [
+              0.5077,
+              0.535
+            ]
+          },
+          "b2": {
+            "count": 206,
+            "of": 5140,
+            "share": 0.0401,
+            "wilson95": [
+              0.0351,
+              0.0458
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 5140,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0007
+            ]
+          },
+          "c": {
+            "count": 2040,
+            "of": 5140,
+            "share": 0.3969,
+            "wilson95": [
+              0.3836,
+              0.4103
+            ]
+          },
+          "d": {
+            "count": 36,
+            "of": 5140,
+            "share": 0.007,
+            "wilson95": [
+              0.0051,
+              0.0097
+            ]
+          },
+          "items": 5140
+        }
+      },
+      "family_and_position": {
+        "asymmetric-between-hubs, fastest point": {
+          "a": {
+            "count": 92,
+            "of": 398,
+            "share": 0.2312,
+            "wilson95": [
+              0.1924,
+              0.275
+            ]
+          },
+          "b": {
+            "count": 306,
+            "of": 398,
+            "share": 0.7688,
+            "wilson95": [
+              0.725,
+              0.8076
+            ]
+          },
+          "b1": {
+            "count": 116,
+            "of": 398,
+            "share": 0.2915,
+            "wilson95": [
+              0.249,
+              0.3379
+            ]
+          },
+          "b2": {
+            "count": 190,
+            "of": 398,
+            "share": 0.4774,
+            "wilson95": [
+              0.4288,
+              0.5264
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 398,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0096
+            ]
+          },
+          "c": {
+            "count": 0,
+            "of": 398,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0096
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 398,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0096
+            ]
+          },
+          "items": 398
+        },
+        "asymmetric-between-hubs, first gap": {
+          "a": {
+            "count": 25,
+            "of": 391,
+            "share": 0.0639,
+            "wilson95": [
+              0.0437,
+              0.0927
+            ]
+          },
+          "b": {
+            "count": 357,
+            "of": 391,
+            "share": 0.913,
+            "wilson95": [
+              0.8809,
+              0.9371
+            ]
+          },
+          "b1": {
+            "count": 292,
+            "of": 391,
+            "share": 0.7468,
+            "wilson95": [
+              0.7014,
+              0.7874
+            ]
+          },
+          "b2": {
+            "count": 65,
+            "of": 391,
+            "share": 0.1662,
+            "wilson95": [
+              0.1326,
+              0.2064
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 391,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0097
+            ]
+          },
+          "c": {
+            "count": 9,
+            "of": 391,
+            "share": 0.023,
+            "wilson95": [
+              0.0122,
+              0.0432
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 391,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0097
+            ]
+          },
+          "items": 391
+        },
+        "asymmetric-between-hubs, later gaps": {
+          "a": {
+            "count": 49,
+            "of": 789,
+            "share": 0.0621,
+            "wilson95": [
+              0.0473,
+              0.0812
+            ]
+          },
+          "b": {
+            "count": 677,
+            "of": 789,
+            "share": 0.858,
+            "wilson95": [
+              0.832,
+              0.8807
+            ]
+          },
+          "b1": {
+            "count": 599,
+            "of": 789,
+            "share": 0.7592,
+            "wilson95": [
+              0.7281,
+              0.7877
+            ]
+          },
+          "b2": {
+            "count": 78,
+            "of": 789,
+            "share": 0.0989,
+            "wilson95": [
+              0.0799,
+              0.1217
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 789,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0048
+            ]
+          },
+          "c": {
+            "count": 63,
+            "of": 789,
+            "share": 0.0798,
+            "wilson95": [
+              0.0629,
+              0.1009
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 789,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0048
+            ]
+          },
+          "items": 789
+        },
+        "ns-crossed, fastest point": {
+          "a": {
+            "count": 93,
+            "of": 379,
+            "share": 0.2454,
+            "wilson95": [
+              0.2048,
+              0.2911
+            ]
+          },
+          "b": {
+            "count": 285,
+            "of": 379,
+            "share": 0.752,
+            "wilson95": [
+              0.7061,
+              0.7928
+            ]
+          },
+          "b1": {
+            "count": 185,
+            "of": 379,
+            "share": 0.4881,
+            "wilson95": [
+              0.4382,
+              0.5383
+            ]
+          },
+          "b2": {
+            "count": 100,
+            "of": 379,
+            "share": 0.2639,
+            "wilson95": [
+              0.222,
+              0.3104
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 379,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.01
+            ]
+          },
+          "c": {
+            "count": 1,
+            "of": 379,
+            "share": 0.0026,
+            "wilson95": [
+              0.0005,
+              0.0148
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 379,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.01
+            ]
+          },
+          "items": 379
+        },
+        "ns-crossed, first gap": {
+          "a": {
+            "count": 19,
+            "of": 576,
+            "share": 0.033,
+            "wilson95": [
+              0.0212,
+              0.0509
+            ]
+          },
+          "b": {
+            "count": 403,
+            "of": 576,
+            "share": 0.6997,
+            "wilson95": [
+              0.661,
+              0.7357
+            ]
+          },
+          "b1": {
+            "count": 365,
+            "of": 576,
+            "share": 0.6337,
+            "wilson95": [
+              0.5936,
+              0.672
+            ]
+          },
+          "b2": {
+            "count": 38,
+            "of": 576,
+            "share": 0.066,
+            "wilson95": [
+              0.0484,
+              0.0893
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 576,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0066
+            ]
+          },
+          "c": {
+            "count": 154,
+            "of": 576,
+            "share": 0.2674,
+            "wilson95": [
+              0.2328,
+              0.305
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 576,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0066
+            ]
+          },
+          "items": 576
+        },
+        "ns-crossed, later gaps": {
+          "a": {
+            "count": 66,
+            "of": 4185,
+            "share": 0.0158,
+            "wilson95": [
+              0.0124,
+              0.02
+            ]
+          },
+          "b": {
+            "count": 2198,
+            "of": 4185,
+            "share": 0.5252,
+            "wilson95": [
+              0.5101,
+              0.5403
+            ]
+          },
+          "b1": {
+            "count": 2130,
+            "of": 4185,
+            "share": 0.509,
+            "wilson95": [
+              0.4938,
+              0.5241
+            ]
+          },
+          "b2": {
+            "count": 68,
+            "of": 4185,
+            "share": 0.0162,
+            "wilson95": [
+              0.0128,
+              0.0205
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 4185,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0009
+            ]
+          },
+          "c": {
+            "count": 1885,
+            "of": 4185,
+            "share": 0.4504,
+            "wilson95": [
+              0.4354,
+              0.4655
+            ]
+          },
+          "d": {
+            "count": 36,
+            "of": 4185,
+            "share": 0.0086,
+            "wilson95": [
+              0.0062,
+              0.0119
+            ]
+          },
+          "items": 4185
+        }
+      },
+      "family_and_r": {
+        "asymmetric-between-hubs, r = 1": {
+          "a": {
+            "count": 0,
+            "of": 468,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0081
+            ]
+          },
+          "b": {
+            "count": 455,
+            "of": 468,
+            "share": 0.9722,
+            "wilson95": [
+              0.9531,
+              0.9837
+            ]
+          },
+          "b1": {
+            "count": 162,
+            "of": 468,
+            "share": 0.3462,
+            "wilson95": [
+              0.3045,
+              0.3904
+            ]
+          },
+          "b2": {
+            "count": 293,
+            "of": 468,
+            "share": 0.6261,
+            "wilson95": [
+              0.5814,
+              0.6687
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 468,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0081
+            ]
+          },
+          "c": {
+            "count": 13,
+            "of": 468,
+            "share": 0.0278,
+            "wilson95": [
+              0.0163,
+              0.0469
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 468,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0081
+            ]
+          },
+          "items": 468
+        },
+        "asymmetric-between-hubs, r = 2": {
+          "a": {
+            "count": 165,
+            "of": 753,
+            "share": 0.2191,
+            "wilson95": [
+              0.191,
+              0.2501
+            ]
+          },
+          "b": {
+            "count": 573,
+            "of": 753,
+            "share": 0.761,
+            "wilson95": [
+              0.7292,
+              0.79
+            ]
+          },
+          "b1": {
+            "count": 533,
+            "of": 753,
+            "share": 0.7078,
+            "wilson95": [
+              0.6744,
+              0.7392
+            ]
+          },
+          "b2": {
+            "count": 40,
+            "of": 753,
+            "share": 0.0531,
+            "wilson95": [
+              0.0393,
+              0.0715
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 753,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0051
+            ]
+          },
+          "c": {
+            "count": 15,
+            "of": 753,
+            "share": 0.0199,
+            "wilson95": [
+              0.0121,
+              0.0326
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 753,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0051
+            ]
+          },
+          "items": 753
+        },
+        "asymmetric-between-hubs, r = 3": {
+          "a": {
+            "count": 1,
+            "of": 357,
+            "share": 0.0028,
+            "wilson95": [
+              0.0005,
+              0.0157
+            ]
+          },
+          "b": {
+            "count": 312,
+            "of": 357,
+            "share": 0.8739,
+            "wilson95": [
+              0.8355,
+              0.9044
+            ]
+          },
+          "b1": {
+            "count": 312,
+            "of": 357,
+            "share": 0.8739,
+            "wilson95": [
+              0.8355,
+              0.9044
+            ]
+          },
+          "b2": {
+            "count": 0,
+            "of": 357,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0106
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 357,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0106
+            ]
+          },
+          "c": {
+            "count": 44,
+            "of": 357,
+            "share": 0.1232,
+            "wilson95": [
+              0.0931,
+              0.1614
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 357,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0106
+            ]
+          },
+          "items": 357
+        },
+        "ns-crossed, r = 1": {
+          "a": {
+            "count": 0,
+            "of": 319,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0119
+            ]
+          },
+          "b": {
+            "count": 226,
+            "of": 319,
+            "share": 0.7085,
+            "wilson95": [
+              0.6563,
+              0.7556
+            ]
+          },
+          "b1": {
+            "count": 74,
+            "of": 319,
+            "share": 0.232,
+            "wilson95": [
+              0.189,
+              0.2813
+            ]
+          },
+          "b2": {
+            "count": 152,
+            "of": 319,
+            "share": 0.4765,
+            "wilson95": [
+              0.4223,
+              0.5313
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 319,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0119
+            ]
+          },
+          "c": {
+            "count": 93,
+            "of": 319,
+            "share": 0.2915,
+            "wilson95": [
+              0.2444,
+              0.3437
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 319,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0119
+            ]
+          },
+          "items": 319
+        },
+        "ns-crossed, r = 2": {
+          "a": {
+            "count": 95,
+            "of": 712,
+            "share": 0.1334,
+            "wilson95": [
+              0.1104,
+              0.1604
+            ]
+          },
+          "b": {
+            "count": 406,
+            "of": 712,
+            "share": 0.5702,
+            "wilson95": [
+              0.5336,
+              0.6061
+            ]
+          },
+          "b1": {
+            "count": 380,
+            "of": 712,
+            "share": 0.5337,
+            "wilson95": [
+              0.497,
+              0.5701
+            ]
+          },
+          "b2": {
+            "count": 26,
+            "of": 712,
+            "share": 0.0365,
+            "wilson95": [
+              0.025,
+              0.053
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 712,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0054
+            ]
+          },
+          "c": {
+            "count": 211,
+            "of": 712,
+            "share": 0.2963,
+            "wilson95": [
+              0.264,
+              0.3309
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 712,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0054
+            ]
+          },
+          "items": 712
+        },
+        "ns-crossed, r = 3": {
+          "a": {
+            "count": 54,
+            "of": 1901,
+            "share": 0.0284,
+            "wilson95": [
+              0.0218,
+              0.0369
+            ]
+          },
+          "b": {
+            "count": 1007,
+            "of": 1901,
+            "share": 0.5297,
+            "wilson95": [
+              0.5072,
+              0.5521
+            ]
+          },
+          "b1": {
+            "count": 993,
+            "of": 1901,
+            "share": 0.5224,
+            "wilson95": [
+              0.4999,
+              0.5447
+            ]
+          },
+          "b2": {
+            "count": 14,
+            "of": 1901,
+            "share": 0.0074,
+            "wilson95": [
+              0.0044,
+              0.0123
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1901,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.002
+            ]
+          },
+          "c": {
+            "count": 839,
+            "of": 1901,
+            "share": 0.4413,
+            "wilson95": [
+              0.4192,
+              0.4638
+            ]
+          },
+          "d": {
+            "count": 1,
+            "of": 1901,
+            "share": 0.0005,
+            "wilson95": [
+              0.0001,
+              0.003
+            ]
+          },
+          "items": 1901
+        },
+        "ns-crossed, r = 4": {
+          "a": {
+            "count": 29,
+            "of": 2208,
+            "share": 0.0131,
+            "wilson95": [
+              0.0092,
+              0.0188
+            ]
+          },
+          "b": {
+            "count": 1247,
+            "of": 2208,
+            "share": 0.5648,
+            "wilson95": [
+              0.544,
+              0.5853
+            ]
+          },
+          "b1": {
+            "count": 1233,
+            "of": 2208,
+            "share": 0.5584,
+            "wilson95": [
+              0.5376,
+              0.579
+            ]
+          },
+          "b2": {
+            "count": 14,
+            "of": 2208,
+            "share": 0.0063,
+            "wilson95": [
+              0.0038,
+              0.0106
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 2208,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0017
+            ]
+          },
+          "c": {
+            "count": 897,
+            "of": 2208,
+            "share": 0.4062,
+            "wilson95": [
+              0.3859,
+              0.4269
+            ]
+          },
+          "d": {
+            "count": 35,
+            "of": 2208,
+            "share": 0.0159,
+            "wilson95": [
+              0.0114,
+              0.022
+            ]
+          },
+          "items": 2208
+        }
+      },
+      "front_points": {
+        "1": {
+          "a": {
+            "count": 60,
+            "of": 174,
+            "share": 0.3448,
+            "wilson95": [
+              0.2782,
+              0.4181
+            ]
+          },
+          "b": {
+            "count": 114,
+            "of": 174,
+            "share": 0.6552,
+            "wilson95": [
+              0.5819,
+              0.7218
+            ]
+          },
+          "b1": {
+            "count": 80,
+            "of": 174,
+            "share": 0.4598,
+            "wilson95": [
+              0.3874,
+              0.5339
+            ]
+          },
+          "b2": {
+            "count": 34,
+            "of": 174,
+            "share": 0.1954,
+            "wilson95": [
+              0.1433,
+              0.2606
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 174,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0216
+            ]
+          },
+          "c": {
+            "count": 0,
+            "of": 174,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0216
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 174,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0216
+            ]
+          },
+          "items": 174
+        },
+        "2": {
+          "a": {
+            "count": 56,
+            "of": 213,
+            "share": 0.2629,
+            "wilson95": [
+              0.2084,
+              0.3259
+            ]
+          },
+          "b": {
+            "count": 155,
+            "of": 213,
+            "share": 0.7277,
+            "wilson95": [
+              0.6643,
+              0.7831
+            ]
+          },
+          "b1": {
+            "count": 71,
+            "of": 213,
+            "share": 0.3333,
+            "wilson95": [
+              0.2735,
+              0.3991
+            ]
+          },
+          "b2": {
+            "count": 84,
+            "of": 213,
+            "share": 0.3944,
+            "wilson95": [
+              0.3312,
+              0.4613
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 213,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0177
+            ]
+          },
+          "c": {
+            "count": 2,
+            "of": 213,
+            "share": 0.0094,
+            "wilson95": [
+              0.0026,
+              0.0336
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 213,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0177
+            ]
+          },
+          "items": 213
+        },
+        "3-4": {
+          "a": {
+            "count": 59,
+            "of": 612,
+            "share": 0.0964,
+            "wilson95": [
+              0.0755,
+              0.1224
+            ]
+          },
+          "b": {
+            "count": 541,
+            "of": 612,
+            "share": 0.884,
+            "wilson95": [
+              0.8562,
+              0.907
+            ]
+          },
+          "b1": {
+            "count": 397,
+            "of": 612,
+            "share": 0.6487,
+            "wilson95": [
+              0.6101,
+              0.6855
+            ]
+          },
+          "b2": {
+            "count": 144,
+            "of": 612,
+            "share": 0.2353,
+            "wilson95": [
+              0.2034,
+              0.2705
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 612,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0062
+            ]
+          },
+          "c": {
+            "count": 12,
+            "of": 612,
+            "share": 0.0196,
+            "wilson95": [
+              0.0113,
+              0.034
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 612,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0062
+            ]
+          },
+          "items": 612
+        },
+        "5-8": {
+          "a": {
+            "count": 103,
+            "of": 1479,
+            "share": 0.0696,
+            "wilson95": [
+              0.0578,
+              0.0838
+            ]
+          },
+          "b": {
+            "count": 1092,
+            "of": 1479,
+            "share": 0.7383,
+            "wilson95": [
+              0.7153,
+              0.7601
+            ]
+          },
+          "b1": {
+            "count": 909,
+            "of": 1479,
+            "share": 0.6146,
+            "wilson95": [
+              0.5895,
+              0.6391
+            ]
+          },
+          "b2": {
+            "count": 183,
+            "of": 1479,
+            "share": 0.1237,
+            "wilson95": [
+              0.1079,
+              0.1415
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1479,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0026
+            ]
+          },
+          "c": {
+            "count": 284,
+            "of": 1479,
+            "share": 0.192,
+            "wilson95": [
+              0.1728,
+              0.2129
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 1479,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0026
+            ]
+          },
+          "items": 1479
+        },
+        "9+": {
+          "a": {
+            "count": 66,
+            "of": 4240,
+            "share": 0.0156,
+            "wilson95": [
+              0.0123,
+              0.0198
+            ]
+          },
+          "b": {
+            "count": 2324,
+            "of": 4240,
+            "share": 0.5481,
+            "wilson95": [
+              0.5331,
+              0.563
+            ]
+          },
+          "b1": {
+            "count": 2230,
+            "of": 4240,
+            "share": 0.5259,
+            "wilson95": [
+              0.5109,
+              0.5409
+            ]
+          },
+          "b2": {
+            "count": 94,
+            "of": 4240,
+            "share": 0.0222,
+            "wilson95": [
+              0.0182,
+              0.0271
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 4240,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0009
+            ]
+          },
+          "c": {
+            "count": 1814,
+            "of": 4240,
+            "share": 0.4278,
+            "wilson95": [
+              0.413,
+              0.4428
+            ]
+          },
+          "d": {
+            "count": 36,
+            "of": 4240,
+            "share": 0.0085,
+            "wilson95": [
+              0.0061,
+              0.0117
+            ]
+          },
+          "items": 4240
+        }
+      },
+      "n": {
+        "2": {
+          "a": {
+            "count": 53,
+            "of": 393,
+            "share": 0.1349,
+            "wilson95": [
+              0.1046,
+              0.1722
+            ]
+          },
+          "b": {
+            "count": 253,
+            "of": 393,
+            "share": 0.6438,
+            "wilson95": [
+              0.5952,
+              0.6895
+            ]
+          },
+          "b1": {
+            "count": 187,
+            "of": 393,
+            "share": 0.4758,
+            "wilson95": [
+              0.4269,
+              0.5252
+            ]
+          },
+          "b2": {
+            "count": 66,
+            "of": 393,
+            "share": 0.1679,
+            "wilson95": [
+              0.1342,
+              0.2081
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 393,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0097
+            ]
+          },
+          "c": {
+            "count": 87,
+            "of": 393,
+            "share": 0.2214,
+            "wilson95": [
+              0.1831,
+              0.265
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 393,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0097
+            ]
+          },
+          "items": 393
+        },
+        "3": {
+          "a": {
+            "count": 77,
+            "of": 1218,
+            "share": 0.0632,
+            "wilson95": [
+              0.0509,
+              0.0783
+            ]
+          },
+          "b": {
+            "count": 761,
+            "of": 1218,
+            "share": 0.6248,
+            "wilson95": [
+              0.5973,
+              0.6516
+            ]
+          },
+          "b1": {
+            "count": 603,
+            "of": 1218,
+            "share": 0.4951,
+            "wilson95": [
+              0.4671,
+              0.5231
+            ]
+          },
+          "b2": {
+            "count": 158,
+            "of": 1218,
+            "share": 0.1297,
+            "wilson95": [
+              0.112,
+              0.1498
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1218,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0031
+            ]
+          },
+          "c": {
+            "count": 378,
+            "of": 1218,
+            "share": 0.3103,
+            "wilson95": [
+              0.285,
+              0.3369
+            ]
+          },
+          "d": {
+            "count": 2,
+            "of": 1218,
+            "share": 0.0016,
+            "wilson95": [
+              0.0005,
+              0.006
+            ]
+          },
+          "items": 1218
+        },
+        "4": {
+          "a": {
+            "count": 123,
+            "of": 1931,
+            "share": 0.0637,
+            "wilson95": [
+              0.0536,
+              0.0755
+            ]
+          },
+          "b": {
+            "count": 1263,
+            "of": 1931,
+            "share": 0.6541,
+            "wilson95": [
+              0.6326,
+              0.675
+            ]
+          },
+          "b1": {
+            "count": 1066,
+            "of": 1931,
+            "share": 0.552,
+            "wilson95": [
+              0.5298,
+              0.5741
+            ]
+          },
+          "b2": {
+            "count": 197,
+            "of": 1931,
+            "share": 0.102,
+            "wilson95": [
+              0.0893,
+              0.1163
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1931,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.002
+            ]
+          },
+          "c": {
+            "count": 544,
+            "of": 1931,
+            "share": 0.2817,
+            "wilson95": [
+              0.2621,
+              0.3022
+            ]
+          },
+          "d": {
+            "count": 1,
+            "of": 1931,
+            "share": 0.0005,
+            "wilson95": [
+              0.0001,
+              0.0029
+            ]
+          },
+          "items": 1931
+        },
+        "5": {
+          "a": {
+            "count": 41,
+            "of": 1410,
+            "share": 0.0291,
+            "wilson95": [
+              0.0215,
+              0.0392
+            ]
+          },
+          "b": {
+            "count": 819,
+            "of": 1410,
+            "share": 0.5809,
+            "wilson95": [
+              0.5549,
+              0.6064
+            ]
+          },
+          "b1": {
+            "count": 763,
+            "of": 1410,
+            "share": 0.5411,
+            "wilson95": [
+              0.515,
+              0.567
+            ]
+          },
+          "b2": {
+            "count": 56,
+            "of": 1410,
+            "share": 0.0397,
+            "wilson95": [
+              0.0307,
+              0.0512
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1410,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0027
+            ]
+          },
+          "c": {
+            "count": 542,
+            "of": 1410,
+            "share": 0.3844,
+            "wilson95": [
+              0.3594,
+              0.4101
+            ]
+          },
+          "d": {
+            "count": 8,
+            "of": 1410,
+            "share": 0.0057,
+            "wilson95": [
+              0.0029,
+              0.0112
+            ]
+          },
+          "items": 1410
+        },
+        "6": {
+          "a": {
+            "count": 50,
+            "of": 1766,
+            "share": 0.0283,
+            "wilson95": [
+              0.0215,
+              0.0371
+            ]
+          },
+          "b": {
+            "count": 1130,
+            "of": 1766,
+            "share": 0.6399,
+            "wilson95": [
+              0.6172,
+              0.6619
+            ]
+          },
+          "b1": {
+            "count": 1068,
+            "of": 1766,
+            "share": 0.6048,
+            "wilson95": [
+              0.5818,
+              0.6273
+            ]
+          },
+          "b2": {
+            "count": 62,
+            "of": 1766,
+            "share": 0.0351,
+            "wilson95": [
+              0.0275,
+              0.0448
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1766,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0022
+            ]
+          },
+          "c": {
+            "count": 561,
+            "of": 1766,
+            "share": 0.3177,
+            "wilson95": [
+              0.2964,
+              0.3398
+            ]
+          },
+          "d": {
+            "count": 25,
+            "of": 1766,
+            "share": 0.0142,
+            "wilson95": [
+              0.0096,
+              0.0208
+            ]
+          },
+          "items": 1766
+        }
+      },
+      "p": {
+        "2": {
+          "a": {
+            "count": 9,
+            "of": 2826,
+            "share": 0.0032,
+            "wilson95": [
+              0.0017,
+              0.006
+            ]
+          },
+          "b": {
+            "count": 1636,
+            "of": 2826,
+            "share": 0.5789,
+            "wilson95": [
+              0.5606,
+              0.597
+            ]
+          },
+          "b1": {
+            "count": 1551,
+            "of": 2826,
+            "share": 0.5488,
+            "wilson95": [
+              0.5304,
+              0.5671
+            ]
+          },
+          "b2": {
+            "count": 85,
+            "of": 2826,
+            "share": 0.0301,
+            "wilson95": [
+              0.0244,
+              0.037
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 2826,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0014
+            ]
+          },
+          "c": {
+            "count": 1151,
+            "of": 2826,
+            "share": 0.4073,
+            "wilson95": [
+              0.3893,
+              0.4255
+            ]
+          },
+          "d": {
+            "count": 30,
+            "of": 2826,
+            "share": 0.0106,
+            "wilson95": [
+              0.0074,
+              0.0151
+            ]
+          },
+          "items": 2826
+        },
+        "3": {
+          "a": {
+            "count": 107,
+            "of": 2385,
+            "share": 0.0449,
+            "wilson95": [
+              0.0373,
+              0.0539
+            ]
+          },
+          "b": {
+            "count": 1579,
+            "of": 2385,
+            "share": 0.6621,
+            "wilson95": [
+              0.6428,
+              0.6808
+            ]
+          },
+          "b1": {
+            "count": 1349,
+            "of": 2385,
+            "share": 0.5656,
+            "wilson95": [
+              0.5456,
+              0.5854
+            ]
+          },
+          "b2": {
+            "count": 230,
+            "of": 2385,
+            "share": 0.0964,
+            "wilson95": [
+              0.0852,
+              0.1089
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 2385,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0016
+            ]
+          },
+          "c": {
+            "count": 693,
+            "of": 2385,
+            "share": 0.2906,
+            "wilson95": [
+              0.2727,
+              0.3091
+            ]
+          },
+          "d": {
+            "count": 6,
+            "of": 2385,
+            "share": 0.0025,
+            "wilson95": [
+              0.0012,
+              0.0055
+            ]
+          },
+          "items": 2385
+        },
+        "4": {
+          "a": {
+            "count": 228,
+            "of": 1507,
+            "share": 0.1513,
+            "wilson95": [
+              0.1341,
+              0.1703
+            ]
+          },
+          "b": {
+            "count": 1011,
+            "of": 1507,
+            "share": 0.6709,
+            "wilson95": [
+              0.6467,
+              0.6941
+            ]
+          },
+          "b1": {
+            "count": 787,
+            "of": 1507,
+            "share": 0.5222,
+            "wilson95": [
+              0.497,
+              0.5474
+            ]
+          },
+          "b2": {
+            "count": 224,
+            "of": 1507,
+            "share": 0.1486,
+            "wilson95": [
+              0.1316,
+              0.1675
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1507,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0025
+            ]
+          },
+          "c": {
+            "count": 268,
+            "of": 1507,
+            "share": 0.1778,
+            "wilson95": [
+              0.1594,
+              0.198
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 1507,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0025
+            ]
+          },
+          "items": 1507
+        }
+      },
+      "p_divides_t": {
+        "no": {
+          "a": {
+            "count": 336,
+            "of": 4088,
+            "share": 0.0822,
+            "wilson95": [
+              0.0742,
+              0.091
+            ]
+          },
+          "b": {
+            "count": 2532,
+            "of": 4088,
+            "share": 0.6194,
+            "wilson95": [
+              0.6044,
+              0.6341
+            ]
+          },
+          "b1": {
+            "count": 1998,
+            "of": 4088,
+            "share": 0.4887,
+            "wilson95": [
+              0.4734,
+              0.5041
+            ]
+          },
+          "b2": {
+            "count": 534,
+            "of": 4088,
+            "share": 0.1306,
+            "wilson95": [
+              0.1206,
+              0.1413
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 4088,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0009
+            ]
+          },
+          "c": {
+            "count": 1213,
+            "of": 4088,
+            "share": 0.2967,
+            "wilson95": [
+              0.2829,
+              0.3109
+            ]
+          },
+          "d": {
+            "count": 7,
+            "of": 4088,
+            "share": 0.0017,
+            "wilson95": [
+              0.0008,
+              0.0035
+            ]
+          },
+          "items": 4088
+        },
+        "yes": {
+          "a": {
+            "count": 8,
+            "of": 2630,
+            "share": 0.003,
+            "wilson95": [
+              0.0015,
+              0.006
+            ]
+          },
+          "b": {
+            "count": 1694,
+            "of": 2630,
+            "share": 0.6441,
+            "wilson95": [
+              0.6256,
+              0.6622
+            ]
+          },
+          "b1": {
+            "count": 1689,
+            "of": 2630,
+            "share": 0.6422,
+            "wilson95": [
+              0.6237,
+              0.6603
+            ]
+          },
+          "b2": {
+            "count": 5,
+            "of": 2630,
+            "share": 0.0019,
+            "wilson95": [
+              0.0008,
+              0.0044
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 2630,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0015
+            ]
+          },
+          "c": {
+            "count": 899,
+            "of": 2630,
+            "share": 0.3418,
+            "wilson95": [
+              0.3239,
+              0.3602
+            ]
+          },
+          "d": {
+            "count": 29,
+            "of": 2630,
+            "share": 0.011,
+            "wilson95": [
+              0.0077,
+              0.0158
+            ]
+          },
+          "items": 2630
+        }
+      },
+      "position": {
+        "fastest point": {
+          "a": {
+            "count": 185,
+            "of": 777,
+            "share": 0.2381,
+            "wilson95": [
+              0.2095,
+              0.2693
+            ]
+          },
+          "b": {
+            "count": 591,
+            "of": 777,
+            "share": 0.7606,
+            "wilson95": [
+              0.7294,
+              0.7893
+            ]
+          },
+          "b1": {
+            "count": 301,
+            "of": 777,
+            "share": 0.3874,
+            "wilson95": [
+              0.3538,
+              0.4221
+            ]
+          },
+          "b2": {
+            "count": 290,
+            "of": 777,
+            "share": 0.3732,
+            "wilson95": [
+              0.3399,
+              0.4078
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 777,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0049
+            ]
+          },
+          "c": {
+            "count": 1,
+            "of": 777,
+            "share": 0.0013,
+            "wilson95": [
+              0.0002,
+              0.0073
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 777,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0049
+            ]
+          },
+          "items": 777
+        },
+        "first gap": {
+          "a": {
+            "count": 44,
+            "of": 967,
+            "share": 0.0455,
+            "wilson95": [
+              0.0341,
+              0.0605
+            ]
+          },
+          "b": {
+            "count": 760,
+            "of": 967,
+            "share": 0.7859,
+            "wilson95": [
+              0.759,
+              0.8106
+            ]
+          },
+          "b1": {
+            "count": 657,
+            "of": 967,
+            "share": 0.6794,
+            "wilson95": [
+              0.6493,
+              0.7081
+            ]
+          },
+          "b2": {
+            "count": 103,
+            "of": 967,
+            "share": 0.1065,
+            "wilson95": [
+              0.0886,
+              0.1275
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 967,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.004
+            ]
+          },
+          "c": {
+            "count": 163,
+            "of": 967,
+            "share": 0.1686,
+            "wilson95": [
+              0.1463,
+              0.1935
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 967,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.004
+            ]
+          },
+          "items": 967
+        },
+        "later gaps": {
+          "a": {
+            "count": 115,
+            "of": 4974,
+            "share": 0.0231,
+            "wilson95": [
+              0.0193,
+              0.0277
+            ]
+          },
+          "b": {
+            "count": 2875,
+            "of": 4974,
+            "share": 0.578,
+            "wilson95": [
+              0.5642,
+              0.5917
+            ]
+          },
+          "b1": {
+            "count": 2729,
+            "of": 4974,
+            "share": 0.5487,
+            "wilson95": [
+              0.5348,
+              0.5624
+            ]
+          },
+          "b2": {
+            "count": 146,
+            "of": 4974,
+            "share": 0.0294,
+            "wilson95": [
+              0.025,
+              0.0344
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 4974,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0008
+            ]
+          },
+          "c": {
+            "count": 1948,
+            "of": 4974,
+            "share": 0.3916,
+            "wilson95": [
+              0.3782,
+              0.4053
+            ]
+          },
+          "d": {
+            "count": 36,
+            "of": 4974,
+            "share": 0.0072,
+            "wilson95": [
+              0.0052,
+              0.01
+            ]
+          },
+          "items": 4974
+        }
+      },
+      "r": {
+        "1": {
+          "a": {
+            "count": 0,
+            "of": 787,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0049
+            ]
+          },
+          "b": {
+            "count": 681,
+            "of": 787,
+            "share": 0.8653,
+            "wilson95": [
+              0.8397,
+              0.8874
+            ]
+          },
+          "b1": {
+            "count": 236,
+            "of": 787,
+            "share": 0.2999,
+            "wilson95": [
+              0.2689,
+              0.3328
+            ]
+          },
+          "b2": {
+            "count": 445,
+            "of": 787,
+            "share": 0.5654,
+            "wilson95": [
+              0.5306,
+              0.5997
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 787,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0049
+            ]
+          },
+          "c": {
+            "count": 106,
+            "of": 787,
+            "share": 0.1347,
+            "wilson95": [
+              0.1126,
+              0.1603
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 787,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0049
+            ]
+          },
+          "items": 787
+        },
+        "2": {
+          "a": {
+            "count": 260,
+            "of": 1465,
+            "share": 0.1775,
+            "wilson95": [
+              0.1588,
+              0.1979
+            ]
+          },
+          "b": {
+            "count": 979,
+            "of": 1465,
+            "share": 0.6683,
+            "wilson95": [
+              0.6437,
+              0.6919
+            ]
+          },
+          "b1": {
+            "count": 913,
+            "of": 1465,
+            "share": 0.6232,
+            "wilson95": [
+              0.5981,
+              0.6477
+            ]
+          },
+          "b2": {
+            "count": 66,
+            "of": 1465,
+            "share": 0.0451,
+            "wilson95": [
+              0.0356,
+              0.0569
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 1465,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0026
+            ]
+          },
+          "c": {
+            "count": 226,
+            "of": 1465,
+            "share": 0.1543,
+            "wilson95": [
+              0.1367,
+              0.1737
+            ]
+          },
+          "d": {
+            "count": 0,
+            "of": 1465,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0026
+            ]
+          },
+          "items": 1465
+        },
+        "3": {
+          "a": {
+            "count": 55,
+            "of": 2258,
+            "share": 0.0244,
+            "wilson95": [
+              0.0188,
+              0.0316
+            ]
+          },
+          "b": {
+            "count": 1319,
+            "of": 2258,
+            "share": 0.5841,
+            "wilson95": [
+              0.5637,
+              0.6043
+            ]
+          },
+          "b1": {
+            "count": 1305,
+            "of": 2258,
+            "share": 0.5779,
+            "wilson95": [
+              0.5575,
+              0.5982
+            ]
+          },
+          "b2": {
+            "count": 14,
+            "of": 2258,
+            "share": 0.0062,
+            "wilson95": [
+              0.0037,
+              0.0104
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 2258,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0017
+            ]
+          },
+          "c": {
+            "count": 883,
+            "of": 2258,
+            "share": 0.3911,
+            "wilson95": [
+              0.3711,
+              0.4114
+            ]
+          },
+          "d": {
+            "count": 1,
+            "of": 2258,
+            "share": 0.0004,
+            "wilson95": [
+              0.0001,
+              0.0025
+            ]
+          },
+          "items": 2258
+        },
+        "4": {
+          "a": {
+            "count": 29,
+            "of": 2208,
+            "share": 0.0131,
+            "wilson95": [
+              0.0092,
+              0.0188
+            ]
+          },
+          "b": {
+            "count": 1247,
+            "of": 2208,
+            "share": 0.5648,
+            "wilson95": [
+              0.544,
+              0.5853
+            ]
+          },
+          "b1": {
+            "count": 1233,
+            "of": 2208,
+            "share": 0.5584,
+            "wilson95": [
+              0.5376,
+              0.579
+            ]
+          },
+          "b2": {
+            "count": 14,
+            "of": 2208,
+            "share": 0.0063,
+            "wilson95": [
+              0.0038,
+              0.0106
+            ]
+          },
+          "b3": {
+            "count": 0,
+            "of": 2208,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0017
+            ]
+          },
+          "c": {
+            "count": 897,
+            "of": 2208,
+            "share": 0.4062,
+            "wilson95": [
+              0.3859,
+              0.4269
+            ]
+          },
+          "d": {
+            "count": 35,
+            "of": 2208,
+            "share": 0.0159,
+            "wilson95": [
+              0.0114,
+              0.022
+            ]
+          },
+          "items": 2208
+        }
+      }
+    },
+    "classes_by_family": {
+      "asymmetric-between-hubs": {
+        "family": {
+          "asymmetric-between-hubs": {
+            "a": {
+              "count": 166,
+              "of": 1578,
+              "share": 0.1052,
+              "wilson95": [
+                0.091,
+                0.1213
+              ]
+            },
+            "b": {
+              "count": 1340,
+              "of": 1578,
+              "share": 0.8492,
+              "wilson95": [
+                0.8307,
+                0.866
+              ]
+            },
+            "b1": {
+              "count": 1007,
+              "of": 1578,
+              "share": 0.6381,
+              "wilson95": [
+                0.6141,
+                0.6615
+              ]
+            },
+            "b2": {
+              "count": 333,
+              "of": 1578,
+              "share": 0.211,
+              "wilson95": [
+                0.1916,
+                0.2318
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1578,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0024
+              ]
+            },
+            "c": {
+              "count": 72,
+              "of": 1578,
+              "share": 0.0456,
+              "wilson95": [
+                0.0364,
+                0.0571
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 1578,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0024
+              ]
+            },
+            "items": 1578
+          }
+        },
+        "family_and_position": {
+          "asymmetric-between-hubs, fastest point": {
+            "a": {
+              "count": 92,
+              "of": 398,
+              "share": 0.2312,
+              "wilson95": [
+                0.1924,
+                0.275
+              ]
+            },
+            "b": {
+              "count": 306,
+              "of": 398,
+              "share": 0.7688,
+              "wilson95": [
+                0.725,
+                0.8076
+              ]
+            },
+            "b1": {
+              "count": 116,
+              "of": 398,
+              "share": 0.2915,
+              "wilson95": [
+                0.249,
+                0.3379
+              ]
+            },
+            "b2": {
+              "count": 190,
+              "of": 398,
+              "share": 0.4774,
+              "wilson95": [
+                0.4288,
+                0.5264
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 398,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0096
+              ]
+            },
+            "c": {
+              "count": 0,
+              "of": 398,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0096
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 398,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0096
+              ]
+            },
+            "items": 398
+          },
+          "asymmetric-between-hubs, first gap": {
+            "a": {
+              "count": 25,
+              "of": 391,
+              "share": 0.0639,
+              "wilson95": [
+                0.0437,
+                0.0927
+              ]
+            },
+            "b": {
+              "count": 357,
+              "of": 391,
+              "share": 0.913,
+              "wilson95": [
+                0.8809,
+                0.9371
+              ]
+            },
+            "b1": {
+              "count": 292,
+              "of": 391,
+              "share": 0.7468,
+              "wilson95": [
+                0.7014,
+                0.7874
+              ]
+            },
+            "b2": {
+              "count": 65,
+              "of": 391,
+              "share": 0.1662,
+              "wilson95": [
+                0.1326,
+                0.2064
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 391,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0097
+              ]
+            },
+            "c": {
+              "count": 9,
+              "of": 391,
+              "share": 0.023,
+              "wilson95": [
+                0.0122,
+                0.0432
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 391,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0097
+              ]
+            },
+            "items": 391
+          },
+          "asymmetric-between-hubs, later gaps": {
+            "a": {
+              "count": 49,
+              "of": 789,
+              "share": 0.0621,
+              "wilson95": [
+                0.0473,
+                0.0812
+              ]
+            },
+            "b": {
+              "count": 677,
+              "of": 789,
+              "share": 0.858,
+              "wilson95": [
+                0.832,
+                0.8807
+              ]
+            },
+            "b1": {
+              "count": 599,
+              "of": 789,
+              "share": 0.7592,
+              "wilson95": [
+                0.7281,
+                0.7877
+              ]
+            },
+            "b2": {
+              "count": 78,
+              "of": 789,
+              "share": 0.0989,
+              "wilson95": [
+                0.0799,
+                0.1217
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 789,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0048
+              ]
+            },
+            "c": {
+              "count": 63,
+              "of": 789,
+              "share": 0.0798,
+              "wilson95": [
+                0.0629,
+                0.1009
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 789,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0048
+              ]
+            },
+            "items": 789
+          }
+        },
+        "family_and_r": {
+          "asymmetric-between-hubs, r = 1": {
+            "a": {
+              "count": 0,
+              "of": 468,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "b": {
+              "count": 455,
+              "of": 468,
+              "share": 0.9722,
+              "wilson95": [
+                0.9531,
+                0.9837
+              ]
+            },
+            "b1": {
+              "count": 162,
+              "of": 468,
+              "share": 0.3462,
+              "wilson95": [
+                0.3045,
+                0.3904
+              ]
+            },
+            "b2": {
+              "count": 293,
+              "of": 468,
+              "share": 0.6261,
+              "wilson95": [
+                0.5814,
+                0.6687
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 468,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "c": {
+              "count": 13,
+              "of": 468,
+              "share": 0.0278,
+              "wilson95": [
+                0.0163,
+                0.0469
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 468,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "items": 468
+          },
+          "asymmetric-between-hubs, r = 2": {
+            "a": {
+              "count": 165,
+              "of": 753,
+              "share": 0.2191,
+              "wilson95": [
+                0.191,
+                0.2501
+              ]
+            },
+            "b": {
+              "count": 573,
+              "of": 753,
+              "share": 0.761,
+              "wilson95": [
+                0.7292,
+                0.79
+              ]
+            },
+            "b1": {
+              "count": 533,
+              "of": 753,
+              "share": 0.7078,
+              "wilson95": [
+                0.6744,
+                0.7392
+              ]
+            },
+            "b2": {
+              "count": 40,
+              "of": 753,
+              "share": 0.0531,
+              "wilson95": [
+                0.0393,
+                0.0715
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 753,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0051
+              ]
+            },
+            "c": {
+              "count": 15,
+              "of": 753,
+              "share": 0.0199,
+              "wilson95": [
+                0.0121,
+                0.0326
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 753,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0051
+              ]
+            },
+            "items": 753
+          },
+          "asymmetric-between-hubs, r = 3": {
+            "a": {
+              "count": 1,
+              "of": 357,
+              "share": 0.0028,
+              "wilson95": [
+                0.0005,
+                0.0157
+              ]
+            },
+            "b": {
+              "count": 312,
+              "of": 357,
+              "share": 0.8739,
+              "wilson95": [
+                0.8355,
+                0.9044
+              ]
+            },
+            "b1": {
+              "count": 312,
+              "of": 357,
+              "share": 0.8739,
+              "wilson95": [
+                0.8355,
+                0.9044
+              ]
+            },
+            "b2": {
+              "count": 0,
+              "of": 357,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0106
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 357,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0106
+              ]
+            },
+            "c": {
+              "count": 44,
+              "of": 357,
+              "share": 0.1232,
+              "wilson95": [
+                0.0931,
+                0.1614
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 357,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0106
+              ]
+            },
+            "items": 357
+          }
+        },
+        "front_points": {
+          "1": {
+            "a": {
+              "count": 24,
+              "of": 54,
+              "share": 0.4444,
+              "wilson95": [
+                0.32,
+                0.5762
+              ]
+            },
+            "b": {
+              "count": 30,
+              "of": 54,
+              "share": 0.5556,
+              "wilson95": [
+                0.4238,
+                0.68
+              ]
+            },
+            "b1": {
+              "count": 22,
+              "of": 54,
+              "share": 0.4074,
+              "wilson95": [
+                0.2868,
+                0.5403
+              ]
+            },
+            "b2": {
+              "count": 8,
+              "of": 54,
+              "share": 0.1481,
+              "wilson95": [
+                0.077,
+                0.266
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 54,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0664
+              ]
+            },
+            "c": {
+              "count": 0,
+              "of": 54,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0664
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 54,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0664
+              ]
+            },
+            "items": 54
+          },
+          "2": {
+            "a": {
+              "count": 33,
+              "of": 118,
+              "share": 0.2797,
+              "wilson95": [
+                0.2066,
+                0.3666
+              ]
+            },
+            "b": {
+              "count": 85,
+              "of": 118,
+              "share": 0.7203,
+              "wilson95": [
+                0.6334,
+                0.7934
+              ]
+            },
+            "b1": {
+              "count": 30,
+              "of": 118,
+              "share": 0.2542,
+              "wilson95": [
+                0.1843,
+                0.3397
+              ]
+            },
+            "b2": {
+              "count": 55,
+              "of": 118,
+              "share": 0.4661,
+              "wilson95": [
+                0.3786,
+                0.5558
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 118,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0315
+              ]
+            },
+            "c": {
+              "count": 0,
+              "of": 118,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0315
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 118,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0315
+              ]
+            },
+            "items": 118
+          },
+          "3-4": {
+            "a": {
+              "count": 34,
+              "of": 343,
+              "share": 0.0991,
+              "wilson95": [
+                0.0718,
+                0.1353
+              ]
+            },
+            "b": {
+              "count": 307,
+              "of": 343,
+              "share": 0.895,
+              "wilson95": [
+                0.8581,
+                0.9232
+              ]
+            },
+            "b1": {
+              "count": 199,
+              "of": 343,
+              "share": 0.5802,
+              "wilson95": [
+                0.5273,
+                0.6312
+              ]
+            },
+            "b2": {
+              "count": 108,
+              "of": 343,
+              "share": 0.3149,
+              "wilson95": [
+                0.268,
+                0.3658
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 343,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0111
+              ]
+            },
+            "c": {
+              "count": 2,
+              "of": 343,
+              "share": 0.0058,
+              "wilson95": [
+                0.0016,
+                0.021
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 343,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0111
+              ]
+            },
+            "items": 343
+          },
+          "5-8": {
+            "a": {
+              "count": 63,
+              "of": 590,
+              "share": 0.1068,
+              "wilson95": [
+                0.0844,
+                0.1343
+              ]
+            },
+            "b": {
+              "count": 492,
+              "of": 590,
+              "share": 0.8339,
+              "wilson95": [
+                0.8017,
+                0.8618
+              ]
+            },
+            "b1": {
+              "count": 378,
+              "of": 590,
+              "share": 0.6407,
+              "wilson95": [
+                0.6012,
+                0.6784
+              ]
+            },
+            "b2": {
+              "count": 114,
+              "of": 590,
+              "share": 0.1932,
+              "wilson95": [
+                0.1634,
+                0.227
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 590,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0065
+              ]
+            },
+            "c": {
+              "count": 35,
+              "of": 590,
+              "share": 0.0593,
+              "wilson95": [
+                0.043,
+                0.0814
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 590,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0065
+              ]
+            },
+            "items": 590
+          },
+          "9+": {
+            "a": {
+              "count": 12,
+              "of": 473,
+              "share": 0.0254,
+              "wilson95": [
+                0.0146,
+                0.0438
+              ]
+            },
+            "b": {
+              "count": 426,
+              "of": 473,
+              "share": 0.9006,
+              "wilson95": [
+                0.8704,
+                0.9245
+              ]
+            },
+            "b1": {
+              "count": 378,
+              "of": 473,
+              "share": 0.7992,
+              "wilson95": [
+                0.7607,
+                0.8328
+              ]
+            },
+            "b2": {
+              "count": 48,
+              "of": 473,
+              "share": 0.1015,
+              "wilson95": [
+                0.0774,
+                0.132
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 473,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "c": {
+              "count": 35,
+              "of": 473,
+              "share": 0.074,
+              "wilson95": [
+                0.0537,
+                0.1012
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 473,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "items": 473
+          }
+        },
+        "n": {
+          "2": {
+            "a": {
+              "count": 21,
+              "of": 126,
+              "share": 0.1667,
+              "wilson95": [
+                0.1117,
+                0.2414
+              ]
+            },
+            "b": {
+              "count": 98,
+              "of": 126,
+              "share": 0.7778,
+              "wilson95": [
+                0.6976,
+                0.8415
+              ]
+            },
+            "b1": {
+              "count": 53,
+              "of": 126,
+              "share": 0.4206,
+              "wilson95": [
+                0.338,
+                0.5079
+              ]
+            },
+            "b2": {
+              "count": 45,
+              "of": 126,
+              "share": 0.3571,
+              "wilson95": [
+                0.2788,
+                0.4439
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 126,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0296
+              ]
+            },
+            "c": {
+              "count": 7,
+              "of": 126,
+              "share": 0.0556,
+              "wilson95": [
+                0.0272,
+                0.1102
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 126,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0296
+              ]
+            },
+            "items": 126
+          },
+          "3": {
+            "a": {
+              "count": 59,
+              "of": 531,
+              "share": 0.1111,
+              "wilson95": [
+                0.0871,
+                0.1407
+              ]
+            },
+            "b": {
+              "count": 448,
+              "of": 531,
+              "share": 0.8437,
+              "wilson95": [
+                0.8103,
+                0.8721
+              ]
+            },
+            "b1": {
+              "count": 329,
+              "of": 531,
+              "share": 0.6196,
+              "wilson95": [
+                0.5776,
+                0.6599
+              ]
+            },
+            "b2": {
+              "count": 119,
+              "of": 531,
+              "share": 0.2241,
+              "wilson95": [
+                0.1907,
+                0.2615
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 531,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0072
+              ]
+            },
+            "c": {
+              "count": 24,
+              "of": 531,
+              "share": 0.0452,
+              "wilson95": [
+                0.0306,
+                0.0664
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 531,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0072
+              ]
+            },
+            "items": 531
+          },
+          "4": {
+            "a": {
+              "count": 86,
+              "of": 921,
+              "share": 0.0934,
+              "wilson95": [
+                0.0762,
+                0.1139
+              ]
+            },
+            "b": {
+              "count": 794,
+              "of": 921,
+              "share": 0.8621,
+              "wilson95": [
+                0.8383,
+                0.8829
+              ]
+            },
+            "b1": {
+              "count": 625,
+              "of": 921,
+              "share": 0.6786,
+              "wilson95": [
+                0.6478,
+                0.708
+              ]
+            },
+            "b2": {
+              "count": 169,
+              "of": 921,
+              "share": 0.1835,
+              "wilson95": [
+                0.1598,
+                0.2098
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 921,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0042
+              ]
+            },
+            "c": {
+              "count": 41,
+              "of": 921,
+              "share": 0.0445,
+              "wilson95": [
+                0.033,
+                0.0598
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 921,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0042
+              ]
+            },
+            "items": 921
+          }
+        },
+        "p": {
+          "2": {
+            "a": {
+              "count": 0,
+              "of": 457,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0083
+              ]
+            },
+            "b": {
+              "count": 443,
+              "of": 457,
+              "share": 0.9694,
+              "wilson95": [
+                0.9492,
+                0.9817
+              ]
+            },
+            "b1": {
+              "count": 389,
+              "of": 457,
+              "share": 0.8512,
+              "wilson95": [
+                0.8157,
+                0.8809
+              ]
+            },
+            "b2": {
+              "count": 54,
+              "of": 457,
+              "share": 0.1182,
+              "wilson95": [
+                0.0917,
+                0.151
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 457,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0083
+              ]
+            },
+            "c": {
+              "count": 14,
+              "of": 457,
+              "share": 0.0306,
+              "wilson95": [
+                0.0183,
+                0.0508
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 457,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0083
+              ]
+            },
+            "items": 457
+          },
+          "3": {
+            "a": {
+              "count": 54,
+              "of": 787,
+              "share": 0.0686,
+              "wilson95": [
+                0.053,
+                0.0885
+              ]
+            },
+            "b": {
+              "count": 675,
+              "of": 787,
+              "share": 0.8577,
+              "wilson95": [
+                0.8315,
+                0.8804
+              ]
+            },
+            "b1": {
+              "count": 533,
+              "of": 787,
+              "share": 0.6773,
+              "wilson95": [
+                0.6438,
+                0.709
+              ]
+            },
+            "b2": {
+              "count": 142,
+              "of": 787,
+              "share": 0.1804,
+              "wilson95": [
+                0.1551,
+                0.2088
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 787,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0049
+              ]
+            },
+            "c": {
+              "count": 58,
+              "of": 787,
+              "share": 0.0737,
+              "wilson95": [
+                0.0574,
+                0.0941
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 787,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0049
+              ]
+            },
+            "items": 787
+          },
+          "4": {
+            "a": {
+              "count": 112,
+              "of": 334,
+              "share": 0.3353,
+              "wilson95": [
+                0.2868,
+                0.3876
+              ]
+            },
+            "b": {
+              "count": 222,
+              "of": 334,
+              "share": 0.6647,
+              "wilson95": [
+                0.6124,
+                0.7132
+              ]
+            },
+            "b1": {
+              "count": 85,
+              "of": 334,
+              "share": 0.2545,
+              "wilson95": [
+                0.2108,
+                0.3038
+              ]
+            },
+            "b2": {
+              "count": 137,
+              "of": 334,
+              "share": 0.4102,
+              "wilson95": [
+                0.3587,
+                0.4637
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 334,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0114
+              ]
+            },
+            "c": {
+              "count": 0,
+              "of": 334,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0114
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 334,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0114
+              ]
+            },
+            "items": 334
+          }
+        },
+        "p_divides_t": {
+          "no": {
+            "a": {
+              "count": 165,
+              "of": 936,
+              "share": 0.1763,
+              "wilson95": [
+                0.1532,
+                0.202
+              ]
+            },
+            "b": {
+              "count": 748,
+              "of": 936,
+              "share": 0.7991,
+              "wilson95": [
+                0.7723,
+                0.8236
+              ]
+            },
+            "b1": {
+              "count": 415,
+              "of": 936,
+              "share": 0.4434,
+              "wilson95": [
+                0.4118,
+                0.4754
+              ]
+            },
+            "b2": {
+              "count": 333,
+              "of": 936,
+              "share": 0.3558,
+              "wilson95": [
+                0.3257,
+                0.387
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 936,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0041
+              ]
+            },
+            "c": {
+              "count": 23,
+              "of": 936,
+              "share": 0.0246,
+              "wilson95": [
+                0.0164,
+                0.0366
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 936,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0041
+              ]
+            },
+            "items": 936
+          },
+          "yes": {
+            "a": {
+              "count": 1,
+              "of": 642,
+              "share": 0.0016,
+              "wilson95": [
+                0.0003,
+                0.0088
+              ]
+            },
+            "b": {
+              "count": 592,
+              "of": 642,
+              "share": 0.9221,
+              "wilson95": [
+                0.8988,
+                0.9404
+              ]
+            },
+            "b1": {
+              "count": 592,
+              "of": 642,
+              "share": 0.9221,
+              "wilson95": [
+                0.8988,
+                0.9404
+              ]
+            },
+            "b2": {
+              "count": 0,
+              "of": 642,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0059
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 642,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0059
+              ]
+            },
+            "c": {
+              "count": 49,
+              "of": 642,
+              "share": 0.0763,
+              "wilson95": [
+                0.0582,
+                0.0995
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 642,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0059
+              ]
+            },
+            "items": 642
+          }
+        },
+        "position": {
+          "fastest point": {
+            "a": {
+              "count": 92,
+              "of": 398,
+              "share": 0.2312,
+              "wilson95": [
+                0.1924,
+                0.275
+              ]
+            },
+            "b": {
+              "count": 306,
+              "of": 398,
+              "share": 0.7688,
+              "wilson95": [
+                0.725,
+                0.8076
+              ]
+            },
+            "b1": {
+              "count": 116,
+              "of": 398,
+              "share": 0.2915,
+              "wilson95": [
+                0.249,
+                0.3379
+              ]
+            },
+            "b2": {
+              "count": 190,
+              "of": 398,
+              "share": 0.4774,
+              "wilson95": [
+                0.4288,
+                0.5264
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 398,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0096
+              ]
+            },
+            "c": {
+              "count": 0,
+              "of": 398,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0096
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 398,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0096
+              ]
+            },
+            "items": 398
+          },
+          "first gap": {
+            "a": {
+              "count": 25,
+              "of": 391,
+              "share": 0.0639,
+              "wilson95": [
+                0.0437,
+                0.0927
+              ]
+            },
+            "b": {
+              "count": 357,
+              "of": 391,
+              "share": 0.913,
+              "wilson95": [
+                0.8809,
+                0.9371
+              ]
+            },
+            "b1": {
+              "count": 292,
+              "of": 391,
+              "share": 0.7468,
+              "wilson95": [
+                0.7014,
+                0.7874
+              ]
+            },
+            "b2": {
+              "count": 65,
+              "of": 391,
+              "share": 0.1662,
+              "wilson95": [
+                0.1326,
+                0.2064
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 391,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0097
+              ]
+            },
+            "c": {
+              "count": 9,
+              "of": 391,
+              "share": 0.023,
+              "wilson95": [
+                0.0122,
+                0.0432
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 391,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0097
+              ]
+            },
+            "items": 391
+          },
+          "later gaps": {
+            "a": {
+              "count": 49,
+              "of": 789,
+              "share": 0.0621,
+              "wilson95": [
+                0.0473,
+                0.0812
+              ]
+            },
+            "b": {
+              "count": 677,
+              "of": 789,
+              "share": 0.858,
+              "wilson95": [
+                0.832,
+                0.8807
+              ]
+            },
+            "b1": {
+              "count": 599,
+              "of": 789,
+              "share": 0.7592,
+              "wilson95": [
+                0.7281,
+                0.7877
+              ]
+            },
+            "b2": {
+              "count": 78,
+              "of": 789,
+              "share": 0.0989,
+              "wilson95": [
+                0.0799,
+                0.1217
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 789,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0048
+              ]
+            },
+            "c": {
+              "count": 63,
+              "of": 789,
+              "share": 0.0798,
+              "wilson95": [
+                0.0629,
+                0.1009
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 789,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0048
+              ]
+            },
+            "items": 789
+          }
+        },
+        "r": {
+          "1": {
+            "a": {
+              "count": 0,
+              "of": 468,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "b": {
+              "count": 455,
+              "of": 468,
+              "share": 0.9722,
+              "wilson95": [
+                0.9531,
+                0.9837
+              ]
+            },
+            "b1": {
+              "count": 162,
+              "of": 468,
+              "share": 0.3462,
+              "wilson95": [
+                0.3045,
+                0.3904
+              ]
+            },
+            "b2": {
+              "count": 293,
+              "of": 468,
+              "share": 0.6261,
+              "wilson95": [
+                0.5814,
+                0.6687
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 468,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "c": {
+              "count": 13,
+              "of": 468,
+              "share": 0.0278,
+              "wilson95": [
+                0.0163,
+                0.0469
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 468,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0081
+              ]
+            },
+            "items": 468
+          },
+          "2": {
+            "a": {
+              "count": 165,
+              "of": 753,
+              "share": 0.2191,
+              "wilson95": [
+                0.191,
+                0.2501
+              ]
+            },
+            "b": {
+              "count": 573,
+              "of": 753,
+              "share": 0.761,
+              "wilson95": [
+                0.7292,
+                0.79
+              ]
+            },
+            "b1": {
+              "count": 533,
+              "of": 753,
+              "share": 0.7078,
+              "wilson95": [
+                0.6744,
+                0.7392
+              ]
+            },
+            "b2": {
+              "count": 40,
+              "of": 753,
+              "share": 0.0531,
+              "wilson95": [
+                0.0393,
+                0.0715
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 753,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0051
+              ]
+            },
+            "c": {
+              "count": 15,
+              "of": 753,
+              "share": 0.0199,
+              "wilson95": [
+                0.0121,
+                0.0326
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 753,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0051
+              ]
+            },
+            "items": 753
+          },
+          "3": {
+            "a": {
+              "count": 1,
+              "of": 357,
+              "share": 0.0028,
+              "wilson95": [
+                0.0005,
+                0.0157
+              ]
+            },
+            "b": {
+              "count": 312,
+              "of": 357,
+              "share": 0.8739,
+              "wilson95": [
+                0.8355,
+                0.9044
+              ]
+            },
+            "b1": {
+              "count": 312,
+              "of": 357,
+              "share": 0.8739,
+              "wilson95": [
+                0.8355,
+                0.9044
+              ]
+            },
+            "b2": {
+              "count": 0,
+              "of": 357,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0106
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 357,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0106
+              ]
+            },
+            "c": {
+              "count": 44,
+              "of": 357,
+              "share": 0.1232,
+              "wilson95": [
+                0.0931,
+                0.1614
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 357,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0106
+              ]
+            },
+            "items": 357
+          }
+        }
+      },
+      "ns-crossed": {
+        "family": {
+          "ns-crossed": {
+            "a": {
+              "count": 178,
+              "of": 5140,
+              "share": 0.0346,
+              "wilson95": [
+                0.03,
+                0.04
+              ]
+            },
+            "b": {
+              "count": 2886,
+              "of": 5140,
+              "share": 0.5615,
+              "wilson95": [
+                0.5479,
+                0.575
+              ]
+            },
+            "b1": {
+              "count": 2680,
+              "of": 5140,
+              "share": 0.5214,
+              "wilson95": [
+                0.5077,
+                0.535
+              ]
+            },
+            "b2": {
+              "count": 206,
+              "of": 5140,
+              "share": 0.0401,
+              "wilson95": [
+                0.0351,
+                0.0458
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 5140,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0007
+              ]
+            },
+            "c": {
+              "count": 2040,
+              "of": 5140,
+              "share": 0.3969,
+              "wilson95": [
+                0.3836,
+                0.4103
+              ]
+            },
+            "d": {
+              "count": 36,
+              "of": 5140,
+              "share": 0.007,
+              "wilson95": [
+                0.0051,
+                0.0097
+              ]
+            },
+            "items": 5140
+          }
+        },
+        "family_and_position": {
+          "ns-crossed, fastest point": {
+            "a": {
+              "count": 93,
+              "of": 379,
+              "share": 0.2454,
+              "wilson95": [
+                0.2048,
+                0.2911
+              ]
+            },
+            "b": {
+              "count": 285,
+              "of": 379,
+              "share": 0.752,
+              "wilson95": [
+                0.7061,
+                0.7928
+              ]
+            },
+            "b1": {
+              "count": 185,
+              "of": 379,
+              "share": 0.4881,
+              "wilson95": [
+                0.4382,
+                0.5383
+              ]
+            },
+            "b2": {
+              "count": 100,
+              "of": 379,
+              "share": 0.2639,
+              "wilson95": [
+                0.222,
+                0.3104
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 379,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.01
+              ]
+            },
+            "c": {
+              "count": 1,
+              "of": 379,
+              "share": 0.0026,
+              "wilson95": [
+                0.0005,
+                0.0148
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 379,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.01
+              ]
+            },
+            "items": 379
+          },
+          "ns-crossed, first gap": {
+            "a": {
+              "count": 19,
+              "of": 576,
+              "share": 0.033,
+              "wilson95": [
+                0.0212,
+                0.0509
+              ]
+            },
+            "b": {
+              "count": 403,
+              "of": 576,
+              "share": 0.6997,
+              "wilson95": [
+                0.661,
+                0.7357
+              ]
+            },
+            "b1": {
+              "count": 365,
+              "of": 576,
+              "share": 0.6337,
+              "wilson95": [
+                0.5936,
+                0.672
+              ]
+            },
+            "b2": {
+              "count": 38,
+              "of": 576,
+              "share": 0.066,
+              "wilson95": [
+                0.0484,
+                0.0893
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 576,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0066
+              ]
+            },
+            "c": {
+              "count": 154,
+              "of": 576,
+              "share": 0.2674,
+              "wilson95": [
+                0.2328,
+                0.305
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 576,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0066
+              ]
+            },
+            "items": 576
+          },
+          "ns-crossed, later gaps": {
+            "a": {
+              "count": 66,
+              "of": 4185,
+              "share": 0.0158,
+              "wilson95": [
+                0.0124,
+                0.02
+              ]
+            },
+            "b": {
+              "count": 2198,
+              "of": 4185,
+              "share": 0.5252,
+              "wilson95": [
+                0.5101,
+                0.5403
+              ]
+            },
+            "b1": {
+              "count": 2130,
+              "of": 4185,
+              "share": 0.509,
+              "wilson95": [
+                0.4938,
+                0.5241
+              ]
+            },
+            "b2": {
+              "count": 68,
+              "of": 4185,
+              "share": 0.0162,
+              "wilson95": [
+                0.0128,
+                0.0205
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 4185,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0009
+              ]
+            },
+            "c": {
+              "count": 1885,
+              "of": 4185,
+              "share": 0.4504,
+              "wilson95": [
+                0.4354,
+                0.4655
+              ]
+            },
+            "d": {
+              "count": 36,
+              "of": 4185,
+              "share": 0.0086,
+              "wilson95": [
+                0.0062,
+                0.0119
+              ]
+            },
+            "items": 4185
+          }
+        },
+        "family_and_r": {
+          "ns-crossed, r = 1": {
+            "a": {
+              "count": 0,
+              "of": 319,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0119
+              ]
+            },
+            "b": {
+              "count": 226,
+              "of": 319,
+              "share": 0.7085,
+              "wilson95": [
+                0.6563,
+                0.7556
+              ]
+            },
+            "b1": {
+              "count": 74,
+              "of": 319,
+              "share": 0.232,
+              "wilson95": [
+                0.189,
+                0.2813
+              ]
+            },
+            "b2": {
+              "count": 152,
+              "of": 319,
+              "share": 0.4765,
+              "wilson95": [
+                0.4223,
+                0.5313
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 319,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0119
+              ]
+            },
+            "c": {
+              "count": 93,
+              "of": 319,
+              "share": 0.2915,
+              "wilson95": [
+                0.2444,
+                0.3437
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 319,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0119
+              ]
+            },
+            "items": 319
+          },
+          "ns-crossed, r = 2": {
+            "a": {
+              "count": 95,
+              "of": 712,
+              "share": 0.1334,
+              "wilson95": [
+                0.1104,
+                0.1604
+              ]
+            },
+            "b": {
+              "count": 406,
+              "of": 712,
+              "share": 0.5702,
+              "wilson95": [
+                0.5336,
+                0.6061
+              ]
+            },
+            "b1": {
+              "count": 380,
+              "of": 712,
+              "share": 0.5337,
+              "wilson95": [
+                0.497,
+                0.5701
+              ]
+            },
+            "b2": {
+              "count": 26,
+              "of": 712,
+              "share": 0.0365,
+              "wilson95": [
+                0.025,
+                0.053
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 712,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0054
+              ]
+            },
+            "c": {
+              "count": 211,
+              "of": 712,
+              "share": 0.2963,
+              "wilson95": [
+                0.264,
+                0.3309
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 712,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0054
+              ]
+            },
+            "items": 712
+          },
+          "ns-crossed, r = 3": {
+            "a": {
+              "count": 54,
+              "of": 1901,
+              "share": 0.0284,
+              "wilson95": [
+                0.0218,
+                0.0369
+              ]
+            },
+            "b": {
+              "count": 1007,
+              "of": 1901,
+              "share": 0.5297,
+              "wilson95": [
+                0.5072,
+                0.5521
+              ]
+            },
+            "b1": {
+              "count": 993,
+              "of": 1901,
+              "share": 0.5224,
+              "wilson95": [
+                0.4999,
+                0.5447
+              ]
+            },
+            "b2": {
+              "count": 14,
+              "of": 1901,
+              "share": 0.0074,
+              "wilson95": [
+                0.0044,
+                0.0123
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1901,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.002
+              ]
+            },
+            "c": {
+              "count": 839,
+              "of": 1901,
+              "share": 0.4413,
+              "wilson95": [
+                0.4192,
+                0.4638
+              ]
+            },
+            "d": {
+              "count": 1,
+              "of": 1901,
+              "share": 0.0005,
+              "wilson95": [
+                0.0001,
+                0.003
+              ]
+            },
+            "items": 1901
+          },
+          "ns-crossed, r = 4": {
+            "a": {
+              "count": 29,
+              "of": 2208,
+              "share": 0.0131,
+              "wilson95": [
+                0.0092,
+                0.0188
+              ]
+            },
+            "b": {
+              "count": 1247,
+              "of": 2208,
+              "share": 0.5648,
+              "wilson95": [
+                0.544,
+                0.5853
+              ]
+            },
+            "b1": {
+              "count": 1233,
+              "of": 2208,
+              "share": 0.5584,
+              "wilson95": [
+                0.5376,
+                0.579
+              ]
+            },
+            "b2": {
+              "count": 14,
+              "of": 2208,
+              "share": 0.0063,
+              "wilson95": [
+                0.0038,
+                0.0106
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 2208,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0017
+              ]
+            },
+            "c": {
+              "count": 897,
+              "of": 2208,
+              "share": 0.4062,
+              "wilson95": [
+                0.3859,
+                0.4269
+              ]
+            },
+            "d": {
+              "count": 35,
+              "of": 2208,
+              "share": 0.0159,
+              "wilson95": [
+                0.0114,
+                0.022
+              ]
+            },
+            "items": 2208
+          }
+        },
+        "front_points": {
+          "1": {
+            "a": {
+              "count": 36,
+              "of": 120,
+              "share": 0.3,
+              "wilson95": [
+                0.2253,
+                0.3872
+              ]
+            },
+            "b": {
+              "count": 84,
+              "of": 120,
+              "share": 0.7,
+              "wilson95": [
+                0.6128,
+                0.7747
+              ]
+            },
+            "b1": {
+              "count": 58,
+              "of": 120,
+              "share": 0.4833,
+              "wilson95": [
+                0.3958,
+                0.5719
+              ]
+            },
+            "b2": {
+              "count": 26,
+              "of": 120,
+              "share": 0.2167,
+              "wilson95": [
+                0.1524,
+                0.2985
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 120,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "c": {
+              "count": 0,
+              "of": 120,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 120,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "items": 120
+          },
+          "2": {
+            "a": {
+              "count": 23,
+              "of": 95,
+              "share": 0.2421,
+              "wilson95": [
+                0.1671,
+                0.3372
+              ]
+            },
+            "b": {
+              "count": 70,
+              "of": 95,
+              "share": 0.7368,
+              "wilson95": [
+                0.6403,
+                0.8149
+              ]
+            },
+            "b1": {
+              "count": 41,
+              "of": 95,
+              "share": 0.4316,
+              "wilson95": [
+                0.3366,
+                0.5319
+              ]
+            },
+            "b2": {
+              "count": 29,
+              "of": 95,
+              "share": 0.3053,
+              "wilson95": [
+                0.2217,
+                0.4039
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 95,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0389
+              ]
+            },
+            "c": {
+              "count": 2,
+              "of": 95,
+              "share": 0.0211,
+              "wilson95": [
+                0.0058,
+                0.0735
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 95,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0389
+              ]
+            },
+            "items": 95
+          },
+          "3-4": {
+            "a": {
+              "count": 25,
+              "of": 269,
+              "share": 0.0929,
+              "wilson95": [
+                0.0637,
+                0.1336
+              ]
+            },
+            "b": {
+              "count": 234,
+              "of": 269,
+              "share": 0.8699,
+              "wilson95": [
+                0.8244,
+                0.9049
+              ]
+            },
+            "b1": {
+              "count": 198,
+              "of": 269,
+              "share": 0.7361,
+              "wilson95": [
+                0.6803,
+                0.7851
+              ]
+            },
+            "b2": {
+              "count": 36,
+              "of": 269,
+              "share": 0.1338,
+              "wilson95": [
+                0.0983,
+                0.1797
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 269,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0141
+              ]
+            },
+            "c": {
+              "count": 10,
+              "of": 269,
+              "share": 0.0372,
+              "wilson95": [
+                0.0203,
+                0.0671
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 269,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0141
+              ]
+            },
+            "items": 269
+          },
+          "5-8": {
+            "a": {
+              "count": 40,
+              "of": 889,
+              "share": 0.045,
+              "wilson95": [
+                0.0332,
+                0.0607
+              ]
+            },
+            "b": {
+              "count": 600,
+              "of": 889,
+              "share": 0.6749,
+              "wilson95": [
+                0.6434,
+                0.7049
+              ]
+            },
+            "b1": {
+              "count": 531,
+              "of": 889,
+              "share": 0.5973,
+              "wilson95": [
+                0.5647,
+                0.6291
+              ]
+            },
+            "b2": {
+              "count": 69,
+              "of": 889,
+              "share": 0.0776,
+              "wilson95": [
+                0.0618,
+                0.0971
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 889,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0043
+              ]
+            },
+            "c": {
+              "count": 249,
+              "of": 889,
+              "share": 0.2801,
+              "wilson95": [
+                0.2516,
+                0.3105
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 889,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0043
+              ]
+            },
+            "items": 889
+          },
+          "9+": {
+            "a": {
+              "count": 54,
+              "of": 3767,
+              "share": 0.0143,
+              "wilson95": [
+                0.011,
+                0.0187
+              ]
+            },
+            "b": {
+              "count": 1898,
+              "of": 3767,
+              "share": 0.5038,
+              "wilson95": [
+                0.4879,
+                0.5198
+              ]
+            },
+            "b1": {
+              "count": 1852,
+              "of": 3767,
+              "share": 0.4916,
+              "wilson95": [
+                0.4757,
+                0.5076
+              ]
+            },
+            "b2": {
+              "count": 46,
+              "of": 3767,
+              "share": 0.0122,
+              "wilson95": [
+                0.0092,
+                0.0162
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 3767,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.001
+              ]
+            },
+            "c": {
+              "count": 1779,
+              "of": 3767,
+              "share": 0.4723,
+              "wilson95": [
+                0.4564,
+                0.4882
+              ]
+            },
+            "d": {
+              "count": 36,
+              "of": 3767,
+              "share": 0.0096,
+              "wilson95": [
+                0.0069,
+                0.0132
+              ]
+            },
+            "items": 3767
+          }
+        },
+        "n": {
+          "2": {
+            "a": {
+              "count": 32,
+              "of": 267,
+              "share": 0.1199,
+              "wilson95": [
+                0.0862,
+                0.1643
+              ]
+            },
+            "b": {
+              "count": 155,
+              "of": 267,
+              "share": 0.5805,
+              "wilson95": [
+                0.5206,
+                0.6382
+              ]
+            },
+            "b1": {
+              "count": 134,
+              "of": 267,
+              "share": 0.5019,
+              "wilson95": [
+                0.4423,
+                0.5614
+              ]
+            },
+            "b2": {
+              "count": 21,
+              "of": 267,
+              "share": 0.0787,
+              "wilson95": [
+                0.052,
+                0.1172
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 267,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0142
+              ]
+            },
+            "c": {
+              "count": 80,
+              "of": 267,
+              "share": 0.2996,
+              "wilson95": [
+                0.2478,
+                0.3571
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 267,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0142
+              ]
+            },
+            "items": 267
+          },
+          "3": {
+            "a": {
+              "count": 18,
+              "of": 687,
+              "share": 0.0262,
+              "wilson95": [
+                0.0166,
+                0.041
+              ]
+            },
+            "b": {
+              "count": 313,
+              "of": 687,
+              "share": 0.4556,
+              "wilson95": [
+                0.4187,
+                0.493
+              ]
+            },
+            "b1": {
+              "count": 274,
+              "of": 687,
+              "share": 0.3988,
+              "wilson95": [
+                0.3629,
+                0.4359
+              ]
+            },
+            "b2": {
+              "count": 39,
+              "of": 687,
+              "share": 0.0568,
+              "wilson95": [
+                0.0418,
+                0.0767
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 687,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0056
+              ]
+            },
+            "c": {
+              "count": 354,
+              "of": 687,
+              "share": 0.5153,
+              "wilson95": [
+                0.4779,
+                0.5525
+              ]
+            },
+            "d": {
+              "count": 2,
+              "of": 687,
+              "share": 0.0029,
+              "wilson95": [
+                0.0008,
+                0.0106
+              ]
+            },
+            "items": 687
+          },
+          "4": {
+            "a": {
+              "count": 37,
+              "of": 1010,
+              "share": 0.0366,
+              "wilson95": [
+                0.0267,
+                0.0501
+              ]
+            },
+            "b": {
+              "count": 469,
+              "of": 1010,
+              "share": 0.4644,
+              "wilson95": [
+                0.4338,
+                0.4952
+              ]
+            },
+            "b1": {
+              "count": 441,
+              "of": 1010,
+              "share": 0.4366,
+              "wilson95": [
+                0.4063,
+                0.4674
+              ]
+            },
+            "b2": {
+              "count": 28,
+              "of": 1010,
+              "share": 0.0277,
+              "wilson95": [
+                0.0192,
+                0.0398
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1010,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0038
+              ]
+            },
+            "c": {
+              "count": 503,
+              "of": 1010,
+              "share": 0.498,
+              "wilson95": [
+                0.4672,
+                0.5288
+              ]
+            },
+            "d": {
+              "count": 1,
+              "of": 1010,
+              "share": 0.001,
+              "wilson95": [
+                0.0002,
+                0.0056
+              ]
+            },
+            "items": 1010
+          },
+          "5": {
+            "a": {
+              "count": 41,
+              "of": 1410,
+              "share": 0.0291,
+              "wilson95": [
+                0.0215,
+                0.0392
+              ]
+            },
+            "b": {
+              "count": 819,
+              "of": 1410,
+              "share": 0.5809,
+              "wilson95": [
+                0.5549,
+                0.6064
+              ]
+            },
+            "b1": {
+              "count": 763,
+              "of": 1410,
+              "share": 0.5411,
+              "wilson95": [
+                0.515,
+                0.567
+              ]
+            },
+            "b2": {
+              "count": 56,
+              "of": 1410,
+              "share": 0.0397,
+              "wilson95": [
+                0.0307,
+                0.0512
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1410,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0027
+              ]
+            },
+            "c": {
+              "count": 542,
+              "of": 1410,
+              "share": 0.3844,
+              "wilson95": [
+                0.3594,
+                0.4101
+              ]
+            },
+            "d": {
+              "count": 8,
+              "of": 1410,
+              "share": 0.0057,
+              "wilson95": [
+                0.0029,
+                0.0112
+              ]
+            },
+            "items": 1410
+          },
+          "6": {
+            "a": {
+              "count": 50,
+              "of": 1766,
+              "share": 0.0283,
+              "wilson95": [
+                0.0215,
+                0.0371
+              ]
+            },
+            "b": {
+              "count": 1130,
+              "of": 1766,
+              "share": 0.6399,
+              "wilson95": [
+                0.6172,
+                0.6619
+              ]
+            },
+            "b1": {
+              "count": 1068,
+              "of": 1766,
+              "share": 0.6048,
+              "wilson95": [
+                0.5818,
+                0.6273
+              ]
+            },
+            "b2": {
+              "count": 62,
+              "of": 1766,
+              "share": 0.0351,
+              "wilson95": [
+                0.0275,
+                0.0448
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1766,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0022
+              ]
+            },
+            "c": {
+              "count": 561,
+              "of": 1766,
+              "share": 0.3177,
+              "wilson95": [
+                0.2964,
+                0.3398
+              ]
+            },
+            "d": {
+              "count": 25,
+              "of": 1766,
+              "share": 0.0142,
+              "wilson95": [
+                0.0096,
+                0.0208
+              ]
+            },
+            "items": 1766
+          }
+        },
+        "p": {
+          "2": {
+            "a": {
+              "count": 9,
+              "of": 2369,
+              "share": 0.0038,
+              "wilson95": [
+                0.002,
+                0.0072
+              ]
+            },
+            "b": {
+              "count": 1193,
+              "of": 2369,
+              "share": 0.5036,
+              "wilson95": [
+                0.4835,
+                0.5237
+              ]
+            },
+            "b1": {
+              "count": 1162,
+              "of": 2369,
+              "share": 0.4905,
+              "wilson95": [
+                0.4704,
+                0.5106
+              ]
+            },
+            "b2": {
+              "count": 31,
+              "of": 2369,
+              "share": 0.0131,
+              "wilson95": [
+                0.0092,
+                0.0185
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 2369,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0016
+              ]
+            },
+            "c": {
+              "count": 1137,
+              "of": 2369,
+              "share": 0.4799,
+              "wilson95": [
+                0.4599,
+                0.5001
+              ]
+            },
+            "d": {
+              "count": 30,
+              "of": 2369,
+              "share": 0.0127,
+              "wilson95": [
+                0.0089,
+                0.018
+              ]
+            },
+            "items": 2369
+          },
+          "3": {
+            "a": {
+              "count": 53,
+              "of": 1598,
+              "share": 0.0332,
+              "wilson95": [
+                0.0254,
+                0.0431
+              ]
+            },
+            "b": {
+              "count": 904,
+              "of": 1598,
+              "share": 0.5657,
+              "wilson95": [
+                0.5413,
+                0.5898
+              ]
+            },
+            "b1": {
+              "count": 816,
+              "of": 1598,
+              "share": 0.5106,
+              "wilson95": [
+                0.4861,
+                0.5351
+              ]
+            },
+            "b2": {
+              "count": 88,
+              "of": 1598,
+              "share": 0.0551,
+              "wilson95": [
+                0.0449,
+                0.0674
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1598,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0024
+              ]
+            },
+            "c": {
+              "count": 635,
+              "of": 1598,
+              "share": 0.3974,
+              "wilson95": [
+                0.3737,
+                0.4216
+              ]
+            },
+            "d": {
+              "count": 6,
+              "of": 1598,
+              "share": 0.0038,
+              "wilson95": [
+                0.0017,
+                0.0082
+              ]
+            },
+            "items": 1598
+          },
+          "4": {
+            "a": {
+              "count": 116,
+              "of": 1173,
+              "share": 0.0989,
+              "wilson95": [
+                0.0831,
+                0.1173
+              ]
+            },
+            "b": {
+              "count": 789,
+              "of": 1173,
+              "share": 0.6726,
+              "wilson95": [
+                0.6453,
+                0.6989
+              ]
+            },
+            "b1": {
+              "count": 702,
+              "of": 1173,
+              "share": 0.5985,
+              "wilson95": [
+                0.5701,
+                0.6262
+              ]
+            },
+            "b2": {
+              "count": 87,
+              "of": 1173,
+              "share": 0.0742,
+              "wilson95": [
+                0.0605,
+                0.0906
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1173,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0033
+              ]
+            },
+            "c": {
+              "count": 268,
+              "of": 1173,
+              "share": 0.2285,
+              "wilson95": [
+                0.2054,
+                0.2534
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 1173,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0033
+              ]
+            },
+            "items": 1173
+          }
+        },
+        "p_divides_t": {
+          "no": {
+            "a": {
+              "count": 171,
+              "of": 3152,
+              "share": 0.0543,
+              "wilson95": [
+                0.0469,
+                0.0627
+              ]
+            },
+            "b": {
+              "count": 1784,
+              "of": 3152,
+              "share": 0.566,
+              "wilson95": [
+                0.5486,
+                0.5832
+              ]
+            },
+            "b1": {
+              "count": 1583,
+              "of": 3152,
+              "share": 0.5022,
+              "wilson95": [
+                0.4848,
+                0.5197
+              ]
+            },
+            "b2": {
+              "count": 201,
+              "of": 3152,
+              "share": 0.0638,
+              "wilson95": [
+                0.0558,
+                0.0728
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 3152,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0012
+              ]
+            },
+            "c": {
+              "count": 1190,
+              "of": 3152,
+              "share": 0.3775,
+              "wilson95": [
+                0.3608,
+                0.3946
+              ]
+            },
+            "d": {
+              "count": 7,
+              "of": 3152,
+              "share": 0.0022,
+              "wilson95": [
+                0.0011,
+                0.0046
+              ]
+            },
+            "items": 3152
+          },
+          "yes": {
+            "a": {
+              "count": 7,
+              "of": 1988,
+              "share": 0.0035,
+              "wilson95": [
+                0.0017,
+                0.0073
+              ]
+            },
+            "b": {
+              "count": 1102,
+              "of": 1988,
+              "share": 0.5543,
+              "wilson95": [
+                0.5324,
+                0.576
+              ]
+            },
+            "b1": {
+              "count": 1097,
+              "of": 1988,
+              "share": 0.5518,
+              "wilson95": [
+                0.5299,
+                0.5736
+              ]
+            },
+            "b2": {
+              "count": 5,
+              "of": 1988,
+              "share": 0.0025,
+              "wilson95": [
+                0.0011,
+                0.0059
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1988,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0019
+              ]
+            },
+            "c": {
+              "count": 850,
+              "of": 1988,
+              "share": 0.4276,
+              "wilson95": [
+                0.406,
+                0.4494
+              ]
+            },
+            "d": {
+              "count": 29,
+              "of": 1988,
+              "share": 0.0146,
+              "wilson95": [
+                0.0102,
+                0.0209
+              ]
+            },
+            "items": 1988
+          }
+        },
+        "position": {
+          "fastest point": {
+            "a": {
+              "count": 93,
+              "of": 379,
+              "share": 0.2454,
+              "wilson95": [
+                0.2048,
+                0.2911
+              ]
+            },
+            "b": {
+              "count": 285,
+              "of": 379,
+              "share": 0.752,
+              "wilson95": [
+                0.7061,
+                0.7928
+              ]
+            },
+            "b1": {
+              "count": 185,
+              "of": 379,
+              "share": 0.4881,
+              "wilson95": [
+                0.4382,
+                0.5383
+              ]
+            },
+            "b2": {
+              "count": 100,
+              "of": 379,
+              "share": 0.2639,
+              "wilson95": [
+                0.222,
+                0.3104
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 379,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.01
+              ]
+            },
+            "c": {
+              "count": 1,
+              "of": 379,
+              "share": 0.0026,
+              "wilson95": [
+                0.0005,
+                0.0148
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 379,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.01
+              ]
+            },
+            "items": 379
+          },
+          "first gap": {
+            "a": {
+              "count": 19,
+              "of": 576,
+              "share": 0.033,
+              "wilson95": [
+                0.0212,
+                0.0509
+              ]
+            },
+            "b": {
+              "count": 403,
+              "of": 576,
+              "share": 0.6997,
+              "wilson95": [
+                0.661,
+                0.7357
+              ]
+            },
+            "b1": {
+              "count": 365,
+              "of": 576,
+              "share": 0.6337,
+              "wilson95": [
+                0.5936,
+                0.672
+              ]
+            },
+            "b2": {
+              "count": 38,
+              "of": 576,
+              "share": 0.066,
+              "wilson95": [
+                0.0484,
+                0.0893
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 576,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0066
+              ]
+            },
+            "c": {
+              "count": 154,
+              "of": 576,
+              "share": 0.2674,
+              "wilson95": [
+                0.2328,
+                0.305
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 576,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0066
+              ]
+            },
+            "items": 576
+          },
+          "later gaps": {
+            "a": {
+              "count": 66,
+              "of": 4185,
+              "share": 0.0158,
+              "wilson95": [
+                0.0124,
+                0.02
+              ]
+            },
+            "b": {
+              "count": 2198,
+              "of": 4185,
+              "share": 0.5252,
+              "wilson95": [
+                0.5101,
+                0.5403
+              ]
+            },
+            "b1": {
+              "count": 2130,
+              "of": 4185,
+              "share": 0.509,
+              "wilson95": [
+                0.4938,
+                0.5241
+              ]
+            },
+            "b2": {
+              "count": 68,
+              "of": 4185,
+              "share": 0.0162,
+              "wilson95": [
+                0.0128,
+                0.0205
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 4185,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0009
+              ]
+            },
+            "c": {
+              "count": 1885,
+              "of": 4185,
+              "share": 0.4504,
+              "wilson95": [
+                0.4354,
+                0.4655
+              ]
+            },
+            "d": {
+              "count": 36,
+              "of": 4185,
+              "share": 0.0086,
+              "wilson95": [
+                0.0062,
+                0.0119
+              ]
+            },
+            "items": 4185
+          }
+        },
+        "r": {
+          "1": {
+            "a": {
+              "count": 0,
+              "of": 319,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0119
+              ]
+            },
+            "b": {
+              "count": 226,
+              "of": 319,
+              "share": 0.7085,
+              "wilson95": [
+                0.6563,
+                0.7556
+              ]
+            },
+            "b1": {
+              "count": 74,
+              "of": 319,
+              "share": 0.232,
+              "wilson95": [
+                0.189,
+                0.2813
+              ]
+            },
+            "b2": {
+              "count": 152,
+              "of": 319,
+              "share": 0.4765,
+              "wilson95": [
+                0.4223,
+                0.5313
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 319,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0119
+              ]
+            },
+            "c": {
+              "count": 93,
+              "of": 319,
+              "share": 0.2915,
+              "wilson95": [
+                0.2444,
+                0.3437
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 319,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0119
+              ]
+            },
+            "items": 319
+          },
+          "2": {
+            "a": {
+              "count": 95,
+              "of": 712,
+              "share": 0.1334,
+              "wilson95": [
+                0.1104,
+                0.1604
+              ]
+            },
+            "b": {
+              "count": 406,
+              "of": 712,
+              "share": 0.5702,
+              "wilson95": [
+                0.5336,
+                0.6061
+              ]
+            },
+            "b1": {
+              "count": 380,
+              "of": 712,
+              "share": 0.5337,
+              "wilson95": [
+                0.497,
+                0.5701
+              ]
+            },
+            "b2": {
+              "count": 26,
+              "of": 712,
+              "share": 0.0365,
+              "wilson95": [
+                0.025,
+                0.053
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 712,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0054
+              ]
+            },
+            "c": {
+              "count": 211,
+              "of": 712,
+              "share": 0.2963,
+              "wilson95": [
+                0.264,
+                0.3309
+              ]
+            },
+            "d": {
+              "count": 0,
+              "of": 712,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0054
+              ]
+            },
+            "items": 712
+          },
+          "3": {
+            "a": {
+              "count": 54,
+              "of": 1901,
+              "share": 0.0284,
+              "wilson95": [
+                0.0218,
+                0.0369
+              ]
+            },
+            "b": {
+              "count": 1007,
+              "of": 1901,
+              "share": 0.5297,
+              "wilson95": [
+                0.5072,
+                0.5521
+              ]
+            },
+            "b1": {
+              "count": 993,
+              "of": 1901,
+              "share": 0.5224,
+              "wilson95": [
+                0.4999,
+                0.5447
+              ]
+            },
+            "b2": {
+              "count": 14,
+              "of": 1901,
+              "share": 0.0074,
+              "wilson95": [
+                0.0044,
+                0.0123
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 1901,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.002
+              ]
+            },
+            "c": {
+              "count": 839,
+              "of": 1901,
+              "share": 0.4413,
+              "wilson95": [
+                0.4192,
+                0.4638
+              ]
+            },
+            "d": {
+              "count": 1,
+              "of": 1901,
+              "share": 0.0005,
+              "wilson95": [
+                0.0001,
+                0.003
+              ]
+            },
+            "items": 1901
+          },
+          "4": {
+            "a": {
+              "count": 29,
+              "of": 2208,
+              "share": 0.0131,
+              "wilson95": [
+                0.0092,
+                0.0188
+              ]
+            },
+            "b": {
+              "count": 1247,
+              "of": 2208,
+              "share": 0.5648,
+              "wilson95": [
+                0.544,
+                0.5853
+              ]
+            },
+            "b1": {
+              "count": 1233,
+              "of": 2208,
+              "share": 0.5584,
+              "wilson95": [
+                0.5376,
+                0.579
+              ]
+            },
+            "b2": {
+              "count": 14,
+              "of": 2208,
+              "share": 0.0063,
+              "wilson95": [
+                0.0038,
+                0.0106
+              ]
+            },
+            "b3": {
+              "count": 0,
+              "of": 2208,
+              "share": 0.0,
+              "wilson95": [
+                0.0,
+                0.0017
+              ]
+            },
+            "c": {
+              "count": 897,
+              "of": 2208,
+              "share": 0.4062,
+              "wilson95": [
+                0.3859,
+                0.4269
+              ]
+            },
+            "d": {
+              "count": 35,
+              "of": 2208,
+              "share": 0.0159,
+              "wilson95": [
+                0.0114,
+                0.022
+              ]
+            },
+            "items": 2208
+          }
+        }
+      }
+    },
+    "commit": "cebad384d02d95529e92da1e4c061178c2f55547",
+    "failed": 0,
+    "failed_list": [],
+    "files": {
+      "items": "items.csv",
+      "tables": "tables.md"
+    },
+    "fixed_case": {
+      "front": [
+        [
+          4,
+          24
+        ]
+      ],
+      "in_class_c": true,
+      "instance": {
+        "D": [
+          [
+            0,
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            0,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            0,
+            2
+          ],
+          [
+            5,
+            4,
+            2,
+            0
+          ]
+        ],
+        "c": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "d": [
+          4,
+          5,
+          7,
+          7
+        ],
+        "db": [
+          8,
+          7,
+          5,
+          3
+        ],
+        "family": "example-15-8",
+        "index": 0,
+        "n": 4,
+        "p": 2,
+        "t": 3
+      },
+      "items": [
+        {
+          "class": "c",
+          "distance": 2,
+          "fractional_fastest": 22,
+          "full": 3.0,
+          "item": "fastest",
+          "level": 23,
+          "split_arrivals": "closes",
+          "split_central": "does not close",
+          "split_departures": "closes",
+          "split_detail": {
+            "arrivals": {
+              "at": 0,
+              "candidates": 6,
+              "closes": true,
+              "lps": 3,
+              "on": "arrivals in C_G by 11"
+            },
+            "central": {
+              "candidates": 5,
+              "closes": false,
+              "lps": 6
+            },
+            "departures": {
+              "at": 2,
+              "candidates": 4,
+              "closes": true,
+              "lps": 2,
+              "on": "departures from C_I by 9"
+            },
+            "landings": {
+              "candidates": 1,
+              "closes": false,
+              "lps": 1
+            }
+          },
+          "split_landings": "does not close",
+          "sub": null
+        }
+      ],
+      "zeno_exact": false
+    },
+    "fronts": {
+      "asymmetric-between-hubs": {
+        "certified_by_zeno": {
+          "count": 984,
+          "of": 1680,
+          "share": 0.5857,
+          "wilson95": [
+            0.562,
+            0.609
+          ]
+        },
+        "certified_if_prices_exist": {
+          "count": 1284,
+          "of": 1680,
+          "share": 0.7643,
+          "wilson95": [
+            0.7434,
+            0.784
+          ]
+        },
+        "certified_with_any_linear_bound": {
+          "count": 1521,
+          "of": 1680,
+          "share": 0.9054,
+          "wilson95": [
+            0.8904,
+            0.9184
+          ]
+        },
+        "certified_with_the_prices_extracted": {
+          "count": 1284,
+          "of": 1680,
+          "share": 0.7643,
+          "wilson95": [
+            0.7434,
+            0.784
+          ]
+        },
+        "instances": 1680,
+        "items": 5913,
+        "items_certified_by_zeno": 4335,
+        "ladder": {
+          "any bound of the fractional model, and one split": {
+            "count": 1566,
+            "of": 1680,
+            "share": 0.9321,
+            "wilson95": [
+              0.9191,
+              0.9432
+            ]
+          },
+          "the best prices of Proposition 3.8 (extracted and verified)": {
+            "count": 1284,
+            "of": 1680,
+            "share": 0.7643,
+            "wilson95": [
+              0.7434,
+              0.784
+            ]
+          },
+          "the best prices of Proposition 3.8, and one split closed by such prices": {
+            "count": 1321,
+            "of": 1680,
+            "share": 0.7863,
+            "wilson95": [
+              0.7661,
+              0.8052
+            ]
+          },
+          "the best prices, also on the instance's central table": {
+            "count": 1521,
+            "of": 1680,
+            "share": 0.9054,
+            "wilson95": [
+              0.8904,
+              0.9184
+            ]
+          },
+          "zeno's search with 100,000 iterations": {
+            "count": 1283,
+            "of": 1680,
+            "share": 0.7637,
+            "wilson95": [
+              0.7428,
+              0.7834
+            ]
+          },
+          "zeno's search with 20,000 iterations": {
+            "count": 1274,
+            "of": 1680,
+            "share": 0.7583,
+            "wilson95": [
+              0.7373,
+              0.7782
+            ]
+          },
+          "zeno's search with 5,000 iterations": {
+            "count": 1204,
+            "of": 1680,
+            "share": 0.7167,
+            "wilson95": [
+              0.6946,
+              0.7377
+            ]
+          }
+        },
+        "not_certified": 696,
+        "verdicts": {
+          "a linear bound on every item, not all by prices of Proposition 3.8": {
+            "count": 237,
+            "of": 696,
+            "share": 0.3405,
+            "wilson95": [
+              0.3063,
+              0.3765
+            ]
+          },
+          "a plan is missing": {
+            "count": 112,
+            "of": 696,
+            "share": 0.1609,
+            "wilson95": [
+              0.1355,
+              0.1901
+            ]
+          },
+          "an item beyond the fractional model": {
+            "count": 47,
+            "of": 696,
+            "share": 0.0675,
+            "wilson95": [
+              0.0512,
+              0.0886
+            ]
+          },
+          "certified with the prices extracted": {
+            "count": 300,
+            "of": 696,
+            "share": 0.431,
+            "wilson95": [
+              0.3947,
+              0.4681
+            ]
+          },
+          "prices exist, extraction failed on an item": {
+            "count": 0,
+            "of": 696,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0055
+            ]
+          },
+          "undecided": {
+            "count": 0,
+            "of": 696,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0055
+            ]
+          }
+        }
+      },
+      "both": {
+        "certified_by_zeno": {
+          "count": 2745,
+          "of": 4680,
+          "share": 0.5865,
+          "wilson95": [
+            0.5724,
+            0.6006
+          ]
+        },
+        "certified_if_prices_exist": {
+          "count": 3502,
+          "of": 4680,
+          "share": 0.7483,
+          "wilson95": [
+            0.7357,
+            0.7605
+          ]
+        },
+        "certified_with_any_linear_bound": {
+          "count": 3876,
+          "of": 4680,
+          "share": 0.8282,
+          "wilson95": [
+            0.8171,
+            0.8387
+          ]
+        },
+        "certified_with_the_prices_extracted": {
+          "count": 3502,
+          "of": 4680,
+          "share": 0.7483,
+          "wilson95": [
+            0.7357,
+            0.7605
+          ]
+        },
+        "instances": 4680,
+        "items": 21967,
+        "items_certified_by_zeno": 15249,
+        "ladder": {
+          "any bound of the fractional model, and one split": {
+            "count": 4248,
+            "of": 4680,
+            "share": 0.9077,
+            "wilson95": [
+              0.8991,
+              0.9157
+            ]
+          },
+          "the best prices of Proposition 3.8 (extracted and verified)": {
+            "count": 3502,
+            "of": 4680,
+            "share": 0.7483,
+            "wilson95": [
+              0.7357,
+              0.7605
+            ]
+          },
+          "the best prices of Proposition 3.8, and one split closed by such prices": {
+            "count": 3852,
+            "of": 4680,
+            "share": 0.8231,
+            "wilson95": [
+              0.8119,
+              0.8337
+            ]
+          },
+          "the best prices, also on the instance's central table": {
+            "count": 3876,
+            "of": 4680,
+            "share": 0.8282,
+            "wilson95": [
+              0.8171,
+              0.8387
+            ]
+          },
+          "zeno's search with 100,000 iterations": {
+            "count": 3474,
+            "of": 4680,
+            "share": 0.7423,
+            "wilson95": [
+              0.7296,
+              0.7546
+            ]
+          },
+          "zeno's search with 20,000 iterations": {
+            "count": 3459,
+            "of": 4680,
+            "share": 0.7391,
+            "wilson95": [
+              0.7263,
+              0.7515
+            ]
+          },
+          "zeno's search with 5,000 iterations": {
+            "count": 3306,
+            "of": 4680,
+            "share": 0.7064,
+            "wilson95": [
+              0.6932,
+              0.7193
+            ]
+          }
+        },
+        "not_certified": 1935,
+        "verdicts": {
+          "a linear bound on every item, not all by prices of Proposition 3.8": {
+            "count": 374,
+            "of": 1935,
+            "share": 0.1933,
+            "wilson95": [
+              0.1763,
+              0.2115
+            ]
+          },
+          "a plan is missing": {
+            "count": 250,
+            "of": 1935,
+            "share": 0.1292,
+            "wilson95": [
+              0.115,
+              0.1449
+            ]
+          },
+          "an item beyond the fractional model": {
+            "count": 540,
+            "of": 1935,
+            "share": 0.2791,
+            "wilson95": [
+              0.2595,
+              0.2995
+            ]
+          },
+          "certified with the prices extracted": {
+            "count": 757,
+            "of": 1935,
+            "share": 0.3912,
+            "wilson95": [
+              0.3697,
+              0.4132
+            ]
+          },
+          "prices exist, extraction failed on an item": {
+            "count": 0,
+            "of": 1935,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.002
+            ]
+          },
+          "undecided": {
+            "count": 14,
+            "of": 1935,
+            "share": 0.0072,
+            "wilson95": [
+              0.0043,
+              0.0121
+            ]
+          }
+        }
+      },
+      "ns-crossed": {
+        "certified_by_zeno": {
+          "count": 1761,
+          "of": 3000,
+          "share": 0.587,
+          "wilson95": [
+            0.5693,
+            0.6045
+          ]
+        },
+        "certified_if_prices_exist": {
+          "count": 2218,
+          "of": 3000,
+          "share": 0.7393,
+          "wilson95": [
+            0.7233,
+            0.7547
+          ]
+        },
+        "certified_with_any_linear_bound": {
+          "count": 2355,
+          "of": 3000,
+          "share": 0.785,
+          "wilson95": [
+            0.7699,
+            0.7993
+          ]
+        },
+        "certified_with_the_prices_extracted": {
+          "count": 2218,
+          "of": 3000,
+          "share": 0.7393,
+          "wilson95": [
+            0.7233,
+            0.7547
+          ]
+        },
+        "instances": 3000,
+        "items": 16054,
+        "items_certified_by_zeno": 10914,
+        "ladder": {
+          "any bound of the fractional model, and one split": {
+            "count": 2682,
+            "of": 3000,
+            "share": 0.894,
+            "wilson95": [
+              0.8825,
+              0.9045
+            ]
+          },
+          "the best prices of Proposition 3.8 (extracted and verified)": {
+            "count": 2218,
+            "of": 3000,
+            "share": 0.7393,
+            "wilson95": [
+              0.7233,
+              0.7547
+            ]
+          },
+          "the best prices of Proposition 3.8, and one split closed by such prices": {
+            "count": 2531,
+            "of": 3000,
+            "share": 0.8437,
+            "wilson95": [
+              0.8302,
+              0.8562
+            ]
+          },
+          "the best prices, also on the instance's central table": {
+            "count": 2355,
+            "of": 3000,
+            "share": 0.785,
+            "wilson95": [
+              0.7699,
+              0.7993
+            ]
+          },
+          "zeno's search with 100,000 iterations": {
+            "count": 2191,
+            "of": 3000,
+            "share": 0.7303,
+            "wilson95": [
+              0.7142,
+              0.7459
+            ]
+          },
+          "zeno's search with 20,000 iterations": {
+            "count": 2185,
+            "of": 3000,
+            "share": 0.7283,
+            "wilson95": [
+              0.7121,
+              0.744
+            ]
+          },
+          "zeno's search with 5,000 iterations": {
+            "count": 2102,
+            "of": 3000,
+            "share": 0.7007,
+            "wilson95": [
+              0.684,
+              0.7168
+            ]
+          }
+        },
+        "not_certified": 1239,
+        "verdicts": {
+          "a linear bound on every item, not all by prices of Proposition 3.8": {
+            "count": 137,
+            "of": 1239,
+            "share": 0.1106,
+            "wilson95": [
+              0.0943,
+              0.1293
+            ]
+          },
+          "a plan is missing": {
+            "count": 138,
+            "of": 1239,
+            "share": 0.1114,
+            "wilson95": [
+              0.095,
+              0.1301
+            ]
+          },
+          "an item beyond the fractional model": {
+            "count": 493,
+            "of": 1239,
+            "share": 0.3979,
+            "wilson95": [
+              0.371,
+              0.4254
+            ]
+          },
+          "certified with the prices extracted": {
+            "count": 457,
+            "of": 1239,
+            "share": 0.3688,
+            "wilson95": [
+              0.3424,
+              0.3961
+            ]
+          },
+          "prices exist, extraction failed on an item": {
+            "count": 0,
+            "of": 1239,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0031
+            ]
+          },
+          "undecided": {
+            "count": 14,
+            "of": 1239,
+            "share": 0.0113,
+            "wilson95": [
+              0.0067,
+              0.0189
+            ]
+          }
+        }
+      }
+    },
+    "fronts_not_certified": 1935,
+    "instances": 4680,
+    "plans": {
+      "all": {
+        "items": 344,
+        "t_is_p_plus_1": 0
+      },
+      "asymmetric-between-hubs": {
+        "2": {
+          "fastest_makespan_minus_true_fastest": {
+            "count": 92,
+            "max": 14,
+            "median": 4,
+            "p90": 10
+          },
+          "fastest_points": 92,
+          "gap_cost_minus_least_cost": {
+            "count": 73,
+            "max": 154,
+            "median": 22,
+            "p90": 72
+          },
+          "gaps": 73,
+          "hub_flights_alone_give_a_better_plan": 0,
+          "hub_only_unresolved": 0,
+          "items": 165,
+          "needs_a_central_flight": 165,
+          "plan_found_flies_between_cities": 165,
+          "run_configurations_applied": 0
+        },
+        "3": {
+          "fastest_makespan_minus_true_fastest": {
+            "count": 0,
+            "max": null,
+            "median": null,
+            "p90": null
+          },
+          "fastest_points": 0,
+          "gap_cost_minus_least_cost": {
+            "count": 1,
+            "max": 3,
+            "median": 3,
+            "p90": 3
+          },
+          "gaps": 1,
+          "hub_flights_alone_give_a_better_plan": 0,
+          "hub_only_unresolved": 0,
+          "items": 1,
+          "needs_a_central_flight": 1,
+          "plan_found_flies_between_cities": 1,
+          "run_configurations_applied": 0
+        }
+      },
+      "by_p": {
+        "2": 9,
+        "3": 107,
+        "4": 228
+      },
+      "by_position": {
+        "fastest point": 185,
+        "first gap": 44,
+        "later gaps": 115
+      },
+      "ns-crossed": {
+        "2": {
+          "fastest_makespan_minus_true_fastest": {
+            "count": 47,
+            "max": 4,
+            "median": 2,
+            "p90": 2
+          },
+          "fastest_points": 47,
+          "gap_cost_minus_least_cost": {
+            "count": 48,
+            "max": 22,
+            "median": 4,
+            "p90": 12
+          },
+          "gaps": 48,
+          "hub_flights_alone_give_a_better_plan": 0,
+          "hub_only_unresolved": 0,
+          "items": 95,
+          "needs_a_central_flight": 95,
+          "plan_found_flies_between_cities": 95,
+          "run_configurations_applied": 0
+        },
+        "3": {
+          "fastest_makespan_minus_true_fastest": {
+            "count": 23,
+            "max": 4,
+            "median": 2,
+            "p90": 2
+          },
+          "fastest_points": 23,
+          "gap_cost_minus_least_cost": {
+            "count": 31,
+            "max": 11,
+            "median": 2,
+            "p90": 5
+          },
+          "gaps": 31,
+          "hub_flights_alone_give_a_better_plan": 0,
+          "hub_only_unresolved": 0,
+          "items": 54,
+          "needs_a_central_flight": 54,
+          "plan_found_flies_between_cities": 54,
+          "run_configurations_applied": 0
+        },
+        "4": {
+          "fastest_makespan_minus_true_fastest": {
+            "count": 23,
+            "max": 4,
+            "median": 2,
+            "p90": 4
+          },
+          "fastest_points": 23,
+          "gap_cost_minus_least_cost": {
+            "count": 6,
+            "max": 6,
+            "median": 5,
+            "p90": 6
+          },
+          "gaps": 6,
+          "hub_flights_alone_give_a_better_plan": 0,
+          "hub_only_unresolved": 0,
+          "items": 29,
+          "needs_a_central_flight": 29,
+          "plan_found_flies_between_cities": 29,
+          "run_configurations_applied": 0
+        }
+      }
+    },
+    "prices": {
+      "denominator": {
+        "1": 2716,
+        "2": 272,
+        "3": 252,
+        "4": 45,
+        "5": 108,
+        "6": 12,
+        "8": 29,
+        "10": 42,
+        "12": 7,
+        "15": 32,
+        "20": 27,
+        "24": 13,
+        "30": 34,
+        "60": 45,
+        "120": 45,
+        "360": 8
+      },
+      "denominator_among_zeno_s": {
+        "count": 3333,
+        "of": 3687,
+        "share": 0.904,
+        "wilson95": [
+          0.8941,
+          0.9131
+        ]
+      },
+      "exact_denominator_of_the_dual": {
+        "1": 2710,
+        "10": 20,
+        "11": 22,
+        "12": 9,
+        "13": 33,
+        "14": 17,
+        "15": 10,
+        "16": 2,
+        "17": 7,
+        "18": 1,
+        "19": 8,
+        "2": 265,
+        "20": 1,
+        "21": 1,
+        "22": 2,
+        "23": 2,
+        "25": 2,
+        "26": 1,
+        "27": 1,
+        "3": 257,
+        "30": 2,
+        "31": 3,
+        "32": 1,
+        "33": 1,
+        "37": 3,
+        "4": 42,
+        "49": 1,
+        "5": 109,
+        "59": 1,
+        "6": 10,
+        "7": 88,
+        "8": 24,
+        "9": 31
+      },
+      "extracted_and_verified": {
+        "count": 3687,
+        "of": 3687,
+        "share": 1.0,
+        "wilson95": [
+          0.999,
+          1.0
+        ]
+      },
+      "extracted_by_family": {
+        "asymmetric-between-hubs": {
+          "count": 1007,
+          "of": 1007,
+          "share": 1.0,
+          "wilson95": [
+            0.9962,
+            1.0
+          ]
+        },
+        "ns-crossed": {
+          "count": 2680,
+          "of": 2680,
+          "share": 1.0,
+          "wilson95": [
+            0.9986,
+            1.0
+          ]
+        }
+      },
+      "extracted_by_position": {
+        "fastest point": {
+          "count": 301,
+          "of": 301,
+          "share": 1.0,
+          "wilson95": [
+            0.9874,
+            1.0
+          ]
+        },
+        "first gap": {
+          "count": 657,
+          "of": 657,
+          "share": 1.0,
+          "wilson95": [
+            0.9942,
+            1.0
+          ]
+        },
+        "later gaps": {
+          "count": 2729,
+          "of": 2729,
+          "share": 1.0,
+          "wilson95": [
+            0.9986,
+            1.0
+          ]
+        }
+      },
+      "flights_priced": {
+        "count": 3687,
+        "max": 32,
+        "median": 15,
+        "p90": 26
+      },
+      "items_where_prices_exist": 3687,
+      "max_price": {
+        "count": 3687,
+        "max": 4680,
+        "median": 36,
+        "p90": 184
+      },
+      "max_price_over_denominator": {
+        "count": 3687,
+        "max": 1074.0,
+        "median": 26.0,
+        "p90": 168.0
+      },
+      "zeno_ran_out_of_time_on_the_instance": 0,
+      "zeno_search_again_without_work_limits": {
+        "100000": 37,
+        "20000": 481,
+        "5000": 3042,
+        "none": 127
+      }
+    },
+    "programs": {
+      "class_c_items_where_the_three_values_are_equal": 2101,
+      "fractional_model_differs_from_the_program_on_the_table": 8,
+      "items_with_three_values": 6718,
+      "program_on_the_table_differs_from_the_least_table": 656
+    },
+    "resolved": 4680,
+    "safety": {
+      "certified_by_price_proved_by_the_program_of_proposition_3_8": 13155,
+      "certified_by_work_or_price_proved_by_the_fractional_model": 14915,
+      "certified_items_against_cpsat": 1511,
+      "certified_items_cpsat_unresolved": 0,
+      "contradictions": [],
+      "cpsat_models_unresolved_on_uncertified_items": 38,
+      "problems": []
+    },
+    "seconds": {
+      "lp": {
+        "count": 4681,
+        "max": 10.4,
+        "median": 0.0,
+        "p90": 0.4
+      },
+      "lp_total": 826.6,
+      "split": {
+        "count": 584,
+        "max": 14.6,
+        "median": 0.2,
+        "p90": 2.0
+      },
+      "split_total": 453.8,
+      "truth": {
+        "count": 2161,
+        "max": 1906.5,
+        "median": 0.5,
+        "p90": 10.5
+      },
+      "truth_total": 18046.1
+    },
+    "uncertified_items": 6718
+  },
+  "passed": true,
+  "refutes": [],
+  "seed": 0,
+  "sizes": {
+    "denominators": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      60,
+      120,
+      360,
+      1000,
+      10000,
+      1000000
+    ],
+    "draws": "E15's cells and seeds (E15_coverage/run.py, cell_spec), the first draws of each cell",
+    "families": {
+      "asymmetric-between-hubs": {
+        "draws_per_cell": 80,
+        "n": [
+          2,
+          3,
+          4
+        ],
+        "p_t": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "pool_spec": {
+          "costs": [
+            0,
+            40
+          ],
+          "detour": 1.25,
+          "durations": [
+            5,
+            30
+          ],
+          "hub_distance": 30
+        }
+      },
+      "ns-crossed": {
+        "draws_per_cell": 50,
+        "n": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "p_t": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "pool_spec": {
+          "costs": [
+            0,
+            9
+          ],
+          "durations": [
+            1,
+            9
+          ],
+          "tight": 0.5
+        }
+      }
+    },
+    "limits": {
+      "cpsat_seconds_per_model": 120,
+      "cpsat_workers": 1,
+      "lp_seconds": 300,
+      "lp_tolerance": 1e-06,
+      "processes": 4,
+      "split_programs_per_item_and_kind": 80
+    },
+    "overrides": {
+      "ZS_E18_DRAWS": null,
+      "ZS_E18_NS": null
+    },
+    "safety": "the certified items of the first 5 draws of each cell also go to CP-SAT",
+    "zeno": "--threads 1 --refine-seconds 10 --stats-json, as E15",
+    "zeno_search_again_iterations": [
+      1000,
+      5000,
+      20000,
+      100000
+    ]
+  },
+  "tests": []
+}

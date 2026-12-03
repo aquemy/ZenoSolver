@@ -1,0 +1,60 @@
+{
+  "binaries": {
+    "build/experiments/bin/price_probe": "bdebac43d4eaa20c0b0de7f47753a89dd37b3b810c8ccd8247ecde359b28f7d6",
+    "build/experiments/bin/price_verify": "358bff0fbd510d8d51738f67e49afbf66dcb9ddceeeef8a9ace3035642a0a7e9",
+    "build/release/zeno": "0a568377240e42cfc3c981a4b8c420aa9182696f3c81febe344ba1c60ceee8dc"
+  },
+  "cache": "build/experiments/E18_gap_diagnosis/e9f6f16017a06cb7",
+  "claim": "exp-e18-gap-diagnosis",
+  "cpus": 16,
+  "created_at": "2026-12-03T18:17:45+00:00",
+  "experiment": "E18_gap_diagnosis",
+  "figures": [],
+  "flow_model": {
+    "path": "doc/theory/checks/flowplan.py",
+    "sha256": "dbcdca940c0f0ea0d07cfd71ffeee8bd920a6a57f87b83b0627f2235712ca4d8"
+  },
+  "git_dirty": false,
+  "git_sha": "cebad384d02d95529e92da1e4c061178c2f55547",
+  "host": "proofs-ws.local",
+  "load_average_end": [
+    3.0,
+    5.5,
+    6.1
+  ],
+  "load_average_start": [
+    3.0,
+    5.5,
+    6.1
+  ],
+  "passed": true,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "pool_tool": {
+    "path": "bench/tools/pool.py",
+    "sha256": "0f86ae652db7db8ad4c7272bdcdee32f9563550b47ad275250d53423469117bc",
+    "version": 1
+  },
+  "processes": 4,
+  "runtime_s": 0.4,
+  "seed": 0,
+  "solvers": {
+    "highspy": "1.16.0",
+    "ortools": "9.15.6755"
+  },
+  "stages": {
+    "lp": 826.6,
+    "note": "every finished instance of a stage is kept in the cache, so runtime_s is that of the last pass; these are the seconds of the stages, summed over the instances (4 processes)",
+    "split": 453.8,
+    "truth": 18046.1,
+    "zeno": 43.8
+  },
+  "tree_clean_at_start": true,
+  "versions": {
+    "cxx": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "lean": "leanprover/lean4:v4.36.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "python": "3.13.11"
+  }
+}
