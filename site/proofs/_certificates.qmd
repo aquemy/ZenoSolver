@@ -25,7 +25,7 @@ point of $\mathcal S$ with makespan below $M_{i+1}$ has cost at least $C_i$, and
 $\mathcal S$ has cost at least $C_r$, then the list is the Pareto front of $\mathcal S$.
 
 ::: {.node-lean}
-Lean: [`isParetoFront_of_obligations` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L244-L263)
+Lean: [`isParetoFront_of_obligations` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L244-L263)
 :::
 
 ```{=html}
@@ -91,10 +91,10 @@ theorem isParetoFront_of_obligations {S : Set (ℕ × ℕ)} {F : List (ℕ × �
     (h₄ : ∀ x ∈ F.getLast?, ∀ y ∈ S, x.1 ≤ y.1) : IsParetoFront S F := …
 ```
 
-[`lean/ZenoFront/Checker.lean`, lines 244–263](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L244-L263){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Checker.lean`, lines 244–263](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L244-L263){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`exists_le_of_chain` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L195-L214)
+Further declarations: [`exists_le_of_chain` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L195-L214)
 :::
 
 
@@ -118,7 +118,7 @@ with a floor function, such as $\mathbb Q$ or $\mathbb R$ (Lemma 1.3), and, for 
 (H), for the plans whose planes end anywhere.
 
 ::: {.node-lean}
-Lean: [`Cert.check_sound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L419-L465), [`Cert.check_sound_rat_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RationalPlans.lean#L312-L342), [`Cert.check_sound_anywhere_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Bridge.lean#L598-L611)
+Lean: [`Cert.check_sound_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L419-L465), [`Cert.check_sound_rat_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RationalPlans.lean#L312-L342), [`Cert.check_sound_anywhere_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Bridge.lean#L598-L611)
 :::
 
 ```{=html}
@@ -211,7 +211,7 @@ theorem check_sound_hub (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/Checker.lean`, lines 419–465](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L419-L465){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Checker.lean`, lines 419–465](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L419-L465){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert.check_sound_rat_hub` [machine-checked]{.badge .ok}
 
@@ -226,7 +226,7 @@ theorem check_sound_rat_hub (h : C.check = true) (dc : Fin C.n → Fin C.n → �
       (C.front.map fun x => (x.1, (x.2 : 𝕂))) := …
 ```
 
-[`lean/ZenoFront/RationalPlans.lean`, lines 312–342](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RationalPlans.lean#L312-L342){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/RationalPlans.lean`, lines 312–342](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RationalPlans.lean#L312-L342){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert.check_sound_anywhere_hub` [machine-checked]{.badge .ok}
 
@@ -239,10 +239,10 @@ theorem check_sound_anywhere_hub (h : C.check = true) (dc : Fin C.n → Fin C.n 
     IsParetoFront (achievableAnywhere (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/Bridge.lean`, lines 598–611](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Bridge.lean#L598-L611){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Bridge.lean`, lines 598–611](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Bridge.lean#L598-L611){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert.check` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L368-L370), [`planOK_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Simulate.lean#L146-L154), [`Cert` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L155-L168), [`Cert.gapLevel` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L284-L286), [`Cert.gapBound_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L372-L384), [`Cert.forestGapBound_le_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L386-L403), [`Cert.check_sound_relaxed` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L479-L484), [`planOK` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Simulate.lean#L139-L144), [`load_eq_scale_mul` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Relaxation.lean#L172-L178), [`forestBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/TreeBound.lean#L574-L579), [`forestBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/TreeBound.lean#L581-L591), [`Cert.exists_le_of_admissible` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Bridge.lean#L543-L596), [`Cert.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L467-L471), [`Cert.check_sound_A1` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L473-L477), [`Cert.check_sound_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/Checker.lean#L486-L492)
+Further declarations: [`Cert.check` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L368-L370), [`planOK_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Simulate.lean#L146-L154), [`Cert` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L155-L168), [`Cert.gapLevel` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L284-L286), [`Cert.gapBound_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L372-L384), [`Cert.forestGapBound_le_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L386-L403), [`Cert.check_sound_relaxed` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L479-L484), [`planOK` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Simulate.lean#L139-L144), [`load_eq_scale_mul` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Relaxation.lean#L172-L178), [`forestBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/TreeBound.lean#L574-L579), [`forestBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/TreeBound.lean#L581-L591), [`Cert.exists_le_of_admissible` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Bridge.lean#L543-L596), [`Cert.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L467-L471), [`Cert.check_sound_A1` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L473-L477), [`Cert.check_sound_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/Checker.lean#L486-L492)
 :::
 
 
@@ -266,7 +266,7 @@ $G_{d + \bar d}[s][pT]$, the least cost of $s$ landings of weight $d + \bar d$ w
 the cost of every role configuration with $s$ landings and every $\lambda_k \le T$.
 
 ::: {.node-lean}
-Lean: [`rolesBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L202-L264)
+Lean: [`rolesBoundAt_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L202-L264)
 :::
 
 ```{=html}
@@ -306,10 +306,10 @@ theorem rolesBoundAt_le_totalCost (d dbar c : Fin n → ℕ) (dc : Fin n → Fin
       (oneplaneTable (fillW d dbar) c (p * Tmax) s) T ≤ (totalCost c cfg.groups : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/RoleBound.lean`, lines 202–264](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L202-L264){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/RoleBound.lean`, lines 202–264](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L202-L264){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L488-L499), [`sum_roleLoad_eq_load_fill` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L186-L200), [`fillW` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L54-L55), [`lowW` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L57-L58), [`roleM` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L82-L85), [`roleM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L107-L159), [`rolesBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/RoleBound.lean#L165-L173), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L463-L486)
+Further declarations: [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L488-L499), [`sum_roleLoad_eq_load_fill` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L186-L200), [`fillW` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L54-L55), [`lowW` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L57-L58), [`roleM` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L82-L85), [`roleM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L107-L159), [`rolesBoundAt` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/RoleBound.lean#L165-L173), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L463-L486)
 :::
 
 
@@ -335,7 +335,7 @@ $\mathrm{fill}_i$, a drop-off $\mathrm{drop}_i$ and a pick-up $\mathrm{pick}_i$ 
 and $2\bar d_i$ in the checker).
 
 ::: {.node-lean}
-Lean: [`LagData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/LagrangianBound.lean#L323-L381)
+Lean: [`LagData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/LagrangianBound.lean#L323-L381)
 :::
 
 ```{=html}
@@ -373,10 +373,10 @@ theorem LagData.value_le_totalCost (D : LagData n) (cfg : RoleConfig n p)
     D.value p (size cfg.groups) ≤ ((totalCost D.c cfg.groups : ℤ) : WithTop ℤ) := …
 ```
 
-[`lean/ZenoFront/LagrangianBound.lean`, lines 323–381](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/LagrangianBound.lean#L323-L381){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/LagrangianBound.lean`, lines 323–381](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/LagrangianBound.lean#L323-L381){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L501-L523), [`LagData` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/LagrangianBound.lean#L85-L94), [`LagData.lagM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/LagrangianBound.lean#L160-L268)
+Further declarations: [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L501-L523), [`LagData` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/LagrangianBound.lean#L85-L94), [`LagData.lagM_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/LagrangianBound.lean#L160-L268)
 :::
 
 
@@ -401,7 +401,7 @@ cost of every role configuration with $s$ landings and every $\lambda_k \le T$, 
 crossing table that the checker builds.
 
 ::: {.node-lean}
-Lean: [`BalData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/BalancedBound.lean#L874-L898), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L525-L549)
+Lean: [`BalData.value_le_totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/BalancedBound.lean#L874-L898), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L525-L549)
 :::
 
 ```{=html}
@@ -446,7 +446,7 @@ theorem BalData.value_le_totalCost (D : BalData n) (dR dbR : Fin n → ℕ)
     D.value p ≤ (totalCost D.c cfg.groups : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/BalancedBound.lean`, lines 874–898](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/BalancedBound.lean#L874-L898){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/BalancedBound.lean`, lines 874–898](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/BalancedBound.lean#L874-L898){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.balWith_le` [machine-checked]{.badge .ok}
 
@@ -459,10 +459,10 @@ theorem balWith_le {dc : Fin C.n → Fin C.n → ℕ}
     C.balWith C.dR C.dbR M ≤ (planCost C.c P : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 525–549](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L525-L549){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 525–549](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L525-L549){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`BalData.layers_dominate` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/BalancedBound.lean#L426-L480), [`RoleConfig.norm_prefix_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/BalancedBound.lean#L722-L754), [`BalData` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/BalancedBound.lean#L102-L112), [`RoleConfig.planeOpts` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/BalancedBound.lean#L717-L720)
+Further declarations: [`BalData.layers_dominate` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/BalancedBound.lean#L426-L480), [`RoleConfig.norm_prefix_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/BalancedBound.lean#L722-L754), [`BalData` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/BalancedBound.lean#L102-L112), [`RoleConfig.planeOpts` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/BalancedBound.lean#L717-L720)
 :::
 
 
@@ -486,7 +486,7 @@ drop-offs of the same city, self links included) reports the gap closed at level
 scheduled configuration with $s$ landings and cost below $C$ has $M_{\rm tmpl} > T$.
 
 ::: {.node-lean}
-Lean: [`SearchData.closed_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SearchGap.lean#L313-L485)
+Lean: [`SearchData.closed_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SearchGap.lean#L313-L485)
 :::
 
 ```{=html}
@@ -523,10 +523,10 @@ theorem closed_sound (h : D.closed = true) (S : Sched n D.p) (hv : S.Valid)
     D.T < S.tmpl D.d D.db := …
 ```
 
-[`lean/ZenoFront/SearchGap.lean`, lines 313–485](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SearchGap.lean#L313-L485){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/SearchGap.lean`, lines 313–485](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SearchGap.lean#L313-L485){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L551-L591), [`SearchData` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SearchGap.lean#L111-L120), [`SearchData.opts` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SearchGap.lean#L151-L159), [`SearchData.tuples` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SearchGap.lean#L161-L168), [`SearchData.assignments` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SearchGap.lean#L180-L184), [`SearchData.closed` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SearchGap.lean#L203-L208), [`Sched.mul_tmpl_map_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/SchedMap.lean#L117-L151)
+Further declarations: [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L551-L591), [`SearchData` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SearchGap.lean#L111-L120), [`SearchData.opts` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SearchGap.lean#L151-L159), [`SearchData.tuples` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SearchGap.lean#L161-L168), [`SearchData.assignments` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SearchGap.lean#L180-L184), [`SearchData.closed` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SearchGap.lean#L203-L208), [`Sched.mul_tmpl_map_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/SchedMap.lean#L117-L151)
 :::
 
 
@@ -549,7 +549,7 @@ that satisfies (A1-NS) if the certificate lists `A1-NS` and (T) if it lists `T`,
 table if it lists neither.
 
 ::: {.node-lean}
-Lean: [`Cert2.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L866-L880)
+Lean: [`Cert2.check_sound` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L866-L880)
 :::
 
 ```{=html}
@@ -627,10 +627,10 @@ theorem check_sound (h : C.check = true) (hno : C.assumptions.contains "T+AL" = 
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 866–880](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L866-L880){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 866–880](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L866-L880){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.check` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L400-L402), [`Cert2` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L149-L161), [`Cert2.fastestOK` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L341-L361), [`Cert2.relaxedWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L410-L422), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L463-L486), [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L488-L499), [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L501-L523), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L525-L549), [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L551-L591)
+Further declarations: [`Cert2.check` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L400-L402), [`Cert2` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L149-L161), [`Cert2.fastestOK` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L341-L361), [`Cert2.relaxedWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L410-L422), [`Cert2.exists_repConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L463-L486), [`Cert2.rolesWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L488-L499), [`Cert2.lagWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L501-L523), [`Cert2.balWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L525-L549), [`Cert2.searchWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L551-L591)
 :::
 
 
@@ -664,7 +664,7 @@ v2.
   satisfies (A1-NS) if the certificate lists `A1-NS`, and (T) if it lists `T+AL` or `T`.
 
 ::: {.node-lean}
-Lean: [`Cert2.aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L598-L606), [`Cert2.check_eq_false_of_crossed` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L608-L615), [`Cert2.check_sound_aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L60-L71), [`Cert2.check_sound_aligned_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L73-L78), [`Cert2.check_sound_of_schedDominated` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L817-L849), [`Cert2.check_sound_A1NS` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L851-L857), [`Cert2.check_sound_listed` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L87-L100)
+Lean: [`Cert2.aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L598-L606), [`Cert2.check_eq_false_of_crossed` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L608-L615), [`Cert2.check_sound_aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L60-L71), [`Cert2.check_sound_aligned_ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L73-L78), [`Cert2.check_sound_of_schedDominated` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L817-L849), [`Cert2.check_sound_A1NS` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L851-L857), [`Cert2.check_sound_listed` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L87-L100)
 :::
 
 ```{=html}
@@ -738,7 +738,7 @@ theorem aligned_of_check (h : C.check = true) (hAL : C.assumptions.contains "T+A
     C.aligned = true := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 598–606](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L598-L606){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 598–606](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L598-L606){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_eq_false_of_crossed` [machine-checked]{.badge .ok}
 
@@ -749,7 +749,7 @@ theorem check_eq_false_of_crossed (hAL : C.assumptions.contains "T+AL" = true) {
     (hd : C.d x < C.d y) (hdb : C.dbar y < C.dbar x) : C.check = false := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 608–615](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L608-L615){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 608–615](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L608-L615){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_aligned` [machine-checked]{.badge .ok}
 
@@ -765,7 +765,7 @@ theorem check_sound_aligned (h : C.check = true) (hAL : C.assumptions.contains "
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerAligned.lean`, lines 60–71](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L60-L71){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerAligned.lean`, lines 60–71](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L60-L71){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_aligned_ATri` [machine-checked]{.badge .ok}
 
@@ -777,7 +777,7 @@ theorem check_sound_aligned_ATri (h : C.check = true)
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerAligned.lean`, lines 73–78](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L73-L78){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerAligned.lean`, lines 73–78](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L73-L78){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_of_schedDominated` [machine-checked]{.badge .ok}
 
@@ -801,7 +801,7 @@ theorem check_sound_of_schedDominated (h : C.check = true) (dc : Fin C.n → Fin
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 817–849](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L817-L849){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 817–849](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L817-L849){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_A1NS` [machine-checked]{.badge .ok}
 
@@ -812,7 +812,7 @@ theorem check_sound_A1NS (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ)
     (hA : (C.network dc).A1NS) : IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 851–857](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L851-L857){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 851–857](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L851-L857){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_listed` [machine-checked]{.badge .ok}
 
@@ -830,10 +830,10 @@ theorem check_sound_listed (h : C.check = true) (dc : Fin C.n → Fin C.n → �
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerAligned.lean`, lines 87–100](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L87-L100){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerAligned.lean`, lines 87–100](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L87-L100){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Cert2.aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L179-L181), [`Cert2.aligned_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L183-L187), [`Cert2.schedAssumed` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L189-L193), [`Cert2.network_aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L53-L58)
+Further declarations: [`Cert2.aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L179-L181), [`Cert2.aligned_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L183-L187), [`Cert2.schedAssumed` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L189-L193), [`Cert2.network_aligned_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L53-L58)
 :::
 
 
@@ -866,7 +866,7 @@ Further declarations: [`Cert2.aligned` ↗](https://github.com/aquemy/ZenoSolver
   the conclusion of Theorem 5.3, every feasible plan has makespan at least $W$.
 
 ::: {.node-lean}
-Lean: [`Cert2.work_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L617-L629), [`Cert2.check_sound_work` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L900-L916), [`Cert2.check_sound_work_hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L918-L924), [`Cert2.check_sound_of_workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L695-L815), [`SchedDominated.workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/WorkBound.lean#L463-L485)
+Lean: [`Cert2.work_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L617-L629), [`Cert2.check_sound_work` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L900-L916), [`Cert2.check_sound_work_hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L918-L924), [`Cert2.check_sound_of_workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L695-L815), [`SchedDominated.workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/WorkBound.lean#L463-L485)
 :::
 
 ```{=html}
@@ -946,7 +946,7 @@ theorem work_of_check (h : C.check = true) (hw : C.fastest = .work) :
       (C.triAssumed = true ∧ x.2 = workBound C.d C.dbar C.t C.p) := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 617–629](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L617-L629){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 617–629](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L617-L629){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_work` [machine-checked]{.badge .ok}
 
@@ -967,7 +967,7 @@ theorem check_sound_work (h : C.check = true) (hA : C.assumptions.contains "A1-N
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 900–916](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L900-L916){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 900–916](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L900-L916){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_work_hub2` [machine-checked]{.badge .ok}
 
@@ -980,7 +980,7 @@ theorem check_sound_work_hub2 (h : C.check = true) (hA : C.assumptions.contains 
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 918–924](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L918-L924){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 918–924](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L918-L924){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_of_workBounded` [machine-checked]{.badge .ok}
 
@@ -1006,7 +1006,7 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 695–815](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L695-L815){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 695–815](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L695-L815){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.SchedDominated.workBounded` [machine-checked]{.badge .ok}
 
@@ -1019,10 +1019,10 @@ theorem SchedDominated.workBounded {N : Network n} (hD : SchedDominated N t p) :
     WorkBounded N t p := …
 ```
 
-[`lean/ZenoFront/WorkBound.lean`, lines 463–485](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/WorkBound.lean#L463-L485){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/WorkBound.lean`, lines 463–485](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/WorkBound.lean#L463-L485){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`WorkBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/WorkBound.lean#L445-L451), [`workBounded_of_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/WorkBound.lean#L453-L457), [`Network.ATriHub2.workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/WorkBound.lean#L459-L461), [`Cert2.triAssumed` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L195-L198), [`ceil_div_le_of_le_mul` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/WorkBound.lean#L279-L286)
+Further declarations: [`WorkBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/WorkBound.lean#L445-L451), [`workBounded_of_hub` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/WorkBound.lean#L453-L457), [`Network.ATriHub2.workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/WorkBound.lean#L459-L461), [`Cert2.triAssumed` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L195-L198), [`ceil_div_le_of_le_mul` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/WorkBound.lean#L279-L286)
 :::
 
 
@@ -1056,7 +1056,7 @@ Further declarations: [`WorkBounded` ↗](https://github.com/aquemy/ZenoSolver/b
   instance for every central table that satisfies (T), and (A1-NS) if the certificate lists `A1-NS`.
 
 ::: {.node-lean}
-Lean: [`Cert2.price_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L666-L676), [`Cert2.fastest_price_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L678-L693), [`Network.ATriHub2.priceBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L63-L66), [`SchedDominated.priceBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L68-L84), [`Cert2.priceWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L631-L644), [`priceCostBound_le` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L268-L291), [`lt_makespan_of_priceFastOK` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L310-L338), [`walkBoundOK_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L130-L143), [`routeBoundOK_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L152-L158), [`Cert2.check_sound_price` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L102-L113), [`Cert2.check_sound_of_workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L695-L815)
+Lean: [`Cert2.price_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L666-L676), [`Cert2.fastest_price_of_check` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L678-L693), [`Network.ATriHub2.priceBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L63-L66), [`SchedDominated.priceBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L68-L84), [`Cert2.priceWith_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L631-L644), [`priceCostBound_le` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L268-L291), [`lt_makespan_of_priceFastOK` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L310-L338), [`walkBoundOK_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L130-L143), [`routeBoundOK_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L152-L158), [`Cert2.check_sound_price` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L102-L113), [`Cert2.check_sound_of_workBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L695-L815)
 :::
 
 ```{=html}
@@ -1127,7 +1127,7 @@ theorem price_of_check (h : C.check = true) {level q : ℕ} {prices : List (ℕ 
     (hg : Kind2.price level q prices ∈ C.gaps) : C.triAssumed = true := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 666–676](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L666-L676){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 666–676](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L666-L676){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.fastest_price_of_check` [machine-checked]{.badge .ok}
 
@@ -1140,7 +1140,7 @@ theorem fastest_price_of_check (h : C.check = true) {level q : ℕ}
     ∀ x ∈ C.front.head?, x.2 = 0 ∨ (C.triAssumed = true ∧ level + 1 = x.2) := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 678–693](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L678-L693){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 678–693](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L678-L693){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.ATriHub2.priceBounded` [machine-checked]{.badge .ok}
 
@@ -1150,7 +1150,7 @@ theorem fastest_price_of_check (h : C.check = true) {level q : ℕ}
 theorem Network.ATriHub2.priceBounded {N : Network n} (hT : N.ATriHub2) : N.PriceBounded t p := …
 ```
 
-[`lean/ZenoFront/PriceCheck.lean`, lines 63–66](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L63-L66){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PriceCheck.lean`, lines 63–66](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L63-L66){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.SchedDominated.priceBounded` [machine-checked]{.badge .ok}
 
@@ -1162,7 +1162,7 @@ theorem SchedDominated.priceBounded {N : Network n} (hD : SchedDominated N t p) 
     N.PriceBounded t p := …
 ```
 
-[`lean/ZenoFront/PriceCheck.lean`, lines 68–84](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L68-L84){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PriceCheck.lean`, lines 68–84](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L68-L84){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.priceWith_le` [machine-checked]{.badge .ok}
 
@@ -1177,7 +1177,7 @@ theorem priceWith_le {dc : Fin C.n → Fin C.n → ℕ}
     C.priceWith level q prices M ≤ (planCost C.c P : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 631–644](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L631-L644){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 631–644](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L631-L644){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.priceCostBound_le` [machine-checked]{.badge .ok}
 
@@ -1191,7 +1191,7 @@ theorem priceCostBound_le {N : Network n} (hN : N.PriceBounded t p) (hp : 0 < p)
     priceCostBound N.triLower c t p q M μ ≤ (planCost c P : WithTop ℕ) := …
 ```
 
-[`lean/ZenoFront/PriceCheck.lean`, lines 268–291](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L268-L291){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PriceCheck.lean`, lines 268–291](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L268-L291){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.lt_makespan_of_priceFastOK` [machine-checked]{.badge .ok}
 
@@ -1203,7 +1203,7 @@ theorem lt_makespan_of_priceFastOK {N : Network n} (hN : N.PriceBounded t p) (hp
     {P : Plan n t p} (hP : Feasible N P) : M < planMakespan P := …
 ```
 
-[`lean/ZenoFront/PriceCheck.lean`, lines 310–338](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L310-L338){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PriceCheck.lean`, lines 310–338](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L310-L338){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.walkBoundOK_spec` [machine-checked]{.badge .ok}
 
@@ -1214,7 +1214,7 @@ theorem walkBoundOK_spec {N : Network n} {M : ℕ} {w : Loc n → Loc n → ℤ}
     N.IsWalkBound M w fun τ x => optTop (V τ x) := …
 ```
 
-[`lean/ZenoFront/PriceCheck.lean`, lines 130–143](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L130-L143){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PriceCheck.lean`, lines 130–143](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L130-L143){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.routeBoundOK_spec` [machine-checked]{.badge .ok}
 
@@ -1224,7 +1224,7 @@ theorem routeBoundOK_spec {N : Network n} {μ : Loc n → Loc n → ℕ} {ρ : L
     (h : routeBoundOK N μ ρ = true) : N.IsRouteBound μ ρ := …
 ```
 
-[`lean/ZenoFront/PriceCheck.lean`, lines 152–158](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L152-L158){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/PriceCheck.lean`, lines 152–158](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L152-L158){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_price` [machine-checked]{.badge .ok}
 
@@ -1242,7 +1242,7 @@ theorem check_sound_price (h : C.check = true) (dc : Fin C.n → Fin C.n → ℕ
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerAligned.lean`, lines 102–113](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerAligned.lean#L102-L113){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerAligned.lean`, lines 102–113](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerAligned.lean#L102-L113){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Cert2.check_sound_of_workBounded` [machine-checked]{.badge .ok}
 
@@ -1268,10 +1268,10 @@ theorem check_sound_of_workBounded (h : C.check = true) (dc : Fin C.n → Fin C.
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := …
 ```
 
-[`lean/ZenoFront/CheckerV2.lean`, lines 695–815](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L695-L815){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/CheckerV2.lean`, lines 695–815](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L695-L815){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Network.PriceBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L53-L61), [`walkBoundOK` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L117-L128), [`routeBoundOK` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L145-L150), [`walkTable` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L176-L197), [`routeTable` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L199-L208), [`priceRun` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L226-L233), [`priceRun_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L235-L242), [`priceCostBound` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L246-L256), [`priceFastOK` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/PriceCheck.lean#L293-L301), [`Cert2.priceWith` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L318-L324), [`Cert2.usesPrice` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L326-L327), [`Cert2.pos_of_gapsOK` ↗](https://github.com/aquemy/ZenoSolver/blob/77ff4f8f40f96240a06270b07cb6aed4e818a4d9/lean/ZenoFront/CheckerV2.lean#L646-L664)
+Further declarations: [`Network.PriceBounded` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L53-L61), [`walkBoundOK` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L117-L128), [`routeBoundOK` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L145-L150), [`walkTable` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L176-L197), [`routeTable` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L199-L208), [`priceRun` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L226-L233), [`priceRun_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L235-L242), [`priceCostBound` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L246-L256), [`priceFastOK` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/PriceCheck.lean#L293-L301), [`Cert2.priceWith` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L318-L324), [`Cert2.usesPrice` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L326-L327), [`Cert2.pos_of_gapsOK` ↗](https://github.com/aquemy/ZenoSolver/blob/9f8650f46822c740b3f5e8762884ebee573f642b/lean/ZenoFront/CheckerV2.lean#L646-L664)
 :::
 
 

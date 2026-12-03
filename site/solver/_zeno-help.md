@@ -85,6 +85,12 @@ Solver (front):
   --threads N          worker threads (default: all cores)
   --levels MODE        auto (default), sweep (bracket every level) or search
                        (bisect for the breakpoints; for wide level ranges)
+  --no-handover        the front of the plans without hand-over instead (no
+                       passenger changes plane; Theorem 5.17): the partitions
+                       of 2t - p landings into p groups of odd sizes, a landing
+                       at x weighing d_x + dbar_x. Any durations; exact when
+                       the central flights satisfy (H) or (A1-NS). With
+                       --plans, the plans fly crossings only
   --plans              after the front, print a plan for every point (checked
                        by simulation): one line per plane, legs as
                        from->to[depart,arrive] with the passenger carried (pK)
