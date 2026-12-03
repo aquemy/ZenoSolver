@@ -418,6 +418,7 @@ window.Quarto = {
   <li><a href="#a-small-certificate" id="toc-a-small-certificate" class="nav-link active" data-scroll-target="#a-small-certificate">A small certificate</a></li>
   <li><a href="#a-certificate-that-rests-on-the-work-bound" id="toc-a-certificate-that-rests-on-the-work-bound" class="nav-link" data-scroll-target="#a-certificate-that-rests-on-the-work-bound">A certificate that rests on the work bound</a></li>
   <li><a href="#a-certificate-that-rests-on-the-price-bound" id="toc-a-certificate-that-rests-on-the-price-bound" class="nav-link" data-scroll-target="#a-certificate-that-rests-on-the-price-bound">A certificate that rests on the price bound</a></li>
+  <li><a href="#central" id="toc-central" class="nav-link" data-scroll-target="#central">A certificate that lists central flights</a></li>
   <li><a href="#the-specification" id="toc-the-specification" class="nav-link" data-scroll-target="#the-specification">The specification</a>
   <ul class="collapse">
   <li><a href="#what-a-certificate-proves" id="toc-what-a-certificate-proves" class="nav-link" data-scroll-target="#what-a-certificate-proves">What a certificate proves</a></li>
@@ -539,6 +540,41 @@ $ lake exe zeno-check price-crossed.cert
 accepted: the 4 points are the Pareto front of all feasible plans (version 2, fastest price, 3 price gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_price)</code></pre>
 <p>The Lean theorem is <a href="../proofs.html#node-theorem-8-10">Theorem 8.10</a>. The dynamic programs are not proved: only the checks are, and they imply the hypotheses of Proposition 3.8. Both checkers reject the certificate without <code>T</code> (or <code>T+AL</code>), at a level other than <span class="math inline">\(M_{i+1} - 1\)</span>, when a price breaks an inequality (a self-loop priced above <span class="math inline">\(q\,c\)</span> makes a cycle of duration 0 with negative weight), and when the bound falls below the cost of the point before the gap.</p>
 </section>
+<section id="central" class="level2">
+<h2 class="anchored" data-anchor-id="central">A certificate that lists central flights</h2>
+<p>The plans of the certificates above fly between a hub and a central city only, so they are feasible whatever the central flights. For <span class="math inline">\(t = p + 1\)</span>, <code>zeno</code> also builds plans that fly between central cities (<a href="../solver/cli.html#front">command line</a>), and such a plan is feasible only for the tables that give its central flights their durations. Its certificate lists them in a block <code>central</code>, after the line <code>c</code>. On the instance of <a href="../proofs.html#node-example-5-10">Example 5.10</a> (<code>tests/aligned/example-5-10.dat</code>: <span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), the plan of the first point flies from city 2 to city 1 (the leg <code>2 1 3 5 0</code>):</p>
+<pre class="text"><code>zeno-certificate 2
+instance 2 3 2
+d 1 3
+dbar 3 1
+c 6 1
+central 1
+1 2 2
+assume T
+front 2
+15 8
+4 10
+fastest work
+plan 1 2
+plane 1 6
+…
+plane 2 3
+0 2 0 3 3
+2 1 3 5 0
+1 3 5 8 1
+plan 2 2
+…
+lower-bounds 1
+1 price 9 3 5 0 1 18 0 2 34 1 2 16 1 3 19 2 3 3
+end</code></pre>
+<pre class="text"><code>$ zeno check ex510.cert
+certificate accepted, assuming T
+central: the plans fly 1 listed central flight with the listed durations (checked), and no entry contradicts a listed assumption (checked); the points are the front for the central tables that agree with the listed flights and satisfy the assumptions; the Lean checker is proved sound for such tables (CentralCert.check_sound_listed)
+…
+$ lake exe zeno-check ex510.cert
+accepted: the 2 points are the Pareto front of all feasible plans (version 2 with 1 central flight(s), fastest work: for every central flight table satisfying the hub triangles (T) that agrees with the listed central flights; ZenoFront.CentralCert.check_sound_listed)</code></pre>
+<p>The statement is for fewer tables than without the block: those that satisfy (T) and give the flight between cities 1 and 2 the duration 2. The bounds are the same as in a certificate without the block, and do not read it. The Lean theorem is <a href="../proofs.html#node-theorem-8-12">Theorem 8.12</a>. Both checkers reject a leg between central cities that is not listed or does not last the listed duration, a pair listed twice, and an entry that no table satisfying the listed assumptions can have (here, under <code>T</code>, a duration below <span class="math inline">\(\max(|d_1 - d_2|, |\bar d_1 - \bar d_2|) = 2\)</span>).</p>
+</section>
 <section id="the-specification" class="level2">
 <h2 class="anchored" data-anchor-id="the-specification">The specification</h2>
 <p><code>zeno --certificate FILE</code> writes, next to the front, a certificate that a checker can verify without trusting the solver. The reference checker is <code>zeno check FILE</code>; the Lean checker in <code>lean/</code> (<code>lake exe zeno-check FILE</code>), whose soundness is proved in Lean, reads the same format. This page defines the format and what a checker must verify. The proofs behind each obligation are in <code>doc/theory/exact-front.md</code>.</p>
@@ -617,6 +653,16 @@ end</code></pre>
 <section id="version-2-non-symmetric-instances" class="level3">
 <h3 class="anchored" data-anchor-id="version-2-non-symmetric-instances">Version 2: non-symmetric instances</h3>
 <p><code>zeno --certificate FILE</code> on a non-symmetric instance writes a version 2 certificate when its bracket is exact (every gap closed), and always for one plane when the central flights satisfy the hub triangles through <span class="math inline">\(C_I\)</span> (the one-plane certificates, below). Version 2 differs from version 1 in four places.</p>
+<p><strong>Central flights.</strong> A version 2 certificate may list flights between central cities, in a block after the line <code>c</code>:</p>
+<pre><code>central &lt;k&gt;
+&lt;i&gt; &lt;j&gt; &lt;duration&gt;      (k lines, k ≥ 1)</code></pre>
+<p>Each line says that the flights <span class="math inline">\(i \to j\)</span> and <span class="math inline">\(j \to i\)</span> between the central cities <span class="math inline">\(i &lt; j\)</span> (numbered <code>1</code>..<code>n</code>) last <code>duration</code>. A pair is listed at most once. The block is needed when a plan flies between central cities, as the plans that <code>zeno</code> builds for <span class="math inline">\(t = p + 1\)</span> may (the run configurations of <code>doc/theory/guarantees.md</code>, Definition 7.5); <code>zeno</code> then lists the flights its plans fly, with the durations of the instance’s table. A certificate without the block is written and checked as before.</p>
+<ul>
+<li><em>Plans.</em> With the block, a leg may join two different central cities <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>: the pair must be listed, and the leg must last the listed duration. A leg between two cities that are not listed, or from a city to itself, is rejected. The other rules of obligation 1 are unchanged, for the passengers too.</li>
+<li><em>Entries against assumptions.</em> An entry is a statement about the central table, as an assumption is. A checker rejects an entry that no table satisfying the listed assumptions can have: under <code>T</code> or <code>T+AL</code>, <code>duration</code> must be at least <span class="math inline">\(\max(|d_i - d_j|, |\bar d_i - \bar d_j|)\)</span>; under <code>A1-NS</code>, at least <span class="math inline">\(\min(d_i + d_j, \bar d_i + \bar d_j)\)</span>; under <code>H</code>, at least <span class="math inline">\(|d_i - d_j|\)</span>. It also rejects cities out of order or out of range, a pair listed twice, an empty block, a block in a version 1 certificate, and the kind <code>odd</code> with a block.</li>
+<li><em>What acceptance means.</em> The points are the Pareto front of the feasible plans for every central table that satisfies the listed assumptions <strong>and agrees with the listed entries</strong> (<span class="math inline">\(d_c(i, j) = d_c(j, i) =\)</span> <code>duration</code> for each). Without the block the statement is for every table under the assumptions; with it, for fewer tables, which include the instance’s. The bounds are the same in both cases and do not read the entries. In Lean: <code>CentralCert.check_sound_listed</code> (Theorem 8.12 of the theory note); <code>CentralCert.exists_table</code> shows that under <code>T</code> or <code>T+AL</code> such a table exists.</li>
+</ul>
+<p>One bracket whose bounds close has no certificate: one whose fastest point is certified by the work bound of a central table that violates (T), since a checker recomputes that bound from the hub durations under (T) only. <code>zeno</code> does not report such a front as exact: it says that the bounds close the front for these central flights and that no certificate can state it.</p>
 <ul>
 <li>The header is <code>zeno-certificate 2</code>, and <code>dbar</code> may differ from <code>d</code>. <code>assume</code> lists <code>S</code> only for symmetric durations, <code>A1-NS</code> or <code>T+AL</code> when a bound below needs one of them, and <code>T</code> when <code>fastest work</code> or a <code>price</code> bound needs it. Both make every plan weakly dominated by a role configuration with the same cost and loads at most its makespan (Corollary 5.4 of the theory note), and by a scheduled configuration (Theorem 5.3):
 <ul>

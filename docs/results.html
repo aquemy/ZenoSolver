@@ -421,6 +421,7 @@ window.Quarto = {
   <li><a href="#coverage" id="toc-coverage" class="nav-link" data-scroll-target="#coverage">Coverage over n, p and t</a>
   <ul class="collapse">
   <li><a href="#one-plane" id="toc-one-plane" class="nav-link" data-scroll-target="#one-plane">One plane</a></li>
+  <li><a href="#run-configs" id="toc-run-configs" class="nav-link" data-scroll-target="#run-configs">One passenger more than planes</a></li>
   </ul></li>
   <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
@@ -848,7 +849,7 @@ window.Quarto = {
 <p>Over the crossed families, when t = p the whole front is exact on every one of the 7,000 instances, and when p divides t the fastest point is certified on every one of the 26,600 instances, so in every cell of the grid.</p>
 <p>On the sample, the flow model of all plans (CP-SAT) solved 296 fronts that <code>zeno</code> does not certify. 185 of them (62.5% [56.9, 67.8]) lack only the bound: <code>zeno</code>’s points are the front of all plans. 111 (37.5% [32.2, 43.1]) lack a plan, at the fastest point in 97 and in a gap in 23. Of the 133 levels where a better plan exists, hub flights alone reach it at 0 of them; the others need central flights. Of the 139 sampled fastest points that <code>zeno</code> leaves open, 97 have a faster plan and 42 lack only the bound.</p>
 <p>The shares hold for this grid and these families, not for crossed instances in general: E15 proves nothing about the instances it did not draw. The machine was shared, so the times, and the verdicts that depend on the time limit, are indicative.</p>
-<p>Coverage falls as the front grows, because every gap needs its own price bound. When <span class="math inline">\(p\)</span> does not divide <span class="math inline">\(t\)</span>, the fastest point is often left open, and the sample counts how often a faster plan through central flights exists there. <code>zeno</code>’s plans do not use central flights, so it reports a bracket rather than a guess.</p>
+<p>Coverage falls as the front grows, because every gap needs its own price bound. When <span class="math inline">\(p\)</span> does not divide <span class="math inline">\(t\)</span>, the fastest point is often left open, and the sample counts how often a faster plan through central flights exists there. In E15, <code>zeno</code>’s plans flew no central flight, so it reported a bracket rather than a guess. For one passenger more than planes it now builds plans through central flights as well (<a href="#run-configs">below</a>).</p>
 <section id="one-plane" class="level3">
 <h3 class="anchored" data-anchor-id="one-plane">One plane</h3>
 <p>With one plane, <a href="./proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span> gives the front of all plans under the hub triangles (H), crossed or not. E15 ran before <code>zeno</code> used it. The table above compares <code>zeno</code>’s points with that front on every instance with one plane, but E15 counts a one-plane front as exact only where the bounds of the time closed it, so its shares are those of the solver before the change. <code>zeno</code> now certifies these fronts with the <code>odd</code> bound under the assumption <code>H</code> (<a href="./proofs.html#node-theorem-8-11" title="Theory note, §8">Theorem 8.11</a> <span class="badge ok">machine-checked</span>, <a href="./solver/cli.html">CLI</a>). Experiment E16 solves E15’s one-plane instances again, before and after that change. Its numbers come from <code>experiments/results/E16_one_plane/summary.json</code>:</p>
@@ -939,6 +940,119 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+</section>
+<section id="run-configs" class="level3">
+<h3 class="anchored" data-anchor-id="run-configs">One passenger more than planes</h3>
+<p>For <span class="math inline">\(t = p + 1\)</span>, two planes or more and central flights that violate (A1-NS), <code>zeno</code> now also builds plans that fly between central cities, the <em>run configurations</em> of the working note <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md"><code>doc/theory/guarantees.md</code></a> (Definition 7.5), and checks each by simulation (<a href="./solver/cli.html#front">command line</a>). They add achieved points and no bound, so a front is still exact only when the bounds close it. When the plans of an exact front fly between central cities, its certificate lists those flights, and the checkers accept it for every central table that agrees with them and satisfies the listed assumptions (<a href="./proofs.html#node-theorem-8-12" title="Theory note, §8">Theorem 8.12</a> <span class="badge ok">machine-checked</span>). Experiment E17 solves E15’s instances with <span class="math inline">\(t = p + 1\)</span> and <span class="math inline">\(p \ge 2\)</span> again, without and with these plans. Its numbers come from <code>experiments/results/E17_run_configs/summary.json</code>, and <a href="https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E17_run_configs/tables.md">its tables</a> give each family by <span class="math inline">\(n\)</span> and by <span class="math inline">\(p\)</span>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Kind</th>
+<th style="text-align: right;">Instances</th>
+<th style="text-align: right;">Whole front exact, before → after</th>
+<th style="text-align: right;">Fastest point certified, before → after</th>
+<th style="text-align: right;">Fronts the new plans change</th>
+<th style="text-align: right;">Certificates that list central flights</th>
+<th>Median time, before → after (indicative)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>asymmetric-between-hubs</code></td>
+<td>crossed</td>
+<td style="text-align: right;">2,800</td>
+<td style="text-align: right;">506 → 951</td>
+<td style="text-align: right;">593 → 1,418</td>
+<td style="text-align: right;">2,061</td>
+<td style="text-align: right;">445</td>
+<td>12 ms → 14 ms</td>
+</tr>
+<tr class="even">
+<td><code>ns-crossed</code></td>
+<td>crossed</td>
+<td style="text-align: right;">2,800</td>
+<td style="text-align: right;">1,133 → 1,663</td>
+<td style="text-align: right;">1,567 → 2,193</td>
+<td style="text-align: right;">1,247</td>
+<td style="text-align: right;">530</td>
+<td>7.1 ms → 4.0 ms</td>
+</tr>
+<tr class="odd">
+<td><code>asymmetric-beyond-goal</code></td>
+<td>control, aligned</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">560 → 560</td>
+<td style="text-align: right;">560 → 560</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>5.8 ms → 3.3 ms</td>
+</tr>
+<tr class="even">
+<td><code>ns-aligned</code></td>
+<td>control, aligned</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">560 → 560</td>
+<td style="text-align: right;">560 → 560</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>5.7 ms → 2.9 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Cells: E15’s cells with t = p + 1 and p ≥ 2: n in [2, 3, 4, 5, 6, 8, 12], p in [2, 3, 4, 6]; 28 cells per family. <em>Before</em> is <code>--switches run-configs=off</code>, the solver of E15, and its counts equal E15’s committed ones; <em>after</em> is the default command. A front counts as exact when <code>zeno</code> reports it exact and both checkers accept its certificate; they accept all 3,734 certificates of the after arm.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th style="text-align: right;">Instances</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Are the points the front of all plans, central flights included (flow model, <code>asymmetric-between-hubs</code>)?</td>
+<td style="text-align: right;">180 sampled</td>
+<td>before 86, after 180</td>
+</tr>
+<tr class="even">
+<td>Are the points the front of all plans, central flights included (flow model, <code>ns-crossed</code>)?</td>
+<td style="text-align: right;">600 sampled</td>
+<td>before 416, after 600</td>
+</tr>
+<tr class="odd">
+<td>Does the flow model contradict a certified gap or fastest point, in either arm?</td>
+<td style="text-align: right;">4,900 gaps and fastest points</td>
+<td>0 contradictions</td>
+</tr>
+<tr class="even">
+<td>Does a plan fail a simulator written in the experiment, which knows the central flights?</td>
+<td style="text-align: right;">29,858 plans of the crossed families</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>Does a checker accept a mutated certificate that must be rejected?</td>
+<td style="text-align: right;">1,375 of 1,524 mutants of 156 certificates that list central flights</td>
+<td>0 accepted</td>
+</tr>
+</tbody>
+</table>
+<p>The flow model is solved only on E15’s smallest cells with <span class="math inline">\(t = p + 1\)</span>: <span class="math inline">\(n \le 4\)</span> and <span class="math inline">\((p, t) = (2, 3)\)</span> or <span class="math inline">\((3, 4)\)</span>. Its rows hold for those cells, not for larger ones. That these plans give the whole front for <span class="math inline">\(t = p + 1\)</span> under the triangle inequality is a theorem of the working note proved on paper, not in Lean, and nothing <code>zeno</code> reports rests on it.</p>
 </section>
 </section>
 <section id="the-test-and-timing-suites" class="level2">
