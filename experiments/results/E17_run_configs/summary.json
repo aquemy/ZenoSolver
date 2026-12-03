@@ -1,8 +1,8 @@
 {
   "claim": "exp-e17-run-configs",
-  "criterion": "on E15's cells with t = p + 1 and p >= 2: no front of the default command is worse than without the run configurations and none that was certified stops being so; every certificate written is accepted by zeno check and the Lean zeno-check, and one is written exactly when the front is exact and no plan flies between central cities; every plan is accepted by a simulator written in the experiment; the aligned controls keep their fronts; the flow model contradicts no certified gap or fastest point on the sample",
+  "criterion": "on E15's cells with t = p + 1 and p >= 2: no front of the default command is worse than without the run configurations and none that was certified stops being so; a certificate is written exactly when the front is reported exact, and zeno check and the Lean zeno-check accept every one; every plan is accepted by a simulator written in the experiment; the aligned controls keep their fronts; no checker accepts a mutant that must be rejected; the flow model contradicts no certified gap or fastest point on the sample",
   "experiment": "E17_run_configs",
-  "explanation": "Crossed families, t = p + 1, p >= 2: certified exact 1639 -> 1639 of 5600; exact by the bounds 1639 -> 2614; fastest point certified 2160 -> 3611. Flow model: ns-crossed: true front 416 -> 600 of 600; asymmetric-between-hubs: true front 86 -> 180 of 180. 0 problems, 0 contradictions.",
+  "explanation": "Crossed families, t = p + 1, p >= 2: certified exact 1639 -> 2614 of 5600; exact by the bounds 1639 -> 2614; fastest point certified 2160 -> 3611. Flow model: ns-crossed: true front 416 -> 600 of 600; asymmetric-between-hubs: true front 86 -> 180 of 180. Certificates with central flights: 975. Mutants: 1524 of 156 certificates, 1375 that must be rejected, 0 accepted. 0 problems, 0 contradictions.",
   "figures": [
     "E17_run_configs/run_configs.png",
     "E17_run_configs/run_configs.svg"
@@ -12,12 +12,12 @@
     "crossed_total": {
       "after": {
         "certified_exact": {
-          "count": 1639,
+          "count": 2614,
           "of": 5600,
-          "share": 0.2927,
+          "share": 0.4668,
           "wilson95": [
-            0.2809,
-            0.3047
+            0.4537,
+            0.4799
           ]
         },
         "fastest_certified": {
@@ -108,18 +108,20 @@
     "families": {
       "asymmetric-between-hubs": {
         "after": {
+          "certificates": 951,
+          "certificates_with_central_flights": 445,
           "certified_exact": {
-            "count": 506,
+            "count": 951,
             "of": 2800,
-            "share": 0.1807,
+            "share": 0.3396,
             "wilson95": [
-              0.1669,
-              0.1954
+              0.3223,
+              0.3574
             ]
           },
           "cheapest_is_floor": 2800,
           "cpp_check": {
-            "accepted": 506
+            "accepted": 951
           },
           "failed": 0,
           "fast_end_width": {
@@ -167,7 +169,7 @@
           },
           "instances": 2800,
           "lean_check": {
-            "accepted": 506
+            "accepted": 951
           },
           "points": 16596,
           "return_bound_above_work_bound": {
@@ -180,17 +182,17 @@
             ]
           },
           "seconds": {
-            "max": 0.7067,
-            "median": 0.0136,
-            "p90": 0.4548,
-            "total": 347.7
+            "max": 0.7082,
+            "median": 0.0139,
+            "p90": 0.4524,
+            "total": 349.2
           },
           "states": {
             "bracket_both": 937,
             "bracket_fastest_only": 445,
             "bracket_gaps_only": 467,
-            "certified": 506,
-            "exact_no_certificate": 445
+            "certified": 951,
+            "exact_no_certificate": 0
           },
           "zeno_reports_exact": {
             "count": 951,
@@ -203,6 +205,8 @@
           }
         },
         "before": {
+          "certificates": 506,
+          "certificates_with_central_flights": 0,
           "certified_exact": {
             "count": 506,
             "of": 2800,
@@ -275,10 +279,10 @@
             ]
           },
           "seconds": {
-            "max": 0.3146,
-            "median": 0.012,
-            "p90": 0.0602,
-            "total": 75.0
+            "max": 0.317,
+            "median": 0.0122,
+            "p90": 0.0611,
+            "total": 75.7
           },
           "states": {
             "bracket_both": 1109,
@@ -301,12 +305,12 @@
           "12": {
             "after": {
               "certified_exact": {
-                "count": 7,
+                "count": 11,
                 "of": 400,
-                "share": 0.0175,
+                "share": 0.0275,
                 "wilson95": [
-                  0.0085,
-                  0.0357
+                  0.0154,
+                  0.0486
                 ]
               },
               "enumeration_complete": {
@@ -389,12 +393,12 @@
           "2": {
             "after": {
               "certified_exact": {
-                "count": 219,
+                "count": 329,
                 "of": 400,
-                "share": 0.5475,
+                "share": 0.8225,
                 "wilson95": [
-                  0.4985,
-                  0.5956
+                  0.782,
+                  0.8568
                 ]
               },
               "enumeration_complete": {
@@ -477,12 +481,12 @@
           "3": {
             "after": {
               "certified_exact": {
-                "count": 133,
+                "count": 236,
                 "of": 400,
-                "share": 0.3325,
+                "share": 0.59,
                 "wilson95": [
-                  0.2881,
-                  0.3801
+                  0.5412,
+                  0.6371
                 ]
               },
               "enumeration_complete": {
@@ -565,12 +569,12 @@
           "4": {
             "after": {
               "certified_exact": {
-                "count": 73,
+                "count": 165,
                 "of": 400,
-                "share": 0.1825,
+                "share": 0.4125,
                 "wilson95": [
-                  0.1477,
-                  0.2233
+                  0.3653,
+                  0.4614
                 ]
               },
               "enumeration_complete": {
@@ -653,12 +657,12 @@
           "5": {
             "after": {
               "certified_exact": {
-                "count": 46,
+                "count": 105,
                 "of": 400,
-                "share": 0.115,
+                "share": 0.2625,
                 "wilson95": [
-                  0.0873,
-                  0.15
+                  0.2218,
+                  0.3077
                 ]
               },
               "enumeration_complete": {
@@ -741,12 +745,12 @@
           "6": {
             "after": {
               "certified_exact": {
-                "count": 20,
+                "count": 71,
                 "of": 400,
-                "share": 0.05,
+                "share": 0.1775,
                 "wilson95": [
-                  0.0326,
-                  0.076
+                  0.1432,
+                  0.218
                 ]
               },
               "enumeration_complete": {
@@ -829,12 +833,12 @@
           "8": {
             "after": {
               "certified_exact": {
-                "count": 8,
+                "count": 34,
                 "of": 400,
-                "share": 0.02,
+                "share": 0.085,
                 "wilson95": [
-                  0.0102,
-                  0.039
+                  0.0615,
+                  0.1164
                 ]
               },
               "enumeration_complete": {
@@ -919,12 +923,12 @@
           "2": {
             "after": {
               "certified_exact": {
-                "count": 221,
+                "count": 242,
                 "of": 700,
-                "share": 0.3157,
+                "share": 0.3457,
                 "wilson95": [
-                  0.2824,
-                  0.3511
+                  0.3114,
+                  0.3817
                 ]
               },
               "enumeration_complete": {
@@ -1007,12 +1011,12 @@
           "3": {
             "after": {
               "certified_exact": {
-                "count": 93,
+                "count": 242,
                 "of": 700,
-                "share": 0.1329,
+                "share": 0.3457,
                 "wilson95": [
-                  0.1097,
-                  0.16
+                  0.3114,
+                  0.3817
                 ]
               },
               "enumeration_complete": {
@@ -1095,12 +1099,12 @@
           "4": {
             "after": {
               "certified_exact": {
-                "count": 100,
+                "count": 247,
                 "of": 700,
-                "share": 0.1429,
+                "share": 0.3529,
                 "wilson95": [
-                  0.1189,
-                  0.1707
+                  0.3183,
+                  0.389
                 ]
               },
               "enumeration_complete": {
@@ -1183,12 +1187,12 @@
           "6": {
             "after": {
               "certified_exact": {
-                "count": 92,
+                "count": 220,
                 "of": 700,
-                "share": 0.1314,
+                "share": 0.3143,
                 "wilson95": [
-                  0.1084,
-                  0.1585
+                  0.281,
+                  0.3496
                 ]
               },
               "enumeration_complete": {
@@ -1332,8 +1336,8 @@
             "bracket_both": 852,
             "bracket_fastest_only": 336,
             "bracket_gaps_only": 428,
-            "certified": 0,
-            "exact_no_certificate": 445
+            "certified": 445,
+            "exact_no_certificate": 0
           },
           "improved_states_before": {
             "bracket_both": 1024,
@@ -1347,19 +1351,21 @@
             "bracket_both -> bracket_both": 671,
             "bracket_both -> bracket_fastest_only": 75,
             "bracket_both -> bracket_gaps_only": 265,
-            "bracket_both -> exact_no_certificate": 98,
+            "bracket_both -> certified": 98,
             "bracket_fastest_only -> bracket_both": 266,
             "bracket_fastest_only -> bracket_fastest_only": 370,
             "bracket_fastest_only -> bracket_gaps_only": 143,
-            "bracket_fastest_only -> exact_no_certificate": 319,
+            "bracket_fastest_only -> certified": 319,
             "bracket_gaps_only -> bracket_gaps_only": 59,
-            "bracket_gaps_only -> exact_no_certificate": 28,
+            "bracket_gaps_only -> certified": 28,
             "certified -> certified": 506
           }
         }
       },
       "asymmetric-beyond-goal": {
         "after": {
+          "certificates": 560,
+          "certificates_with_central_flights": 0,
           "certified_exact": {
             "count": 560,
             "of": 560,
@@ -1429,9 +1435,9 @@
             ]
           },
           "seconds": {
-            "max": 0.3858,
+            "max": 0.3904,
             "median": 0.0033,
-            "p90": 0.2093,
+            "p90": 0.2062,
             "total": 23.3
           },
           "states": {
@@ -1452,6 +1458,8 @@
           }
         },
         "before": {
+          "certificates": 560,
+          "certificates_with_central_flights": 0,
           "certified_exact": {
             "count": 560,
             "of": 560,
@@ -1521,10 +1529,10 @@
             ]
           },
           "seconds": {
-            "max": 0.0196,
-            "median": 0.0057,
-            "p90": 0.0085,
-            "total": 3.6
+            "max": 0.0209,
+            "median": 0.0058,
+            "p90": 0.0086,
+            "total": 3.7
           },
           "states": {
             "bracket_both": 0,
@@ -2596,6 +2604,8 @@
       },
       "ns-aligned": {
         "after": {
+          "certificates": 560,
+          "certificates_with_central_flights": 0,
           "certified_exact": {
             "count": 560,
             "of": 560,
@@ -2666,8 +2676,8 @@
             ]
           },
           "seconds": {
-            "max": 0.3142,
-            "median": 0.0028,
+            "max": 0.318,
+            "median": 0.0029,
             "p90": 0.047,
             "total": 12.8
           },
@@ -2689,6 +2699,8 @@
           }
         },
         "before": {
+          "certificates": 560,
+          "certificates_with_central_flights": 0,
           "certified_exact": {
             "count": 560,
             "of": 560,
@@ -2759,10 +2771,10 @@
             ]
           },
           "seconds": {
-            "max": 0.0099,
-            "median": 0.0056,
-            "p90": 0.0064,
-            "total": 3.2
+            "max": 0.012,
+            "median": 0.0057,
+            "p90": 0.0066,
+            "total": 3.3
           },
           "states": {
             "bracket_both": 0,
@@ -3834,18 +3846,20 @@
       },
       "ns-crossed": {
         "after": {
+          "certificates": 1663,
+          "certificates_with_central_flights": 530,
           "certified_exact": {
-            "count": 1133,
+            "count": 1663,
             "of": 2800,
-            "share": 0.4046,
+            "share": 0.5939,
             "wilson95": [
-              0.3866,
-              0.4229
+              0.5756,
+              0.612
             ]
           },
           "cheapest_is_floor": 2800,
           "cpp_check": {
-            "accepted": 1133
+            "accepted": 1663
           },
           "failed": 0,
           "fast_end_width": {
@@ -3893,7 +3907,7 @@
           },
           "instances": 2800,
           "lean_check": {
-            "accepted": 1133
+            "accepted": 1663
           },
           "points": 13262,
           "return_bound_above_work_bound": {
@@ -3907,16 +3921,16 @@
           },
           "seconds": {
             "max": 0.5096,
-            "median": 0.0038,
-            "p90": 0.2061,
-            "total": 118.2
+            "median": 0.004,
+            "p90": 0.2065,
+            "total": 118.6
           },
           "states": {
             "bracket_both": 303,
             "bracket_fastest_only": 304,
             "bracket_gaps_only": 530,
-            "certified": 1133,
-            "exact_no_certificate": 530
+            "certified": 1663,
+            "exact_no_certificate": 0
           },
           "zeno_reports_exact": {
             "count": 1663,
@@ -3929,6 +3943,8 @@
           }
         },
         "before": {
+          "certificates": 1133,
+          "certificates_with_central_flights": 0,
           "certified_exact": {
             "count": 1133,
             "of": 2800,
@@ -4001,10 +4017,10 @@
             ]
           },
           "seconds": {
-            "max": 0.1102,
-            "median": 0.0069,
-            "p90": 0.0196,
-            "total": 32.2
+            "max": 0.1094,
+            "median": 0.0071,
+            "p90": 0.0201,
+            "total": 32.7
           },
           "states": {
             "bracket_both": 448,
@@ -4027,12 +4043,12 @@
           "12": {
             "after": {
               "certified_exact": {
-                "count": 64,
+                "count": 93,
                 "of": 400,
-                "share": 0.16,
+                "share": 0.2325,
                 "wilson95": [
-                  0.1273,
-                  0.1991
+                  0.1938,
+                  0.2763
                 ]
               },
               "enumeration_complete": {
@@ -4115,12 +4131,12 @@
           "2": {
             "after": {
               "certified_exact": {
-                "count": 222,
+                "count": 353,
                 "of": 400,
-                "share": 0.555,
+                "share": 0.8825,
                 "wilson95": [
-                  0.506,
-                  0.603
+                  0.8472,
+                  0.9105
                 ]
               },
               "enumeration_complete": {
@@ -4203,12 +4219,12 @@
           "3": {
             "after": {
               "certified_exact": {
-                "count": 213,
+                "count": 310,
                 "of": 400,
-                "share": 0.5325,
+                "share": 0.775,
                 "wilson95": [
-                  0.4835,
-                  0.5809
+                  0.7316,
+                  0.8132
                 ]
               },
               "enumeration_complete": {
@@ -4291,12 +4307,12 @@
           "4": {
             "after": {
               "certified_exact": {
-                "count": 180,
+                "count": 273,
                 "of": 400,
-                "share": 0.45,
+                "share": 0.6825,
                 "wilson95": [
-                  0.402,
-                  0.499
+                  0.6353,
+                  0.7262
                 ]
               },
               "enumeration_complete": {
@@ -4379,12 +4395,12 @@
           "5": {
             "after": {
               "certified_exact": {
-                "count": 182,
+                "count": 252,
                 "of": 400,
-                "share": 0.455,
+                "share": 0.63,
                 "wilson95": [
-                  0.4069,
-                  0.504
+                  0.5817,
+                  0.6759
                 ]
               },
               "enumeration_complete": {
@@ -4467,12 +4483,12 @@
           "6": {
             "after": {
               "certified_exact": {
-                "count": 155,
+                "count": 229,
                 "of": 400,
-                "share": 0.3875,
+                "share": 0.5725,
                 "wilson95": [
-                  0.341,
-                  0.4361
+                  0.5236,
+                  0.6201
                 ]
               },
               "enumeration_complete": {
@@ -4555,12 +4571,12 @@
           "8": {
             "after": {
               "certified_exact": {
-                "count": 117,
+                "count": 153,
                 "of": 400,
-                "share": 0.2925,
+                "share": 0.3825,
                 "wilson95": [
-                  0.2501,
-                  0.3389
+                  0.3362,
+                  0.431
                 ]
               },
               "enumeration_complete": {
@@ -4645,12 +4661,12 @@
           "2": {
             "after": {
               "certified_exact": {
-                "count": 404,
+                "count": 451,
                 "of": 700,
-                "share": 0.5771,
+                "share": 0.6443,
                 "wilson95": [
-                  0.5402,
-                  0.6132
+                  0.6081,
+                  0.6789
                 ]
               },
               "enumeration_complete": {
@@ -4733,12 +4749,12 @@
           "3": {
             "after": {
               "certified_exact": {
-                "count": 249,
+                "count": 412,
                 "of": 700,
-                "share": 0.3557,
+                "share": 0.5886,
                 "wilson95": [
-                  0.3211,
-                  0.3919
+                  0.5517,
+                  0.6244
                 ]
               },
               "enumeration_complete": {
@@ -4821,12 +4837,12 @@
           "4": {
             "after": {
               "certified_exact": {
-                "count": 242,
+                "count": 415,
                 "of": 700,
-                "share": 0.3457,
+                "share": 0.5929,
                 "wilson95": [
-                  0.3114,
-                  0.3817
+                  0.5561,
+                  0.6287
                 ]
               },
               "enumeration_complete": {
@@ -4909,12 +4925,12 @@
           "6": {
             "after": {
               "certified_exact": {
-                "count": 238,
+                "count": 385,
                 "of": 700,
-                "share": 0.34,
+                "share": 0.55,
                 "wilson95": [
-                  0.3059,
-                  0.3759
+                  0.513,
+                  0.5865
                 ]
               },
               "enumeration_complete": {
@@ -5058,8 +5074,8 @@
             "bracket_both": 254,
             "bracket_fastest_only": 153,
             "bracket_gaps_only": 310,
-            "certified": 0,
-            "exact_no_certificate": 530
+            "certified": 530,
+            "exact_no_certificate": 0
           },
           "improved_states_before": {
             "bracket_both": 399,
@@ -5073,16 +5089,129 @@
             "bracket_both -> bracket_both": 240,
             "bracket_both -> bracket_fastest_only": 27,
             "bracket_both -> bracket_gaps_only": 132,
-            "bracket_both -> exact_no_certificate": 49,
+            "bracket_both -> certified": 49,
             "bracket_fastest_only -> bracket_both": 63,
             "bracket_fastest_only -> bracket_fastest_only": 277,
             "bracket_fastest_only -> bracket_gaps_only": 56,
-            "bracket_fastest_only -> exact_no_certificate": 389,
+            "bracket_fastest_only -> certified": 389,
             "bracket_gaps_only -> bracket_gaps_only": 342,
-            "bracket_gaps_only -> exact_no_certificate": 92,
+            "bracket_gaps_only -> certified": 92,
             "certified -> certified": 1133
           }
         }
+      }
+    },
+    "mutants": {
+      "bases": 156,
+      "bases_from_corpus": 2,
+      "bases_not_accepted": [],
+      "by_mutation": {
+        "central-entry-below-T": {
+          "cpp_rejected": 156,
+          "cpp_timeout": 0,
+          "lean_rejected": 156,
+          "lean_timeout": 0,
+          "must_reject": 156,
+          "mutants": 156
+        },
+        "central-entry-changed": {
+          "cpp_rejected": 156,
+          "cpp_timeout": 0,
+          "lean_rejected": 156,
+          "lean_timeout": 0,
+          "must_reject": 156,
+          "mutants": 156
+        },
+        "central-entry-removed": {
+          "cpp_rejected": 156,
+          "cpp_timeout": 0,
+          "lean_rejected": 156,
+          "lean_timeout": 0,
+          "must_reject": 156,
+          "mutants": 156
+        },
+        "central-entry-twice": {
+          "cpp_rejected": 156,
+          "cpp_timeout": 0,
+          "lean_rejected": 156,
+          "lean_timeout": 0,
+          "must_reject": 156,
+          "mutants": 156
+        },
+        "central-leg-longer": {
+          "cpp_rejected": 156,
+          "cpp_timeout": 0,
+          "lean_rejected": 156,
+          "lean_timeout": 0,
+          "must_reject": 156,
+          "mutants": 156
+        },
+        "drop-point": {
+          "cpp_rejected": 149,
+          "cpp_timeout": 0,
+          "lean_rejected": 149,
+          "lean_timeout": 0,
+          "must_reject": 149,
+          "mutants": 149
+        },
+        "lower-cost": {
+          "cpp_rejected": 134,
+          "cpp_timeout": 0,
+          "lean_rejected": 134,
+          "lean_timeout": 0,
+          "must_reject": 134,
+          "mutants": 134
+        },
+        "lower-makespan": {
+          "cpp_rejected": 156,
+          "cpp_timeout": 0,
+          "lean_rejected": 156,
+          "lean_timeout": 0,
+          "must_reject": 156,
+          "mutants": 156
+        },
+        "passenger-two-planes": {
+          "cpp_rejected": 156,
+          "cpp_timeout": 0,
+          "lean_rejected": 156,
+          "lean_timeout": 0,
+          "must_reject": 156,
+          "mutants": 156
+        },
+        "weaken-gap": {
+          "cpp_rejected": 149,
+          "cpp_timeout": 0,
+          "lean_rejected": 149,
+          "lean_timeout": 0,
+          "must_reject": 0,
+          "mutants": 149
+        }
+      },
+      "checker_disagreements": 0,
+      "disagreement_examples": [],
+      "generated": 1524,
+      "must_reject": 1375,
+      "unsound_acceptances": 0,
+      "unsound_examples": []
+    },
+    "previous_after_arm": {
+      "asymmetric-between-hubs": {
+        "certificates_with_central_flights_now": 445,
+        "certified_exact_now": 951,
+        "certified_exact_then": 506,
+        "commit": "9c42615",
+        "exact_by_the_bounds_then": 951,
+        "exact_without_certificate_now": 0,
+        "without_certificate_then": 445
+      },
+      "ns-crossed": {
+        "certificates_with_central_flights_now": 530,
+        "certified_exact_now": 1663,
+        "certified_exact_then": 1133,
+        "commit": "9c42615",
+        "exact_by_the_bounds_then": 1663,
+        "exact_without_certificate_now": 0,
+        "without_certificate_then": 530
       }
     },
     "problem_examples": [],
@@ -6739,5 +6868,7 @@
     },
     "truth": "E15's flow cells with t = p + 1 and p >= 2 (n in [2, 3, 4], (p, t) in (2, 3), (3, 4)), the first {'ns-crossed': 100, 'asymmetric-between-hubs': 30} draws of each cell, both arms; CP-SAT, one thread, 300 s per model"
   },
-  "tests": []
+  "tests": [
+    "thm-checker-v2-central"
+  ]
 }
