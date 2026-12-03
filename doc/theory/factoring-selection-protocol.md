@@ -65,3 +65,18 @@ bound. If constants erase the gain, retain the exact primitive and null result.
 If both closures improve equally, do not attribute the saving to peeling's
 additional closure power. Any protocol adjustment must be recorded before its
 results are inspected; changed cohorts require separate confirmation.
+
+
+## Import-accounting correction
+
+The first completed timing run included the first lazy import of the direct
+selector and width comparator inside their first timed query. This violated
+the stated exclusion of imports. The issue was identified before inspecting
+any timing values. Preserve all 500 original rows separately in
+`factoring_selection_search_with_imports_timings.json`; its recorded `excludes`
+field reflects the intended protocol and is inaccurate for those first imports.
+Preload both modules before the timer, then repeat the unchanged twenty-input,
+five-method, five-repetition protocol. The corrected run is
+`factoring_selection_search_timings.json`. Report both aggregate comparisons
+and this deviation; do not discard the initial run or change algorithms,
+cohort, caps, timeouts or test order in response to its results.
