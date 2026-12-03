@@ -23,10 +23,12 @@ checking, and an independent audit regenerates all 132 distinct outcomes.
   [curvature theorem](factoring-curve-curvature.md) gives
   R>=3|c|V³/(2 Xbar), independently of the reciprocal coefficient d. For a
   dense balanced-region cover using only c!=0 certificates, the specified
-  batching estimate P+sqrt(sum K_i) is Omega(N^(1/4)), even with different
-  moduli and overlapping panels. This is a limitation of that certificate
-  class and cost model, not a lower bound for factoring. Mixed linear and
-  quadratic covers, sparse certified support, and different sharing remain open.
+  batching estimate P+sqrt(sum K_i) is Omega(N^(1/4)), even with disconnected
+  domains, different moduli and overlap. This is a limitation of that
+  certificate class and cost model, not a lower bound for factoring. To reach
+  exponent 1/5 through quadratic-only covers, independent preprocessing must
+  leave at most N^(13/30+o(1)) required balanced candidates. This is necessary,
+  not sufficient. Mixed linear/quadratic covers and different sharing remain open.
 - **Cheaper generation helps, but still costs more than it saves.** Four
   direct candidates with exact Taylor and rational Bernstein screens make the
   curve hybrid 4.011 times faster than its predecessor. It is still 2.008 times
@@ -38,10 +40,10 @@ checking, and an independent audit regenerates all 132 distinct outcomes.
   fastest research method, and still loses to the elementary rho reference
   by 18.79 times on the fixed composites.
 
-These results rule out increasing quadratic coefficients as a way around the
-full-coordinate range obstruction. The next target must justify a smaller
-certified support domain, a useful mixed cover, or arithmetic sharing outside
-the stated cost model. [Budgeted discovery](factoring-budgeted-cover-research.md)
+These results rule out increasing quadratic coefficients or disconnecting
+their domains as ways around the count-based range obstruction. The next target
+must independently exclude enough physical candidates, justify a useful mixed
+cover, or share arithmetic outside the stated cost model. [Budgeted discovery](factoring-budgeted-cover-research.md)
 records proposals for controlling exploration costs; they are not implemented
 or measured. A new useful factorer and literature novelty remain unestablished.
 

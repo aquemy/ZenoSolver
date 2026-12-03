@@ -262,14 +262,18 @@ nonzero quadratic coefficient requires a panel width O_K(N^(1/6)) at a fixed
 level cap. This obstruction holds for arbitrarily large d. A nonlinear-only
 cover of a dense set of candidate integers in the balanced band also has batching estimate
 P+sqrt(sum_i K_i)=Omega(N^(1/4)) under that note's explicit coverage and charge
-assumptions. Mixed covers containing linear c=0 certificates remain outside
+assumptions. That aggregate bound also holds for arbitrary finite coordinate
+supports, overlapping images and different moduli: fragmentation alone does
+not evade it. Mixed covers containing linear c=0 certificates remain outside
 that conclusion.
 
 A separate three-point identity requires large d on some balanced panels.
 That magnitude requirement alone is not a reason to prioritize large-coefficient
 generation: such coefficients cannot defeat the four-point range restriction.
-Any later approximation policy must first target panels and coverage contracts
-where a useful nonlinear certificate remains possible.
+Any later approximation policy must target domains where a useful nonlinear
+certificate remains possible. To improve the nonlinear-only batching exponent,
+a support restriction must establish that fewer physical candidates require
+coverage, not merely divide the same candidates into disconnected sets.
 
 ## 8. Falsifiable controls before timing
 

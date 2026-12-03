@@ -1,11 +1,14 @@
 {
   "counts": {
-    "aggregate_inequality_checks": 9571,
+    "aggregate_inequality_checks": 9574,
     "cancellation_sign_checks": 27,
     "coefficient_exception_controls": 3,
     "coefficient_minimum_checks": 17,
     "growing_resonance_controls": 10,
     "higher_degree_checks": 120,
+    "irregular_interpolation_checks": 3307,
+    "irregular_physical_cover_checks": 3,
+    "irregular_support_checks": 3361,
     "large_coefficient_ranges": 18,
     "level_interval_checks": 3575,
     "literal_ranges": 9479,
@@ -15,7 +18,7 @@
     "sharp_bound_controls": 3,
     "third_difference_checks": 15810
   },
-  "evidence_sha256": "b5e6627eea9f12727e1710a0e19cd7440dcb305300b053fc7f3834e65b167e4b",
+  "evidence_sha256": "f3639834472dd273c9cd5940f2d0ec42f436f265ee7e10e5d23df13ce8bcb121",
   "growing_family": [
     {
       "congruence_admissible": true,

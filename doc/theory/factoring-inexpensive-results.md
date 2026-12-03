@@ -108,12 +108,14 @@ Large reciprocal coefficients cannot overcome this local limitation.
 An aggregate corollary considers a complete balanced-region cover using only
 genuinely quadratic certificates. With P panels and S total listed levels,
 the optimistic sharing proxy P+sqrt(S) is at least Omega(N^(1/4)), even with
-overlapping panels and different moduli. This is a
+disconnected coordinate domains, overlapping panels and different moduli. This is a
 lower bound on that explicitly prescribed proxy and certificate class, not on
 factoring or actual arithmetic implementations. Mixed covers that use linear
 certificates are outside it. The previous degree-two sufficient estimate
 allowed linear outputs, so there is no contradiction with its exponent 2/9.
-The detailed note states the domain, coverage and integrality assumptions.
+The divided-difference extension only needs distinct integer coordinates;
+consecutive intervals are unnecessary. The detailed note states the range,
+coverage and integrality assumptions.
 
 These are informal proofs, independently reviewed and checked on exact bounded
 controls. The finite-difference argument is elementary; priority for its
@@ -135,14 +137,20 @@ It also checks workload totals, medians, labels, fixed ordering and proper-facto
 products. Normal and optimized Python control records agree. This verifies
 outcome consistency; it does not independently reproduce wall-clock timings.
 
-The next serious target must change how the support is represented or how
-certificates share work. Merely adding quadratic candidates or larger
-multipliers cannot remove the four-point restriction. Promising directions must
-explain which condition they escape: all-coordinate range coverage, independent
-interval certificates, or the stated arithmetic cost model. A mixture with
-linear certificates must beat the existing global linear baseline after all
-selection costs. Restricting to arithmetic support must supply a cheap, complete
-checker without already solving factorization.
+The next serious target must reduce the required candidate set or change how
+certificates share work. Merely adding quadratic candidates, larger multipliers,
+or disconnected domains cannot remove the count-based obstruction. If
+T=N^(tau+o(1)) distinct balanced candidates remain, the quadratic-only proxy
+is at least N^((3tau-1/2)/4-o(1)) for 1/6<tau<=1/2. Reaching exponent 1/5
+therefore requires tau<=13/30; beating it by a fixed positive power requires
+a strictly smaller tau. Reducing sqrt(N) candidates by only a polylogarithmic factor retains the
+exponent 1/4, up to subpolynomial factors.
+
+This is a necessary target, not a sufficient construction. Preprocessing must
+cheaply certify every excluded candidate and be included in total cost. A
+mixture with linear certificates must beat the existing global linear baseline
+after all selection costs. A different sharing mechanism must account for its
+actual arithmetic costs rather than inherit the prescribed proxy.
 
 The separate [budgeted-discovery note](factoring-budgeted-cover-research.md)
 keeps strict baseline-work guarantees distinct from cost-proxy bounds. Its

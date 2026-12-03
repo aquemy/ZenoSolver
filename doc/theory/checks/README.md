@@ -56,7 +56,7 @@ The [factoring research](../factoring-research.md) is separate from the Lean-ver
 | `factoring_cheap_hyperbola_controls.py` | rational Taylor/Bernstein enclosures, guarded range calls, all-divisor recovery and negative-tree corruptions | [cheap generation](../factoring-cheap-curve-research.md), no lattice reduction or changed checker |
 | `factoring_progressive_batching_controls.py` | doubling chunks, early exits, complete negative covers and actual width fallback | [fresh comparison](../factoring-inexpensive-results.md), no unconditional exponent change |
 | `factoring_inexpensive_controls.py`, `factoring_inexpensive_timing_audit.py` | complete policies, fixed raw timing rows, totals, ordering and independent reproduction of every distinct outcome | [frozen inexpensive comparison](../factoring-inexpensive-protocol.md), outcomes audited without retiming |
-| `factoring_curve_curvature_controls.py` | literal exact ranges, finite differences, coefficient restrictions, sharp constants and dense-cover inequalities | [curvature theorem](../factoring-curve-curvature.md), certificate-format and declared-proxy limitations |
+| `factoring_curve_curvature_controls.py` | literal exact ranges, finite/divided differences, irregular supports, coefficient restrictions and dense-cover inequalities | [curvature theorem](../factoring-curve-curvature.md), certificate-format and declared-proxy limitations |
 
 These scripts print or save JSON. Their recorded outputs use the same basename followed by `_results.json`.
 Build and run instructions are in the research note. No improved factoring algorithm is claimed.

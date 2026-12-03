@@ -8,9 +8,9 @@ oracle is independent of the finite-difference range implementation under test.
 import argparse
 from fractions import Fraction
 from hashlib import sha256
-from itertools import product
+from itertools import combinations, product
 import json
-from math import comb, factorial
+from math import comb, factorial, prod
 
 from factoring_hyperbola_closure import integer_ratio_range
 
@@ -55,7 +55,9 @@ def run_controls():
                   third_difference_checks=0, nonlinear_exclusions=0,
                   sharp_bound_controls=0, growing_resonance_controls=0,
                   coefficient_exception_controls=0, higher_degree_checks=0,
-                  aggregate_inequality_checks=0, physical_cover_checks=0)
+                  aggregate_inequality_checks=0, physical_cover_checks=0,
+                  irregular_support_checks=0, irregular_interpolation_checks=0,
+                  irregular_physical_cover_checks=0)
     evidence = sha256()
 
     def record(item):
@@ -233,6 +235,60 @@ def run_controls():
            "degree-one shear exception changed")
     counts["coefficient_exception_controls"] += 1
 
+    def irregular_check(number, modulus, residue, y0, lam, coefficients, d, support, xmax):
+        ensure(list(support) == sorted(set(support)) and all(type(u) is int for u in support),
+               "irregular control requires distinct sorted integers")
+        degree, size = len(coefficients)-1, len(support)
+        ensure(degree >= 2 and coefficients[-1] != 0 and size > 0,
+               "invalid exact-degree support control")
+        xs = [residue+modulus*u for u in support]
+        ensure(all(0 < x <= xmax for x in xs), "physical support outside positive bound")
+        hs = []
+        for u, x in zip(support, xs):
+            v = (Fraction(number, x)-y0-modulus*lam*u)/(modulus**2)
+            hs.append((sum(a*u**j for j, a in enumerate(coefficients))+d*v)/modulus)
+        width, levels = max(hs)-min(hs), level_count(min(hs), max(hs))
+        order = degree+1
+        cardinality_bound = Fraction(factorial(order)*abs(coefficients[-1])*max(size-order, 0)**order,
+                                     2**(order-1)*order**order*xmax)
+        ensure(cardinality_bound <= width < levels+1, "irregular cardinality bound failed")
+        if size >= order+1:
+            step = (size-1)//order
+            selected = [support[j*step] for j in range(order+1)]
+            ensure(all(abs(u-v) >= abs(j-l)*step for j, u in enumerate(selected)
+                       for l, v in enumerate(selected)), "rank spacing inequality failed")
+            denominators = [prod(u-v for l, v in enumerate(selected) if l != j)
+                            for j, u in enumerate(selected)]
+            weights = [Fraction(xs[j*step], denominator) for j, denominator in enumerate(denominators)]
+            ensure(all((w > 0) == ((order-j) % 2 == 0) for j, w in enumerate(weights)),
+                   "positive physical coordinates did not give alternating weights")
+            mass = sum(w for w in weights if w > 0)
+            ensure(mass == -sum(w for w in weights if w < 0),
+                   "Lagrange weights failed to annihilate affine x")
+            maximum_mass = Fraction(2**(order-1)*xmax, factorial(order)*step**order)
+            ensure(0 < mass <= maximum_mass, "irregular signed mass bound failed")
+            ensure(sum(w*hs[j*step] for j, w in enumerate(weights)) == coefficients[-1],
+                   "Lagrange divided difference missed the leading coefficient")
+            ensure(width >= abs(coefficients[-1])/maximum_mass,
+                   "irregular exact range violates interpolation lower bound")
+            counts["irregular_interpolation_checks"] += 1
+        record(["irregular", number, modulus, residue, y0, lam, coefficients, d, support,
+                xmax, encoded_fraction(width), levels])
+        counts["irregular_support_checks"] += 1
+        return levels
+
+    # Exhaustive subsets of a deliberately nonuniform integer grid, both signs
+    # of the leading and reciprocal coefficients, plus short-support boundaries.
+    grid = (-10, -9, -2, 0, 1, 7, 20, 21, 50)
+    for degree, modulus, sign in product(range(2, 7), (1, 2), (-1, 1)):
+        coefficients = [(-1)**j*(j+2) for j in range(degree)]+[sign*3]
+        for size in (1, degree+1, *range(degree+2, len(grid)+1)):
+            supports = combinations(grid, size) if size >= degree+2 else (grid[:size],)
+            for support in supports:
+                residue = 5-modulus*support[0]
+                irregular_check(101, modulus, residue, -5, 3, coefficients, -sign*17,
+                                support, residue+modulus*support[-1])
+
     def aggregate_check(sizes, levels, required, xmax, degree):
         p, s = len(sizes), sum(levels)
         ensure(p >= 1 and 1 <= required <= sum(sizes), "invalid positive coverage premise")
@@ -290,6 +346,35 @@ def run_controls():
         ensure(candidates <= covered, "physical control cover omitted a required candidate")
         aggregate_check(sizes, levels, len(candidates), right, 2)
         counts["physical_cover_checks"] += 1
+
+    # Disconnected domains with mixed moduli still cover the same dense physical
+    # candidate set. The second cover overlaps; the third clips extra coordinates
+    # while charging the original support's full integer-level range.
+    contexts = {}
+    for index, x in enumerate(sorted(candidates)):
+        modulus = 2**(1+index % 3)
+        residue = x % modulus
+        contexts.setdefault((modulus, residue), []).append((x-residue)//modulus)
+    base = [(m, r, tuple(sorted(us))) for (m, r), us in sorted(contexts.items())]
+    irregular_plans = (base, base+base[::2],
+                       [(m, r, tuple(sorted({1, *us, (100-r)//m}))) for m, r, us in base])
+    for plan in irregular_plans:
+        covered, sizes, levels = set(), [], []
+        for index, (modulus, residue, original_support) in enumerate(plan):
+            support = tuple(u for u in original_support if left <= residue+modulus*u <= right)
+            ensure(support, "empty clipped irregular control")
+            coefficients, d = (index-2, 3-index, (-1)**index), (-1)**index*(index+1)
+            clipped_levels = irregular_check(n, modulus, residue, 1, 1, coefficients, d, support, right)
+            original = [value(n, modulus, residue, 1, 1, (*coefficients, d), u)
+                        for u in original_support]
+            original_levels = level_count(min(original), max(original))
+            ensure(original_levels >= clipped_levels, "clipping increased the level range")
+            sizes.append(len(support))
+            levels.append(original_levels)
+            covered.update(residue+modulus*u for u in support)
+        ensure(candidates <= covered, "irregular cover omitted a required candidate")
+        aggregate_check(sizes, levels, len(candidates), right, 2)
+        counts["irregular_physical_cover_checks"] += 1
 
     ensure(counts["coefficient_minimum_checks"] > 0 and counts["nonlinear_exclusions"] > 0,
            "lower-bound controls were vacuous")
