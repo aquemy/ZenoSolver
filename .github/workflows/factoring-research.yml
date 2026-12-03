@@ -209,6 +209,11 @@ jobs:
           python3 doc/theory/checks/factoring_curve_curvature_controls.py --output doc/theory/checks/factoring_curve_curvature_results.json
           python3 -O doc/theory/checks/factoring_curve_curvature_controls.py --output /tmp/factoring-curve-curvature-optimized.json
           cmp doc/theory/checks/factoring_curve_curvature_results.json /tmp/factoring-curve-curvature-optimized.json
+      - name: Audit frozen small-prime timing evidence without retiming
+        run: |
+          python3 doc/theory/checks/factoring_sieved_timing_audit.py --output doc/theory/checks/factoring_sieved_timing_audit_results.json
+          python3 -O doc/theory/checks/factoring_sieved_timing_audit.py --output /tmp/factoring-sieved-timing-audit-optimized.json
+          cmp doc/theory/checks/factoring_sieved_timing_audit_results.json /tmp/factoring-sieved-timing-audit-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
