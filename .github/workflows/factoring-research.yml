@@ -239,6 +239,29 @@ jobs:
           python3 doc/theory/checks/factoring_sparse_timing_audit.py --output doc/theory/checks/factoring_sparse_timing_audit_results.json
           python3 -O doc/theory/checks/factoring_sparse_timing_audit.py --output /tmp/factoring-sparse-timing-audit-optimized.json
           cmp doc/theory/checks/factoring_sparse_timing_audit_results.json /tmp/factoring-sparse-timing-audit-optimized.json
+      - name: Reproduce bounded early recovery and unchanged profiling controls
+        run: |
+          python3 doc/theory/checks/factoring_early_recovery_controls.py --output doc/theory/checks/factoring_early_recovery_results.json
+          python3 -O doc/theory/checks/factoring_early_recovery_controls.py --output /tmp/factoring-early-recovery-optimized.json
+          cmp doc/theory/checks/factoring_early_recovery_results.json /tmp/factoring-early-recovery-optimized.json
+          python3 doc/theory/checks/factoring_discovery_profile.py --controls --output /tmp/factoring-discovery-profile-controls.json
+          python3 -O doc/theory/checks/factoring_discovery_profile.py --controls --output /tmp/factoring-discovery-profile-controls-optimized.json
+          cmp doc/theory/checks/factoring_discovery_profile_controls_results.json /tmp/factoring-discovery-profile-controls.json
+          cmp /tmp/factoring-discovery-profile-controls.json /tmp/factoring-discovery-profile-controls-optimized.json
+      - name: Reproduce native one-factor controls and audit saved discovery evidence
+        run: |
+          python3 -m pip install python-flint==0.8.0
+          PYTHONPATH=doc/theory/checks python3 -c "import json; from factoring_native_baseline import setup, controls; setup(); print(json.dumps(controls(), sort_keys=True, indent=2))" > /tmp/factoring-native-controls.json
+          cmp doc/theory/checks/factoring_native_controls_results.json /tmp/factoring-native-controls.json
+          python3 doc/theory/checks/factoring_discovery_audit.py --output doc/theory/checks/factoring_discovery_audit_results.json
+          python3 -O doc/theory/checks/factoring_discovery_audit.py --output /tmp/factoring-discovery-audit-optimized.json
+          cmp doc/theory/checks/factoring_discovery_audit_results.json /tmp/factoring-discovery-audit-optimized.json
+          python3 doc/theory/checks/factoring_discovery_audit.py --replay-native --output /tmp/factoring-discovery-audit-native.json
+      - name: Reproduce joint geometry and unit-image bounds
+        run: |
+          python3 doc/theory/checks/factoring_joint_selection_controls.py --output doc/theory/checks/factoring_joint_selection_results.json
+          python3 -O doc/theory/checks/factoring_joint_selection_controls.py --output /tmp/factoring-joint-selection-optimized.json
+          cmp doc/theory/checks/factoring_joint_selection_results.json /tmp/factoring-joint-selection-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF

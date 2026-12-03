@@ -13,7 +13,24 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest results: support acquisition and arithmetic filtering
+## Latest results: complete discovery against a native baseline
+
+The [new frozen comparison](factoring-discovery-results.md) completes all 1200
+queries on 48 fresh random 31–48-bit semiprimes. The existing split solver takes
+69.959 ms per complete workload, versus 0.680 ms for native FLINT Pollard-Brent.
+Native wins every input median. A bounded geometric early probe finds 3 factors
+early but costs 1.93% more overall; an ordinary Fermat probe finds 2 and costs
+2.27% less. The geometric probe is not promoted.
+
+A separate unchanged-output profile attributes the largest costs to geometry
+and table preparation. Instrumentation overhead is stated explicitly. The
+[joint-selection theorem](factoring-joint-selection.md) gives a constructive
+constant-size direction portfolio and pointwise list safeguards, but not a
+runtime gain. Forced singleton alignment can have unbounded width inflation,
+and changing the rounded baby budget can defeat list-count gains. The broader
+goal of a novel competitive factorer remains open.
+
+## Previous cycle: support acquisition and arithmetic filtering
 
 This cycle implements exact support queries, charges their complete acquisition,
 and tests two arithmetic representations in separate frozen experiments. The

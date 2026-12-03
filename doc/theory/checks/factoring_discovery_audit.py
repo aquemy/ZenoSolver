@@ -114,6 +114,37 @@ def audit(replay_native=False):
         need(proper(n,outcome),f'replay failed {method}/{n}')
         need(all(digest(outcome)==r['result_sha256'] and outcome['work']==r['work'] for r in good),'replayed result differs')
         reproduced.append(dict(method=method,n=n,result_sha256=digest(outcome)))
+    profile_bytes=(BASE/'factoring_discovery_profile_results.json').read_bytes()
+    profile_doc=json.loads(profile_bytes)
+    need(profile_doc['cohort_sha256']==sha256(summary_bytes).hexdigest(),'profile input changed')
+    need([r['n'] for r in profile_doc['queries']]==[r['n'] for r in inputs],'profile coverage changed')
+    phase_totals=Counter()
+    profile_wall=profile_bookkeeping=0
+    profile_failures=[]
+    expected_phases={'geometry','masks','order_checks','power_table','giant_traversal',
+                     'exact_recovery','polynomial','fallback','final_verification','orchestration'}
+    for record in profile_doc['queries']:
+        if record['status']!='completed':
+            need(record.get('error'),'profile failure lost diagnostics')
+            profile_failures.append(record)
+            continue
+        baseline=grouped['split_hyperbola',record['n']][0]
+        need(record['unchanged_result'] is True and proper(record['n'],record),'invalid profiled result')
+        need(record['result_sha256']==baseline['result_sha256'] and record['work']==baseline['work'],
+             'profile changed original outcome or counters')
+        timing=record['profile']
+        need(set(timing['phase_ns'])==expected_phases,'profile phase coverage changed')
+        need(all(type(x) is int and x>=0 for x in timing['phase_ns'].values()),'invalid phase time')
+        need(type(timing['bookkeeping_ns']) is int and timing['bookkeeping_ns']>=0,'invalid bookkeeping')
+        need(timing['reconciliation_error_ns']==0 and timing['wall_ns']==sum(timing['phase_ns'].values())+timing['bookkeeping_ns'],
+             'profile times do not reconcile')
+        phase_totals.update(timing['phase_ns'])
+        profile_wall+=timing['wall_ns']
+        profile_bookkeeping+=timing['bookkeeping_ns']
+    profile_audit=dict(queries=len(profile_doc['queries']),failures=profile_failures,
+                      sha256=sha256(profile_bytes).hexdigest(),phase_ns=dict(phase_totals),
+                      wall_ns=profile_wall,bookkeeping_ns=profile_bookkeeping,
+                      scope='instrumented attribution; wrapper dispatch overhead remains in phases')
     medians=doc['overall']['median_seconds']
     def ratio(a,b):
         x,y=medians[a]['total'],medians[b]['total']
@@ -142,7 +173,7 @@ def audit(replay_native=False):
                                     fermat_over_split=wins('terminal_fermat16','split_hyperbola'),
                                     width_over_fermat=wins('terminal_width16','terminal_fermat16'),
                                     split_over_native=wins('split_hyperbola','native_brent')),
-                exit_mechanisms=mechanisms)
+                exit_mechanisms=mechanisms,profile=profile_audit)
 
 
 if __name__=='__main__':

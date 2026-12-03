@@ -1,0 +1,3541 @@
+{
+  "cohort_sha256": "ac6e37621f193b9b528a81040c9f698e4d972a466778271d0de3a2171ddf5d82",
+  "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+  "queries": [
+    {
+      "cofactor": 60757,
+      "factor": 45893,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2788321001,
+      "profile": {
+        "bookkeeping_ns": 67306,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 107,
+          "power_table": 30
+        },
+        "phase_ns": {
+          "exact_recovery": 1834,
+          "fallback": 0,
+          "final_verification": 3958,
+          "geometry": 742041,
+          "giant_traversal": 74373,
+          "masks": 45000,
+          "orchestration": 81917,
+          "order_checks": 23153,
+          "polynomial": 0,
+          "power_table": 131168
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1170750
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "1356930e1543c84d3585c02375ef8763f30b01dbdd85ae7e34db69ed9b97cd30",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 107,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 31
+        },
+        "giant_bound": 124,
+        "kernel": {
+          "baby_length": 107,
+          "exact_collisions": 1,
+          "gcds": 107,
+          "giant_steps": 115,
+          "layer_groups": 27,
+          "layer_total": 11384,
+          "line_checks": 1,
+          "modular_multiplications": 220,
+          "modular_power_calls": 29,
+          "power_exponent_bits": 335
+        },
+        "layer_total": 18609,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 231,
+        "prepared_panels": 15,
+        "retained_layer_total": 11384,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 44203,
+      "factor": 42979,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 1899800737,
+      "profile": {
+        "bookkeeping_ns": 60420,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 99,
+          "power_table": 31
+        },
+        "phase_ns": {
+          "exact_recovery": 1292,
+          "fallback": 0,
+          "final_verification": 3458,
+          "geometry": 720663,
+          "giant_traversal": 72291,
+          "masks": 41959,
+          "orchestration": 70586,
+          "order_checks": 20835,
+          "polynomial": 0,
+          "power_table": 119996
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1111500
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "53752ba8594efd2781f3152ff8fde56741aacb7c530d30a8a37312a4be64c272",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 99,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 115,
+        "kernel": {
+          "baby_length": 99,
+          "exact_collisions": 1,
+          "gcds": 99,
+          "giant_steps": 113,
+          "layer_groups": 28,
+          "layer_total": 9767,
+          "line_checks": 1,
+          "modular_multiplications": 210,
+          "modular_power_calls": 30,
+          "power_exponent_bits": 363
+        },
+        "layer_total": 14651,
+        "layout": {
+          "admitted_residues": 30,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 28,
+          "split_residue_trials": 45
+        },
+        "list_size": 214,
+        "prepared_panels": 15,
+        "retained_layer_total": 9767,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 64187,
+      "factor": 47059,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 3020576033,
+      "profile": {
+        "bookkeeping_ns": 63222,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 111,
+          "power_table": 30
+        },
+        "phase_ns": {
+          "exact_recovery": 1208,
+          "fallback": 0,
+          "final_verification": 2417,
+          "geometry": 717166,
+          "giant_traversal": 72207,
+          "masks": 41958,
+          "orchestration": 66796,
+          "order_checks": 23077,
+          "polynomial": 0,
+          "power_table": 130615
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1118666
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "5b6463a5affdab332518406623e7e1f13909e7476636ecef3bd756c949c2a77c",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 111,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 31
+        },
+        "giant_bound": 130,
+        "kernel": {
+          "baby_length": 111,
+          "exact_collisions": 1,
+          "gcds": 111,
+          "giant_steps": 119,
+          "layer_groups": 27,
+          "layer_total": 12174,
+          "line_checks": 1,
+          "modular_multiplications": 228,
+          "modular_power_calls": 29,
+          "power_exponent_bits": 303
+        },
+        "layer_total": 20140,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 241,
+        "prepared_panels": 15,
+        "retained_layer_total": 12174,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 60089,
+      "factor": 41627,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2501324803,
+      "profile": {
+        "bookkeeping_ns": 58348,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 97,
+          "power_table": 30
+        },
+        "phase_ns": {
+          "exact_recovery": 1375,
+          "fallback": 0,
+          "final_verification": 2125,
+          "geometry": 724456,
+          "giant_traversal": 69124,
+          "masks": 41375,
+          "orchestration": 66631,
+          "order_checks": 20702,
+          "polynomial": 0,
+          "power_table": 118072
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1102208
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "42ccdc974f0675afb310e48660840d5804b2f2ba928dddb9afb5f7ec78867590",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 97,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 31
+        },
+        "giant_bound": 116,
+        "kernel": {
+          "baby_length": 97,
+          "exact_collisions": 1,
+          "gcds": 97,
+          "giant_steps": 110,
+          "layer_groups": 27,
+          "layer_total": 9404,
+          "line_checks": 1,
+          "modular_multiplications": 205,
+          "modular_power_calls": 29,
+          "power_exponent_bits": 335
+        },
+        "layer_total": 17751,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 213,
+        "prepared_panels": 15,
+        "retained_layer_total": 9404,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 52709,
+      "factor": 38351,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2021442859,
+      "profile": {
+        "bookkeeping_ns": 61222,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 102,
+          "power_table": 31
+        },
+        "phase_ns": {
+          "exact_recovery": 1084,
+          "fallback": 0,
+          "final_verification": 2000,
+          "geometry": 712914,
+          "giant_traversal": 71838,
+          "masks": 41583,
+          "orchestration": 66540,
+          "order_checks": 21117,
+          "polynomial": 0,
+          "power_table": 120660
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1098958
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "b0f2fb661535551e0a42419cd4661f735272048945c6d0d1f526176c83a8cec6",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 102,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 120,
+        "kernel": {
+          "baby_length": 102,
+          "exact_collisions": 1,
+          "gcds": 102,
+          "giant_steps": 117,
+          "layer_groups": 28,
+          "layer_total": 10340,
+          "line_checks": 1,
+          "modular_multiplications": 217,
+          "modular_power_calls": 30,
+          "power_exponent_bits": 363
+        },
+        "layer_total": 15511,
+        "layout": {
+          "admitted_residues": 30,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 28,
+          "split_residue_trials": 45
+        },
+        "list_size": 222,
+        "prepared_panels": 15,
+        "retained_layer_total": 10340,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 52457,
+      "factor": 50833,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2666546681,
+      "profile": {
+        "bookkeeping_ns": 61848,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 105,
+          "power_table": 30
+        },
+        "phase_ns": {
+          "exact_recovery": 1084,
+          "fallback": 0,
+          "final_verification": 1958,
+          "geometry": 712333,
+          "giant_traversal": 71706,
+          "masks": 40667,
+          "orchestration": 64003,
+          "order_checks": 28157,
+          "polynomial": 0,
+          "power_table": 124244
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1106000
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "fb291fa38f3b918d2e279d542d20c0229b07a2d7460f675105868d200554cccc",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 105,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 31
+        },
+        "giant_bound": 121,
+        "kernel": {
+          "baby_length": 105,
+          "exact_collisions": 1,
+          "gcds": 105,
+          "giant_steps": 113,
+          "layer_groups": 27,
+          "layer_total": 10947,
+          "line_checks": 1,
+          "modular_multiplications": 216,
+          "modular_power_calls": 29,
+          "power_exponent_bits": 335
+        },
+        "layer_total": 17780,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 226,
+        "prepared_panels": 15,
+        "retained_layer_total": 10947,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 62939,
+      "factor": 34549,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2174479511,
+      "profile": {
+        "bookkeeping_ns": 59764,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 103,
+          "power_table": 30
+        },
+        "phase_ns": {
+          "exact_recovery": 1084,
+          "fallback": 0,
+          "final_verification": 1959,
+          "geometry": 706583,
+          "giant_traversal": 72161,
+          "masks": 40917,
+          "orchestration": 65340,
+          "order_checks": 21493,
+          "polynomial": 0,
+          "power_table": 123657
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1092958
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "f9f3dfcf1ee81366531024395be200f08d16852527fc07faf3c6be7e1327d8df",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 103,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 121,
+        "kernel": {
+          "baby_length": 103,
+          "exact_collisions": 1,
+          "gcds": 103,
+          "giant_steps": 120,
+          "layer_groups": 27,
+          "layer_total": 10592,
+          "line_checks": 1,
+          "modular_multiplications": 221,
+          "modular_power_calls": 29,
+          "power_exponent_bits": 335
+        },
+        "layer_total": 16621,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 224,
+        "prepared_panels": 15,
+        "retained_layer_total": 10592,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 59243,
+      "factor": 37501,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2221671743,
+      "profile": {
+        "bookkeeping_ns": 60623,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 47,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 104,
+          "power_table": 30
+        },
+        "phase_ns": {
+          "exact_recovery": 1083,
+          "fallback": 0,
+          "final_verification": 2125,
+          "geometry": 705081,
+          "giant_traversal": 75751,
+          "masks": 40750,
+          "orchestration": 64921,
+          "order_checks": 21457,
+          "polynomial": 0,
+          "power_table": 121084
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1092875
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "c75a5bf22b6b297c174afee868fd395f81f08f7c3caa51826ad8c205c99fdda1",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 104,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 124,
+        "kernel": {
+          "baby_length": 104,
+          "exact_collisions": 1,
+          "gcds": 104,
+          "giant_steps": 120,
+          "layer_groups": 27,
+          "layer_total": 10788,
+          "line_checks": 1,
+          "modular_multiplications": 222,
+          "modular_power_calls": 29,
+          "power_exponent_bits": 335
+        },
+        "layer_total": 16970,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 228,
+        "prepared_panels": 15,
+        "retained_layer_total": 10788,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 13135207,
+      "factor": 191,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2508824537,
+      "profile": {
+        "bookkeeping_ns": 48544,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 96,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1958,
+          "geometry": 706417,
+          "giant_traversal": 0,
+          "masks": 40916,
+          "orchestration": 61709,
+          "order_checks": 19997,
+          "polynomial": 0,
+          "power_table": 77792
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 957333
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "2d4a698f5559d9d56b3c7161e03acf09bffa2ddacab297835728f458ba03b7c6",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 106,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 31
+        },
+        "giant_bound": 122,
+        "kernel": {
+          "baby_length": 106,
+          "gcds": 96,
+          "layer_groups": 27,
+          "layer_total": 11071,
+          "modular_multiplications": 95,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 17752,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 228,
+        "prepared_panels": 15,
+        "retained_layer_total": 11071,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 11493203,
+      "factor": 157,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 1804432871,
+      "profile": {
+        "bookkeeping_ns": 23837,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 14,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1875,
+          "geometry": 700286,
+          "giant_traversal": 0,
+          "masks": 41042,
+          "orchestration": 61629,
+          "order_checks": 3083,
+          "polynomial": 0,
+          "power_table": 13623
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 845375
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "281ccfa0cb043562a8acd9037532a32e5262fde9c5978064c616bc48c82cd91a",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 96,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 113,
+        "kernel": {
+          "baby_length": 96,
+          "gcds": 14,
+          "layer_groups": 27,
+          "layer_total": 9087,
+          "modular_multiplications": 13,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 13991,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 209,
+        "prepared_panels": 15,
+        "retained_layer_total": 9087,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 9988973,
+      "factor": 137,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 1368489301,
+      "profile": {
+        "bookkeeping_ns": 26166,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 18,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1833,
+          "geometry": 707333,
+          "giant_traversal": 0,
+          "masks": 40583,
+          "orchestration": 62836,
+          "order_checks": 3831,
+          "polynomial": 0,
+          "power_table": 17168
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 859750
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "9fb1ab53f17a8c4811bf16eaa93c917ba5723a92772a298fe30919171a47106d",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 94,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 110,
+        "kernel": {
+          "baby_length": 94,
+          "gcds": 18,
+          "layer_groups": 28,
+          "layer_total": 8691,
+          "modular_multiplications": 17,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 13038,
+        "layout": {
+          "admitted_residues": 30,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 28,
+          "split_residue_trials": 45
+        },
+        "list_size": 204,
+        "prepared_panels": 15,
+        "retained_layer_total": 8691,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 10186097,
+      "factor": 167,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 1701078199,
+      "profile": {
+        "bookkeeping_ns": 45378,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 84,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1792,
+          "geometry": 698702,
+          "giant_traversal": 0,
+          "masks": 40500,
+          "orchestration": 60632,
+          "order_checks": 17539,
+          "polynomial": 0,
+          "power_table": 68332
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 932875
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "f2c6a979f1a5f5e80e0c6f16c0d997c3fb70a306ccd913954ada80e12f7f709c",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 95,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 110,
+        "kernel": {
+          "baby_length": 95,
+          "gcds": 84,
+          "layer_groups": 28,
+          "layer_total": 8863,
+          "modular_multiplications": 83,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 13295,
+        "layout": {
+          "admitted_residues": 30,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 28,
+          "split_residue_trials": 45
+        },
+        "list_size": 205,
+        "prepared_panels": 15,
+        "retained_layer_total": 8863,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 12967337,
+      "factor": 163,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2113675931,
+      "profile": {
+        "bookkeeping_ns": 29667,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 28,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1792,
+          "geometry": 710913,
+          "giant_traversal": 0,
+          "masks": 41084,
+          "orchestration": 62590,
+          "order_checks": 6125,
+          "polynomial": 0,
+          "power_table": 25038
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 877209
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "a2b7ec9850e733e8901d489693f8a3c1e8bedba818e5b89180ab62fa54879bc1",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 102,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 119,
+        "kernel": {
+          "baby_length": 102,
+          "gcds": 28,
+          "layer_groups": 27,
+          "layer_total": 10340,
+          "modular_multiplications": 27,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 16176,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 221,
+        "prepared_panels": 15,
+        "retained_layer_total": 10340,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 8433119,
+      "factor": 137,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 1155337303,
+      "profile": {
+        "bookkeeping_ns": 25085,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 18,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1834,
+          "geometry": 700747,
+          "giant_traversal": 0,
+          "masks": 41083,
+          "orchestration": 61710,
+          "order_checks": 3624,
+          "polynomial": 0,
+          "power_table": 16583
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 850666
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "7c2b09e03b5f2ee749848d886de0f21f3542f5ddc3984548e2d00a07997a9c08",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 93,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 32
+        },
+        "giant_bound": 110,
+        "kernel": {
+          "baby_length": 93,
+          "gcds": 18,
+          "layer_groups": 28,
+          "layer_total": 8614,
+          "modular_multiplications": 17,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 12921,
+        "layout": {
+          "admitted_residues": 30,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 28,
+          "split_residue_trials": 45
+        },
+        "list_size": 203,
+        "prepared_panels": 15,
+        "retained_layer_total": 8614,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 10676569,
+      "factor": 251,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2679818819,
+      "profile": {
+        "bookkeeping_ns": 27958,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 26,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1833,
+          "geometry": 720916,
+          "giant_traversal": 0,
+          "masks": 41084,
+          "orchestration": 62088,
+          "order_checks": 5830,
+          "polynomial": 0,
+          "power_table": 23749
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 883458
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "400ef1678087b75e8251889590ae030b508fb282f62fa22b5a440a2cdcfdf5b8",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 105,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 31
+        },
+        "giant_bound": 121,
+        "kernel": {
+          "baby_length": 105,
+          "gcds": 26,
+          "layer_groups": 27,
+          "layer_total": 10936,
+          "modular_multiplications": 25,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 17782,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 226,
+        "prepared_panels": 15,
+        "retained_layer_total": 10936,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 11817577,
+      "factor": 229,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 2706225133,
+      "profile": {
+        "bookkeeping_ns": 26387,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 47,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 20,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1791,
+          "geometry": 721872,
+          "giant_traversal": 0,
+          "masks": 41250,
+          "orchestration": 70455,
+          "order_checks": 4413,
+          "polynomial": 0,
+          "power_table": 18915
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 885083
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "070c0e60d3c87e1421fed7fe71ca4a3253fe3e45cadc5a737491acb430efdc83",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 99,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 240,
+          "width_gauss_steps": 31
+        },
+        "giant_bound": 114,
+        "kernel": {
+          "baby_length": 99,
+          "gcds": 20,
+          "layer_groups": 27,
+          "layer_total": 9657,
+          "modular_multiplications": 19,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 17957,
+        "layout": {
+          "admitted_residues": 29,
+          "mask_trials": 45,
+          "modular_line_tests": 90,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 27,
+          "split_residue_trials": 45
+        },
+        "list_size": 213,
+        "prepared_panels": 15,
+        "retained_layer_total": 9657,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 662327,
+      "factor": 959617,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 635580248759,
+      "profile": {
+        "bookkeeping_ns": 65140,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 137,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1833,
+          "geometry": 911202,
+          "giant_traversal": 0,
+          "masks": 50541,
+          "orchestration": 74340,
+          "order_checks": 30320,
+          "polynomial": 0,
+          "power_table": 107624
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1241000
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "ff83677ba5d3e4363feac3a582f5b5283e835551d3202c6d40dc42d3fd0be3ff",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 422,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 443,
+        "kernel": {
+          "baby_length": 422,
+          "gcds": 137,
+          "layer_groups": 35,
+          "layer_total": 177508,
+          "modular_multiplications": 136,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 284025,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 865,
+        "prepared_panels": 19,
+        "retained_layer_total": 177508,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 974849,
+      "factor": 630101,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 614253329749,
+      "profile": {
+        "bookkeeping_ns": 153483,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 387,
+          "power_table": 38
+        },
+        "phase_ns": {
+          "exact_recovery": 1292,
+          "fallback": 0,
+          "final_verification": 1833,
+          "geometry": 909876,
+          "giant_traversal": 196750,
+          "masks": 49917,
+          "orchestration": 79126,
+          "order_checks": 86354,
+          "polynomial": 0,
+          "power_table": 391744
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1870375
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "f648078ac8d84e8e8afdd187f6d3bec914041131bfd11a216b9a095d2cc0349d",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 387,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 411,
+        "kernel": {
+          "baby_length": 387,
+          "exact_collisions": 1,
+          "gcds": 387,
+          "giant_steps": 392,
+          "layer_groups": 35,
+          "layer_total": 149052,
+          "line_checks": 1,
+          "modular_multiplications": 777,
+          "modular_power_calls": 37,
+          "power_exponent_bits": 501
+        },
+        "layer_total": 283989,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 798,
+        "prepared_panels": 19,
+        "retained_layer_total": 149052,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 802643,
+      "factor": 735073,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 590001197939,
+      "profile": {
+        "bookkeeping_ns": 163041,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 423,
+          "power_table": 38
+        },
+        "phase_ns": {
+          "exact_recovery": 1167,
+          "fallback": 0,
+          "final_verification": 1833,
+          "geometry": 903290,
+          "giant_traversal": 212331,
+          "masks": 50167,
+          "orchestration": 79292,
+          "order_checks": 93679,
+          "polynomial": 0,
+          "power_table": 420742
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1925542
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "0b89bb1ecc7f1ba62803bb106ebd190b2176f9a8e0b0a51e92eb41712195ab13",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 423,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 445,
+        "kernel": {
+          "baby_length": 423,
+          "exact_collisions": 1,
+          "gcds": 423,
+          "giant_steps": 423,
+          "layer_groups": 35,
+          "layer_total": 178176,
+          "line_checks": 1,
+          "modular_multiplications": 844,
+          "modular_power_calls": 37,
+          "power_exponent_bits": 501
+        },
+        "layer_total": 281440,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 868,
+        "prepared_panels": 19,
+        "retained_layer_total": 178176,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 860267,
+      "factor": 827867,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 712186660489,
+      "profile": {
+        "bookkeeping_ns": 153722,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 399,
+          "power_table": 38
+        },
+        "phase_ns": {
+          "exact_recovery": 1208,
+          "fallback": 0,
+          "final_verification": 1875,
+          "geometry": 901121,
+          "giant_traversal": 192001,
+          "masks": 49750,
+          "orchestration": 78130,
+          "order_checks": 87455,
+          "polynomial": 0,
+          "power_table": 400613
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1865875
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "2ca32d8159efa0e7febaf4ff1b693e6a1ba57e0f56937834fbca1b8ae23b619e",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 399,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 420,
+        "kernel": {
+          "baby_length": 399,
+          "exact_collisions": 1,
+          "gcds": 399,
+          "giant_steps": 380,
+          "layer_groups": 35,
+          "layer_total": 158912,
+          "line_checks": 1,
+          "modular_multiplications": 777,
+          "modular_power_calls": 37,
+          "power_exponent_bits": 501
+        },
+        "layer_total": 296955,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 819,
+        "prepared_panels": 19,
+        "retained_layer_total": 158912,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 944071,
+      "factor": 666929,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 629628327959,
+      "profile": {
+        "bookkeeping_ns": 162086,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 422,
+          "power_table": 38
+        },
+        "phase_ns": {
+          "exact_recovery": 1209,
+          "fallback": 0,
+          "final_verification": 1792,
+          "geometry": 905037,
+          "giant_traversal": 207377,
+          "masks": 49625,
+          "orchestration": 78882,
+          "order_checks": 94703,
+          "polynomial": 0,
+          "power_table": 417831
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1918542
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "0c9745969b97562e23013408a05e75997903c23142fbd0a68fb5ec681badf589",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 422,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 444,
+        "kernel": {
+          "baby_length": 422,
+          "exact_collisions": 1,
+          "gcds": 422,
+          "giant_steps": 421,
+          "layer_groups": 35,
+          "layer_total": 177817,
+          "line_checks": 1,
+          "modular_multiplications": 841,
+          "modular_power_calls": 37,
+          "power_exponent_bits": 501
+        },
+        "layer_total": 284004,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 866,
+        "prepared_panels": 19,
+        "retained_layer_total": 177817,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 932177,
+      "factor": 838157,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 781310677789,
+      "profile": {
+        "bookkeeping_ns": 172870,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 465,
+          "power_table": 38
+        },
+        "phase_ns": {
+          "exact_recovery": 1209,
+          "fallback": 0,
+          "final_verification": 1792,
+          "geometry": 903789,
+          "giant_traversal": 204919,
+          "masks": 49583,
+          "orchestration": 78588,
+          "order_checks": 102809,
+          "polynomial": 0,
+          "power_table": 461983
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1977542
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "0600c4d5aeed606dbdef4b20ca8aa4a1636389f0f580f5eb7d078efeb7278b4c",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 465,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 486,
+        "kernel": {
+          "baby_length": 465,
+          "exact_collisions": 1,
+          "gcds": 465,
+          "giant_steps": 397,
+          "layer_groups": 36,
+          "layer_total": 215876,
+          "line_checks": 1,
+          "modular_multiplications": 860,
+          "modular_power_calls": 37,
+          "power_exponent_bits": 461
+        },
+        "layer_total": 323814,
+        "layout": {
+          "admitted_residues": 38,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 36,
+          "split_residue_trials": 57
+        },
+        "list_size": 951,
+        "prepared_panels": 19,
+        "retained_layer_total": 215876,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 743989,
+      "factor": 568387,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 422873675743,
+      "profile": {
+        "bookkeeping_ns": 145504,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 372,
+          "power_table": 39
+        },
+        "phase_ns": {
+          "exact_recovery": 1125,
+          "fallback": 0,
+          "final_verification": 1792,
+          "geometry": 914410,
+          "giant_traversal": 201125,
+          "masks": 50417,
+          "orchestration": 78550,
+          "order_checks": 83542,
+          "polynomial": 0,
+          "power_table": 389368
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1865833
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "30338e877985ec1cb40d900b3d32ef0c11b11707b68e755da7efd5e3ebaef413",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 372,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 40
+        },
+        "giant_bound": 394,
+        "kernel": {
+          "baby_length": 372,
+          "exact_collisions": 1,
+          "gcds": 372,
+          "giant_steps": 390,
+          "layer_groups": 36,
+          "layer_total": 138355,
+          "line_checks": 1,
+          "modular_multiplications": 760,
+          "modular_power_calls": 38,
+          "power_exponent_bits": 537
+        },
+        "layer_total": 207533,
+        "layout": {
+          "admitted_residues": 38,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 36,
+          "split_residue_trials": 57
+        },
+        "list_size": 766,
+        "prepared_panels": 19,
+        "retained_layer_total": 138355,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 769033,
+      "factor": 752603,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 578776542899,
+      "profile": {
+        "bookkeeping_ns": 163603,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 419,
+          "power_table": 38
+        },
+        "phase_ns": {
+          "exact_recovery": 1208,
+          "fallback": 0,
+          "final_verification": 1916,
+          "geometry": 939331,
+          "giant_traversal": 219460,
+          "masks": 51625,
+          "orchestration": 81419,
+          "order_checks": 97246,
+          "polynomial": 0,
+          "power_table": 433900
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1989708
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "9bb20a0cb08d37acbdd6365f7d8a750d922fa95981ac107955e8959cee78956a",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 419,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 446,
+        "kernel": {
+          "baby_length": 419,
+          "exact_collisions": 1,
+          "gcds": 419,
+          "giant_steps": 425,
+          "layer_groups": 35,
+          "layer_total": 175236,
+          "line_checks": 1,
+          "modular_multiplications": 842,
+          "modular_power_calls": 37,
+          "power_exponent_bits": 501
+        },
+        "layer_total": 276190,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 865,
+        "prepared_panels": 19,
+        "retained_layer_total": 175236,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 659845289,
+      "factor": 953,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 628832560417,
+      "profile": {
+        "bookkeeping_ns": 31577,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 18,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2834,
+          "geometry": 915835,
+          "giant_traversal": 0,
+          "masks": 49542,
+          "orchestration": 79214,
+          "order_checks": 4125,
+          "polynomial": 0,
+          "power_table": 18082
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1101209
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "2c7b1e040ad3e7865621b8c7abe68be3aa66a0e80ae72912aac041b95a1c1449",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 388,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 412,
+        "kernel": {
+          "baby_length": 388,
+          "gcds": 18,
+          "layer_groups": 35,
+          "layer_total": 149832,
+          "modular_multiplications": 17,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 284001,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 800,
+        "prepared_panels": 19,
+        "retained_layer_total": 149832,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 544245833,
+      "factor": 619,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 336888170627,
+      "profile": {
+        "bookkeeping_ns": 60372,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 104,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2209,
+          "geometry": 907499,
+          "giant_traversal": 0,
+          "masks": 49333,
+          "orchestration": 76130,
+          "order_checks": 22086,
+          "polynomial": 0,
+          "power_table": 82371
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1200000
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "1ac33e44737fe3978f35817b7af575d4942524f5b934711d788d9d4e671d38ac",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 374,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 40
+        },
+        "giant_bound": 398,
+        "kernel": {
+          "baby_length": 374,
+          "gcds": 104,
+          "layer_groups": 35,
+          "layer_total": 139563,
+          "modular_multiplications": 103,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 210097,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 772,
+        "prepared_panels": 19,
+        "retained_layer_total": 139563,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 1028841169,
+      "factor": 673,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 692410106737,
+      "profile": {
+        "bookkeeping_ns": 25204,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 5,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1833,
+          "geometry": 876248,
+          "giant_traversal": 0,
+          "masks": 56875,
+          "orchestration": 72463,
+          "order_checks": 1251,
+          "polynomial": 0,
+          "power_table": 7001
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1040875
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "99e270eff95830f8a1912aecab4c662ae30415f54745adf35429cd7a86a199dd",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 394,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 414,
+        "kernel": {
+          "baby_length": 394,
+          "gcds": 5,
+          "layer_groups": 35,
+          "layer_total": 154464,
+          "modular_multiplications": 4,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 287139,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 808,
+        "prepared_panels": 19,
+        "retained_layer_total": 154464,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 937911487,
+      "factor": 991,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 929470283617,
+      "profile": {
+        "bookkeeping_ns": 76850,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 166,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2875,
+          "geometry": 938250,
+          "giant_traversal": 0,
+          "masks": 51875,
+          "orchestration": 87166,
+          "order_checks": 36569,
+          "polynomial": 0,
+          "power_table": 135582
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1329167
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "db85681691abb3c5346c3adfa5a706fa2eb40c9b1f686a81b257af589782cafe",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 487,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 510,
+        "kernel": {
+          "baby_length": 487,
+          "gcds": 166,
+          "layer_groups": 36,
+          "layer_total": 236251,
+          "modular_multiplications": 165,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 354376,
+        "layout": {
+          "admitted_residues": 38,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 36,
+          "split_residue_trials": 57
+        },
+        "list_size": 997,
+        "prepared_panels": 19,
+        "retained_layer_total": 236251,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 930483131,
+      "factor": 641,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 596439686971,
+      "profile": {
+        "bookkeeping_ns": 30966,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 17,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2417,
+          "geometry": 938038,
+          "giant_traversal": 0,
+          "masks": 51333,
+          "orchestration": 82626,
+          "order_checks": 4207,
+          "polynomial": 0,
+          "power_table": 17705
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1127292
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "dd4fda66ad03f6d2de47ddd56c83bf1c2d87e19e5389f2d2cdbe02ec82e84e65",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 385,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 410,
+        "kernel": {
+          "baby_length": 385,
+          "gcds": 17,
+          "layer_groups": 35,
+          "layer_total": 148149,
+          "modular_multiplications": 16,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 284050,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 795,
+        "prepared_panels": 19,
+        "retained_layer_total": 148149,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 1041935383,
+      "factor": 1019,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 1061732155277,
+      "profile": {
+        "bookkeeping_ns": 194955,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 465,
+          "polynomial": 1,
+          "power_table": 38
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2875,
+          "geometry": 1034501,
+          "giant_traversal": 266792,
+          "masks": 57875,
+          "orchestration": 99708,
+          "order_checks": 116485,
+          "polynomial": 4271709,
+          "power_table": 510058
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 6554958
+      },
+      "reason": "kernel_polynomial_gcd",
+      "result_sha256": "b3a6138e61de843b8210bc354804ce556bf67d0484a94dc02109aa3817a1dcb4",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 465,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 484,
+        "kernel": {
+          "baby_length": 465,
+          "coefficient_visits": 13004,
+          "gcds": 468,
+          "giant_steps": 484,
+          "layer_groups": 35,
+          "layer_total": 215476,
+          "maximum_packed_bits": 137551,
+          "maximum_polynomial_degree": 1432,
+          "modular_multiplications": 5696,
+          "modular_power_calls": 40,
+          "packed_input_bits_total": 520790,
+          "packed_output_bits_total": 520306,
+          "polynomial_products": 484,
+          "power_exponent_bits": 488,
+          "retained_giants": 484
+        },
+        "layer_total": 384286,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 949,
+        "prepared_panels": 19,
+        "retained_layer_total": 215476,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 1066868531,
+      "factor": 541,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 577175875271,
+      "profile": {
+        "bookkeeping_ns": 39466,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 46,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2375,
+          "geometry": 921704,
+          "giant_traversal": 0,
+          "masks": 51833,
+          "orchestration": 77294,
+          "order_checks": 10702,
+          "polynomial": 0,
+          "power_table": 40042
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1143416
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "05e8e96f1ef1c9d9b35a3aee7a0ec5fb8307f02e88e819b8854ec4271c3ceccf",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 419,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 444,
+        "kernel": {
+          "baby_length": 419,
+          "gcds": 46,
+          "layer_groups": 35,
+          "layer_total": 174819,
+          "modular_multiplications": 45,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 275444,
+        "layout": {
+          "admitted_residues": 37,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 35,
+          "split_residue_trials": 57
+        },
+        "list_size": 863,
+        "prepared_panels": 19,
+        "retained_layer_total": 174819,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 891834341,
+      "factor": 857,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 764302030237,
+      "profile": {
+        "bookkeeping_ns": 57759,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 59,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 108,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1958,
+          "geometry": 938165,
+          "giant_traversal": 0,
+          "masks": 52542,
+          "orchestration": 76878,
+          "order_checks": 24778,
+          "polynomial": 0,
+          "power_table": 87753
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1239833
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "69d1efed02e802862d73f77554039762f4c6df6fe742de7690df8d3c86cd7404",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 463,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 304,
+          "width_gauss_steps": 39
+        },
+        "giant_bound": 486,
+        "kernel": {
+          "baby_length": 463,
+          "gcds": 108,
+          "layer_groups": 36,
+          "layer_total": 213694,
+          "modular_multiplications": 107,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 320541,
+        "layout": {
+          "admitted_residues": 38,
+          "mask_trials": 57,
+          "modular_line_tests": 114,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 36,
+          "split_residue_trials": 57
+        },
+        "list_size": 949,
+        "prepared_panels": 19,
+        "retained_layer_total": 213694,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 11395333,
+      "factor": 9376403,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 106847234527199,
+      "profile": {
+        "bookkeeping_ns": 491614,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1467,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1583,
+          "fallback": 0,
+          "final_verification": 2333,
+          "geometry": 1152915,
+          "giant_traversal": 743249,
+          "masks": 62167,
+          "orchestration": 118796,
+          "order_checks": 370317,
+          "polynomial": 0,
+          "power_table": 1454860
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 4397834
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "8928d13636b6df0677170159dff426ee4609c82fcd6994089d13ffbae9b2296e",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1467,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 48
+        },
+        "giant_bound": 1496,
+        "kernel": {
+          "baby_length": 1467,
+          "exact_collisions": 1,
+          "gcds": 1467,
+          "giant_steps": 1476,
+          "layer_groups": 43,
+          "layer_total": 2151991,
+          "line_checks": 1,
+          "modular_multiplications": 2941,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 696
+        },
+        "layer_total": 3284539,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 2963,
+        "prepared_panels": 23,
+        "retained_layer_total": 2151991,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 15722849,
+      "factor": 14995633,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 235774073318417,
+      "profile": {
+        "bookkeeping_ns": 584062,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1811,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1375,
+          "fallback": 0,
+          "final_verification": 2208,
+          "geometry": 1148330,
+          "giant_traversal": 807329,
+          "masks": 61208,
+          "orchestration": 125163,
+          "order_checks": 457112,
+          "polynomial": 0,
+          "power_table": 1782672
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 4969459
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "9adc8166d065f4f54b0bcf52537890896ba3f230fdd5693be2e472e9694f9413",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1811,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1847,
+        "kernel": {
+          "baby_length": 1811,
+          "exact_collisions": 1,
+          "gcds": 1811,
+          "giant_steps": 1581,
+          "layer_groups": 43,
+          "layer_total": 3278302,
+          "line_checks": 1,
+          "modular_multiplications": 3390,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 651
+        },
+        "layer_total": 5640602,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3658,
+        "prepared_panels": 23,
+        "retained_layer_total": 3278302,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 13606163,
+      "factor": 11200303,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 152393148267389,
+      "profile": {
+        "bookkeeping_ns": 555213,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1696,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1292,
+          "fallback": 0,
+          "final_verification": 2166,
+          "geometry": 1157377,
+          "giant_traversal": 839543,
+          "masks": 61000,
+          "orchestration": 121254,
+          "order_checks": 425741,
+          "polynomial": 0,
+          "power_table": 1671747
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 4835333
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "fc8fd03a3482eaf61f5565759c0d01d46853f8bdd7362a50c1e525b75f5cb7c8",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1696,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1724,
+        "kernel": {
+          "baby_length": 1696,
+          "exact_collisions": 1,
+          "gcds": 1696,
+          "giant_steps": 1638,
+          "layer_groups": 43,
+          "layer_total": 2873051,
+          "line_checks": 1,
+          "modular_multiplications": 3332,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 699
+        },
+        "layer_total": 4542796,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3420,
+        "prepared_panels": 23,
+        "retained_layer_total": 2873051,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 15349843,
+      "factor": 14370823,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 220589876830789,
+      "profile": {
+        "bookkeeping_ns": 604623,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1905,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1667,
+          "fallback": 0,
+          "final_verification": 2042,
+          "geometry": 1149041,
+          "giant_traversal": 764165,
+          "masks": 70458,
+          "orchestration": 126085,
+          "order_checks": 478251,
+          "polynomial": 0,
+          "power_table": 1838709
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 5035041
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "40ec4e7bfe4b2173c99526604494aae9cb1481c0f30fc9695c27f571acb3b300",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1905,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1930,
+        "kernel": {
+          "baby_length": 1905,
+          "exact_collisions": 1,
+          "gcds": 1905,
+          "giant_steps": 1495,
+          "layer_groups": 44,
+          "layer_total": 3626275,
+          "line_checks": 1,
+          "modular_multiplications": 3398,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 651
+        },
+        "layer_total": 5439412,
+        "layout": {
+          "admitted_residues": 46,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 44,
+          "split_residue_trials": 69
+        },
+        "list_size": 3835,
+        "prepared_panels": 23,
+        "retained_layer_total": 3626275,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 15560471,
+      "factor": 11825893,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 184016465075603,
+      "profile": {
+        "bookkeeping_ns": 550501,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1714,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1250,
+          "fallback": 0,
+          "final_verification": 1875,
+          "geometry": 1128625,
+          "giant_traversal": 783881,
+          "masks": 58750,
+          "orchestration": 118207,
+          "order_checks": 418755,
+          "polynomial": 0,
+          "power_table": 1656406
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 4718250
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "0098e0a6311c1b4cd2c0be995130a8c7c5b445e9d7a17a06e806cb384f45d76b",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1714,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1742,
+        "kernel": {
+          "baby_length": 1714,
+          "exact_collisions": 1,
+          "gcds": 1714,
+          "giant_steps": 1599,
+          "layer_groups": 43,
+          "layer_total": 2936614,
+          "line_checks": 1,
+          "modular_multiplications": 3311,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 699
+        },
+        "layer_total": 4804240,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3456,
+        "prepared_panels": 23,
+        "retained_layer_total": 2936614,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 12295919,
+      "factor": 10188301,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 125274523843619,
+      "profile": {
+        "bookkeeping_ns": 514973,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1561,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1292,
+          "fallback": 0,
+          "final_verification": 2208,
+          "geometry": 1114539,
+          "giant_traversal": 742920,
+          "masks": 58792,
+          "orchestration": 114960,
+          "order_checks": 369863,
+          "polynomial": 0,
+          "power_table": 1500703
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 4420250
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "506122a1d633883b05a5350f4200c283ca2dcf6d26e7d3feafada9bee1931bf4",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1561,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 48
+        },
+        "giant_bound": 1585,
+        "kernel": {
+          "baby_length": 1561,
+          "exact_collisions": 1,
+          "gcds": 1561,
+          "giant_steps": 1540,
+          "layer_groups": 43,
+          "layer_total": 2436475,
+          "line_checks": 1,
+          "modular_multiplications": 3099,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 696
+        },
+        "layer_total": 3771873,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3146,
+        "prepared_panels": 23,
+        "retained_layer_total": 2436475,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 16262483,
+      "factor": 12524977,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 203687225537891,
+      "profile": {
+        "bookkeeping_ns": 578504,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1773,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1125,
+          "fallback": 0,
+          "final_verification": 2084,
+          "geometry": 1143660,
+          "giant_traversal": 807544,
+          "masks": 59958,
+          "orchestration": 121841,
+          "order_checks": 431691,
+          "polynomial": 0,
+          "power_table": 1695718
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 4842125
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "4336da6ce423fb851872e4d806bf06cd75d73c017d9e41c179433730dc88d7dc",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1773,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1804,
+        "kernel": {
+          "baby_length": 1773,
+          "exact_collisions": 1,
+          "gcds": 1773,
+          "giant_steps": 1622,
+          "layer_groups": 43,
+          "layer_total": 3140053,
+          "line_checks": 1,
+          "modular_multiplications": 3393,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 651
+        },
+        "layer_total": 5225856,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3577,
+        "prepared_panels": 23,
+        "retained_layer_total": 3140053,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 16604201,
+      "factor": 14168431,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 235255476178631,
+      "profile": {
+        "bookkeeping_ns": 567898,
+        "phase_entries": {
+          "exact_recovery": 1,
+          "final_verification": 1,
+          "geometry": 71,
+          "giant_traversal": 1,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1810,
+          "power_table": 46
+        },
+        "phase_ns": {
+          "exact_recovery": 1125,
+          "fallback": 0,
+          "final_verification": 1833,
+          "geometry": 1111996,
+          "giant_traversal": 780874,
+          "masks": 58500,
+          "orchestration": 119550,
+          "order_checks": 429764,
+          "polynomial": 0,
+          "power_table": 1714126
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 4785666
+      },
+      "reason": "kernel_exact_line",
+      "result_sha256": "d35ef644915aefb9dfe900affa303398fbf5ae6505b2883964a82c227fa82fd0",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1810,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1846,
+        "kernel": {
+          "baby_length": 1810,
+          "exact_collisions": 1,
+          "gcds": 1810,
+          "giant_steps": 1585,
+          "layer_groups": 43,
+          "layer_total": 3275965,
+          "line_checks": 1,
+          "modular_multiplications": 3393,
+          "modular_power_calls": 45,
+          "power_exponent_bits": 651
+        },
+        "layer_total": 5633594,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3656,
+        "prepared_panels": 23,
+        "retained_layer_total": 3275965,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 65994461081,
+      "factor": 2539,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 167559936684659,
+      "profile": {
+        "bookkeeping_ns": 156528,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 424,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1875,
+          "geometry": 1158125,
+          "giant_traversal": 0,
+          "masks": 60375,
+          "orchestration": 88917,
+          "order_checks": 105218,
+          "polynomial": 0,
+          "power_table": 334962
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1906000
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "e8d6c68acebf221e180c02873d7339fb322e0c161b76d9bc68aa3566e48d7284",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1681,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1707,
+        "kernel": {
+          "baby_length": 1681,
+          "gcds": 424,
+          "layer_groups": 43,
+          "layer_total": 2824757,
+          "modular_multiplications": 423,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 4546425,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3388,
+        "prepared_panels": 23,
+        "retained_layer_total": 2824757,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 44383921781,
+      "factor": 2411,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 107009635413991,
+      "profile": {
+        "bookkeeping_ns": 102355,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 242,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2042,
+          "geometry": 1149330,
+          "giant_traversal": 0,
+          "masks": 61500,
+          "orchestration": 92171,
+          "order_checks": 60021,
+          "polynomial": 0,
+          "power_table": 193331
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1660750
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "7e5e9b8148c0e071954a421fa00b19adcf2459a5f601ba793515f2e02c29aa74",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1481,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 48
+        },
+        "giant_bound": 1512,
+        "kernel": {
+          "baby_length": 1481,
+          "gcds": 242,
+          "layer_groups": 44,
+          "layer_total": 2192453,
+          "modular_multiplications": 241,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 3288679,
+        "layout": {
+          "admitted_residues": 46,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 44,
+          "split_residue_trials": 69
+        },
+        "list_size": 2993,
+        "prepared_panels": 23,
+        "retained_layer_total": 2192453,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 36653850887,
+      "factor": 2843,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 104206898071741,
+      "profile": {
+        "bookkeeping_ns": 452416,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 1422,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1958,
+          "geometry": 1159581,
+          "giant_traversal": 0,
+          "masks": 60708,
+          "orchestration": 93220,
+          "order_checks": 349530,
+          "polynomial": 0,
+          "power_table": 1106921
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 3224334
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "9a49e774023403ed930bbd13082de47a92c2f34f0cc6fc023ebc948c3c11bba6",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1474,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 48
+        },
+        "giant_bound": 1504,
+        "kernel": {
+          "baby_length": 1474,
+          "gcds": 1422,
+          "layer_groups": 44,
+          "layer_total": 2171847,
+          "modular_multiplications": 1421,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 3257771,
+        "layout": {
+          "admitted_residues": 46,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 44,
+          "split_residue_trials": 69
+        },
+        "list_size": 2978,
+        "prepared_panels": 23,
+        "retained_layer_total": 2171847,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 57705442103,
+      "factor": 3697,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 213337019454791,
+      "profile": {
+        "bookkeeping_ns": 73776,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 155,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1875,
+          "geometry": 1182283,
+          "giant_traversal": 0,
+          "masks": 60459,
+          "orchestration": 86919,
+          "order_checks": 38488,
+          "polynomial": 0,
+          "power_table": 124909
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1568709
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "39ad56f9dd991a78998e742982c8a313e039b050f183bb59e0e6182bdc88f9e4",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1784,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1812,
+        "kernel": {
+          "baby_length": 1784,
+          "gcds": 155,
+          "layer_groups": 43,
+          "layer_total": 3180222,
+          "modular_multiplications": 154,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 5346363,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3596,
+        "prepared_panels": 23,
+        "retained_layer_total": 3180222,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 47559514357,
+      "factor": 3793,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 180393237956101,
+      "profile": {
+        "bookkeeping_ns": 77602,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 159,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1875,
+          "geometry": 1155952,
+          "giant_traversal": 0,
+          "masks": 61375,
+          "orchestration": 88041,
+          "order_checks": 39366,
+          "polynomial": 0,
+          "power_table": 128455
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1552666
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "4c5c3caa6481b8d04f2d1fba74605f4c2898a36c9745bdf9039dfc82ddac0da8",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1587,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1616,
+        "kernel": {
+          "baby_length": 1587,
+          "gcds": 159,
+          "layer_groups": 43,
+          "layer_total": 2515430,
+          "modular_multiplications": 158,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 4691378,
+        "layout": {
+          "admitted_residues": 45,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 43,
+          "split_residue_trials": 69
+        },
+        "list_size": 3203,
+        "prepared_panels": 23,
+        "retained_layer_total": 2515430,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 55452599849,
+      "factor": 2657,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 147337557798793,
+      "profile": {
+        "bookkeeping_ns": 52803,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 84,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1750,
+          "geometry": 1125291,
+          "giant_traversal": 0,
+          "masks": 58959,
+          "orchestration": 84963,
+          "order_checks": 20116,
+          "polynomial": 0,
+          "power_table": 68618
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1412500
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "5b93d05070899da16f1c9cbef34644e02383a844bf2cce1c9164eff749a91c1b",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1712,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 47
+        },
+        "giant_bound": 1744,
+        "kernel": {
+          "baby_length": 1712,
+          "gcds": 84,
+          "layer_groups": 44,
+          "layer_total": 2929951,
+          "modular_multiplications": 83,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 4394928,
+        "layout": {
+          "admitted_residues": 46,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 44,
+          "split_residue_trials": 69
+        },
+        "list_size": 3456,
+        "prepared_panels": 23,
+        "retained_layer_total": 2929951,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 43404059827,
+      "factor": 2551,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 110723756618677,
+      "profile": {
+        "bookkeeping_ns": 163090,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 426,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 1958,
+          "geometry": 1157622,
+          "giant_traversal": 0,
+          "masks": 59417,
+          "orchestration": 88959,
+          "order_checks": 104173,
+          "polynomial": 0,
+          "power_table": 341406
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1916625
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "79c153bc39b55b7059d612b0e45d631a55aa8fb7564c6b1556515f0b2d55232d",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1503,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 48
+        },
+        "giant_bound": 1534,
+        "kernel": {
+          "baby_length": 1503,
+          "gcds": 426,
+          "layer_groups": 44,
+          "layer_total": 2256112,
+          "modular_multiplications": 425,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 3384168,
+        "layout": {
+          "admitted_residues": 46,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 44,
+          "split_residue_trials": 69
+        },
+        "list_size": 3037,
+        "prepared_panels": 23,
+        "retained_layer_total": 2256112,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    },
+    {
+      "cofactor": 43922292697,
+      "factor": 3079,
+      "instrumentation_scope": "exclusive phases plus measured bookkeeping; wrapper dispatch remains in phases",
+      "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+      "method": "split_hyperbola",
+      "n": 135236739214063,
+      "profile": {
+        "bookkeeping_ns": 182112,
+        "phase_entries": {
+          "final_verification": 1,
+          "geometry": 71,
+          "masks": 1,
+          "orchestration": 1,
+          "order_checks": 514,
+          "power_table": 2
+        },
+        "phase_ns": {
+          "exact_recovery": 0,
+          "fallback": 0,
+          "final_verification": 2000,
+          "geometry": 1124161,
+          "giant_traversal": 0,
+          "masks": 58833,
+          "orchestration": 89008,
+          "order_checks": 123162,
+          "polynomial": 0,
+          "power_table": 390849
+        },
+        "reconciliation_error_ns": 0,
+        "wall_ns": 1970125
+      },
+      "reason": "kernel_order_gcd",
+      "result_sha256": "8522fdf4b888b0b7dc4d3eab81f5d8d4e1d2a06b25012778e84168541cdde905",
+      "schema_version": 1,
+      "status": "completed",
+      "unchanged_result": true,
+      "work": {
+        "baby_length": 1643,
+        "fallback": {},
+        "geometry": {
+          "width_direction_tests": 368,
+          "width_gauss_steps": 48
+        },
+        "giant_bound": 1674,
+        "kernel": {
+          "baby_length": 1643,
+          "gcds": 514,
+          "layer_groups": 44,
+          "layer_total": 2698960,
+          "modular_multiplications": 513,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        },
+        "layer_total": 4048442,
+        "layout": {
+          "admitted_residues": 46,
+          "mask_trials": 69,
+          "modular_line_tests": 138,
+          "modular_pair_trials": 9,
+          "nonempty_split_groups": 44,
+          "split_residue_trials": 69
+        },
+        "list_size": 3317,
+        "prepared_panels": 23,
+        "retained_layer_total": 2698960,
+        "singleton_checks": 0,
+        "small_prime_checks": 2,
+        "used_width_fallback": false
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "separate instrumented phase attribution, not primary timing"
+}
