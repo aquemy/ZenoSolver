@@ -1,0 +1,181 @@
+{
+  "constants": {
+    "b0": 4,
+    "enlarged_C0": 32,
+    "inverse_c": 64
+  },
+  "counts": {
+    "adaptive_splits": 234,
+    "aggregate_bound_checks": 326,
+    "double_endpoint_columns": 2,
+    "dyadic_exact_factor_controls": 244,
+    "empty_saturated_intervals": 898,
+    "geometry_samples": 5942,
+    "literal_point_tests": 143024,
+    "long_thin_tails": 729,
+    "panels": 980,
+    "partitions": 326,
+    "physical_columns": 15037,
+    "positive_saturated_intervals": 54,
+    "product_extrema_checks": 1906,
+    "represented_residue_checks": 953,
+    "retained_columns": 2047,
+    "short_thin_tails": 224,
+    "singleton_panels": 27,
+    "singleton_saturated_intervals": 1
+  },
+  "evidence_sha256": "f1742f0a3d8f192cfe41a28e0fff8147d2e5d69a78667f0652a005843c67ad58",
+  "named_controls": {
+    "closed_equality_two_points": {
+      "length": 7,
+      "n": 81,
+      "panel_charge": 1,
+      "panels": [
+        [
+          3,
+          9,
+          2
+        ]
+      ],
+      "represented_tail_visits": 1,
+      "retained": 4,
+      "saturated_length": [
+        10,
+        3
+      ],
+      "thin_length": [
+        8,
+        3
+      ]
+    },
+    "empty_saturated_interval": {
+      "length": 7,
+      "n": 81,
+      "panel_charge": 1,
+      "panels": [
+        [
+          3,
+          9,
+          64
+        ]
+      ],
+      "represented_tail_visits": 4,
+      "retained": 2,
+      "saturated_length": [
+        0,
+        1
+      ],
+      "thin_length": [
+        6,
+        1
+      ]
+    },
+    "long_sparse_tails": {
+      "length": 53,
+      "n": 513,
+      "panel_charge": 1,
+      "panels": [
+        [
+          8,
+          60,
+          8
+        ]
+      ],
+      "represented_tail_visits": 4,
+      "retained": 14,
+      "saturated_length": [
+        0,
+        1
+      ],
+      "thin_length": [
+        52,
+        1
+      ]
+    },
+    "quadratic_period_equality": {
+      "length": 25,
+      "n": 729,
+      "panel_charge": 1,
+      "panels": [
+        [
+          3,
+          27,
+          8
+        ]
+      ],
+      "represented_tail_visits": 4,
+      "retained": 11,
+      "saturated_length": [
+        136,
+        9
+      ],
+      "thin_length": [
+        80,
+        9
+      ]
+    },
+    "single_saturated_point": {
+      "length": 9,
+      "n": 15,
+      "panel_charge": 1,
+      "panels": [
+        [
+          2,
+          10,
+          2
+        ]
+      ],
+      "represented_tail_visits": 1,
+      "retained": 2,
+      "saturated_length": [
+        0,
+        1
+      ],
+      "thin_length": [
+        8,
+        1
+      ]
+    },
+    "singletons_and_short_tails": {
+      "length": 12,
+      "n": 65,
+      "panel_charge": 4,
+      "panels": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          7,
+          16
+        ],
+        [
+          8,
+          12,
+          2
+        ],
+        [
+          13,
+          13,
+          64
+        ]
+      ],
+      "represented_tail_visits": 4,
+      "retained": 2,
+      "saturated_length": [
+        0,
+        1
+      ],
+      "thin_length": [
+        8,
+        1
+      ]
+    }
+  },
+  "schema_version": 1,
+  "scope": "bounded exact algebraic controls, not timings or a general proof",
+  "seed": 472913,
+  "status": "passed"
+}
