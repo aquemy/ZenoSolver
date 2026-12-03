@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "full_panel_constants": 1526,
+    "input_sizes": 503,
+    "nonsingleton_panels": 1935,
+    "ordinary_certificates": 1115,
+    "signed_direction_checks": 9675,
+    "singleton_intervals": 37,
+    "weighted_certificates": 615,
+    "weighted_oracle_directions": 2335
+  },
+  "maximum_uncertified_panels": {
+    "ordinary": 2,
+    "weighted": 3
+  },
+  "ordinary_equality_tie": {
+    "directions": [
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "left": 5,
+    "n": 315,
+    "right": 9,
+    "width": 2
+  },
+  "scope": "exact proof controls; no complete-method or timing result",
+  "status": "passed"
+}

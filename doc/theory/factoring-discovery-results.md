@@ -124,9 +124,16 @@ no priority or new exponent is claimed.
 
 Park the geometric early probe: its complete measured cost does not justify
 promotion. Keep the original split implementation as the research comparator.
-A promising exact shortcut is now being checked: certify coordinate directions
-before invoking Gauss reduction. It must preserve the complete search and be
-tested on a fresh cohort, with native arithmetic retained as the baseline.
+The [coordinate-screen proof](factoring-coordinate-screen.md) now supplies a
+specific preparation shortcut. For a panel [L,R], the integer inequality
+N(R-L)>2LR(L+R) certifies the exact coordinate direction. Across the original
+dyadic partition, all but at most two nonsingleton panels pass such a screen.
+Only those terminal exceptions need Gauss reduction. This is an informal
+proof with 1,935 panel controls and selected inputs through 129 bits. No full
+solver uses the screen yet and no speedup has been measured. An integration
+can preserve normals and layer rows, then must be tested on a fresh cohort
+against native arithmetic. The weighted-width variant leaves at most three
+exceptions, but does not certify minimum rounded retained count.
 
 The joint selector is worthwhile only if its extra acquisition costs less
 than the arithmetic it removes. Neither smaller lists nor a faster Python

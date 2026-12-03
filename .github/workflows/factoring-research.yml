@@ -262,6 +262,11 @@ jobs:
           python3 doc/theory/checks/factoring_joint_selection_controls.py --output doc/theory/checks/factoring_joint_selection_results.json
           python3 -O doc/theory/checks/factoring_joint_selection_controls.py --output /tmp/factoring-joint-selection-optimized.json
           cmp doc/theory/checks/factoring_joint_selection_results.json /tmp/factoring-joint-selection-optimized.json
+      - name: Reproduce exact coordinate screening bounds
+        run: |
+          python3 doc/theory/checks/factoring_coordinate_screen_controls.py --output doc/theory/checks/factoring_coordinate_screen_results.json
+          python3 -O doc/theory/checks/factoring_coordinate_screen_controls.py --output /tmp/factoring-coordinate-screen-optimized.json
+          cmp doc/theory/checks/factoring_coordinate_screen_results.json /tmp/factoring-coordinate-screen-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF

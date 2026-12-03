@@ -30,6 +30,12 @@ runtime gain. Forced singleton alignment can have unbounded width inflation,
 and changing the rounded baby budget can defeat list-count gains. The broader
 goal of a novel competitive factorer remains open.
 
+A further [exact coordinate screen](factoring-coordinate-screen.md) proves
+that all but at most two dyadic panels can bypass Gauss reduction. It targets
+the largest attributed preparation cost without changing the selected width
+direction. This is a proved shortcut awaiting integration and fresh timing,
+not a measured speedup.
+
 ## Previous cycle: support acquisition and arithmetic filtering
 
 This cycle implements exact support queries, charges their complete acquisition,
