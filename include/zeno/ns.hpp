@@ -82,7 +82,9 @@ struct GapBounds
 ///
 /// `upper` lists points achieved by simulated plans: link forests whose
 /// planes pick up at most once (or, by time reversal, drop off at most once),
-/// so every point is a real plan and the true front weakly dominates it.
+/// the configurations the refinement schedules, and, for t = p + 1 with a
+/// central table that violates (A1-NS), run configurations (`run` below), so
+/// every point is a real plan and the true front weakly dominates it.
 /// For the gap between upper[i] and upper[i + 1], gapLower[i] is a lower
 /// bound on the cost of every plan with makespan < upper[i + 1].makespan; the
 /// gap is closed when it reaches upper[i].cost. The front is exact when the

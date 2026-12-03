@@ -421,7 +421,7 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         const auto runs = count(result.runPoint), central = count(result.centralFlights);
         std::cerr << "  run configurations (t = p + 1; doc/theory/guarantees.md, Definition 7.5): ";
         if(runs == 0)
-            std::cerr << "no plan that flies between central cities improves the achieved points";
+            std::cerr << "none improves the achieved points";
         else
             std::cerr << runs << " of the " << result.upper.size() << " achieved points " << (runs == 1 ? "is the plan of a run configuration, " : "are plans of run configurations, ")
                       << central << " with flights between central cities; each is checked by simulation and "
