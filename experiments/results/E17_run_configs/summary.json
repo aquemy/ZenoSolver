@@ -1,0 +1,6743 @@
+{
+  "claim": "exp-e17-run-configs",
+  "criterion": "on E15's cells with t = p + 1 and p >= 2: no front of the default command is worse than without the run configurations and none that was certified stops being so; every certificate written is accepted by zeno check and the Lean zeno-check, and one is written exactly when the front is exact and no plan flies between central cities; every plan is accepted by a simulator written in the experiment; the aligned controls keep their fronts; the flow model contradicts no certified gap or fastest point on the sample",
+  "experiment": "E17_run_configs",
+  "explanation": "Crossed families, t = p + 1, p >= 2: certified exact 1639 -> 1639 of 5600; exact by the bounds 1639 -> 2614; fastest point certified 2160 -> 3611. Flow model: ns-crossed: true front 416 -> 600 of 600; asymmetric-between-hubs: true front 86 -> 180 of 180. 0 problems, 0 contradictions.",
+  "figures": [
+    "E17_run_configs/run_configs.png",
+    "E17_run_configs/run_configs.svg"
+  ],
+  "hypothesis": "For t = p + 1 the plans, not the bounds, are what zeno lacks on crossed instances with short central flights (E15); the run configurations of guarantees.md, Definition 7.5, are the missing plans (Theorem 7.7, proved on paper only, which this experiment checks on a sample and does not prove).",
+  "metrics": {
+    "crossed_total": {
+      "after": {
+        "certified_exact": {
+          "count": 1639,
+          "of": 5600,
+          "share": 0.2927,
+          "wilson95": [
+            0.2809,
+            0.3047
+          ]
+        },
+        "fastest_certified": {
+          "count": 3611,
+          "of": 5600,
+          "share": 0.6448,
+          "wilson95": [
+            0.6322,
+            0.6573
+          ]
+        },
+        "fastest_is_return_bound": {
+          "count": 4324,
+          "of": 5600,
+          "share": 0.7721,
+          "wilson95": [
+            0.761,
+            0.7829
+          ]
+        },
+        "zeno_reports_exact": {
+          "count": 2614,
+          "of": 5600,
+          "share": 0.4668,
+          "wilson95": [
+            0.4537,
+            0.4799
+          ]
+        }
+      },
+      "before": {
+        "certified_exact": {
+          "count": 1639,
+          "of": 5600,
+          "share": 0.2927,
+          "wilson95": [
+            0.2809,
+            0.3047
+          ]
+        },
+        "fastest_certified": {
+          "count": 2160,
+          "of": 5600,
+          "share": 0.3857,
+          "wilson95": [
+            0.373,
+            0.3985
+          ]
+        },
+        "fastest_is_return_bound": {
+          "count": 2080,
+          "of": 5600,
+          "share": 0.3714,
+          "wilson95": [
+            0.3589,
+            0.3842
+          ]
+        },
+        "zeno_reports_exact": {
+          "count": 1639,
+          "of": 5600,
+          "share": 0.2927,
+          "wilson95": [
+            0.2809,
+            0.3047
+          ]
+        }
+      }
+    },
+    "e15_committed": {
+      "asymmetric-between-hubs": {
+        "before_exact": 506,
+        "before_fastest_certified": 593,
+        "cells": 28,
+        "e15_exact": 506,
+        "e15_fastest_certified": 593,
+        "same": true
+      },
+      "ns-crossed": {
+        "before_exact": 1133,
+        "before_fastest_certified": 1567,
+        "cells": 28,
+        "e15_exact": 1133,
+        "e15_fastest_certified": 1567,
+        "same": true
+      }
+    },
+    "families": {
+      "asymmetric-between-hubs": {
+        "after": {
+          "certified_exact": {
+            "count": 506,
+            "of": 2800,
+            "share": 0.1807,
+            "wilson95": [
+              0.1669,
+              0.1954
+            ]
+          },
+          "cheapest_is_floor": 2800,
+          "cpp_check": {
+            "accepted": 506
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 9.7229,
+            "mean_when_open": 8.178,
+            "ratio_when_open": {
+              "max": 1.825,
+              "median": 1.1333,
+              "p90": 1.38
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 1418,
+            "of": 2800,
+            "share": 0.5064,
+            "wilson95": [
+              0.4879,
+              0.5249
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 1813,
+            "of": 2800,
+            "share": 0.6475,
+            "wilson95": [
+              0.6296,
+              0.665
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 95,
+            "of": 2800,
+            "share": 0.0339,
+            "wilson95": [
+              0.0278,
+              0.0413
+            ]
+          },
+          "fastest_kinds": {
+            "open": 1382,
+            "price": 1323,
+            "relaxed": 1,
+            "work": 94
+          },
+          "instances": 2800,
+          "lean_check": {
+            "accepted": 506
+          },
+          "points": 16596,
+          "return_bound_above_work_bound": {
+            "count": 2071,
+            "of": 2800,
+            "share": 0.7396,
+            "wilson95": [
+              0.7231,
+              0.7556
+            ]
+          },
+          "seconds": {
+            "max": 0.7067,
+            "median": 0.0136,
+            "p90": 0.4548,
+            "total": 347.7
+          },
+          "states": {
+            "bracket_both": 937,
+            "bracket_fastest_only": 445,
+            "bracket_gaps_only": 467,
+            "certified": 506,
+            "exact_no_certificate": 445
+          },
+          "zeno_reports_exact": {
+            "count": 951,
+            "of": 2800,
+            "share": 0.3396,
+            "wilson95": [
+              0.3223,
+              0.3574
+            ]
+          }
+        },
+        "before": {
+          "certified_exact": {
+            "count": 506,
+            "of": 2800,
+            "share": 0.1807,
+            "wilson95": [
+              0.1669,
+              0.1954
+            ]
+          },
+          "cheapest_is_floor": 2800,
+          "cpp_check": {
+            "accepted": 506
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 16.5629,
+            "mean_when_open": 17.5147,
+            "ratio_when_open": {
+              "max": 1.95,
+              "median": 1.3778,
+              "p90": 1.65
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 593,
+            "of": 2800,
+            "share": 0.2118,
+            "wilson95": [
+              0.1971,
+              0.2273
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 443,
+            "of": 2800,
+            "share": 0.1582,
+            "wilson95": [
+              0.1452,
+              0.1722
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 64,
+            "of": 2800,
+            "share": 0.0229,
+            "wilson95": [
+              0.0179,
+              0.0291
+            ]
+          },
+          "fastest_kinds": {
+            "open": 2207,
+            "price": 529,
+            "relaxed": 1,
+            "work": 63
+          },
+          "instances": 2800,
+          "lean_check": {
+            "accepted": 506
+          },
+          "points": 12141,
+          "return_bound_above_work_bound": {
+            "count": 2071,
+            "of": 2800,
+            "share": 0.7396,
+            "wilson95": [
+              0.7231,
+              0.7556
+            ]
+          },
+          "seconds": {
+            "max": 0.3146,
+            "median": 0.012,
+            "p90": 0.0602,
+            "total": 75.0
+          },
+          "states": {
+            "bracket_both": 1109,
+            "bracket_fastest_only": 1098,
+            "bracket_gaps_only": 87,
+            "certified": 506,
+            "exact_no_certificate": 0
+          },
+          "zeno_reports_exact": {
+            "count": 506,
+            "of": 2800,
+            "share": 0.1807,
+            "wilson95": [
+              0.1669,
+              0.1954
+            ]
+          }
+        },
+        "by_n": {
+          "12": {
+            "after": {
+              "certified_exact": {
+                "count": 7,
+                "of": 400,
+                "share": 0.0175,
+                "wilson95": [
+                  0.0085,
+                  0.0357
+                ]
+              },
+              "enumeration_complete": {
+                "count": 30,
+                "of": 400,
+                "share": 0.075,
+                "wilson95": [
+                  0.053,
+                  0.105
+                ]
+              },
+              "fastest_certified": {
+                "count": 79,
+                "of": 400,
+                "share": 0.1975,
+                "wilson95": [
+                  0.1614,
+                  0.2393
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 400,
+                "share": 0.35,
+                "wilson95": [
+                  0.3049,
+                  0.398
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 11,
+                "of": 400,
+                "share": 0.0275,
+                "wilson95": [
+                  0.0154,
+                  0.0486
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 7,
+                "of": 400,
+                "share": 0.0175,
+                "wilson95": [
+                  0.0085,
+                  0.0357
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 17,
+                "of": 400,
+                "share": 0.0425,
+                "wilson95": [
+                  0.0267,
+                  0.067
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 0,
+                "of": 400,
+                "share": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0095
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 7,
+                "of": 400,
+                "share": 0.0175,
+                "wilson95": [
+                  0.0085,
+                  0.0357
+                ]
+              }
+            }
+          },
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 219,
+                "of": 400,
+                "share": 0.5475,
+                "wilson95": [
+                  0.4985,
+                  0.5956
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 333,
+                "of": 400,
+                "share": 0.8325,
+                "wilson95": [
+                  0.7928,
+                  0.8659
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 354,
+                "of": 400,
+                "share": 0.885,
+                "wilson95": [
+                  0.85,
+                  0.9127
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 329,
+                "of": 400,
+                "share": 0.8225,
+                "wilson95": [
+                  0.782,
+                  0.8568
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 219,
+                "of": 400,
+                "share": 0.5475,
+                "wilson95": [
+                  0.4985,
+                  0.5956
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 223,
+                "of": 400,
+                "share": 0.5575,
+                "wilson95": [
+                  0.5085,
+                  0.6054
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 185,
+                "of": 400,
+                "share": 0.4625,
+                "wilson95": [
+                  0.4142,
+                  0.5115
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 219,
+                "of": 400,
+                "share": 0.5475,
+                "wilson95": [
+                  0.4985,
+                  0.5956
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 133,
+                "of": 400,
+                "share": 0.3325,
+                "wilson95": [
+                  0.2881,
+                  0.3801
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 281,
+                "of": 400,
+                "share": 0.7025,
+                "wilson95": [
+                  0.6559,
+                  0.7452
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 332,
+                "of": 400,
+                "share": 0.83,
+                "wilson95": [
+                  0.7901,
+                  0.8636
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 236,
+                "of": 400,
+                "share": 0.59,
+                "wilson95": [
+                  0.5412,
+                  0.6371
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 133,
+                "of": 400,
+                "share": 0.3325,
+                "wilson95": [
+                  0.2881,
+                  0.3801
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 149,
+                "of": 400,
+                "share": 0.3725,
+                "wilson95": [
+                  0.3265,
+                  0.4209
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 123,
+                "of": 400,
+                "share": 0.3075,
+                "wilson95": [
+                  0.2643,
+                  0.3544
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 133,
+                "of": 400,
+                "share": 0.3325,
+                "wilson95": [
+                  0.2881,
+                  0.3801
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 73,
+                "of": 400,
+                "share": 0.1825,
+                "wilson95": [
+                  0.1477,
+                  0.2233
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 231,
+                "of": 400,
+                "share": 0.5775,
+                "wilson95": [
+                  0.5286,
+                  0.6249
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 299,
+                "of": 400,
+                "share": 0.7475,
+                "wilson95": [
+                  0.7027,
+                  0.7876
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 165,
+                "of": 400,
+                "share": 0.4125,
+                "wilson95": [
+                  0.3653,
+                  0.4614
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 73,
+                "of": 400,
+                "share": 0.1825,
+                "wilson95": [
+                  0.1477,
+                  0.2233
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 87,
+                "of": 400,
+                "share": 0.2175,
+                "wilson95": [
+                  0.1799,
+                  0.2605
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 63,
+                "of": 400,
+                "share": 0.1575,
+                "wilson95": [
+                  0.1251,
+                  0.1964
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 73,
+                "of": 400,
+                "share": 0.1825,
+                "wilson95": [
+                  0.1477,
+                  0.2233
+                ]
+              }
+            }
+          },
+          "5": {
+            "after": {
+              "certified_exact": {
+                "count": 46,
+                "of": 400,
+                "share": 0.115,
+                "wilson95": [
+                  0.0873,
+                  0.15
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 208,
+                "of": 400,
+                "share": 0.52,
+                "wilson95": [
+                  0.4711,
+                  0.5685
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 251,
+                "of": 400,
+                "share": 0.6275,
+                "wilson95": [
+                  0.5791,
+                  0.6735
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 105,
+                "of": 400,
+                "share": 0.2625,
+                "wilson95": [
+                  0.2218,
+                  0.3077
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 46,
+                "of": 400,
+                "share": 0.115,
+                "wilson95": [
+                  0.0873,
+                  0.15
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 69,
+                "of": 400,
+                "share": 0.1725,
+                "wilson95": [
+                  0.1386,
+                  0.2126
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 46,
+                "of": 400,
+                "share": 0.115,
+                "wilson95": [
+                  0.0873,
+                  0.15
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 46,
+                "of": 400,
+                "share": 0.115,
+                "wilson95": [
+                  0.0873,
+                  0.15
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 20,
+                "of": 400,
+                "share": 0.05,
+                "wilson95": [
+                  0.0326,
+                  0.076
+                ]
+              },
+              "enumeration_complete": {
+                "count": 355,
+                "of": 400,
+                "share": 0.8875,
+                "wilson95": [
+                  0.8528,
+                  0.9149
+                ]
+              },
+              "fastest_certified": {
+                "count": 164,
+                "of": 400,
+                "share": 0.41,
+                "wilson95": [
+                  0.3629,
+                  0.4588
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 239,
+                "of": 400,
+                "share": 0.5975,
+                "wilson95": [
+                  0.5487,
+                  0.6444
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 71,
+                "of": 400,
+                "share": 0.1775,
+                "wilson95": [
+                  0.1432,
+                  0.218
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 20,
+                "of": 400,
+                "share": 0.05,
+                "wilson95": [
+                  0.0326,
+                  0.076
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 32,
+                "of": 400,
+                "share": 0.08,
+                "wilson95": [
+                  0.0572,
+                  0.1108
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 20,
+                "of": 400,
+                "share": 0.05,
+                "wilson95": [
+                  0.0326,
+                  0.076
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 20,
+                "of": 400,
+                "share": 0.05,
+                "wilson95": [
+                  0.0326,
+                  0.076
+                ]
+              }
+            }
+          },
+          "8": {
+            "after": {
+              "certified_exact": {
+                "count": 8,
+                "of": 400,
+                "share": 0.02,
+                "wilson95": [
+                  0.0102,
+                  0.039
+                ]
+              },
+              "enumeration_complete": {
+                "count": 125,
+                "of": 400,
+                "share": 0.3125,
+                "wilson95": [
+                  0.269,
+                  0.3595
+                ]
+              },
+              "fastest_certified": {
+                "count": 122,
+                "of": 400,
+                "share": 0.305,
+                "wilson95": [
+                  0.2619,
+                  0.3518
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 198,
+                "of": 400,
+                "share": 0.495,
+                "wilson95": [
+                  0.4463,
+                  0.5438
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 34,
+                "of": 400,
+                "share": 0.085,
+                "wilson95": [
+                  0.0615,
+                  0.1164
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 8,
+                "of": 400,
+                "share": 0.02,
+                "wilson95": [
+                  0.0102,
+                  0.039
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 16,
+                "of": 400,
+                "share": 0.04,
+                "wilson95": [
+                  0.0248,
+                  0.064
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 6,
+                "of": 400,
+                "share": 0.015,
+                "wilson95": [
+                  0.0069,
+                  0.0323
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 8,
+                "of": 400,
+                "share": 0.02,
+                "wilson95": [
+                  0.0102,
+                  0.039
+                ]
+              }
+            }
+          }
+        },
+        "by_p": {
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 221,
+                "of": 700,
+                "share": 0.3157,
+                "wilson95": [
+                  0.2824,
+                  0.3511
+                ]
+              },
+              "enumeration_complete": {
+                "count": 461,
+                "of": 700,
+                "share": 0.6586,
+                "wilson95": [
+                  0.6227,
+                  0.6927
+                ]
+              },
+              "fastest_certified": {
+                "count": 335,
+                "of": 700,
+                "share": 0.4786,
+                "wilson95": [
+                  0.4418,
+                  0.5156
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 145,
+                "of": 700,
+                "share": 0.2071,
+                "wilson95": [
+                  0.1788,
+                  0.2387
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 242,
+                "of": 700,
+                "share": 0.3457,
+                "wilson95": [
+                  0.3114,
+                  0.3817
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 221,
+                "of": 700,
+                "share": 0.3157,
+                "wilson95": [
+                  0.2824,
+                  0.3511
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 274,
+                "of": 700,
+                "share": 0.3914,
+                "wilson95": [
+                  0.356,
+                  0.4281
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 117,
+                "of": 700,
+                "share": 0.1671,
+                "wilson95": [
+                  0.1413,
+                  0.1966
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 221,
+                "of": 700,
+                "share": 0.3157,
+                "wilson95": [
+                  0.2824,
+                  0.3511
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 93,
+                "of": 700,
+                "share": 0.1329,
+                "wilson95": [
+                  0.1097,
+                  0.16
+                ]
+              },
+              "enumeration_complete": {
+                "count": 518,
+                "of": 700,
+                "share": 0.74,
+                "wilson95": [
+                  0.7063,
+                  0.7711
+                ]
+              },
+              "fastest_certified": {
+                "count": 306,
+                "of": 700,
+                "share": 0.4371,
+                "wilson95": [
+                  0.4008,
+                  0.4741
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 405,
+                "of": 700,
+                "share": 0.5786,
+                "wilson95": [
+                  0.5417,
+                  0.6146
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 242,
+                "of": 700,
+                "share": 0.3457,
+                "wilson95": [
+                  0.3114,
+                  0.3817
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 93,
+                "of": 700,
+                "share": 0.1329,
+                "wilson95": [
+                  0.1097,
+                  0.16
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 108,
+                "of": 700,
+                "share": 0.1543,
+                "wilson95": [
+                  0.1294,
+                  0.1829
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 109,
+                "of": 700,
+                "share": 0.1557,
+                "wilson95": [
+                  0.1307,
+                  0.1844
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 93,
+                "of": 700,
+                "share": 0.1329,
+                "wilson95": [
+                  0.1097,
+                  0.16
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 100,
+                "of": 700,
+                "share": 0.1429,
+                "wilson95": [
+                  0.1189,
+                  0.1707
+                ]
+              },
+              "enumeration_complete": {
+                "count": 557,
+                "of": 700,
+                "share": 0.7957,
+                "wilson95": [
+                  0.7643,
+                  0.8239
+                ]
+              },
+              "fastest_certified": {
+                "count": 381,
+                "of": 700,
+                "share": 0.5443,
+                "wilson95": [
+                  0.5072,
+                  0.5808
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 577,
+                "of": 700,
+                "share": 0.8243,
+                "wilson95": [
+                  0.7943,
+                  0.8507
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 247,
+                "of": 700,
+                "share": 0.3529,
+                "wilson95": [
+                  0.3183,
+                  0.389
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 100,
+                "of": 700,
+                "share": 0.1429,
+                "wilson95": [
+                  0.1189,
+                  0.1707
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 110,
+                "of": 700,
+                "share": 0.1571,
+                "wilson95": [
+                  0.1321,
+                  0.186
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 113,
+                "of": 700,
+                "share": 0.1614,
+                "wilson95": [
+                  0.136,
+                  0.1905
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 100,
+                "of": 700,
+                "share": 0.1429,
+                "wilson95": [
+                  0.1189,
+                  0.1707
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 92,
+                "of": 700,
+                "share": 0.1314,
+                "wilson95": [
+                  0.1084,
+                  0.1585
+                ]
+              },
+              "enumeration_complete": {
+                "count": 574,
+                "of": 700,
+                "share": 0.82,
+                "wilson95": [
+                  0.7898,
+                  0.8467
+                ]
+              },
+              "fastest_certified": {
+                "count": 396,
+                "of": 700,
+                "share": 0.5657,
+                "wilson95": [
+                  0.5287,
+                  0.602
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 686,
+                "of": 700,
+                "share": 0.98,
+                "wilson95": [
+                  0.9667,
+                  0.988
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 220,
+                "of": 700,
+                "share": 0.3143,
+                "wilson95": [
+                  0.281,
+                  0.3496
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 92,
+                "of": 700,
+                "share": 0.1314,
+                "wilson95": [
+                  0.1084,
+                  0.1585
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 101,
+                "of": 700,
+                "share": 0.1443,
+                "wilson95": [
+                  0.1202,
+                  0.1723
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 104,
+                "of": 700,
+                "share": 0.1486,
+                "wilson95": [
+                  0.1241,
+                  0.1768
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 92,
+                "of": 700,
+                "share": 0.1314,
+                "wilson95": [
+                  0.1084,
+                  0.1585
+                ]
+              }
+            }
+          }
+        },
+        "role": "crossed",
+        "run_configurations": {
+          "applied": 2800,
+          "central_points": 8000,
+          "enumeration_complete": {
+            "count": 2110,
+            "of": 2800,
+            "share": 0.7536,
+            "wilson95": [
+              0.7373,
+              0.7692
+            ]
+          },
+          "fronts_with_a_central_plan": 2061,
+          "fronts_with_a_run_point": 2061,
+          "plans_resimulated": 16596,
+          "points": 8000,
+          "rejected_by_zeno": 0,
+          "second_run_differs": 0
+        },
+        "transitions": {
+          "all_fast_end_only": {
+            "count": 445,
+            "fastest_above_return_bound": 230,
+            "fastest_is_return_bound": 215,
+            "of_which_no_central_plan": 7
+          },
+          "all_fastest_not_certified": {
+            "count": 1382,
+            "fastest_is_return_bound": 613
+          },
+          "all_fastest_open_and_gaps_open": {
+            "count": 937,
+            "fastest_is_return_bound": 398
+          },
+          "improved": {
+            "count": 2061,
+            "of": 2800,
+            "share": 0.7361,
+            "wilson95": [
+              0.7194,
+              0.7521
+            ]
+          },
+          "improved_fast_end_only": {
+            "count": 336,
+            "fastest_above_return_bound": 128,
+            "fastest_is_return_bound": 208,
+            "of_which_no_central_plan": 0
+          },
+          "improved_fastest_not_certified": {
+            "count": 1188,
+            "fastest_is_return_bound": 605
+          },
+          "improved_fastest_open_and_gaps_open": {
+            "count": 852,
+            "fastest_is_return_bound": 397
+          },
+          "improved_fastest_point": 1975,
+          "improved_states_after": {
+            "bracket_both": 852,
+            "bracket_fastest_only": 336,
+            "bracket_gaps_only": 428,
+            "certified": 0,
+            "exact_no_certificate": 445
+          },
+          "improved_states_before": {
+            "bracket_both": 1024,
+            "bracket_fastest_only": 989,
+            "bracket_gaps_only": 48,
+            "certified": 0,
+            "exact_no_certificate": 0
+          },
+          "instances": 2800,
+          "states": {
+            "bracket_both -> bracket_both": 671,
+            "bracket_both -> bracket_fastest_only": 75,
+            "bracket_both -> bracket_gaps_only": 265,
+            "bracket_both -> exact_no_certificate": 98,
+            "bracket_fastest_only -> bracket_both": 266,
+            "bracket_fastest_only -> bracket_fastest_only": 370,
+            "bracket_fastest_only -> bracket_gaps_only": 143,
+            "bracket_fastest_only -> exact_no_certificate": 319,
+            "bracket_gaps_only -> bracket_gaps_only": 59,
+            "bracket_gaps_only -> exact_no_certificate": 28,
+            "certified -> certified": 506
+          }
+        }
+      },
+      "asymmetric-beyond-goal": {
+        "after": {
+          "certified_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "cheapest_is_floor": 560,
+          "cpp_check": {
+            "accepted": 560
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 0.0,
+            "mean_when_open": null,
+            "ratio_when_open": {
+              "max": null,
+              "median": null,
+              "p90": null
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 0,
+            "of": 560,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0068
+            ]
+          },
+          "fastest_kinds": {
+            "balanced": 560
+          },
+          "instances": 560,
+          "lean_check": {
+            "accepted": 560
+          },
+          "points": 3095,
+          "return_bound_above_work_bound": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "seconds": {
+            "max": 0.3858,
+            "median": 0.0033,
+            "p90": 0.2093,
+            "total": 23.3
+          },
+          "states": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 560,
+            "exact_no_certificate": 0
+          },
+          "zeno_reports_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          }
+        },
+        "before": {
+          "certified_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "cheapest_is_floor": 560,
+          "cpp_check": {
+            "accepted": 560
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 0.0,
+            "mean_when_open": null,
+            "ratio_when_open": {
+              "max": null,
+              "median": null,
+              "p90": null
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 0,
+            "of": 560,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0068
+            ]
+          },
+          "fastest_kinds": {
+            "balanced": 560
+          },
+          "instances": 560,
+          "lean_check": {
+            "accepted": 560
+          },
+          "points": 3095,
+          "return_bound_above_work_bound": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "seconds": {
+            "max": 0.0196,
+            "median": 0.0057,
+            "p90": 0.0085,
+            "total": 3.6
+          },
+          "states": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 560,
+            "exact_no_certificate": 0
+          },
+          "zeno_reports_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          }
+        },
+        "by_n": {
+          "12": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 0,
+                "of": 80,
+                "share": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0458
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 72,
+                "of": 80,
+                "share": 0.9,
+                "wilson95": [
+                  0.8149,
+                  0.9485
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "8": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 56,
+                "of": 80,
+                "share": 0.7,
+                "wilson95": [
+                  0.5923,
+                  0.7894
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          }
+        },
+        "by_p": {
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 115,
+                "of": 140,
+                "share": 0.8214,
+                "wilson95": [
+                  0.7497,
+                  0.876
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 112,
+                "of": 140,
+                "share": 0.8,
+                "wilson95": [
+                  0.7261,
+                  0.8578
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 112,
+                "of": 140,
+                "share": 0.8,
+                "wilson95": [
+                  0.7261,
+                  0.8578
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 109,
+                "of": 140,
+                "share": 0.7786,
+                "wilson95": [
+                  0.7029,
+                  0.8394
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          }
+        },
+        "role": "control, aligned",
+        "run_configurations": {
+          "applied": 560,
+          "central_points": 0,
+          "enumeration_complete": {
+            "count": 448,
+            "of": 560,
+            "share": 0.8,
+            "wilson95": [
+              0.7649,
+              0.831
+            ]
+          },
+          "fronts_with_a_central_plan": 0,
+          "fronts_with_a_run_point": 0,
+          "plans_resimulated": 3095,
+          "points": 0,
+          "rejected_by_zeno": 0,
+          "second_run_differs": 0
+        },
+        "transitions": {
+          "all_fast_end_only": {
+            "count": 0,
+            "fastest_above_return_bound": 0,
+            "fastest_is_return_bound": 0,
+            "of_which_no_central_plan": 0
+          },
+          "all_fastest_not_certified": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "all_fastest_open_and_gaps_open": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "improved": {
+            "count": 0,
+            "of": 560,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0068
+            ]
+          },
+          "improved_fast_end_only": {
+            "count": 0,
+            "fastest_above_return_bound": 0,
+            "fastest_is_return_bound": 0,
+            "of_which_no_central_plan": 0
+          },
+          "improved_fastest_not_certified": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "improved_fastest_open_and_gaps_open": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "improved_fastest_point": 0,
+          "improved_states_after": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 0,
+            "exact_no_certificate": 0
+          },
+          "improved_states_before": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 0,
+            "exact_no_certificate": 0
+          },
+          "instances": 560,
+          "states": {
+            "certified -> certified": 560
+          }
+        }
+      },
+      "ns-aligned": {
+        "after": {
+          "certified_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "cheapest_is_floor": 560,
+          "cpp_check": {
+            "accepted": 560
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 0.0,
+            "mean_when_open": null,
+            "ratio_when_open": {
+              "max": null,
+              "median": null,
+              "p90": null
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 66,
+            "of": 560,
+            "share": 0.1179,
+            "wilson95": [
+              0.0937,
+              0.1472
+            ]
+          },
+          "fastest_kinds": {
+            "balanced": 401,
+            "relaxed": 159
+          },
+          "instances": 560,
+          "lean_check": {
+            "accepted": 560
+          },
+          "points": 3135,
+          "return_bound_above_work_bound": {
+            "count": 494,
+            "of": 560,
+            "share": 0.8821,
+            "wilson95": [
+              0.8528,
+              0.9063
+            ]
+          },
+          "seconds": {
+            "max": 0.3142,
+            "median": 0.0028,
+            "p90": 0.047,
+            "total": 12.8
+          },
+          "states": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 560,
+            "exact_no_certificate": 0
+          },
+          "zeno_reports_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          }
+        },
+        "before": {
+          "certified_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "cheapest_is_floor": 560,
+          "cpp_check": {
+            "accepted": 560
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 0.0,
+            "mean_when_open": null,
+            "ratio_when_open": {
+              "max": null,
+              "median": null,
+              "p90": null
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 66,
+            "of": 560,
+            "share": 0.1179,
+            "wilson95": [
+              0.0937,
+              0.1472
+            ]
+          },
+          "fastest_kinds": {
+            "balanced": 401,
+            "relaxed": 159
+          },
+          "instances": 560,
+          "lean_check": {
+            "accepted": 560
+          },
+          "points": 3135,
+          "return_bound_above_work_bound": {
+            "count": 494,
+            "of": 560,
+            "share": 0.8821,
+            "wilson95": [
+              0.8528,
+              0.9063
+            ]
+          },
+          "seconds": {
+            "max": 0.0099,
+            "median": 0.0056,
+            "p90": 0.0064,
+            "total": 3.2
+          },
+          "states": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 560,
+            "exact_no_certificate": 0
+          },
+          "zeno_reports_exact": {
+            "count": 560,
+            "of": 560,
+            "share": 1.0,
+            "wilson95": [
+              0.9932,
+              1.0
+            ]
+          }
+        },
+        "by_n": {
+          "12": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 60,
+                "of": 80,
+                "share": 0.75,
+                "wilson95": [
+                  0.6452,
+                  0.8319
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          },
+          "8": {
+            "after": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 65,
+                "of": 80,
+                "share": 0.8125,
+                "wilson95": [
+                  0.7134,
+                  0.8829
+                ]
+              },
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 80,
+                "of": 80,
+                "share": 1.0,
+                "wilson95": [
+                  0.9542,
+                  1.0
+                ]
+              }
+            }
+          }
+        },
+        "by_p": {
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 135,
+                "of": 140,
+                "share": 0.9643,
+                "wilson95": [
+                  0.9191,
+                  0.9847
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 131,
+                "of": 140,
+                "share": 0.9357,
+                "wilson95": [
+                  0.8823,
+                  0.9658
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 131,
+                "of": 140,
+                "share": 0.9357,
+                "wilson95": [
+                  0.8823,
+                  0.9658
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": {
+                "count": 128,
+                "of": 140,
+                "share": 0.9143,
+                "wilson95": [
+                  0.8562,
+                  0.9503
+                ]
+              },
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 140,
+                "of": 140,
+                "share": 1.0,
+                "wilson95": [
+                  0.9733,
+                  1.0
+                ]
+              }
+            }
+          }
+        },
+        "role": "control, aligned",
+        "run_configurations": {
+          "applied": 560,
+          "central_points": 0,
+          "enumeration_complete": {
+            "count": 525,
+            "of": 560,
+            "share": 0.9375,
+            "wilson95": [
+              0.9143,
+              0.9547
+            ]
+          },
+          "fronts_with_a_central_plan": 0,
+          "fronts_with_a_run_point": 0,
+          "plans_resimulated": 3135,
+          "points": 0,
+          "rejected_by_zeno": 0,
+          "second_run_differs": 0
+        },
+        "transitions": {
+          "all_fast_end_only": {
+            "count": 0,
+            "fastest_above_return_bound": 0,
+            "fastest_is_return_bound": 0,
+            "of_which_no_central_plan": 0
+          },
+          "all_fastest_not_certified": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "all_fastest_open_and_gaps_open": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "improved": {
+            "count": 0,
+            "of": 560,
+            "share": 0.0,
+            "wilson95": [
+              0.0,
+              0.0068
+            ]
+          },
+          "improved_fast_end_only": {
+            "count": 0,
+            "fastest_above_return_bound": 0,
+            "fastest_is_return_bound": 0,
+            "of_which_no_central_plan": 0
+          },
+          "improved_fastest_not_certified": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "improved_fastest_open_and_gaps_open": {
+            "count": 0,
+            "fastest_is_return_bound": 0
+          },
+          "improved_fastest_point": 0,
+          "improved_states_after": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 0,
+            "exact_no_certificate": 0
+          },
+          "improved_states_before": {
+            "bracket_both": 0,
+            "bracket_fastest_only": 0,
+            "bracket_gaps_only": 0,
+            "certified": 0,
+            "exact_no_certificate": 0
+          },
+          "instances": 560,
+          "states": {
+            "certified -> certified": 560
+          }
+        }
+      },
+      "ns-crossed": {
+        "after": {
+          "certified_exact": {
+            "count": 1133,
+            "of": 2800,
+            "share": 0.4046,
+            "wilson95": [
+              0.3866,
+              0.4229
+            ]
+          },
+          "cheapest_is_floor": 2800,
+          "cpp_check": {
+            "accepted": 1133
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 4.035,
+            "mean_when_open": 4.5222,
+            "ratio_when_open": {
+              "max": 2.0,
+              "median": 1.375,
+              "p90": 1.7273
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 2193,
+            "of": 2800,
+            "share": 0.7832,
+            "wilson95": [
+              0.7676,
+              0.7981
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 2511,
+            "of": 2800,
+            "share": 0.8968,
+            "wilson95": [
+              0.885,
+              0.9075
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 119,
+            "of": 2800,
+            "share": 0.0425,
+            "wilson95": [
+              0.0356,
+              0.0506
+            ]
+          },
+          "fastest_kinds": {
+            "open": 607,
+            "price": 2028,
+            "relaxed": 59,
+            "work": 106
+          },
+          "instances": 2800,
+          "lean_check": {
+            "accepted": 1133
+          },
+          "points": 13262,
+          "return_bound_above_work_bound": {
+            "count": 2528,
+            "of": 2800,
+            "share": 0.9029,
+            "wilson95": [
+              0.8913,
+              0.9133
+            ]
+          },
+          "seconds": {
+            "max": 0.5096,
+            "median": 0.0038,
+            "p90": 0.2061,
+            "total": 118.2
+          },
+          "states": {
+            "bracket_both": 303,
+            "bracket_fastest_only": 304,
+            "bracket_gaps_only": 530,
+            "certified": 1133,
+            "exact_no_certificate": 530
+          },
+          "zeno_reports_exact": {
+            "count": 1663,
+            "of": 2800,
+            "share": 0.5939,
+            "wilson95": [
+              0.5756,
+              0.612
+            ]
+          }
+        },
+        "before": {
+          "certified_exact": {
+            "count": 1133,
+            "of": 2800,
+            "share": 0.4046,
+            "wilson95": [
+              0.3866,
+              0.4229
+            ]
+          },
+          "cheapest_is_floor": 2800,
+          "cpp_check": {
+            "accepted": 1133
+          },
+          "failed": 0,
+          "fast_end_width": {
+            "mean": 4.8218,
+            "mean_when_open": 5.8816,
+            "ratio_when_open": {
+              "max": 2.0833,
+              "median": 1.5,
+              "p90": 1.7778
+            }
+          },
+          "fastest_below_return_bound": 0,
+          "fastest_certified": {
+            "count": 1567,
+            "of": 2800,
+            "share": 0.5596,
+            "wilson95": [
+              0.5412,
+              0.5779
+            ]
+          },
+          "fastest_is_return_bound": {
+            "count": 1637,
+            "of": 2800,
+            "share": 0.5846,
+            "wilson95": [
+              0.5663,
+              0.6028
+            ]
+          },
+          "fastest_is_work_bound": {
+            "count": 74,
+            "of": 2800,
+            "share": 0.0264,
+            "wilson95": [
+              0.0211,
+              0.0331
+            ]
+          },
+          "fastest_kinds": {
+            "open": 1233,
+            "price": 1447,
+            "relaxed": 59,
+            "work": 61
+          },
+          "instances": 2800,
+          "lean_check": {
+            "accepted": 1133
+          },
+          "points": 12121,
+          "return_bound_above_work_bound": {
+            "count": 2528,
+            "of": 2800,
+            "share": 0.9029,
+            "wilson95": [
+              0.8913,
+              0.9133
+            ]
+          },
+          "seconds": {
+            "max": 0.1102,
+            "median": 0.0069,
+            "p90": 0.0196,
+            "total": 32.2
+          },
+          "states": {
+            "bracket_both": 448,
+            "bracket_fastest_only": 785,
+            "bracket_gaps_only": 434,
+            "certified": 1133,
+            "exact_no_certificate": 0
+          },
+          "zeno_reports_exact": {
+            "count": 1133,
+            "of": 2800,
+            "share": 0.4046,
+            "wilson95": [
+              0.3866,
+              0.4229
+            ]
+          }
+        },
+        "by_n": {
+          "12": {
+            "after": {
+              "certified_exact": {
+                "count": 64,
+                "of": 400,
+                "share": 0.16,
+                "wilson95": [
+                  0.1273,
+                  0.1991
+                ]
+              },
+              "enumeration_complete": {
+                "count": 222,
+                "of": 400,
+                "share": 0.555,
+                "wilson95": [
+                  0.506,
+                  0.603
+                ]
+              },
+              "fastest_certified": {
+                "count": 188,
+                "of": 400,
+                "share": 0.47,
+                "wilson95": [
+                  0.4216,
+                  0.519
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 331,
+                "of": 400,
+                "share": 0.8275,
+                "wilson95": [
+                  0.7874,
+                  0.8614
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 93,
+                "of": 400,
+                "share": 0.2325,
+                "wilson95": [
+                  0.1938,
+                  0.2763
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 64,
+                "of": 400,
+                "share": 0.16,
+                "wilson95": [
+                  0.1273,
+                  0.1991
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 119,
+                "of": 400,
+                "share": 0.2975,
+                "wilson95": [
+                  0.2548,
+                  0.3441
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 175,
+                "of": 400,
+                "share": 0.4375,
+                "wilson95": [
+                  0.3897,
+                  0.4865
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 64,
+                "of": 400,
+                "share": 0.16,
+                "wilson95": [
+                  0.1273,
+                  0.1991
+                ]
+              }
+            }
+          },
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 222,
+                "of": 400,
+                "share": 0.555,
+                "wilson95": [
+                  0.506,
+                  0.603
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 360,
+                "of": 400,
+                "share": 0.9,
+                "wilson95": [
+                  0.8667,
+                  0.9257
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 364,
+                "of": 400,
+                "share": 0.91,
+                "wilson95": [
+                  0.8779,
+                  0.9343
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 353,
+                "of": 400,
+                "share": 0.8825,
+                "wilson95": [
+                  0.8472,
+                  0.9105
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 222,
+                "of": 400,
+                "share": 0.555,
+                "wilson95": [
+                  0.506,
+                  0.603
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 238,
+                "of": 400,
+                "share": 0.595,
+                "wilson95": [
+                  0.5462,
+                  0.642
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 214,
+                "of": 400,
+                "share": 0.535,
+                "wilson95": [
+                  0.486,
+                  0.5833
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 222,
+                "of": 400,
+                "share": 0.555,
+                "wilson95": [
+                  0.506,
+                  0.603
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 213,
+                "of": 400,
+                "share": 0.5325,
+                "wilson95": [
+                  0.4835,
+                  0.5809
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 352,
+                "of": 400,
+                "share": 0.88,
+                "wilson95": [
+                  0.8445,
+                  0.9083
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 376,
+                "of": 400,
+                "share": 0.94,
+                "wilson95": [
+                  0.9123,
+                  0.9594
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 310,
+                "of": 400,
+                "share": 0.775,
+                "wilson95": [
+                  0.7316,
+                  0.8132
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 213,
+                "of": 400,
+                "share": 0.5325,
+                "wilson95": [
+                  0.4835,
+                  0.5809
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 268,
+                "of": 400,
+                "share": 0.67,
+                "wilson95": [
+                  0.6225,
+                  0.7143
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 272,
+                "of": 400,
+                "share": 0.68,
+                "wilson95": [
+                  0.6328,
+                  0.7238
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 213,
+                "of": 400,
+                "share": 0.5325,
+                "wilson95": [
+                  0.4835,
+                  0.5809
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 180,
+                "of": 400,
+                "share": 0.45,
+                "wilson95": [
+                  0.402,
+                  0.499
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 346,
+                "of": 400,
+                "share": 0.865,
+                "wilson95": [
+                  0.828,
+                  0.895
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 371,
+                "of": 400,
+                "share": 0.9275,
+                "wilson95": [
+                  0.8978,
+                  0.949
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 273,
+                "of": 400,
+                "share": 0.6825,
+                "wilson95": [
+                  0.6353,
+                  0.7262
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 180,
+                "of": 400,
+                "share": 0.45,
+                "wilson95": [
+                  0.402,
+                  0.499
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 259,
+                "of": 400,
+                "share": 0.6475,
+                "wilson95": [
+                  0.5995,
+                  0.6927
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 261,
+                "of": 400,
+                "share": 0.6525,
+                "wilson95": [
+                  0.6046,
+                  0.6975
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 180,
+                "of": 400,
+                "share": 0.45,
+                "wilson95": [
+                  0.402,
+                  0.499
+                ]
+              }
+            }
+          },
+          "5": {
+            "after": {
+              "certified_exact": {
+                "count": 182,
+                "of": 400,
+                "share": 0.455,
+                "wilson95": [
+                  0.4069,
+                  0.504
+                ]
+              },
+              "enumeration_complete": {
+                "count": 400,
+                "of": 400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9905,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 336,
+                "of": 400,
+                "share": 0.84,
+                "wilson95": [
+                  0.8009,
+                  0.8727
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 364,
+                "of": 400,
+                "share": 0.91,
+                "wilson95": [
+                  0.8779,
+                  0.9343
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 252,
+                "of": 400,
+                "share": 0.63,
+                "wilson95": [
+                  0.5817,
+                  0.6759
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 182,
+                "of": 400,
+                "share": 0.455,
+                "wilson95": [
+                  0.4069,
+                  0.504
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 249,
+                "of": 400,
+                "share": 0.6225,
+                "wilson95": [
+                  0.574,
+                  0.6686
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 253,
+                "of": 400,
+                "share": 0.6325,
+                "wilson95": [
+                  0.5842,
+                  0.6783
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 182,
+                "of": 400,
+                "share": 0.455,
+                "wilson95": [
+                  0.4069,
+                  0.504
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 155,
+                "of": 400,
+                "share": 0.3875,
+                "wilson95": [
+                  0.341,
+                  0.4361
+                ]
+              },
+              "enumeration_complete": {
+                "count": 396,
+                "of": 400,
+                "share": 0.99,
+                "wilson95": [
+                  0.9746,
+                  0.9961
+                ]
+              },
+              "fastest_certified": {
+                "count": 320,
+                "of": 400,
+                "share": 0.8,
+                "wilson95": [
+                  0.758,
+                  0.8363
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 357,
+                "of": 400,
+                "share": 0.8925,
+                "wilson95": [
+                  0.8583,
+                  0.9192
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 229,
+                "of": 400,
+                "share": 0.5725,
+                "wilson95": [
+                  0.5236,
+                  0.6201
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 155,
+                "of": 400,
+                "share": 0.3875,
+                "wilson95": [
+                  0.341,
+                  0.4361
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 225,
+                "of": 400,
+                "share": 0.5625,
+                "wilson95": [
+                  0.5135,
+                  0.6103
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 235,
+                "of": 400,
+                "share": 0.5875,
+                "wilson95": [
+                  0.5386,
+                  0.6347
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 155,
+                "of": 400,
+                "share": 0.3875,
+                "wilson95": [
+                  0.341,
+                  0.4361
+                ]
+              }
+            }
+          },
+          "8": {
+            "after": {
+              "certified_exact": {
+                "count": 117,
+                "of": 400,
+                "share": 0.2925,
+                "wilson95": [
+                  0.2501,
+                  0.3389
+                ]
+              },
+              "enumeration_complete": {
+                "count": 326,
+                "of": 400,
+                "share": 0.815,
+                "wilson95": [
+                  0.774,
+                  0.85
+                ]
+              },
+              "fastest_certified": {
+                "count": 291,
+                "of": 400,
+                "share": 0.7275,
+                "wilson95": [
+                  0.6819,
+                  0.7688
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 348,
+                "of": 400,
+                "share": 0.87,
+                "wilson95": [
+                  0.8335,
+                  0.8995
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 153,
+                "of": 400,
+                "share": 0.3825,
+                "wilson95": [
+                  0.3362,
+                  0.431
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 117,
+                "of": 400,
+                "share": 0.2925,
+                "wilson95": [
+                  0.2501,
+                  0.3389
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 209,
+                "of": 400,
+                "share": 0.5225,
+                "wilson95": [
+                  0.4736,
+                  0.571
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 227,
+                "of": 400,
+                "share": 0.5675,
+                "wilson95": [
+                  0.5185,
+                  0.6152
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 117,
+                "of": 400,
+                "share": 0.2925,
+                "wilson95": [
+                  0.2501,
+                  0.3389
+                ]
+              }
+            }
+          }
+        },
+        "by_p": {
+          "2": {
+            "after": {
+              "certified_exact": {
+                "count": 404,
+                "of": 700,
+                "share": 0.5771,
+                "wilson95": [
+                  0.5402,
+                  0.6132
+                ]
+              },
+              "enumeration_complete": {
+                "count": 608,
+                "of": 700,
+                "share": 0.8686,
+                "wilson95": [
+                  0.8415,
+                  0.8916
+                ]
+              },
+              "fastest_certified": {
+                "count": 581,
+                "of": 700,
+                "share": 0.83,
+                "wilson95": [
+                  0.8004,
+                  0.856
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 460,
+                "of": 700,
+                "share": 0.6571,
+                "wilson95": [
+                  0.6212,
+                  0.6914
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 451,
+                "of": 700,
+                "share": 0.6443,
+                "wilson95": [
+                  0.6081,
+                  0.6789
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 404,
+                "of": 700,
+                "share": 0.5771,
+                "wilson95": [
+                  0.5402,
+                  0.6132
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 516,
+                "of": 700,
+                "share": 0.7371,
+                "wilson95": [
+                  0.7033,
+                  0.7684
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 402,
+                "of": 700,
+                "share": 0.5743,
+                "wilson95": [
+                  0.5373,
+                  0.6104
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 404,
+                "of": 700,
+                "share": 0.5771,
+                "wilson95": [
+                  0.5402,
+                  0.6132
+                ]
+              }
+            }
+          },
+          "3": {
+            "after": {
+              "certified_exact": {
+                "count": 249,
+                "of": 700,
+                "share": 0.3557,
+                "wilson95": [
+                  0.3211,
+                  0.3919
+                ]
+              },
+              "enumeration_complete": {
+                "count": 642,
+                "of": 700,
+                "share": 0.9171,
+                "wilson95": [
+                  0.8944,
+                  0.9354
+                ]
+              },
+              "fastest_certified": {
+                "count": 541,
+                "of": 700,
+                "share": 0.7729,
+                "wilson95": [
+                  0.7404,
+                  0.8024
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 659,
+                "of": 700,
+                "share": 0.9414,
+                "wilson95": [
+                  0.9215,
+                  0.9565
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 412,
+                "of": 700,
+                "share": 0.5886,
+                "wilson95": [
+                  0.5517,
+                  0.6244
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 249,
+                "of": 700,
+                "share": 0.3557,
+                "wilson95": [
+                  0.3211,
+                  0.3919
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 370,
+                "of": 700,
+                "share": 0.5286,
+                "wilson95": [
+                  0.4915,
+                  0.5653
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 427,
+                "of": 700,
+                "share": 0.61,
+                "wilson95": [
+                  0.5734,
+                  0.6454
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 249,
+                "of": 700,
+                "share": 0.3557,
+                "wilson95": [
+                  0.3211,
+                  0.3919
+                ]
+              }
+            }
+          },
+          "4": {
+            "after": {
+              "certified_exact": {
+                "count": 242,
+                "of": 700,
+                "share": 0.3457,
+                "wilson95": [
+                  0.3114,
+                  0.3817
+                ]
+              },
+              "enumeration_complete": {
+                "count": 643,
+                "of": 700,
+                "share": 0.9186,
+                "wilson95": [
+                  0.896,
+                  0.9366
+                ]
+              },
+              "fastest_certified": {
+                "count": 543,
+                "of": 700,
+                "share": 0.7757,
+                "wilson95": [
+                  0.7434,
+                  0.8051
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 692,
+                "of": 700,
+                "share": 0.9886,
+                "wilson95": [
+                  0.9776,
+                  0.9942
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 415,
+                "of": 700,
+                "share": 0.5929,
+                "wilson95": [
+                  0.5561,
+                  0.6287
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 242,
+                "of": 700,
+                "share": 0.3457,
+                "wilson95": [
+                  0.3114,
+                  0.3817
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 344,
+                "of": 700,
+                "share": 0.4914,
+                "wilson95": [
+                  0.4545,
+                  0.5284
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 407,
+                "of": 700,
+                "share": 0.5814,
+                "wilson95": [
+                  0.5445,
+                  0.6174
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 242,
+                "of": 700,
+                "share": 0.3457,
+                "wilson95": [
+                  0.3114,
+                  0.3817
+                ]
+              }
+            }
+          },
+          "6": {
+            "after": {
+              "certified_exact": {
+                "count": 238,
+                "of": 700,
+                "share": 0.34,
+                "wilson95": [
+                  0.3059,
+                  0.3759
+                ]
+              },
+              "enumeration_complete": {
+                "count": 651,
+                "of": 700,
+                "share": 0.93,
+                "wilson95": [
+                  0.9087,
+                  0.9466
+                ]
+              },
+              "fastest_certified": {
+                "count": 528,
+                "of": 700,
+                "share": 0.7543,
+                "wilson95": [
+                  0.7211,
+                  0.7847
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 700,
+                "of": 700,
+                "share": 1.0,
+                "wilson95": [
+                  0.9945,
+                  1.0
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 385,
+                "of": 700,
+                "share": 0.55,
+                "wilson95": [
+                  0.513,
+                  0.5865
+                ]
+              }
+            },
+            "before": {
+              "certified_exact": {
+                "count": 238,
+                "of": 700,
+                "share": 0.34,
+                "wilson95": [
+                  0.3059,
+                  0.3759
+                ]
+              },
+              "enumeration_complete": null,
+              "fastest_certified": {
+                "count": 337,
+                "of": 700,
+                "share": 0.4814,
+                "wilson95": [
+                  0.4446,
+                  0.5184
+                ]
+              },
+              "fastest_is_return_bound": {
+                "count": 401,
+                "of": 700,
+                "share": 0.5729,
+                "wilson95": [
+                  0.5359,
+                  0.609
+                ]
+              },
+              "zeno_reports_exact": {
+                "count": 238,
+                "of": 700,
+                "share": 0.34,
+                "wilson95": [
+                  0.3059,
+                  0.3759
+                ]
+              }
+            }
+          }
+        },
+        "role": "crossed",
+        "run_configurations": {
+          "applied": 2800,
+          "central_points": 2391,
+          "enumeration_complete": {
+            "count": 2544,
+            "of": 2800,
+            "share": 0.9086,
+            "wilson95": [
+              0.8973,
+              0.9187
+            ]
+          },
+          "fronts_with_a_central_plan": 1247,
+          "fronts_with_a_run_point": 1247,
+          "plans_resimulated": 13262,
+          "points": 2391,
+          "rejected_by_zeno": 0,
+          "second_run_differs": 0
+        },
+        "transitions": {
+          "all_fast_end_only": {
+            "count": 304,
+            "fastest_above_return_bound": 69,
+            "fastest_is_return_bound": 235,
+            "of_which_no_central_plan": 108
+          },
+          "all_fastest_not_certified": {
+            "count": 607,
+            "fastest_is_return_bound": 470
+          },
+          "all_fastest_open_and_gaps_open": {
+            "count": 303,
+            "fastest_is_return_bound": 235
+          },
+          "improved": {
+            "count": 1247,
+            "of": 2800,
+            "share": 0.4454,
+            "wilson95": [
+              0.427,
+              0.4638
+            ]
+          },
+          "improved_fast_end_only": {
+            "count": 153,
+            "fastest_above_return_bound": 26,
+            "fastest_is_return_bound": 127,
+            "of_which_no_central_plan": 0
+          },
+          "improved_fastest_not_certified": {
+            "count": 407,
+            "fastest_is_return_bound": 339
+          },
+          "improved_fastest_open_and_gaps_open": {
+            "count": 254,
+            "fastest_is_return_bound": 212
+          },
+          "improved_fastest_point": 948,
+          "improved_states_after": {
+            "bracket_both": 254,
+            "bracket_fastest_only": 153,
+            "bracket_gaps_only": 310,
+            "certified": 0,
+            "exact_no_certificate": 530
+          },
+          "improved_states_before": {
+            "bracket_both": 399,
+            "bracket_fastest_only": 634,
+            "bracket_gaps_only": 214,
+            "certified": 0,
+            "exact_no_certificate": 0
+          },
+          "instances": 2800,
+          "states": {
+            "bracket_both -> bracket_both": 240,
+            "bracket_both -> bracket_fastest_only": 27,
+            "bracket_both -> bracket_gaps_only": 132,
+            "bracket_both -> exact_no_certificate": 49,
+            "bracket_fastest_only -> bracket_both": 63,
+            "bracket_fastest_only -> bracket_fastest_only": 277,
+            "bracket_fastest_only -> bracket_gaps_only": 56,
+            "bracket_fastest_only -> exact_no_certificate": 389,
+            "bracket_gaps_only -> bracket_gaps_only": 342,
+            "bracket_gaps_only -> exact_no_certificate": 92,
+            "certified -> certified": 1133
+          }
+        }
+      }
+    },
+    "problem_examples": [],
+    "problems": 0,
+    "truth": {
+      "asymmetric-between-hubs": {
+        "after": {
+          "contradictions": [],
+          "failed": [],
+          "fastest_is_true_fastest": {
+            "count": 180,
+            "of": 180,
+            "share": 1.0,
+            "wilson95": [
+              0.9791,
+              1.0
+            ]
+          },
+          "instances": 180,
+          "items": {
+            "bound": 666
+          },
+          "missed": [],
+          "missed_count": 0,
+          "plan_missing": 0,
+          "true_front": {
+            "count": 180,
+            "of": 180,
+            "share": 1.0,
+            "wilson95": [
+              0.9791,
+              1.0
+            ]
+          },
+          "unresolved": 0
+        },
+        "before": {
+          "contradictions": [],
+          "failed": [],
+          "fastest_is_true_fastest": {
+            "count": 89,
+            "of": 180,
+            "share": 0.4944,
+            "wilson95": [
+              0.4223,
+              0.5668
+            ]
+          },
+          "instances": 180,
+          "items": {
+            "bound": 387,
+            "plan": 146
+          },
+          "missed": [
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 3,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 77,
+                  "true_fastest": 70,
+                  "truth": 108
+                },
+                {
+                  "cost": 127,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 81,
+                  "true_fastest": null,
+                  "truth": 108
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 6,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 77,
+                  "true_fastest": 67,
+                  "truth": 31
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 10,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 69,
+                  "true_fastest": 68,
+                  "truth": 47
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 27,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 78,
+                  "true_fastest": 72,
+                  "truth": 79
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 28,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 74,
+                  "true_fastest": 72,
+                  "truth": 45
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 0,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 65,
+                  "true_fastest": 54,
+                  "truth": 122
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 2,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 65,
+                  "true_fastest": 62,
+                  "truth": 42
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 3,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 73,
+                  "true_fastest": 62,
+                  "truth": 122
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 4,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 73,
+                  "true_fastest": 62,
+                  "truth": 164
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 5,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 74,
+                  "true_fastest": 65,
+                  "truth": 102
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 6,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 78,
+                  "true_fastest": 76,
+                  "truth": 162
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 9,
+              "items": [
+                {
+                  "cost": 32,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 67,
+                  "true_fastest": null,
+                  "truth": 24
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 11,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 61,
+                  "true_fastest": 58,
+                  "truth": 84
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 13,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 61,
+                  "true_fastest": 58,
+                  "truth": 60
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 14,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 86,
+                  "true_fastest": 66,
+                  "truth": 122
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 15,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 70,
+                  "true_fastest": 59,
+                  "truth": 40
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 16,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 73,
+                  "true_fastest": 73,
+                  "truth": 182
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 18,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 79,
+                  "true_fastest": 70,
+                  "truth": 92
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 22,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 80,
+                  "true_fastest": 71,
+                  "truth": 18
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 23,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 80,
+                  "true_fastest": 71,
+                  "truth": 60
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 24,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 70,
+                  "true_fastest": 65,
+                  "truth": 196
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 25,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 95,
+                  "true_fastest": 88,
+                  "truth": 194
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 26,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 65,
+                  "true_fastest": 62,
+                  "truth": 62
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 29,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 63,
+                  "true_fastest": 60,
+                  "truth": 112
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 4,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 78,
+                  "true_fastest": 77,
+                  "truth": 110
+                },
+                {
+                  "cost": 106,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 80,
+                  "true_fastest": null,
+                  "truth": 80
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 6,
+              "items": [
+                {
+                  "cost": 76,
+                  "hub_only": false,
+                  "item": 1,
+                  "level": 71,
+                  "true_fastest": null,
+                  "truth": 62
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 7,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 67,
+                  "true_fastest": 62,
+                  "truth": 89
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 8,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 74,
+                  "true_fastest": 71,
+                  "truth": 97
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 10,
+              "items": [
+                {
+                  "cost": 66,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 82,
+                  "true_fastest": null,
+                  "truth": 36
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 11,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 71,
+                  "true_fastest": 66,
+                  "truth": 100
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 15,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 69,
+                  "true_fastest": 69,
+                  "truth": 84
+                },
+                {
+                  "cost": 98,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 71,
+                  "true_fastest": null,
+                  "truth": 58
+                },
+                {
+                  "cost": 72,
+                  "hub_only": false,
+                  "item": 1,
+                  "level": 73,
+                  "true_fastest": null,
+                  "truth": 58
+                },
+                {
+                  "cost": 59,
+                  "hub_only": false,
+                  "item": 2,
+                  "level": 75,
+                  "true_fastest": null,
+                  "truth": 58
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 16,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 71,
+                  "true_fastest": 70,
+                  "truth": 118
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 23,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 80,
+                  "true_fastest": 72,
+                  "truth": 96
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 24,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 70,
+                  "true_fastest": 67,
+                  "truth": 148
+                }
+              ],
+              "n": 3,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 0,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 67,
+                  "true_fastest": 62,
+                  "truth": 20
+                }
+              ],
+              "n": 3,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 1,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 77,
+                  "true_fastest": 62,
+                  "truth": 80
+                }
+              ],
+              "n": 3,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 2,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 74,
+                  "true_fastest": 60,
+                  "truth": 108
+                }
+              ],
+              "n": 3,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 4,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 68,
+                  "true_fastest": 63,
+                  "truth": 130
+                }
+              ],
+              "n": 3,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 7,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 63,
+                  "true_fastest": 56,
+                  "truth": 156
+                }
+              ],
+              "n": 3,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "asymmetric-between-hubs",
+              "index": 8,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 71,
+                  "true_fastest": 60,
+                  "truth": 88
+                }
+              ],
+              "n": 3,
+              "p": 3,
+              "t": 4
+            }
+          ],
+          "missed_count": 94,
+          "plan_missing": 94,
+          "true_front": {
+            "count": 86,
+            "of": 180,
+            "share": 0.4778,
+            "wilson95": [
+              0.406,
+              0.5504
+            ]
+          },
+          "unresolved": 0
+        }
+      },
+      "ns-crossed": {
+        "after": {
+          "contradictions": [],
+          "failed": [],
+          "fastest_is_true_fastest": {
+            "count": 600,
+            "of": 600,
+            "share": 1.0,
+            "wilson95": [
+              0.9936,
+              1.0
+            ]
+          },
+          "instances": 600,
+          "items": {
+            "bound": 1938
+          },
+          "missed": [],
+          "missed_count": 0,
+          "plan_missing": 0,
+          "true_front": {
+            "count": 600,
+            "of": 600,
+            "share": 1.0,
+            "wilson95": [
+              0.9936,
+              1.0
+            ]
+          },
+          "unresolved": 0
+        },
+        "before": {
+          "contradictions": [],
+          "failed": [],
+          "fastest_is_true_fastest": {
+            "count": 458,
+            "of": 600,
+            "share": 0.7633,
+            "wilson95": [
+              0.7277,
+              0.7956
+            ]
+          },
+          "instances": 600,
+          "items": {
+            "bound": 1546,
+            "plan": 217
+          },
+          "missed": [
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 12,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 27,
+                  "true_fastest": 26,
+                  "truth": 23
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 14,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 23,
+                  "true_fastest": 22,
+                  "truth": 23
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 15,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 24,
+                  "true_fastest": 24,
+                  "truth": 41
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 25,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 30,
+                  "true_fastest": 29,
+                  "truth": 21
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 31,
+              "items": [
+                {
+                  "cost": 9,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 19,
+                  "true_fastest": null,
+                  "truth": 6
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 45,
+              "items": [
+                {
+                  "cost": 24,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 14,
+                  "true_fastest": null,
+                  "truth": 23
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 46,
+              "items": [
+                {
+                  "cost": 31,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 24,
+                  "true_fastest": null,
+                  "truth": 30
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 61,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 25,
+                  "true_fastest": 24,
+                  "truth": 33
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 64,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 16,
+                  "true_fastest": 15,
+                  "truth": 21
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 65,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 16,
+                  "true_fastest": 15,
+                  "truth": 16
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 75,
+              "items": [
+                {
+                  "cost": 24,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 22,
+                  "true_fastest": null,
+                  "truth": 16
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 76,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 20,
+                  "true_fastest": 19,
+                  "truth": 42
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 91,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 26,
+                  "true_fastest": 25,
+                  "truth": 6
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 97,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 22,
+                  "true_fastest": 19,
+                  "truth": 23
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 98,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 28,
+                  "true_fastest": 27,
+                  "truth": 33
+                }
+              ],
+              "n": 2,
+              "p": 2,
+              "t": 3
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 0,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 26,
+                  "true_fastest": 26,
+                  "truth": 36
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 2,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 23,
+                  "true_fastest": 22,
+                  "truth": 30
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 3,
+              "items": [
+                {
+                  "cost": 24,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 19,
+                  "true_fastest": null,
+                  "truth": 16
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 5,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 24,
+                  "true_fastest": 24,
+                  "truth": 48
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 9,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 17,
+                  "true_fastest": 16,
+                  "truth": 32
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 10,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 13,
+                  "true_fastest": 11,
+                  "truth": 16
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 11,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 22,
+                  "true_fastest": 21,
+                  "truth": 42
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 12,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 20,
+                  "true_fastest": 19,
+                  "truth": 26
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 16,
+              "items": [
+                {
+                  "cost": 23,
+                  "hub_only": false,
+                  "item": 1,
+                  "level": 18,
+                  "true_fastest": null,
+                  "truth": 18
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 19,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 34,
+                  "true_fastest": 33,
+                  "truth": 26
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 20,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 22,
+                  "true_fastest": 21,
+                  "truth": 22
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 23,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 29,
+                  "true_fastest": 26,
+                  "truth": 8
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 27,
+              "items": [
+                {
+                  "cost": 21,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 24,
+                  "true_fastest": null,
+                  "truth": 18
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 28,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 21,
+                  "true_fastest": 20,
+                  "truth": 16
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 30,
+              "items": [
+                {
+                  "cost": 31,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 17,
+                  "true_fastest": null,
+                  "truth": 30
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 31,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 17,
+                  "true_fastest": 14,
+                  "truth": 6
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 32,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 25,
+                  "true_fastest": 23,
+                  "truth": 8
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 36,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 21,
+                  "true_fastest": 19,
+                  "truth": 24
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 37,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 21,
+                  "true_fastest": 20,
+                  "truth": 48
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 39,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 18,
+                  "true_fastest": 17,
+                  "truth": 16
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 43,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 15,
+                  "true_fastest": 14,
+                  "truth": 24
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 44,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 15,
+                  "true_fastest": 14,
+                  "truth": 14
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 46,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 25,
+                  "true_fastest": 22,
+                  "truth": 24
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 49,
+              "items": [
+                {
+                  "cost": null,
+                  "hub_only": false,
+                  "item": "fastest",
+                  "level": 20,
+                  "true_fastest": 19,
+                  "truth": 44
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            },
+            {
+              "cheapest_is_floor": true,
+              "family": "ns-crossed",
+              "index": 51,
+              "items": [
+                {
+                  "cost": 27,
+                  "hub_only": false,
+                  "item": 0,
+                  "level": 22,
+                  "true_fastest": null,
+                  "truth": 18
+                }
+              ],
+              "n": 2,
+              "p": 3,
+              "t": 4
+            }
+          ],
+          "missed_count": 184,
+          "plan_missing": 184,
+          "true_front": {
+            "count": 416,
+            "of": 600,
+            "share": 0.6933,
+            "wilson95": [
+              0.6553,
+              0.7289
+            ]
+          },
+          "unresolved": 0
+        }
+      }
+    },
+    "truth_models": {
+      "distinct": 1058,
+      "fronts": 1560
+    }
+  },
+  "passed": true,
+  "refutes": [],
+  "seed": 0,
+  "sizes": {
+    "cells": "E15's cells with t = p + 1 and p >= 2: n in [2, 3, 4, 5, 6, 8, 12], p in [2, 3, 4, 6]; 28 cells per family",
+    "draws": "E15's: bench/tools/pool.py draw_one, spec seed 10000 n + 100 p + t, draws 0..N-1",
+    "families": {
+      "asymmetric-between-hubs": {
+        "instances_per_cell": 100,
+        "role": "crossed"
+      },
+      "asymmetric-beyond-goal": {
+        "instances_per_cell": 20,
+        "role": "control, aligned"
+      },
+      "ns-aligned": {
+        "instances_per_cell": 20,
+        "role": "control, aligned"
+      },
+      "ns-crossed": {
+        "instances_per_cell": 100,
+        "role": "crossed"
+      }
+    },
+    "limits": {
+      "checker_timeout_s": 120,
+      "processes": 4,
+      "refine_seconds": 10,
+      "threads": 1,
+      "zeno_timeout_s": 300
+    },
+    "overrides": {
+      "ZS_E15_INSTANCES": null,
+      "ZS_E15_NS": null
+    },
+    "truth": "E15's flow cells with t = p + 1 and p >= 2 (n in [2, 3, 4], (p, t) in (2, 3), (3, 4)), the first {'ns-crossed': 100, 'asymmetric-between-hubs': 30} draws of each cell, both arms; CP-SAT, one thread, 300 s per model"
+  },
+  "tests": []
+}

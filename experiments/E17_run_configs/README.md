@@ -96,4 +96,75 @@ a certified gap or fastest point of either arm; or if an instance fails.
 The tables are in `../results/E17_run_configs/tables.md`, written by `run.py`; the numbers below
 are theirs.
 
-RESULTS_PLACEHOLDER
+The run passed: 0 problems, 0 contradictions, 6,720 instances in each arm, none failed. It took
+12 minutes on 4 processes. The *before* arm repeats E15's committed counts on these cells (506 and
+1,133 exact fronts, 593 and 1,567 fastest points certified).
+
+| | `asymmetric-between-hubs` before | after | `ns-crossed` before | after |
+|---|---|---|---|---|
+| points are the front of all plans (flow model; 180 and 600 fronts) | 86 (47.8%) | 180 (100%) | 416 (69.3%) | 600 (100%) |
+| fastest point is the fastest of all plans (the same sample) | 89 (49.4%) | 180 (100%) | 458 (76.3%) | 600 (100%) |
+| whole front certified exact, of 2,800 | 506 (18.1%) | 506 (18.1%) | 1,133 (40.5%) | 1,133 (40.5%) |
+| front exact by zeno's bounds, certificate or not | 506 (18.1%) | 951 (34.0%) | 1,133 (40.5%) | 1,663 (59.4%) |
+| fastest point certified | 593 (21.2%) | 1,418 (50.6%) | 1,567 (56.0%) | 2,193 (78.3%) |
+| fastest achieved makespan = B | 443 (15.8%) | 1,813 (64.8%) | 1,637 (58.5%) | 2,511 (89.7%) |
+| width at the fast end, mean over all fronts | 16.56 | 9.72 | 4.82 | 4.04 |
+| M_1 over the lower bound where the fastest point is not certified: median, 90% | 1.38, 1.65 | 1.13, 1.38 | 1.50, 1.78 | 1.38, 1.73 |
+| zeno's wall time: median, 90%, max (s) | 0.012, 0.06, 0.31 | 0.014, 0.45, 0.71 | 0.007, 0.02, 0.11 | 0.004, 0.21, 0.51 |
+
+**The plans.** On the sample (n ≤ 4, where the enumeration is complete) the achieved points are the
+front of all plans on every instance, 780 of 780; before, on 502. No case was found where the run
+configurations miss a point of the flow model's front. This agrees with Theorem 7.7 and does not
+prove it. Over all cells the run configurations change 2,061 of the 2,800 fronts of the map family
+(73.6%) and 1,247 of the random tables (44.5%), with 8,000 and 2,391 new points; the fastest point
+is faster on 1,975 and 948 of them. Every front they change has a plan that flies between central
+cities. Each of the 29,858 plans of the two crossed families passes the experiment's simulator,
+and `zeno`'s own simulator dropped none.
+
+**The aligned controls.** 560 and 560 instances, all certified exact in both arms, no front
+changed, no run configuration kept: as Theorem 5.12 says.
+
+**Certificates.** The number of certified fronts does not move: 506 and 1,133. A front that was
+certified is unchanged, and no front that the run configurations change gets a certificate, because
+its plans fly between central cities and the format holds no central flights. 445 and 530 fronts
+(975) are now exact by `zeno`'s bounds (the work bound or prices at the fast end, lemma R or prices
+on every gap) without a certificate. They are what a certificate format with central flights
+would add at once: certified fronts would go from 18.1% to 34.0% and from 40.5% to 59.4%.
+
+**Where the bounds are missing now.** Of the 3,308 fronts that changed:
+
+| After the change | `asymmetric-between-hubs` | `ns-crossed` | Both |
+|---|---|---|---|
+| certified exact | 0 | 0 | 0 |
+| exact by the bounds, no certificate | 445 | 530 | 975 |
+| bracket only for lack of a bound at the fast end (every gap certified) | 336 | 153 | 489 |
+| — of which the fastest point is B | 208 | 127 | 335 |
+| — of which the fastest point is above B | 128 | 26 | 154 |
+| bracket: the fastest point certified, some gap not | 428 | 310 | 738 |
+| bracket: neither | 852 | 254 | 1,106 |
+| — of which the fastest point is B | 397 | 212 | 609 |
+
+Over all 5,600 fronts of the after arm, 749 are brackets only for lack of a bound at the fast end;
+the fastest point is B on 450 of them, of which 115 have no plan that flies between central
+cities (7 and 108). The fastest point is not certified on 1,989 fronts, and is B on 1,083 of them.
+
+So the return bound of Theorem 7.2, as a bound that `zeno` could use, would certify 1,083 more
+fastest points (from 3,611 to 4,694 of 5,600) and make 450 more fronts exact, 335 of them among the
+fronts that the run configurations changed. Only 115 of those 450 could have a certificate in
+today's format. The fronts whose fastest point is above B (299 of the 749) need the makespans of
+the run configurations themselves as a bound, that is Theorem 7.7, or better prices.
+
+**By n and p** (`tables.md`). The share of fastest points at B grows with p: 21%, 58%, 82%, 98% for
+p = 2, 3, 4, 6 on the map family, as Corollary 7.4 says it should (with enough planes every flight
+of a best return route has its own plane). It falls with n, from 88% at n = 2 to 35% at n = 12 on
+the map family, where two things mix: more cities give longer best routes, and the enumeration is
+cut.
+
+**The limit of the enumeration.** It is complete on every instance with n ≤ 5, on 89% and 99% at
+n = 6, 31% and 82% at n = 8, and 8% and 55% at n = 12 (map family, random tables). Beyond n = 5 the
+after arm is therefore a lower estimate of what the run configurations give: the routes through
+many cities are not all tried. The work limit costs up to 0.7 s per instance.
+
+**What E17 does not show.** Instances with more than four cities have no flow-model truth here.
+Both crossed families satisfy the triangle inequality; Theorem 7.7 needs it, and nothing is
+measured without it. Durations are at least 1.

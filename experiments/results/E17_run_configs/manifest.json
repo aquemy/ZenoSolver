@@ -1,0 +1,29 @@
+{
+  "binaries": {
+    "build/release/zeno": "8a451c64a764d6f226fc419b6e1884fdaf7c9767ff6d2e790c54547cb40e3600",
+    "lean/.lake/build/bin/zeno-check": "2ee92ba673df7d1265f804a3e536836379bbdfa840513f11f25590c76326ca71"
+  },
+  "claim": "exp-e17-run-configs",
+  "cpus": 16,
+  "created_at": "2026-12-03T11:04:43+00:00",
+  "experiment": "E17_run_configs",
+  "figures": [
+    "E17_run_configs/run_configs.png",
+    "E17_run_configs/run_configs.svg"
+  ],
+  "git_dirty": false,
+  "git_sha": "3f868192fc6deef62b3b1273a982b39a8937f958",
+  "host": "proofs-ws.local",
+  "passed": true,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "runtime_s": 730.0,
+  "seed": 0,
+  "versions": {
+    "cxx": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "lean": "leanprover/lean4:v4.36.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "python": "3.13.11"
+  }
+}
