@@ -82,8 +82,8 @@ non-symmetric instance: 12 achieved points; fastest makespan certified; 11 of 11
 ```
 
 When the fastest makespan is certified and every gap is closed, the printed points are the exact
-front, under the listed assumption when a bound needs one. Two assumptions on the central flights
-make the bounds hold, and `zeno` tests both on the instance:
+front, under the listed assumption when a bound needs one. These assumptions on the central flights
+make the bounds hold, and `zeno` tests each on the instance:
 
 - `A1-NS`: central flights are no faster than through a hub. The default table satisfies it;
 - `T+AL`: the central flights satisfy the hub triangles (T), which the triangle inequality implies,
@@ -93,7 +93,11 @@ make the bounds hold, and `zeno` tests both on the instance:
 - `T`: the hub triangles (T) alone, enough for the work bound and the price bound
   ({{< node "Proposition 3.7" >}}, {{< node "Proposition 3.8" >}}). A summary line can then end
   with `the front is exact, assuming T`, or `assuming A1-NS and T` when both kinds of bound were
-  used.
+  used;
+- `H`: one plane, and central flights that satisfy the hub triangles through $C_I$ (H), whatever
+  the durations, crossed or not. The front of all plans is then that of the odd multisets of
+  $2t - 1$ landings ({{< node "Corollary 5.18" >}}), and every bound of the certificate is of the
+  kind `odd` ({{< node "Theorem 8.11" >}}).
 
 Stderr first says whether the durations are aligned. With a central-flight table it then says which
 of the two applies, for example on an aligned instance whose table violates (A1-NS):
@@ -104,8 +108,20 @@ central flights violate (A1-NS) but satisfy the hub triangles (T), and the durat
 non-symmetric instance: 5 achieved points; fastest makespan certified; 4 of 4 gaps certified; the front is exact, assuming T+AL
 ```
 
-With a crossed pair of cities it counts the crossed pairs and names one. If the table violates
-(A1-NS) as well, only the relaxation (lemma R), the work bound ({{< node "Proposition 3.7" >}})
+With one plane under (H), stderr names the corollary instead, and no gap is left open, even with
+crossed pairs (`tests/aligned/one-plane-crossed.dat`: $d = (1, 4, 5)$, $\bar d = (9, 4, 5)$,
+$c = (7, 3, 1)$, a central table within the triangle inequality that violates (A1-NS)):
+
+```sh
+zeno -n 3 -t 3 -p 1 -d tests/aligned/one-plane-crossed.dat
+```
+```text
+hub durations are not aligned: 2 crossed pairs of cities, for example c1 and c2 (d 1 < 4, dbar 9 > 4)
+one plane, and the central flights satisfy the hub triangles through C_I (H): the front of all plans is the front of the odd multisets of 2t - 1 landings, a landing at x weighing d_x + dbar_x, whatever the durations to C_G (Corollary 5.18)
+non-symmetric instance: 6 achieved points; fastest makespan certified; 5 of 5 gaps certified; the front is exact, assuming H
+```
+
+With two planes or more and a crossed pair of cities, if the table violates (A1-NS) as well, only the relaxation (lemma R), the work bound ({{< node "Proposition 3.7" >}})
 and, under (T), the price bound ({{< node "Proposition 3.8" >}}) count, and the front is reported as
 a bracket unless they close it: with a crossed pair, a plan
 through a central flight can beat every point listed ({{< node "Example 5.10" >}}). On the instance
@@ -175,7 +191,8 @@ gap" or "the exact balanced program gave up" (a limit of `SolveOptions` was reac
   sizes in which every group weighs at most $T$, a landing at $x$ weighing $d_x + \bar d_x$; the
   levels are makespans. Any durations are accepted, symmetric or not. The front is exact when the
   central flights satisfy the hub triangles through $C_I$, (H), or (A1-NS); with a central-flight
-  table stderr says which holds, or warns. With one plane it is the whole front. With `--plans`,
+  table stderr says which holds, or warns. With one plane it is the whole front, which the default
+command also gives, with a certificate. With `--plans`,
   every point gets a plan in which every plane flies its group as crossings
   `CI->x->CG` (carrying a new passenger) and `CG->x->CI` (empty), checked by simulation and
   free of hand-overs. `--stats` prints the range of levels and the number evaluated. It writes no
@@ -268,7 +285,9 @@ certificate accepted, assuming S
 [format](certificates.qmd). On success it prints the assumptions the accepted obligations
 needed (`S`: symmetric durations; `A1`: central flights no faster than through a hub, needed by
 `forest` gaps; `A1-NS`, or `T+AL`, for the version 2 kinds other than `relaxed`; `T`, for the
-`work` bound on the fastest point and the `price` gaps). A certificate that lists `T+AL` states
+`work` bound on the fastest point and the `price` gaps; `H`, for the `odd` bounds of one plane,
+with a line saying that the certificate has one plane and that the Lean checker is proved sound for
+such tables). A certificate that lists `T+AL` states
 that its durations are aligned: `zeno check` tests it, and rejects the certificate if a pair of
 cities is crossed. When a certificate uses `price` gaps, it also says that it verified their prices
 on the least central table that the hub triangles (T) allow. On failure it prints one
