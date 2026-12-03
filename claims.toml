@@ -588,6 +588,16 @@ lean_partial = "ZenoFront.endTime_le_of_forall_arr_le, ZenoFront.Feasible.arr_le
 paper        = "Theorem 5.21, doc/theory/exact-front.md §5; Theorem 3.1 of doc/theory/guarantees.md"
 created      = "2026-12-03"
 
+[claims.thm-fastest-point-dvd]
+label        = "Theorem 5.22"
+kind         = "theorem"
+statement    = "Theorem 5.22 (the fastest point when p divides t): Let t = q·p with q ≥ 1 and p ≥ 1, Φ₀ = min_x w_x with w_x = d_x + d̄_x, and x₀ a central city with w_{x₀} = Φ₀. (a) For all durations and every central table, some feasible plan has makespan (2q − 1)·Φ₀ and cost s·c_{x₀}; under (H), or under (H) for the durations to C_G, every feasible plan has makespan at least (2q − 1)·Φ₀, which is the bound W of Proposition 3.7(b). (b) Assume (T), and d_x ≥ 1 and d̄_x ≥ 1 for every central city; let c₀ = min{c_x : w_x = Φ₀}. Every feasible plan of makespan at most (2q − 1)·Φ₀ costs at least s·c₀, and every leg of it that leaves a hub lands in a city x with w_x = Φ₀. So (s·c₀, (2q − 1)·Φ₀) is the point of a feasible plan, no feasible plan is faster, and no feasible plan with this makespan is cheaper: it is the point of 𝓕 with the least makespan. Lean form: the plans are Plan n (q·p) p; x₀ is a city with w_{x₀} ≤ w_i for all i, and in (b) with c_{x₀} ≤ c_i for every i with w_i = w_{x₀}, so c₀ = c_{x₀} and Φ₀ = w_{x₀}."
+status       = "math.machine-checked"
+lean         = "ZenoFront.exists_plan_replicate, ZenoFront.workBound_of_dvd, ZenoFront.fastest_makespan_of_dvd, ZenoFront.Feasible.wcross_eq_of_src_isHub, ZenoFront.Feasible.fastest_cost_of_dvd, ZenoFront.fastest_point_of_dvd, ZenoFront.minimal_achievable_fastest_of_dvd"
+lean_partial = "ZenoFront.Feasible.fastest_le_makespan_of_dvd, ZenoFront.minOf_wcross_eq, ZenoFront.Network.IsPotential.legRise_add_legFall_eq, ZenoFront.Feasible.mul_le_sum_riseSum, ZenoFront.Feasible.legRise_add_legFall_eq_of_makespan_le, ZenoFront.hubDepartures, ZenoFront.hubDepartures_add_final, ZenoFront.PlaneFeasible.hubDepartures_eq, ZenoFront.Feasible.le_sum_hubDepartures, ZenoFront.hubDepartures_mul_le_landCostSum"
+paper        = "Theorem 5.22, doc/theory/exact-front.md §5; Theorem 3.2 of doc/theory/guarantees.md"
+created      = "2026-12-03"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

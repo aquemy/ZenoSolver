@@ -251,7 +251,8 @@ particular under (AΔ), instead of (A1-NS) (Theorem 5.12, Corollary 5.13). With 
 pick-up waits harmfully, and the front is read off the role loads (Corollary 5.19); with five, harmful
 waiting occurs within the triangle inequality (Example 5.20). For every central table under (H),
 crossed pairs of cities included, the front with as many planes as passengers is that of the points
-$(t\,c_x, d_x + \bar d_x)$ of the cities (Theorem 5.21).
+$(t\,c_x, d_x + \bar d_x)$ of the cities (Theorem 5.21); under (T), when $p$ divides $t$, the fastest
+point of the front is known in closed form (Theorem 5.22).
 '''
 
 [[node]]
@@ -358,6 +359,11 @@ lean = ["ZenoFront.TriWaiting.net_ATri", "ZenoFront.TriWaiting.net_A1NS", "ZenoF
 section = "nonsymmetric"
 label = "Theorem 5.21"
 lean = ["ZenoFront.exists_plan_replicate", "ZenoFront.Feasible.exists_pax_cross_landing", "ZenoFront.Feasible.exists_cross_city_mul_cost_le", "ZenoFront.crossPoints", "ZenoFront.crossPoints_subset_achievable", "ZenoFront.achievable_dominated_crossPoints", "ZenoFront.minimal_achievable_iff_crossPoints_of_eq"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.22"
+lean = ["ZenoFront.workBound_of_dvd", "ZenoFront.Feasible.fastest_le_makespan_of_dvd", "ZenoFront.fastest_makespan_of_dvd", "ZenoFront.Network.IsPotential.legRise_add_legFall_eq", "ZenoFront.Feasible.mul_le_sum_riseSum", "ZenoFront.Feasible.legRise_add_legFall_eq_of_makespan_le", "ZenoFront.Feasible.wcross_eq_of_src_isHub", "ZenoFront.hubDepartures", "ZenoFront.hubDepartures_add_final", "ZenoFront.Feasible.le_sum_hubDepartures", "ZenoFront.Feasible.fastest_cost_of_dvd", "ZenoFront.fastest_point_of_dvd", "ZenoFront.minimal_achievable_fastest_of_dvd"]
 
 [[section]]
 id = "algorithm"

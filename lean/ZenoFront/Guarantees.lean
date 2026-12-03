@@ -22,6 +22,17 @@ included (no symmetry, no alignment, no (A1-NS)). `w_x = d_x + d̄_x` is the cro
   a city `y` with `w_y` at most the makespan (the crossing bound, `exists_cross_landing`), and the
   legs of different passengers are different legs. The upper side is the plan in which every plane
   carries one passenger through one city (`exists_plan_replicate`, from `exists_noHandover_plan`).
+* **`p` divides `t`: the fastest point** (`fastest_point_of_dvd`). Under (T), with every hub
+  duration at least `1` and `t = q · p`, `q, p ≥ 1`: the least makespan of a feasible plan is
+  `(2q − 1) · Φ₀`, `Φ₀ = min_x w_x`, and the least cost of a plan with that makespan is
+  `(2t − p) · c₀`, `c₀` the least cost of a city with `w_x = Φ₀`. The makespan
+  (`fastest_makespan_of_dvd`) needs the hub triangles through one hub only and no condition on the
+  durations: the work bound is `(2q − 1) · Φ₀` (`workBound_of_dvd`), and `2q − 1` crossings of a
+  fastest city per plane reach it. The cost is the case of equality of the work bound
+  (`Feasible.legRise_add_legFall_eq_of_makespan_le`): at that makespan every leg changes every
+  potential by exactly its duration, so every leg that leaves a hub lands in a city with
+  `w_x = Φ₀` (`Feasible.wcross_eq_of_src_isHub`), and there are at least `2t − p` such legs
+  (`Feasible.le_sum_hubDepartures`).
 -/
 
 @[expose] public section
@@ -138,5 +149,270 @@ theorem minimal_achievable_iff_crossPoints_of_eq {N : Network n} (hL : N.ATriHub
     Minimal (· ∈ achievable N c t t) x ↔ Minimal (· ∈ crossPoints N c t) x :=
   (minimal_iff_of_subset_of_dominated (crossPoints_subset_achievable N c ht)
     (achievable_dominated_crossPoints hL c ht) x).symm
+
+/-! ### The work bound when `p` divides `t` -/
+
+/-- When `p` divides `t`, the work bound is `(2q − 1) · min_i (d i + d̄ i)` with `q = t / p`. -/
+theorem workBound_of_dvd (d dbar : Fin n → ℕ) (q : ℕ) (hp : 1 ≤ p) :
+    workBound d dbar (q * p) p = (2 * q - 1) * minOf (fun i => d i + dbar i) := by
+  unfold workBound
+  generalize minOf (fun i => d i + dbar i) = Φ
+  have e : (2 * (q * p) - p) * Φ = p * ((2 * q - 1) * Φ) := by
+    have : 2 * (q * p) - p = p * (2 * q - 1) := by
+      rw [Nat.mul_sub, Nat.mul_one]
+      congr 1
+      ring
+    rw [this, Nat.mul_assoc]
+  rw [e, Nat.add_sub_assoc hp, Nat.mul_add_div (by omega), Nat.div_eq_of_lt (by omega),
+    Nat.add_zero]
+
+/-- **The fastest makespan when `p` divides `t`: the lower side.** Under the hub triangles through
+`C_I` or through `C_G`, with `t = q · p` and `p ≥ 1`, every feasible plan has makespan at least
+`(2q − 1) · Φ₀`, `Φ₀ = min_x w_x`. -/
+theorem Feasible.fastest_le_makespan_of_dvd {N : Network n} (h : N.ATriHub ∨ N.ATriHubGoal)
+    {q : ℕ} (hp : 1 ≤ p) {P : Plan n (q * p) p} (hP : Feasible N P) :
+    (2 * q - 1) * minOf N.wcross ≤ planMakespan P := by
+  have := hP.workBound_le_makespan h
+  rwa [workBound_of_dvd N.d N.dbar q hp] at this
+
+/-- The least crossing weight is the weight of a city that minimises it. -/
+theorem minOf_wcross_eq {N : Network n} {x₀ : Fin n} (hw : ∀ i, N.wcross x₀ ≤ N.wcross i) :
+    minOf N.wcross = N.wcross x₀ := by
+  refine le_antisymm (minOf_le _ x₀) ?_
+  have h : 0 < n := Fin.pos x₀
+  simp only [minOf, h, dite_true]
+  exact (Finset.le_inf'_iff _ _).mpr fun i _ => hw i
+
+/-- **The fastest makespan when `p` divides `t`.** Under the hub triangles through `C_I` or
+through `C_G`, with `t = q · p`, `q ≥ 1`, `p ≥ 1` and `x₀` a city of least crossing weight: some
+feasible plan has makespan `(2q − 1) · w_{x₀}` (and cost `(2t − p) · c_{x₀}`), and no feasible plan
+is faster. -/
+theorem fastest_makespan_of_dvd {N : Network n} (h : N.ATriHub ∨ N.ATriHubGoal) (c : Fin n → ℕ)
+    {q : ℕ} (hq : 1 ≤ q) (hp : 1 ≤ p) {x₀ : Fin n} (hw : ∀ i, N.wcross x₀ ≤ N.wcross i) :
+    ((2 * (q * p) - p) * c x₀, (2 * q - 1) * N.wcross x₀) ∈ achievable N c (q * p) p ∧
+      ∀ y ∈ achievable N c (q * p) p, (2 * q - 1) * N.wcross x₀ ≤ y.2 := by
+  constructor
+  · have hodd : Odd (2 * q - 1) := ⟨q - 1, by omega⟩
+    have hsize : p * (2 * q - 1) = 2 * (q * p) - p := by
+      rw [Nat.mul_sub, Nat.mul_one]
+      congr 1
+      ring
+    obtain ⟨P, hP, hc, hm⟩ := exists_plan_replicate N c x₀ hodd hsize hp
+    exact ⟨P, hP, by rw [hc, hm]⟩
+  · rintro _ ⟨P, hP, rfl⟩
+    rw [← minOf_wcross_eq hw]
+    exact hP.fastest_le_makespan_of_dvd h hp
+
+/-! ### The case of equality of the work bound -/
+
+/-- If the rises and the falls of a list of flights add up to its flight time, every leg changes
+the potential by exactly its duration. -/
+theorem Network.IsPotential.legRise_add_legFall_eq {N : Network n} {φ : Fin n → ℕ} {Φ : ℕ}
+    (hφ : N.IsPotential φ Φ) : ∀ legs : List (Leg n t), (∀ ℓ ∈ legs, Flies N ℓ) →
+    durSum legs ≤ riseSum φ Φ legs + fallSum φ Φ legs →
+    ∀ ℓ ∈ legs, legRise φ Φ ℓ + legFall φ Φ ℓ = ℓ.arr - ℓ.dep
+  | [], _, _ => by simp
+  | ℓ :: rest, h, heq => by
+    have hrest := hφ.riseSum_add_fallSum_le rest fun m hm => h m (List.mem_cons_of_mem _ hm)
+    have h₁ := hφ.legRise_add_legFall_le (h ℓ List.mem_cons_self)
+    simp only [riseSum, fallSum, durSum, List.map_cons, List.sum_cons] at heq hrest
+    have ih := hφ.legRise_add_legFall_eq rest (fun m hm => h m (List.mem_cons_of_mem _ hm))
+      (by simp only [riseSum, fallSum, durSum]; omega)
+    intro m hm
+    rcases List.mem_cons.mp hm with rfl | hm
+    · omega
+    · exact ih m hm
+
+/-- The passengers need a total rise of `t · Φ`, which the planes provide. -/
+theorem Feasible.mul_le_sum_riseSum {N : Network n} (φ : Fin n → ℕ) (Φ : ℕ) {P : Plan n t p}
+    (hP : Feasible N P) : t * Φ ≤ ∑ k, riseSum φ Φ (P k) := by
+  have hpaxΦ : ∀ π, Φ ≤ riseSum φ Φ (paxLegs P π) := by
+    intro π
+    obtain ⟨route, hperm, hr, hfin⟩ := hP.pax π
+    have h := locPot_add_riseSum φ Φ route .ci 0 hr
+    have e : riseSum φ Φ route = riseSum φ Φ (paxLegs P π) := (hperm.map _).sum_eq
+    rw [hfin, e] at h
+    simp only [locPot_ci, locPot_cg] at h
+    omega
+  calc t * Φ = ∑ _π : Fin t, Φ := by simp
+    _ ≤ ∑ π, riseSum φ Φ (paxLegs P π) := Finset.sum_le_sum fun π _ => hpaxΦ π
+    _ ≤ riseSum φ Φ (allLegs P) := sum_paxLegs_le _ _
+    _ = ∑ k, riseSum φ Φ (P k) := sum_map_allLegs P _
+
+/-- **The work bound, the case of equality.** Let `t = q · p` with `q ≥ 1`. In a feasible plan of
+makespan at most `(2q − 1) · Φ`, for a potential `φ`, `Φ`, every leg changes the potential by
+exactly its duration: every plane rises by `q · Φ` and falls by `(q − 1) · Φ`, which takes all of
+its time. -/
+theorem Feasible.legRise_add_legFall_eq_of_makespan_le {N : Network n} {φ : Fin n → ℕ} {Φ : ℕ}
+    (hφ : N.IsPotential φ Φ) {q : ℕ} (hq : 1 ≤ q) {P : Plan n (q * p) p} (hP : Feasible N P)
+    (hM : planMakespan P ≤ (2 * q - 1) * Φ) :
+    ∀ k, ∀ ℓ ∈ P k, legRise φ Φ ℓ + legFall φ Φ ℓ = ℓ.arr - ℓ.dep := by
+  have hM' : planMakespan P + Φ ≤ 2 * (q * Φ) := by
+    have : (2 * q - 1) * Φ + Φ = 2 * (q * Φ) := by
+      rw [Nat.sub_mul, Nat.one_mul, Nat.mul_assoc]
+      have : Φ ≤ 2 * (q * Φ) := by nlinarith
+      omega
+    omega
+  have hplane : ∀ k, riseSum φ Φ (P k) = Φ + fallSum φ Φ (P k) ∧
+      riseSum φ Φ (P k) + fallSum φ Φ (P k) ≤ durSum (P k) ∧
+      durSum (P k) ≤ planMakespan P := fun k => by
+    have h₀ := locPot_add_riseSum φ Φ (P k) .ci 0 (hP.planes k).route
+    rw [(hP.planes k).ends] at h₀
+    simp only [locPot_ci, locPot_cg, Nat.zero_add] at h₀
+    exact ⟨h₀, hφ.riseSum_add_fallSum_le (P k) (hP.planes k).flies,
+      (hP.planes k).durSum_le_planMakespan⟩
+  have hle : ∀ k ∈ Finset.univ, riseSum φ Φ (P k) ≤ q * Φ := fun k _ => by
+    obtain ⟨h₁, h₂, h₃⟩ := hplane k
+    omega
+  have hsum : ∑ k, riseSum φ Φ (P k) = ∑ _k : Fin p, q * Φ := by
+    refine le_antisymm (Finset.sum_le_sum hle) ?_
+    have := hP.mul_le_sum_riseSum φ Φ
+    simpa [Nat.mul_comm q p, Nat.mul_assoc] using this
+  have heq := (Finset.sum_eq_sum_iff_of_le hle).mp hsum
+  intro k
+  obtain ⟨h₁, h₂, h₃⟩ := hplane k
+  have h₄ := heq k (Finset.mem_univ k)
+  exact hφ.legRise_add_legFall_eq (P k) (hP.planes k).flies (by omega)
+
+/-- **Tight flights from a hub.** Under (T), with every hub duration at least `1`, `t = q · p`,
+`q ≥ 1`, and `Φ` at most every crossing weight: in a feasible plan of makespan at most
+`(2q − 1) · Φ`, every leg that leaves a hub lands in a city `x` with `w_x = Φ`. -/
+theorem Feasible.wcross_eq_of_src_isHub {N : Network n} (hT : N.ATriHub2) (hd : ∀ i, 1 ≤ N.d i)
+    (hdb : ∀ i, 1 ≤ N.dbar i) {Φ : ℕ} (hΦ : ∀ i, Φ ≤ N.wcross i) {q : ℕ} (hq : 1 ≤ q)
+    {P : Plan n (q * p) p} (hP : Feasible N P) (hM : planMakespan P ≤ (2 * q - 1) * Φ) {k : Fin p}
+    {ℓ : Leg n (q * p)} (hℓ : ℓ ∈ P k) (hs : ℓ.src.isHub = true) :
+    ∃ x, ℓ.dst = .city x ∧ N.wcross x = Φ := by
+  have h₁ := hP.legRise_add_legFall_eq_of_makespan_le (hT.hub.isPotential hΦ) hq hM k ℓ hℓ
+  have h₂ := hP.legRise_add_legFall_eq_of_makespan_le (hT.goal.isPotential hΦ) hq hM k ℓ hℓ
+  obtain ⟨τ, hdur, harr⟩ := (hP.planes k).flies ℓ hℓ
+  obtain ⟨src, dst, dep, arr, pax⟩ := ℓ
+  simp only at hdur harr hs
+  simp only [legRise, legFall] at h₁ h₂
+  cases src with
+  | city i => simp at hs
+  | ci =>
+    cases dst with
+    | ci => simp [Network.duration] at hdur
+    | cg => simp [Network.duration] at hdur
+    | city x =>
+      simp only [Network.duration, Option.some.injEq] at hdur
+      simp only [locPot_ci, locPot_city] at h₂
+      have := hd x
+      have := hΦ x
+      refine ⟨x, rfl, ?_⟩
+      simp only [Network.wcross] at this ⊢
+      omega
+  | cg =>
+    cases dst with
+    | ci => simp [Network.duration] at hdur
+    | cg => simp [Network.duration] at hdur
+    | city x =>
+      simp only [Network.duration, Option.some.injEq] at hdur
+      simp only [locPot_cg, locPot_city] at h₁
+      have := hdb x
+      have := hΦ x
+      refine ⟨x, rfl, ?_⟩
+      simp only [Network.wcross] at this ⊢
+      omega
+
+/-! ### Departures from the hubs -/
+
+/-- Number of legs leaving a hub: the number of segments a route starts. -/
+def hubDepartures (legs : List (Leg n t)) : ℕ := legs.countP fun ℓ => ℓ.src.isHub
+
+/-- Along a route from `x`:
+`#hub departures + [ends at a hub] = #hub arrivals + [starts at a hub]`. -/
+theorem hubDepartures_add_final : ∀ (legs : List (Leg n t)) (x : Loc n) (τ : ℕ),
+    IsRoute x τ legs →
+    hubDepartures legs + (finalLoc x legs).isHub.toNat = hubArrivals legs + x.isHub.toNat
+  | [], x, τ, _ => by simp [hubDepartures, hubArrivals]
+  | ⟨src, dst, dep, arr, pax⟩ :: rest, x, τ, h => by
+    obtain ⟨hsrc, -, hrest⟩ := h
+    have ih := hubDepartures_add_final rest dst arr hrest
+    simp only [hubDepartures, hubArrivals, List.countP_cons, finalLoc_cons] at ih ⊢
+    subst hsrc
+    cases src <;> cases dst <;> simp at ih ⊢ <;> omega
+
+/-- A feasible plane leaves a hub as often as it arrives in one. -/
+theorem PlaneFeasible.hubDepartures_eq {N : Network n} {legs : List (Leg n t)}
+    (h : PlaneFeasible N legs) : hubDepartures legs = hubArrivals legs := by
+  have := hubDepartures_add_final legs .ci 0 h.route
+  simpa [h.ends] using this
+
+/-- **Counting, for departures.** In a feasible plan at least `2t − p` legs leave a hub. -/
+theorem Feasible.le_sum_hubDepartures {N : Network n} {P : Plan n t p} (hP : Feasible N P) :
+    2 * t - p ≤ ∑ k, hubDepartures (P k) := by
+  have h := hP.le_sum_hubArrivals
+  have e : ∑ k, hubDepartures (P k) = ∑ k, hubArrivals (P k) :=
+    Finset.sum_congr rfl fun k _ => (hP.planes k).hubDepartures_eq
+  omega
+
+/-- If every leg of a list that leaves a hub lands at a cost of at least `a`, the list costs at
+least `a` per hub departure. -/
+theorem hubDepartures_mul_le_landCostSum (c : Fin n → ℕ) (a : ℕ) : ∀ legs : List (Leg n t),
+    (∀ ℓ ∈ legs, ℓ.src.isHub = true → a ≤ landCost c ℓ) →
+    hubDepartures legs * a ≤ (legs.map (landCost c)).sum
+  | [], _ => by simp [hubDepartures]
+  | ℓ :: rest, h => by
+    have ih := hubDepartures_mul_le_landCostSum c a rest
+      fun m hm => h m (List.mem_cons_of_mem _ hm)
+    have h₁ := h ℓ List.mem_cons_self
+    simp only [hubDepartures, List.countP_cons, List.map_cons, List.sum_cons] at ih ⊢
+    by_cases hs : ℓ.src.isHub = true
+    · simp only [hs, ite_true, Nat.add_mul, Nat.one_mul]
+      have := h₁ hs
+      omega
+    · simp only [hs, Bool.false_eq_true, ite_false, Nat.add_zero]
+      omega
+
+/-! ### The fastest point when `p` divides `t` -/
+
+/-- **The cost at the fastest makespan.** Under (T), with every hub duration at least `1`,
+`t = q · p`, `Φ` at most every crossing weight and `c₀` at most the cost of every city `x` with
+`w_x = Φ`: a feasible plan of makespan at most `(2q − 1) · Φ` costs at least `(2t − p) · c₀`. -/
+theorem Feasible.fastest_cost_of_dvd {N : Network n} (hT : N.ATriHub2) (hd : ∀ i, 1 ≤ N.d i)
+    (hdb : ∀ i, 1 ≤ N.dbar i) (c : Fin n → ℕ) {Φ : ℕ} (hΦ : ∀ i, Φ ≤ N.wcross i) {c₀ : ℕ}
+    (hc : ∀ i, N.wcross i = Φ → c₀ ≤ c i) {q : ℕ} {P : Plan n (q * p) p} (hP : Feasible N P)
+    (hM : planMakespan P ≤ (2 * q - 1) * Φ) : (2 * (q * p) - p) * c₀ ≤ planCost c P := by
+  rcases Nat.eq_zero_or_pos q with rfl | hq
+  · simp
+  have hk : ∀ k, hubDepartures (P k) * c₀ ≤ ((P k).map (landCost c)).sum := fun k =>
+    hubDepartures_mul_le_landCostSum c c₀ (P k) fun ℓ hℓ hs => by
+      obtain ⟨x, hx, hwx⟩ := hP.wcross_eq_of_src_isHub hT hd hdb hΦ hq hM hℓ hs
+      simpa [landCost, hx] using hc x hwx
+  calc (2 * (q * p) - p) * c₀ ≤ (∑ k, hubDepartures (P k)) * c₀ :=
+        Nat.mul_le_mul_right _ hP.le_sum_hubDepartures
+    _ = ∑ k, hubDepartures (P k) * c₀ := Finset.sum_mul _ _ _
+    _ ≤ planCost c P := Finset.sum_le_sum fun k _ => hk k
+
+/-- **The fastest point when `p` divides `t`, under (T).** Let every hub duration be at least `1`,
+`t = q · p` with `q ≥ 1` and `p ≥ 1`, `x₀` a city of least crossing weight, and of least cost among
+those. Then `((2t − p) · c_{x₀}, (2q − 1) · w_{x₀})` is the point of a feasible plan, no feasible
+plan is faster, and no feasible plan with that makespan is cheaper: it is the fastest point of the
+front, for every central table that satisfies (T), aligned or crossed. -/
+theorem fastest_point_of_dvd {N : Network n} (hT : N.ATriHub2) (hd : ∀ i, 1 ≤ N.d i)
+    (hdb : ∀ i, 1 ≤ N.dbar i) (c : Fin n → ℕ) {q : ℕ} (hq : 1 ≤ q) (hp : 1 ≤ p) {x₀ : Fin n}
+    (hw : ∀ i, N.wcross x₀ ≤ N.wcross i) (hc : ∀ i, N.wcross i = N.wcross x₀ → c x₀ ≤ c i) :
+    ((2 * (q * p) - p) * c x₀, (2 * q - 1) * N.wcross x₀) ∈ achievable N c (q * p) p ∧
+      (∀ y ∈ achievable N c (q * p) p, (2 * q - 1) * N.wcross x₀ ≤ y.2) ∧
+      ∀ y ∈ achievable N c (q * p) p, y.2 = (2 * q - 1) * N.wcross x₀ →
+        (2 * (q * p) - p) * c x₀ ≤ y.1 := by
+  obtain ⟨h₁, h₂⟩ := fastest_makespan_of_dvd (.inl hT.hub) c hq hp hw
+  refine ⟨h₁, h₂, ?_⟩
+  rintro _ ⟨P, hP, rfl⟩ hy
+  exact hP.fastest_cost_of_dvd hT hd hdb c hw hc (le_of_eq hy)
+
+/-- The fastest point when `p` divides `t` is a point of the front. -/
+theorem minimal_achievable_fastest_of_dvd {N : Network n} (hT : N.ATriHub2)
+    (hd : ∀ i, 1 ≤ N.d i) (hdb : ∀ i, 1 ≤ N.dbar i) (c : Fin n → ℕ) {q : ℕ} (hq : 1 ≤ q)
+    (hp : 1 ≤ p) {x₀ : Fin n} (hw : ∀ i, N.wcross x₀ ≤ N.wcross i)
+    (hc : ∀ i, N.wcross i = N.wcross x₀ → c x₀ ≤ c i) :
+    Minimal (· ∈ achievable N c (q * p) p)
+      ((2 * (q * p) - p) * c x₀, (2 * q - 1) * N.wcross x₀) := by
+  obtain ⟨h₁, h₂, h₃⟩ := fastest_point_of_dvd hT hd hdb c hq hp hw hc
+  refine ⟨h₁, fun y hy hle => ?_⟩
+  have hy2 : y.2 = (2 * q - 1) * N.wcross x₀ :=
+    le_antisymm (Prod.le_def.mp hle).2 (h₂ y hy)
+  exact Prod.le_def.mpr ⟨h₃ y hy hy2, h₂ y hy⟩
 
 end ZenoFront
