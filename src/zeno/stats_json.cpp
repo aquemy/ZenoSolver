@@ -190,6 +190,7 @@ const char* proofName(GapProof proof)
         case GapProof::Lagrangian: return "lagrangian";
         case GapProof::Search: return "search";
         case GapProof::Balanced: return "balanced";
+        case GapProof::Odd: return "odd";
     }
     return "?";
 }
@@ -287,7 +288,10 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     // R needs every plan to be weakly dominated by a scheduled configuration.
     const FlightAssumptions flights = checkFlights(instance);
     const bool dominated = flights.schedDominated();
-    const auto proved = [&](GapProof proof) { return proof == GapProof::Relaxed || (dominated && proof != GapProof::Open); };
+    // GapProof::Odd comes from solveOnePlane alone, which requires (H).
+    const auto proved = [&](GapProof proof) {
+        return proof == GapProof::Relaxed || proof == GapProof::Odd || (dominated && proof != GapProof::Open);
+    };
     // A gap the bracket certified by prices (Proposition 3.8, under (T)).
     const auto byPrice = [&](std::size_t i) { return i < result.gapPrice.size() && result.gapPrice[i].has_value(); };
     const auto priceRecord = [&](const PriceProof& proof, bool costs) {
@@ -312,7 +316,7 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     const Time fastestBound = std::max(bracketBound, result.work.bound);
 
     Json::Object byProof;
-    for(GapProof proof : {GapProof::Open, GapProof::Relaxed, GapProof::Roles, GapProof::Lagrangian, GapProof::Balanced, GapProof::Search})
+    for(GapProof proof : {GapProof::Open, GapProof::Relaxed, GapProof::Roles, GapProof::Lagrangian, GapProof::Balanced, GapProof::Search, GapProof::Odd})
         byProof.emplace_back(proofName(proof), static_cast<std::size_t>(std::ranges::count(result.gapProof, proof)));
     o.emplace_back("gap_proofs", std::move(byProof));
     o.emplace_back("flights", Json::Object{{"central_table", instance.central.has_value()},

@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <map>
 #include <mutex>
+#include <numeric>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -148,7 +149,16 @@ NoHandoverResult solveNoHandover(const Instance& instance, unsigned threads, boo
     const Time wmax = *std::ranges::max_element(w);
     NoHandoverResult result;
     result.highestLevel = static_cast<Time>(landings) * wmax;
-    const OnePlaneTable table(w, instance.c, landings, result.highestLevel);
+    // Every w(X_k) is a multiple of the gcd g of the weights, so E_odd is
+    // constant between two multiples of g: the table is built in units of g.
+    Time g = 0;
+    for(const Time x : w)
+        g = std::gcd(g, x);
+    g = std::max<Time>(g, 1);
+    for(Time& x : w)
+        x /= g;
+    const Time hi = result.highestLevel / g;
+    const OnePlaneTable table(w, instance.c, landings, hi);
     std::uint64_t evaluations = 0;
     std::mutex count;
     const auto value = [&](Time level) {
@@ -159,16 +169,15 @@ NoHandoverResult solveNoHandover(const Instance& instance, unsigned threads, boo
         return oddPartitionCost(table, instance.p, landings, level);
     };
     const Time lo = 0;
-    const Time hi = result.highestLevel;
     const auto points = breakpoints(lo, value(lo), hi, value(hi), value, threads);
     result.evaluations = evaluations;
     for(const auto& [level, cost] : points)
         if(!isInf(cost))
-            result.front.push_back({cost, level});
+            result.front.push_back({cost, level * g});
     if(plans)
         for(const FrontPoint& point : result.front)
         {
-            auto groups = oddPartition(table, instance.p, landings, point.makespan);
+            auto groups = oddPartition(table, instance.p, landings, point.makespan / g);
             Plan plan = crossingPlan(instance, groups);
             const PlanCheck check = checkPlan(instance, plan);
             if(!check.ok || check.cost != point.cost || check.makespan != point.makespan || hasHandover(plan))

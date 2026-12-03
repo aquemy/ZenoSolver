@@ -28,6 +28,9 @@ enum class GapBound
     Price,      ///< v2, gaps and fastest point: the price bound of Proposition 3.8 at the
                 ///< listed level, denominator and prices, verified on the least central table
                 ///< that (T) allows (evaluatePrice; needs T or T+AL)
+    Odd,        ///< v2, gaps and fastest point, one plane only: the cheapest multiset of 2t - 1
+                ///< landings of crossing weight d + dbar within the level (Corollary 5.18;
+                ///< needs H, the hub triangles through C_I, and p = 1, which a checker tests)
 };
 
 /// A front certificate. Version 1 covers symmetric instances with `relaxed`
@@ -133,6 +136,10 @@ struct BracketResult;
 /// `price`. A gap that the bracket certified by prices (BracketResult::gapPrice)
 /// has the kind `price`; the prices are found only under (T), and the
 /// certificate then lists "T" unless it lists "T+AL".
+///
+/// A one-plane result (BracketResult::onePlane, from solveOnePlane) gives the
+/// kind `odd` to the fastest point and to every gap, and lists "H" alone
+/// (with "S" for symmetric durations).
 [[nodiscard]] Certificate makeBracketCertificate(const Instance& instance, const BracketResult& result);
 
 void writeCertificate(std::ostream& out, const Certificate& certificate);
@@ -146,10 +153,11 @@ struct CertificateCheck
     std::vector<std::string> relied; ///< assumptions the accepted obligations needed
     bool reliedWork = false;         ///< `fastest work` relied on T or T+AL
     bool reliedPrice = false;        ///< a `price` bound relied on T or T+AL
+    bool reliedOdd = false;          ///< an `odd` bound relied on H (one plane, tested)
 };
 
 /// Reference checker: verifies the four obligations of the format, and rejects
-/// an assumption other than "S", "A1", "A1|AD", "A1-NS", "T+AL" and "T", "S"
+/// an assumption other than "S", "A1", "A1|AD", "A1-NS", "T+AL", "T" and "H", "S"
 /// listed for non-symmetric durations, and "T+AL" listed for durations that are
 /// not aligned. The bounds `roles`, `lagrangian`, `balanced` and `search` need
 /// "A1-NS" or "T+AL"; the report relies on "A1-NS" when it is listed, and on
@@ -158,7 +166,10 @@ struct CertificateCheck
 /// relies on "T" when it is listed, and on "T+AL" otherwise. The kind `price`
 /// (gaps and fastest point) needs "T" or "T+AL" and the level M_{i+1} - 1 (M_1 - 1
 /// for the fastest point); the bound is evaluatePrice's, at least C_i for a gap,
-/// and an infeasibility proof for the fastest point. It uses the
+/// and an infeasibility proof for the fastest point. The kind `odd` (gaps and
+/// fastest point) needs "H" and one plane, which is tested: the bound at the
+/// level M_{i+1} - 1 is the cheapest multiset of 2t - 1 landings of crossing
+/// weight d + dbar at most that level (Corollary 5.18). It uses the
 /// library's dynamic programs for the gap bounds, so it is a consistency check
 /// of the solver, not an independent proof; the Lean checker is.
 [[nodiscard]] CertificateCheck checkCertificate(const Certificate& certificate);

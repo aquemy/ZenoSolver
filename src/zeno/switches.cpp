@@ -25,6 +25,7 @@ const std::vector<Entry>& registry()
         {"gap-search", &Switches::gapSearch},
         {"table-merge", &Switches::tableMerge},
         {"price-bound", &Switches::priceBound},
+        {"one-plane", &Switches::onePlane},
     };
     return entries;
 }

@@ -2,6 +2,7 @@
 
 #include <zeno/breakpoints.hpp>
 #include <zeno/forest.hpp>
+#include <zeno/no_handover.hpp>
 #include <zeno/one_plane.hpp>
 #include <zeno/parallel.hpp>
 #include <zeno/reduce.hpp>
@@ -55,8 +56,15 @@ bool BracketResult::exact() const
     return true;
 }
 
+bool BracketResult::onePlane() const
+{
+    return fastestProof == GapProof::Odd && std::ranges::all_of(gapProof, [](GapProof g) { return g == GapProof::Odd; });
+}
+
 std::vector<std::string> BracketResult::assumptions() const
 {
+    if(onePlane())
+        return {kHubTrianglesCI};
     const auto needsA1 = [](GapProof g) { return g != GapProof::Open && g != GapProof::Relaxed; };
     std::vector<std::string> out;
     if(needsA1(fastestProof) || std::ranges::any_of(gapProof, needsA1))
@@ -64,9 +72,68 @@ std::vector<std::string> BracketResult::assumptions() const
     return out;
 }
 
+bool onePlaneRoute(const Instance& instance)
+{
+    return instance.p == 1 && hubTrianglesCI(instance);
+}
+
+BracketResult solveOnePlane(const Instance& instance, const SolveOptions& options)
+{
+    instance.validate();
+    if(!onePlaneRoute(instance))
+        throw std::invalid_argument("solveOnePlane: the instance needs one plane and central flights that satisfy the hub triangles through C_I (H)");
+    const auto start = std::chrono::steady_clock::now();
+    const NoHandoverResult nh = solveNoHandover(instance, options.threads, options.plans);
+    if(nh.front.empty())
+        throw std::logic_error("solveOnePlane: empty front");
+    BracketResult result;
+    result.upper = nh.front;
+    result.plans = nh.plans;
+    const std::size_t gaps = result.upper.size() - 1;
+    // Corollary 5.18: no plan is faster than the first point, and a plan
+    // faster than point i + 1 costs at least the cost of point i.
+    result.fastestLower = result.upper.front().makespan;
+    result.fastestProof = GapProof::Odd;
+    result.work = workBound(instance);
+    result.gapProof.assign(gaps, GapProof::Odd);
+    for(std::size_t i = 0; i < gaps; ++i)
+        result.gapLower.push_back(result.upper[i].cost);
+    result.gapMultipliers.assign(gaps, {});
+    result.openReason.assign(gaps, BracketResult::OpenReason::None);
+    result.gapPrice.assign(gaps, std::nullopt);
+    // For the statistics, as solveBracket records them: lemma R and the role
+    // relaxation at every gap's level, and lemma R's bound on the fastest
+    // makespan. They certify nothing here.
+    const ReducedInstance r = reduce(instance);
+    const Time maxLevel = std::max<Time>((result.upper.back().makespan - 1) / r.makespanPerLevel, 0);
+    const OnePlaneTable Glow(r.low, r.c, r.maxGroup(), maxLevel, options.table, options.switches.tableMerge);
+    const RoleRelaxation roles(r, maxLevel);
+    const auto relaxedAt = [&](Time T) { return T < 0 ? kInfCost : relaxedCost(r, Glow, T); };
+    result.fastestRelaxed = isInf(relaxedAt(maxLevel)) ? result.upper.back().makespan : r.makespanPerLevel * firstFinite(0, maxLevel, relaxedAt);
+    result.gapBounds.assign(gaps, {});
+    for(std::size_t i = 0; i < gaps; ++i)
+    {
+        const Time T = (result.upper[i + 1].makespan - 1) / r.makespanPerLevel;
+        result.gapBounds[i].relaxed = relaxedAt(T);
+        result.gapBounds[i].roles = roles.bound(T);
+    }
+    auto& stats = result.stats;
+    stats.lowestLevel = r.lowestLevel();
+    stats.highestLevel = r.highestLevel();
+    stats.scale = r.scale;
+    stats.reducedCities = r.n();
+    stats.maxTree = 1;
+    stats.levels = static_cast<std::uint64_t>(stats.highestLevel - stats.lowestLevel + 1);
+    stats.exactCalls = nh.evaluations;
+    stats.secondsExact = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+    return result;
+}
+
 BracketResult solveBracket(const Instance& instance, const SolveOptions& options)
 {
     instance.validate();
+    if(options.switches.onePlane && onePlaneRoute(instance))
+        return solveOnePlane(instance, options);
     setThreadPool(options.switches.threadPool);
     const auto start = std::chrono::steady_clock::now();
     const unsigned threads = workerCount(options.threads);

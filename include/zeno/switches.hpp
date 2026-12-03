@@ -51,6 +51,12 @@ struct Switches
     /// unproved and for an uncertified fastest point. It never changes the
     /// points of the bracket, only which gaps are certified.
     bool priceBound = true;
+    /// one-plane: with one plane and central flights that satisfy the hub
+    /// triangles through C_I (H), solveBracket returns the exact front of
+    /// Corollary 5.18 (solveOnePlane) instead of bracketing. The points are
+    /// the same: the bracket's upper points of one plane are the odd
+    /// multisets. Off, the gaps are certified only by the bracket's own bounds.
+    bool onePlane = true;
 };
 
 /// The switch names, as `applySwitches` and `zeno --switches` take them.

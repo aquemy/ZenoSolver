@@ -473,7 +473,10 @@ Its fastest point may rest on the work bound of Proposition 3.7: the kind `faste
 token `T`, the hub triangles (T) without alignment, also for durations with a crossed pair of cities
 (Theorem 8.9). Gaps and the fastest point may rest on the price bound of Proposition 3.8: the kind
 `price` under `T` or `T+AL`, whose walk and route bounds the checker computes on the least central
-table that (T) allows and checks one inequality at a time (Theorem 8.10).
+table that (T) allows and checks one inequality at a time (Theorem 8.10). With one plane, a
+certificate may rest on Corollary 5.18: the kind `odd` for the fastest point and every gap, under the
+token `H`, the hub triangles through C_I, for any durations to C_G; the checker tests that there is
+one plane (Theorem 8.11).
 '''
 
 [[node]]
@@ -525,6 +528,11 @@ lean = ["ZenoFront.WorkBounded", "ZenoFront.workBounded_of_hub", "ZenoFront.Netw
 section = "certificates"
 label = "Theorem 8.10"
 lean = ["ZenoFront.Network.PriceBounded", "ZenoFront.Network.ATriHub2.priceBounded", "ZenoFront.SchedDominated.priceBounded", "ZenoFront.walkBoundOK", "ZenoFront.walkBoundOK_spec", "ZenoFront.routeBoundOK", "ZenoFront.routeBoundOK_spec", "ZenoFront.walkTable", "ZenoFront.routeTable", "ZenoFront.priceRun", "ZenoFront.priceRun_spec", "ZenoFront.priceCostBound", "ZenoFront.priceCostBound_le", "ZenoFront.priceFastOK", "ZenoFront.lt_makespan_of_priceFastOK", "ZenoFront.Cert2.priceWith", "ZenoFront.Cert2.usesPrice", "ZenoFront.Cert2.priceWith_le", "ZenoFront.Cert2.pos_of_gapsOK", "ZenoFront.Cert2.price_of_check", "ZenoFront.Cert2.fastest_price_of_check", "ZenoFront.Cert2.check_sound_price"]
+
+[[node]]
+section = "certificates"
+label = "Theorem 8.11"
+lean = ["ZenoFront.noHandover_of_eq_one", "ZenoFront.Cert2.wcross", "ZenoFront.Cert2.hubAssumed", "ZenoFront.Cert2.oddBound", "ZenoFront.Cert2.checkOdd", "ZenoFront.Cert2.oddBoundsCheck_eq", "ZenoFront.Cert2.one_of_checkOdd", "ZenoFront.Cert2.hub_of_checkOdd", "ZenoFront.Cert2.checkOdd_eq_false_of_two_planes", "ZenoFront.Cert2.oddBound_le", "ZenoFront.Cert2.checkOdd_sound_of_oddPartition", "ZenoFront.Cert2.checkOdd_sound", "ZenoFront.Cert2.checkOdd_sound_hub2", "ZenoFront.Cert2.checkOdd_sound_ATri", "ZenoFront.Cert2.checkOdd_sound_A1NS", "ZenoFront.Cert2.checkOdd_sound_minimal"]
 
 
 # The main results, shown first on the page: the four headline theorems of §0 of the note, and the

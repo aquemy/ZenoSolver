@@ -1,6 +1,6 @@
 # Seeded validation campaign
 
-Fifteen experiments. E1 to E14 test the statements of `doc/theory/exact-front.md` against references written independently of the solver; E15 measures how many fronts `zeno` certifies. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
+Sixteen experiments. E1 to E14 test the statements of `doc/theory/exact-front.md` against references written independently of the solver; E15 measures how many fronts `zeno` certifies, and E16 the one-plane fronts before and after Corollary 5.18 entered the default command. Each `EN_name/run.py` is deterministic (`SEED = 0`), calls the repository's binaries and the research programs of `doc/theory/checks` (read-only), and writes to `results/EN_name/`:
 
 - `summary.json`: the verdict (`passed`, `criterion`, `metrics`, `sizes`, `hypothesis`, `explanation`), the claim slugs it `tests` and `refutes`, and the figures;
 - `manifest.json`: provenance (git sha, time, runtime, host, versions, sha256 of every binary used);
@@ -12,7 +12,7 @@ Shared code is in `common.py`: instances and data files, running `zeno`, `zenoOr
 
 ```sh
 cmake --preset release && cmake --build --preset release -j   # zeno, zenoOracle (built on demand if missing)
-(cd lean && lake build zeno-check zeno-front)                  # Lean checker and solver (E3, E8, E12 to E15)
+(cd lean && lake build zeno-check zeno-front)                  # Lean checker and solver (E3, E8, E12 to E16)
 cd experiments
 uv sync
 uv run python E1_achievability/run.py                          # any experiment; exit code 0 = pass
@@ -40,5 +40,6 @@ The programs of `doc/theory/checks` are compiled into `build/checks/bin`, and E1
 | E14 price bound | `prop-price-bound`, `thm-checker-v2-price` | flow model of `checks/flowplan.py` (CP-SAT, least cost within a level) with central flights; the price search itself (`price_probe.cpp`, linked to the solver's library); `zeno check` and Lean `zeno-check`; Example 5.10 and Proposition 5.7 as fixed cases | on instances whose central tables satisfy (T), half aligned and half crossed: no price bound that `zeno` reports, and none that the search finds at the least cost plus one, exceeds the least cost within the level; no fastest point is certified by prices where a faster plan exists; every certificate that uses `price` lists `T` or `T+AL` and both checkers accept it. Reports the gaps, fastest points and fronts certified before and after (switch `price-bound`), why the others stay open (zeno's plans or the bound), and the run time before and after |
 
 | E15 coverage | `prop-work-bound`, `prop-price-bound`, `thm-checker-v2-work`, `thm-checker-v2-price` (what is certified is true); the coverage is a measurement | instances drawn by `bench/tools/pool.py` in two crossed families (a map, random tables) and four control families, over n, p and t; `zeno check` and Lean `zeno-check` on every certificate; flow model of `checks/flowplan.py` (CP-SAT) on a sample of small instances; Corollary 5.18 for one plane | no bound that `zeno` counts as certified is contradicted by the flow model or by Corollary 5.18; no checker rejects a certificate; every symmetric front is exact. Reports, cell by cell over (n, p, t), the share of instances whose whole front is exact and whose fastest point is certified, with 95% Wilson intervals, and on the sample whether a front that is not exact lacks a bound or a plan. Design, tables and reading: `E15_coverage/README.md` |
+| E16 one plane | `thm-checker-v2-one-plane`, `cor-one-plane-front`, `thm-verified-solver-nh` | E15's one-plane cells and code, with the switch `one-plane` off (the bracket) and on; `zeno check` and Lean `zeno-check` on every certificate; `zeno --no-handover`; E8's mutants and four for the kind `odd`; flow model of `checks/flowplan.py` (CP-SAT) on E15's small one-plane cells | with the default command every one-plane instance is exact, with a certificate of the kind `odd` under `H` that both checkers accept, and the front of the bracket and of `zeno --no-handover`; no mutant that must be rejected is accepted; the flow model contradicts nothing. The certified shares before and after are measurements |
 
-A pass on a search (E6, E11, and E10 on the linear family) or on a sample of fronts (E12 to E15) is evidence on the sampled instances, not a proof.
+A pass on a search (E6, E11, and E10 on the linear family) or on a sample of fronts (E12 to E16) is evidence on the sampled instances, not a proof.

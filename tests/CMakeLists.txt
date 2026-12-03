@@ -39,6 +39,14 @@ target_link_libraries(ut-no-handover PRIVATE zeno::core zeno_build_settings)
 add_test(NAME ut-no-handover COMMAND ut-no-handover)
 set_tests_properties(ut-no-handover PROPERTIES TIMEOUT 600)
 
+# The one-plane route (Corollary 5.18): solveBracket's exact front of one plane
+# under (H) against an enumeration, its certificates with the kind `odd` and the
+# token H, and their mutants.
+add_executable(ut-one-plane ut-one-plane.cpp)
+target_link_libraries(ut-one-plane PRIVATE zeno::core zeno_build_settings)
+add_test(NAME ut-one-plane COMMAND ut-one-plane)
+set_tests_properties(ut-one-plane PROPERTIES TIMEOUT 600)
+
 # The statistics of zeno --stats-json: L per gap against the enumeration oracle,
 # and the bounds recorded per gap of non-symmetric brackets.
 add_executable(ut-stats ut-stats.cpp)
@@ -188,6 +196,51 @@ add_test(NAME aligned/short-flight
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/short-flight.dat|--stats" -DCODE=0
             "-DEXPECT=hub durations are aligned@Theorem 5.12 does not apply either: the central flight between c1 and c2 (2) violates the hub triangles (T)@0 of 4 gaps certified; the front is a bracket@unproved gap between makespans 7 and 9: closed by the roles bound, which needs (A1-NS), or (T) and aligned durations@flights: A1-NS no, T no, aligned yes, crossed pairs 0, route none"
             "-DREJECT=the front is exact@durations are not aligned"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+######################################################################################
+### One plane (Corollary 5.18), at the command line
+######################################################################################
+#
+# aligned/one-plane-crossed.dat: d = (1, 4, 5), dbar = (9, 4, 5), c = (7, 3, 1), a table within the
+# triangle inequality that violates (A1-NS); city 1 is crossed with the other two. With one plane
+# and t = 3 the front is that of the odd multisets of 5 landings: six points, exact, assuming H.
+# aligned/one-plane-short.dat: Example 5.10's durations with a central flight of 1, which violates
+# the hub triangles through C_I (|d_1 - d_2| = 2): the bracket runs and nothing is certified by odd.
+
+# The solver names the corollary, reports the front as exact assuming H, and every gap is odd.
+add_test(NAME one-plane/report
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|3|-p|1|-d|${ZS_ALIGNED_DIR}/one-plane-crossed.dat|--stats" -DCODE=0
+            "-DEXPECT=hub durations are not aligned: 2 crossed pairs of cities@one plane, and the central flights satisfy the hub triangles through C_I (H): the front of all plans is the front of the odd multisets of 2t - 1 landings, a landing at x weighing d_x + dbar_x, whatever the durations to C_G (Corollary 5.18)@non-symmetric instance: 6 achieved points; fastest makespan certified; 5 of 5 gaps certified; the front is exact, assuming H@gap proofs: odd 5@flights: A1-NS no, T yes, aligned no, crossed pairs 2, route none"
+            "-DREJECT=warning@unproved@the front is a bracket@price bound (Proposition 3.8):"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME one-plane/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|3|-p|1|-d|${ZS_ALIGNED_DIR}/one-plane-crossed.dat"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/one-plane-crossed.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(one-plane/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming H[\r\n]+H: one plane \\(checked\\)")
+
+# The default table satisfies (H): the same route, without a central-flight table.
+add_test(NAME one-plane/default-table
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|1|-d|${CMAKE_SOURCE_DIR}/lean/test/instances/v2r26.dat" -DCODE=0
+            "-DEXPECT=one plane, and the central flights satisfy the hub triangles through C_I (H)@the front is exact, assuming H"
+            "-DREJECT=warning@the front is a bracket"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+# With the switch off the bracket runs: the same six points, certified here by lemma R and prices under T.
+add_test(NAME one-plane/switch-off
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|3|-p|1|-d|${ZS_ALIGNED_DIR}/one-plane-crossed.dat|--switches|one-plane=off|--stats" -DCODE=0
+            "-DEXPECT=warning: central flights violate (A1-NS)@non-symmetric instance: 6 achieved points@the front is exact, assuming T@gap proofs: relaxed 3 roles 2"
+            "-DREJECT=one plane, and@assuming H@odd"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+# A central flight shorter than (H) allows: no odd bound, the front is a bracket, no certificate.
+add_test(NAME one-plane/short-flight
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|2|-t|3|-p|1|-d|${ZS_ALIGNED_DIR}/one-plane-short.dat|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/one-plane-short.cert" -DCODE=1
+            "-DEXPECT=warning: central flights violate (A1-NS)@the central flight between c1 and c2 (1) violates the hub triangles (T)@fastest makespan not certified (no plan is faster than 15@the front is a bracket@no certificate: "
+            "-DREJECT=one plane, and@assuming H@the front is exact"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
 ######################################################################################

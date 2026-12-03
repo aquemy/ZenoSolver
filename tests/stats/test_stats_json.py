@@ -184,7 +184,12 @@ class StatsJson(unittest.TestCase):
             # Lemma R needs no assumption, the work and price bounds only the hub triangles (token T,
             # or T+AL, which states them); every other kind needs the route that gives schedulable
             # domination.
-            if any(kind not in ("relaxed", "work", "price") for kind in cert["kinds"] + [cert["fastest"]]):
+            # One plane under (H) is certified by the kind odd alone, with the token H (Corollary 5.18).
+            if "odd" in cert["kinds"] + [cert["fastest"]]:
+                self.assertEqual(set(cert["kinds"] + [cert["fastest"]]), {"odd"}, args)
+                self.assertEqual(cert["assume"], ["H"], args)
+                self.assertEqual(data["instance"]["p"], 1, args)
+            elif any(kind not in ("relaxed", "work", "price") for kind in cert["kinds"] + [cert["fastest"]]):
                 self.assertIn(route, cert["assume"], args)
             if cert["fastest"] == "work":
                 self.assertIn("T", cert["assume"], args)

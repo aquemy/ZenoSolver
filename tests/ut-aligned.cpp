@@ -336,6 +336,9 @@ void testRandomAlignedCertificates(std::mt19937& rng, int wanted)
 {
     zeno::SolveOptions options;
     options.plans = true;
+    // The bracket and its T+AL route, also with one plane (switch one-plane:
+    // the route of Corollary 5.18 would certify those by the token H).
+    options.switches.onePlane = false;
     const std::string token = zeno::kAlignedRoute;
     int written = 0, crossedRejected = 0;
     for(int trial = 0; trial < 4000 && written < wanted; ++trial)

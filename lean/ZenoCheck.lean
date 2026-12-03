@@ -1,10 +1,12 @@
 import ZenoFront.Parse
+import ZenoFront.CheckerOnePlane
 
 /-!
 # `zeno-check`: the Lean checker for front certificates
 
 `lake exe zeno-check FILE` parses a certificate (format v1 or v2), runs the verified checker
-(`ZenoFront.Cert.check` or `ZenoFront.Cert2.check`), and prints
+(`ZenoFront.Cert.check`, `ZenoFront.Cert2.check`, or `ZenoFront.Cert2.checkOdd` for the one-plane
+certificates, whose bounds have the kind `odd`), and prints
 
 * `accepted: …` (exit code 0) when the checker returns `true`. By
   `ZenoFront.Cert.check_sound_hub`, the listed points of a v1 certificate are then the exact
@@ -17,7 +19,10 @@ import ZenoFront.Parse
   the hub triangles (T) if it lists `T+AL`, in which case the checker has tested that the
   durations are aligned (`ZenoFront.Cert2.check_sound_aligned`); and for every table satisfying
   the hub triangles (T) if it lists `T` alone, the token of `fastest work` and of `price`
-  (`ZenoFront.Cert2.check_sound_work`, `ZenoFront.Cert2.check_sound_price`);
+  (`ZenoFront.Cert2.check_sound_work`, `ZenoFront.Cert2.check_sound_price`). Those of a one-plane
+  certificate are the exact front of every feasible plan for every table satisfying the hub
+  triangles through `C_I` (H), the assumption `H` it lists; the checker has tested that there is
+  one plane (`ZenoFront.Cert2.checkOdd_sound`);
 * `rejected: <reason>` (exit code 1) when the certificate is malformed or an obligation fails.
 
 Only the `accepted` verdict is backed by the theorem; the reasons are diagnostics recomputed
@@ -187,6 +192,45 @@ def reasons2 (C : Cert2) : Array String := Id.run do
           checker"
   return errs
 
+/-- Whether a v2 certificate uses the kind `odd`, the bound of the one-plane certificates. -/
+def usesOdd (C : Cert2) : Bool := C.fastest == .odd || C.gaps.any (· == .odd)
+
+/-- The failed obligations of a one-plane certificate (`Cert2.checkOdd`). -/
+def reasonsOdd (C : Cert2) : Array String := Id.run do
+  let mut errs : Array String := #[]
+  if !C.headerOK then
+    errs := errs.push "the header needs 1 ≤ n, 1 ≤ p ≤ t, assumption S only for symmetric \
+      durations, and assumption T+AL only for aligned durations"
+  if C.p != 1 then
+    errs := errs.push s!"the odd bound needs one plane, and the certificate has {C.p}"
+  if !C.hubAssumed then
+    errs := errs.push "the odd bound needs assumption H"
+  if C.front.isEmpty then
+    errs := errs.push "the front is empty"
+  if !strictlyMonotone C.front then
+    errs := errs.push "the points are not strictly increasing in makespan and decreasing in cost"
+  if C.plans.length != C.front.length || C.gaps.length + 1 != C.front.length then
+    errs := errs.push "one plan per point and one lower bound per gap are required"
+  for ((P, x), i) in (C.plans.zip C.front).zipIdx do
+    if let some why := planReason C.d C.dbar C.c i P x then
+      errs := errs.push why
+  if !C.lastOK then
+    errs := errs.push s!"the cheapest point's cost is not s * c_min = {C.s * minOf C.c}"
+  if errs.isEmpty then
+    let b := C.oddBound
+    if !C.fastestOddOK b then
+      errs := errs.push (if C.fastest != .odd then
+          s!"fastest point: a certificate that uses the odd bound needs it for the fastest point \
+            and for every gap, and its fastest bound is {C.fastest.name}"
+        else "fastest point: the odd bound does not rule out faster plans")
+    for (((x, y), g), i) in ((C.front.zip C.front.tail).zip C.gaps).zipIdx do
+      if g != .odd then
+        errs := errs.push s!"gap {i + 1}: a certificate that uses the odd bound needs it for the \
+          fastest point and for every gap, and this gap's bound is {g.name}"
+      else if !decide ((x.1 : WithTop ℕ) ≤ b y.2) then
+        errs := errs.push s!"gap {i + 1}: the odd bound {showBound (b y.2)} is below the cost {x.1}"
+  return errs
+
 def main (args : List String) : IO UInt32 := do
   let [file] := args | do
     IO.eprintln "usage: zeno-check FILE"
@@ -197,6 +241,15 @@ def main (args : List String) : IO UInt32 := do
     IO.println s!"rejected: {e}"
     return 1
   | .ok (.v2 C) =>
+    if usesOdd C then
+      if C.checkOdd then
+        IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
+          plans (version 2, one plane, fastest {C.fastest.name}, {C.gaps.length} odd gap(s): for every central \
+          flight table satisfying the hub triangles through C_I (H); \
+          ZenoFront.Cert2.checkOdd_sound)"
+        return 0
+      IO.println s!"rejected: {(reasonsOdd C).getD 0 "an obligation fails"}"
+      return 1
     if C.check then
       let roles := (C.gaps.filter (· = .roles)).length
       let lag := (C.gaps.filter fun g => g.name == "lagrangian").length

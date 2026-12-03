@@ -174,6 +174,13 @@
 "class": "ok",
 "where": "§3"
 },
+"Proposition 3.9": {
+"anchor": "node-proposition-3-9",
+"title": "Proposition 3.9 (the work bound rounded per plane)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§3"
+},
 "Theorem 4.1": {
 "anchor": "node-theorem-4-1",
 "title": "Theorem 4.1 (achievability)",
@@ -377,6 +384,20 @@
 "class": "ok",
 "where": "§5"
 },
+"Theorem 5.21": {
+"anchor": "node-theorem-5-21",
+"title": "Theorem 5.21 (as many planes as passengers)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.22": {
+"anchor": "node-theorem-5-22",
+"title": "Theorem 5.22 (the fastest point when $p$ divides $t$)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",
@@ -541,6 +562,13 @@
 "Theorem 8.10": {
 "anchor": "node-theorem-8-10",
 "title": "Theorem 8.10 (v2 checker, the price bound, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
+},
+"Theorem 8.11": {
+"anchor": "node-theorem-8-11",
+"title": "Theorem 8.11 (v2 checker, one-plane certificates, H3)",
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"

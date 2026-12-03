@@ -526,7 +526,12 @@ class WithZeno(unittest.TestCase):
                     self.assertEqual(len(cast(list[object], coordinates["cities"])), int(r["n"]))
                 else:
                     self.assertNotIn("coordinates", result)
-            self.assertIn("bracket", {r["verdict"] for r in described if r["regime"] == "ns-crossed"})
+            # A crossed instance with two planes or more may stay a bracket. With one plane the front is
+            # exact (Corollary 5.18, certified by the kind odd): the draw that was a bracket has one plane.
+            one_plane = [r for r in described if r["regime"] == "ns-crossed" and int(r["p"]) == 1]
+            self.assertTrue(one_plane)
+            for r in one_plane:
+                self.assertEqual(r["verdict"], "exact", r)
 
             # A data file or a coordinates file changed after the draw is refused.
             for changed in (outs[0] / rows[0]["path"], outs[1] / next(r["coords"] for r in rows if r["coords"])):
