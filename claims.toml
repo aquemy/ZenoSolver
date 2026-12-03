@@ -578,6 +578,16 @@ lean_partial = "ZenoFront.Sched.Valid.sum_load_eq, ZenoFront.TriWaiting.schedDom
 paper        = "Example 5.20, doc/theory/exact-front.md §5; Example 6.1 of doc/theory/flow-configurations.md"
 created      = "2026-12-01"
 
+[claims.thm-front-t-eq-p]
+label        = "Theorem 5.21"
+kind         = "theorem"
+statement    = "Theorem 5.21 (as many planes as passengers): Assume (H) and t ≥ 1; nothing else is assumed on the durations or on the central table. (a) For every number of planes, every feasible plan with cost C and makespan M has a central city x with w_x = d_x + d̄_x ≤ M and t·c_x ≤ C. (b) Let p = t. For every central city x, and without (H), (t·c_x, w_x) is the point of a feasible plan; under (H), 𝓕 = Min {(t·c_x, w_x) : x a central city}. Lean form: (b) is stated for Plan n t t, the plans of t planes and t passengers."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Feasible.exists_cross_city_mul_cost_le, ZenoFront.crossPoints_subset_achievable, ZenoFront.minimal_achievable_iff_crossPoints_of_eq"
+lean_partial = "ZenoFront.endTime_le_of_forall_arr_le, ZenoFront.Feasible.arr_le_planMakespan, ZenoFront.exists_plan_replicate, ZenoFront.Feasible.exists_pax_cross_landing, ZenoFront.crossPoints, ZenoFront.achievable_dominated_crossPoints"
+paper        = "Theorem 5.21, doc/theory/exact-front.md §5; Theorem 3.1 of doc/theory/guarantees.md"
+created      = "2026-12-03"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

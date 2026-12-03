@@ -249,7 +249,9 @@ a family of objectives at once (Corollary 5.11). For an aligned instance, in whi
 ranked in opposite orders by the two hubs, all of this holds under the hub triangles (T), in
 particular under (AΔ), instead of (A1-NS) (Theorem 5.12, Corollary 5.13). With at most two planes no
 pick-up waits harmfully, and the front is read off the role loads (Corollary 5.19); with five, harmful
-waiting occurs within the triangle inequality (Example 5.20).
+waiting occurs within the triangle inequality (Example 5.20). For every central table under (H),
+crossed pairs of cities included, the front with as many planes as passengers is that of the points
+$(t\,c_x, d_x + \bar d_x)$ of the cities (Theorem 5.21).
 '''
 
 [[node]]
@@ -351,6 +353,11 @@ lean = ["ZenoFront.block_le", "ZenoFront.Sched.Valid.term_le_load_of_self", "Zen
 section = "nonsymmetric"
 label = "Example 5.20"
 lean = ["ZenoFront.TriWaiting.net_ATri", "ZenoFront.TriWaiting.net_A1NS", "ZenoFront.TriWaiting.net_aligned", "ZenoFront.TriWaiting.net_phi", "ZenoFront.TriWaiting.cfg5", "ZenoFront.TriWaiting.cheapest_roleConfig", "ZenoFront.Sched.Valid.sum_load_eq", "ZenoFront.TriWaiting.plane_cases", "ZenoFront.TriWaiting.tmpl_gt_of_cost_le", "ZenoFront.TriWaiting.maxRoleLoad_lt_leastTmpl", "ZenoFront.TriWaiting.cost_ge_of_makespan_le", "ZenoFront.TriWaiting.sched6", "ZenoFront.TriWaiting.mem_achievable_6_14", "ZenoFront.TriWaiting.leastCost_14", "ZenoFront.TriWaiting.harmful_waiting", "ZenoFront.TriWaiting.front_ne_loadPoints"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.21"
+lean = ["ZenoFront.exists_plan_replicate", "ZenoFront.Feasible.exists_pax_cross_landing", "ZenoFront.Feasible.exists_cross_city_mul_cost_le", "ZenoFront.crossPoints", "ZenoFront.crossPoints_subset_achievable", "ZenoFront.achievable_dominated_crossPoints", "ZenoFront.minimal_achievable_iff_crossPoints_of_eq"]
 
 [[section]]
 id = "algorithm"

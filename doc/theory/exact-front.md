@@ -44,7 +44,10 @@ function. Corollary 5.19 and Example 5.20, at the end of §5, come from the work
 pick-up waits harmfully, on every instance, so under (A1-NS), or under (T) for an aligned instance, the
 front is that of the points (cost, largest role load) of the role configurations; with five planes
 harmful waiting occurs within the triangle inequality, which refutes Conjecture 6.5 of revision 2 under
-its own hypothesis. No result is renumbered.
+its own hypothesis. Theorem 5.21, at the end of §5, comes from the working paper
+`doc/theory/guarantees.md` (its Theorem 3.1) and holds for every central table, crossed pairs of cities
+included: with as many planes as passengers, under (H) alone, the front is the set of the minimal
+points $(t\,c_x, d_x + \bar d_x)$ of the central cities. No result is renumbered.
 
 ## 0. Status
 
@@ -62,6 +65,7 @@ its own hypothesis. No result is renumbered.
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
+| Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -81,7 +85,8 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
   the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front; one
   scheduled configuration for a family of objectives; aligned instances; the front of the plans without
-  hand-over; no harmful waiting with two planes, and harmful waiting within the triangle inequality.
+  hand-over; no harmful waiting with two planes, and harmful waiting within the triangle inequality;
+  guarantees for every instance: the front with as many planes as passengers.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2); the function $E_{\rm odd}$ and a verified solver for the
   front without hand-over.
@@ -1878,6 +1883,51 @@ Example 5.20 refutes it under its own hypothesis, with (AΔ), (A1-NS) and alignm
 paper reports, as evidence only, that an exhaustive search over two cities under (AΔ-path) found no
 harmful waiting with three or four planes, and records the case $p \in \{3, 4\}$ as open.
 
+### Guarantees for every instance
+
+Corollaries 5.6 and 5.13 give the front under (A1-NS), or under (T) for an aligned instance. For an
+instance with a crossed pair of cities whose central flights violate (A1-NS), only the fronts of the
+plans without hand-over and of one plane are known (Theorem 5.17, Corollary 5.18). The result below
+holds for every central table under the hub triangles, crossed pairs included. It comes from the
+working paper `doc/theory/guarantees.md` (its Theorem 3.1), whose proof is written but not
+machine-checked; here it is proved in Lean, by the route described below. $w_x = d_x + \bar d_x$ is
+the crossing weight of Definition 5.14.
+
+**Theorem 5.21 (as many planes as passengers).** Assume (H) and $t \ge 1$. Nothing else is assumed on
+the durations or on the central table.
+
+(a) For every number of planes, every feasible plan with cost $C$ and makespan $M$ has a central city
+$x$ with $w_x \le M$ and $t\,c_x \le C$. So a feasible plan of makespan at most $M$ costs at least $t
+\min\{c_x : w_x \le M\}$.
+
+(b) Let $p = t$. For every central city $x$, and without (H), $(t\,c_x, w_x)$ is the point of a
+feasible plan, in which every plane carries one passenger through $x$. Under (H),
+$$\mathcal F = \mathrm{Min}\,\{(t\,c_x,\ w_x) : x \text{ a central city}\}.$$
+
+*Lean:* `endTime_le_of_forall_arr_le`, `Feasible.arr_le_planMakespan`, `exists_plan_replicate`,
+`Feasible.exists_pax_cross_landing`, `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`,
+`crossPoints_subset_achievable`, `achievable_dominated_crossPoints`,
+`minimal_achievable_iff_crossPoints_of_eq` (Guarantees.lean).
+
+*Proof.* (a) Fix a passenger. The legs that carry it form, in some order, a route from $C_I$ at time
+0 that ends in $C_G$ (Definition 1.2). On a route each leg leaves no earlier than the previous one
+arrives, so the durations of its legs add up to at most its last arrival, and every leg of the plan
+arrives by $M$. By Lemma 5.15(a), whose hypothesis on central legs is the first half of (H), one of
+these legs lands in a central city $y$ with $w_y \le M$. A leg carries at most one passenger, so the
+legs chosen for the $t$ passengers are $t$ different legs, landing in cities $y_1, \dots, y_t$, and $C
+\ge \sum_\pi c_{y_\pi} \ge t \min_\pi c_{y_\pi}$. Take for $x$ a city $y_\pi$ of least cost; this
+needs $t \ge 1$.
+
+(b) The partition with $X_k = \{x\}$ for every plane has $p = t$ groups of size one and $t = 2t - p$
+landings, so by Theorem 5.17(a) it is flown by a feasible plan of cost $t\,c_x$ and makespan $w_x$.
+Under (H), by (a), every point of $\mathcal A$ is weakly dominated by one of these points, and Lemma
+1.7(a) applies. $\square$
+
+So with as many planes as passengers the front reads the hub durations through $w$ only: neither (T),
+nor alignment, nor symmetry is needed, the number of cities plays no role, and central flights do not
+change the front. (a) is a lower bound for every $p$; for $p < t$ the points $(t\,c_x, w_x)$ are not
+those of plans in general, since a plan then lands $2t - p > t$ times (Lemma 3.3).
+
 ## 6. Algorithm
 
 The solver and the checkers work at *levels* $T \in \mathbb N$, bounds on the loads $\delta(X_k)$, with
@@ -2624,6 +2674,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Proposition 3.8 (price bound), added to revision 3 |
 | — | Theorem 8.10 (v2 checker, the price bound), added to revision 3 |
 | — | Corollary 5.19 (two planes) and Example 5.20 (harmful waiting under (AΔ)), added to revision 3 |
+| — | Theorem 5.21 (as many planes as passengers), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

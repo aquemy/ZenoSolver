@@ -171,6 +171,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Breakpoints.lean` | The breakpoints of a non-increasing function: the scan of every level, and interval splitting, proved equal | `scanFront`, `splitFront`, `breakpoints_eq_scanFront` |
 | `ZenoFront/Solver.lean` | `E(T)`, the exactness of the σ-DP, the front from the breakpoints of `E` (Proposition 6.3), the verified solver | `minCost`, `sigmaBoundAt_eq_minCost`, `minimal_achievable_iff_minCost_hub`, `solveFront`, `solveFront_isParetoFront_hub` |
 | `ZenoFront/NoHandover.lean` | Plans without hand-over (§5, Definition 5.14 to Corollary 5.18; §6, Proposition 6.10 and Theorem 6.11): the crossing bound and the returns (Lemma 5.15), the converse to odd partitions under (H) or (A1-NS), for the variant too, achievability by crossings, the front, one plane, `E_odd` and its DP over odd groups, the verified solver `solveFrontNH` | `NoHandover`, `Network.wcross`, `oddPoints`, `exists_cross_landing`, `exists_returns`, `FeasibleAnywhere.exists_oddPartition_hub`, `exists_noHandover_plan`, `minimal_achievableNH_iff_oddPoints_hub`, `minCostOdd`, `oddCost_eq_minCostOdd`, `solveFrontNH`, `solveFrontNH_isParetoFront_hub` |
+| `ZenoFront/Guarantees.lean` | Guarantees for every central table under the hub triangles, crossed pairs of cities included (§5, Theorem 5.21): with as many planes as passengers, under (H), the front is that of the points `(t · c x, w x)` of the cities | `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`, `minimal_achievable_iff_crossPoints_of_eq` |
 | `ZenoFront/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -569,6 +570,20 @@ cites (`_ATri` for (AΔ)).
   (**Proposition 6.10**); `solveFrontNH`, `solveFrontNH_isParetoFront_odd` (no assumption),
   `solveFrontNH_isParetoFront_hub` and its variants (**Theorem 6.11**). `lake exe zeno-front
   --no-handover FILE` prints it; CI compares it with `zeno front --no-handover` (`test/front-nh.sh`).
+
+**Guarantees for every instance (`Guarantees.lean`)**
+
+* `Feasible.exists_pax_cross_landing`: under (H), the legs that carry a passenger land in a city `y`
+  with `w y` at most the makespan (`exists_cross_landing` on the passenger's route).
+  `Feasible.exists_cross_city_mul_cost_le` (**Theorem 5.21(a)**): for every number of planes, a
+  feasible plan of `t ≥ 1` passengers costs at least `t · c x` for a city `x` with `w x` at most its
+  makespan; the legs of different passengers are different legs (`sum_paxLegs_le`).
+* `exists_plan_replicate`: with `p · m = 2t − p`, `m` odd and `p ≥ 1`, the plan in which every plane
+  crosses city `x` `m` times costs `(2t − p) · c x` and has makespan `m · w x` (from
+  `exists_noHandover_plan`). `crossPoints`: the points `(t · c x, w x)`;
+  `crossPoints_subset_achievable`, `achievable_dominated_crossPoints`,
+  `minimal_achievable_iff_crossPoints_of_eq` (**Theorem 5.21(b)**): with `t = p ≥ 1` and (H), the
+  front of all the feasible plans is the set of the minimal points of `crossPoints`.
 
 **Forest bound (`AdmissibleBound.lean`)**
 
