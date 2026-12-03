@@ -418,6 +418,22 @@ PriceSearch searchPrices(const Instance& in, Time level, std::optional<Cost> tar
         out.skipped = true;
         return out;
     }
+    // The linear program first: its proof, or its verdict that no prices reach the target.
+    if(options.program)
+    {
+        PriceProgram program = solvePriceProgram(in, level, target, options);
+        out.program = program.ran;
+        out.pivots = program.pivots;
+        out.evaluations = program.evaluations;
+        out.programFinished = program.finished;
+        if(program.proof)
+        {
+            out.proof = std::move(program.proof);
+            out.byProgram = true;
+        }
+        if(out.proof || program.finished)
+            return out;
+    }
     Time g = 0;
     for(std::size_t i = 0; i < in.d.size(); ++i)
         g = std::gcd(std::gcd(g, in.d[i]), in.dbar[i]);
@@ -429,7 +445,7 @@ PriceSearch searchPrices(const Instance& in, Time level, std::optional<Cost> tar
     const int iterations = static_cast<int>(std::min<std::uint64_t>(static_cast<std::uint64_t>(std::max(options.iterations, 0)), affordable));
     if(iterations < options.minIterations)
     {
-        out.skipped = true;
+        out.skipped = !out.program;
         return out;
     }
 

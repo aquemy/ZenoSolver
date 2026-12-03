@@ -518,6 +518,9 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                   << yesNo(ps.fastestCertified) << ", beyond the size caps " << yesNo(ps.fastestSkipped) << ", out of time " << ps.outOfTime
                   << ", iterations " << ps.iterations
                   << ", evaluations " << ps.evaluations << ", seconds " << ps.seconds << "\n";
+        // The linear program of the prices (switch price-program), which each search solves first.
+        std::cerr << "price program: searches " << ps.programSearches << ", certified " << ps.programCertified << ", finished without prices "
+                  << ps.programWithoutPrices << ", no verdict " << ps.programUnfinished << ", pivots " << ps.pivots << "\n";
     }
     return 0;
 }

@@ -90,6 +90,7 @@ add_library(zeno_core STATIC
     src/zeno/one_plane.cpp
     src/zeno/parallel.cpp
     src/zeno/plan.cpp
+    src/zeno/price_program.cpp
     src/zeno/reduce.cpp
     src/zeno/roles.cpp
     src/zeno/run_configs.cpp

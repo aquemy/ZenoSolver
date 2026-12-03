@@ -54,6 +54,14 @@ struct Switches
     /// unproved and for an uncertified fastest point. It never changes the
     /// points of the bracket, only which gaps are certified.
     bool priceBound = true;
+    /// price-program: the price search solves the linear program of the prices
+    /// first (solvePriceProgram in zeno/flights.hpp) and runs the supergradient
+    /// ascent only where the program stops without a verdict. Off, the search
+    /// is the ascent alone, as before the program. Like price-bound it never
+    /// changes the points of the bracket, only which gaps are certified, and
+    /// every price it returns went through evaluatePrice. No effect when
+    /// price-bound is off.
+    bool priceProgram = true;
     /// one-plane: with one plane and central flights that satisfy the hub
     /// triangles through C_I (H), solveBracket returns the exact front of
     /// Corollary 5.18 (solveOnePlane) instead of bracketing. The points are
