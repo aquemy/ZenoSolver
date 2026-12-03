@@ -362,6 +362,11 @@ if(Python3_Interpreter_FOUND)
              COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/score -v)
     set_tests_properties(score-front PROPERTIES ENVIRONMENT "ZENO=$<TARGET_FILE:zeno>")
 
+    # The plan re-timer (bench/tools/retime_plan.py): plans with collapsed or inverted starts, checked by
+    # an executor of the domain written apart from the tool.
+    add_test(NAME retime-plan
+             COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/retime -v)
+
     # The front and instance descriptors (bench/tools/describe_front.py): hand-made fronts, a
     # brute-force check of the supported points, and the tool on zeno's own fronts. Python 3.11+.
     if(Python3_VERSION VERSION_GREATER_EQUAL 3.11)
