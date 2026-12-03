@@ -576,7 +576,10 @@ over the planes. Under (A1-NS), or under (T) for aligned durations, the bounds o
 needs neither, and applies to the instance of Example 5.10, whose two cities are crossed. The solver
 knows the central table, so it takes $\Phi$ the length of the shortest route from $C_I$ to $C_G$ and
 $\varphi_i$ that of the shortest route from $C_I$ to $i$, capped at $\Phi$, a potential for every table;
-a certificate does not hold the table, so its kind `work` uses (b) (Theorem 8.9).
+a certificate does not hold the table, so its kind `work` uses (b) (Theorem 8.9). Under the hub
+triangles, through $C_I$ or through $C_G$, the largest value $\Phi$ of a potential is $\Phi_0 = \min_x (d_x +
+\bar d_x)$, the symbol of Proposition 3.9 and Theorem 5.22: (b) gives a potential with that value, and the
+route $C_I \to x \to C_G$ bounds every $\Phi$ by $d_x + \bar d_x$.
 
 **Proposition 3.8 (price bound).** Fix a level $M$, *prices* $\mu(a, b) \in \mathbb N$ on the flights
 and a denominator $q \in \mathbb N$. The *weight* of a flight $a \to b$ is $w(a, b) = q\,c(b) - \mu(a,
