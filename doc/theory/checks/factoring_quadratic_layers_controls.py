@@ -1,5 +1,7 @@
 """Independent bounded controls for compressed quadratic roots and layers."""
+import argparse
 import json
+from pathlib import Path
 from math import gcd, isqrt
 from random import Random
 
@@ -179,4 +181,11 @@ def controls():
 
 
 if __name__ == "__main__":
-    print(json.dumps(controls(), sort_keys=True, indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path)
+    options = parser.parse_args()
+    record = json.dumps(controls(), sort_keys=True, indent=2) + "\n"
+    if options.output:
+        options.output.write_text(record)
+    else:
+        print(record, end="")
