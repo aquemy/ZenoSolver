@@ -418,7 +418,10 @@ window.Quarto = {
   <li><a href="#aligned" id="toc-aligned" class="nav-link" data-scroll-target="#aligned">Aligned instances</a></li>
   <li><a href="#work" id="toc-work" class="nav-link" data-scroll-target="#work">The work bound</a></li>
   <li><a href="#price" id="toc-price" class="nav-link" data-scroll-target="#price">The price bound</a></li>
-  <li><a href="#coverage" id="toc-coverage" class="nav-link" data-scroll-target="#coverage">Coverage over n, p and t</a></li>
+  <li><a href="#coverage" id="toc-coverage" class="nav-link" data-scroll-target="#coverage">Coverage over n, p and t</a>
+  <ul class="collapse">
+  <li><a href="#one-plane" id="toc-one-plane" class="nav-link" data-scroll-target="#one-plane">One plane</a></li>
+  </ul></li>
   <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
   <li><a href="#per-instance" id="toc-per-instance" class="nav-link" data-scroll-target="#per-instance">Per instance</a></li>
@@ -846,7 +849,97 @@ window.Quarto = {
 <p>On the sample, the flow model of all plans (CP-SAT) solved 296 fronts that <code>zeno</code> does not certify. 185 of them (62.5% [56.9, 67.8]) lack only the bound: <code>zeno</code>’s points are the front of all plans. 111 (37.5% [32.2, 43.1]) lack a plan, at the fastest point in 97 and in a gap in 23. Of the 133 levels where a better plan exists, hub flights alone reach it at 0 of them; the others need central flights. Of the 139 sampled fastest points that <code>zeno</code> leaves open, 97 have a faster plan and 42 lack only the bound.</p>
 <p>The shares hold for this grid and these families, not for crossed instances in general: E15 proves nothing about the instances it did not draw. The machine was shared, so the times, and the verdicts that depend on the time limit, are indicative.</p>
 <p>Coverage falls as the front grows, because every gap needs its own price bound. When <span class="math inline">\(p\)</span> does not divide <span class="math inline">\(t\)</span>, the fastest point is often left open, and the sample counts how often a faster plan through central flights exists there. <code>zeno</code>’s plans do not use central flights, so it reports a bracket rather than a guess.</p>
-<p>With one plane, <a href="./proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span> gives the front of all plans under the hub triangles (H), crossed or not, and <code>zeno --no-handover</code> computes it (<a href="./solver/cli.html">CLI</a>). The table above compares <code>zeno</code>’s points with that front on every instance with one plane. Its certificates do not use the corollary, however, so a one-plane front counts as exact only where the price bound closes it.</p>
+<section id="one-plane" class="level3">
+<h3 class="anchored" data-anchor-id="one-plane">One plane</h3>
+<p>With one plane, <a href="./proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span> gives the front of all plans under the hub triangles (H), crossed or not. E15 ran before <code>zeno</code> used it. The table above compares <code>zeno</code>’s points with that front on every instance with one plane, but E15 counts a one-plane front as exact only where the bounds of the time closed it, so its shares are those of the solver before the change. <code>zeno</code> now certifies these fronts with the <code>odd</code> bound under the assumption <code>H</code> (<a href="./proofs.html#node-theorem-8-11" title="Theory note, §8">Theorem 8.11</a> <span class="badge ok">machine-checked</span>, <a href="./solver/cli.html">CLI</a>). Experiment E16 solves E15’s one-plane instances again, before and after that change. Its numbers come from <code>experiments/results/E16_one_plane/summary.json</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Kind</th>
+<th style="text-align: right;">Instances</th>
+<th style="text-align: right;">Exact before</th>
+<th style="text-align: right;">Exact after</th>
+<th style="text-align: right;">Certificates accepted by both checkers, after</th>
+<th>Median time, before and after (indicative)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>asymmetric-between-hubs</code></td>
+<td>crossed</td>
+<td style="text-align: right;">4,200</td>
+<td style="text-align: right;">2,381</td>
+<td style="text-align: right;">4,200</td>
+<td style="text-align: right;">4,200 of 4,200</td>
+<td>5.9 ms, 3.0 ms</td>
+</tr>
+<tr class="even">
+<td><code>ns-crossed</code></td>
+<td>crossed</td>
+<td style="text-align: right;">4,200</td>
+<td style="text-align: right;">2,421</td>
+<td style="text-align: right;">4,200</td>
+<td style="text-align: right;">4,200 of 4,200</td>
+<td>5.6 ms, 2.9 ms</td>
+</tr>
+<tr class="odd">
+<td><code>asymmetric-beyond-goal</code></td>
+<td>aligned</td>
+<td style="text-align: right;">840</td>
+<td style="text-align: right;">840</td>
+<td style="text-align: right;">840</td>
+<td style="text-align: right;">840 of 840</td>
+<td>5.3 ms, 2.9 ms</td>
+</tr>
+<tr class="even">
+<td><code>ns-aligned</code></td>
+<td>aligned</td>
+<td style="text-align: right;">840</td>
+<td style="text-align: right;">840</td>
+<td style="text-align: right;">840</td>
+<td style="text-align: right;">840 of 840</td>
+<td>5.2 ms, 2.9 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Cells: E15’s cells with p = 1: n in [2, 3, 4, 5, 6, 8, 12], t in [1, 2, 3, 4, 5, 7]; 42 cells per family. <em>Before</em> is the solver of E15, and its counts equal E15’s committed ones; <em>after</em> is the default command, whose certificates use the <code>odd</code> bound under <code>H</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th style="text-align: right;">Instances</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does a checker accept a mutated certificate that must be rejected?</td>
+<td style="text-align: right;">3,128 of 3,830 mutants of 423 certificates</td>
+<td>0 accepted</td>
+</tr>
+<tr class="even">
+<td>Does the flow model of all plans contradict an <code>odd</code> bound?</td>
+<td style="text-align: right;">135 sampled, 295 gaps and fastest points</td>
+<td>0 contradictions</td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="the-test-and-timing-suites" class="level2">
 <h2 class="anchored" data-anchor-id="the-test-and-timing-suites">The test and timing suites</h2>
