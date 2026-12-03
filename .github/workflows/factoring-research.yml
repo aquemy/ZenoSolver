@@ -156,6 +156,11 @@ jobs:
           python3 doc/theory/checks/factoring_global_search_controls.py --output doc/theory/checks/factoring_global_search_results.json
           python3 -O doc/theory/checks/factoring_global_search_controls.py --output /tmp/factoring-global_search-optimized.json
           cmp doc/theory/checks/factoring_global_search_results.json /tmp/factoring-global_search-optimized.json
+      - name: Audit frozen global timing evidence without retiming
+        run: |
+          python3 doc/theory/checks/factoring_global_timing_audit.py --output doc/theory/checks/factoring_global_timing_audit_results.json
+          python3 -O doc/theory/checks/factoring_global_timing_audit.py --output /tmp/factoring-global-timing-audit-optimized.json
+          cmp doc/theory/checks/factoring_global_timing_audit_results.json /tmp/factoring-global-timing-audit-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
