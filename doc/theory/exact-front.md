@@ -1956,8 +1956,7 @@ Under (H), by (a), every point of $\mathcal A$ is weakly dominated by one of the
 
 So with as many planes as passengers the front reads the hub durations through $w$ only: neither (T),
 nor alignment, nor symmetry is needed, the number of cities plays no role, and central flights do not
-change the front. (a) is a lower bound for every $p$; for $p < t$ the points $(t\,c_x, w_x)$ are not
-those of plans in general, since a plan then lands $2t - p > t$ times (Lemma 3.3).
+change the front. (a) is a lower bound for every $p$; (b) gives the front for $p = t$ only.
 
 **Theorem 5.22 (the fastest point when $p$ divides $t$).** Let $t = qp$ with $q \ge 1$ and $p \ge 1$,
 let $\Phi_0 = \min_x w_x$, and let $x_0$ be a central city with $w_{x_0} = \Phi_0$. Nothing is assumed
