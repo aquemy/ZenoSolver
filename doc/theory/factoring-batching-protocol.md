@@ -111,3 +111,20 @@ No comparative timing has been inspected at the time of registration. If an
 implementation or accounting error requires a rerun, retain the original raw
 records and disclose the correction without changing this cohort or method
 choices in response to performance.
+
+## Recorded implementation correction
+
+The first run used Python dictionaries to recognize exact baby/giant matches.
+Independent review after timing identified that worst-case dictionary lookup
+was incompatible with the claimed deterministic cost bound. No correctness
+failure was found. Sorted residue/index arrays with binary search replace the
+lookup in both generator and verifier. Every original deterministic result,
+fingerprint and work counter is unchanged; 514 adversarial-hash lookups are
+added to kernel controls.
+
+The unchanged cohort and five-repetition procedure were rerun into
+`checks/factoring_batching_timings_sorted.json` and its corresponding raw JSONL.
+The original timing files named above remain unchanged. The results report
+uses the corrected run, explicitly retains the original, and does not choose
+between them based on speed. There are no input, method-policy, base, budget,
+fallback or measurement-accounting changes.
