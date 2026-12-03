@@ -175,6 +175,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Breakpoints.lean` | The breakpoints of a non-increasing function: the scan of every level, and interval splitting, proved equal | `scanFront`, `splitFront`, `breakpoints_eq_scanFront` |
 | `ZenoFront/Solver.lean` | `E(T)`, the exactness of the σ-DP, the front from the breakpoints of `E` (Proposition 6.3), the verified solver | `minCost`, `sigmaBoundAt_eq_minCost`, `minimal_achievable_iff_minCost_hub`, `solveFront`, `solveFront_isParetoFront_hub` |
 | `ZenoFront/NoHandover.lean` | Plans without hand-over (§5, Definition 5.14 to Corollary 5.18; §6, Proposition 6.10 and Theorem 6.11): the crossing bound and the returns (Lemma 5.15), the converse to odd partitions under (H) or (A1-NS), for the variant too, achievability by crossings, the front, one plane, `E_odd` and its DP over odd groups, the verified solver `solveFrontNH` | `NoHandover`, `Network.wcross`, `oddPoints`, `exists_cross_landing`, `exists_returns`, `FeasibleAnywhere.exists_oddPartition_hub`, `exists_noHandover_plan`, `minimal_achievableNH_iff_oddPoints_hub`, `minCostOdd`, `oddCost_eq_minCostOdd`, `solveFrontNH`, `solveFrontNH_isParetoFront_hub` |
+| `ZenoFront/Guarantees.lean` | Guarantees for every central table under the hub triangles, crossed pairs of cities included (§5, Theorems 5.21 and 5.22; §3, Proposition 3.9): with as many planes as passengers, under (H), the front is that of the points `(t · c x, w x)` of the cities; when `p` divides `t`, under (T) and with hub durations at least 1, the fastest point of the front, by the case of equality of the work bound; the work bound rounded per plane | `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`, `minimal_achievable_iff_crossPoints_of_eq`, `fastest_makespan_of_dvd`, `Feasible.fastest_cost_of_dvd`, `fastest_point_of_dvd`, `workBoundPlus`, `Feasible.workBoundPlus_le_makespan` |
 | `ZenoFront/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -574,6 +575,38 @@ cites (`_ATri` for (AΔ)).
   (**Proposition 6.10**); `solveFrontNH`, `solveFrontNH_isParetoFront_odd` (no assumption),
   `solveFrontNH_isParetoFront_hub` and its variants (**Theorem 6.11**). `lake exe zeno-front
   --no-handover FILE` prints it; CI compares it with `zeno front --no-handover` (`test/front-nh.sh`).
+
+**Guarantees for every instance (`Guarantees.lean`)**
+
+* `Feasible.exists_pax_cross_landing`: under (H), the legs that carry a passenger land in a city `y`
+  with `w y` at most the makespan (`exists_cross_landing` on the passenger's route).
+  `Feasible.exists_cross_city_mul_cost_le` (**Theorem 5.21(a)**): for every number of planes, a
+  feasible plan of `t ≥ 1` passengers costs at least `t · c x` for a city `x` with `w x` at most its
+  makespan; the legs of different passengers are different legs (`sum_paxLegs_le`).
+* `exists_plan_replicate`: with `p · m = 2t − p`, `m` odd and `p ≥ 1`, the plan in which every plane
+  crosses city `x` `m` times costs `(2t − p) · c x` and has makespan `m · w x` (from
+  `exists_noHandover_plan`). `crossPoints`: the points `(t · c x, w x)`;
+  `crossPoints_subset_achievable`, `achievable_dominated_crossPoints`,
+  `minimal_achievable_iff_crossPoints_of_eq` (**Theorem 5.21(b)**): with `t = p ≥ 1` and (H), the
+  front of all the feasible plans is the set of the minimal points of `crossPoints`.
+* `workBound_of_dvd`: `workBound d d̄ (q · p) p = (2q − 1) · min_i (d i + d̄ i)` for `p ≥ 1`.
+  `fastest_makespan_of_dvd` (**Theorem 5.22(a)**): under the hub triangles through either hub, with
+  `x₀` a city of least `w`, the point `((2t − p) · c x₀, (2q − 1) · w x₀)` is that of a feasible plan
+  of `t = q · p` passengers, and no feasible plan is faster.
+* `Feasible.legRise_add_legFall_eq_of_makespan_le`: the case of equality of the work bound. In a
+  feasible plan of `q · p` passengers and makespan at most `(2q − 1) · Φ`, every leg changes a
+  potential `φ`, `Φ` by exactly its duration (`Network.IsPotential.legRise_add_legFall_eq`: if the
+  rises and falls of a list of flights add up to its flight time, each leg is tight).
+  `Feasible.wcross_eq_of_src_isHub`: under (T) with hub durations at least 1, every leg that leaves a
+  hub then lands in a city with `w x = Φ`. `hubDepartures`, `Feasible.le_sum_hubDepartures`: at
+  least `2t − p` legs leave a hub. `Feasible.fastest_cost_of_dvd`, `fastest_point_of_dvd`,
+  `minimal_achievable_fastest_of_dvd` (**Theorem 5.22(b)**): the plan costs at least
+  `(2t − p) · c₀`, and the fastest point is a minimal point of `achievable`.
+* `workBoundPlus d d̄ t p = 2 ⌈t · Φ₀ / p⌉ − Φ₀`, `Φ₀ = min_i (d i + d̄ i)`.
+  `Feasible.workBoundPlus_le_makespan` (**Proposition 3.9(a)**): under the hub triangles through
+  either hub, every feasible plan has makespan at least `workBoundPlus` (from
+  `Feasible.work_bound_div`). `workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ`
+  (**Proposition 3.9(b)**): for `p ≥ 1`, `workBound ≤ workBoundPlus ≤ workBound + 1`.
 
 **Forest bound (`AdmissibleBound.lean`)**
 

@@ -5,7 +5,7 @@
 
 * `site/_results-*.md`: the figures of the results page, computed from the committed baselines
   (`bench/baselines/*/apple-m4-max/*.json`) and, for the aligned experiments, from
-  `experiments/results/E1[1-4]_*/summary.json`, never typed by hand;
+  `experiments/results/E1[1-5]_*/summary.json`, never typed by hand;
 * `site/solver/_zeno-help.md`: the output of `zeno --help`, when a built `zeno` is found (the
   committed copy is kept otherwise);
 * `site/solver/_certificate-format.md`: `doc/certificate-format.md` without its title;
@@ -369,6 +369,117 @@ def price_bound_experiment() -> None:
     (SITE / "_results-price.md").write_text("\n".join(rows) + "\n")
 
 
+def share(d: dict) -> str:
+    """{'share': 0.5508, 'wilson95': [0.5443, 0.5574]} -> '55.1% [54.4, 55.7]'."""
+    lo, hi = (percent(x).rstrip("%") for x in d["wilson95"])
+    return f"{percent(d['share'])} [{lo}, {hi}]"
+
+
+def coverage_experiment() -> None:
+    """E15, the coverage map over (n, p, t), from its summary.json (never typed by hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E15_coverage" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E15_coverage did not pass its criterion; the results page says it did")
+    m, z = s["metrics"], s["sizes"]
+    lim, fams = z["limits"], z["families"]
+    order = {"crossed": 0, "aligned": 1, "symmetric": 2}
+    names = sorted(fams, key=lambda f: (order[fams[f]["role"]], f))
+    crossed = [f for f in names if fams[f]["role"] == "crossed"]
+    per_cell = {fams[f]["instances_per_cell"] for f in crossed}
+    per_cell_controls = {fams[f]["instances_per_cell"] for f in names if f not in crossed}
+    rerun_m = re.search(r"--refine-seconds (\d+)", z["time_limit"])
+    if rerun_m is None:
+        raise SystemExit("pages: E15 summary.json no longer states the time limit of its rerun")
+    rerun_s = rerun_m.group(1)
+
+    design = (f"{m['instances']:,} random instances in {m['cells_filled']:,} cells, "
+              f"{'/'.join(map(str, sorted(per_cell)))} per cell for the crossed families and "
+              f"{'/'.join(map(str, sorted(per_cell_controls)))} for the controls; grid: {z['grid']}. "
+              f"One thread and {lim['refine_seconds']} s of refinement per instance; every certificate "
+              f"goes through both checkers, the Lean one with {lim['checker_timeout_s']} s per "
+              f"certificate.")
+
+    fam = ["| Family | Kind | Instances | Whole front exact | Fastest point certified | Ran out of time |",
+           "|---|---|--:|---|---|--:|"]
+    for f in names:
+        d = m["by_family"][f]
+        fam.append(f"| `{f}` | {fams[f]['role']}, {fams[f]['durations']} | {d['instances']:,} | "
+                   f"{share(d['exact'])} | {share(d['fastest_certified'])} | {d['time_limited']:,} |")
+
+    head = " | ".join(f"{fams[f]['durations']}: whole front | fastest point | instances" for f in crossed)
+    drv = [f"| Crossed | {head} |", "|---|" + "--:|--:|--:|" * len(crossed)]
+
+    def row(name: str, pick) -> str:
+        cells = []
+        for f in crossed:
+            d = pick(m["margins"][f])
+            cells += [percent(d["exact"]["share"]), percent(d["fastest_certified"]["share"]),
+                      f"{d['instances']:,}"]
+        return f"| {name} | " + " | ".join(cells) + " |"
+
+    drv += [row("t = p", lambda g: g["r"]["0"]),
+            row("p divides t", lambda g: g["p_divides_t"]["yes"]),
+            row("p does not divide t", lambda g: g["p_divides_t"]["no"])]
+    for k in ["1", "2", "3-4", "5-8", "9-16", "17-32", "33+"]:
+        drv.append(row(f"{k.replace('-', '–')} point{'' if k == '1' else 's'}",
+                       lambda g, k=k: g["front_points"][k]))
+
+    t, c, one = m["truth"]["all"], m["certificates"], m["one_plane"]
+    cf = m["crossed"]["closed_form"]["p_divides_t"]
+    again = m["time_limit"]["by_family"]
+    rerun = sum(v["run_again"] for v in again.values())
+    rerun_exact = sum(v["exact_then"] for v in again.values())
+    unfinished = c["checker_unfinished"]
+    sound = ["| Question | Instances | Result |", "|---|--:|---|",
+             f"| Does the flow model of all plans contradict a bound `zeno` certified? | "
+             f"{t['sampled']:,} sampled, {t['certified_items_checked']:,} certified bounds | "
+             f"{t['contradictions']:,} contradictions |",
+             f"| One plane: are `zeno`'s points the front that {{{{< node \"Corollary 5.18\" >}}}} gives? | "
+             f"{one['instances']:,} | {one['front_is_corollary_5_18']:,} |",
+             f"| Is a fastest point below the work bound? | {m['instances']:,} | "
+             f"{len(m['fastest_below_work_bound']):,} |",
+             f"| Do the checkers accept `zeno`'s certificates? | {c['written']:,} written | "
+             f"`zeno check` {c['accepted_by_zeno_check']:,}, Lean `zeno-check` "
+             f"{c['accepted_by_lean_zeno_check']:,}, {len(c['rejected']):,} rejected, {unfinished:,} not "
+             f"finished within {lim['checker_timeout_s']} s |",
+             f"| Crossed, p divides t: is the fastest point certified? | {cf['instances']:,} | "
+             f"{cf['fastest_certified']:,} |",
+             f"| Crossed, out of time at {lim['refine_seconds']} s: exact with {rerun_s} s? | "
+             f"{rerun:,} run again | {rerun_exact:,} |"]
+
+    def total(pick) -> tuple[int, int]:
+        ds = [pick(m["margins"][f]) for f in crossed]
+        return sum(d["count"] for d in ds), sum(d["of"] for d in ds)
+
+    def all_or(counts: tuple[int, int], noun: str) -> str:
+        k, n = counts
+        return f"every one of the {n:,} {noun}" if k == n else f"{k:,} of the {n:,} {noun}"
+
+    eq = total(lambda g: g["r"]["0"]["exact"])
+    pdt = (cf["fastest_certified"], cf["instances"])
+    patterns = (f"Over the crossed families, when t = p the whole front is exact on "
+                f"{all_or(eq, 'instances')}, and when p divides t the fastest point is certified on "
+                f"{all_or(pdt, 'instances')}"
+                + (", so in every cell of the grid." if eq[0] == eq[1] and pdt[0] == pdt[1] else "."))
+
+    pm, bm = t["plan_missing"], t["bound_missing_only"]
+    tail = (f"On the sample, the flow model of all plans (CP-SAT) solved {t['uncertified_instances']:,} "
+            f"fronts that `zeno` does not certify. {bm['count']:,} of them ({share(bm)}) lack only the "
+            f"bound: `zeno`'s points are the front of all plans. {pm['count']:,} ({share(pm)}) lack a "
+            f"plan, at the fastest point in {t['plan_missing_at_the_fastest_point']:,} and in a gap in "
+            f"{t['plan_missing_in_a_gap']:,}. Of the {t['uncertified_items_plan']:,} levels where a "
+            f"better plan exists, hub flights alone reach it at "
+            f"{t['uncertified_items_plan_with_hub_flights_only']:,} of them; the others need central "
+            f"flights. Of the {t['fastest_open']:,} sampled fastest points that `zeno` leaves open, "
+            f"{t['fastest_open_faster_plan']:,} have a faster plan and {t['fastest_open_no_faster_plan']:,} "
+            f"lack only the bound.")
+
+    out = [design, "", "A share reads: percent [95% Wilson interval].", "", *fam, "",
+           "The crossed families by t and p, then by the number of points of the front:", "", *drv, "", *sound,
+           "", patterns, "", tail]
+    (SITE / "_results-coverage.md").write_text("\n".join(out) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -410,6 +521,7 @@ def main() -> None:
     aligned_experiments()
     work_bound_experiment()
     price_bound_experiment()
+    coverage_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()

@@ -44,7 +44,15 @@ function. Corollary 5.19 and Example 5.20, at the end of §5, come from the work
 pick-up waits harmfully, on every instance, so under (A1-NS), or under (T) for an aligned instance, the
 front is that of the points (cost, largest role load) of the role configurations; with five planes
 harmful waiting occurs within the triangle inequality, which refutes Conjecture 6.5 of revision 2 under
-its own hypothesis. Theorem 8.11, at the end of §8, states what the v2 checker accepts for one plane by
+its own hypothesis. Theorems 5.21 and 5.22, at the end of §5, come from the working paper
+`doc/theory/guarantees.md` (its Theorems 3.1 and 3.2) and hold for every central table, crossed pairs
+of cities included: with as many planes as passengers, under (H) alone, the front is the set of the
+minimal points $(t\,c_x, d_x + \bar d_x)$ of the central cities; and when $p$ divides $t$, under (T)
+and with hub durations at least 1, the fastest point of the front is $(s\,c_0, (2t/p - 1)\,\Phi_0)$,
+with $\Phi_0 = \min_x (d_x + \bar d_x)$ and $c_0$ the least cost of a city that attains it.
+Proposition 3.9, at the end of §3, is Proposition 2.1 of the same working paper: the work bound rounded
+per plane, $2\lceil t\,\Phi_0/p\rceil - \Phi_0$, which is the bound $W$ of Proposition 3.7(b) or one
+more. Theorem 8.11, at the end of §8, states what the v2 checker accepts for one plane by
 Corollary 5.18: the kind `odd`, for the fastest point and for every gap, under the new assumption `H`,
 the hub triangles through $C_I$, for any durations to $C_G$; the checker tests that there is one plane.
 No result is renumbered.
@@ -63,9 +71,12 @@ No result is renumbered.
 | Work bound on the makespan | Proposition 3.7 | a potential on the flights, for every central table; (H) for the durations to $C_I$ or to $C_G$ for the bound $\lceil s \min_i (d_i + \bar d_i)/p\rceil$ | `Feasible.work_bound`, `Feasible.workBound_le_makespan` |
 | H3 with the price bound | Theorem 8.10 | (T), and (A1-NS) when `A1-NS` is listed (v2); a certificate that uses `price` lists `T` or `T+AL` | `Cert2.check_sound_price`, `Cert2.price_of_check` |
 | Price bound on the cost | Proposition 3.8 | a walk bound and a route bound from prices on the flights, for every central table; (T) to verify them on the least table it allows | `Feasible.price_bound`, `Feasible.price_bound_hub2` |
+| Work bound rounded per plane | Proposition 3.9 | (H) for the durations to $C_I$ or to $C_G$; $p \ge 1$ for the comparison with $W$ | `Feasible.workBoundPlus_le_makespan`, `workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ` |
 | H3 for one plane | Theorem 8.11 | (H) when `H` is listed (v2), any $\bar d$; the checker tests $p = 1$ | `Cert2.checkOdd_sound`, `Cert2.one_of_checkOdd` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
+| Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
+| Fastest point when $p$ divides $t$ | Theorem 5.22 | (T), every hub duration at least 1, $t = qp$; for the makespan alone, (H) for the durations to $C_I$ or to $C_G$ | `fastest_point_of_dvd`, `fastest_makespan_of_dvd` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -78,14 +89,16 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
   flights, fronts, aligned instances.
 * §2 Admissible partitions: parity matrices, and their integer, disjoint and link-forest forms.
 * §3 Counting and bounds: chains, counting, segment durations, the relaxation $L$, two lower bounds, the
-  work bound and the price bound.
+  work bound and the price bound; the work bound rounded per plane.
 * §4 Symmetric front: achievability, the converse under (S) and (H), the front (H1); an optimal plan
   with extra landings, why (H) is needed, and why the papers' greedies are not exact; one partition for
   a family of objectives.
 * §5 Non-symmetric front: role and scheduled configurations, schedulable domination, template plans,
   the front (H4); harmful waiting, and two constructions of arXiv:2304.14659 that miss the front; one
   scheduled configuration for a family of objectives; aligned instances; the front of the plans without
-  hand-over; no harmful waiting with two planes, and harmful waiting within the triangle inequality.
+  hand-over; no harmful waiting with two planes, and harmful waiting within the triangle inequality;
+  guarantees for every instance: the front with as many planes as passengers, and the fastest point
+  when $p$ divides $t$.
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2); the function $E_{\rm odd}$ and a verified solver for the
   front without hand-over.
@@ -658,6 +671,29 @@ at least $s\,c_{\min} = 4$, and two landings in city 2 per plane have $2e(Y_k) =
 The prices of (d) are the duals of a linear relaxation; `doc/theory/checks/price_bound.py` computes
 such prices and checks the bound against the least cost of a plan. The solver searches prices by
 supergradient ascent, and a certificate states them in the kind `price` (Theorem 8.10).
+
+**Proposition 3.9 (the work bound rounded per plane).** Let $\Phi_0 = \min_i (d_i + \bar d_i)$ and
+$$W^+ = 2\Big\lceil \frac{t\,\Phi_0}{p} \Big\rceil - \Phi_0 .$$
+(a) Assume (H), or (H) for the durations to $C_G$, as in Proposition 3.7(b), and $p \ge 1$. Every
+feasible plan has makespan at least $W^+$. (b) Let $1 \le p \le t$, and let $W = \lceil s\,\Phi_0/p
+\rceil$ be the bound of Proposition 3.7(b). Then $W \le W^+ \le W + 1$.
+
+*Lean:* `le_ceil_div_mul`, `ceil_div_mul_lt`, `workBoundPlus`, `Feasible.workBoundPlus_le_makespan`,
+`workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ` (Guarantees.lean).
+
+*Proof.* (a) By Proposition 3.7(a) for a potential of Proposition 3.7(b) with $\Phi = \Phi_0$, a
+feasible plan with makespan $M$ has $t\,\Phi_0 \le p\,\lfloor (M + \Phi_0)/2\rfloor$. So the integer
+$\lfloor (M + \Phi_0)/2\rfloor$ is at least $u = \lceil t\,\Phi_0/p\rceil$, and $M + \Phi_0 \ge 2u$.
+
+(b) $u$ is the integer with $t\,\Phi_0 \le u\,p < t\,\Phi_0 + p$, and $W$ the one with $s\,\Phi_0 \le
+W\,p < s\,\Phi_0 + p$. As $s\,\Phi_0 = 2t\,\Phi_0 - p\,\Phi_0 \le (2u - \Phi_0)\,p$, $W \le 2u - \Phi_0
+= W^+$. As $W\,p + p\,\Phi_0 \ge 2t\,\Phi_0 > (2u - 2)\,p$, $W + \Phi_0 + 2 > 2u$, that is $W^+ \le W +
+1$. $\square$
+
+$W$ rounds once, after the sum over the planes; $W^+$ rounds the rise of each plane, which is a whole
+number, before the sum. The kind `work` of a certificate checks $W$ (Theorem 8.9), not $W^+$. In Lean,
+(a) holds for every $p$ and (b) for every $p \ge 1$, with $W$ written $\lceil (2t - p)\,\Phi_0/p\rceil$
+and the subtractions truncated at 0.
 
 ## 4. Symmetric front
 
@@ -1882,6 +1918,108 @@ Example 5.20 refutes it under its own hypothesis, with (AΔ), (A1-NS) and alignm
 paper reports, as evidence only, that an exhaustive search over two cities under (AΔ-path) found no
 harmful waiting with three or four planes, and records the case $p \in \{3, 4\}$ as open.
 
+### Guarantees for every instance
+
+Corollaries 5.6 and 5.13 give the front under (A1-NS), or under (T) for an aligned instance. For an
+instance with a crossed pair of cities whose central flights violate (A1-NS), only the fronts of the
+plans without hand-over and of one plane are known (Theorem 5.17, Corollary 5.18). The two results
+below hold for every central table under the hub triangles, crossed pairs included. They come from the
+working paper `doc/theory/guarantees.md` (its Theorems 3.1 and 3.2), whose proofs are written but not
+machine-checked; here they are proved in Lean, by the routes described below. $w_x = d_x + \bar d_x$
+is the crossing weight of Definition 5.14.
+
+**Theorem 5.21 (as many planes as passengers).** Assume (H) and $t \ge 1$. Nothing else is assumed on
+the durations or on the central table.
+
+(a) For every number of planes, every feasible plan with cost $C$ and makespan $M$ has a central city
+$x$ with $w_x \le M$ and $t\,c_x \le C$. So a feasible plan of makespan at most $M$ costs at least $t
+\min\{c_x : w_x \le M\}$.
+
+(b) Let $p = t$. For every central city $x$, and without (H), $(t\,c_x, w_x)$ is the point of a
+feasible plan, in which every plane carries one passenger through $x$. Under (H),
+$$\mathcal F = \mathrm{Min}\,\{(t\,c_x,\ w_x) : x \text{ a central city}\}.$$
+
+*Lean:* `endTime_le_of_forall_arr_le`, `Feasible.arr_le_planMakespan`, `exists_plan_replicate`,
+`Feasible.exists_pax_cross_landing`, `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`,
+`crossPoints_subset_achievable`, `achievable_dominated_crossPoints`,
+`minimal_achievable_iff_crossPoints_of_eq` (Guarantees.lean).
+
+*Proof.* (a) Fix a passenger. The legs that carry it form, in some order, a route from $C_I$ at time
+0 that ends in $C_G$ (Definition 1.2). On a route each leg leaves no earlier than the previous one
+arrives, so the durations of its legs add up to at most its last arrival, and every leg of the plan
+arrives by $M$. By Lemma 5.15(a), whose hypothesis on central legs is the first half of (H), one of
+these legs lands in a central city $y$ with $w_y \le M$. A leg carries at most one passenger, so the
+legs chosen for the $t$ passengers are $t$ different legs, landing in cities $y_1, \dots, y_t$, and $C
+\ge \sum_\pi c_{y_\pi} \ge t \min_\pi c_{y_\pi}$. Take for $x$ a city $y_\pi$ of least cost; this
+needs $t \ge 1$.
+
+(b) The partition with $X_k = \{x\}$ for every plane has $p = t$ groups of size one and $t = 2t - p$
+landings, so by Theorem 5.17(a) it is flown by a feasible plan of cost $t\,c_x$ and makespan $w_x$.
+Under (H), by (a), every point of $\mathcal A$ is weakly dominated by one of these points, and Lemma
+1.7(a) applies. $\square$
+
+So with as many planes as passengers the front reads the hub durations through $w$ only: neither (T),
+nor alignment, nor symmetry is needed, the number of cities plays no role, and central flights do not
+change the front. (a) is a lower bound for every $p$; (b) gives the front for $p = t$ only.
+
+**Theorem 5.22 (the fastest point when $p$ divides $t$).** Let $t = qp$ with $q \ge 1$ and $p \ge 1$,
+let $\Phi_0 = \min_x w_x$, and let $x_0$ be a central city with $w_{x_0} = \Phi_0$. Nothing is assumed
+on the central table beyond what each part states.
+
+(a) For all durations and every central table, some feasible plan has makespan $(2q - 1)\,\Phi_0$ and
+cost $s\,c_{x_0}$. Under (H), or under (H) for the durations to $C_G$ (Proposition 3.7(b)), every
+feasible plan has makespan at least $(2q - 1)\,\Phi_0$, which is the bound $W$ of Proposition 3.7(b).
+
+(b) Assume (T), and $d_x \ge 1$ and $\bar d_x \ge 1$ for every central city. Let $c_0 = \min\{c_x :
+w_x = \Phi_0\}$. Every feasible plan of makespan at most $(2q - 1)\,\Phi_0$ costs at least $s\,c_0$,
+and every leg of it that leaves a hub lands in a city $x$ with $w_x = \Phi_0$. So
+$$\big(s\,c_0,\ (2q - 1)\,\Phi_0\big)$$
+is the point of a feasible plan, no feasible plan is faster, and no feasible plan with this makespan
+is cheaper: it is the point of $\mathcal F$ with the least makespan.
+
+*Lean:* `workBound_of_dvd`, `Feasible.fastest_le_makespan_of_dvd`, `minOf_wcross_eq`,
+`fastest_makespan_of_dvd`, `Network.IsPotential.legRise_add_legFall_eq`,
+`Feasible.mul_le_sum_riseSum`, `Feasible.legRise_add_legFall_eq_of_makespan_le`,
+`Feasible.wcross_eq_of_src_isHub`, `hubDepartures`, `hubDepartures_add_final`,
+`PlaneFeasible.hubDepartures_eq`, `Feasible.le_sum_hubDepartures`,
+`hubDepartures_mul_le_landCostSum`, `Feasible.fastest_cost_of_dvd`, `fastest_point_of_dvd`,
+`minimal_achievable_fastest_of_dvd`, and `exists_plan_replicate` of Theorem 5.21 (Guarantees.lean).
+
+*Proof.* (a) The partition in which every plane has $2q - 1$ landings at $x_0$ has groups of odd size
+and $p\,(2q - 1) = s$ landings; by Theorem 5.17(a) it is flown by a feasible plan of cost $s\,c_{x_0}$
+and makespan $(2q - 1)\,w_{x_0}$. As $s\,\Phi_0 = p\,(2q - 1)\,\Phi_0$, the bound of Proposition 3.7(b)
+is $W = (2q - 1)\,\Phi_0$.
+
+(b) Let $M \le (2q - 1)\,\Phi_0$ be the makespan of a feasible plan, and take a potential with $\Phi =
+\Phi_0$. As in the proof of Proposition 3.7, let $R_k$ and $B_k$ be the sums of the rises and of the
+falls of the potential along the legs of plane $k$. The route of the plane goes from $C_I$ to $C_G$,
+so $R_k = \Phi_0 + B_k$; a leg rises or falls by at most its duration, and the durations of the legs of
+a plane add up to at most $M$, so $R_k + B_k \le M$. Hence $2R_k \le M + \Phi_0 \le 2q\,\Phi_0$, that
+is $R_k \le q\,\Phi_0$ for every plane. The passengers need $\sum_k R_k \ge t\,\Phi_0 = p\,q\,\Phi_0$.
+So every $R_k$ is $q\,\Phi_0$, every $B_k$ is $(q - 1)\,\Phi_0$, and $R_k + B_k = (2q - 1)\,\Phi_0 \ge M$
+is at most the sum of the durations of the legs of plane $k$: the inequalities between the rise plus
+the fall of a leg and its duration, which add up to an equality, are equalities. So every leg of the
+plan changes the potential by exactly its duration, for every potential with $\Phi = \Phi_0$.
+
+Apply this to the two potentials of Proposition 3.7(b), which exist under (T). A leg $C_I \to x$ lasts
+$d_x$ and rises by $\Phi_0 - \min(\bar d_x, \Phi_0)$ for the second one; as $d_x \ge 1$, this gives
+$\bar d_x < \Phi_0$ and $d_x + \bar d_x = \Phi_0$. A leg $C_G \to x$ lasts $\bar d_x$ and falls by
+$\Phi_0 - \min(d_x, \Phi_0)$ for the first one; as $\bar d_x \ge 1$, again $w_x = \Phi_0$. No flight
+joins two hubs, so every leg that leaves a hub lands in a central city $x$ with $w_x = \Phi_0$, at a
+cost of at least $c_0$.
+
+Along a route, the number of legs that leave a hub plus the indicator that it ends in a hub is the
+number of hub arrivals plus the indicator that it starts in a hub, by induction on the legs. A
+feasible plane starts and ends in a hub, so it leaves a hub $h_k$ times, and by Lemma 3.3 the plan has
+at least $s$ legs that leave a hub. It costs at least $s\,c_0$. With (a) for a city $x_0$ of cost
+$c_0$, the three assertions on the point follow; a point of $\mathcal A$ below it has the same
+makespan by the second and the same cost by the third, so the point is minimal. $\square$
+
+The hub durations at least 1 are used in (b) only, where a leg of duration 0 would change no
+potential; the working paper reports an argument without this hypothesis, which is not formalised.
+When $p$ does not divide $t$ the theorem says nothing: it gives neither the least makespan nor the
+cost at that makespan.
+
 ## 6. Algorithm
 
 The solver and the checkers work at *levels* $T \in \mathbb N$, bounds on the loads $\delta(X_k)$, with
@@ -2688,6 +2826,8 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 8.10 (v2 checker, the price bound), added to revision 3 |
 | — | Theorem 8.11 (v2 checker, one-plane certificates), added to revision 3 |
 | — | Corollary 5.19 (two planes) and Example 5.20 (harmful waiting under (AΔ)), added to revision 3 |
+| — | Theorem 5.21 (as many planes as passengers) and Theorem 5.22 (the fastest point when $p$ divides $t$), added to revision 3 |
+| — | Proposition 3.9 (the work bound rounded per plane), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

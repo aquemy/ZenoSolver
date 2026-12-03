@@ -27,7 +27,10 @@ crossed pairs included. This paper states them.
    every $p$, under (AΔ), the front is the Pareto set of a finite list of *run configurations* with closed-form
    makespans (Theorem 7.7).
 
-**Nothing here is machine-checked.** §§1–4 prove statements on paper from machine-checked results of
+**Three statements are machine-checked since this paper was written**, and are results of the note: Proposition 2.1
+is its Proposition 3.9, Theorem 3.1 its Theorem 5.21 and Theorem 3.2, makespan and cost, its Theorem 5.22
+(`lean/ZenoFront/Guarantees.lean`); the note states them as Lean proves them. **Nothing else here is
+machine-checked.** §§1–4 prove statements on paper from machine-checked results of
 `doc/theory/exact-front.md` (revision 3), cited as "the note"; each statement says which results it rests on and what
 is new on paper. §7 uses the flow model of `doc/theory/general-crossed.md` ("the general paper"), which is not
 machine-checked either. The computations of §9 check the statements on samples; they are not proofs, and no statement
@@ -880,7 +883,9 @@ point); Lemma 7.6 and the steps of Theorem 7.7(b) as such (their conclusion is w
 
 ## 10. Lean plan
 
-Nothing here is formalised. The estimates are for the present development (`lean/ZenoFront/`), in which the results
+The first, second and fifth rows are done (`lean/ZenoFront/Guarantees.lean`: Proposition 3.9 and Theorems 5.21 and
+5.22 of the note); `workBound` and the kind `work` still use $W$. Nothing else is formalised. The estimates were made
+before any of it, for the development (`lean/ZenoFront/`) in which the results
 (N1)–(N9) exist.
 
 | Target | Needs | Effort |

@@ -136,7 +136,8 @@ intro = '''
 Chains, counting and segment durations (§3). They hold for every plan, and give the relaxation
 $L$ and the two lower bounds that the checkers use without any assumption on central flights. The
 work bound (Proposition 3.7) bounds the makespan from a potential on the flights, and the price bound
-(Proposition 3.8) the cost from prices on the flights, for every central table.
+(Proposition 3.8) the cost from prices on the flights, for every central table. Rounded per plane, the
+work bound gains at most one (Proposition 3.9).
 '''
 
 [[node]]
@@ -178,6 +179,11 @@ lean = ["ZenoFront.Network.IsPotential", "ZenoFront.locPot", "ZenoFront.legRise"
 section = "counting"
 label = "Proposition 3.8"
 lean = ["ZenoFront.priceWeight", "ZenoFront.legWeight", "ZenoFront.legPrice", "ZenoFront.landCost_eq_locCost", "ZenoFront.sum_legWeight_priceWeight", "ZenoFront.Network.IsWalkBound", "ZenoFront.Network.IsWalkBound.wait_le", "ZenoFront.Network.IsWalkBound.route_le", "ZenoFront.Network.IsWalkBound.le_planeSum", "ZenoFront.Network.IsRouteBound", "ZenoFront.Network.IsRouteBound.route_le", "ZenoFront.Feasible.route_bound_le", "ZenoFront.Feasible.price_bound", "ZenoFront.int_ceil_div_le_of_le_mul", "ZenoFront.Feasible.price_bound_ceil", "ZenoFront.Network.IsWalkBound.mono", "ZenoFront.Network.IsWalkBound.of_dc_le", "ZenoFront.Network.duration_isSome", "ZenoFront.Network.IsRouteBound.of_network", "ZenoFront.Network.triLower", "ZenoFront.Network.aTriHub2_iff_triLower_le", "ZenoFront.Network.triLower_aTriHub2", "ZenoFront.Feasible.price_bound_hub2", "ZenoFront.Feasible.walkBound_ne_top", "ZenoFront.Feasible.lt_makespan_of_top", "ZenoFront.Feasible.lt_makespan_of_price", "ZenoFront.locCost", "ZenoFront.Shuttle.prices9", "ZenoFront.Shuttle.walkBound9", "ZenoFront.Shuttle.routeBound9", "ZenoFront.Shuttle.walkBound9_isWalkBound", "ZenoFront.Shuttle.routeBound9_isRouteBound", "ZenoFront.Shuttle.cost_ge_of_makespan_le", "ZenoFront.Shuttle.front_point"]
+
+[[node]]
+section = "counting"
+label = "Proposition 3.9"
+lean = ["ZenoFront.workBoundPlus", "ZenoFront.Feasible.workBoundPlus_le_makespan", "ZenoFront.le_ceil_div_mul", "ZenoFront.ceil_div_mul_lt", "ZenoFront.workBound_le_workBoundPlus", "ZenoFront.workBoundPlus_le_workBound_succ"]
 
 [[section]]
 id = "symmetric"
@@ -249,7 +255,10 @@ a family of objectives at once (Corollary 5.11). For an aligned instance, in whi
 ranked in opposite orders by the two hubs, all of this holds under the hub triangles (T), in
 particular under (AΔ), instead of (A1-NS) (Theorem 5.12, Corollary 5.13). With at most two planes no
 pick-up waits harmfully, and the front is read off the role loads (Corollary 5.19); with five, harmful
-waiting occurs within the triangle inequality (Example 5.20).
+waiting occurs within the triangle inequality (Example 5.20). For every central table under (H),
+crossed pairs of cities included, the front with as many planes as passengers is that of the points
+$(t\,c_x, d_x + \bar d_x)$ of the cities (Theorem 5.21); under (T), when $p$ divides $t$, the fastest
+point of the front is known in closed form (Theorem 5.22).
 '''
 
 [[node]]
@@ -351,6 +360,16 @@ lean = ["ZenoFront.block_le", "ZenoFront.Sched.Valid.term_le_load_of_self", "Zen
 section = "nonsymmetric"
 label = "Example 5.20"
 lean = ["ZenoFront.TriWaiting.net_ATri", "ZenoFront.TriWaiting.net_A1NS", "ZenoFront.TriWaiting.net_aligned", "ZenoFront.TriWaiting.net_phi", "ZenoFront.TriWaiting.cfg5", "ZenoFront.TriWaiting.cheapest_roleConfig", "ZenoFront.Sched.Valid.sum_load_eq", "ZenoFront.TriWaiting.plane_cases", "ZenoFront.TriWaiting.tmpl_gt_of_cost_le", "ZenoFront.TriWaiting.maxRoleLoad_lt_leastTmpl", "ZenoFront.TriWaiting.cost_ge_of_makespan_le", "ZenoFront.TriWaiting.sched6", "ZenoFront.TriWaiting.mem_achievable_6_14", "ZenoFront.TriWaiting.leastCost_14", "ZenoFront.TriWaiting.harmful_waiting", "ZenoFront.TriWaiting.front_ne_loadPoints"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.21"
+lean = ["ZenoFront.exists_plan_replicate", "ZenoFront.Feasible.exists_pax_cross_landing", "ZenoFront.Feasible.exists_cross_city_mul_cost_le", "ZenoFront.crossPoints", "ZenoFront.crossPoints_subset_achievable", "ZenoFront.achievable_dominated_crossPoints", "ZenoFront.minimal_achievable_iff_crossPoints_of_eq"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.22"
+lean = ["ZenoFront.workBound_of_dvd", "ZenoFront.Feasible.fastest_le_makespan_of_dvd", "ZenoFront.fastest_makespan_of_dvd", "ZenoFront.Network.IsPotential.legRise_add_legFall_eq", "ZenoFront.Feasible.mul_le_sum_riseSum", "ZenoFront.Feasible.legRise_add_legFall_eq_of_makespan_le", "ZenoFront.Feasible.wcross_eq_of_src_isHub", "ZenoFront.hubDepartures", "ZenoFront.hubDepartures_add_final", "ZenoFront.Feasible.le_sum_hubDepartures", "ZenoFront.Feasible.fastest_cost_of_dvd", "ZenoFront.fastest_point_of_dvd", "ZenoFront.minimal_achievable_fastest_of_dvd"]
 
 [[section]]
 id = "algorithm"

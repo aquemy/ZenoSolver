@@ -69,6 +69,37 @@ half with a crossed pair. Its numbers come from `experiments/results/E14_price_b
 
 {{< include _results-price.md >}}
 
+## Coverage over n, p and t {#coverage}
+
+For two planes or more, no theorem gives the front of a crossed instance whose central flights violate
+(A1-NS) ([what is proved](problem.qmd#proved)). `zeno` then certifies a point or a gap only with
+the bounds that hold for these flights: the relaxation, the work bound
+({{< node "Proposition 3.7" >}}) and the price bound ({{< node "Proposition 3.8" >}}). Experiment
+E15 measures how often that is enough: the share of instances whose whole front `zeno` certifies,
+cell by cell over the number of central cities $n$, of planes $p$ and of passengers $t$. Two
+families of random instances are crossed. Four are controls whose fronts are exact by theorem:
+aligned ({{< node "Theorem 5.12" >}}) and symmetric ({{< node "Theorem 4.5" >}}). The numbers come from
+`experiments/results/E15_coverage/summary.json`. The
+[experiment's README](https://github.com/aquemy/ZenoSolver/blob/master/experiments/E15_coverage/README.md)
+gives the design and the tables cell by cell.
+
+{{< include _results-coverage.md >}}
+
+The shares hold for this grid and these families, not for crossed instances in general: E15 proves
+nothing about the instances it did not draw. The machine was shared, so the times, and the verdicts
+that depend on the time limit, are indicative.
+
+Coverage falls as the front grows, because every gap needs its own price bound. When $p$ does not
+divide $t$, the fastest point is often left open, and the sample counts how often a faster plan
+through central flights exists there. `zeno`'s plans do not use central flights, so it reports a
+bracket rather than a guess.
+
+With one plane, {{< node "Corollary 5.18" >}} gives the front of all plans under the hub triangles
+(H), crossed or not, and `zeno --no-handover` computes it ([CLI](solver/cli.qmd)). The table
+above compares `zeno`'s points with that front on every instance with one plane. Its certificates
+do not use the corollary, however, so a one-plane front counts as exact only where the price bound
+closes it.
+
 ## The test and timing suites
 
 The 66 instances of [`bench/instances`](instances/suites.qmd#bench), with a timeout per instance:
