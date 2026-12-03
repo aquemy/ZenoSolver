@@ -13,7 +13,37 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest results: arithmetic batching and quadratic curve certificates
+## Latest results: global costs and exact-curve certificates
+
+The [new complete comparison](factoring-global-results.md) separates the power
+of a certificate from the cost of generating it. All 660 fixed timing queries
+complete and pass checking. The protocol predates the measurements.
+
+- **A stronger certificate format.** Exact ranges on xy=N can be checked without
+  scanning the interval, and cubic roots recover every represented proper
+  divisor. A proved family needs one curve level while every admissible
+  full-triangle range certificate needs at least 2U levels. This family is
+  easy by an integer cube root, so it proves certificate power, not difficult
+  factoring performance. [Proof and scope](factoring-hyperbola-closure.md).
+- **A complete global bound.** Shared batching over minimum-width panels gives
+  a conditional N^(1/5) polylog(N) bit bound with fast arithmetic. A theoretical
+  variant using the existing Harvey-Hittmeir large-order routine removes the
+  condition. The measured fixed-base code retains width fallback. The exponent
+  and batching ingredients are established prior art. The analogous uniform
+  quadratic estimate yields only N^(2/9). [Global proof](factoring-global-batching.md).
+- **A useful internal improvement, with clear negative controls.** Global
+  batching on original dyadic intervals takes 0.026381 seconds versus 0.045485
+  locally, a 1.724-fold all-workload gain. The finer width partition loses to
+  its matched coordinate baseline by 1.923-fold. Curve closure reduces nodes
+  by 33.47% but is 8.030 times slower. Even the fastest research policy is
+  26.49 times slower than elementary rho on the measured composites.
+
+Keep global dyadic batching as the research comparator. Focus next on a cheap
+way to predict useful curve compression and choose a cover by total cost,
+including failed discovery attempts. Literature novelty and a competitive new
+factorization algorithm remain unestablished.
+
+## Previous cycle: arithmetic batching and quadratic curve certificates
 
 This cycle produces a stronger local certificate and a faster complete research
 implementation. It does not establish a new general factoring exponent,

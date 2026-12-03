@@ -51,6 +51,10 @@ The [factoring research](../factoring-research.md) is separate from the Lean-ver
 | `factoring_quadratic_support_controls.py` | four exact counters on full frontiers, physical witnesses and cache obstruction family | [quadratic support](../factoring-quadratic-support.md), sqrt(M) baseline and negligible exact-state sharing |
 | `factoring_confirmation_controls.py` | larger disjoint cohort, complete negative covers, common positive checker and elementary references | [frozen confirmation](../factoring-confirmation-protocol.md), certification and composite factor-finding reported separately |
 
+| `factoring_global_batching_controls.py` | signed shared unions, exact partition, padding, prime powers and real fallback | [global cost proof](../factoring-global-batching.md), known batching ingredients |
+| `factoring_hyperbola_closure_controls.py` | exact curve ranges, all-divisor recovery and certificate-class separation | [hyperbola-only certificate](../factoring-hyperbola-closure.md), informal proofs and easy constructed family |
+| `factoring_global_search_controls.py`, `factoring_global_timing_audit.py` | complete policy integration, negative-tree corruptions and independently regenerated timing outcomes | [global comparison](../factoring-global-results.md), faster sharing but negative fine-partition and curve integration results |
+
 These scripts print or save JSON. Their recorded outputs use the same basename followed by `_results.json`.
 Build and run instructions are in the research note. No improved factoring algorithm is claimed.
 
