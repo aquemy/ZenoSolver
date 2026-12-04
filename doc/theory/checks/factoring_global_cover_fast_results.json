@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "adaptive_plans": 87,
+    "adaptive_reconstructions": 87,
+    "corruptions": 4,
+    "edge_pairs": 1751,
+    "fixed_plans": 87,
+    "integer_rows": 10296,
+    "large_rows": 1872,
+    "literal_factor_pairs": 40,
+    "malformed": 8,
+    "repeated_edges": 259,
+    "signed_rows": 7722,
+    "singleton_rows": 2952
+  },
+  "evidence_sha256": "c9edd531b17f420a93388f047b7a03fcffb2320d342b8f8f2fabfd7df7600567",
+  "fixed_policy": "exact records equal after removing only work.fast",
+  "large_input_bits": 129,
+  "schema_version": 1,
+  "status": "passed"
+}

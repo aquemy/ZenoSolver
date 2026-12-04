@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "corruptions": 15,
+    "frontier_budgets": 215,
+    "greedy_caps": 395,
+    "inputs": 79,
+    "literal_factor_pairs": 80,
+    "literal_lattice_points": 11213,
+    "partitions": 2609,
+    "truncations": 2168,
+    "verified_covers": 316
+  },
+  "monge_violation": [
+    3,
+    3,
+    3,
+    2
+  ],
+  "reverse_monge_violation": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "schema_version": 1,
+  "status": "passed"
+}
