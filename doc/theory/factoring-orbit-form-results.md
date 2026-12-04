@@ -81,7 +81,7 @@ medians. It passes the predeclared internal promotion gate of at least 10%
 aggregate saving and at least 16 wins. It wins **zero** input medians against
 coarse search and costs **35.579 times more** over the median workload.
 
-The three losses against fine search are retained: `24-unbalanced-0`,
+The three losses against fine search are retained: `24-unbalanced-1`,
 `32-balanced-2`, and `32-unbalanced-0`. The complete
 [summary](checks/factoring_form_compression_timings.json) gives every paired
 median and the [raw record](checks/factoring_form_compression_timings_raw.jsonl)
@@ -142,7 +142,7 @@ recoveries, with input bit costs charged. The proposed independent-block
 product bound does not improve this existing bound. It does not warrant a new
 solver or another timing cycle.
 
-Reducing the conic modulo a divisor of N also turns it into two lines. A modular
+Reducing the conic modulo each prime divisor of N turns it into two lines. A modular
 norm equation alone therefore loses the exact integer hyperbola constraint.
 This is a limitation of that specific relaxation, not an impossibility result
 for coupled algebra. A useful new primitive would have to share work across
