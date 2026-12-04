@@ -7,7 +7,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Admissible",
+   "module": "ZenoFront.Symmetric.Admissible",
    "name": "ZenoFront.Admissible",
    "range": {
     "end": [
@@ -31,7 +31,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AddPlane",
+   "module": "ZenoFront.Symmetric.AddPlane",
    "name": "ZenoFront.Admissible.addPlane",
    "range": {
     "end": [
@@ -55,7 +55,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AddPlane",
+   "module": "ZenoFront.Symmetric.AddPlane",
    "name": "ZenoFront.Admissible.addPlane_of_size",
    "range": {
     "end": [
@@ -79,7 +79,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AddPlane",
+   "module": "ZenoFront.Symmetric.AddPlane",
    "name": "ZenoFront.Admissible.addPlanes",
    "range": {
     "end": [
@@ -103,7 +103,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.Admissible.addPlanes_le",
    "range": {
     "end": [
@@ -127,7 +127,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Admissible",
+   "module": "ZenoFront.Symmetric.Admissible",
    "name": "ZenoFront.Admissible.card_pos",
    "range": {
     "end": [
@@ -151,7 +151,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.MinimalWitness",
+   "module": "ZenoFront.Symmetric.MinimalWitness",
    "name": "ZenoFront.Admissible.exists_card_touched_le",
    "range": {
     "end": [
@@ -175,7 +175,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.Admissible.exists_linkForest",
    "range": {
     "end": [
@@ -199,7 +199,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.MinimalWitness",
+   "module": "ZenoFront.Symmetric.MinimalWitness",
    "name": "ZenoFront.Admissible.exists_minimal",
    "range": {
     "end": [
@@ -223,7 +223,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.Admissible.exists_plan",
    "range": {
     "end": [
@@ -247,7 +247,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriSegments",
+   "module": "ZenoFront.Symmetric.TriSegments",
    "name": "ZenoFront.Admissible.exists_remove_two",
    "range": {
     "end": [
@@ -271,7 +271,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Shrink",
+   "module": "ZenoFront.Symmetric.Shrink",
    "name": "ZenoFront.Admissible.exists_shrink",
    "range": {
     "end": [
@@ -295,7 +295,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Shrink",
+   "module": "ZenoFront.Symmetric.Shrink",
    "name": "ZenoFront.Admissible.map",
    "range": {
     "end": [
@@ -319,7 +319,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.Admissible.map_dominated",
    "range": {
     "end": [
@@ -339,7 +339,7 @@
   "ZenoFront.BalData": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.BalancedBound",
+   "module": "ZenoFront.Bounds.BalancedBound",
    "name": "ZenoFront.BalData",
    "range": {
     "end": [
@@ -363,7 +363,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.BalancedBound",
+   "module": "ZenoFront.Bounds.BalancedBound",
    "name": "ZenoFront.BalData.layers_dominate",
    "range": {
     "end": [
@@ -387,7 +387,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.BalancedBound",
+   "module": "ZenoFront.Bounds.BalancedBound",
    "name": "ZenoFront.BalData.value_le_totalCost",
    "range": {
     "end": [
@@ -407,7 +407,7 @@
   "ZenoFront.CentralAgrees": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralAgrees",
    "range": {
     "end": [
@@ -427,7 +427,7 @@
   "ZenoFront.CentralCert": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert",
    "range": {
     "end": [
@@ -451,7 +451,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.check",
    "range": {
     "end": [
@@ -475,7 +475,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.check_sound_listed",
    "range": {
     "end": [
@@ -499,7 +499,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.check_sound_listed_minimal",
    "range": {
     "end": [
@@ -523,7 +523,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.check_sound_of_workBounded",
    "range": {
     "end": [
@@ -547,7 +547,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.check_sound_tri",
    "range": {
     "end": [
@@ -571,7 +571,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.entriesOK",
    "range": {
     "end": [
@@ -595,7 +595,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.exists_table",
    "range": {
     "end": [
@@ -619,7 +619,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.lookup_of_mem",
    "range": {
     "end": [
@@ -639,7 +639,7 @@
   "ZenoFront.CentralCert.table": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.table",
    "range": {
     "end": [
@@ -663,7 +663,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.CentralCert.table_agrees",
    "range": {
     "end": [
@@ -683,7 +683,7 @@
   "ZenoFront.Cert": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert",
    "range": {
     "end": [
@@ -707,7 +707,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.check",
    "range": {
     "end": [
@@ -731,7 +731,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.check_sound",
    "range": {
     "end": [
@@ -755,7 +755,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.check_sound_A1",
    "range": {
     "end": [
@@ -779,7 +779,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.check_sound_ATri",
    "range": {
     "end": [
@@ -803,7 +803,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerAnywhere",
+   "module": "ZenoFront.Checker.CheckerAnywhere",
    "name": "ZenoFront.Cert.check_sound_anywhere_hub",
    "range": {
     "end": [
@@ -827,7 +827,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.check_sound_hub",
    "range": {
     "end": [
@@ -851,7 +851,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RationalPlans",
+   "module": "ZenoFront.Extensions.RationalPlans",
    "name": "ZenoFront.Cert.check_sound_rat_hub",
    "range": {
     "end": [
@@ -875,7 +875,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.check_sound_relaxed",
    "range": {
     "end": [
@@ -899,7 +899,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerAnywhere",
+   "module": "ZenoFront.Checker.CheckerAnywhere",
    "name": "ZenoFront.Cert.exists_le_of_admissible",
    "range": {
     "end": [
@@ -923,7 +923,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.forestGapBound_le_hub",
    "range": {
     "end": [
@@ -947,7 +947,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.gapBound_le",
    "range": {
     "end": [
@@ -971,7 +971,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Cert.gapLevel",
    "range": {
     "end": [
@@ -991,7 +991,7 @@
   "ZenoFront.Cert2": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2",
    "range": {
     "end": [
@@ -1011,7 +1011,7 @@
   "ZenoFront.Cert2.aligned": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.aligned",
    "range": {
     "end": [
@@ -1033,7 +1033,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.aligned_iff",
    "range": {
     "end": [
@@ -1057,7 +1057,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.aligned_of_check",
    "range": {
     "end": [
@@ -1081,7 +1081,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.balWith_le",
    "range": {
     "end": [
@@ -1105,7 +1105,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check",
    "range": {
     "end": [
@@ -1129,7 +1129,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd",
    "range": {
     "end": [
@@ -1153,7 +1153,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd_eq_false_of_two_planes",
    "range": {
     "end": [
@@ -1177,7 +1177,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd_sound",
    "range": {
     "end": [
@@ -1201,7 +1201,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd_sound_A1NS",
    "range": {
     "end": [
@@ -1225,7 +1225,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd_sound_ATri",
    "range": {
     "end": [
@@ -1249,7 +1249,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd_sound_hub2",
    "range": {
     "end": [
@@ -1273,7 +1273,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd_sound_minimal",
    "range": {
     "end": [
@@ -1297,7 +1297,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.checkOdd_sound_of_oddPartition",
    "range": {
     "end": [
@@ -1321,7 +1321,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check_eq_false_of_crossed",
    "range": {
     "end": [
@@ -1345,7 +1345,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check_sound",
    "range": {
     "end": [
@@ -1369,7 +1369,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check_sound_A1NS",
    "range": {
     "end": [
@@ -1393,7 +1393,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerAligned",
+   "module": "ZenoFront.Checker.CheckerAligned",
    "name": "ZenoFront.Cert2.check_sound_aligned",
    "range": {
     "end": [
@@ -1417,7 +1417,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerAligned",
+   "module": "ZenoFront.Checker.CheckerAligned",
    "name": "ZenoFront.Cert2.check_sound_aligned_ATri",
    "range": {
     "end": [
@@ -1441,7 +1441,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerAligned",
+   "module": "ZenoFront.Checker.CheckerAligned",
    "name": "ZenoFront.Cert2.check_sound_listed",
    "range": {
     "end": [
@@ -1465,7 +1465,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check_sound_of_schedDominated",
    "range": {
     "end": [
@@ -1489,7 +1489,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check_sound_of_workBounded",
    "range": {
     "end": [
@@ -1513,7 +1513,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerAligned",
+   "module": "ZenoFront.Checker.CheckerAligned",
    "name": "ZenoFront.Cert2.check_sound_price",
    "range": {
     "end": [
@@ -1537,7 +1537,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check_sound_work",
    "range": {
     "end": [
@@ -1561,7 +1561,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.check_sound_work_hub2",
    "range": {
     "end": [
@@ -1585,7 +1585,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.exists_repConfig",
    "range": {
     "end": [
@@ -1609,7 +1609,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.fastestOK",
    "range": {
     "end": [
@@ -1633,7 +1633,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.fastest_price_of_check",
    "range": {
     "end": [
@@ -1657,7 +1657,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.hubAssumed",
    "range": {
     "end": [
@@ -1681,7 +1681,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.hub_of_checkOdd",
    "range": {
     "end": [
@@ -1705,7 +1705,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.lagWith_le",
    "range": {
     "end": [
@@ -1729,7 +1729,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.le_of_checkOdd",
    "range": {
     "end": [
@@ -1753,7 +1753,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerAligned",
+   "module": "ZenoFront.Checker.CheckerAligned",
    "name": "ZenoFront.Cert2.network_aligned_of_check",
    "range": {
     "end": [
@@ -1777,7 +1777,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.oddBound",
    "range": {
     "end": [
@@ -1801,7 +1801,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.oddBound_le",
    "range": {
     "end": [
@@ -1825,7 +1825,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.oddBoundsCheck_eq",
    "range": {
     "end": [
@@ -1849,7 +1849,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.one_of_checkOdd",
    "range": {
     "end": [
@@ -1873,7 +1873,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.pos_of_gapsOK",
    "range": {
     "end": [
@@ -1897,7 +1897,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.priceWith",
    "range": {
     "end": [
@@ -1921,7 +1921,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.priceWith_le",
    "range": {
     "end": [
@@ -1945,7 +1945,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.price_of_check",
    "range": {
     "end": [
@@ -1969,7 +1969,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.relaxedWith_le",
    "range": {
     "end": [
@@ -1993,7 +1993,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.rolesWith_le",
    "range": {
     "end": [
@@ -2017,7 +2017,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.schedAssumed",
    "range": {
     "end": [
@@ -2041,7 +2041,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.searchWith_le",
    "range": {
     "end": [
@@ -2065,7 +2065,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.sound_of_obligations",
    "range": {
     "end": [
@@ -2089,7 +2089,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.triAssumed",
    "range": {
     "end": [
@@ -2111,7 +2111,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.usesPrice",
    "range": {
     "end": [
@@ -2131,7 +2131,7 @@
   "ZenoFront.Cert2.wcross": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.Cert2.wcross",
    "range": {
     "end": [
@@ -2155,7 +2155,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerV2",
+   "module": "ZenoFront.Checker.CheckerV2",
    "name": "ZenoFront.Cert2.work_of_check",
    "range": {
     "end": [
@@ -2806,7 +2806,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Examples",
+   "module": "ZenoFront.Examples.Examples",
    "name": "ZenoFront.Examples.lptCounterexample_front",
    "range": {
     "end": [
@@ -2828,7 +2828,7 @@
     "propext"
    ],
    "kind": "structure",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.Feasible",
    "range": {
     "end": [
@@ -2852,7 +2852,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.arr_le_planMakespan",
    "range": {
     "end": [
@@ -2876,7 +2876,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.Feasible.exists_admissible_A1_flightTime",
    "range": {
     "end": [
@@ -2900,7 +2900,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.Feasible.exists_admissible_ATri",
    "range": {
     "end": [
@@ -2924,7 +2924,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.Feasible.exists_admissible_hub",
    "range": {
     "end": [
@@ -2948,7 +2948,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.Feasible.exists_admissible_hub_family",
    "range": {
     "end": [
@@ -2971,7 +2971,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.Feasible.exists_chains",
    "range": {
     "end": [
@@ -2995,7 +2995,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.exists_cross_city_mul_cost_le",
    "range": {
     "end": [
@@ -3019,7 +3019,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LegSystem",
+   "module": "ZenoFront.Aligned.LegSystem",
    "name": "ZenoFront.Feasible.exists_legSys",
    "range": {
     "end": [
@@ -3043,7 +3043,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.Feasible.exists_oddPartition_A1NS",
    "range": {
     "end": [
@@ -3067,7 +3067,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.Feasible.exists_oddPartition_hub",
    "range": {
     "end": [
@@ -3091,7 +3091,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.exists_pax_cross_landing",
    "range": {
     "end": [
@@ -3115,7 +3115,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.Feasible.exists_relaxation",
    "range": {
     "end": [
@@ -3139,7 +3139,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.Feasible.exists_relaxation_emin",
    "range": {
     "end": [
@@ -3163,7 +3163,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.Feasible.exists_roleConfig_aligned",
    "range": {
     "end": [
@@ -3187,7 +3187,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.Feasible.exists_roleConfig_of_domination",
    "range": {
     "end": [
@@ -3211,7 +3211,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.fastest_cost_of_dvd",
    "range": {
     "end": [
@@ -3235,7 +3235,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.fastest_le_makespan_of_dvd",
    "range": {
     "end": [
@@ -3259,7 +3259,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.Feasible.le_cgArrivals",
    "range": {
     "end": [
@@ -3283,7 +3283,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.Feasible.le_ciDepartures",
    "range": {
     "end": [
@@ -3307,7 +3307,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.Feasible.le_sum_hubArrivals",
    "range": {
     "end": [
@@ -3331,7 +3331,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.le_sum_hubDepartures",
    "range": {
     "end": [
@@ -3355,7 +3355,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.legRise_add_legFall_eq_of_makespan_le",
    "range": {
     "end": [
@@ -3379,7 +3379,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Feasible.lt_makespan_of_price",
    "range": {
     "end": [
@@ -3403,7 +3403,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Feasible.lt_makespan_of_top",
    "range": {
     "end": [
@@ -3427,7 +3427,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Feasible.minOf_le_cost",
    "range": {
     "end": [
@@ -3451,7 +3451,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Feasible.minOf_le_cost_emin",
    "range": {
     "end": [
@@ -3475,7 +3475,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.Feasible.minOf_le_makespan",
    "range": {
     "end": [
@@ -3499,7 +3499,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.mul_le_sum_riseSum",
    "range": {
     "end": [
@@ -3523,7 +3523,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NonSymmetric",
+   "module": "ZenoFront.Scheduled.NonSymmetric",
    "name": "ZenoFront.Feasible.planLandings_split",
    "range": {
     "end": [
@@ -3547,7 +3547,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Feasible.price_bound",
    "range": {
     "end": [
@@ -3571,7 +3571,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Feasible.price_bound_ceil",
    "range": {
     "end": [
@@ -3595,7 +3595,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Feasible.price_bound_hub2",
    "range": {
     "end": [
@@ -3619,7 +3619,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Relaxation",
+   "module": "ZenoFront.Bounds.Relaxation",
    "name": "ZenoFront.Feasible.relaxCost_le_planCost",
    "range": {
     "end": [
@@ -3643,7 +3643,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Feasible.route_bound_le",
    "range": {
     "end": [
@@ -3667,7 +3667,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NonSymmetric",
+   "module": "ZenoFront.Scheduled.NonSymmetric",
    "name": "ZenoFront.Feasible.split",
    "range": {
     "end": [
@@ -3691,7 +3691,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RationalPlans",
+   "module": "ZenoFront.Extensions.RationalPlans",
    "name": "ZenoFront.Feasible.toRat",
    "range": {
     "end": [
@@ -3715,7 +3715,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Feasible.walkBound_ne_top",
    "range": {
     "end": [
@@ -3739,7 +3739,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.wcross_eq_of_src_isHub",
    "range": {
     "end": [
@@ -3763,7 +3763,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Feasible.workBoundPlus_le_makespan",
    "range": {
     "end": [
@@ -3787,7 +3787,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Feasible.workBound_le_makespan",
    "range": {
     "end": [
@@ -3811,7 +3811,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Feasible.work_bound",
    "range": {
     "end": [
@@ -3835,7 +3835,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Feasible.work_bound_ceil",
    "range": {
     "end": [
@@ -3859,7 +3859,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Feasible.work_bound_div",
    "range": {
     "end": [
@@ -3883,7 +3883,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Feasible.work_bound_goal",
    "range": {
     "end": [
@@ -3907,7 +3907,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Feasible.work_bound_hub",
    "range": {
     "end": [
@@ -3931,7 +3931,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Feasible.work_bound_hub2",
    "range": {
     "end": [
@@ -3953,7 +3953,7 @@
     "propext"
    ],
    "kind": "structure",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.FeasibleAnywhere",
    "range": {
     "end": [
@@ -3977,7 +3977,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.FeasibleAnywhere.exists_admissible_hub",
    "range": {
     "end": [
@@ -4001,7 +4001,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.FeasibleAnywhere.exists_admissible_hub_family",
    "range": {
     "end": [
@@ -4024,7 +4024,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.FeasibleAnywhere.exists_chains",
    "range": {
     "end": [
@@ -4048,7 +4048,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.FeasibleAnywhere.exists_feasible_le_hub",
    "range": {
     "end": [
@@ -4072,7 +4072,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.FeasibleAnywhere.exists_oddPartition_A1NS",
    "range": {
     "end": [
@@ -4096,7 +4096,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.FeasibleAnywhere.exists_oddPartition_hub",
    "range": {
     "end": [
@@ -4120,7 +4120,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.FeasibleAnywhere.exists_oddPartition_of_hubLegs",
    "range": {
     "end": [
@@ -4144,7 +4144,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.FeasibleAnywhere.split",
    "range": {
     "end": [
@@ -4168,7 +4168,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.FeasibleAnywhere.workBound_le_makespan",
    "range": {
     "end": [
@@ -4192,7 +4192,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.FeasibleAnywhere.work_bound",
    "range": {
     "end": [
@@ -4216,7 +4216,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.FeasibleAnywhere.work_bound_ceil",
    "range": {
     "end": [
@@ -4240,7 +4240,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.FeasibleAnywhere.work_bound_div",
    "range": {
     "end": [
@@ -4264,7 +4264,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.FeasibleAnywhere.work_bound_goal",
    "range": {
     "end": [
@@ -4288,7 +4288,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.FeasibleAnywhere.work_bound_hub",
    "range": {
     "end": [
@@ -4310,7 +4310,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.Flies",
    "range": {
     "end": [
@@ -4330,7 +4330,7 @@
   "ZenoFront.FlightGraph": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.FlightGraph",
    "range": {
     "end": [
@@ -4350,7 +4350,7 @@
   "ZenoFront.GFeasible": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.GFeasible",
    "range": {
     "end": [
@@ -4372,7 +4372,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.GFeasible.feasible_of_clique",
    "range": {
     "end": [
@@ -4392,7 +4392,7 @@
   "ZenoFront.GFeasible.mono": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.GFeasible.mono",
    "range": {
     "end": [
@@ -4412,7 +4412,7 @@
   "ZenoFront.GFlies": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.GFlies",
    "range": {
     "end": [
@@ -4704,7 +4704,7 @@
   "ZenoFront.Groups": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.Groups",
    "range": {
     "end": [
@@ -4724,7 +4724,7 @@
   "ZenoFront.HubLegs": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.HubLegs",
    "range": {
     "end": [
@@ -4744,7 +4744,7 @@
   "ZenoFront.Instance.s": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.Instance.s",
    "range": {
     "end": [
@@ -4764,7 +4764,7 @@
   "ZenoFront.IsParetoFront": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Front",
+   "module": "ZenoFront.Model.Front",
    "name": "ZenoFront.IsParetoFront",
    "range": {
     "end": [
@@ -4788,7 +4788,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Front",
+   "module": "ZenoFront.Model.Front",
    "name": "ZenoFront.IsParetoFront.mem_iff_minimal",
    "range": {
     "end": [
@@ -4812,7 +4812,7 @@
     "Quot.sound"
    ],
    "kind": "structure",
-   "module": "ZenoFront.Admissible",
+   "module": "ZenoFront.Symmetric.Admissible",
    "name": "ZenoFront.IsParityWitness",
    "range": {
     "end": [
@@ -4836,7 +4836,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Admissible",
+   "module": "ZenoFront.Symmetric.Admissible",
    "name": "ZenoFront.IsParityWitness.card_add_one_le",
    "range": {
     "end": [
@@ -4860,7 +4860,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SupportBound",
+   "module": "ZenoFront.Symmetric.SupportBound",
    "name": "ZenoFront.IsParityWitness.card_touched_le",
    "range": {
     "end": [
@@ -4884,7 +4884,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.MinimalWitness",
+   "module": "ZenoFront.Symmetric.MinimalWitness",
    "name": "ZenoFront.IsParityWitness.card_touched_le_of_minimal",
    "range": {
     "end": [
@@ -4908,7 +4908,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SupportBound",
+   "module": "ZenoFront.Symmetric.SupportBound",
    "name": "ZenoFront.IsParityWitness.edgeCount_le",
    "range": {
     "end": [
@@ -4932,7 +4932,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.IsParityWitness.exists_card_eq_one_of_minimal",
    "range": {
     "end": [
@@ -4956,7 +4956,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.MinimalWitness",
+   "module": "ZenoFront.Symmetric.MinimalWitness",
    "name": "ZenoFront.IsParityWitness.exists_edgeCount_lt",
    "range": {
     "end": [
@@ -4980,7 +4980,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Shrink",
+   "module": "ZenoFront.Symmetric.Shrink",
    "name": "ZenoFront.IsParityWitness.exists_shrink_step",
    "range": {
     "end": [
@@ -5004,7 +5004,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Shrink",
+   "module": "ZenoFront.Symmetric.Shrink",
    "name": "ZenoFront.IsParityWitness.size_mod_two",
    "range": {
     "end": [
@@ -5024,7 +5024,7 @@
   "ZenoFront.IsRoute": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.IsRoute",
    "range": {
     "end": [
@@ -5044,7 +5044,7 @@
   "ZenoFront.LKids": {
    "axioms": [],
    "kind": "inductive",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.LKids",
    "range": {
     "end": [
@@ -5064,7 +5064,7 @@
   "ZenoFront.LTree": {
    "axioms": [],
    "kind": "inductive",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.LTree",
    "range": {
     "end": [
@@ -5086,7 +5086,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.LTree.WF",
    "range": {
     "end": [
@@ -5108,7 +5108,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.LTree.groups",
    "range": {
     "end": [
@@ -5128,7 +5128,7 @@
   "ZenoFront.LagData": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.LagData",
    "range": {
     "end": [
@@ -5152,7 +5152,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.LagData.lagM_le",
    "range": {
     "end": [
@@ -5176,7 +5176,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.LagData.value_le_totalCost",
    "range": {
     "end": [
@@ -5196,7 +5196,7 @@
   "ZenoFront.Leg": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.Leg",
    "range": {
     "end": [
@@ -5216,7 +5216,7 @@
   "ZenoFront.LegSys": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.LegSystem",
+   "module": "ZenoFront.Aligned.LegSystem",
    "name": "ZenoFront.LegSys",
    "range": {
     "end": [
@@ -5239,7 +5239,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NormalForm",
+   "module": "ZenoFront.Aligned.NormalForm",
    "name": "ZenoFront.LegSys.Normal",
    "range": {
     "end": [
@@ -5262,7 +5262,7 @@
     "Quot.sound"
    ],
    "kind": "structure",
-   "module": "ZenoFront.LegSystem",
+   "module": "ZenoFront.Aligned.LegSystem",
    "name": "ZenoFront.LegSys.OK",
    "range": {
     "end": [
@@ -5286,7 +5286,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.FullPaths",
+   "module": "ZenoFront.Aligned.FullPaths",
    "name": "ZenoFront.LegSys.OK.FullHead",
    "range": {
     "end": [
@@ -5310,7 +5310,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.HubTimes",
+   "module": "ZenoFront.Aligned.HubTimes",
    "name": "ZenoFront.LegSys.OK.chain_bound",
    "range": {
     "end": [
@@ -5334,7 +5334,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NormalForm",
+   "module": "ZenoFront.Aligned.NormalForm",
    "name": "ZenoFront.LegSys.OK.exists_normal",
    "range": {
     "end": [
@@ -5358,7 +5358,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Payment",
+   "module": "ZenoFront.Aligned.Payment",
    "name": "ZenoFront.LegSys.OK.exists_pax_pair",
    "range": {
     "end": [
@@ -5382,7 +5382,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.FullPaths",
+   "module": "ZenoFront.Aligned.FullPaths",
    "name": "ZenoFront.LegSys.OK.linkF_spec",
    "range": {
     "end": [
@@ -5406,7 +5406,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.FullPaths",
+   "module": "ZenoFront.Aligned.FullPaths",
    "name": "ZenoFront.LegSys.OK.linkR_spec",
    "range": {
     "end": [
@@ -5430,7 +5430,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Repair",
+   "module": "ZenoFront.Aligned.Repair",
    "name": "ZenoFront.LegSys.OK.mate",
    "range": {
     "end": [
@@ -5454,7 +5454,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Payment",
+   "module": "ZenoFront.Aligned.Payment",
    "name": "ZenoFront.LegSys.OK.pair_flown",
    "range": {
     "end": [
@@ -5478,7 +5478,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Payment",
+   "module": "ZenoFront.Aligned.Payment",
    "name": "ZenoFront.LegSys.OK.pay_inj",
    "range": {
     "end": [
@@ -5502,7 +5502,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.HubTimes",
+   "module": "ZenoFront.Aligned.HubTimes",
    "name": "ZenoFront.LegSys.OK.seg_bound",
    "range": {
     "end": [
@@ -5522,7 +5522,7 @@
   "ZenoFront.Network": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.Network",
    "range": {
     "end": [
@@ -5542,7 +5542,7 @@
   "ZenoFront.Network.A1": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.Network.A1",
    "range": {
     "end": [
@@ -5565,7 +5565,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriSegments",
+   "module": "ZenoFront.Symmetric.TriSegments",
    "name": "ZenoFront.Network.A1.hub",
    "range": {
     "end": [
@@ -5585,7 +5585,7 @@
   "ZenoFront.Network.A1NS": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.NonSymmetric",
+   "module": "ZenoFront.Scheduled.NonSymmetric",
    "name": "ZenoFront.Network.A1NS",
    "range": {
     "end": [
@@ -5607,7 +5607,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.TriSegments",
+   "module": "ZenoFront.Symmetric.TriSegments",
    "name": "ZenoFront.Network.ATri",
    "range": {
     "end": [
@@ -5629,7 +5629,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriSegments",
+   "module": "ZenoFront.Symmetric.TriSegments",
    "name": "ZenoFront.Network.ATri.hub",
    "range": {
     "end": [
@@ -5651,7 +5651,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Aligned",
+   "module": "ZenoFront.Aligned.Aligned",
    "name": "ZenoFront.Network.ATri.hub2",
    "range": {
     "end": [
@@ -5671,7 +5671,7 @@
   "ZenoFront.Network.ATriHub": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.TriSegments",
+   "module": "ZenoFront.Symmetric.TriSegments",
    "name": "ZenoFront.Network.ATriHub",
    "range": {
     "end": [
@@ -5691,7 +5691,7 @@
   "ZenoFront.Network.ATriHub.hub2": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.Aligned",
+   "module": "ZenoFront.Aligned.Aligned",
    "name": "ZenoFront.Network.ATriHub.hub2",
    "range": {
     "end": [
@@ -5715,7 +5715,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Network.ATriHub.isPotential",
    "range": {
     "end": [
@@ -5735,7 +5735,7 @@
   "ZenoFront.Network.ATriHub2": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Aligned",
+   "module": "ZenoFront.Aligned.Aligned",
    "name": "ZenoFront.Network.ATriHub2",
    "range": {
     "end": [
@@ -5759,7 +5759,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.Network.ATriHub2.priceBounded",
    "range": {
     "end": [
@@ -5783,7 +5783,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Network.ATriHub2.workBounded",
    "range": {
     "end": [
@@ -5803,7 +5803,7 @@
   "ZenoFront.Network.ATriHubGoal": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Network.ATriHubGoal",
    "range": {
     "end": [
@@ -5827,7 +5827,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Network.ATriHubGoal.isPotential",
    "range": {
     "end": [
@@ -5847,7 +5847,7 @@
   "ZenoFront.Network.Aligned": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Aligned",
+   "module": "ZenoFront.Aligned.Aligned",
    "name": "ZenoFront.Network.Aligned",
    "range": {
     "end": [
@@ -5867,7 +5867,7 @@
   "ZenoFront.Network.IsPotential": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Network.IsPotential",
    "range": {
     "end": [
@@ -5890,7 +5890,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Network.IsPotential.le_durSum",
    "range": {
     "end": [
@@ -5913,7 +5913,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.Network.IsPotential.legRise_add_legFall_eq",
    "range": {
     "end": [
@@ -5936,7 +5936,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.Network.IsPotential.legRise_add_legFall_le",
    "range": {
     "end": [
@@ -5958,7 +5958,7 @@
     "propext"
    ],
    "kind": "structure",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsRouteBound",
    "range": {
     "end": [
@@ -5981,7 +5981,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsRouteBound.of_network",
    "range": {
     "end": [
@@ -6005,7 +6005,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsRouteBound.route_le",
    "range": {
     "end": [
@@ -6029,7 +6029,7 @@
     "Quot.sound"
    ],
    "kind": "structure",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsWalkBound",
    "range": {
     "end": [
@@ -6053,7 +6053,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsWalkBound.le_planeSum",
    "range": {
     "end": [
@@ -6077,7 +6077,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsWalkBound.mono",
    "range": {
     "end": [
@@ -6101,7 +6101,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsWalkBound.of_dc_le",
    "range": {
     "end": [
@@ -6125,7 +6125,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsWalkBound.route_le",
    "range": {
     "end": [
@@ -6149,7 +6149,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.IsWalkBound.wait_le",
    "range": {
     "end": [
@@ -6173,7 +6173,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.Network.PriceBounded",
    "range": {
     "end": [
@@ -6197,7 +6197,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.aTriHub2_iff_triLower_le",
    "range": {
     "end": [
@@ -6220,7 +6220,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Aligned",
+   "module": "ZenoFront.Aligned.Aligned",
    "name": "ZenoFront.Network.aligned_iff_no_crossed",
    "range": {
     "end": [
@@ -6240,7 +6240,7 @@
   "ZenoFront.Network.aligned_of_sym": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.Aligned",
+   "module": "ZenoFront.Aligned.Aligned",
    "name": "ZenoFront.Network.aligned_of_sym",
    "range": {
     "end": [
@@ -6262,7 +6262,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.Network.duration",
    "range": {
     "end": [
@@ -6284,7 +6284,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.duration_isSome",
    "range": {
     "end": [
@@ -6304,7 +6304,7 @@
   "ZenoFront.Network.emin": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.Network.emin",
    "range": {
     "end": [
@@ -6327,7 +6327,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.Network.emin_eq_of_sym",
    "range": {
     "end": [
@@ -6349,7 +6349,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.Network.toGraph",
    "range": {
     "end": [
@@ -6369,7 +6369,7 @@
   "ZenoFront.Network.triLower": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.triLower",
    "range": {
     "end": [
@@ -6393,7 +6393,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.Network.triLower_aTriHub2",
    "range": {
     "end": [
@@ -6413,7 +6413,7 @@
   "ZenoFront.Network.wcross": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.Network.wcross",
    "range": {
     "end": [
@@ -6436,7 +6436,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.Network.wcross_of_sym",
    "range": {
     "end": [
@@ -6456,7 +6456,7 @@
   "ZenoFront.NoHandover": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.NoHandover",
    "range": {
     "end": [
@@ -6479,7 +6479,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.NoHandover.split",
    "range": {
     "end": [
@@ -6502,7 +6502,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.Node.w_eq",
    "range": {
     "end": [
@@ -6526,7 +6526,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PairSched",
+   "module": "ZenoFront.Aligned.PairSched",
    "name": "ZenoFront.PairSys.OK.exists_sched",
    "range": {
     "end": [
@@ -6546,7 +6546,7 @@
   "ZenoFront.Plan": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.Plan",
    "range": {
     "end": [
@@ -6568,7 +6568,7 @@
     "propext"
    ],
    "kind": "structure",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.PlaneFeasible",
    "range": {
     "end": [
@@ -6591,7 +6591,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.PlaneFeasible.ciDepartures_add_cgArrivals",
    "range": {
     "end": [
@@ -6615,7 +6615,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.PlaneFeasible.durSum_le_planMakespan",
    "range": {
     "end": [
@@ -6638,7 +6638,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.PlaneFeasible.exists_segments",
    "range": {
     "end": [
@@ -6661,7 +6661,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.PlaneFeasible.exists_segments_emin",
    "range": {
     "end": [
@@ -6684,7 +6684,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriSegments",
+   "module": "ZenoFront.Symmetric.TriSegments",
    "name": "ZenoFront.PlaneFeasible.exists_segments_tri",
    "range": {
     "end": [
@@ -6707,7 +6707,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.PlaneFeasible.hubDepartures_eq",
    "range": {
     "end": [
@@ -6729,7 +6729,7 @@
     "propext"
    ],
    "kind": "structure",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.PlaneFeasibleAnywhere",
    "range": {
     "end": [
@@ -7129,7 +7129,7 @@
     "Quot.sound"
    ],
    "kind": "structure",
-   "module": "ZenoFront.RationalPlans",
+   "module": "ZenoFront.Extensions.RationalPlans",
    "name": "ZenoFront.QFeasible",
    "range": {
     "end": [
@@ -7153,7 +7153,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RationalPlans",
+   "module": "ZenoFront.Extensions.RationalPlans",
    "name": "ZenoFront.QFeasible.floor",
    "range": {
     "end": [
@@ -7175,7 +7175,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.Reduced.c",
    "range": {
     "end": [
@@ -7197,7 +7197,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.Reduced.graph",
    "range": {
     "end": [
@@ -7221,7 +7221,7 @@
     "Quot.sound"
    ],
    "kind": "structure",
-   "module": "ZenoFront.Roles",
+   "module": "ZenoFront.Symmetric.Roles",
    "name": "ZenoFront.RoleConfig",
    "range": {
     "end": [
@@ -7245,7 +7245,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.RoleConfig.exists_leastTmpl",
    "range": {
     "end": [
@@ -7269,7 +7269,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.RoleConfig.exists_sched",
    "range": {
     "end": [
@@ -7293,7 +7293,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.RoleConfig.exists_sched_tmpl_eq_maxRoleLoad",
    "range": {
     "end": [
@@ -7317,7 +7317,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Roles",
+   "module": "ZenoFront.Symmetric.Roles",
    "name": "ZenoFront.RoleConfig.groups",
    "range": {
     "end": [
@@ -7341,7 +7341,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.RoleConfig.leastTmpl",
    "range": {
     "end": [
@@ -7365,7 +7365,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.RoleConfig.leastTmpl_eq_maxRoleLoad",
    "range": {
     "end": [
@@ -7389,7 +7389,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.RoleConfig.map",
    "range": {
     "end": [
@@ -7413,7 +7413,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.RoleConfig.maxRoleLoad",
    "range": {
     "end": [
@@ -7437,7 +7437,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.RoleConfig.maxRoleLoad_le_tmpl",
    "range": {
     "end": [
@@ -7461,7 +7461,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.BalancedBound",
+   "module": "ZenoFront.Bounds.BalancedBound",
    "name": "ZenoFront.RoleConfig.norm_prefix_le",
    "range": {
     "end": [
@@ -7485,7 +7485,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.BalancedBound",
+   "module": "ZenoFront.Bounds.BalancedBound",
    "name": "ZenoFront.RoleConfig.planeOpts",
    "range": {
     "end": [
@@ -7509,7 +7509,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NonSymmetric",
+   "module": "ZenoFront.Scheduled.NonSymmetric",
    "name": "ZenoFront.RoleConfig.roleLoad",
    "range": {
     "end": [
@@ -7533,7 +7533,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.RoleConfig.roleLoad_map_le",
    "range": {
     "end": [
@@ -7557,7 +7557,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.RoleConfig.size_map",
    "range": {
     "end": [
@@ -7581,7 +7581,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.RoleConfig.totalCost_map_le",
    "range": {
     "end": [
@@ -7601,7 +7601,7 @@
   "ZenoFront.Sched": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched",
    "range": {
     "end": [
@@ -7625,7 +7625,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.Sched.Schedules",
    "range": {
     "end": [
@@ -7649,7 +7649,7 @@
     "Quot.sound"
    ],
    "kind": "structure",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.Valid",
    "range": {
     "end": [
@@ -7673,7 +7673,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.Valid.count_eq",
    "range": {
     "end": [
@@ -7697,7 +7697,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedMap",
+   "module": "ZenoFront.Scheduled.SchedMap",
    "name": "ZenoFront.Sched.Valid.map",
    "range": {
     "end": [
@@ -7721,7 +7721,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.Valid.slot_bijective",
    "range": {
     "end": [
@@ -7745,7 +7745,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.Sched.Valid.sum_load_eq",
    "range": {
     "end": [
@@ -7769,7 +7769,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.Sched.Valid.term_le",
    "range": {
     "end": [
@@ -7793,7 +7793,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.Sched.Valid.term_le_load_of_self",
    "range": {
     "end": [
@@ -7817,7 +7817,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.cost",
    "range": {
     "end": [
@@ -7841,7 +7841,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.cost_eq_cost_landings",
    "range": {
     "end": [
@@ -7865,7 +7865,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.Sched.cost_le_planCost_of_landings_le",
    "range": {
     "end": [
@@ -7889,7 +7889,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedMap",
+   "module": "ZenoFront.Scheduled.SchedMap",
    "name": "ZenoFront.Sched.cost_map_le",
    "range": {
     "end": [
@@ -7913,7 +7913,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.exists_plan",
    "range": {
     "end": [
@@ -7937,7 +7937,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.landings",
    "range": {
     "end": [
@@ -7960,7 +7960,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.load",
    "range": {
     "end": [
@@ -7984,7 +7984,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.Sched.load_le_tmpl",
    "range": {
     "end": [
@@ -8007,7 +8007,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SchedMap",
+   "module": "ZenoFront.Scheduled.SchedMap",
    "name": "ZenoFront.Sched.map",
    "range": {
     "end": [
@@ -8031,7 +8031,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedMap",
+   "module": "ZenoFront.Scheduled.SchedMap",
    "name": "ZenoFront.Sched.mul_tmpl_map_le",
    "range": {
     "end": [
@@ -8055,7 +8055,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.pickTime_length_eq",
    "range": {
     "end": [
@@ -8079,7 +8079,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.planLandings_tmplPlan",
    "range": {
     "end": [
@@ -8101,7 +8101,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.pre",
    "range": {
     "end": [
@@ -8125,7 +8125,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.size",
    "range": {
     "end": [
@@ -8149,7 +8149,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedMap",
+   "module": "ZenoFront.Scheduled.SchedMap",
    "name": "ZenoFront.Sched.size_map",
    "range": {
     "end": [
@@ -8173,7 +8173,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.slack_succ",
    "range": {
     "end": [
@@ -8195,7 +8195,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.suf",
    "range": {
     "end": [
@@ -8218,7 +8218,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.term",
    "range": {
     "end": [
@@ -8242,7 +8242,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.Sched.tmpl",
    "range": {
     "end": [
@@ -8266,7 +8266,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.tmplPlan",
    "range": {
     "end": [
@@ -8290,7 +8290,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.tmplPlan_chain",
    "range": {
     "end": [
@@ -8314,7 +8314,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Template",
+   "module": "ZenoFront.Scheduled.Template",
    "name": "ZenoFront.Sched.tmplPlan_spec",
    "range": {
     "end": [
@@ -8338,7 +8338,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.Sched.tmpl_eq_of_term_le",
    "range": {
     "end": [
@@ -8362,7 +8362,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedMap",
+   "module": "ZenoFront.Scheduled.SchedMap",
    "name": "ZenoFront.Sched.tmpl_map_le",
    "range": {
     "end": [
@@ -8386,7 +8386,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.SchedDominated",
    "range": {
     "end": [
@@ -8410,7 +8410,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.SchedDominated.exists_roleConfig",
    "range": {
     "end": [
@@ -8434,7 +8434,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.SchedDominated.family",
    "range": {
     "end": [
@@ -8458,7 +8458,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.SchedDominated.isParetoFront_achievable_iff_loadPoints",
    "range": {
     "end": [
@@ -8482,7 +8482,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.SchedDominated.minimal_achievable_iff_loadPoints",
    "range": {
     "end": [
@@ -8506,7 +8506,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.SchedDominated.minimal_achievable_iff_schedPoints",
    "range": {
     "end": [
@@ -8530,7 +8530,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.SchedDominated.priceBounded",
    "range": {
     "end": [
@@ -8554,7 +8554,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.SchedDominated.workBounded",
    "range": {
     "end": [
@@ -8574,7 +8574,7 @@
   "ZenoFront.SearchData": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.SearchData",
    "range": {
     "end": [
@@ -8598,7 +8598,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.SearchData.assignments",
    "range": {
     "end": [
@@ -8622,7 +8622,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.SearchData.closed",
    "range": {
     "end": [
@@ -8646,7 +8646,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.SearchData.closed_sound",
    "range": {
     "end": [
@@ -8670,7 +8670,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.SearchData.opts",
    "range": {
     "end": [
@@ -8694,7 +8694,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SearchGap",
+   "module": "ZenoFront.Scheduled.SearchGap",
    "name": "ZenoFront.SearchData.tuples",
    "range": {
     "end": [
@@ -9408,7 +9408,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.TChain.countP_isA",
    "range": {
     "end": [
@@ -9432,7 +9432,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.TChain.sum_w_le",
    "range": {
     "end": [
@@ -9455,7 +9455,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.TLoop.countP_isA",
    "range": {
     "end": [
@@ -9478,7 +9478,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.TRoute.countP_isA",
    "range": {
     "end": [
@@ -9498,7 +9498,7 @@
   "ZenoFront.ToGoal": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.ToGoal",
    "range": {
     "end": [
@@ -9521,7 +9521,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.ToGoal.add_d_le_endTime",
    "range": {
     "end": [
@@ -9544,7 +9544,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.ToGoal.arr_add_d_le",
    "range": {
     "end": [
@@ -9566,7 +9566,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.ToGoal.dst_ne_ci",
    "range": {
     "end": [
@@ -9586,7 +9586,7 @@
   "ZenoFront.TreeData": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.TreeData",
    "range": {
     "end": [
@@ -9610,7 +9610,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeExact",
+   "module": "ZenoFront.Bounds.TreeExact",
    "name": "ZenoFront.TreeData.attained_ch_sub",
    "range": {
     "end": [
@@ -9634,7 +9634,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeExact",
+   "module": "ZenoFront.Bounds.TreeExact",
    "name": "ZenoFront.TreeData.attained_for",
    "range": {
     "end": [
@@ -9658,7 +9658,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeExact",
+   "module": "ZenoFront.Bounds.TreeExact",
    "name": "ZenoFront.TreeData.attained_root",
    "range": {
     "end": [
@@ -9682,7 +9682,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.TreeData.chEntry",
    "range": {
     "end": [
@@ -9706,7 +9706,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.TreeData.forEntry",
    "range": {
     "end": [
@@ -9730,7 +9730,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.TreeData.rootEntry",
    "range": {
     "end": [
@@ -9754,7 +9754,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.TreeData.subEntry",
    "range": {
     "end": [
@@ -9778,7 +9778,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.TreeData.value",
    "range": {
     "end": [
@@ -9802,7 +9802,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriCore",
+   "module": "ZenoFront.Symmetric.TriCore",
    "name": "ZenoFront.TriCore.Inv.exists_final",
    "range": {
     "end": [
@@ -9826,7 +9826,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriCore",
+   "module": "ZenoFront.Symmetric.TriCore",
    "name": "ZenoFront.TriCore.Inv.step",
    "range": {
     "end": [
@@ -9850,7 +9850,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriCore",
+   "module": "ZenoFront.Symmetric.TriCore",
    "name": "ZenoFront.TriCore.exists_init",
    "range": {
     "end": [
@@ -9874,7 +9874,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriCore",
+   "module": "ZenoFront.Symmetric.TriCore",
    "name": "ZenoFront.TriCore.exists_selection",
    "range": {
     "end": [
@@ -9898,7 +9898,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriCore",
+   "module": "ZenoFront.Symmetric.TriCore",
    "name": "ZenoFront.TriCore.exists_tjoin",
    "range": {
     "end": [
@@ -9922,7 +9922,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.cfg5",
    "range": {
     "end": [
@@ -9946,7 +9946,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.cfg5_load",
    "range": {
     "end": [
@@ -9970,7 +9970,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.cheapest_roleConfig",
    "range": {
     "end": [
@@ -9994,7 +9994,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.cost_ge_of_makespan_le",
    "range": {
     "end": [
@@ -10018,7 +10018,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.front_ne_loadPoints",
    "range": {
     "end": [
@@ -10042,7 +10042,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.harmful_waiting",
    "range": {
     "end": [
@@ -10066,7 +10066,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.leastCost_14",
    "range": {
     "end": [
@@ -10090,7 +10090,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.loads_eq_of_cost_le",
    "range": {
     "end": [
@@ -10114,7 +10114,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.maxRoleLoad_lt_leastTmpl",
    "range": {
     "end": [
@@ -10138,7 +10138,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.mem_achievable_6_14",
    "range": {
     "end": [
@@ -10162,7 +10162,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.net_A1NS",
    "range": {
     "end": [
@@ -10185,7 +10185,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.net_ATri",
    "range": {
     "end": [
@@ -10208,7 +10208,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.net_ATriHub2",
    "range": {
     "end": [
@@ -10230,7 +10230,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.net_aligned",
    "range": {
     "end": [
@@ -10252,7 +10252,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.net_phi",
    "range": {
     "end": [
@@ -10276,7 +10276,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.plane_cases",
    "range": {
     "end": [
@@ -10299,7 +10299,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.sched6",
    "range": {
     "end": [
@@ -10323,7 +10323,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.sched6_tmpl",
    "range": {
     "end": [
@@ -10347,7 +10347,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.sched6_valid",
    "range": {
     "end": [
@@ -10371,7 +10371,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.schedDominated",
    "range": {
     "end": [
@@ -10395,7 +10395,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.sum_load_add_three_mul_cost",
    "range": {
     "end": [
@@ -10419,7 +10419,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.sum_roleLoad_add_three_mul_cost",
    "range": {
     "end": [
@@ -10443,7 +10443,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriWaiting",
+   "module": "ZenoFront.Examples.TriWaiting",
    "name": "ZenoFront.TriWaiting.tmpl_gt_of_cost_le",
    "range": {
     "end": [
@@ -10467,7 +10467,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.TwoPlanes.pick_sub_drop",
    "range": {
     "end": [
@@ -10491,7 +10491,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.TwoPlanes.sched",
    "range": {
     "end": [
@@ -10515,7 +10515,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.TwoPlanes.sched_schedules",
    "range": {
     "end": [
@@ -10539,7 +10539,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.TwoPlanes.sched_term_le",
    "range": {
     "end": [
@@ -10563,7 +10563,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.TwoPlanes.sched_tmpl",
    "range": {
     "end": [
@@ -10587,7 +10587,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.TwoPlanes.sched_valid",
    "range": {
     "end": [
@@ -10607,7 +10607,7 @@
   "ZenoFront.VCity": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.VCity",
    "range": {
     "end": [
@@ -10631,7 +10631,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.WorkBounded",
    "range": {
     "end": [
@@ -10655,7 +10655,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Front",
+   "module": "ZenoFront.Model.Front",
    "name": "ZenoFront.achievable",
    "range": {
     "end": [
@@ -10679,7 +10679,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.achievableAnywhere",
    "range": {
     "end": [
@@ -10703,7 +10703,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.achievableAnywhereNH",
    "range": {
     "end": [
@@ -10727,7 +10727,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.achievableNH",
    "range": {
     "end": [
@@ -10751,7 +10751,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.achievableNH_one",
    "range": {
     "end": [
@@ -10775,7 +10775,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.achievableNH_subset_anywhere",
    "range": {
     "end": [
@@ -10799,7 +10799,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.achievable_dominated_crossPoints",
    "range": {
     "end": [
@@ -10823,7 +10823,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.achievable_dominated_schedPoints",
    "range": {
     "end": [
@@ -10847,7 +10847,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.admissiblePoint_le",
    "range": {
     "end": [
@@ -10871,7 +10871,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.admissiblePoints",
    "range": {
     "end": [
@@ -10895,7 +10895,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.admissiblePoints_subset_achievable",
    "range": {
     "end": [
@@ -10919,7 +10919,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeExact",
+   "module": "ZenoFront.Bounds.TreeExact",
    "name": "ZenoFront.admissible_forestPartition",
    "range": {
     "end": [
@@ -10943,7 +10943,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeExact",
+   "module": "ZenoFront.Bounds.TreeExact",
    "name": "ZenoFront.admissible_iff_exists_linkForest",
    "range": {
     "end": [
@@ -10967,7 +10967,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Admissible",
+   "module": "ZenoFront.Symmetric.Admissible",
    "name": "ZenoFront.admissible_iff_exists_natWitness",
    "range": {
     "end": [
@@ -10991,7 +10991,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.admissible_iff_odd_of_disjoint",
    "range": {
     "end": [
@@ -11015,7 +11015,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.attachForest",
    "range": {
     "end": [
@@ -11038,7 +11038,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.block_le",
    "range": {
     "end": [
@@ -11062,7 +11062,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.breakpoint_le",
    "range": {
     "end": [
@@ -11086,7 +11086,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.breakpoint_le_odd",
    "range": {
     "end": [
@@ -11110,7 +11110,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Breakpoints",
+   "module": "ZenoFront.Mathlib.Breakpoints",
    "name": "ZenoFront.breakpoints_eq_scanFront",
    "range": {
     "end": [
@@ -11134,7 +11134,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Admissible",
+   "module": "ZenoFront.Symmetric.Admissible",
    "name": "ZenoFront.card_filter_odd_mod_two",
    "range": {
     "end": [
@@ -11158,7 +11158,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.carried",
    "range": {
     "end": [
@@ -11181,7 +11181,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.ceil_div_le_of_le_mul",
    "range": {
     "end": [
@@ -11204,7 +11204,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.ceil_div_mul_lt",
    "range": {
     "end": [
@@ -11224,7 +11224,7 @@
   "ZenoFront.centralLookup": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.centralLookup",
    "range": {
     "end": [
@@ -11247,7 +11247,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.ciDepartures_add_cgArrivals",
    "range": {
     "end": [
@@ -11269,7 +11269,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.cliqueGraph",
    "range": {
     "end": [
@@ -11291,7 +11291,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.closeTri",
    "range": {
     "end": [
@@ -11315,7 +11315,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.coe_paxLegs_of_noHandover",
    "range": {
     "end": [
@@ -11339,7 +11339,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.configPoints",
    "range": {
     "end": [
@@ -11363,7 +11363,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.configPoints_eq_loadPoints",
    "range": {
     "end": [
@@ -11386,7 +11386,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.cost",
    "range": {
     "end": [
@@ -11410,7 +11410,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.cost_le_planCost_of_le_planLandings",
    "range": {
     "end": [
@@ -11433,7 +11433,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.countP_src_add_final",
    "range": {
     "end": [
@@ -11457,7 +11457,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.count_eq_cost",
    "range": {
     "end": [
@@ -11481,7 +11481,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.count_le_of_le_planLandings",
    "range": {
     "end": [
@@ -11505,7 +11505,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.count_planLandings",
    "range": {
     "end": [
@@ -11525,7 +11525,7 @@
   "ZenoFront.crossPoints": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.crossPoints",
    "range": {
     "end": [
@@ -11549,7 +11549,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.crossPoints_subset_achievable",
    "range": {
     "end": [
@@ -11571,7 +11571,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.cutTri",
    "range": {
     "end": [
@@ -11591,7 +11591,7 @@
   "ZenoFront.domRep": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.domRep",
    "range": {
     "end": [
@@ -11611,7 +11611,7 @@
   "ZenoFront.domRep3": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.domRep3",
    "range": {
     "end": [
@@ -11631,7 +11631,7 @@
   "ZenoFront.domRep3_le": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.LagrangianBound",
+   "module": "ZenoFront.Bounds.LagrangianBound",
    "name": "ZenoFront.domRep3_le",
    "range": {
     "end": [
@@ -11651,7 +11651,7 @@
   "ZenoFront.domRep_le": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.domRep_le",
    "range": {
     "end": [
@@ -11673,7 +11673,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.durSum",
    "range": {
     "end": [
@@ -11696,7 +11696,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.durSum_eq_mDur",
    "range": {
     "end": [
@@ -11716,7 +11716,7 @@
   "ZenoFront.endTime_le_of_forall_arr_le": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.endTime_le_of_forall_arr_le",
    "range": {
     "end": [
@@ -11740,7 +11740,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.eq_filter_none_add_sum_carried",
    "range": {
     "end": [
@@ -11764,7 +11764,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriCore",
+   "module": "ZenoFront.Symmetric.TriCore",
    "name": "ZenoFront.exists_admissible_of_blocks",
    "range": {
     "end": [
@@ -11788,7 +11788,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.exists_admissible_of_chains",
    "range": {
     "end": [
@@ -11812,7 +11812,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Front",
+   "module": "ZenoFront.Model.Front",
    "name": "ZenoFront.exists_ceil_le_card",
    "range": {
     "end": [
@@ -11835,7 +11835,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.exists_chain",
    "range": {
     "end": [
@@ -11859,7 +11859,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.OnePlane",
+   "module": "ZenoFront.Bounds.OnePlane",
    "name": "ZenoFront.exists_cost_eq_oneplane",
    "range": {
     "end": [
@@ -11882,7 +11882,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.exists_cross_landing",
    "range": {
     "end": [
@@ -11905,7 +11905,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.exists_cross_landing_aux",
    "range": {
     "end": [
@@ -11928,7 +11928,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.exists_le_of_chain",
    "range": {
     "end": [
@@ -11952,7 +11952,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.LinkCount",
+   "module": "ZenoFront.Mathlib.LinkCount",
    "name": "ZenoFront.exists_links",
    "range": {
     "end": [
@@ -11976,7 +11976,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.ConverseTri",
+   "module": "ZenoFront.Symmetric.ConverseTri",
    "name": "ZenoFront.exists_merge",
    "range": {
     "end": [
@@ -12000,7 +12000,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.exists_noHandover_plan",
    "range": {
     "end": [
@@ -12024,7 +12024,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.exists_odd_fill",
    "range": {
     "end": [
@@ -12048,7 +12048,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.exists_plan_replicate",
    "range": {
     "end": [
@@ -12072,7 +12072,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.exists_plane_group",
    "range": {
     "end": [
@@ -12096,7 +12096,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.exists_returns",
    "range": {
     "end": [
@@ -12120,7 +12120,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.exists_returns_aux",
    "range": {
     "end": [
@@ -12144,7 +12144,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.exists_rewired",
    "range": {
     "end": [
@@ -12168,7 +12168,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.exists_sched_of",
    "range": {
     "end": [
@@ -12191,7 +12191,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.DominationAll",
+   "module": "ZenoFront.Scheduled.DominationAll",
    "name": "ZenoFront.exists_transfer_pw",
    "range": {
     "end": [
@@ -12215,7 +12215,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PlanBounds",
+   "module": "ZenoFront.Symmetric.PlanBounds",
    "name": "ZenoFront.exists_trim",
    "range": {
     "end": [
@@ -12239,7 +12239,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.fastest_makespan_of_dvd",
    "range": {
     "end": [
@@ -12263,7 +12263,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.fastest_point_of_dvd",
    "range": {
     "end": [
@@ -12285,7 +12285,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.feasible_iff_gFeasible",
    "range": {
     "end": [
@@ -12305,7 +12305,7 @@
   "ZenoFront.fillW": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.RoleBound",
+   "module": "ZenoFront.Bounds.RoleBound",
    "name": "ZenoFront.fillW",
    "range": {
     "end": [
@@ -12329,7 +12329,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.forestBoundAt",
    "range": {
     "end": [
@@ -12353,7 +12353,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.forestBoundAt_le_totalCost",
    "range": {
     "end": [
@@ -12375,7 +12375,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.LinkForest",
+   "module": "ZenoFront.Symmetric.LinkForest",
    "name": "ZenoFront.forestGroups",
    "range": {
     "end": [
@@ -12399,7 +12399,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.gAchievable",
    "range": {
     "end": [
@@ -12423,7 +12423,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.gFeasible_of_planOKDur",
    "range": {
     "end": [
@@ -12446,7 +12446,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.groupOption",
    "range": {
     "end": [
@@ -12470,7 +12470,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.groupOption_attained",
    "range": {
     "end": [
@@ -12494,7 +12494,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.groupOption_le_cost",
    "range": {
     "end": [
@@ -12516,7 +12516,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.hubDepartures",
    "range": {
     "end": [
@@ -12539,7 +12539,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.hubDepartures_add_final",
    "range": {
     "end": [
@@ -12562,7 +12562,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.hubDepartures_mul_le_landCostSum",
    "range": {
     "end": [
@@ -12585,7 +12585,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.hubLegs_split",
    "range": {
     "end": [
@@ -12608,7 +12608,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.HubTimes",
+   "module": "ZenoFront.Aligned.HubTimes",
    "name": "ZenoFront.hub_times",
    "range": {
     "end": [
@@ -12632,7 +12632,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.int_ceil_div_le_of_le_mul",
    "range": {
     "end": [
@@ -12656,7 +12656,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.OnePlane",
+   "module": "ZenoFront.Bounds.OnePlane",
    "name": "ZenoFront.isLeast_oneplane",
    "range": {
     "end": [
@@ -12680,7 +12680,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.isParetoFront_achievable_iff_loadPoints",
    "range": {
     "end": [
@@ -12704,7 +12704,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.isParetoFront_achievable_iff_loadPoints_aligned",
    "range": {
     "end": [
@@ -12728,7 +12728,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.isParetoFront_achievable_iff_schedPoints",
    "range": {
     "end": [
@@ -12752,7 +12752,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.isParetoFront_achievable_iff_schedPoints_aligned",
    "range": {
     "end": [
@@ -12776,7 +12776,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.isParetoFront_iff_of_subset_of_dominated",
    "range": {
     "end": [
@@ -12800,7 +12800,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Checker.Checker",
    "name": "ZenoFront.isParetoFront_of_obligations",
    "range": {
     "end": [
@@ -12824,7 +12824,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.isParityWitness_of_list",
    "range": {
     "end": [
@@ -12846,7 +12846,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.landCost_eq_locCost",
    "range": {
     "end": [
@@ -12869,7 +12869,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.le_ceil_div_mul",
    "range": {
     "end": [
@@ -12893,7 +12893,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.le_iff_forall_cost_le",
    "range": {
     "end": [
@@ -12917,7 +12917,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.le_planLandings_iff_forall_cost_le",
    "range": {
     "end": [
@@ -12937,7 +12937,7 @@
   "ZenoFront.legFall": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.legFall",
    "range": {
     "end": [
@@ -12960,7 +12960,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.legLand",
    "range": {
     "end": [
@@ -12982,7 +12982,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.legOKC",
    "range": {
     "end": [
@@ -13002,7 +13002,7 @@
   "ZenoFront.legPrice": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.legPrice",
    "range": {
     "end": [
@@ -13022,7 +13022,7 @@
   "ZenoFront.legRise": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.legRise",
    "range": {
     "end": [
@@ -13042,7 +13042,7 @@
   "ZenoFront.legWeight": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.legWeight",
    "range": {
     "end": [
@@ -13066,7 +13066,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeExact",
+   "module": "ZenoFront.Bounds.TreeExact",
    "name": "ZenoFront.linkWitness",
    "range": {
     "end": [
@@ -13089,7 +13089,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.load",
    "range": {
     "end": [
@@ -13113,7 +13113,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.loadPoints",
    "range": {
     "end": [
@@ -13137,7 +13137,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Relaxation",
+   "module": "ZenoFront.Bounds.Relaxation",
    "name": "ZenoFront.load_eq_scale_mul",
    "range": {
     "end": [
@@ -13159,7 +13159,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.locCost",
    "range": {
     "end": [
@@ -13179,7 +13179,7 @@
   "ZenoFront.locPot": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.locPot",
    "range": {
     "end": [
@@ -13202,7 +13202,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.locPot_add_riseSum",
    "range": {
     "end": [
@@ -13222,7 +13222,7 @@
   "ZenoFront.lowW": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.RoleBound",
+   "module": "ZenoFront.Bounds.RoleBound",
    "name": "ZenoFront.lowW",
    "range": {
     "end": [
@@ -13246,7 +13246,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.lt_makespan_of_priceFastOK",
    "range": {
     "end": [
@@ -13269,7 +13269,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.mDur",
    "range": {
     "end": [
@@ -13293,7 +13293,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.mLand",
    "range": {
     "end": [
@@ -13317,7 +13317,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.mem_planLandings",
    "range": {
     "end": [
@@ -13341,7 +13341,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.mem_planLandings_of_le",
    "range": {
     "end": [
@@ -13365,7 +13365,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Breakpoints",
+   "module": "ZenoFront.Mathlib.Breakpoints",
    "name": "ZenoFront.mem_scanFront",
    "range": {
     "end": [
@@ -13389,7 +13389,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.mem_solveFrontNH_iff",
    "range": {
     "end": [
@@ -13413,7 +13413,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.mem_solveFront_iff",
    "range": {
     "end": [
@@ -13437,7 +13437,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.MinCost",
+   "module": "ZenoFront.Symmetric.MinCost",
    "name": "ZenoFront.minCost",
    "range": {
     "end": [
@@ -13461,7 +13461,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minCostOdd",
    "range": {
     "end": [
@@ -13485,7 +13485,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minCostOdd_antitone",
    "range": {
     "end": [
@@ -13509,7 +13509,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minCostOdd_attained",
    "range": {
     "end": [
@@ -13533,7 +13533,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minCostOdd_le",
    "range": {
     "end": [
@@ -13557,7 +13557,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minCostOdd_le_coe_iff",
    "range": {
     "end": [
@@ -13581,7 +13581,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.MinCost",
+   "module": "ZenoFront.Symmetric.MinCost",
    "name": "ZenoFront.minCost_antitone",
    "range": {
     "end": [
@@ -13605,7 +13605,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.MinCost",
+   "module": "ZenoFront.Symmetric.MinCost",
    "name": "ZenoFront.minCost_attained",
    "range": {
     "end": [
@@ -13629,7 +13629,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PairBound",
+   "module": "ZenoFront.Bounds.PairBound",
    "name": "ZenoFront.minCost_eq_of_bracket",
    "range": {
     "end": [
@@ -13653,7 +13653,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.minCost_eq_top_of_lt",
    "range": {
     "end": [
@@ -13677,7 +13677,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.MinCost",
+   "module": "ZenoFront.Symmetric.MinCost",
    "name": "ZenoFront.minCost_le",
    "range": {
     "end": [
@@ -13701,7 +13701,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PairBound",
+   "module": "ZenoFront.Bounds.PairBound",
    "name": "ZenoFront.minCost_le_pairsBoundAt",
    "range": {
     "end": [
@@ -13725,7 +13725,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minMakespan",
    "range": {
     "end": [
@@ -13749,7 +13749,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Front",
+   "module": "ZenoFront.Model.Front",
    "name": "ZenoFront.minOf",
    "range": {
     "end": [
@@ -13773,7 +13773,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.minOf_wcross_eq",
    "range": {
     "end": [
@@ -13797,7 +13797,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_achievableAnywhereNH_iff_oddPoints_A1NS",
    "range": {
     "end": [
@@ -13821,7 +13821,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_achievableAnywhereNH_iff_oddPoints_hub",
    "range": {
     "end": [
@@ -13845,7 +13845,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievableAnywhere_iff_admissiblePoints_hub",
    "range": {
     "end": [
@@ -13869,7 +13869,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_achievableNH_iff_minCostOdd_A1NS",
    "range": {
     "end": [
@@ -13893,7 +13893,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_achievableNH_iff_minCostOdd_hub",
    "range": {
     "end": [
@@ -13917,7 +13917,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_achievableNH_iff_oddPoints_A1NS",
    "range": {
     "end": [
@@ -13941,7 +13941,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_achievableNH_iff_oddPoints_hub",
    "range": {
     "end": [
@@ -13965,7 +13965,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.minimal_achievable_congr_aligned",
    "range": {
     "end": [
@@ -13989,7 +13989,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.minimal_achievable_fastest_of_dvd",
    "range": {
     "end": [
@@ -14013,7 +14013,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievable_iff_admissiblePoints_hub",
    "range": {
     "end": [
@@ -14037,7 +14037,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievable_iff_anywhere_hub",
    "range": {
     "end": [
@@ -14061,7 +14061,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievable_iff_anywhere_of_A1",
    "range": {
     "end": [
@@ -14085,7 +14085,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievable_iff_anywhere_of_ATri",
    "range": {
     "end": [
@@ -14109,7 +14109,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.minimal_achievable_iff_configPoints",
    "range": {
     "end": [
@@ -14133,7 +14133,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.minimal_achievable_iff_configPoints_aligned",
    "range": {
     "end": [
@@ -14157,7 +14157,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.minimal_achievable_iff_crossPoints_of_eq",
    "range": {
     "end": [
@@ -14181,7 +14181,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.minimal_achievable_iff_loadPoints",
    "range": {
     "end": [
@@ -14205,7 +14205,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TwoPlanes",
+   "module": "ZenoFront.Aligned.TwoPlanes",
    "name": "ZenoFront.minimal_achievable_iff_loadPoints_aligned",
    "range": {
     "end": [
@@ -14229,7 +14229,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.minimal_achievable_iff_minCost_ATri",
    "range": {
     "end": [
@@ -14253,7 +14253,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.minimal_achievable_iff_minCost_hub",
    "range": {
     "end": [
@@ -14277,7 +14277,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievable_iff_multisetPoints",
    "range": {
     "end": [
@@ -14301,7 +14301,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievable_iff_multisetPoints_ATri",
    "range": {
     "end": [
@@ -14325,7 +14325,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_achievable_iff_multisetPoints_hub",
    "range": {
     "end": [
@@ -14349,7 +14349,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_achievable_iff_oddPoints_one_hub",
    "range": {
     "end": [
@@ -14373,7 +14373,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.minimal_achievable_iff_schedPoints",
    "range": {
     "end": [
@@ -14397,7 +14397,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.minimal_achievable_iff_schedPoints_aligned",
    "range": {
     "end": [
@@ -14421,7 +14421,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.minimal_admissiblePoints_iff",
    "range": {
     "end": [
@@ -14445,7 +14445,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_admissiblePoints_iff_multisetPoints",
    "range": {
     "end": [
@@ -14465,7 +14465,7 @@
   "ZenoFront.minimal_iff_of_dominated": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.minimal_iff_of_dominated",
    "range": {
     "end": [
@@ -14485,7 +14485,7 @@
   "ZenoFront.minimal_iff_of_subset_of_dominated": {
    "axioms": [],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.Symmetric.Bridge",
    "name": "ZenoFront.minimal_iff_of_subset_of_dominated",
    "range": {
     "end": [
@@ -14509,7 +14509,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.minimal_oddPoints_iff",
    "range": {
     "end": [
@@ -14533,7 +14533,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.minimal_schedPoints_iff_configPoints",
    "range": {
     "end": [
@@ -14557,7 +14557,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Achievability",
+   "module": "ZenoFront.Symmetric.Achievability",
    "name": "ZenoFront.multisetPoints",
    "range": {
     "end": [
@@ -14579,7 +14579,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerOnePlane",
+   "module": "ZenoFront.Checker.CheckerOnePlane",
    "name": "ZenoFront.noHandover_of_eq_one",
    "range": {
     "end": [
@@ -14601,7 +14601,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.noHandover_of_one",
    "range": {
     "end": [
@@ -14625,7 +14625,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.noHandover_tmplPlan_oddSched",
    "range": {
     "end": [
@@ -14649,7 +14649,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddBoundAt",
    "range": {
     "end": [
@@ -14673,7 +14673,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddBoundAt_eq_minCostOdd",
    "range": {
     "end": [
@@ -14697,7 +14697,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddCost",
    "range": {
     "end": [
@@ -14721,7 +14721,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddCost_attained",
    "range": {
     "end": [
@@ -14745,7 +14745,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddCost_congr",
    "range": {
     "end": [
@@ -14769,7 +14769,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddCost_eq_minCostOdd",
    "range": {
     "end": [
@@ -14793,7 +14793,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddCost_le",
    "range": {
     "end": [
@@ -14817,7 +14817,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddNextRow",
    "range": {
     "end": [
@@ -14841,7 +14841,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddPoints",
    "range": {
     "end": [
@@ -14865,7 +14865,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddPoints_subset_achievableNH",
    "range": {
     "end": [
@@ -14889,7 +14889,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddRow",
    "range": {
     "end": [
@@ -14913,7 +14913,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddRow_getD",
    "range": {
     "end": [
@@ -14933,7 +14933,7 @@
   "ZenoFront.oddSched": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddSched",
    "range": {
     "end": [
@@ -14957,7 +14957,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddSched_landings",
    "range": {
     "end": [
@@ -14981,7 +14981,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddSched_size",
    "range": {
     "end": [
@@ -15005,7 +15005,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddSched_tmpl",
    "range": {
     "end": [
@@ -15029,7 +15029,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.oddSched_valid",
    "range": {
     "end": [
@@ -15053,7 +15053,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.OnePlane",
+   "module": "ZenoFront.Bounds.OnePlane",
    "name": "ZenoFront.oneplane",
    "range": {
     "end": [
@@ -15077,7 +15077,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.OnePlane",
+   "module": "ZenoFront.Bounds.OnePlane",
    "name": "ZenoFront.oneplaneTable",
    "range": {
     "end": [
@@ -15101,7 +15101,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.OnePlane",
+   "module": "ZenoFront.Bounds.OnePlane",
    "name": "ZenoFront.oneplaneTable_getD",
    "range": {
     "end": [
@@ -15125,7 +15125,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.OnePlane",
+   "module": "ZenoFront.Bounds.OnePlane",
    "name": "ZenoFront.oneplane_eq_top_iff",
    "range": {
     "end": [
@@ -15149,7 +15149,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.OnePlane",
+   "module": "ZenoFront.Bounds.OnePlane",
    "name": "ZenoFront.oneplane_le_cost",
    "range": {
     "end": [
@@ -15173,7 +15173,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.ordered_of_stuck",
    "range": {
     "end": [
@@ -15197,7 +15197,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PairBound",
+   "module": "ZenoFront.Bounds.PairBound",
    "name": "ZenoFront.pairRows_attained",
    "range": {
     "end": [
@@ -15221,7 +15221,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.PairBound",
+   "module": "ZenoFront.Bounds.PairBound",
    "name": "ZenoFront.pairsBoundAt",
    "range": {
     "end": [
@@ -15241,7 +15241,7 @@
   "ZenoFront.partitionDur": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.partitionDur",
    "range": {
     "end": [
@@ -15264,7 +15264,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.partitionDur_pos",
    "range": {
     "end": [
@@ -15288,7 +15288,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.partition_iff",
    "range": {
     "end": [
@@ -15310,7 +15310,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.pathCost",
    "range": {
     "end": [
@@ -15332,7 +15332,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.pathDur",
    "range": {
     "end": [
@@ -15356,7 +15356,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.planCost",
    "range": {
     "end": [
@@ -15380,7 +15380,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.planCost_eq_cost_planLandings",
    "range": {
     "end": [
@@ -15404,7 +15404,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.planLandings",
    "range": {
     "end": [
@@ -15428,7 +15428,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Plan",
+   "module": "ZenoFront.Model.Plan",
    "name": "ZenoFront.planMakespan",
    "range": {
     "end": [
@@ -15452,7 +15452,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RationalPlans",
+   "module": "ZenoFront.Extensions.RationalPlans",
    "name": "ZenoFront.planMakespan_floor_le",
    "range": {
     "end": [
@@ -15474,7 +15474,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Simulate",
+   "module": "ZenoFront.Checker.Simulate",
    "name": "ZenoFront.planOK",
    "range": {
     "end": [
@@ -15496,7 +15496,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.planOKC",
    "range": {
     "end": [
@@ -15520,7 +15520,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.CheckerCentral",
+   "module": "ZenoFront.Checker.CheckerCentral",
    "name": "ZenoFront.planOKC_feasible",
    "range": {
     "end": [
@@ -15540,7 +15540,7 @@
   "ZenoFront.planOKDur": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.planOKDur",
    "range": {
     "end": [
@@ -15564,7 +15564,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Simulate",
+   "module": "ZenoFront.Checker.Simulate",
    "name": "ZenoFront.planOK_feasible",
    "range": {
     "end": [
@@ -15588,7 +15588,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.DominationAll",
+   "module": "ZenoFront.Scheduled.DominationAll",
    "name": "ZenoFront.planesOK_withLoops",
    "range": {
     "end": [
@@ -15611,7 +15611,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.priceCostBound",
    "range": {
     "end": [
@@ -15635,7 +15635,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.priceCostBound_le",
    "range": {
     "end": [
@@ -15658,7 +15658,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.priceFastOK",
    "range": {
     "end": [
@@ -15681,7 +15681,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.priceRun",
    "range": {
     "end": [
@@ -15705,7 +15705,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.priceRun_spec",
    "range": {
     "end": [
@@ -15727,7 +15727,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.priceWeight",
    "range": {
     "end": [
@@ -15751,7 +15751,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RationalPlans",
+   "module": "ZenoFront.Extensions.RationalPlans",
    "name": "ZenoFront.qPlanCost_eq",
    "range": {
     "end": [
@@ -15775,7 +15775,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Relaxation",
+   "module": "ZenoFront.Bounds.Relaxation",
    "name": "ZenoFront.relaxCost",
    "range": {
     "end": [
@@ -15799,7 +15799,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Relaxation",
+   "module": "ZenoFront.Bounds.Relaxation",
    "name": "ZenoFront.relaxCost_oneplane_le_totalCost",
    "range": {
     "end": [
@@ -15823,7 +15823,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Relaxation",
+   "module": "ZenoFront.Bounds.Relaxation",
    "name": "ZenoFront.relaxRow_getD",
    "range": {
     "end": [
@@ -15847,7 +15847,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Relaxation",
+   "module": "ZenoFront.Bounds.Relaxation",
    "name": "ZenoFront.relaxedBoundAt",
    "range": {
     "end": [
@@ -15871,7 +15871,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PairBound",
+   "module": "ZenoFront.Bounds.PairBound",
    "name": "ZenoFront.relaxedBoundAt_le_minCost",
    "range": {
     "end": [
@@ -15895,7 +15895,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Relaxation",
+   "module": "ZenoFront.Bounds.Relaxation",
    "name": "ZenoFront.relaxedBoundAt_le_totalCost",
    "range": {
     "end": [
@@ -15919,7 +15919,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.repList",
    "range": {
     "end": [
@@ -15943,7 +15943,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.RoleBound",
+   "module": "ZenoFront.Bounds.RoleBound",
    "name": "ZenoFront.roleM",
    "range": {
     "end": [
@@ -15967,7 +15967,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RoleBound",
+   "module": "ZenoFront.Bounds.RoleBound",
    "name": "ZenoFront.roleM_le",
    "range": {
     "end": [
@@ -15991,7 +15991,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.RoleBound",
+   "module": "ZenoFront.Bounds.RoleBound",
    "name": "ZenoFront.rolesBoundAt",
    "range": {
     "end": [
@@ -16015,7 +16015,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RoleBound",
+   "module": "ZenoFront.Bounds.RoleBound",
    "name": "ZenoFront.rolesBoundAt_le_totalCost",
    "range": {
     "end": [
@@ -16037,7 +16037,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.routeBoundOK",
    "range": {
     "end": [
@@ -16060,7 +16060,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.routeBoundOK_spec",
    "range": {
     "end": [
@@ -16084,7 +16084,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.routeLandings_eq_mLand",
    "range": {
     "end": [
@@ -16107,7 +16107,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.routeTable",
    "range": {
     "end": [
@@ -16131,7 +16131,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Breakpoints",
+   "module": "ZenoFront.Mathlib.Breakpoints",
    "name": "ZenoFront.scanFront",
    "range": {
     "end": [
@@ -16155,7 +16155,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Breakpoints",
+   "module": "ZenoFront.Mathlib.Breakpoints",
    "name": "ZenoFront.scanFront_pairwise",
    "range": {
     "end": [
@@ -16179,7 +16179,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.scanSteps",
    "range": {
     "end": [
@@ -16203,7 +16203,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.scanSteps_fst",
    "range": {
     "end": [
@@ -16227,7 +16227,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.scanSteps_isParetoFront",
    "range": {
     "end": [
@@ -16251,7 +16251,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.scanSteps_le",
    "range": {
     "end": [
@@ -16275,7 +16275,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.schedDominated_of_A1NS",
    "range": {
     "end": [
@@ -16299,7 +16299,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.schedDominated_of_aligned",
    "range": {
     "end": [
@@ -16323,7 +16323,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.schedPoints",
    "range": {
     "end": [
@@ -16347,7 +16347,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.schedPoints_subset_achievable",
    "range": {
     "end": [
@@ -16371,7 +16371,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.schedulableDomination_aligned",
    "range": {
     "end": [
@@ -16395,7 +16395,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.DominationAll",
+   "module": "ZenoFront.Scheduled.DominationAll",
    "name": "ZenoFront.schedulableDomination_all",
    "range": {
     "end": [
@@ -16419,7 +16419,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.schedulableDomination_family",
    "range": {
     "end": [
@@ -16443,7 +16443,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.schedulableDomination_family_aligned",
    "range": {
     "end": [
@@ -16467,7 +16467,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NSFront",
+   "module": "ZenoFront.Scheduled.NSFront",
    "name": "ZenoFront.schedulableDomination_template",
    "range": {
     "end": [
@@ -16491,7 +16491,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Aligned.AlignedDomination",
    "name": "ZenoFront.schedulableDomination_template_aligned",
    "range": {
     "end": [
@@ -16514,7 +16514,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TriSegments",
+   "module": "ZenoFront.Symmetric.TriSegments",
    "name": "ZenoFront.segment_bound",
    "range": {
     "end": [
@@ -16538,7 +16538,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.sigmaBoundAt",
    "range": {
     "end": [
@@ -16562,7 +16562,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.sigmaBoundAt_eq_minCost",
    "range": {
     "end": [
@@ -16586,7 +16586,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.sigmaBoundAt_le_totalCost",
    "range": {
     "end": [
@@ -16610,7 +16610,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.sigmaDP",
    "range": {
     "end": [
@@ -16634,7 +16634,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.sigmaDP_attained",
    "range": {
     "end": [
@@ -16658,7 +16658,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AdmissibleBound",
+   "module": "ZenoFront.Bounds.AdmissibleBound",
    "name": "ZenoFront.sigmaDP_le",
    "range": {
     "end": [
@@ -16680,7 +16680,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.simplePaths",
    "range": {
     "end": [
@@ -16704,7 +16704,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.size",
    "range": {
     "end": [
@@ -16728,7 +16728,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.solveFront",
    "range": {
     "end": [
@@ -16752,7 +16752,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH",
    "range": {
     "end": [
@@ -16776,7 +16776,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH_eq",
    "range": {
     "end": [
@@ -16800,7 +16800,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH_isParetoFront_A1NS",
    "range": {
     "end": [
@@ -16824,7 +16824,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH_isParetoFront_anywhere_A1NS",
    "range": {
     "end": [
@@ -16848,7 +16848,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH_isParetoFront_anywhere_hub",
    "range": {
     "end": [
@@ -16872,7 +16872,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH_isParetoFront_hub",
    "range": {
     "end": [
@@ -16896,7 +16896,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH_isParetoFront_odd",
    "range": {
     "end": [
@@ -16920,7 +16920,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.solveFrontNH_isParetoFront_one_hub",
    "range": {
     "end": [
@@ -16944,7 +16944,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.solveFront_eq",
    "range": {
     "end": [
@@ -16968,7 +16968,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.solveFront_isParetoFront",
    "range": {
     "end": [
@@ -16992,7 +16992,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.solveFront_isParetoFront_ATri",
    "range": {
     "end": [
@@ -17016,7 +17016,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Solver",
+   "module": "ZenoFront.Solver.Solver",
    "name": "ZenoFront.solveFront_isParetoFront_hub",
    "range": {
     "end": [
@@ -17040,7 +17040,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Breakpoints",
+   "module": "ZenoFront.Mathlib.Breakpoints",
    "name": "ZenoFront.splitFront_eq",
    "range": {
     "end": [
@@ -17062,7 +17062,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.stepBound",
    "range": {
     "end": [
@@ -17086,7 +17086,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.NoHandover",
+   "module": "ZenoFront.NoHandover.NoHandover",
    "name": "ZenoFront.sum_card_carried",
    "range": {
     "end": [
@@ -17108,7 +17108,7 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceBound",
+   "module": "ZenoFront.Bounds.PriceBound",
    "name": "ZenoFront.sum_legWeight_priceWeight",
    "range": {
     "end": [
@@ -17132,7 +17132,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.sum_paxLegs_le",
    "range": {
     "end": [
@@ -17156,7 +17156,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.RoleBound",
+   "module": "ZenoFront.Bounds.RoleBound",
    "name": "ZenoFront.sum_roleLoad_eq_load_fill",
    "range": {
     "end": [
@@ -17180,7 +17180,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Converse",
+   "module": "ZenoFront.Symmetric.Converse",
    "name": "ZenoFront.sup_le_of_le_planLandings",
    "range": {
     "end": [
@@ -17203,7 +17203,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.sup_map_le_of_le",
    "range": {
     "end": [
@@ -17227,7 +17227,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.tCut_step",
    "range": {
     "end": [
@@ -17251,7 +17251,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.tExchange_step",
    "range": {
     "end": [
@@ -17275,7 +17275,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Rewire",
+   "module": "ZenoFront.Scheduled.Rewire",
    "name": "ZenoFront.tSplice_step",
    "range": {
     "end": [
@@ -17299,7 +17299,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.threePartition_iff",
    "range": {
     "end": [
@@ -17323,7 +17323,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.toSched",
    "range": {
     "end": [
@@ -17347,7 +17347,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.toSched_cost_le",
    "range": {
     "end": [
@@ -17371,7 +17371,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.toSched_landings_le",
    "range": {
     "end": [
@@ -17395,7 +17395,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.toSched_tmpl_le",
    "range": {
     "end": [
@@ -17419,7 +17419,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.SchedBuild",
+   "module": "ZenoFront.Scheduled.SchedBuild",
    "name": "ZenoFront.toSched_valid",
    "range": {
     "end": [
@@ -17443,7 +17443,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Model",
+   "module": "ZenoFront.Model.Model",
    "name": "ZenoFront.totalCost",
    "range": {
     "end": [
@@ -17467,7 +17467,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.treeBoundAt",
    "range": {
     "end": [
@@ -17491,7 +17491,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeExact",
+   "module": "ZenoFront.Bounds.TreeExact",
    "name": "ZenoFront.treeBoundAt_eq_minCost",
    "range": {
     "end": [
@@ -17515,7 +17515,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.treeBoundAt_le_totalCost",
    "range": {
     "end": [
@@ -17539,7 +17539,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.treeBoundSteps",
    "range": {
     "end": [
@@ -17563,7 +17563,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.treeBoundSteps_eq_minCost",
    "range": {
     "end": [
@@ -17587,7 +17587,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.treeBoundSteps_le",
    "range": {
     "end": [
@@ -17611,7 +17611,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.treeBoundSteps_le_levelBound",
    "range": {
     "end": [
@@ -17635,7 +17635,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Complexity",
+   "module": "ZenoFront.Solver.Complexity",
    "name": "ZenoFront.treeBoundSteps_value",
    "range": {
     "end": [
@@ -17659,7 +17659,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.TreeBound",
+   "module": "ZenoFront.Bounds.TreeBound",
    "name": "ZenoFront.useTreeDP",
    "range": {
     "end": [
@@ -17681,7 +17681,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Graph",
+   "module": "ZenoFront.Extensions.Graph",
    "name": "ZenoFront.vcities",
    "range": {
     "end": [
@@ -17703,7 +17703,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.walkBoundOK",
    "range": {
     "end": [
@@ -17727,7 +17727,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.walkBoundOK_spec",
    "range": {
     "end": [
@@ -17750,7 +17750,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.PriceCheck",
+   "module": "ZenoFront.Checker.PriceCheck",
    "name": "ZenoFront.walkTable",
    "range": {
     "end": [
@@ -17772,7 +17772,7 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.DominationAll",
+   "module": "ZenoFront.Scheduled.DominationAll",
    "name": "ZenoFront.withLoops",
    "range": {
     "end": [
@@ -17796,7 +17796,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.workBound",
    "range": {
     "end": [
@@ -17820,7 +17820,7 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.workBoundPlus",
    "range": {
     "end": [
@@ -17844,7 +17844,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.workBoundPlus_le_workBound_succ",
    "range": {
     "end": [
@@ -17868,7 +17868,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.workBound_le_workBoundPlus",
    "range": {
     "end": [
@@ -17892,7 +17892,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Guarantees",
+   "module": "ZenoFront.Bounds.Guarantees",
    "name": "ZenoFront.workBound_of_dvd",
    "range": {
     "end": [
@@ -17916,7 +17916,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.workBounded_of_hub",
    "range": {
     "end": [
@@ -17940,7 +17940,7 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.WorkBound",
+   "module": "ZenoFront.Bounds.WorkBound",
    "name": "ZenoFront.work_bound_div_of_routes",
    "range": {
     "end": [
