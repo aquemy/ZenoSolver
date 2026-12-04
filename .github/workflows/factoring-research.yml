@@ -349,6 +349,43 @@ jobs:
           python3 doc/theory/checks/factoring_form_comparison.py --audit --replay > /tmp/factoring-form-audit.json
           cmp doc/theory/checks/factoring_form_compression_audit_results.json /tmp/factoring-form-audit.json
           python3 -O doc/theory/checks/factoring_form_comparison.py --audit > /tmp/factoring-form-audit-optimized.json
+      - name: Reproduce direct-cover optimization and exact integer queries
+        run: |
+          python3 doc/theory/checks/factoring_global_cover_controls.py --output /tmp/factoring-global-cover-controls.json
+          python3 -O doc/theory/checks/factoring_global_cover_controls.py --output /tmp/factoring-global-cover-controls-optimized.json
+          cmp doc/theory/checks/factoring_global_cover_controls_results.json /tmp/factoring-global-cover-controls.json
+          cmp /tmp/factoring-global-cover-controls.json /tmp/factoring-global-cover-controls-optimized.json
+          python3 doc/theory/checks/factoring_global_cover_fast_controls.py --output /tmp/factoring-global-cover-fast-controls.json
+          python3 -O doc/theory/checks/factoring_global_cover_fast_controls.py --output /tmp/factoring-global-cover-fast-controls-optimized.json
+          cmp doc/theory/checks/factoring_global_cover_fast_results.json /tmp/factoring-global-cover-fast-controls.json
+          cmp /tmp/factoring-global-cover-fast-controls.json /tmp/factoring-global-cover-fast-controls-optimized.json
+      - name: Audit frozen cover cohorts and complete dependency closure
+        run: |
+          python3 doc/theory/checks/factoring_global_cover_audit.py > /tmp/factoring-global-cover-audit.json
+          python3 -O doc/theory/checks/factoring_global_cover_audit.py > /tmp/factoring-global-cover-audit-optimized.json
+          cmp /tmp/factoring-global-cover-audit.json /tmp/factoring-global-cover-audit-optimized.json
+          python3 doc/theory/checks/factoring_global_cover_fast_experiment.py --audit doc/theory/checks/factoring_global_cover_fast_experiment_results.json > /tmp/factoring-global-cover-fast-audit.json
+          python3 -O doc/theory/checks/factoring_global_cover_fast_experiment.py --audit doc/theory/checks/factoring_global_cover_fast_experiment_results.json > /tmp/factoring-global-cover-fast-audit-optimized.json
+          cmp /tmp/factoring-global-cover-fast-audit.json /tmp/factoring-global-cover-fast-audit-optimized.json
+          python3 doc/theory/checks/factoring_cover_cycle_audit.py --output /tmp/factoring-cover-cycle-audit.json
+          python3 -O doc/theory/checks/factoring_cover_cycle_audit.py --output /tmp/factoring-cover-cycle-audit-optimized.json
+          cmp /tmp/factoring-cover-cycle-audit.json /tmp/factoring-cover-cycle-audit-optimized.json
+      - name: Reproduce periodic-strip products and factor localization
+        run: |
+          python3 doc/theory/checks/factoring_implicit_product_controls.py --output /tmp/factoring-implicit-product-controls.json
+          python3 -O doc/theory/checks/factoring_implicit_product_controls.py --output /tmp/factoring-implicit-product-controls-optimized.json
+          cmp doc/theory/checks/factoring_implicit_product_results.json /tmp/factoring-implicit-product-controls.json
+          cmp /tmp/factoring-implicit-product-controls.json /tmp/factoring-implicit-product-controls-optimized.json
+      - name: Verify the pinned ECM source-counter model
+        run: |
+          curl --fail --location --retry 3 https://codeload.github.com/sethtroisi/gmp-ecm/tar.gz/8ea5e214fdf2f0ddf9415141b8dc039ed6f5874e --output /tmp/factoring-ecm-source.tar.gz
+          printf '%s  %s\n' 32339eaedca0664e20049894821d030d04d3265703d262ab38dfe6e0e6af1494 /tmp/factoring-ecm-source.tar.gz | sha256sum --check
+          mkdir /tmp/factoring-ecm-source
+          tar -xzf /tmp/factoring-ecm-source.tar.gz -C /tmp/factoring-ecm-source --strip-components=1
+          python3 doc/theory/checks/factoring_ecm_plan_gate.py --source-dir /tmp/factoring-ecm-source --check-upstream --output /tmp/factoring-ecm-plan-gate.json
+          python3 -O doc/theory/checks/factoring_ecm_plan_gate.py --source-dir /tmp/factoring-ecm-source --check-upstream --output /tmp/factoring-ecm-plan-gate-optimized.json
+          cmp doc/theory/checks/factoring_ecm_plan_gate_results.json /tmp/factoring-ecm-plan-gate.json
+          cmp /tmp/factoring-ecm-plan-gate.json /tmp/factoring-ecm-plan-gate-optimized.json
       - name: Restore the repository validation runtime
         uses: actions/setup-python@v5
         with:
