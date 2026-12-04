@@ -1,0 +1,208 @@
+{
+  "candidates_drawn": 544,
+  "rows": [
+    {
+      "family": "balanced",
+      "n": 11355343,
+      "p": 3037,
+      "q": 3739,
+      "sample": 0,
+      "size": 24
+    },
+    {
+      "family": "balanced",
+      "n": 12421963,
+      "p": 3229,
+      "q": 3847,
+      "sample": 1,
+      "size": 24
+    },
+    {
+      "family": "unbalanced",
+      "n": 9530089,
+      "p": 53,
+      "q": 179813,
+      "sample": 0,
+      "size": 24
+    },
+    {
+      "family": "unbalanced",
+      "n": 10236349,
+      "p": 61,
+      "q": 167809,
+      "sample": 1,
+      "size": 24
+    },
+    {
+      "family": "balanced",
+      "n": 204026573,
+      "p": 13399,
+      "q": 15227,
+      "sample": 0,
+      "size": 28
+    },
+    {
+      "family": "balanced",
+      "n": 246254873,
+      "p": 15569,
+      "q": 15817,
+      "sample": 1,
+      "size": 28
+    },
+    {
+      "family": "unbalanced",
+      "n": 136895459,
+      "p": 127,
+      "q": 1077917,
+      "sample": 0,
+      "size": 28
+    },
+    {
+      "family": "unbalanced",
+      "n": 144705367,
+      "p": 89,
+      "q": 1625903,
+      "sample": 1,
+      "size": 28
+    },
+    {
+      "family": "balanced",
+      "n": 3270892039,
+      "p": 55843,
+      "q": 58573,
+      "sample": 0,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 2440879787,
+      "p": 43103,
+      "q": 56629,
+      "sample": 1,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2248498519,
+      "p": 223,
+      "q": 10082953,
+      "sample": 0,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2717814007,
+      "p": 181,
+      "q": 15015547,
+      "sample": 1,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 36908290823,
+      "p": 186763,
+      "q": 197621,
+      "sample": 0,
+      "size": 36
+    },
+    {
+      "family": "balanced",
+      "n": 38008269547,
+      "p": 147227,
+      "q": 258161,
+      "sample": 1,
+      "size": 36
+    },
+    {
+      "family": "unbalanced",
+      "n": 49183485629,
+      "p": 461,
+      "q": 106688689,
+      "sample": 0,
+      "size": 36
+    },
+    {
+      "family": "unbalanced",
+      "n": 36160798601,
+      "p": 337,
+      "q": 107302073,
+      "sample": 1,
+      "size": 36
+    },
+    {
+      "family": "balanced",
+      "n": 852051380743,
+      "p": 817721,
+      "q": 1041983,
+      "sample": 0,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 595161719837,
+      "p": 751631,
+      "q": 791827,
+      "sample": 1,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 567478537529,
+      "p": 757,
+      "q": 749641397,
+      "sample": 0,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 655169061467,
+      "p": 647,
+      "q": 1012626061,
+      "sample": 1,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 12603240041647,
+      "p": 3209333,
+      "q": 3927059,
+      "sample": 0,
+      "size": 44
+    },
+    {
+      "family": "balanced",
+      "n": 9821902632497,
+      "p": 2578273,
+      "q": 3809489,
+      "sample": 1,
+      "size": 44
+    },
+    {
+      "family": "unbalanced",
+      "n": 12375979019813,
+      "p": 1609,
+      "q": 7691720957,
+      "sample": 0,
+      "size": 44
+    },
+    {
+      "family": "unbalanced",
+      "n": 12188045988941,
+      "p": 1709,
+      "q": 7131682849,
+      "sample": 1,
+      "size": 44
+    }
+  ],
+  "samples_per_family": 2,
+  "schema_version": 1,
+  "seed": "zenosolver-cf-native-v1-2026-12-04",
+  "sizes": [
+    24,
+    28,
+    32,
+    36,
+    40,
+    44
+  ]
+}
