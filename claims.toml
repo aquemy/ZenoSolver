@@ -608,6 +608,36 @@ lean_partial = "ZenoFront.Feasible.fastest_le_makespan_of_dvd, ZenoFront.minOf_w
 paper        = "Theorem 5.22, doc/theory/exact-front.md §5; Theorem 3.2 of doc/theory/guarantees.md"
 created      = "2026-12-03"
 
+[claims.def-thread-config]
+label        = "Definition 5.23"
+kind         = "definition"
+statement    = "Definition 5.23 (thread configurations): for p planes and r return routes, a thread configuration consists of, for every route k, a list of cities y_1, …, y_{m−1} (the route is C_G → y_1 → … → y_{m−1} → C_I, with flights e_i = (y_{i−1} → y_i) of durations ℓ_i), for every plane its block (a list of flights, in the order in which it flies them), and for every plane and every j a city for the way of the plane to its (j+1)-th flight when that way goes from C_I to C_G. It is valid if every route has at least one city, the cities of a route are distinct, and every flight is in exactly one block, once. The way from a to b through z lasts h_z(a, b): 0 if a = b, the duration of the flight a → b if there is one, w_z = d_z + d̄_z otherwise. A timetable gives every flight a departure such that every plane can fly its block (h(C_I, o(f_1)) ≤ dep(f_1), dep(f_i) + ℓ(f_i) + h(v(f_i), o(f_{i+1})) ≤ dep(f_{i+1})) and dep(e_{i+1}) ≤ dep(e_i) + ℓ_i along every route. Its latest arrival is the latest arrival of a plane in C_G; the makespan of the configuration is the least latest arrival over its timetables (∞ if none), attained when finite. Its landings are the cities of its routes, the city b of every way to a city b ≠ a, and the city of every way from C_I to C_G; its cost is theirs. 𝒯 is the set of the points (cost, latest arrival) of the valid thread configurations with a timetable. Lean form: flights are pairs (k, i) counted from 0; a timetable is a function on these pairs."
+status       = "math.machine-checked"
+lean         = "ZenoFront.ThreadConfig, ZenoFront.ThreadConfig.Valid, ZenoFront.Network.hop, ZenoFront.ThreadConfig.IsTimetable, ZenoFront.ThreadConfig.arrival, ZenoFront.ThreadConfig.makespan, ZenoFront.ThreadConfig.landings, ZenoFront.ThreadConfig.cost, ZenoFront.threadPoints"
+lean_partial = "ZenoFront.ThreadConfig.orig, ZenoFront.ThreadConfig.dest, ZenoFront.ThreadConfig.flights, ZenoFront.hopLandings, ZenoFront.ThreadConfig.len, ZenoFront.ThreadConfig.BlockOK, ZenoFront.ThreadConfig.blockArr, ZenoFront.ThreadConfig.blockLandings, ZenoFront.ThreadConfig.IsTimetable.makespan_le, ZenoFront.ThreadConfig.exists_isTimetable_of_makespan_eq, ZenoFront.ThreadConfig.IsTimetable.min"
+paper        = "Definition 5.23, doc/theory/exact-front.md §5; Definition 2.1 of doc/theory/thread-configurations.md"
+created      = "2026-12-04"
+
+[claims.thm-thread-config]
+label        = "Theorem 5.24"
+kind         = "theorem"
+statement    = "Theorem 5.24 (thread configurations and plans): Let p, r ≥ 0 and t = p + r. (a) For all durations and every central table, a valid thread configuration with a timetable is flown by a feasible plan with p planes and t passengers whose central landings are the landings of the configuration and whose makespan is the latest arrival of the timetable; so 𝒯 ⊆ 𝒜. (b) Assume (AΔ), and that every flight between two different locations lasts at least 1. Every feasible plan with p planes and t passengers, of makespan M, has a valid thread configuration with a timetable of latest arrival at most M whose landings form a sub-multiset of the central landings of the plan; so every point of 𝒜 is weakly dominated by a point of 𝒯. Lean form: the plans are Plan n (p + r) p; the hypotheses of (b) are Network.ATri and Network.Positive, which does not constrain the flights from a city to itself."
+status       = "math.machine-checked"
+lean         = "ZenoFront.ThreadConfig.exists_plan, ZenoFront.threadPoints_subset_achievable, ZenoFront.Feasible.exists_threadConfig, ZenoFront.achievable_dominated_threadPoints"
+lean_partial = "ZenoFront.hopLegs, ZenoFront.ThreadConfig.blockLegs, ZenoFront.ThreadConfig.plan, ZenoFront.ThreadConfig.Valid.planeFeasible_plan, ZenoFront.ThreadConfig.Valid.planLandings_plan, ZenoFront.ThreadConfig.planMakespan_plan, ZenoFront.ThreadConfig.Valid.next, ZenoFront.ThreadConfig.Valid.paxOf, ZenoFront.ThreadConfig.Valid.pax_plan, ZenoFront.Network.Positive, ZenoFront.Network.ATri.hop_add_le_endTime, ZenoFront.hopLandings_le_routeLandings, ZenoFront.ThreadSys, ZenoFront.ThreadSys.Step, ZenoFront.ThreadSys.Base, ZenoFront.ThreadSys.OK, ZenoFront.ThreadSys.OK.onTrack, ZenoFront.ThreadSys.OK.isRoute_track, ZenoFront.dropLoops, ZenoFront.Feasible.dropLoops, ZenoFront.threadNext, ZenoFront.exists_threads_of_chains, ZenoFront.Feasible.exists_threadSys, ZenoFront.ThreadSys.OK.shortcut, ZenoFront.ThreadSys.contract, ZenoFront.ThreadSys.Base.contract, ZenoFront.ThreadSys.Base.contract_loop, ZenoFront.ThreadSys.OK.loop, ZenoFront.ThreadSys.OK.delay, ZenoFront.ThreadSys.Normal, ZenoFront.ThreadSys.OK.exists_normal, ZenoFront.ThreadSys.flown, ZenoFront.ThreadSys.Flown, ZenoFront.ThreadSys.OK.flown_spec, ZenoFront.exists_via_of_isRoute, ZenoFront.ThreadSys.OK.exists_threadConfig"
+paper        = "Theorem 5.24, doc/theory/exact-front.md §5; Theorem 3.2 of doc/theory/thread-configurations.md; Theorem 7.7 of doc/theory/guarantees.md for r = 1"
+created      = "2026-12-04"
+
+[claims.cor-thread-front]
+label        = "Corollary 5.25"
+kind         = "corollary"
+statement    = "Corollary 5.25 (the front for t = p + r): Assume (AΔ), and that every flight between two different locations lasts at least 1. For p planes and t = p + r passengers, 𝓕 = Min 𝒯; a list of points is the Pareto front of 𝒜 iff it is the Pareto front of 𝒯; 𝓕 is also the set of the minimal points (cost, makespan) of the valid thread configurations with a finite makespan; and for every C and M some feasible plan has cost at most C and makespan at most M iff some valid thread configuration has cost at most C and a timetable of latest arrival at most M. Lean form: the hypotheses are Network.ATri and Network.Positive."
+status       = "math.machine-checked"
+lean         = "ZenoFront.minimal_achievable_iff_threadPoints, ZenoFront.isParetoFront_achievable_iff_threadPoints, ZenoFront.minimal_achievable_iff_threadMakespanPoints, ZenoFront.achievable_le_iff_threadPoints"
+lean_partial = "ZenoFront.threadMakespanPoints, ZenoFront.Shuttle.net_positive, ZenoFront.Shuttle.exists_threadConfig, ZenoFront.Shuttle.minimal_threadPoints, ZenoFront.Shuttle.threadConfig, ZenoFront.Shuttle.threadConfig_makespan, ZenoFront.ThreadExamples.TwoThreads.mem_achievable"
+paper        = "Corollary 5.25, doc/theory/exact-front.md §5; Corollary 3.3 of doc/theory/thread-configurations.md"
+created      = "2026-12-04"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

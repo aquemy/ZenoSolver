@@ -57,6 +57,9 @@
 | [Example 5.20 (harmful waiting within the triangle inequality)](#node-example-5-20) | [machine-checked]{.badge .ok} | §5 | `claim-harmful-waiting-tri` |
 | [Theorem 5.21 (as many planes as passengers)](#node-theorem-5-21) | [machine-checked]{.badge .ok} | §5 | `thm-front-t-eq-p` |
 | [Theorem 5.22 (the fastest point when $p$ divides $t$)](#node-theorem-5-22) | [machine-checked]{.badge .ok} | §5 | `thm-fastest-point-dvd` |
+| [Definition 5.23 (thread configurations)](#node-definition-5-23) | [Lean definition]{.badge .ok} | §5 | `def-thread-config` |
+| [Theorem 5.24 (thread configurations and plans)](#node-theorem-5-24) | [machine-checked]{.badge .ok} | §5 | `thm-thread-config` |
+| [Corollary 5.25 (the front for $t = p + r$)](#node-corollary-5-25) | [machine-checked]{.badge .ok} | §5 | `cor-thread-front` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |
