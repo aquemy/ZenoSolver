@@ -1,28 +1,29 @@
 ---
 title: "Instances with known fronts"
-subtitle: "Closed forms, the Table 1 family, and small instances with checked fronts"
+subtitle: "Closed forms, the family n = t, p = 2, and small instances with checked fronts"
 ---
 
 Some instances have fronts known independently of `zeno`: in closed form, or computed by an
-exhaustive oracle. They are the natural test cases for a planner or another solver.
+exhaustive oracle. They are test cases for solvers. To evaluate a planner, use the
+[benchmark suite](../suite/v1/index.qmd).
 
 ## The linear family (default generator) {#linear}
 
 With the default options (`-C 3 -D 3`) and `-r r`, the generator builds $d_i = r\,(n + 1 - i)$ and
 $c_i = r\,i$ for $i = 1, \dots, n$; numbering the cities by increasing duration, $d_i = r\,i$ and
 $c_i = r\,(n + 1 - i)$. Cost is affine and decreasing in duration, and the order of the cities does
-not matter to the front. Revision 2 of the theory note gave the front in closed form (its Theorem
-10.1, with a written proof). Revision 3 removed it with every claim about generator families, so the
-formula is not part of the machine-checked theory; it agrees with `zeno` on the 603 instances of
-experiment E9. Let $s = 2t - p$, $\kappa = \lceil s/p \rceil$, $q_0 = \lfloor s/p \rfloor$,
-$\rho = s - p q_0$, and
+not matter to the front.
+
+The closed form below was proved in an earlier revision of the theory note, by a written proof that
+needs only (S). It is not part of the current note, nor machine-checked. It agrees with `zeno` on 603 instances of the family. Let $s = 2t - p$,
+$\kappa = \lceil s/p \rceil$, $q_0 = \lfloor s/p \rfloor$, $\rho = s - p q_0$, and
 $$\Phi(T) = (p - \rho)\min(T,\ n q_0) + \rho \min(T,\ n(q_0 + 1)).$$
 Then the front is
 $$\mathcal F = \big\{\big(r\,((n+1)\,s - \Phi(T)),\ 2rT\big) : \kappa \le T \le n\kappa\big\},$$
-with **$(n - 1)\kappa + 1$ points**, every $T$ in the range being a breakpoint. The written proof
-needs only (S): the front is the same **whatever the central flights**, and every certificate of
-this family has only `relaxed` gaps. In general, the formula covers $d_i = i$ and
-$c_i = \alpha - \beta i$ with $\beta > 0$ and $\alpha \ge \beta n$.
+with **$(n - 1)\kappa + 1$ points**, every $T$ in the range being a breakpoint. Since the proof needs
+only (S), the front is the same whatever the central flights, and on the 603 instances every
+certificate has only `relaxed` gaps. The formula covers $d_i = i$ and $c_i = \alpha - \beta i$ with
+$\beta > 0$ and $\alpha \ge \beta n$.
 
 The same in Python, by increasing cost as `zeno` prints it:
 
@@ -38,12 +39,8 @@ def linear_front(n, t, p, r=1):
 
 It agrees with `zeno` point for point on, among others, `-n 10 -t 8 -p 3` (46 points),
 `-n 7 -t 5 -p 4` (13), `-n 5 -t 9 -p 4 -r 3` (17), `-n 20 -t 6 -p 2 -r 7` (96) and `-n 12 -t 13 -p 5`
-(56). The note's own check compared the closed form with the link-forest DP on 336 instances and
-5,844 levels.
-
-The count matches the suite: the `regimes` instances have fronts of 399 ($n = 200$, $t = 3$,
-$p = 2$), 540 ($n = 50$, $t = 30$, $p = 5$) and 1,090 points ($n = 100$, $t = 60$, $p = 10$), each
-$(n-1)\kappa + 1$.
+(56). The `regimes` instances have fronts of 399 ($n = 200$, $t = 3$, $p = 2$), 540 ($n = 50$,
+$t = 30$, $p = 5$) and 1,090 points ($n = 100$, $t = 60$, $p = 10$), each $(n-1)\kappa + 1$.
 
 ### The family `-n N -t N -p 2` {#table1}
 
@@ -53,29 +50,32 @@ $$\mathcal F = \{(2(N^2 - 1) - 2T,\ 2T) : N - 1 \le T \le N(N-1)\}.$$
 Every point has cost + makespan $= 2(N^2 - 1)$. The front runs from $(2N(N-1),\ 2(N-1))$, the
 fastest, to $(2(N-1),\ 2N(N-1))$, the cheapest, and has exactly
 $$(N-1)^2 + 1 \text{ points}.$$
-`zeno` reproduces it for every $N$ up to 50 (2,402 points at $N = 50$). The timing suite
-`paper-table1` holds $N = 3, \dots, 10$:
+`zeno` reproduces it for every $N$ up to 50 (2,402 points at $N = 50$). A timing suite holds
+$N = 3, \dots, 10$ ([suites](suites.qmd#bench)):
 
 {{< include _table1.md >}}
 
 ### What the closed form does not cover
 
-**Offset progressions** $d_i = a + bi$ with $a > 0$: $G$ need not be convex and $L < E$ occurs.
-With $d = (5, 7, 9, 11)$, $c_i = 24 - 2d_i$, $t = 7$ and $p = 4$, $L(20) = 80 < E(20) = 84$.
+**Offset progressions** $d_i = a + bi$ with $a > 0$. There the lower bound $L$ can lie below the
+least cost $E$ of a level ([the bracket](../solver/algorithm.qmd#bracket)). With
+$d = (5, 7, 9, 11)$, $c_i = 24 - 2d_i$, $t = 7$ and $p = 4$, $L(20) = 80 < E(20) = 84$, and the
+certificate needs a `forest` gap there.
 
 ## The ends of every front {#ends}
 
-Whatever the family, under (S), [Proposition 3.6](../proofs.qmd#node-proposition-3-6) bounds the
-two ends of the front: every plan has makespan at least $2\,d_{\min}\,\kappa$ and costs at least
-$s\,c_{\min}$. Certificates rely on both bounds (obligations 2 and 4 of the
+Under (S), [Proposition 3.6](../proofs.qmd#node-proposition-3-6) bounds the two ends of the front:
+every plan has makespan at least $2\,d_{\min}\,\kappa$ and costs at least $s\,c_{\min}$.
+Certificates rely on both bounds (obligations 2 and 4 of the
 [format](../solver/certificates.qmd)). Both are attained:
 
 - the fastest makespan is $M_1 = 2\,d_{\min}\,\kappa$;
 - the cheapest cost is $s\,c_{\min}$, reached first at makespan $2\,d_{\rm cheap}\,\kappa$, where
   $d_{\rm cheap}$ is the shortest duration among the cheapest cities.
 
-Revision 2 of the note proved the attainment; revision 3 keeps only the bounds, and every
-certificate checks its end points against them.
+Only the bounds are machine-checked. Attainment was proved in an earlier revision of the theory
+note, by a written proof. Every
+certificate checks its end points against the bounds.
 
 ## Small instances with checked fronts {#checked}
 
@@ -86,11 +86,11 @@ certificate checks its end points against them.
   front is proved in Lean by the kernel alone, for every table of central flights
   (`Examples.lptCounterexample_front`, {{< node "Proposition 4.8" >}}).
 - **Proposition 5.7**, non-symmetric: $d = (3, 19)$, $\bar d = (3, 11)$, $c = (5, 1)$, $t = 7$,
-  $p = 4$, with any central flights satisfying (A1-NS). The front is (10, 90), (14, 74), (18, 68), (22, 66), (26, 52),
-  (34, 42), (38, 36), (42, 30), (50, 18), as (cost, makespan). An exhaustive search over all plans
-  (937 million states) gives the same front. It is the instance on which waiting is harmful: the
-  role-load bound alone stays below the front, and two of its gaps are closed only by the `search`
-  kind ({{< node "Proposition 5.7" >}}).
+  $p = 4$, with any central flights satisfying (A1-NS). The front is (10, 90), (14, 74), (18, 68),
+  (22, 66), (26, 52), (34, 42), (38, 36), (42, 30), (50, 18), as (cost, makespan). An exhaustive
+  search over all plans (937 million states) gives the same front. Waiting is harmful on this
+  instance: the role-load bound alone stays below the front, and two of its gaps are closed only by
+  the `search` kind ({{< node "Proposition 5.7" >}}).
 - **Zero costs**, $n = 1$, $d_1 = 1$, $c_1 = 0$, $t = 5$, $p = 3$: the front is the single point
   (0, 6), and plans with more than $s$ landings also reach it ({{< node "Example 4.6" >}}).
 - **An aligned instance**, non-symmetric: $d = (4, 6, 9)$, $\bar d = (5, 7, 8)$, $c = (9, 4, 1)$,

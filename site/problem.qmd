@@ -9,13 +9,12 @@ css: styles/problem.css
      is drawn for the same instance (site/problem/example.dat). -->
 
 MultiZenoTravel is a planning problem with two objectives. Planes carry passengers from a start
-hub to a goal hub through intermediate cities. Each landing in an intermediate city has a price,
-and the cheap cities are the far ones. A plan is judged on its **cost**, the sum of its landing
-prices, and on its **makespan**, the time at which the last plane reaches the goal. No plan is best
-on both counts, so the answer is a **Pareto front**: every (cost, makespan) pair that some plan
-achieves and that no other plan matches or beats on both. ZenoSolver reports the front as exact,
-with a certificate, only when it can prove it, and a bracket otherwise;
-[What is proved](#proved) lists the settings in which Lean proves what the front is.
+hub to a goal hub through central cities. Landing in a central city has a price, and the cheap
+cities are the far ones. A plan has a **cost**, the sum of its landing prices, and a **makespan**,
+the time at which the last plane reaches the goal. No plan is best on both, so the answer is a
+**Pareto front**: the (cost, makespan) points of the plans that no other plan matches or beats on
+both. ZenoSolver reports the front as exact, with a certificate, only when it can prove it
+([What is proved](#proved)), and as a bracket otherwise.
 
 ## The model {#model}
 
@@ -25,51 +24,47 @@ with a certificate, only when it can prove it, and a bracket otherwise;
 
 - **Cities.** Two hubs, $C_I$ where everything starts and $C_G$ where everything must end, and $n$
   central cities $1, \dots, n$.
-- **Flights.** Central city $i$ is joined to $C_I$ by a flight of duration $d_i$ and to $C_G$ by a
-  flight of duration $\bar d_i$; flights can be flown both ways. No flight joins $C_I$ and $C_G$,
-  so every trip lands in a central city. Two central cities may be joined. In the instances zeno
-  generates by default, as in the example, such a flight is never faster than going through a hub
-  (assumption (A1)); in metric instances every flight lasts the distance between its ends, so the
-  durations satisfy the triangle inequality instead (assumption (AΔ), {{< node "Definition 1.4" >}}). The
-  instance is *symmetric* when $\bar d_i = d_i$ for every city.
+- **Flights.** Central city $i$ is joined to $C_I$ by a flight of duration $d_i$ and to $C_G$ by
+  one of duration $\bar d_i$, both ways. No flight joins the two hubs, so every trip lands in a
+  central city. Two central cities may be joined. By default zeno makes such a flight never faster
+  than going through a hub (assumption (A1)). In metric instances every flight lasts the distance
+  between its ends, so the durations satisfy the triangle inequality (AΔ,
+  {{< node "Definition 1.4" >}}). The instance is *symmetric* when $\bar d_i = d_i$ for every city.
 - **Cost.** Landing in central city $i$ costs $c_i$. Landing in a hub is free.
 - **Planes.** $p$ planes start in $C_I$ at time 0 and must end in $C_G$. A plane carries at most
   one passenger at a time.
 - **Passengers.** $t \ge p$ passengers start in $C_I$ and must reach $C_G$. A passenger may leave a
-  plane in a central city and board another one there later: a *hand-off*. Planes and passengers
+  plane in a central city and later board another one there: a *hand-off*. Planes and passengers
   may wait anywhere.
-- **Objectives.** The cost of a plan is the sum of the landing costs of all its flights. Its
-  makespan is the time at which the last plane arrives in $C_G$. The front is the set of
-  (cost, makespan) pairs of the plans that no other plan dominates.
+- **Objectives.** The cost is the sum of the landing costs of all flights. The makespan is the time
+  at which the last plane arrives in $C_G$.
 
-The precise definitions are {{< node "Definition 1.1" >}} (instances), {{< node "Definition 1.2" >}} (plans) and
-{{< node "Definition 1.6" >}} (fronts) of the blueprint. One consequence is used everywhere: a plan lands
-at least $s = 2t - p$ times in central cities ({{< node "Lemma 3.5" >}}).
+The definitions are {{< node "Definition 1.1" >}} (instances), {{< node "Definition 1.2" >}} (plans)
+and {{< node "Definition 1.6" >}} (fronts). Every plan lands at least $s = 2t - p$ times in central
+cities ({{< node "Lemma 3.5" >}}).
 
 ## An example {#example}
 
 {{< include _problem-example.md >}}
 
-City 1 is close to both hubs and expensive; city 3 is far and cheap. With $t = 3$ passengers and
-$p = 2$ planes, a plan lands at least $2t - p = 4$ times. Four landings in city 3 cost
-$4 \times 1 = 4$, but each plane then flies four legs of 5: makespan 20. Four landings in city 1
-cost 36 and take 8. The rest of the front lies in between. The command
+City 1 is close to both hubs and expensive; city 3 is far and cheap. A plan lands at least
+$2t - p = 4$ times. Four landings in city 3 cost $4 \times 1 = 4$, but each plane then flies four
+legs of 5: makespan 20. Four landings in city 1 cost 36 and take 8. The rest of the front lies in
+between.
 
 ```bash
 build/release/zeno -n 3 -t 3 -p 2 -d site/problem/example.dat --plans
 ```
 
-prints the front and, for each point, a plan that zeno has checked by simulation: one line per
-plane, each leg written `from->to[departure,arrival]`, followed by `pK` when it carries
-passenger K.
+prints the front and, for each point, a plan checked by simulation: one line per plane, each leg
+written `from->to[departure,arrival]`, followed by `pK` when it carries passenger K.
 
 ## A plan, step by step {#plan}
 
-Choose a point of the front. The map plays the plan zeno returns for it, and the timeline below
-shows the same plan with one row per plane. In the plan of cost 20 and makespan 14, shown first,
-plane 1 takes passenger 1 to city 1, leaves them there and flies back to $C_I$ for passenger 2.
-Plane 2 crosses with passenger 3, flies back from $C_G$ to city 1 and collects passenger 1. Each
-plan of this front contains one such hand-off.
+Choose a point of the front: the map plays its plan, and the timeline shows it with one row per
+plane. In the plan of cost 20 and makespan 14, shown first, plane 1 takes passenger 1 to city 1,
+leaves them there and flies back to $C_I$ for passenger 2. Plane 2 crosses with passenger 3, flies
+back from $C_G$ to city 1 and collects passenger 1. Each plan of this front has one such hand-off.
 
 ```{=html}
 <div id="zs-plan" class="zs-plan" data-zs-plans="problem/plans.json" data-featured="20">
@@ -87,26 +82,26 @@ plan of this front contains one such hand-off.
 
 ### Cost and makespan {#account}
 
-The cost counts every landing in a central city, whichever plane makes it; hub landings are free.
-The makespan is the last arrival in $C_G$: delivering a passenger early does not shorten it.
+The cost counts every landing in a central city, whichever plane makes it. The makespan is the
+last arrival in $C_G$: delivering a passenger early does not shorten it.
 
 ```{=html}
 <div data-part="account" data-for="zs-plan" class="zs-plan-account"></div>
 ```
 
-In a symmetric instance, a plane whose landings form the multiset $X_k$ can fly them in exactly
-$\ell(X_k) = 2\sum_{i \in X_k} d_i$, one round trip from a hub per landing, and a plan exists whose
-makespan is the largest of these loads ({{< node "Theorem 4.1" >}}). No plan does better
-({{< node "Theorem 4.4" >}}), so the front is a statement about multisets of landings and how they
-split among the planes ({{< node "Theorem 4.5" >}}).
+In a symmetric instance, a plane whose landings form the multiset $X_k$ can fly them in
+$\ell(X_k) = 2\sum_{i \in X_k} d_i$, one round trip from a hub per landing, and some plan has the
+largest of these loads as its makespan ({{< node "Theorem 4.1" >}}). No plan does better
+({{< node "Theorem 4.4" >}}). The front is therefore a statement about multisets of landings and
+how they split among the planes ({{< node "Theorem 4.5" >}}).
 
 ## The whole front {#front}
 
-Moving along the front buys time with money. The cheapest plan, (4, 20), makes all four landings in
-city 3. The fastest, (36, 8), makes all four in city 1. In between, the planes mix cities: at
-(20, 14) each plane lands once in city 1 and once in city 3, flies $2 \times (2 + 5) = 14$, and the
-four landings cost $9 + 1 + 9 + 1 = 20$. The plan shown above is ringed; click another point, or
-focus the chart and use the arrow keys and Enter, to show its plan.
+Along the front, money buys time. The cheapest plan, (4, 20), makes all four landings in city 3;
+the fastest, (36, 8), all four in city 1. At (20, 14) each plane lands once in city 1 and once in
+city 3, flies $2 \times (2 + 5) = 14$, and the landings cost $9 + 1 + 9 + 1 = 20$. The plan shown
+above is ringed. Click another point, or focus the chart and use the arrow keys and Enter, to show
+its plan.
 
 ```{=html}
 <div data-part="front" data-for="zs-plan" class="zs-plan-front"></div>
@@ -117,10 +112,10 @@ focus the chart and use the arrow keys and Enter, to show its plan.
 ### Hand-offs
 
 Passengers can change planes, so a plan is not a set of independent trips. Without a hand-off, a
-plane that carries two passengers must come back to $C_I$, which takes at least three landings; in
-the example no such plan ends before 12. With one hand-off each plane lands twice, and the plan
-ends at 8. The search therefore ranges over who drops whom where, and who collects them, not only
-over which cities to use.
+plane that carries two passengers must return to $C_I$, which takes at least three landings; in the
+example no such plan ends before 12. With one hand-off each plane lands twice, and the plan ends
+at 8. The search ranges over who drops whom where and who collects them, not only over which
+cities to use.
 
 ### Parity: not every split can be flown
 
@@ -128,55 +123,54 @@ over which cities to use.
 ![The four kinds of segment between two visits to a hub.](images/segments.svg){.lightbox fig-alt="Four small diagrams. A, a crossing: C_I to city i to C_G, with a passenger on board. A-bar, a return: C_G to city i to C_I, empty. B, a drop-off: C_I to city i and back to C_I, leaving the passenger in city i. B-bar, a pick-up: C_G to city i and back to C_G, collecting the passenger waiting in city i."}
 :::
 
-Between two visits to a hub, a plane flies a *segment*. A crossing $A$ carries a passenger from
+Between two visits to a hub, a plane flies a *segment*: a crossing $A$ carries a passenger from
 $C_I$ to $C_G$, a return $\bar A$ flies back, a drop-off $B$ leaves a passenger in a central city,
-and a pick-up $\bar B$ collects one. A route from $C_I$ to $C_G$ has one more crossing than
-returns ({{< node "Lemma 3.1" >}}), so a plane that only crosses lands an odd number of times. A
-plane with an even number of landings must drop off or pick up, and a drop-off in city $i$ needs
-another plane's pick-up in city $i$.
+and a pick-up $\bar B$ collects one. A route from $C_I$ to $C_G$ has one more crossing than returns
+({{< node "Lemma 3.1" >}}), so a plane that only crosses lands an odd number of times. A plane with
+an even number of landings must drop off or pick up, and a drop-off in city $i$ needs another
+plane's pick-up there.
 
-So a split of the landings among the planes can be flown without waiting only if these parities
-can be matched. {{< node "Definition 2.1" >}} (admissible partition) states the condition, and
-{{< node "Lemma 2.6" >}} turns it into a forest of hand-offs between planes. In the example, the
-split $\{1, 3\} \mid \{1, 3\}$ is admissible: both planes land twice, and they share city 1, where
-the hand-off happens. The split $\{1, 1\} \mid \{3, 3\}$ has the same number of landings but
-cannot be flown: each plane would drop a passenger that the other plane never visits.
+A split of the landings among the planes can be flown without waiting only if these parities
+match. {{< node "Definition 2.1" >}} (admissible partition) states the condition, and
+{{< node "Lemma 2.6" >}} turns it into a forest of hand-offs between planes. In the example,
+$\{1, 3\} \mid \{1, 3\}$ is admissible: both planes land twice and share city 1, where the hand-off
+happens. $\{1, 1\} \mid \{3, 3\}$ has as many landings but cannot be flown: each plane would drop a
+passenger in a city the other plane never visits.
 
 ### Splitting the landings among the planes
 
-Even for a fixed multiset of landings, the best split is a scheduling problem, and the natural
-greedy rule, longest landing first onto the least-loaded plane, is not exact. On the instance
-`lpt-counterexample` of the [catalogue](instances/index.qmd) (two cities, $d = (6, 10)$,
-$c = (40, 20)$, $t = 5$, $p = 2$), three landings in the $d = 10$ city and five in the $d = 6$ city
-split as $\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}$: both planes fly 60, which gives the front point
-(260, 60). Longest first ends at 64, a makespan that the cheaper point (240, 64) already reaches
-({{< node "Proposition 4.8" >}}). Deciding whether a multiset can be flown within a given makespan is strongly
-NP-hard: {{< node "Theorem 7.1" >}}, proved in Lean, reduces 3-Partition to it, and 3-Partition is
-strongly NP-complete (Garey and Johnson, a cited result). So no polynomial rule of this kind is
-exact unless P = NP.
+Even for a fixed multiset of landings, the best split is a scheduling problem, and the greedy rule
+"longest landing first, onto the least-loaded plane" is not exact. On `lpt-counterexample`
+([catalogue](instances/index.qmd); $d = (6, 10)$, $c = (40, 20)$, $t = 5$, $p = 2$), three landings
+in the $d = 10$ city and five in the $d = 6$ city split as
+$\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}$: both planes fly 60, which gives the front point (260, 60).
+Longest first ends at 64, a makespan the cheaper point (240, 64) already reaches
+({{< node "Proposition 4.8" >}}). Deciding whether a multiset can be flown within a given makespan
+is strongly NP-hard: {{< node "Theorem 7.1" >}}, proved in Lean, reduces 3-Partition to it, and
+3-Partition is strongly NP-complete (Garey and Johnson, a cited result). No polynomial rule of this
+kind is exact unless P = NP.
 
 ### Waiting can cost time
 
-In a symmetric instance, waiting never costs time: the plans of {{< node "Theorem 4.1" >}} end at
-the largest flight time of a plane. When the two hubs are at different distances
-($\bar d_i \ne d_i$), a plane can reach a city before the passenger it must collect.
-{{< node "Proposition 5.7" >}} gives an instance with two cities, $d = (3, 19)$,
-$\bar d = (3, 11)$, $c = (5, 1)$, $t = 7$ and $p = 4$. At cost 14 the flight times of the planes
-fit within 72, but the plane that collects three passengers in city 2 gets there at time 17, before
-the first drop-off can arrive at 19. It waits, and the plan ends at 74, which is the front point of
-cost 14. In this non-symmetric case zeno brackets the front between plans and lower bounds, and
-says on its standard error whether the two meet.
+In a symmetric instance waiting never costs time: the plans of {{< node "Theorem 4.1" >}} end at the
+largest flight time of a plane. When $\bar d_i \ne d_i$, a plane can reach a city before the
+passenger it must collect. In the instance of {{< node "Proposition 5.7" >}} ($d = (3, 19)$,
+$\bar d = (3, 11)$, $c = (5, 1)$, $t = 7$, $p = 4$), the flight times at cost 14 fit within 72, but
+the plane that collects three passengers in city 2 gets there at time 17, before the first drop-off
+can arrive at 19. It waits, and the plan ends at 74, the front point of cost 14. In this
+non-symmetric case zeno brackets the front between plans and lower bounds, and says on its standard
+error whether the two meet.
 
 ## What is proved {#proved}
 
-The two hubs rank the central cities by their durations: $C_I$ by $d_i$, $C_G$ by $\bar d_i$. Two
-cities $x$ and $y$ are *crossed* when the hubs rank them in opposite orders, $d_x < d_y$ and
-$\bar d_y < \bar d_x$: one is nearer $C_I$, the other nearer $C_G$. An instance is *aligned* when
-no two of its cities are crossed ({{< node "Definition 1.8" >}}). Every symmetric instance is
-aligned, and the costs play no part.
+The two hubs rank the central cities by duration: $C_I$ by $d_i$, $C_G$ by $\bar d_i$. Cities $x$
+and $y$ are *crossed* when the rankings disagree, $d_x < d_y$ and $\bar d_y < \bar d_x$. An
+instance is *aligned* when no two of its cities are crossed ({{< node "Definition 1.8" >}}). Every
+symmetric instance is aligned. The costs play no part.
 
 Whether the front is known exactly depends on the durations and on the flights between central
-cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}}):
+cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}},
+{{< node "Definition 1.8" >}}):
 
 - **(H)**, the hub triangles: flying from $C_I$ to a city directly is never slower than through
   another central city. (A1), central flights never faster than through a hub, implies it, and so
@@ -191,28 +185,31 @@ cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}})
 | non-symmetric, aligned | (T) | exact, whatever the central flights within (T) | {{< node "Theorem 5.12" >}}, {{< node "Corollary 5.13" >}} |
 | any, with one plane | (H) | exact, crossed or not; zeno computes it and certifies it | {{< node "Corollary 5.18" >}}, {{< node "Theorem 8.11" >}} |
 | any, with as many planes as passengers ($p = t$) | (H) | exact: the minimal points $(t\,c_x,\ d_x + \bar d_x)$ over the central cities | {{< node "Theorem 5.21" >}} |
-| any, when $p$ divides $t$ | (T), every duration at least 1 | the fastest point: makespan $(2t/p - 1)\min_x (d_x + \bar d_x)$, and its least cost | {{< node "Theorem 5.22" >}} |
+| any, when $p$ divides $t$ | (T), every hub flight lasting at least 1 | the fastest point: makespan $(2t/p - 1)\min_x (d_x + \bar d_x)$, and its least cost | {{< node "Theorem 5.22" >}} |
 | non-symmetric, with a crossed pair, $2 \le p < t$ | some flight shorter than both detours through the hubs: (A1-NS) fails | open: zeno prints a bracket, which closes on some instances; for $t = p + 1$ it also builds plans through central flights | {{< node "Example 5.10" >}} |
 
 The last row is open because a short flight between two crossed cities can save time that no plan
 through the hubs saves. In {{< node "Example 5.10" >}} ($d = (1, 3)$, $\bar d = (3, 1)$,
 $c = (6, 1)$, $t = 3$, $p = 2$, a central flight of 2), a plan of cost 15 and makespan 8 uses the
 central flight, and Lean proves that no configuration of the kind the theorems above use reaches
-makespan 8 ({{< node "Theorem 5.12" >}}). zeno finds that plan: when $t = p + 1$ it also builds plans
+makespan 8 ({{< node "Theorem 5.12" >}}). zeno finds that plan: for $t = p + 1$ it also builds plans
 that fly between central cities, and checks each by simulation. It then proves the front exact under
-(T): the work bound of {{< node "Proposition 3.7" >}} shows that no plan is faster than 8, and the
-price bound of {{< node "Proposition 3.8" >}} that no plan faster than 10 costs less than 15. Its
+(T): the work bound ({{< node "Proposition 3.7" >}}) shows that no plan is faster than 8, and the
+price bound ({{< node "Proposition 3.8" >}}) that no plan faster than 10 costs less than 15. The
 certificate lists the central flight, and the checkers accept it for every central table that gives
-that flight the same duration and satisfies (T) ({{< node "Theorem 8.12" >}}). No theorem gives
-the front of the class: on other crossed instances, these bounds certify the fastest point and close
-gaps, and the bracket can close into an exact front ([E13](results.qmd#work),
-[E14](results.qmd#price)). [E15](results.qmd#coverage) measures how often, over $n$, $p$ and $t$, and
-[E17](results.qmd#run-configs) what the plans through central flights add when $t = p + 1$.
+that flight the same duration and satisfies (T) ({{< node "Theorem 8.12" >}}).
+
+No theorem gives the front of the whole class. On other crossed instances the same bounds certify
+the fastest point and close gaps, and the bracket can close into an exact front
+([work bound](results.qmd#work), [price bound](results.qmd#price)). The results page measures how
+often the whole front is certified over $n$, $p$ and $t$ ([coverage](results.qmd#coverage)), and
+what the plans through central flights add when $t = p + 1$
+([one passenger more than planes](results.qmd#run-configs)).
 
 Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
 Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}},
-{{< node "Theorem 8.10" >}}, {{< node "Theorem 8.11" >}}, {{< node "Theorem 8.12" >}}).
-An aligned instance whose central flights violate (A1-NS) is on the
+{{< node "Theorem 8.10" >}}, {{< node "Theorem 8.11" >}}, {{< node "Theorem 8.12" >}}). An aligned
+instance whose central flights violate (A1-NS) is on the
 [known fronts](instances/known-fronts.qmd#checked) page.
 
 ```{=html}

@@ -5,45 +5,38 @@ subtitle: "What an instance is, and the 2-line and 3-line data files"
 
 ## The model
 
-A MultiZenoTravel instance ([§1.1 of the note](../proofs.qmd#node-definition-1-1)) has
+An instance has two hubs $C_I$ and $C_G$, $n$ central cities, durations $d_i$ ($C_I$–$i$) and
+$\bar d_i$ ($i$–$C_G$), landing costs $c_i$, $p$ planes and $t \ge p$ passengers
+([Definition 1.1](../proofs.qmd#node-definition-1-1)). The [problem page](../problem.qmd#model)
+describes the model and its plans. Plans may wait anywhere, hand passengers over anywhere, and fly
+between central cities ([Definition 1.2](../proofs.qmd#node-definition-1-2)). Every plan lands at
+least $s = 2t - p$ times in central cities
+([Lemmas 3.3 and 3.5](../proofs.qmd#node-lemma-3-5)).
 
-- two hubs, the initial city $C_I$ and the goal city $C_G$, and $n$ central cities $1, \dots, n$;
-- flights between a hub and a central city: $C_I$–$i$ lasts $d_i$, $i$–$C_G$ lasts $\bar d_i$,
-  in both directions. There is no flight $C_I$–$C_G$. Central-to-central flights may exist;
-- a landing cost $c_i$ in central city $i$ (landing in a hub is free);
-- $p$ planes and $t \ge p$ passengers, all in $C_I$ at time 0. A plane carries at most one
-  passenger, and boarding and debarking take no time.
-
-A plan flies every passenger to $C_G$ and ends every plane in $C_G$. Its **cost** is the sum of its
-landing costs and its **makespan** the time the last plane reaches $C_G$. The front is the set of
-Pareto-optimal (cost, makespan) pairs over all plans, which may wait anywhere, hand passengers over
-anywhere, and use central flights ([§1.2](../proofs.qmd#node-definition-1-2)). Every plan lands at least
-$s = 2t - p$ times in central cities ([Lemmas 3.3 and 3.5](../proofs.qmd#node-lemma-3-5)).
-
-What `zeno` stores is `d`, `dbar`, `c`, `t` and `p`; durations, costs and times are non-negative
-integers. The assumptions ([§1.4](../proofs.qmd#node-definition-1-4)) are
+`zeno` stores `d`, `dbar`, `c`, `t`, `p`, and optionally a table of central flights $d_{ij}$.
+Durations, costs and times are non-negative integers. The assumptions
+([Definition 1.4](../proofs.qmd#node-definition-1-4),
+[Definition 1.8](../proofs.qmd#node-definition-1-8)) are:
 
 - **(S)**, symmetry: $d_i = \bar d_i$ for every city. Every instance the generator builds without
   `-E`/`-W` is symmetric;
-- **(A1)**, under (S): central flights are no faster than through a hub, $d_{ij} \ge d_i + d_j$.
-  Every PDDL problem `zeno` writes satisfies it (central flights last
-  $\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100$);
+- **(A1)**, under (S): central flights are no faster than through a hub, $d_{ij} \ge d_i + d_j$. Without a
+  central table, `zeno` makes a central flight last
+  $\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100$, which satisfies (A1) and (A1-NS);
 - **(A1-NS)**, the non-symmetric version: $d_{ij} \ge \min(d_i + d_j, \bar d_i + \bar d_j)$;
-- **(T)**, the hub triangles: $d_{ij} \ge |d_i - d_j|$ and $d_{ij} \ge |\bar d_i - \bar d_j|$, the
-  triangles of (AΔ) through $C_I$ and through $C_G$. An instance is **aligned** when no two cities
-  $x$, $y$ have $d_x < d_y$ and $\bar d_y < \bar d_x$;
+- **(H)**, the hub triangles through $C_I$: $d_{ij} \ge |d_i - d_j|$. (A1) and (AΔ) both imply it;
+- **(T)**, the hub triangles through both hubs: $d_{ij} \ge |d_i - d_j|$ and
+  $d_{ij} \ge |\bar d_i - \bar d_j|$. An instance is **aligned** when no two cities $x$, $y$ have
+  $d_x < d_y$ and $\bar d_y < \bar d_x$;
 - **(AΔ)**, the triangle inequality on the flights that exist:
-  $\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)$.
+  $\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)$. Metric instances satisfy it.
 
-The front `zeno` prints is exact for symmetric instances under (A1), and by the note's
-[Theorem 4.5](../proofs.qmd#node-theorem-4-5) under (AΔ) as well. For non-symmetric ones it
-is exact wherever the certified bracket closes, under (A1-NS) when a bound needs it, or under (T)
-for an aligned instance (the note's [Theorem 5.12](../proofs.qmd#node-theorem-5-12));
-[command line](../solver/cli.qmd#front). Whatever the central flights, no plan is faster than the
-work bound $\lceil (2t - p)\Phi/p\rceil$, $\Phi$ the shortest route from $C_I$ to $C_G$
-([Proposition 3.7](../proofs.qmd#node-proposition-3-7)); under (T) the shortest route crosses a
-single city, so $\Phi = \min_i (d_i + \bar d_i)$, which is what a certificate that lists the
-assumption `T` states ([Theorem 8.9](../proofs.qmd#node-theorem-8-9)).
+Which assumptions make the front exact is on [What is proved](../problem.qmd#proved); what `zeno`
+reports in each case is on the [command line](../solver/cli.qmd#front) page. Whatever the central
+flights, no plan is faster than the work bound $\lceil (2t - p)\Phi/p\rceil$, where $\Phi$ is the
+shortest route from $C_I$ to $C_G$ ([Proposition 3.7](../proofs.qmd#node-proposition-3-7)). Under
+(T) the shortest route crosses a single city, so $\Phi = \min_i (d_i + \bar d_i)$, which is what a
+certificate that lists the assumption `T` states ([Theorem 8.9](../proofs.qmd#node-theorem-8-9)).
 
 ## Data files {#data-files}
 
@@ -59,8 +52,7 @@ given and must match the file. Two layouts:
 
 This is `tests/golden/data/lpt-counterexample.dat`: $d = (6, 10)$, $c = (40, 20)$. With
 `-n 2 -t 5 -p 2` it is the smallest instance on which a greedy schedule of the landings misses a
-front point
-({{< node "Proposition 4.8" >}}).
+front point ({{< node "Proposition 4.8" >}}).
 
 **3 lines, possibly non-symmetric:** $C_I$-side durations $d$, $C_G$-side durations $\bar d$,
 costs.
@@ -71,22 +63,26 @@ costs.
 5 1
 ```
 
-This is the instance of {{< node "Proposition 5.7" >}}
-(`zeno -n 2 -t 7 -p 4 -d prop65.dat`), on which waiting is harmful. A 3-line file with equal
-first and second lines is symmetric.
+This is the instance of {{< node "Proposition 5.7" >}} (`zeno -n 2 -t 7 -p 4 -d prop65.dat`), on
+which waiting is harmful. A 3-line file with equal first and second lines is symmetric.
+
+**Central flights, optional:** after either layout, a line `central` and $n$ lines of $n$ durations,
+the table $d_{ij}$. It must be symmetric, with a zero diagonal. Without it, central flights take the
+default above. An example is the aligned instance on the
+[known fronts](known-fronts.qmd#checked) page.
 
 Reading rules (`src/zeno/legacy_input.cpp`):
 
-- tokens are separated by whitespace, and every non-blank line must have exactly $n$ of them;
-  blank lines are skipped, so a trailing newline or blank line is harmless (the golden instance
-  `trailing-newline` checks it);
-- each token is read as an integer (`std::stoi`): `3.7` reads as 3, and a token that does not
-  start with a number is an error;
-- the file must have 2 or 3 non-blank lines;
-- every value is then multiplied by `-r` (default 1) and truncated toward zero, as for generated
-  instances, and negative values are rejected.
+- tokens are separated by whitespace. Every non-blank line other than `central` must have exactly
+  $n$ of them. Blank lines are skipped, so a trailing newline or blank line is harmless (the golden
+  instance `trailing-newline` checks it);
+- each token is read as an integer (`std::stoi`): `3.7` reads as 3, and a token that does not start
+  with a number is an error;
+- the file must have 2 or 3 non-blank lines before `central`, and $n$ after it;
+- every value, central flights included, is then multiplied by `-r` (default 1) and truncated
+  toward zero, as for generated instances. Negative values are rejected.
 
-A data file is read **as written**: the first line holds durations and the last line costs, in any
-order of the cities, and the order of the cities does not change the front. `zeno generate` writes
-an instance in this format ([command line](../solver/cli.qmd#generate)), so its output reads back
-as the same instance.
+A data file is read **as written**: the first line holds durations and the cost line comes last
+before `central`, in any order of the cities. The order of the cities does not change the front.
+`zeno generate` writes an instance in this format, central table included
+([command line](../solver/cli.qmd#generate)), so its output reads back as the same instance.

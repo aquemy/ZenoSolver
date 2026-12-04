@@ -3,8 +3,8 @@ title: "Generator"
 subtitle: "The families -C/-D/-E/-W, the scale options, and the instances they build"
 ---
 
-Without `-d`, `zeno` builds the instance with a family of generating functions, from the options `-n -t -p -C -D -E -W -r -j -k -l -m -x -y`
-([command line](../solver/cli.qmd#instance-options)). Every option means what its name says:
+Without `-d`, `zeno` builds the instance from generating functions and the options
+`-n -t -p -C -D -E -W -r -j -k -l -m -x -y` ([command line](../solver/cli.qmd#instance-options)).
 `-C` sets the **costs**, `-D` the **durations**, `-E` the **$C_I$-side** and `-W` the
 **$C_G$-side** durations. The construction is `legacy::buildInstance`
 (`src/zeno/legacy_input.cpp`).
@@ -38,12 +38,11 @@ For cities $i = 1, \dots, n$, with $r$ = `-r`, $(j, k)$ = `-j -k`, $(l, m)$ = `-
    `-r 100` keeps slowly growing functions such as $\ln$ from collapsing onto a few integers.
 
 With increasing functions, the first city is the slowest and the cheapest: faster cities cost
-more, which is what makes the front non-trivial. The order of the cities does not matter to the
-front.
+more, which makes the front non-trivial. The order of the cities does not matter to the front.
 
 ## Examples
 
-These are the outputs of `zeno generate` (durations, then costs; 3 lines when non-symmetric):
+Outputs of `zeno generate` (durations, then costs; 3 lines when non-symmetric):
 
 | Options | Instance |
 |---|---|
@@ -53,8 +52,7 @@ These are the outputs of `zeno generate` (durations, then costs; 3 lines when no
 | `-n 10 -D 1` | $d = (2, 2, 2, 1, 1, 1, 1, 1, 0, 0)$, $c = (1, 2, \dots, 10)$ |
 | `-n 4 -E 3 -W 2 -r 10` | $d = (40, 30, 20, 10)$, $\bar d = (20, 17, 14, 10)$, $c = (10, 20, 30, 40)$ |
 
-Zero values are allowed and do occur: $\ln 1 = 0$, so the log family has a city of duration or
-cost 0.
+Zero values occur: $\ln 1 = 0$, so the log family has a city of duration or cost 0.
 
 ## The families in the suites
 
@@ -66,5 +64,5 @@ The `families` suite runs every family on $n = 10$, $t = 8$, $p = 3$
 ([known fronts](known-fronts.qmd)). The others need the general algorithm, and on them a greedy
 schedule of the landings can miss points.
 
-Every instance the generator builds without `-E`/`-W` is symmetric, and every PDDL problem `zeno`
-writes from it satisfies (A1), so its front is exact.
+A generated instance has no central table, so its central flights take the default duration, which
+satisfies (A1) ([model](model.qmd)). Without `-E`/`-W` it is also symmetric, and its front is exact.
