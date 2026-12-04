@@ -26,6 +26,7 @@ const std::vector<Entry>& registry()
         {"table-merge", &Switches::tableMerge},
         {"price-bound", &Switches::priceBound},
         {"price-program", &Switches::priceProgram},
+        {"price-central", &Switches::priceCentral},
         {"one-plane", &Switches::onePlane},
         {"run-configs", &Switches::runConfigs},
     };

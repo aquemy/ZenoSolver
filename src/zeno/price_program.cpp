@@ -347,16 +347,19 @@ private:
 /// the gaps share.
 struct PricePrograms::State
 {
-    State(const Instance& instance, const PriceSearchOptions& searchOptions) : in(instance), options(searchOptions), all(triLowerFlights(instance))
+    State(const Instance& instance, const PriceSearchOptions& searchOptions, const std::vector<CentralEntry>& listedFlightsOf)
+        : in(instance), options(searchOptions), listed(listedFlightsOf), all(listedFlights(instance, listed))
     {
-        for(std::size_t i = 0; i < in.d.size(); ++i)
-            g = std::gcd(std::gcd(g, in.d[i]), in.dbar[i]);
+        // The unit of time: every duration of the table is a multiple of it.
+        for(const PriceFlight& f : all)
+            g = std::gcd(g, f.duration);
         if(g == 0)
             g = 1;
     }
 
     const Instance& in;
     PriceSearchOptions options;
+    std::vector<CentralEntry> listed; ///< the central flights of the table (empty: the least table that (T) allows)
     std::vector<PriceFlight> all;
     Time g = 0;
     // The basis kept from the last program with a target, its level and the cost of a passenger left behind.
@@ -416,7 +419,7 @@ PriceProgram PricePrograms::State::solve(Time level, std::optional<Cost> target,
             if(scaled >= 1 && scaled < 1e15)
                 proof.prices.push_back({arcs[k].from, arcs[k].to, static_cast<std::int64_t>(scaled)});
         }
-        const PriceEvaluation e = evaluatePrice(in, proof, costs);
+        const PriceEvaluation e = evaluatePrice(in, proof, costs, listed);
         ++out.evaluations;
         if(e.verified && (costs ? e.bound >= *target : e.infeasible))
         {
@@ -670,15 +673,19 @@ PriceProgram PricePrograms::State::solve(Time level, std::optional<Cost> target,
     }
 }
 
-PricePrograms::PricePrograms(const Instance& instance, const PriceSearchOptions& options) : state_(std::make_unique<State>(instance, options)) {}
+PricePrograms::PricePrograms(const Instance& instance, const PriceSearchOptions& options, const std::vector<CentralEntry>& listed)
+    : state_(std::make_unique<State>(instance, options, listed))
+{
+}
 PricePrograms::~PricePrograms() = default;
 PricePrograms::PricePrograms(PricePrograms&&) noexcept = default;
 PricePrograms& PricePrograms::operator=(PricePrograms&&) noexcept = default;
 
 PriceProgram PricePrograms::solve(Time level, std::optional<Cost> target, std::uint64_t work) { return state_->solve(level, target, work); }
 
-PriceProgram solvePriceProgram(const Instance& instance, Time level, std::optional<Cost> target, const PriceSearchOptions& options)
+PriceProgram solvePriceProgram(const Instance& instance, Time level, std::optional<Cost> target, const PriceSearchOptions& options,
+                               const std::vector<CentralEntry>& listed)
 {
-    return PricePrograms(instance, options).solve(level, target, options.programWork);
+    return PricePrograms(instance, options, listed).solve(level, target, options.programWork);
 }
 } // namespace zeno

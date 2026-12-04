@@ -62,6 +62,18 @@ struct Switches
     /// every price it returns went through evaluatePrice. No effect when
     /// price-bound is off.
     bool priceProgram = true;
+    /// price-central: after the price search on the least table that (T)
+    /// allows, the bracket solves the linear program of the prices on the
+    /// instance's own central table for the gaps and the fastest point that
+    /// are still uncertified, and keeps the central flights that those bounds
+    /// rely on (BracketResult::priceCentral), which a certificate then lists
+    /// (the kind `price-central`, Theorem 8.13). Like price-bound it never
+    /// changes the points of the bracket, only which gaps are certified, and
+    /// every price it returns went through evaluatePrice on the listed
+    /// flights. A front it certifies is exact for the central tables that
+    /// agree with the listed flights. No effect when price-bound or
+    /// price-program is off.
+    bool priceCentral = true;
     /// one-plane: with one plane and central flights that satisfy the hub
     /// triangles through C_I (H), solveBracket returns the exact front of
     /// Corollary 5.18 (solveOnePlane) instead of bracketing. The points are

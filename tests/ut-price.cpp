@@ -2,7 +2,8 @@
 // the network of the least central table that (T) allows (zeno::triLowerFlights),
 // the checkers' dynamic programs and verification (zeno::evaluatePrice), the
 // solver's price search (zeno::searchPrices), its use in the non-symmetric
-// bracket, and the certificate kind `price` in the reference checker.
+// bracket, and the certificate kind `price` in the reference checker; the same
+// bound on listed central flights (zeno::listedFlights, the kind `price-central`).
 #include <zeno/certificate.hpp>
 #include <zeno/flights.hpp>
 #include <zeno/ns.hpp>
@@ -604,6 +605,181 @@ void testProgramBracket()
     const zeno::CertificateCheck accepted = zeno::checkCertificate(roundTrip(cert));
     check(accepted.ok && accepted.reliedPrice, "the reference checker accepts the certificate with the program's prices");
 }
+/// d = (6, 8), dbar = (8, 1), c = (7, 9), a central flight of 8, t = 3, p = 2 (E18's class b2: the
+/// first draw of its cell n = 2 that the price bound closes on the instance's table only). The
+/// least table that (T) allows gives the flight 7.
+zeno::Instance centralFastest()
+{
+    zeno::Instance in = instance({6, 8}, {8, 1}, {7, 9}, 3, 2);
+    in.central = zeno::FlightTable{{0, 8}, {8, 0}};
+    return in;
+}
+
+/// d = (6, 1, 2), dbar = (3, 8, 4), c = (2, 2, 9), central flights 7, 6, 4, t = 4, p = 3: two gaps
+/// are closed by prices on the instance's table only, and the bounds rely on a flight that no plan flies.
+zeno::Instance centralGaps()
+{
+    zeno::Instance in = instance({6, 1, 2}, {3, 8, 4}, {2, 2, 9}, 4, 3);
+    in.central = zeno::FlightTable{{0, 7, 6}, {7, 0, 4}, {6, 4, 0}};
+    return in;
+}
+
+/// The price bound on listed central flights (Theorem 8.13): the table, the evaluation, the
+/// solver's stage (switch price-central), the certificate kind `price-central` and its mutants.
+void testCentral()
+{
+    // The table of a certificate that lists central flights.
+    const zeno::Instance ex = example510();
+    const auto duration = [](const std::vector<zeno::PriceFlight>& flights, int a, int b) {
+        for(const auto& f : flights)
+            if(f.from == a && f.to == b)
+                return f.duration;
+        return zeno::Time{-1};
+    };
+    const auto least = zeno::triLowerFlights(ex);
+    const auto none = zeno::listedFlights(ex, {});
+    check(none.size() == least.size(), "without entries the table is the least one");
+    for(std::size_t k = 0; k < least.size() && k < none.size(); ++k)
+        check(none[k].from == least[k].from && none[k].to == least[k].to && none[k].duration == least[k].duration, "without entries the table is the least one");
+    const auto listed = zeno::listedFlights(ex, {{0, 1, 5}, {0, 1, 9}});
+    check(duration(listed, 1, 2) == 5 && duration(listed, 2, 1) == 5, "a listed pair lasts its first listed duration, in both directions");
+    check(duration(listed, 1, 1) == 0 && duration(listed, 0, 1) == 1 && duration(listed, 2, 3) == 1 && duration(listed, 0, 3) == -1,
+          "the self-loops, the hub flights and the missing flights do not change");
+    check(zeno::centralTable(ex) == std::vector<zeno::CentralEntry>{{0, 1, 2}}, "the instance's table as entries");
+    check(zeno::centralTable(centralGaps()) == std::vector<zeno::CentralEntry>{{0, 1, 7}, {0, 2, 6}, {1, 2, 4}}, "the instance's table as entries, three cities");
+    // Longer flights never weaken the bound of the same prices here: Example 5.10's prices.
+    check(zeno::evaluatePrice(ex, prices9(), true, {{0, 1, 2}}).bound == 15 && zeno::evaluatePrice(ex, prices9(), true, {{0, 1, 4}}).bound >= 15,
+          "Example 5.10's prices on a listed flight");
+    check(!zeno::evaluatePrice(ex, prices9(), true, {{0, 1, -1}}).verified, "a negative listed duration is not verified");
+
+    // The fastest point of an instance of class b2.
+    const zeno::Instance in = centralFastest();
+    zeno::SolveOptions options;
+    options.plans = true;
+    options.threads = 1;
+    const zeno::BracketResult on = zeno::solveBracket(in, options);
+    options.switches.priceCentral = false;
+    const zeno::BracketResult off = zeno::solveBracket(in, options);
+    options.switches.priceCentral = true;
+    check(on.upper == off.upper, "the stage does not change the points");
+    check(on.exact() && !off.exact() && !off.fastestPrice && !off.usesPriceCentral() && off.priceCentral.empty() && !off.price.centralSearched,
+          "with the switch off the fastest point stays open");
+    check(on.fastestPrice.has_value() && on.fastestPriceCentral && on.usesPriceCentral(), "the fastest point is certified on the instance's table");
+    check(on.priceCentral == std::vector<zeno::CentralEntry>{{0, 1, 8}}, "the flight the bound relies on is listed");
+    check(std::ranges::none_of(on.gapPriceCentral, [](char c) { return c != 0; }) && std::ranges::all_of(on.gapPrice, [](const auto& g) { return g.has_value(); }),
+          "the gaps keep the least table");
+    check(on.price.centralSearched && on.price.centralFastestTried && on.price.centralFastestCertified && on.price.centralGapsTried == 0 &&
+              on.price.centralPairs == 1 && on.price.centralListed == 0 && !on.price.fastestCertified,
+          "the statistics of the stage");
+    if(on.fastestPrice)
+    {
+        const zeno::PriceProof& proof = *on.fastestPrice;
+        check(zeno::evaluatePrice(in, proof, false, on.priceCentral).infeasible, "the prices rule out the level on the listed flight");
+        check(!zeno::evaluatePrice(in, proof, false).infeasible, "and not on the least table that (T) allows");
+        check(!zeno::evaluatePrice(in, proof, false, {{0, 1, 7}}).infeasible, "nor with the listed duration lowered to the least one");
+        check(!zeno::solvePriceProgram(in, proof.level, std::nullopt).proof, "no prices rule out the level on the least table");
+        const zeno::PriceProgram direct = zeno::solvePriceProgram(in, proof.level, std::nullopt, {}, zeno::centralTable(in));
+        check(direct.proof == on.fastestPrice, "the stage is the program on the instance's table");
+    }
+    const zeno::BracketResult again = zeno::solveBracket(in, options);
+    check(again.fastestPrice == on.fastestPrice && again.gapPrice == on.gapPrice && again.priceCentral == on.priceCentral, "the stage is deterministic");
+    options.switches.priceProgram = false;
+    check(!zeno::solveBracket(in, options).usesPriceCentral(), "no stage without the programs");
+    options.switches.priceProgram = true;
+
+    // The certificate: `fastest price-central`, the flight in the block, both read back and accepted.
+    const zeno::Certificate cert = zeno::makeBracketCertificate(in, on);
+    check(cert.fastest == zeno::GapBound::PriceCentral && cert.central == on.priceCentral && cert.assumptions == std::vector<std::string>{"T"},
+          "the certificate has the kind price-central, the block and T");
+    check(std::ranges::all_of(cert.gaps, [](zeno::GapBound g) { return g == zeno::GapBound::Price; }), "its gaps are price");
+    const zeno::Certificate read = roundTrip(cert);
+    check(read.fastest == cert.fastest && read.fastestPrice == cert.fastestPrice && read.central == cert.central && read.gaps == cert.gaps,
+          "the kind and the block survive writing and reading");
+    const zeno::CertificateCheck accepted = zeno::checkCertificate(read);
+    check(accepted.ok && accepted.priceCentral == 1 && accepted.centralFlights == 1 && accepted.relied == std::vector<std::string>{"T"},
+          "the reference checker accepts it" + (accepted.errors.empty() ? std::string() : ": " + accepted.errors[0]));
+    check(!zeno::noCertificateReason(in, on).has_value(), "nothing stands in the way of the certificate");
+
+    // Mutants. Each must be rejected.
+    zeno::Certificate bad = read;
+    bad.fastest = zeno::GapBound::Price;
+    check(mentions(zeno::checkCertificate(bad), "does not rule out faster plans"), "the same prices as `price`, on the least table, are rejected");
+    bad = read;
+    bad.assumptions = {};
+    check(mentions(zeno::checkCertificate(bad), "the price-central bound needs assumption T or T+AL"), "price-central without T or T+AL is rejected");
+    bad = read;
+    bad.fastestPrice.level -= 1;
+    check(mentions(zeno::checkCertificate(bad), "the price-central bound is at level"), "price-central at the wrong level is rejected");
+    bad = read;
+    bad.fastestPrice.prices.clear();
+    check(mentions(zeno::checkCertificate(bad), "the price-central bound does not rule out faster plans"), "price-central without prices is rejected");
+    bad = read;
+    bad.fastestPrice.q = 0;
+    check(mentions(zeno::checkCertificate(bad), "does not verify on the listed central flights"), "price-central with q = 0 is rejected");
+    bad = read;
+    bad.central.front().duration = 6;
+    check(mentions(zeno::checkCertificate(bad), "below what the hub triangles (T) allow"), "a listed duration below (T) is rejected");
+    bad = read;
+    bad.central.clear();
+    check(mentions(zeno::checkCertificate(bad), "the price-central bound needs a central block"), "price-central without the block is rejected");
+
+    // Three cities: two gaps on the instance's table, and a listed flight that no plan flies.
+    const zeno::Instance three = centralGaps();
+    const zeno::BracketResult r3 = zeno::solveBracket(three, options);
+    check(r3.exact() && r3.usesPriceCentral() && !r3.fastestPriceCentral, "three cities: exact with gaps on the instance's table");
+    const std::vector<zeno::CentralEntry> flown = zeno::centralFlightsOf(three, r3.plans);
+    const std::vector<zeno::CentralEntry> table = zeno::centralTable(three);
+    check(r3.priceCentral.size() == 2 && flown.size() == 1 && r3.price.centralListed == 1 && r3.price.centralPairs == 3,
+          "three cities: one flight flown, one more for the bounds, of three pairs");
+    for(const zeno::CentralEntry& e : flown)
+        check(std::ranges::find(r3.priceCentral, e) != r3.priceCentral.end(), "the flights the plans fly are listed");
+    for(const zeno::CentralEntry& e : r3.priceCentral)
+        check(std::ranges::find(table, e) != table.end(), "a listed flight has the duration of the instance's table");
+    // Every bound verifies on the listed flights, and no listed flight that the plans do not fly can be dropped.
+    const auto verifies = [&](const std::vector<zeno::CentralEntry>& entries) {
+        for(std::size_t i = 0; i < r3.gapPrice.size(); ++i)
+            if(r3.gapPriceCentral[i] && zeno::evaluatePrice(three, *r3.gapPrice[i], true, entries).bound < r3.upper[i].cost)
+                return false;
+        return true;
+    };
+    check(verifies(r3.priceCentral) && verifies(table), "the bounds verify on the listed flights, and on the whole table");
+    for(const zeno::CentralEntry& e : r3.priceCentral)
+        if(std::ranges::find(flown, e) == flown.end())
+        {
+            std::vector<zeno::CentralEntry> without;
+            for(const zeno::CentralEntry& other : r3.priceCentral)
+                if(other != e)
+                    without.push_back(other);
+            check(!verifies(without), "a flight listed for the bounds alone is needed");
+        }
+    const zeno::Certificate cert3 = roundTrip(zeno::makeBracketCertificate(three, r3));
+    const zeno::CertificateCheck accepted3 = zeno::checkCertificate(cert3);
+    check(cert3.central == r3.priceCentral && accepted3.ok && accepted3.priceCentral == 2 && accepted3.reliedPrice,
+          "three cities: the certificate is accepted" + (accepted3.errors.empty() ? std::string() : ": " + accepted3.errors[0]));
+    // Mutants of the entries: the flight that only the bounds use is removed, or lowered to the least duration that (T) allows.
+    for(std::size_t k = 0; k < cert3.central.size(); ++k)
+    {
+        if(std::ranges::find(flown, cert3.central[k]) != flown.end())
+            continue;
+        bad = cert3;
+        bad.central.erase(bad.central.begin() + static_cast<std::ptrdiff_t>(k));
+        check(mentions(zeno::checkCertificate(bad), "the price-central bound"), "an entry removed is rejected");
+        bad = cert3;
+        const auto x = at(bad.central[k].i), y = at(bad.central[k].j);
+        bad.central[k].duration = std::max(std::abs(three.d[x] - three.d[y]), std::abs(three.dbar[x] - three.dbar[y]));
+        check(mentions(zeno::checkCertificate(bad), "the price-central bound"), "a listed duration lowered to the least one is rejected");
+        bad = cert3;
+        bad.central[k].duration += 1; // a longer flight: another table, for which the bound holds as well
+        check(zeno::checkCertificate(bad).ok, "a longer listed duration is another table, and the bound holds for it");
+    }
+    bad = cert3;
+    for(std::size_t i = 0; i < bad.gaps.size(); ++i)
+        if(bad.gaps[i] == zeno::GapBound::PriceCentral)
+            for(auto& f : bad.gapPrices[i].prices)
+                f.price /= 2;
+    check(mentions(zeno::checkCertificate(bad), "the price-central bound"), "halved prices are rejected");
+}
+
 } // namespace
 
 int main()
@@ -620,6 +796,7 @@ int main()
         testProgram();
         testProgramChain();
         testProgramBracket();
+        testCentral();
     }
     catch(const std::exception& e)
     {

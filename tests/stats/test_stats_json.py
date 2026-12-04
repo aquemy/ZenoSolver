@@ -45,7 +45,7 @@ def listed(path, data):
 
 
 def read_certificate(path):
-    """The front, the gap kinds, the assumptions and the fastest kind of a certificate."""
+    """The front, the gap kinds, the assumptions and the fastest kind of a certificate, and its text."""
     lines = [l.split() for l in Path(path).read_text().splitlines() if l.strip() and not l.startswith("#")]
     front, kinds, assume, fastest = [], [], [], "closed"
     i = 0
@@ -64,7 +64,7 @@ def read_certificate(path):
             kinds = [w[1] for w in lines[i + 1:i + 1 + count]]
             i += count
         i += 1
-    return {"front": front, "kinds": kinds, "assume": assume, "fastest": fastest}
+    return {"front": front, "kinds": kinds, "assume": assume, "fastest": fastest, "text": Path(path).read_text()}
 
 
 @unittest.skipUnless(ZENO, "set ZENO to a zeno binary")
@@ -189,21 +189,38 @@ class StatsJson(unittest.TestCase):
                 self.assertEqual(set(cert["kinds"] + [cert["fastest"]]), {"odd"}, args)
                 self.assertEqual(cert["assume"], ["H"], args)
                 self.assertEqual(data["instance"]["p"], 1, args)
-            elif any(kind not in ("relaxed", "work", "price") for kind in cert["kinds"] + [cert["fastest"]]):
+            elif any(kind not in ("relaxed", "work", "price", "price-central") for kind in cert["kinds"] + [cert["fastest"]]):
                 self.assertIn(route, cert["assume"], args)
             if cert["fastest"] == "work":
                 self.assertIn("T", cert["assume"], args)
                 self.assertTrue(data["fastest"]["work_bound"]["certifies"], args)
-            if "price" in cert["kinds"] + [cert["fastest"]]:
+            # The kind price-central is the price bound verified on the listed central flights
+            # (Theorem 8.13): the same record, with `central` true, and the flights under price_central.
+            prices = ("price", "price-central")
+            if any(kind in prices for kind in cert["kinds"] + [cert["fastest"]]):
                 self.assertTrue("T" in cert["assume"] or "T+AL" in cert["assume"], args)
                 self.assertTrue(data["flights"]["hub_triangles"], args)
             for gap in data["gaps"]:
-                self.assertEqual(gap["price"] is not None, gap["kind"] == "price", args)
-                if gap["kind"] == "price":
+                self.assertEqual(gap["price"] is not None, gap["kind"] in prices, args)
+                if gap["kind"] in prices:
                     self.assertGreaterEqual(float(gap["price"]["bound"]), gap["cost_to_beat"], args)
                     self.assertEqual(gap["price"]["level"], gap["makespan_interval"][1] - 1, args)
-            self.assertEqual(data["fastest"]["price"] is not None, data["fastest"]["kind"] == "price", args)
-            self.assertEqual(data["price_search"]["gaps_certified"], [g["kind"] for g in data["gaps"]].count("price"), args)
+                    self.assertEqual(gap["price"]["central"], gap["kind"] == "price-central", args)
+            self.assertEqual(data["fastest"]["price"] is not None, data["fastest"]["kind"] in prices, args)
+            kinds = [g["kind"] for g in data["gaps"]]
+            central = data["price_central"]
+            self.assertEqual(data["price_search"]["gaps_certified"], kinds.count("price"), args)
+            self.assertEqual(central["gaps_certified"], kinds.count("price-central"), args)
+            self.assertEqual(central["fastest_certified"], data["fastest"]["kind"] == "price-central", args)
+            uses = kinds.count("price-central") + (data["fastest"]["kind"] == "price-central")
+            self.assertEqual(bool(central["flights"]), uses > 0, args)
+            if uses:
+                self.assertTrue(central["searched"], args)
+                self.assertLessEqual(central["listed_for_bounds"], len(central["flights"]), args)
+                self.assertLessEqual(len(central["flights"]), central["pairs"], args)
+                self.assertIn(f"central {len(central['flights'])}", cert["text"], args)
+                for i, j, duration in central["flights"]:
+                    self.assertIn(f"\n{i} {j} {duration}\n", cert["text"], args)
         return data, run
 
     # (2) Non-symmetric: the kinds agree with the version 2 certificate.

@@ -244,7 +244,37 @@ std::vector<PriceFlight> triLowerFlights(const Instance& in)
     return out;
 }
 
-PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool costs)
+std::vector<PriceFlight> listedFlights(const Instance& in, const std::vector<CentralEntry>& listed)
+{
+    std::vector<PriceFlight> out = triLowerFlights(in);
+    if(listed.empty())
+        return out;
+    const int n = in.n();
+    for(PriceFlight& f : out)
+    {
+        if(f.from < 1 || f.from > n || f.to < 1 || f.to > n || f.from == f.to)
+            continue;
+        const int a = f.from - 1, b = f.to - 1;
+        for(const CentralEntry& e : listed)
+            if((e.i == a && e.j == b) || (e.i == b && e.j == a))
+            {
+                f.duration = e.duration;
+                break;
+            }
+    }
+    return out;
+}
+
+std::vector<CentralEntry> centralTable(const Instance& in)
+{
+    std::vector<CentralEntry> out;
+    for(int i = 0; i < in.n(); ++i)
+        for(int j = i + 1; j < in.n(); ++j)
+            out.push_back({i, j, in.centralFlight(i, j)});
+    return out;
+}
+
+PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool costs, const std::vector<CentralEntry>& central)
 {
     PriceEvaluation out;
     const int n = in.n(), L = n + 2, goal = n + 1;
@@ -278,7 +308,14 @@ PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool 
         listed[k] = 1;
         mu[k] = f.price;
     }
-    const std::vector<PriceFlight> flights = triLowerFlights(in);
+    for(const CentralEntry& e : central)
+        if(e.duration < 0)
+            return fail("a listed central flight has a negative duration");
+    std::vector<PriceFlight> flights = listedFlights(in, central);
+    // A flight longer than the level never lands within it: any such duration gives the same
+    // inequalities, and M + 1 keeps the sums below in range whatever a certificate lists.
+    for(PriceFlight& f : flights)
+        f.duration = std::min<Time>(f.duration, M + 1);
     std::vector<std::int64_t> w(flights.size());
     for(std::size_t k = 0; k < flights.size(); ++k)
     {

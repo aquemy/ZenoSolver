@@ -123,10 +123,11 @@ def signedNumber (num : ℕ) (tok : String) : ParseM ℤ :=
   | some v => pure v
   | none => throw s!"certificate, line {num}: expected an integer, found '{tok}'"
 
-/-- The prices of a `price` kind from `toks`: `<level> <q> <k>` and `k` triples
-`<from> <to> <price>`, locations `0` (`C_I`), `1..n` (the cities) and `n + 1` (`C_G`); a pair of
-hubs is not a flight, and a flight has at most one price. As the C++ reader. -/
-def priceKind (n num : ℕ) (toks : List String) : ParseM Kind2 := do
+/-- The prices of a `price` kind (or of `price-central`, when `central`) from `toks`:
+`<level> <q> <k>` and `k` triples `<from> <to> <price>`, locations `0` (`C_I`), `1..n` (the
+cities) and `n + 1` (`C_G`); a pair of hubs is not a flight, and a flight has at most one price.
+As the C++ reader. -/
+def priceKind (central : Bool) (n num : ℕ) (toks : List String) : ParseM Kind2 := do
   let vals ← toks.mapM (number num)
   match vals with
   | level :: q :: k :: rest =>
@@ -145,7 +146,7 @@ def priceKind (n num : ℕ) (toks : List String) : ParseM Kind2 := do
     let pairs := prices.map fun (a, b, _) => (a, b)
     if !pairs.Nodup then
       throw s!"certificate, line {num}: a flight has two prices"
-    return .price level q prices
+    return if central then .priceCentral level q prices else .price level q prices
   | _ => throw s!"certificate, line {num}: a price bound lists '<level> <q> <k>' and k prices"
 
 /-- A v2 kind without multipliers. -/
@@ -160,7 +161,8 @@ def kind2 (num : ℕ) : String → ParseM Kind2
   | "odd" => pure .odd
   | other => throw s!"certificate, line {num}: unknown bound '{other}'"
 
-/-- One v2 gap: `i <kind>`, `i lagrangian mu_1 … mu_n`, or `i price <level> <q> <k> …`. -/
+/-- One v2 gap: `i <kind>`, `i lagrangian mu_1 … mu_n`, `i price <level> <q> <k> …`, or
+`i price-central <level> <q> <k> …`. -/
 def gap2 (n : ℕ) (i : ℕ) : ParseM Kind2 := do
   let (num, toks) ← nextLine "" none
   if toks.length < 2 then
@@ -172,7 +174,8 @@ def gap2 (n : ℕ) (i : ℕ) : ParseM Kind2 := do
     if toks.length != n + 2 then
       throw s!"certificate, line {num}: a lagrangian bound lists one multiplier per city"
     return .lagrangian (← (toks.drop 2).mapM (signedNumber num))
-  | "price" => priceKind n num (toks.drop 2)
+  | "price" => priceKind false n num (toks.drop 2)
+  | "price-central" => priceKind true n num (toks.drop 2)
   | name =>
     if toks.length != 2 then
       throw s!"certificate, line {num}: unexpected values after '{name}'"
@@ -242,7 +245,8 @@ def anyCert : ParseM AnyCert := do
   let fastest ← if version == "2" then do
       let (num, toks) ← nextLine "fastest" none
       if toks.length < 2 then throw s!"certificate, line {num}: expected 2 tokens"
-      if toks.getD 1 "" == "price" then priceKind n num (toks.drop 2)
+      if toks.getD 1 "" == "price" then priceKind false n num (toks.drop 2)
+      else if toks.getD 1 "" == "price-central" then priceKind true n num (toks.drop 2)
       else
         if toks.length != 2 then throw s!"certificate, line {num}: expected 2 tokens"
         match ← kind2 num (toks.getD 1 "") with

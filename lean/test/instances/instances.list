@@ -37,3 +37,8 @@ v2p-fast|-n 3 -t 5 -p 3 -d @DATA@/v2p-fast.dat
 # front flies between central cities, and the certificate lists those flights in a block `central`.
 v2c-ex510|-n 2 -t 3 -p 2 -d @DATA@/v2c-ex510.dat
 v2c-n4|-n 4 -t 4 -p 3 -d @DATA@/v2c-n4.dat
+# Version 2 with the kind `price-central` (Theorem 8.13): a fastest point or a gap that the price bound closes on the
+# instance's central flights and not on the least table that (T) allows; the certificate lists the flights the bound relies on.
+v2pc-fast|-n 2 -t 3 -p 2 -d @DATA@/v2pc-fast.dat
+v2pc-gaps|-n 3 -t 4 -p 3 -d @DATA@/v2pc-gaps.dat
+v2pc-n4|-n 4 -t 4 -p 3 -d @DATA@/v2pc-n4.dat
