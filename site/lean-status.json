@@ -107,15 +107,15 @@
    "name": "ZenoFront.Admissible.addPlanes_le",
    "range": {
     "end": [
-     362,
+     360,
      34
     ],
     "name": [
-     356,
+     354,
      8
     ],
     "start": [
-     354,
+     352,
      0
     ]
    }
@@ -687,15 +687,15 @@
    "name": "ZenoFront.Cert",
    "range": {
     "end": [
-     168,
+     107,
      21
     ],
     "name": [
-     158,
+     97,
      10
     ],
     "start": [
-     155,
+     94,
      0
     ]
    }
@@ -711,15 +711,15 @@
    "name": "ZenoFront.Cert.check",
    "range": {
     "end": [
-     370,
+     309,
      93
     ],
     "name": [
-     369,
+     308,
      4
     ],
     "start": [
-     368,
+     307,
      0
     ]
    }
@@ -735,15 +735,15 @@
    "name": "ZenoFront.Cert.check_sound",
    "range": {
     "end": [
-     471,
+     410,
      54
     ],
     "name": [
-     468,
+     407,
      8
     ],
     "start": [
-     467,
+     406,
      0
     ]
    }
@@ -759,15 +759,15 @@
    "name": "ZenoFront.Cert.check_sound_A1",
    "range": {
     "end": [
-     477,
+     416,
      33
     ],
     "name": [
-     475,
+     414,
      8
     ],
     "start": [
-     473,
+     412,
      0
     ]
    }
@@ -783,15 +783,15 @@
    "name": "ZenoFront.Cert.check_sound_ATri",
    "range": {
     "end": [
-     492,
+     431,
      40
     ],
     "name": [
-     489,
+     428,
      8
     ],
     "start": [
-     486,
+     425,
      0
     ]
    }
@@ -803,19 +803,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.CheckerAnywhere",
    "name": "ZenoFront.Cert.check_sound_anywhere_hub",
    "range": {
     "end": [
-     611,
+     117,
      62
     ],
     "name": [
-     601,
+     107,
      8
     ],
     "start": [
-     598,
+     104,
      0
     ]
    }
@@ -831,15 +831,15 @@
    "name": "ZenoFront.Cert.check_sound_hub",
    "range": {
     "end": [
-     465,
+     404,
      60
     ],
     "name": [
-     424,
+     363,
      8
     ],
     "start": [
-     419,
+     358,
      0
     ]
    }
@@ -879,15 +879,15 @@
    "name": "ZenoFront.Cert.check_sound_relaxed",
    "range": {
     "end": [
-     484,
+     423,
      38
     ],
     "name": [
-     481,
+     420,
      8
     ],
     "start": [
-     479,
+     418,
      0
     ]
    }
@@ -899,19 +899,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Bridge",
+   "module": "ZenoFront.CheckerAnywhere",
    "name": "ZenoFront.Cert.exists_le_of_admissible",
    "range": {
     "end": [
-     596,
+     102,
      70
     ],
     "name": [
-     547,
+     53,
      8
     ],
     "start": [
-     543,
+     49,
      0
     ]
    }
@@ -927,15 +927,15 @@
    "name": "ZenoFront.Cert.forestGapBound_le_hub",
    "range": {
     "end": [
-     403,
+     342,
      16
     ],
     "name": [
-     389,
+     328,
      8
     ],
     "start": [
-     386,
+     325,
      0
     ]
    }
@@ -951,15 +951,15 @@
    "name": "ZenoFront.Cert.gapBound_le",
    "range": {
     "end": [
-     384,
+     323,
      7
     ],
     "name": [
-     374,
+     313,
      8
     ],
     "start": [
-     372,
+     311,
      0
     ]
    }
@@ -975,15 +975,15 @@
    "name": "ZenoFront.Cert.gapLevel",
    "range": {
     "end": [
-     286,
+     225,
      59
     ],
     "name": [
-     286,
+     225,
      4
     ],
     "start": [
-     284,
+     223,
      0
     ]
    }
@@ -2179,19 +2179,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.admissible_cost_ge",
    "range": {
     "end": [
-     662,
+     118,
      18
     ],
     "name": [
-     658,
+     114,
      8
     ],
     "start": [
-     656,
+     112,
      0
     ]
    }
@@ -2203,19 +2203,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.minCost_19",
    "range": {
     "end": [
-     654,
+     110,
      16
     ],
     "name": [
-     652,
+     108,
      8
     ],
     "start": [
-     651,
+     107,
      0
     ]
    }
@@ -2225,19 +2225,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.net",
    "range": {
     "end": [
-     591,
+     47,
      33
     ],
     "name": [
-     591,
+     47,
      4
     ],
     "start": [
-     590,
+     46,
      0
     ]
    }
@@ -2249,19 +2249,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.no_admissible_partition",
    "range": {
     "end": [
-     682,
+     138,
      53
     ],
     "name": [
-     672,
+     128,
      8
     ],
     "start": [
-     670,
+     126,
      0
     ]
    }
@@ -2271,19 +2271,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.not_ATriHub",
    "range": {
     "end": [
-     648,
+     104,
      76
     ],
     "name": [
-     648,
+     104,
      8
     ],
     "start": [
-     647,
+     103,
      0
     ]
    }
@@ -2295,19 +2295,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.not_admissible_le",
    "range": {
     "end": [
-     691,
+     147,
      86
     ],
     "name": [
-     685,
+     141,
      8
     ],
     "start": [
-     684,
+     140,
      0
     ]
    }
@@ -2319,19 +2319,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.not_isParetoFront",
    "range": {
     "end": [
-     723,
+     179,
      41
     ],
     "name": [
-     717,
+     173,
      8
     ],
     "start": [
-     714,
+     170,
      0
     ]
    }
@@ -2341,19 +2341,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.plan",
    "range": {
     "end": [
-     606,
+     62,
      70
     ],
     "name": [
-     597,
+     53,
      4
     ],
     "start": [
-     593,
+     49,
      0
     ]
    }
@@ -2365,19 +2365,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.plan_cost",
    "range": {
     "end": [
-     635,
+     91,
      62
     ],
     "name": [
-     635,
+     91,
      8
     ],
     "start": [
-     634,
+     90,
      0
     ]
    }
@@ -2389,19 +2389,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.plan_feasible",
    "range": {
     "end": [
-     629,
+     85,
      13
     ],
     "name": [
-     620,
+     76,
      8
     ],
     "start": [
-     618,
+     74,
      0
     ]
    }
@@ -2413,19 +2413,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.plan_makespan",
    "range": {
     "end": [
-     638,
+     94,
      67
     ],
     "name": [
-     638,
+     94,
      8
     ],
     "start": [
-     637,
+     93,
      0
     ]
    }
@@ -2435,19 +2435,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex413",
    "name": "ZenoFront.Ex413.usedGraph",
    "range": {
     "end": [
-     612,
+     68,
      56
     ],
     "name": [
-     609,
+     65,
      4
     ],
     "start": [
-     608,
+     64,
      0
     ]
    }
@@ -2457,19 +2457,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.U",
    "range": {
     "end": [
-     960,
+     40,
      14
     ],
     "name": [
-     955,
+     35,
      4
     ],
     "start": [
-     953,
+     33,
      0
     ]
    }
@@ -2479,19 +2479,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.U_noHubFlight",
    "range": {
     "end": [
-     972,
+     52,
      79
     ],
     "name": [
-     972,
+     52,
      8
     ],
     "start": [
-     971,
+     51,
      0
     ]
    }
@@ -2502,19 +2502,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.U_undirected",
    "range": {
     "end": [
-     969,
+     49,
      48
     ],
     "name": [
-     966,
+     46,
      8
     ],
     "start": [
-     965,
+     45,
      0
     ]
    }
@@ -2526,19 +2526,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.fronts_differ",
    "range": {
     "end": [
-     1081,
+     161,
      44
     ],
     "name": [
-     1073,
+     153,
      8
     ],
     "start": [
-     1070,
+     150,
      0
     ]
    }
@@ -2550,19 +2550,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.mem_gAchievable_U",
    "range": {
     "end": [
-     1017,
+     97,
      57
     ],
     "name": [
-     1016,
+     96,
      8
     ],
     "start": [
-     1015,
+     95,
      0
     ]
    }
@@ -2572,19 +2572,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.plan",
    "range": {
     "end": [
-     1004,
+     84,
      36
     ],
     "name": [
-     999,
+     79,
      4
     ],
     "start": [
-     996,
+     76,
      0
     ]
    }
@@ -2596,19 +2596,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.plan_feasible",
    "range": {
     "end": [
-     1007,
+     87,
      86
     ],
     "name": [
-     1007,
+     87,
      8
     ],
     "start": [
-     1006,
+     86,
      0
     ]
    }
@@ -2618,19 +2618,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.reducedCert",
    "range": {
     "end": [
-     1036,
+     116,
      12
     ],
     "name": [
-     1021,
+     101,
      4
     ],
     "start": [
-     1019,
+     99,
      0
     ]
    }
@@ -2642,19 +2642,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.reducedCert_check",
    "range": {
     "end": [
-     1040,
+     120,
      73
     ],
     "name": [
-     1040,
+     120,
      8
     ],
     "start": [
-     1039,
+     119,
      0
     ]
    }
@@ -2666,19 +2666,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.reduced_c",
    "range": {
     "end": [
-     994,
+     74,
      32
     ],
     "name": [
-     992,
+     72,
      8
     ],
     "start": [
-     991,
+     71,
      0
     ]
    }
@@ -2690,19 +2690,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.reduced_front",
    "range": {
     "end": [
-     1054,
+     134,
      57
     ],
     "name": [
-     1045,
+     125,
      8
     ],
     "start": [
-     1042,
+     122,
      0
     ]
    }
@@ -2714,19 +2714,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.reduced_front_network",
    "range": {
     "end": [
-     1061,
+     141,
      54
     ],
     "name": [
-     1058,
+     138,
      8
     ],
     "start": [
-     1056,
+     136,
      0
     ]
    }
@@ -2738,19 +2738,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.reduced_graph",
    "range": {
     "end": [
-     989,
+     69,
      57
     ],
     "name": [
-     987,
+     67,
      8
     ],
     "start": [
-     985,
+     65,
      0
     ]
    }
@@ -2760,19 +2760,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.vcities_U",
    "range": {
     "end": [
-     978,
+     58,
      16
     ],
     "name": [
-     975,
+     55,
      8
     ],
     "start": [
-     974,
+     54,
      0
     ]
    }
@@ -2782,19 +2782,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Ex611",
    "name": "ZenoFront.Ex611.vcities_data",
    "range": {
     "end": [
-     983,
+     63,
      16
     ],
     "name": [
-     981,
+     61,
      8
     ],
     "start": [
-     980,
+     60,
      0
     ]
    }
@@ -3167,15 +3167,15 @@
    "name": "ZenoFront.Feasible.exists_roleConfig_aligned",
    "range": {
     "end": [
-     328,
+     324,
      61
     ],
     "name": [
-     322,
+     318,
      8
     ],
     "start": [
-     319,
+     315,
      0
     ]
    }
@@ -3431,15 +3431,15 @@
    "name": "ZenoFront.Feasible.minOf_le_cost",
    "range": {
     "end": [
-     136,
+     75,
      66
     ],
     "name": [
-     130,
+     69,
      8
     ],
     "start": [
-     129,
+     68,
      0
     ]
    }
@@ -3455,15 +3455,15 @@
    "name": "ZenoFront.Feasible.minOf_le_cost_emin",
    "range": {
     "end": [
-     145,
+     84,
      66
     ],
     "name": [
-     139,
+     78,
      8
     ],
     "start": [
-     138,
+     77,
      0
     ]
    }
@@ -3479,15 +3479,15 @@
    "name": "ZenoFront.Feasible.minOf_le_makespan",
    "range": {
     "end": [
-     127,
+     66,
      28
     ],
     "name": [
-     115,
+     54,
      8
     ],
     "start": [
-     113,
+     52,
      0
     ]
    }
@@ -3957,15 +3957,15 @@
    "name": "ZenoFront.FeasibleAnywhere",
    "range": {
     "end": [
-     71,
+     69,
      28
     ],
     "name": [
-     68,
+     66,
      10
     ],
     "start": [
-     65,
+     63,
      0
     ]
    }
@@ -3981,15 +3981,15 @@
    "name": "ZenoFront.FeasibleAnywhere.exists_admissible_hub",
    "range": {
     "end": [
-     475,
+     473,
      15
     ],
     "name": [
-     390,
+     388,
      8
     ],
     "start": [
-     384,
+     382,
      0
     ]
    }
@@ -4005,15 +4005,15 @@
    "name": "ZenoFront.FeasibleAnywhere.exists_admissible_hub_family",
    "range": {
     "end": [
-     511,
+     509,
      79
     ],
     "name": [
-     501,
+     499,
      8
     ],
     "start": [
-     493,
+     491,
      0
     ]
    }
@@ -4028,15 +4028,15 @@
    "name": "ZenoFront.FeasibleAnywhere.exists_chains",
    "range": {
     "end": [
-     381,
+     379,
      45
     ],
     "name": [
-     367,
+     365,
      8
     ],
     "start": [
-     366,
+     364,
      0
     ]
    }
@@ -4334,15 +4334,15 @@
    "name": "ZenoFront.FlightGraph",
    "range": {
     "end": [
-     57,
+     58,
      32
     ],
     "name": [
-     55,
+     56,
      10
     ],
     "start": [
-     53,
+     54,
      0
     ]
    }
@@ -4354,15 +4354,15 @@
    "name": "ZenoFront.GFeasible",
    "range": {
     "end": [
-     90,
+     91,
      28
     ],
     "name": [
-     87,
+     88,
      10
     ],
     "start": [
-     84,
+     85,
      0
     ]
    }
@@ -4376,15 +4376,15 @@
    "name": "ZenoFront.GFeasible.feasible_of_clique",
    "range": {
     "end": [
-     146,
+     147,
      78
     ],
     "name": [
-     143,
+     144,
      8
     ],
     "start": [
-     141,
+     142,
      0
     ]
    }
@@ -4396,15 +4396,15 @@
    "name": "ZenoFront.GFeasible.mono",
    "range": {
     "end": [
-     116,
+     117,
      83
     ],
     "name": [
-     111,
+     112,
      8
     ],
     "start": [
-     109,
+     110,
      0
     ]
    }
@@ -4416,15 +4416,15 @@
    "name": "ZenoFront.GFlies",
    "range": {
     "end": [
-     75,
+     76,
      53
     ],
     "name": [
-     74,
+     75,
      4
     ],
     "start": [
-     73,
+     74,
      0
     ]
    }
@@ -4434,19 +4434,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.arxivLoadsAll",
    "range": {
     "end": [
-     417,
+     334,
      46
     ],
     "name": [
-     413,
+     330,
      4
     ],
     "start": [
-     412,
+     329,
      0
     ]
    }
@@ -4456,19 +4456,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.arxivMakespansAll",
    "range": {
     "end": [
-     423,
+     340,
      74
     ],
     "name": [
-     421,
+     338,
      4
     ],
     "start": [
-     419,
+     336,
      0
     ]
    }
@@ -4480,19 +4480,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.arxiv_misses_lpt",
    "range": {
     "end": [
-     483,
+     400,
      22
     ],
     "name": [
-     478,
+     395,
      8
     ],
     "start": [
-     475,
+     392,
      0
     ]
    }
@@ -4504,19 +4504,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.arxiv_misses_p3First",
    "range": {
     "end": [
-     572,
+     489,
      76
     ],
     "name": [
-     568,
+     485,
      8
     ],
     "start": [
-     564,
+     481,
      0
     ]
    }
@@ -4526,19 +4526,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.evocopLoadsAll",
    "range": {
     "end": [
-     380,
+     297,
      71
     ],
     "name": [
-     378,
+     295,
      4
     ],
     "start": [
-     377,
+     294,
      0
     ]
    }
@@ -4548,19 +4548,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.evocopMakespansAll",
    "range": {
     "end": [
-     386,
+     303,
      85
     ],
     "name": [
-     384,
+     301,
      4
     ],
     "start": [
-     382,
+     299,
      0
     ]
    }
@@ -4570,19 +4570,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.evocop_lpt_noP3",
    "range": {
     "end": [
-     442,
+     359,
      16
     ],
     "name": [
-     439,
+     356,
      8
     ],
     "start": [
-     436,
+     353,
      0
     ]
    }
@@ -4592,19 +4592,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.evocop_lpt_ppp",
    "range": {
     "end": [
-     451,
+     368,
      16
     ],
     "name": [
-     450,
+     367,
      8
     ],
     "start": [
-     448,
+     365,
      0
     ]
    }
@@ -4616,19 +4616,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.evocop_misses_lpt",
    "range": {
     "end": [
-     473,
+     390,
      22
     ],
     "name": [
-     468,
+     385,
      8
     ],
     "start": [
-     464,
+     381,
      0
     ]
    }
@@ -4638,19 +4638,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.evocop_reaches_p3First",
    "range": {
     "end": [
-     553,
+     470,
      16
     ],
     "name": [
-     549,
+     466,
      8
     ],
     "start": [
-     547,
+     464,
      0
     ]
    }
@@ -4660,19 +4660,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.minIdxs",
    "range": {
     "end": [
-     346,
+     263,
      49
     ],
     "name": [
-     342,
+     259,
      4
     ],
     "start": [
-     340,
+     257,
      0
     ]
    }
@@ -4684,19 +4684,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Greedy",
    "name": "ZenoFront.Greedy.p3First_front",
    "range": {
     "end": [
-     545,
+     462,
      66
     ],
     "name": [
-     542,
+     459,
      8
     ],
     "start": [
-     540,
+     457,
      0
     ]
    }
@@ -4764,19 +4764,19 @@
   "ZenoFront.IsParetoFront": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Front",
    "name": "ZenoFront.IsParetoFront",
    "range": {
     "end": [
-     60,
+     51,
      53
     ],
     "name": [
-     57,
+     48,
      10
     ],
     "start": [
-     55,
+     46,
      0
     ]
    }
@@ -4788,19 +4788,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Front",
    "name": "ZenoFront.IsParetoFront.mem_iff_minimal",
    "range": {
     "end": [
-     79,
+     70,
      20
     ],
     "name": [
-     63,
+     54,
      8
     ],
     "start": [
-     62,
+     53,
      0
     ]
    }
@@ -6353,15 +6353,15 @@
    "name": "ZenoFront.Network.toGraph",
    "range": {
     "end": [
-     71,
+     72,
      67
     ],
     "name": [
-     71,
+     72,
      4
     ],
     "start": [
-     69,
+     70,
      0
     ]
    }
@@ -6733,15 +6733,15 @@
    "name": "ZenoFront.PlaneFeasibleAnywhere",
    "range": {
     "end": [
-     63,
+     61,
      28
     ],
     "name": [
-     61,
+     59,
      10
     ],
     "start": [
-     59,
+     57,
      0
     ]
    }
@@ -6753,19 +6753,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.cfg14",
    "range": {
     "end": [
-     757,
+     66,
      35
     ],
     "name": [
-     752,
+     61,
      4
     ],
     "start": [
-     749,
+     58,
      0
     ]
    }
@@ -6777,19 +6777,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.cfg14_load",
    "range": {
     "end": [
-     765,
+     74,
      9
     ],
     "name": [
-     763,
+     72,
      8
     ],
     "start": [
-     763,
+     72,
      0
     ]
    }
@@ -6801,19 +6801,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.cheapest_roleConfig",
    "range": {
     "end": [
-     784,
+     93,
      18
     ],
     "name": [
-     775,
+     84,
      8
     ],
     "start": [
-     773,
+     82,
      0
     ]
    }
@@ -6825,19 +6825,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.cost_ge_of_makespan_le",
    "range": {
     "end": [
-     910,
+     219,
      7
     ],
     "name": [
-     902,
+     211,
      8
     ],
     "start": [
-     899,
+     208,
      0
     ]
    }
@@ -6849,19 +6849,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.harmful_waiting",
    "range": {
     "end": [
-     945,
+     254,
      74
     ],
     "name": [
-     937,
+     246,
      8
     ],
     "start": [
-     932,
+     241,
      0
     ]
    }
@@ -6873,19 +6873,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.prop65",
    "range": {
     "end": [
-     930,
+     239,
      82
     ],
     "name": [
-     923,
+     232,
      8
     ],
     "start": [
-     919,
+     228,
      0
     ]
    }
@@ -6897,19 +6897,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.rolesBound_73",
    "range": {
     "end": [
-     771,
+     80,
      16
     ],
     "name": [
-     769,
+     78,
      8
     ],
     "start": [
-     768,
+     77,
      0
     ]
    }
@@ -6919,19 +6919,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.search73",
    "range": {
     "end": [
-     790,
+     99,
      76
     ],
     "name": [
-     790,
+     99,
      4
     ],
     "start": [
-     788,
+     97,
      0
     ]
    }
@@ -6943,19 +6943,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.search73_closed",
    "range": {
     "end": [
-     890,
+     199,
      53
     ],
     "name": [
-     885,
+     194,
      8
     ],
     "start": [
-     883,
+     192,
      0
     ]
    }
@@ -6967,19 +6967,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Prop65",
    "name": "ZenoFront.Prop65.tmpl_gt_of_cost_lt",
    "range": {
     "end": [
-     897,
+     206,
      88
     ],
     "name": [
-     894,
+     203,
      8
     ],
     "start": [
-     892,
+     201,
      0
     ]
    }
@@ -6989,19 +6989,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.PropI",
    "name": "ZenoFront.PropI.centralLandings",
    "range": {
     "end": [
-     1122,
+     63,
      51
     ],
     "name": [
-     1121,
+     62,
      4
     ],
     "start": [
-     1120,
+     61,
      0
     ]
    }
@@ -7011,19 +7011,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.PropI",
    "name": "ZenoFront.PropI.cert",
    "range": {
     "end": [
-     1108,
+     49,
      12
     ],
     "name": [
-     1091,
+     32,
      4
     ],
     "start": [
-     1089,
+     30,
      0
     ]
    }
@@ -7035,19 +7035,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.PropI",
    "name": "ZenoFront.PropI.cert_check",
    "range": {
     "end": [
-     1112,
+     53,
      59
     ],
     "name": [
-     1112,
+     53,
      8
     ],
     "start": [
-     1111,
+     52,
      0
     ]
    }
@@ -7059,19 +7059,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.PropI",
    "name": "ZenoFront.PropI.front",
    "range": {
     "end": [
-     1118,
+     59,
      52
     ],
     "name": [
-     1116,
+     57,
      8
     ],
     "start": [
-     1114,
+     55,
      0
     ]
    }
@@ -7081,19 +7081,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.PropI",
    "name": "ZenoFront.PropI.plan9",
    "range": {
     "end": [
-     1135,
+     76,
      66
     ],
     "name": [
-     1126,
+     67,
      4
     ],
     "start": [
-     1124,
+     65,
      0
     ]
    }
@@ -7105,19 +7105,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.PropI",
    "name": "ZenoFront.PropI.plan9_pareto",
    "range": {
     "end": [
-     1147,
+     88,
      69
     ],
     "name": [
-     1142,
+     83,
      8
     ],
     "start": [
-     1137,
+     78,
      0
     ]
    }
@@ -7179,15 +7179,15 @@
    "name": "ZenoFront.Reduced.c",
    "range": {
     "end": [
-     265,
+     266,
      51
     ],
     "name": [
-     264,
+     265,
      4
     ],
     "start": [
-     263,
+     264,
      0
     ]
    }
@@ -7201,15 +7201,15 @@
    "name": "ZenoFront.Reduced.graph",
    "range": {
     "end": [
-     268,
+     269,
      79
     ],
     "name": [
-     268,
+     269,
      4
     ],
     "start": [
-     267,
+     268,
      0
     ]
    }
@@ -7749,15 +7749,15 @@
    "name": "ZenoFront.Sched.Valid.sum_load_eq",
    "range": {
     "end": [
-     83,
+     84,
      7
     ],
     "name": [
-     70,
+     71,
      8
     ],
     "start": [
-     67,
+     68,
      0
     ]
    }
@@ -8714,19 +8714,19 @@
   "ZenoFront.Shuttle.TCity": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.TCity",
    "range": {
     "end": [
-     1170,
+     78,
      28
     ],
     "name": [
-     1160,
+     68,
      10
     ],
     "start": [
-     1157,
+     65,
      0
     ]
    }
@@ -8734,19 +8734,19 @@
   "ZenoFront.Shuttle.TConfig": {
    "axioms": [],
    "kind": "structure",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.TConfig",
    "range": {
     "end": [
-     1200,
+     108,
      24
     ],
     "name": [
-     1196,
+     104,
      10
     ],
     "start": [
-     1194,
+     102,
      0
     ]
    }
@@ -8758,19 +8758,19 @@
     "Quot.sound"
    ],
    "kind": "structure",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.TConfig.Valid",
    "range": {
     "end": [
-     1228,
+     136,
      86
     ],
     "name": [
-     1224,
+     132,
      10
     ],
     "start": [
-     1220,
+     128,
      0
     ]
    }
@@ -8778,19 +8778,19 @@
   "ZenoFront.Shuttle.augment": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.augment",
    "range": {
     "end": [
-     1192,
+     100,
      72
     ],
     "name": [
-     1189,
+     97,
      4
     ],
     "start": [
-     1187,
+     95,
      0
     ]
    }
@@ -8802,19 +8802,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.cost_ge_of_makespan_le",
    "range": {
     "end": [
-     1470,
+     378,
      7
     ],
     "name": [
-     1461,
+     369,
      8
     ],
     "start": [
-     1458,
+     366,
      0
     ]
    }
@@ -8826,19 +8826,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.fastest_makespan",
    "range": {
     "end": [
-     1398,
+     306,
      95
     ],
     "name": [
-     1396,
+     304,
      8
     ],
     "start": [
-     1394,
+     302,
      0
     ]
    }
@@ -8850,19 +8850,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.front_le",
    "range": {
     "end": [
-     1311,
+     219,
      65
     ],
     "name": [
-     1308,
+     216,
      8
     ],
     "start": [
-     1304,
+     212,
      0
     ]
    }
@@ -8874,19 +8874,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.front_point",
    "range": {
     "end": [
-     1484,
+     392,
      7
     ],
     "name": [
-     1475,
+     383,
      8
     ],
     "start": [
-     1472,
+     380,
      0
     ]
    }
@@ -8898,19 +8898,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.load_ge",
    "range": {
     "end": [
-     1345,
+     253,
      7
     ],
     "name": [
-     1334,
+     242,
      8
     ],
     "start": [
-     1330,
+     238,
      0
     ]
    }
@@ -8922,19 +8922,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.lt_tmpl",
    "range": {
     "end": [
-     479,
+     485,
      9
     ],
     "name": [
-     406,
+     412,
      8
     ],
     "start": [
-     401,
+     407,
      0
     ]
    }
@@ -8946,19 +8946,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.makespan_ge",
    "range": {
     "end": [
-     1392,
+     300,
      15
     ],
     "name": [
-     1387,
+     295,
      8
     ],
     "start": [
-     1384,
+     292,
      0
     ]
    }
@@ -8970,19 +8970,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.mem_points",
    "range": {
     "end": [
-     1365,
+     273,
      60
     ],
     "name": [
-     1363,
+     271,
      8
     ],
     "start": [
-     1362,
+     270,
      0
     ]
    }
@@ -8993,19 +8993,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.net_ATri",
    "range": {
     "end": [
-     1265,
+     173,
      37
     ],
     "name": [
-     1258,
+     166,
      8
     ],
     "start": [
-     1256,
+     164,
      0
     ]
    }
@@ -9017,19 +9017,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.net_not_aligned",
    "range": {
     "end": [
-     399,
+     405,
      51
     ],
     "name": [
-     396,
+     402,
      8
     ],
     "start": [
-     392,
+     398,
      0
     ]
    }
@@ -9039,19 +9039,19 @@
     "propext"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.not_net_A1NS",
    "range": {
     "end": [
-     1268,
+     176,
      72
     ],
     "name": [
-     1268,
+     176,
      8
     ],
     "start": [
-     1267,
+     175,
      0
     ]
    }
@@ -9063,19 +9063,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.AlignedDomination",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.not_schedDominated",
    "range": {
     "end": [
-     489,
+     495,
      62
     ],
     "name": [
-     485,
+     491,
      8
     ],
     "start": [
-     481,
+     487,
      0
     ]
    }
@@ -9083,19 +9083,19 @@
   "ZenoFront.Shuttle.plainCity": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.plainCity",
    "range": {
     "end": [
-     1177,
+     85,
      78
     ],
     "name": [
-     1176,
+     84,
      4
     ],
     "start": [
-     1174,
+     82,
      0
     ]
    }
@@ -9105,19 +9105,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.plan",
    "range": {
     "end": [
-     1277,
+     185,
      97
     ],
     "name": [
-     1274,
+     182,
      4
     ],
     "start": [
-     1270,
+     178,
      0
     ]
    }
@@ -9129,19 +9129,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.plan_cost",
    "range": {
     "end": [
-     1299,
+     207,
      61
     ],
     "name": [
-     1299,
+     207,
      8
     ],
     "start": [
-     1298,
+     206,
      0
     ]
    }
@@ -9153,19 +9153,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.plan_feasible",
    "range": {
     "end": [
-     1296,
+     204,
      13
     ],
     "name": [
-     1287,
+     195,
      8
     ],
     "start": [
-     1285,
+     193,
      0
     ]
    }
@@ -9177,19 +9177,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.plan_makespan",
    "range": {
     "end": [
-     1302,
+     210,
      66
     ],
     "name": [
-     1302,
+     210,
      8
     ],
     "start": [
-     1301,
+     209,
      0
     ]
    }
@@ -9201,19 +9201,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.points",
    "range": {
     "end": [
-     1237,
+     145,
      47
     ],
     "name": [
-     1235,
+     143,
      4
     ],
     "start": [
-     1232,
+     140,
      0
     ]
    }
@@ -9225,19 +9225,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.points_ge",
    "range": {
     "end": [
-     1352,
+     260,
      27
     ],
     "name": [
-     1348,
+     256,
      8
     ],
     "start": [
-     1347,
+     255,
      0
     ]
    }
@@ -9248,19 +9248,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.prices9",
    "range": {
     "end": [
-     1414,
+     322,
      23
     ],
     "name": [
-     1412,
+     320,
      4
     ],
     "start": [
-     1411,
+     319,
      0
     ]
    }
@@ -9271,19 +9271,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.routeBound9",
    "range": {
     "end": [
-     1423,
+     331,
      79
     ],
     "name": [
-     1423,
+     331,
      4
     ],
     "start": [
-     1422,
+     330,
      0
     ]
    }
@@ -9294,19 +9294,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.routeBound9_isRouteBound",
    "range": {
     "end": [
-     1456,
+     364,
      7
     ],
     "name": [
-     1447,
+     355,
      8
     ],
     "start": [
-     1446,
+     354,
      0
     ]
    }
@@ -9314,19 +9314,19 @@
   "ZenoFront.Shuttle.shuttleCity": {
    "axioms": [],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.shuttleCity",
    "range": {
     "end": [
-     1185,
+     93,
      30
     ],
     "name": [
-     1183,
+     91,
      4
     ],
     "start": [
-     1179,
+     87,
      0
     ]
    }
@@ -9338,19 +9338,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.shuttle_misses",
    "range": {
     "end": [
-     1380,
+     288,
      7
     ],
     "name": [
-     1372,
+     280,
      8
     ],
     "start": [
-     1367,
+     275,
      0
     ]
    }
@@ -9361,19 +9361,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.walkBound9",
    "range": {
     "end": [
-     1420,
+     328,
      88
     ],
     "name": [
-     1417,
+     325,
      4
     ],
     "start": [
-     1416,
+     324,
      0
     ]
    }
@@ -9385,19 +9385,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Counterexamples",
+   "module": "ZenoFront.Examples.Shuttle",
    "name": "ZenoFront.Shuttle.walkBound9_isWalkBound",
    "range": {
     "end": [
-     1444,
+     352,
      40
     ],
     "name": [
-     1427,
+     335,
      8
     ],
     "start": [
-     1425,
+     333,
      0
     ]
    }
@@ -9525,15 +9525,15 @@
    "name": "ZenoFront.ToGoal.add_d_le_endTime",
    "range": {
     "end": [
-     135,
+     133,
      11
     ],
     "name": [
-     116,
+     114,
      8
     ],
     "start": [
-     113,
+     111,
      0
     ]
    }
@@ -9548,15 +9548,15 @@
    "name": "ZenoFront.ToGoal.arr_add_d_le",
    "range": {
     "end": [
-     157,
+     155,
      55
     ],
     "name": [
-     139,
+     137,
      8
     ],
     "start": [
-     137,
+     135,
      0
     ]
    }
@@ -9570,15 +9570,15 @@
    "name": "ZenoFront.ToGoal.dst_ne_ci",
    "range": {
     "end": [
-     171,
+     169,
      38
     ],
     "name": [
-     159,
+     157,
      8
     ],
     "start": [
-     159,
+     157,
      0
     ]
    }
@@ -9926,15 +9926,15 @@
    "name": "ZenoFront.TriWaiting.cfg5",
    "range": {
     "end": [
-     376,
+     377,
      35
     ],
     "name": [
-     371,
+     372,
      4
     ],
     "start": [
-     368,
+     369,
      0
     ]
    }
@@ -9950,15 +9950,15 @@
    "name": "ZenoFront.TriWaiting.cfg5_load",
    "range": {
     "end": [
-     384,
+     385,
      9
     ],
     "name": [
-     382,
+     383,
      8
     ],
     "start": [
-     382,
+     383,
      0
     ]
    }
@@ -9974,15 +9974,15 @@
    "name": "ZenoFront.TriWaiting.cheapest_roleConfig",
    "range": {
     "end": [
-     407,
+     408,
      7
     ],
     "name": [
-     398,
+     399,
      8
     ],
     "start": [
-     396,
+     397,
      0
     ]
    }
@@ -9998,15 +9998,15 @@
    "name": "ZenoFront.TriWaiting.cost_ge_of_makespan_le",
    "range": {
     "end": [
-     423,
+     424,
      7
     ],
     "name": [
-     414,
+     415,
      8
     ],
     "start": [
-     411,
+     412,
      0
     ]
    }
@@ -10022,15 +10022,15 @@
    "name": "ZenoFront.TriWaiting.front_ne_loadPoints",
    "range": {
     "end": [
-     535,
+     536,
      9
     ],
     "name": [
-     514,
+     515,
      8
     ],
     "start": [
-     511,
+     512,
      0
     ]
    }
@@ -10046,15 +10046,15 @@
    "name": "ZenoFront.TriWaiting.harmful_waiting",
    "range": {
     "end": [
-     494,
+     495,
      12
     ],
     "name": [
-     482,
+     483,
      8
     ],
     "start": [
-     476,
+     477,
      0
     ]
    }
@@ -10070,15 +10070,15 @@
    "name": "ZenoFront.TriWaiting.leastCost_14",
    "range": {
     "end": [
-     472,
+     473,
      41
     ],
     "name": [
-     467,
+     468,
      8
     ],
     "start": [
-     465,
+     466,
      0
     ]
    }
@@ -10094,15 +10094,15 @@
    "name": "ZenoFront.TriWaiting.loads_eq_of_cost_le",
    "range": {
     "end": [
-     246,
+     247,
      31
     ],
     "name": [
-     216,
+     217,
      8
     ],
     "start": [
-     215,
+     216,
      0
     ]
    }
@@ -10118,15 +10118,15 @@
    "name": "ZenoFront.TriWaiting.maxRoleLoad_lt_leastTmpl",
    "range": {
     "end": [
-     509,
+     510,
      37
     ],
     "name": [
-     504,
+     505,
      8
     ],
     "start": [
-     502,
+     503,
      0
     ]
    }
@@ -10142,15 +10142,15 @@
    "name": "ZenoFront.TriWaiting.mem_achievable_6_14",
    "range": {
     "end": [
-     463,
+     464,
      59
     ],
     "name": [
-     459,
+     460,
      8
     ],
     "start": [
-     457,
+     458,
      0
     ]
    }
@@ -10166,15 +10166,15 @@
    "name": "ZenoFront.TriWaiting.net_A1NS",
    "range": {
     "end": [
-     121,
+     122,
      40
     ],
     "name": [
-     119,
+     120,
      8
     ],
     "start": [
-     117,
+     118,
      0
     ]
    }
@@ -10189,15 +10189,15 @@
    "name": "ZenoFront.TriWaiting.net_ATri",
    "range": {
     "end": [
-     112,
+     113,
      37
     ],
     "name": [
-     105,
+     106,
      8
     ],
     "start": [
-     104,
+     105,
      0
     ]
    }
@@ -10212,15 +10212,15 @@
    "name": "ZenoFront.TriWaiting.net_ATriHub2",
    "range": {
     "end": [
-     115,
+     116,
      52
     ],
     "name": [
-     115,
+     116,
      8
     ],
     "start": [
-     114,
+     115,
      0
     ]
    }
@@ -10234,15 +10234,15 @@
    "name": "ZenoFront.TriWaiting.net_aligned",
    "range": {
     "end": [
-     128,
+     129,
      47
     ],
     "name": [
-     128,
+     129,
      8
     ],
     "start": [
-     128,
+     129,
      0
     ]
    }
@@ -10256,15 +10256,15 @@
    "name": "ZenoFront.TriWaiting.net_phi",
    "range": {
     "end": [
-     135,
+     136,
      8
     ],
     "name": [
-     133,
+     134,
      8
     ],
     "start": [
-     130,
+     131,
      0
     ]
    }
@@ -10280,15 +10280,15 @@
    "name": "ZenoFront.TriWaiting.plane_cases",
    "range": {
     "end": [
-     270,
+     271,
      18
     ],
     "name": [
-     250,
+     251,
      8
     ],
     "start": [
-     248,
+     249,
      0
     ]
    }
@@ -10303,15 +10303,15 @@
    "name": "ZenoFront.TriWaiting.sched6",
    "range": {
     "end": [
-     434,
+     435,
      24
     ],
     "name": [
-     430,
+     431,
      4
     ],
     "start": [
-     425,
+     426,
      0
     ]
    }
@@ -10327,15 +10327,15 @@
    "name": "ZenoFront.TriWaiting.sched6_tmpl",
    "range": {
     "end": [
-     455,
+     456,
      79
     ],
     "name": [
-     448,
+     449,
      8
     ],
     "start": [
-     448,
+     449,
      0
     ]
    }
@@ -10351,15 +10351,15 @@
    "name": "ZenoFront.TriWaiting.sched6_valid",
    "range": {
     "end": [
-     442,
+     443,
      20
     ],
     "name": [
-     436,
+     437,
      8
     ],
     "start": [
-     436,
+     437,
      0
     ]
    }
@@ -10375,15 +10375,15 @@
    "name": "ZenoFront.TriWaiting.schedDominated",
    "range": {
     "end": [
-     143,
+     144,
      70
     ],
     "name": [
-     139,
+     140,
      8
     ],
     "start": [
-     137,
+     138,
      0
     ]
    }
@@ -10399,15 +10399,15 @@
    "name": "ZenoFront.TriWaiting.sum_load_add_three_mul_cost",
    "range": {
     "end": [
-     191,
+     192,
      7
     ],
     "name": [
-     185,
+     186,
      8
     ],
     "start": [
-     184,
+     185,
      0
     ]
    }
@@ -10423,15 +10423,15 @@
    "name": "ZenoFront.TriWaiting.sum_roleLoad_add_three_mul_cost",
    "range": {
     "end": [
-     394,
+     395,
      56
     ],
     "name": [
-     388,
+     389,
      8
     ],
     "start": [
-     386,
+     387,
      0
     ]
    }
@@ -10447,15 +10447,15 @@
    "name": "ZenoFront.TriWaiting.tmpl_gt_of_cost_le",
    "range": {
     "end": [
-     364,
+     365,
      7
     ],
     "name": [
-     275,
+     276,
      8
     ],
     "start": [
-     272,
+     273,
      0
     ]
    }
@@ -10611,15 +10611,15 @@
    "name": "ZenoFront.VCity",
    "range": {
     "end": [
-     239,
+     240,
      28
     ],
     "name": [
-     235,
+     236,
      10
     ],
     "start": [
-     233,
+     234,
      0
     ]
    }
@@ -10655,19 +10655,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Front",
    "name": "ZenoFront.achievable",
    "range": {
     "end": [
-     53,
+     44,
      75
     ],
     "name": [
-     52,
+     43,
      4
     ],
     "start": [
-     51,
+     42,
      0
     ]
    }
@@ -10683,15 +10683,15 @@
    "name": "ZenoFront.achievableAnywhere",
    "range": {
     "end": [
-     80,
+     78,
      83
     ],
     "name": [
-     79,
+     77,
      4
     ],
     "start": [
-     78,
+     76,
      0
     ]
    }
@@ -11273,15 +11273,15 @@
    "name": "ZenoFront.cliqueGraph",
    "range": {
     "end": [
-     128,
+     129,
      19
     ],
     "name": [
-     122,
+     123,
      4
     ],
     "start": [
-     120,
+     121,
      0
     ]
    }
@@ -11295,15 +11295,15 @@
    "name": "ZenoFront.closeTri",
    "range": {
     "end": [
-     188,
+     186,
      12
     ],
     "name": [
-     185,
+     183,
      4
     ],
     "start": [
-     183,
+     181,
      0
     ]
    }
@@ -11575,15 +11575,15 @@
    "name": "ZenoFront.cutTri",
    "range": {
     "end": [
-     197,
+     195,
      27
     ],
     "name": [
-     192,
+     190,
      4
     ],
     "start": [
-     190,
+     188,
      0
     ]
    }
@@ -11812,19 +11812,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Front",
    "name": "ZenoFront.exists_ceil_le_card",
    "range": {
     "end": [
-     111,
+     102,
      7
     ],
     "name": [
-     100,
+     91,
      8
     ],
     "start": [
-     99,
+     90,
      0
     ]
    }
@@ -11932,15 +11932,15 @@
    "name": "ZenoFront.exists_le_of_chain",
    "range": {
     "end": [
-     214,
+     153,
      49
     ],
     "name": [
-     198,
+     137,
      8
     ],
     "start": [
-     195,
+     134,
      0
     ]
    }
@@ -12289,15 +12289,15 @@
    "name": "ZenoFront.feasible_iff_gFeasible",
    "range": {
     "end": [
-     100,
+     101,
      91
     ],
     "name": [
-     97,
+     98,
      8
     ],
     "start": [
-     96,
+     97,
      0
     ]
    }
@@ -12403,15 +12403,15 @@
    "name": "ZenoFront.gAchievable",
    "range": {
     "end": [
-     94,
+     95,
      76
     ],
     "name": [
-     93,
+     94,
      4
     ],
     "start": [
-     92,
+     93,
      0
     ]
    }
@@ -12427,15 +12427,15 @@
    "name": "ZenoFront.gFeasible_of_planOKDur",
    "range": {
     "end": [
-     185,
+     186,
      41
     ],
     "name": [
-     176,
+     177,
      8
     ],
     "start": [
-     175,
+     176,
      0
     ]
    }
@@ -12756,15 +12756,15 @@
    "name": "ZenoFront.isParetoFront_achievable_iff_schedPoints_aligned",
    "range": {
     "end": [
-     345,
+     341,
      85
     ],
     "name": [
-     342,
+     338,
      8
     ],
     "start": [
-     339,
+     335,
      0
     ]
    }
@@ -12804,15 +12804,15 @@
    "name": "ZenoFront.isParetoFront_of_obligations",
    "range": {
     "end": [
-     263,
+     202,
      60
     ],
     "name": [
-     249,
+     188,
      8
     ],
     "start": [
-     244,
+     183,
      0
     ]
    }
@@ -13163,15 +13163,15 @@
    "name": "ZenoFront.locCost",
    "range": {
     "end": [
-     226,
+     227,
      10
     ],
     "name": [
-     224,
+     225,
      4
     ],
     "start": [
-     223,
+     224,
      0
     ]
    }
@@ -13749,19 +13749,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Checker",
+   "module": "ZenoFront.Front",
    "name": "ZenoFront.minOf",
    "range": {
     "end": [
-     85,
+     76,
      59
     ],
     "name": [
-     84,
+     75,
      4
     ],
     "start": [
-     83,
+     74,
      0
     ]
    }
@@ -13969,15 +13969,15 @@
    "name": "ZenoFront.minimal_achievable_congr_aligned",
    "range": {
     "end": [
-     371,
+     367,
      66
     ],
     "name": [
-     360,
+     356,
      8
     ],
     "start": [
-     355,
+     351,
      0
     ]
    }
@@ -14137,15 +14137,15 @@
    "name": "ZenoFront.minimal_achievable_iff_configPoints_aligned",
    "range": {
     "end": [
-     353,
+     349,
      80
     ],
     "name": [
-     350,
+     346,
      8
     ],
     "start": [
-     347,
+     343,
      0
     ]
    }
@@ -14401,15 +14401,15 @@
    "name": "ZenoFront.minimal_achievable_iff_schedPoints_aligned",
    "range": {
     "end": [
-     337,
+     333,
      79
     ],
     "name": [
-     334,
+     330,
      8
     ],
     "start": [
-     330,
+     326,
      0
     ]
    }
@@ -14489,15 +14489,15 @@
    "name": "ZenoFront.minimal_iff_of_subset_of_dominated",
    "range": {
     "end": [
-     529,
+     527,
      50
     ],
     "name": [
-     517,
+     515,
      8
     ],
     "start": [
-     515,
+     513,
      0
     ]
    }
@@ -15314,15 +15314,15 @@
    "name": "ZenoFront.pathCost",
    "range": {
     "end": [
-     231,
+     232,
      43
     ],
     "name": [
-     229,
+     230,
      4
     ],
     "start": [
-     228,
+     229,
      0
     ]
    }
@@ -15336,15 +15336,15 @@
    "name": "ZenoFront.pathDur",
    "range": {
     "end": [
-     221,
+     222,
      10
     ],
     "name": [
-     219,
+     220,
      4
     ],
     "start": [
-     218,
+     219,
      0
     ]
    }
@@ -15544,15 +15544,15 @@
    "name": "ZenoFront.planOKDur",
    "range": {
     "end": [
-     173,
+     174,
      41
     ],
     "name": [
-     170,
+     171,
      4
     ],
     "start": [
-     168,
+     169,
      0
     ]
    }
@@ -16303,15 +16303,15 @@
    "name": "ZenoFront.schedDominated_of_aligned",
    "range": {
     "end": [
-     302,
+     298,
      57
     ],
     "name": [
-     300,
+     296,
      8
     ],
     "start": [
-     299,
+     295,
      0
     ]
    }
@@ -16375,15 +16375,15 @@
    "name": "ZenoFront.schedulableDomination_aligned",
    "range": {
     "end": [
-     295,
+     291,
      34
     ],
     "name": [
-     268,
+     264,
      8
     ],
     "start": [
-     261,
+     257,
      0
     ]
    }
@@ -16447,15 +16447,15 @@
    "name": "ZenoFront.schedulableDomination_family_aligned",
    "range": {
     "end": [
-     388,
+     384,
      50
     ],
     "name": [
-     378,
+     374,
      8
     ],
     "start": [
-     373,
+     369,
      0
     ]
    }
@@ -16495,15 +16495,15 @@
    "name": "ZenoFront.schedulableDomination_template_aligned",
    "range": {
     "end": [
-     317,
+     313,
      52
     ],
     "name": [
-     309,
+     305,
      8
     ],
     "start": [
-     304,
+     300,
      0
     ]
    }
@@ -16684,15 +16684,15 @@
    "name": "ZenoFront.simplePaths",
    "range": {
     "end": [
-     216,
+     217,
      34
     ],
     "name": [
-     215,
+     216,
      4
     ],
     "start": [
-     214,
+     215,
      0
     ]
    }
@@ -17685,15 +17685,15 @@
    "name": "ZenoFront.vcities",
    "range": {
     "end": [
-     247,
+     248,
      58
     ],
     "name": [
-     244,
+     245,
      4
     ],
     "start": [
-     241,
+     242,
      0
     ]
    }
@@ -17959,10 +17959,10 @@
   }
  },
  "library": {
-  "declarations": 6271,
-  "modules": 68,
+  "declarations": 6295,
+  "modules": 76,
   "nonstandard": [],
-  "theorems": 3839
+  "theorems": 3858
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
