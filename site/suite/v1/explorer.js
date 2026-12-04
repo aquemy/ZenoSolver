@@ -349,7 +349,11 @@ async function sheet(i) {
       <dt>Crossed pairs of cities${q("Crossed pairs of cities")}</dt><dd>${nf(D.crossed[i])}</dd><dt>Cities beaten by another (no slower, no dearer)${q("Cities beaten by another (no slower, no dearer)")}</dt><dd>${nf(D.dominated[i])}</dd>
       <dt>Solver time${q("Solver time")}</dt><dd>${D.sec[i] == null ? "—" : D.sec[i].toFixed(2) + " s"}</dd><dt>Lean check time${q("Lean check time")}</dt><dd>${D.lean_sec[i] == null || !D.certified[i] ? "—" : D.lean_sec[i].toFixed(2) + " s"}</dd></dl>
       <details><summary>Front points as a list</summary><pre id="frontlist"></pre></details>
-      <details><summary>How it was computed</summary><pre id="tech"></pre></details></div></section>`;
+      <details><summary>How it was computed</summary><pre id="tech"></pre></details></div></section>
+  <section class="box" style="margin-top:16px"><h3>Run a planner on it</h3>
+    <p class="small" style="margin-top:4px">Files: <a id="dl-dat" download="${esc(D.id[i])}.dat">${esc(D.id[i])}.dat</a>, the instance${D.certified[i] ? `; <a id="dl-front" download="${esc(D.id[i])}.front">${esc(D.id[i])}.front</a>, its exact front as <code>cost makespan</code> lines` : ". This instance has no certified front, so it is not scored"}.
+      <a href="../../instances/evaluate.html">Plans and scoring</a> explains each step.</p>
+    <pre id="runcmd"></pre></section>`;
   document.getElementById("pinbtn").onclick = () => { togglePin(i); sheet(i); };
   const cp = document.getElementById("cmppair"); if (cp) cp.onclick = () => { pins = [i, idx(D.partner[i])]; savePins(); location.hash = "compare"; };
   let x; try { x = await stratum(i); } catch { document.getElementById("fp").innerHTML = `<p class="empty">Could not load this instance.</p>`; return; }
@@ -361,10 +365,26 @@ async function sheet(i) {
   document.getElementById("cityintro").textContent = asym ? "d: flight time from the start hub; d̄: flight time to the goal hub; c: landing cost." : "d: flight time to and from the hubs; c: landing cost.";
   document.getElementById("cities").innerHTML = `<thead><tr><th class="l">City</th><th>d</th>${asym ? "<th>d̄</th>" : ""}<th>c</th></tr></thead><tbody>${x.d.map((d, k) => `<tr><td class="l">${k + 1}</td><td class="num">${nf(d)}</td>${asym ? `<td class="num">${nf(x.db[k])}</td>` : ""}<td class="num">${nf(x.c[k])}</td></tr>`).join("")}</tbody>`;
   const P = pairs(x.front);
+  runFiles(i, x, P);
   document.getElementById("frontlist").textContent = "cost  makespan  type\n" + P.map((p, k) => `${p[0]}  ${p[1]}  ${({E: "extreme", N: "supported", U: "unsupported"})[x.cls[k]] || ""}`).join("\n");
   document.getElementById("tech").textContent = `zeno ${x.args}\n\n${(x.report || []).join("\n")}\n\nseed ${D.seed[i]}${x.central ? "\n\ncentral flight table:\n" + x.central.map(r => r.join(" ")).join("\n") : x.has_central ? "\n\n(central flight table too large to show)" : ""}`;
   if (x.nh) document.getElementById("nhkey").innerHTML = `<span style="display:inline-block;width:20px;border-top:2px dashed var(--mz-ink2);vertical-align:middle;margin-right:6px"></span>best plans without hand-over`;
   plotFronts(document.getElementById("fp"), [{F: P, cls: x.cls, col: "--mz-acc"}], x.nh ? pairs(x.nh) : null, false);
+}
+/* The instance file, byte for byte as the release writes it (gen_suite.py checks dat_text against
+   every file), the front as `cost makespan` lines, and the commands that use them. */
+function runFiles(i, x, P) {
+  const id = D.id[i], central = x.central || x.central_full;
+  const row = r => r.join(" "), uri = t => "data:text/plain;charset=utf-8," + encodeURIComponent(t);
+  const dat = [x.d, ...(x.db ? [x.db] : []), x.c].map(row).concat(["central"], central.map(row)).join("\n") + "\n";
+  document.getElementById("dl-dat").href = uri(dat);
+  const fr = document.getElementById("dl-front");
+  if (fr) fr.href = uri(P.map(row).join("\n") + "\n");
+  const cmd = [`# the PDDL problem (domain: pddl/multi-zeno-travel.pddl)`,
+    `zeno pddl -n ${D.n[i]} -t ${D.t[i]} -p ${D.p[i]} -d ${id}.dat --no-front -O ${id}.pddl`,
+    `# run the planner; keep its IPC plans in runs/${id}/, one plan per file`];
+  if (fr) cmd.push(`bench/tools/score_front.py ${id}.front runs/${id} --problem ${id}.pddl --floor-makespan`);
+  document.getElementById("runcmd").textContent = cmd.join("\n");
 }
 function detail(i, k, on) {
   if (k === "ho") return D.needs_ho[i] == null ? "not computed" : on ? `yes: ${nf(D.ho_points[i])} front points need one` : "no";

@@ -223,10 +223,14 @@ def suite_tables(v1: Path, fz: dict, partner: dict, rule: dict) -> tuple[dict, d
             v = row[c]
             table[c].append(round(v, 5) if isinstance(v, float) else v)
         d, db, c, central = parse_dat(v1 / ix["path"])
+        if dat_text(d, db, c, central) != (v1 / ix["path"]).read_text(encoding="utf-8"):
+            fail(f"{iid}: the instance file is not rebuilt byte for byte from its numbers")
         cls = "".join({"extreme": "E", "non_extreme": "N", "unsupported": "U"}.get(k, "?")
                       for k in (fr.get("classes") or []))
         strata.setdefault(stratum, {})[iid] = {
             "d": d, "db": db, "c": c, "central": central if n <= MAX_CENTRAL_N else None, "has_central": True,
+            # the table the diagram does not draw, kept so the sheet can offer the instance file
+            **({"central_full": central} if n > MAX_CENTRAL_N else {}),
             "coords": parse_coords(v1 / ix["coords"], n),
             "front": [v for q in pts for v in q], "cls": cls,
             "nh": [v for q in nh for v in q] if nh is not None else None,
