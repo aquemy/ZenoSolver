@@ -5,7 +5,7 @@
 
 * `site/_results-*.md`: the figures of the results page, computed from the committed baselines
   (`bench/baselines/*/apple-m4-max/*.json`) and, for the aligned experiments, from
-  `experiments/results/E1[1-7]_*/summary.json`, never typed by hand;
+  `experiments/results/E1[1-9]_*/summary.json`, never typed by hand;
 * `site/solver/_zeno-help.md`: the output of `zeno --help`, when a built `zeno` is found (the
   committed copy is kept otherwise);
 * `site/solver/_certificate-format.md`: `doc/certificate-format.md` without its title;
@@ -569,6 +569,94 @@ def run_configs_experiment() -> None:
     (SITE / "_results-run-configs.md").write_text("\n".join(rows) + "\n")
 
 
+def price_program_experiment() -> None:
+    """E19, the linear program of the prices, from its summary.json and those of E15 to E17 (never typed
+    by hand)."""
+    results = ROOT / "experiments" / "results"
+    s = json.loads((results / "E19_price_program" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E19_price_program did not pass its criterion; the results page says it did")
+    m, z = s["metrics"], s["sizes"]
+    e15, e18 = m["e15"], m["e18"]
+
+    def arrow(F: dict, key: str) -> str:
+        return f"{percent(F['before'][key]['share'])} → {percent(F['after'][key]['share'])}"
+
+    def times(F: dict, q: str) -> str:
+        return f"{seconds(1000 * F['before']['seconds'][q])} → {seconds(1000 * F['after']['seconds'][q])}"
+
+    fams = e15["by"]["family"]
+    rows = ["| E15's crossed instances | Instances | Whole front exact, before → after | Fastest point certified, "
+            "before → after | Gaps certified, before → after | Median time, before → after | "
+            "95% quantile of the time, before → after |", "|---|--:|--:|--:|--:|--:|--:|"]
+    groups = [(f"`{f}`", fams[f]) for f in sorted(fams)]
+    groups += [("both families", e15["all"]), ("both, two planes or more", e15["two_planes_or_more"])]
+    for name, F in groups:
+        rows.append(f"| {name} | {F['instances']:,} | {arrow(F, 'exact')} | {arrow(F, 'fastest_certified')} | "
+                    f"{arrow(F, 'gaps_certified')} | {times(F, 'median')} | {times(F, 'p95')} |")
+
+    # The before arm is today's solver without the program: E15's counts plus what E16 and E17 added.
+    old15 = json.loads((results / "E15_coverage" / "summary.json").read_text())["metrics"]["by_family"]
+    e16 = json.loads((results / "E16_one_plane" / "summary.json").read_text())["metrics"]["families"]
+    e17 = json.loads((results / "E17_run_configs" / "summary.json").read_text())["metrics"]["families"]
+    added = all(fams[f]["before"]["exact"]["count"] == old15[f]["exact"]["count"]
+                + e16[f]["after"]["exact"]["count"] - e16[f]["before"]["exact"]["count"]
+                + e17[f]["after"]["certified_exact"]["count"] - e17[f]["before"]["certified_exact"]["count"]
+                for f in fams)
+    certs = [e15["certificates"], e18["certificates"]]
+    total = sum(c["certificates"] for c in certs)
+    both = sum(min(c["cpp"].get("accepted", 0), c["lean"].get("accepted", 0)) for c in certs)
+    accepted = f"all {total:,}" if both == total else f"{both:,} of {total:,}"
+    rows += ["", f"{e15['instances']:,} instances: E15's {z['e15']['draws_per_cell']} draws in each of its "
+             f"{z['e15']['cells_per_family']} cells, on its two crossed families. *Before* is "
+             f"`{z['arms']['before']}`, the supergradient ascent alone"
+             + (": its whole fronts exact are E15's, plus those that the one-plane bound (E16) and the run "
+                "configurations (E17) added" if added else "") + "; *after* is the default command. "
+             f"Both checkers accept {accepted} certificates that the after arm writes, on these instances and "
+             "on E18's. The times are one run per arm on a shared machine: indicative.", ""]
+
+    by = e15["by"]
+    rows += ["| By | Instances | Whole front exact, before → after |", "|---|--:|--:|"]
+    for key, label in (("n", "n"), ("p", "p")):
+        for v in sorted(by[key], key=int):
+            rows.append(f"| ${label} = {v}$ | {by[key][v]['instances']:,} | {arrow(by[key][v], 'exact')} |")
+
+    names = {"a": "a: the flow model of all plans has a better plan", "b1": "b1: prices of Proposition 3.8 exist",
+             "b2": "b2: prices exist on the instance's own central table only", "b3": "b3: the fractional flow model only",
+             "c": "c: beyond the fractional flow model", "d": "d: undecided", "unknown": "not an item of E18"}
+    if set(e18["by_class"]) - set(names):
+        raise SystemExit(f"pages: E19 has E18 classes this page does not name: {set(e18['by_class']) - set(names)}")
+    same = e18["before_arm_differs_from_e18_items"] == 0
+    rows += ["", "| Items that `zeno` left uncertified on E18's instances, by E18's class | Items | Certified after |",
+             "|---|--:|--:|"]
+    for k, d in e18["by_class"].items():
+        if d["of"]:
+            rows.append(f"| {names[k]} | {d['of']:,} | {d['count']:,} |")
+    fr = e18["fronts"]["both"]
+    b, a = fr["before"]["exact"]["count"], fr["after"]["exact"]["count"]
+    rows += ["", f"{e18['instances']:,} instances, those of E18. The before arm leaves "
+             + (f"uncertified exactly E18's {e18['uncertified_items_before']:,} items" if same else
+                f"{e18['uncertified_items_before']:,} items uncertified, not exactly E18's")
+             + f". Whole fronts exact: {b:,} before, {a:,} after.", ""]
+
+    tl, mu = m["time_limited"], m["mutants"]
+    rows += ["E18's instances are draws of E15's cells, so the questions count them in both parts.", "",
+             "| Question | Instances, both parts | Result |", "|---|--:|---|",
+             f"| Is an item certified after one where the flow model of all plans has a better plan (E18's class a)? | "
+             f"{e18['by_class']['a']['of']:,} items of class a | {len(m['contradictions']):,} |",
+             f"| Where neither run reached the time limit, do the arms differ in their points, or does an item "
+             f"certified before lose its certificate after? | {e15['instances'] + e18['instances'] - tl['instances']:,} | "
+             f"{m['problems_count'] + m['lost_items_count']:,} |",
+             f"| Where a run reached the time limit (`--refine-seconds`), do they? | {tl['instances']:,} | "
+             f"{len(tl['different_points']):,} with different points; {len(tl['lost_items']):,} items certified "
+             "before only |",
+             f"| Does a checker accept a mutated certificate that must be rejected? | {mu['must_reject']:,} of "
+             f"{mu['generated']:,} mutants of {mu['bases']:,} certificates with the program's prices | "
+             f"{len(mu['unsound_acceptances']):,} accepted |",
+             f"| Does an instance fail? | {e15['instances'] + e18['instances']:,} | {m['failed']:,} |"]
+    (SITE / "_results-price-program.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -613,6 +701,7 @@ def main() -> None:
     coverage_experiment()
     one_plane_experiment()
     run_configs_experiment()
+    price_program_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()

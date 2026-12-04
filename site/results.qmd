@@ -69,6 +69,9 @@ half with a crossed pair. Its numbers come from `experiments/results/E14_price_b
 
 {{< include _results-price.md >}}
 
+E14 ran with the price search of the time, a supergradient ascent. `zeno` now solves a linear
+program for the prices first ([below](#price-program)).
+
 ## Coverage over n, p and t {#coverage}
 
 For two planes or more, no theorem gives the front of a crossed instance whose central flights violate
@@ -94,6 +97,10 @@ divide $t$, the fastest point is often left open, and the sample counts how ofte
 through central flights exists there. In E15, `zeno`'s plans flew no central flight, so it reported
 a bracket rather than a guess. For one passenger more than planes it now builds plans through
 central flights as well ([below](#run-configs)).
+
+E15 measured the solver of the time. Three experiments solve some of its instances again, before and
+after a change: the one-plane bound (E16), the plans through central flights (E17) and the linear program
+of the prices (E19). E19, the last, runs the solver with all three.
 
 ### One plane {#one-plane}
 
@@ -128,7 +135,36 @@ give each family by $n$ and by $p$:
 The flow model is solved only on E15's smallest cells with $t = p + 1$: $n \le 4$ and
 $(p, t) = (2, 3)$ or $(3, 4)$. Its rows hold for those cells, not for larger ones. That these plans
 give the whole front for $t = p + 1$ under the triangle inequality is a theorem of the working note
-proved on paper, not in Lean, and nothing `zeno` reports rests on it.
+proved on paper, not in Lean, and nothing `zeno` reports rests on it. E17 ran before the linear
+program of the prices: both its arms searched the prices by supergradient ascent.
+
+### Prices by linear program {#price-program}
+
+On a crossed instance, `zeno` certifies a gap or the fastest point with the price bound
+({{< node "Proposition 3.8" >}}) only when it finds prices that reach the gap's cost. Experiment
+E18 ([README](https://github.com/aquemy/ZenoSolver/blob/master/experiments/E18_gap_diagnosis/README.md))
+took every fastest point and gap that `zeno` left uncertified on the first draws of E15's smaller
+cells, and asked what was missing: a plan, which the flow model of all plans finds; prices, when a linear program on
+the least central table that (T) allows proves the bound, so prices that both checkers accept
+exist; or a bound of another kind. Where prices existed, the supergradient ascent had missed them.
+`zeno` now solves that linear program itself, and runs the ascent only where the program stops at
+its work limit ([how](solver/algorithm.qmd#nonsymmetric)). The program decides only which prices
+are tried: each set goes through the checkers' exact evaluation before it is used. Experiment E19
+solves E15's crossed instances and E18's again, without the program
+(`--switches price-program=off`) and with it. Its numbers come from
+`experiments/results/E19_price_program/summary.json`, and
+[its tables](https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E19_price_program/tables.md)
+give each family by $n$, $p$ and $t - p$:
+
+{{< include _results-price-program.md >}}
+
+Within the time limit, the program changes which gaps are certified, not the points. A run that
+reaches the time limit (`--refine-seconds`) stops refining and searching prices by the wall clock,
+so the instances where a run did are counted apart. The shares hold for E15's grid and its two
+crossed families. On E18's instances, every item still
+uncertified is in another of E18's classes: a better plan exists, the prices would need the
+instance's own central table, which a certificate does not hold, no bound of the fractional flow
+model closes it, or E18 could not decide.
 
 ## The test and timing suites
 
