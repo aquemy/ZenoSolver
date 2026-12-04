@@ -323,18 +323,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../instances/index.html"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -345,11 +333,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../instances/index.html"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../solver/install.html" aria-current="page"> 
 <span class="menu-text">Solver</span></a>
@@ -505,7 +505,7 @@ window.Quarto = {
 </header>
 
 
-<p>ZenoSolver has two independent parts. The <strong>C++ solver</strong> <code>zeno</code> and its library compute fronts and write certificates. The <strong>Lean 4 project</strong> in <code>lean/</code> holds the formalization, the verified checker <code>zeno-check</code> and the verified solver <code>zeno-front</code>. Neither needs the other to build. The end-to-end tests use both.</p>
+<p>ZenoSolver has two parts. The <strong>C++ solver</strong> <code>zeno</code> and its library compute fronts and write certificates. The <strong>Lean 4 project</strong> in <code>lean/</code> holds the formalization, the verified checker <code>zeno-check</code> and the verified solver <code>zeno-front</code>. Each part builds without the other. The end-to-end tests use both.</p>
 <section id="the-c-solver" class="level2">
 <h2 class="anchored" data-anchor-id="the-c-solver">The C++ solver</h2>
 <section id="requirements" class="level3">
@@ -513,16 +513,16 @@ window.Quarto = {
 <ul>
 <li>CMake ≥ 3.21;</li>
 <li>a C++23 compiler: GCC ≥ 13, Clang ≥ 16 or Apple Clang ≥ 15;</li>
-<li>optionally Doxygen, for the API documentation (<code>ZS_BUILD_DOC</code>).</li>
+<li>Doxygen, optional, for the API documentation (<code>ZS_BUILD_DOC</code>).</li>
 </ul>
-<p>The solver has no other dependency. The benchmarks fetch Google Benchmark v1.9.1 when they are enabled.</p>
+<p>There is no other dependency. With <code>ZS_BUILD_BENCHMARKS</code>, CMake fetches Google Benchmark v1.9.1.</p>
 </section>
 <section id="build-with-the-presets" class="level3">
 <h3 class="anchored" data-anchor-id="build-with-the-presets">Build with the presets</h3>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--preset</span> release</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> <span class="at">--preset</span> release</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ctest</span> <span class="at">--preset</span> release</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The binaries go to <code>build/&lt;preset&gt;/</code>, so <code>zeno</code> is <code>build/release/zeno</code>. Without presets:</p>
+<p>The binaries go to <code>build/&lt;preset&gt;/</code>: <code>zeno</code> is <code>build/release/zeno</code>. Without presets:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">-S</span> . <span class="at">-B</span> build/default <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build/default <span class="at">-j</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>The presets are defined in <code>CMakePresets.json</code>:</p>
 <table class="caption-top table">
@@ -561,7 +561,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Each configure preset has a build preset of the same name, and <code>release</code>, <code>dev</code> and <code>asan</code> have a test preset. To build the solver alone, without the tests, the oracle and the golden suite:</p>
+<p>Each configure preset has a build preset of the same name. <code>release</code>, <code>dev</code> and <code>asan</code> also have a test preset. To build the solver alone, without the tests, the oracle and the golden suite:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--preset</span> release <span class="at">-DZS_BUILD_TESTS</span><span class="op">=</span>OFF</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> build/release <span class="at">--target</span> zeno</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
@@ -648,7 +648,7 @@ window.Quarto = {
 <td>The brute-force oracle that produced the golden fronts (<code>tests/oracle</code>), with <code>ZS_BUILD_TESTS</code>.</td>
 </tr>
 <tr class="even">
-<td><code>ut-zeno-core</code>, <code>ut-oracle</code>, <code>ut-pddl</code></td>
+<td><code>ut-zeno-core</code>, <code>ut-aligned</code>, <code>ut-work</code>, <code>ut-price</code>, <code>ut-no-handover</code>, <code>ut-one-plane</code>, <code>ut-run-configs</code>, <code>ut-stats</code>, <code>ut-pddl</code>, <code>ut-oracle</code></td>
 <td>Unit and property tests, with <code>ZS_BUILD_TESTS</code>.</td>
 </tr>
 <tr class="odd">
@@ -664,8 +664,12 @@ window.Quarto = {
 </section>
 <section id="tests" class="level3">
 <h3 class="anchored" data-anchor-id="tests">Tests</h3>
-<p><code>ctest --preset release</code> runs the golden suite and the unit tests. The golden tests compare the front of <code>zeno</code> with fronts computed by the brute-force oracle, and check that <code>zeno check</code> accepts the certificate of each (<a href="../instances/suites.html#golden">golden suite</a>). <code>ut-zeno-core</code> compares the exact solver with a second, independent oracle (<code>tests/oracle/partitionEnum.hpp</code>) on random instances, and checks metamorphic properties: permuting cities, or adding dominated or duplicate cities, changes nothing; scaling durations or costs scales the front; adding <span class="math inline">\(a\)</span> to every cost adds <span class="math inline">\(s \cdot a\)</span> to every front cost. <code>ut-zeno-core &lt;trials&gt; &lt;maxN&gt; &lt;maxT&gt; &lt;maxP&gt; &lt;maxS&gt;</code> runs a larger sweep.</p>
-<p>The certificate reader and checker are fuzzed (<code>tests/fuzz/fuzz_certificate.cpp</code>). CTest replays the seed corpus on every platform, and CI runs libFuzzer with ASan and UBSan for two minutes on every pull request:</p>
+<p><code>ctest --preset release</code> runs the golden suite and the unit tests.</p>
+<ul>
+<li>The golden tests compare the front of <code>zeno</code> with the front computed by the brute-force oracle, and check that <code>zeno check</code> accepts the certificate of each instance (<a href="../instances/suites.html#golden">golden suite</a>).</li>
+<li><code>ut-zeno-core</code> compares the exact solver with a second, independent oracle (<code>tests/oracle/partitionEnum.hpp</code>) on random instances. It also checks metamorphic properties: permuting cities, or adding dominated or duplicate cities, changes nothing; scaling durations or costs scales the front; adding <span class="math inline">\(a\)</span> to every cost adds <span class="math inline">\(s \cdot a\)</span> to every front cost. <code>ut-zeno-core &lt;trials&gt; &lt;maxN&gt; &lt;maxT&gt; &lt;maxP&gt; &lt;maxS&gt;</code> runs a larger sweep.</li>
+<li>The certificate reader and checker are fuzzed (<code>tests/fuzz/fuzz_certificate.cpp</code>). CTest replays the seed corpus on every platform. CI runs libFuzzer with ASan and UBSan for two minutes on every pull request. The fuzzer is configured with:</li>
+</ul>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">-S</span> . <span class="at">-B</span> build/fuzz <span class="at">-DCMAKE_CXX_COMPILER</span><span class="op">=</span>clang++ <span class="dt">\</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">-DZS_BUILD_FUZZERS</span><span class="op">=</span>ON <span class="at">-DZS_SANITIZERS</span><span class="op">=</span><span class="st">"address;undefined"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
@@ -679,8 +683,8 @@ window.Quarto = {
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> build zeno-check     <span class="co"># the compiled checker (first build compiles Mathlib's C code, ~1.5 min)</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> build zeno-front     <span class="co"># the verified solver</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> test/run.sh          <span class="co"># check the test certificates against their expected verdicts</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The executables are written to <code>lean/.lake/build/bin/</code>. The Mathlib cache takes several gigabytes. When a second checkout of the repository already has it, copying <code>lean/.lake/packages</code> from there (copy-on-write, <code>cp -c</code> on APFS) avoids a second download; <code>lake build</code> then compiles only <code>ZenoFront</code>.</p>
-<p>The axiom audit fails if any declaration of a <code>ZenoFront</code> module uses an axiom other than <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; in particular it rejects <code>sorryAx</code> and <code>native_decide</code> (<a href="../solver/lean.html#trust">Lean tools</a>).</p>
+<p>The executables are written to <code>lean/.lake/build/bin/</code>. The Mathlib cache takes several gigabytes. If another checkout of the repository already has it, copy <code>lean/.lake/packages</code> from there (copy-on-write, <code>cp -c</code> on APFS) instead of downloading it again; <code>lake build</code> then compiles only <code>ZenoFront</code>.</p>
+<p>The axiom audit fails if a declaration of a <code>ZenoFront</code> module uses an axiom other than <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. It rejects <code>sorryAx</code> and <code>native_decide</code> (<a href="../solver/lean.html#trust">Lean tools</a>).</p>
 <section id="end-to-end" class="level3">
 <h3 class="anchored" data-anchor-id="end-to-end">End to end</h3>
 <p>From the repository root, with both parts built:</p>
@@ -690,18 +694,24 @@ window.Quarto = {
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># zeno-front against zeno front on the golden, quick and three regime instances</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> lean/test/front.sh build/release/zeno lean/.lake/build/bin/zeno-front <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> <span class="dt">\</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tests/golden/instances.txt|tests/golden/data"</span> <span class="st">"bench/instances/quick.txt|bench/instances/data"</span> <span class="dt">\</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"lean/test/front-regimes.list|bench/instances/data"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"lean/test/front-regimes.list|bench/instances/data"</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># zeno-front --no-handover against zeno --no-handover: the same instances and 200 random ones</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> lean/test/front-nh.sh build/release/zeno lean/.lake/build/bin/zeno-front <span class="st">"</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span><span class="st">"</span> 200 <span class="dt">\</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tests/golden/instances.txt|tests/golden/data"</span> <span class="st">"bench/instances/quick.txt|bench/instances/data"</span> <span class="dt">\</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"lean/test/front-regimes.list|bench/instances/data"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="continuous-integration" class="level2">
 <h2 class="anchored" data-anchor-id="continuous-integration">Continuous integration</h2>
-<p>Every pull request is built and tested on Linux (GCC, Clang) and macOS, and once more under the sanitizers (<code>.github/workflows/ci.yml</code>). <code>.github/workflows/lean.yml</code> builds the Lean project, runs the axiom audit, a <code>grep</code> for <code>sorry</code> and <code>admit</code>, and the end-to-end checks, on every push and pull request that touches <code>lean/**</code> or the C++ solver. <code>.github/workflows/bench.yml</code> runs the benchmarks (<a href="../results.html#ci">results</a>).</p>
+<p><code>.github/workflows/ci.yml</code> builds and tests every pull request on Linux (GCC, Clang) and macOS, and once more under the sanitizers. <code>.github/workflows/lean.yml</code> builds the Lean project, runs the axiom audit, a <code>grep</code> for <code>sorry</code> and <code>admit</code>, and the end-to-end checks, on every pull request that touches <code>lean/**</code> or the C++ solver. <code>.github/workflows/bench.yml</code> runs the benchmarks (<a href="../results.html#ci">results</a>).</p>
 </section>
 <section id="this-website" class="level2">
 <h2 class="anchored" data-anchor-id="this-website">This website</h2>
-<p>The site is a <a href="https://quarto.org">Quarto</a> project in <code>site/</code>, rendered into <code>docs/</code>, which GitHub Pages serves from <code>master</code>. With Quarto, a TeX distribution (for the PDF) and a built Lean project:</p>
+<p>The site is a <a href="https://quarto.org">Quarto</a> project in <code>site/</code>, rendered into <code>docs/</code>, which GitHub Pages serves from <code>master</code>. The build needs Quarto, Python ≥ 3.11, XeLaTeX for the blueprint PDF, and a built Lean project unless <code>--no-lean</code> is given:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> site/build.sh             <span class="co"># regenerate the blueprint and the tables, render into docs/</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> site/build.sh <span class="at">--no-lean</span>   <span class="co"># reuse site/lean-status.json instead of querying Lean</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>With a built <code>build/release/zeno</code>, the build also recomputes the help text, the PDDL example, the plans, the instance fronts and the algorithm figures; without one it keeps the committed copies. With <code>SUITE_SRC</code> set to the release folder of the benchmark suite, it regenerates the data of the <a href="../suite/v1/index.html">suite explorer</a>; without it, it keeps <code>site/suite/v1/data/</code>.</p>
 
 
 </section>

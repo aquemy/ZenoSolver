@@ -66,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../instances/evaluate.html" rel="next">
+<link href="../instances/model.html" rel="next">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -325,18 +325,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -347,11 +335,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -422,12 +422,6 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluate a planner</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../instances/model.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Model and data files</span></a>
   </div>
@@ -472,7 +466,8 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#golden" id="toc-golden" class="nav-link active" data-scroll-target="#golden">Golden instances</a></li>
+  <li><a href="#catalogue" id="toc-catalogue" class="nav-link active" data-scroll-target="#catalogue">The catalogue</a></li>
+  <li><a href="#golden" id="toc-golden" class="nav-link" data-scroll-target="#golden">Golden instances</a></li>
   <li><a href="#paper-table1" id="toc-paper-table1" class="nav-link" data-scroll-target="#paper-table1">n = t, two planes</a></li>
   <li><a href="#quick" id="toc-quick" class="nav-link" data-scroll-target="#quick">Quick suite</a></li>
   <li><a href="#regimes" id="toc-regimes" class="nav-link" data-scroll-target="#regimes">Regimes</a></li>
@@ -517,24 +512,27 @@ window.Quarto = {
 
 <!-- The fronts are computed by zeno: python3 site/gen_fronts.py writes instances/fronts.json and
      instances/_catalogue.md (the sections below). js/catalogue.js draws the cards. -->
-<p>Each card below plots the Pareto front of one instance as computed by zeno: cost on the horizontal axis, makespan on the vertical one, and a staircase through the front’s points. Moving right along the staircase trades a higher cost for a shorter makespan. Hover a point for its values, or <em>Enlarge</em> a card for a larger plot and the table of its points. A card names the instance as its suite does and gives the arguments zeno runs, from which any front can be recomputed:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">build/release/zeno</span> <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-C</span> 3 <span class="at">-D</span> 3</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The instances come from the regression tests (the golden instances), the test and timing suites, and a few metric instances whose cities are random points in the plane or on a sphere. How they are built is documented on the sub-pages:</p>
+<p>These pages describe how instances are built and written, and the solver’s own test and timing suites. They are not the benchmark. To run a planner, take the instances of the <a href="../suite/v1/index.html">benchmark suite</a> and follow <a href="../instances/evaluate.html">Plans and scoring</a>.</p>
 <ul>
-<li><a href="../instances/evaluate.html">Evaluate a planner</a>: write the problems, run a planner, and score its runs against the exact fronts.</li>
-<li><a href="../instances/model.html">Model and data files</a>: what an instance is, and the 2-line and 3-line data files.</li>
+<li><a href="../instances/evaluate.html">Plans and scoring</a>: what a planner is given and returns, how its plans are checked, and how a run is scored.</li>
+<li><a href="../instances/model.html">Model and data files</a>: what an instance is, and the data files <code>-d</code> reads.</li>
 <li><a href="../instances/generator.html">Generator</a>: the families <code>-C</code>, <code>-D</code>, <code>-E</code>, <code>-W</code>, and the scale options.</li>
 <li><a href="../instances/pddl.html">PDDL</a>: the domain file and the problems <code>zeno pddl</code> writes.</li>
-<li><a href="../instances/suites.html">Test and timing suites</a>: the suite files, the golden instances, and what each one measures.</li>
-<li><a href="../instances/known-fronts.html">Instances with known fronts</a>: closed forms and fronts checked by an exhaustive oracle.</li>
+<li><a href="../instances/suites.html">Test and timing suites</a>: the suite files, the golden instances and the Lean test sets.</li>
+<li><a href="../instances/known-fronts.html">Instances with known fronts</a>: closed forms, and fronts checked by an exhaustive oracle.</li>
 <li><a href="../instances/sizing.html">Size guidance</a>: how large an instance zeno solves, and what drives the time.</li>
 </ul>
-<p>All instances here but one are symmetric, and their fronts are exact. The non-symmetric metric instance (<code>--hubs apart</code>) is marked <em>bracket</em>: zeno prints the plans it achieves and reports on its standard error which gaps its lower bounds certify; for this instance they do not certify them all.</p>
+<section id="catalogue" class="level2">
+<h2 class="anchored" data-anchor-id="catalogue">The catalogue</h2>
+<p>Each card plots the Pareto front of one instance, as computed by zeno: cost on the horizontal axis, makespan on the vertical one, and a staircase through the points. Hover a point for its values, or <em>Enlarge</em> a card for a larger plot and the table of its points. A card names the instance as its suite does and gives the arguments zeno runs, from which the front can be recomputed:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">build/release/zeno</span> <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-C</span> 3 <span class="at">-D</span> 3</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The cards cover the golden instances, the test and timing suites, and a few metric instances whose cities are random points in the plane or on a sphere. All but one are symmetric, and their fronts are exact. The non-symmetric metric instance (<code>--hubs apart</code>) is marked <em>bracket</em>: zeno prints the plans it achieves and reports on its standard error which gaps its lower bounds certify; on this instance they do not certify them all.</p>
 <div id="zs-catalogue" data-zs-fronts="fronts.json">
 
 </div>
 <!-- Generated by site/gen_fronts.py; do not edit. -->
 <p>97 instances in 12 groups, 6,357 front points in all.</p>
+</section>
 <section id="golden" class="level2">
 <h2 class="anchored" data-anchor-id="golden">Golden instances</h2>
 <p>Small symmetric instances (<span class="math inline">\(t \le 5\)</span>) whose fronts were also computed by the brute-force oracle (<code>tests/oracle</code>); zeno’s regression tests compare against them. The <code>-C</code>/<code>-D</code> suffix of a name is historical: the arguments are what zeno runs. 27 instances; source <code>tests/golden/instances.txt</code>.</p>
@@ -1042,8 +1040,8 @@ window.Quarto = {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../instances/evaluate.html" class="pagination-link" aria-label="Evaluate a planner">
-        <span class="nav-page-text">Evaluate a planner</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../instances/model.html" class="pagination-link" aria-label="Model and data files">
+        <span class="nav-page-text">Model and data files</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

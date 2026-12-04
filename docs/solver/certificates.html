@@ -289,18 +289,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../instances/index.html"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -311,11 +299,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../instances/index.html"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../solver/install.html" aria-current="page"> 
 <span class="menu-text">Solver</span></a>
@@ -434,7 +434,7 @@ window.Quarto = {
   <li><a href="#a-certificate-that-rests-on-the-work-bound" id="toc-a-certificate-that-rests-on-the-work-bound" class="nav-link" data-scroll-target="#a-certificate-that-rests-on-the-work-bound">A certificate that rests on the work bound</a></li>
   <li><a href="#a-certificate-that-rests-on-the-price-bound" id="toc-a-certificate-that-rests-on-the-price-bound" class="nav-link" data-scroll-target="#a-certificate-that-rests-on-the-price-bound">A certificate that rests on the price bound</a></li>
   <li><a href="#central" id="toc-central" class="nav-link" data-scroll-target="#central">A certificate that lists central flights</a></li>
-  <li><a href="#the-specification" id="toc-the-specification" class="nav-link" data-scroll-target="#the-specification">The specification</a>
+  <li><a href="#specification" id="toc-specification" class="nav-link" data-scroll-target="#specification">The specification</a>
   <ul class="collapse">
   <li><a href="#what-a-certificate-proves" id="toc-what-a-certificate-proves" class="nav-link" data-scroll-target="#what-a-certificate-proves">What a certificate proves</a></li>
   <li><a href="#syntax" id="toc-syntax" class="nav-link" data-scroll-target="#syntax">Syntax</a></li>
@@ -469,8 +469,8 @@ window.Quarto = {
 </header>
 
 
-<p>A certificate lists one plan per front point and one lower bound per gap between consecutive points. A checker that verifies its four obligations has proved that the list is the Pareto front, without trusting the solver (<a href="../proofs.html#node-theorem-8-1">Theorem 8.1</a>). <code>zeno --certificate FILE</code> writes one, <code>zeno check FILE</code> verifies it (<a href="../solver/cli.html#check">command line</a>), and so does the Lean checker <code>zeno-check</code>, whose acceptance is backed by a kernel-checked soundness theorem (<a href="../solver/lean.html#zeno-check">Lean tools</a>).</p>
-<p>The rest of this page is <code>doc/certificate-format.md</code>, the specification both checkers follow, included as it stands in the repository.</p>
+<p>A certificate lists one plan per front point and one lower bound per gap between consecutive points. A checker that verifies its four obligations has proved that the list is the Pareto front, without trusting the solver (<a href="../proofs.html#node-theorem-8-1">Theorem 8.1</a>). <code>zeno --certificate FILE</code> writes one. <code>zeno check FILE</code> verifies it (<a href="../solver/cli.html#check">command line</a>), and so does the Lean checker <code>zeno-check</code>, whose acceptance is backed by a kernel-checked soundness theorem (<a href="../solver/lean.html#zeno-check">Lean tools</a>).</p>
+<p>The four examples below are certificates that <code>zeno</code> writes. The last section is the <a href="#specification">specification</a> that both checkers follow, <code>doc/certificate-format.md</code>, included as it stands in the repository.</p>
 <section id="a-small-certificate" class="level2">
 <h2 class="anchored" data-anchor-id="a-small-certificate">A small certificate</h2>
 <p><code>zeno -n 2 -t 5 -p 2 -d tests/golden/data/lpt-counterexample.dat --certificate lpt.cert</code> writes, for <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>:</p>
@@ -493,7 +493,7 @@ plane 1 …
 lower-bounds 5
 …
 end</code></pre>
-<p>The points are listed by increasing makespan. <code>assume S</code> only: every gap of this front is closed by the relaxation <span class="math inline">\(L\)</span>, so the certificate holds for central flights of any duration. Both checkers accept it:</p>
+<p>The points are listed by increasing makespan. The certificate lists <code>assume S</code> only: the relaxation <span class="math inline">\(L\)</span> closes every gap, so the certificate holds for central flights of any duration. Both checkers accept it:</p>
 <pre class="text"><code>$ zeno check lpt.cert
 certificate accepted, assuming S
 $ lake exe zeno-check lpt.cert
@@ -501,7 +501,7 @@ accepted: the 6 points are the Pareto front (all gaps relaxed: for every central
 </section>
 <section id="a-certificate-that-rests-on-the-work-bound" class="level2">
 <h2 class="anchored" data-anchor-id="a-certificate-that-rests-on-the-work-bound">A certificate that rests on the work bound</h2>
-<p>Format v2 certifies non-symmetric fronts. Its first point may rest on the work bound of <a href="../proofs.html#node-proposition-3-7">Proposition 3.7</a>: every plan has makespan at least <span class="math inline">\(W = \lceil (2t - p)\,\min_i (d_i + \bar d_i)/p\rceil\)</span> when the central flights satisfy the hub triangles (T). A certificate does not hold the central flights, so it lists the assumption <code>T</code>, and the checkers recompute <span class="math inline">\(W\)</span> from <code>d</code> and <code>dbar</code>. On the crossed instance <span class="math inline">\(d = (1, 4, 5)\)</span>, <span class="math inline">\(\bar d = (9, 4, 5)\)</span>, <span class="math inline">\(c = (9, 6, 5)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span> (<code>tests/aligned/work-crossed.dat</code>, whose table satisfies the triangle inequality), <span class="math inline">\(W = \lceil 4 \cdot 8 / 2\rceil = 16\)</span> is the makespan of the fastest plan, and the two gaps are closed by the relaxation:</p>
+<p>Version 2 certifies non-symmetric fronts. Its first point may rest on the work bound of <a href="../proofs.html#node-proposition-3-7">Proposition 3.7</a>: every plan has makespan at least <span class="math inline">\(W = \lceil (2t - p)\,\min_i (d_i + \bar d_i)/p\rceil\)</span> when the central flights satisfy the hub triangles (T). A certificate does not hold the central flights, so it lists the assumption <code>T</code>, and the checkers recompute <span class="math inline">\(W\)</span> from <code>d</code> and <code>dbar</code>. On the crossed instance <span class="math inline">\(d = (1, 4, 5)\)</span>, <span class="math inline">\(\bar d = (9, 4, 5)\)</span>, <span class="math inline">\(c = (9, 6, 5)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span> (<code>tests/aligned/work-crossed.dat</code>, whose table satisfies the triangle inequality), <span class="math inline">\(W = \lceil 4 \cdot 8 / 2\rceil = 16\)</span> is the makespan of the fastest plan, and the two gaps are closed by the relaxation:</p>
 <pre class="text"><code>zeno-certificate 2
 instance 3 3 2
 d 1 4 5
@@ -521,13 +521,14 @@ lower-bounds 2
 end</code></pre>
 <pre class="text"><code>$ zeno check work-crossed.cert
 certificate accepted, assuming T
+…
 $ lake exe zeno-check work-crossed.cert
 accepted: the 3 points are the Pareto front of all feasible plans (version 2, fastest work, all gaps relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_work)</code></pre>
 <p>The Lean theorem is <a href="../proofs.html#node-theorem-8-9">Theorem 8.9</a>. Without <code>T</code> (or <code>T+AL</code>, which states (T) as well) both checkers reject the certificate, and they reject <code>fastest work</code> whenever the first makespan is not <span class="math inline">\(W\)</span>.</p>
 </section>
 <section id="a-certificate-that-rests-on-the-price-bound" class="level2">
 <h2 class="anchored" data-anchor-id="a-certificate-that-rests-on-the-price-bound">A certificate that rests on the price bound</h2>
-<p>The gaps and the first point of a v2 certificate may also rest on the price bound of <a href="../proofs.html#node-proposition-3-8">Proposition 3.8</a>. The certificate gives a level <span class="math inline">\(M\)</span>, a denominator <span class="math inline">\(q\)</span> and prices <span class="math inline">\(\mu\)</span> on some flights. Each plane pays <span class="math inline">\(q\)</span> times the landing costs of its walk minus the prices of its flights, and each passenger the prices of a route, which gives <span class="math inline">\(\text{cost} \ge \lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil\)</span> for every plan of makespan at most <span class="math inline">\(M\)</span>. A certificate does not hold the central flights, so the checkers compute the walk bound <span class="math inline">\(V\)</span> and the route bound <span class="math inline">\(\rho\)</span> on the least table that the hub triangles (T) allow, <span class="math inline">\(\max(|d_i - d_j|, |\bar d_i - \bar d_j|)\)</span>, by dynamic programming, then check every inequality of both, one flight and one time at a time. Under (T) every central flight lasts at least as long, so the bound holds for the instance’s table, and the certificate lists <code>T</code> (or <code>T+AL</code>).</p>
+<p>The gaps and the first point of a version 2 certificate may also rest on the price bound of <a href="../proofs.html#node-proposition-3-8">Proposition 3.8</a>. The certificate gives a level <span class="math inline">\(M\)</span>, a denominator <span class="math inline">\(q\)</span> and prices <span class="math inline">\(\mu\)</span> on some flights. Every plan of makespan at most <span class="math inline">\(M\)</span> then costs at least <span class="math inline">\(\lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil\)</span>, with <span class="math inline">\(V\)</span> the walk bound and <span class="math inline">\(\rho\)</span> the route bound. The checkers compute both on the least central table that (T) allows and check every inequality (the kind <code>price</code> of the <a href="#specification">specification</a>); the certificate lists <code>T</code> (or <code>T+AL</code>).</p>
 <p>On the crossed instance <span class="math inline">\(d = (2, 1, 4)\)</span>, <span class="math inline">\(\bar d = (8, 6, 6)\)</span>, <span class="math inline">\(c = (1, 6, 6)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, with central flights of 2, 2 and 3 (<code>tests/aligned/price-crossed.dat</code>), lemma R and the work bound leave the first point and the three gaps open: <code>zeno --switches price-bound=off</code> reports a bracket. With the price bound, prices certify all four, and the front is exact:</p>
 <pre class="text"><code>zeno-certificate 2
 instance 3 3 2
@@ -551,13 +552,14 @@ end</code></pre>
 <p>Gap 3 reads: at level <span class="math inline">\(M = 25\)</span>, with <span class="math inline">\(q = 1\)</span> and six prices (<code>0 1 1</code>: 1 on the flight from <span class="math inline">\(C_I\)</span> to city 1; <code>4</code> is <span class="math inline">\(C_G\)</span>), every plan of makespan below 26 costs at least 9. The first point is ruled out with the weights <span class="math inline">\(-\mu\)</span> at level 18: no plan has makespan at most 18.</p>
 <pre class="text"><code>$ zeno check price-crossed.cert
 certificate accepted, assuming T
+…
 $ lake exe zeno-check price-crossed.cert
 accepted: the 4 points are the Pareto front of all feasible plans (version 2, fastest price, 3 price gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_price)</code></pre>
-<p>The Lean theorem is <a href="../proofs.html#node-theorem-8-10">Theorem 8.10</a>. The dynamic programs are not proved: only the checks are, and they imply the hypotheses of Proposition 3.8. Both checkers reject the certificate without <code>T</code> (or <code>T+AL</code>), at a level other than <span class="math inline">\(M_{i+1} - 1\)</span>, when a price breaks an inequality (a self-loop priced above <span class="math inline">\(q\,c\)</span> makes a cycle of duration 0 with negative weight), and when the bound falls below the cost of the point before the gap.</p>
+<p>The Lean theorem is <a href="../proofs.html#node-theorem-8-10">Theorem 8.10</a>. The dynamic programs are not proved: only the checks are, and they imply the hypotheses of Proposition 3.8.</p>
 </section>
 <section id="central" class="level2">
 <h2 class="anchored" data-anchor-id="central">A certificate that lists central flights</h2>
-<p>The plans of the certificates above fly between a hub and a central city only, so they are feasible whatever the central flights. For <span class="math inline">\(t = p + 1\)</span>, <code>zeno</code> also builds plans that fly between central cities (<a href="../solver/cli.html#front">command line</a>), and such a plan is feasible only for the tables that give its central flights their durations. Its certificate lists them in a block <code>central</code>, after the line <code>c</code>. On the instance of <a href="../proofs.html#node-example-5-10">Example 5.10</a> (<code>tests/aligned/example-5-10.dat</code>: <span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), the plan of the first point flies from city 2 to city 1 (the leg <code>2 1 3 5 0</code>):</p>
+<p>The plans of the certificates above fly between a hub and a central city only, so they are feasible whatever the central flights. For <span class="math inline">\(t = p + 1\)</span>, <code>zeno</code> also builds plans that fly between central cities (<a href="../solver/cli.html#run-configurations">command line</a>). Such a plan is feasible only for the tables that give its central flights their durations, so its certificate lists them in a block <code>central</code>, after the line <code>c</code>. On the instance of <a href="../proofs.html#node-example-5-10">Example 5.10</a> (<code>tests/aligned/example-5-10.dat</code>: <span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), the plan of the first point flies from city 2 to city 1 (the leg <code>2 1 3 5 0</code>):</p>
 <pre class="text"><code>zeno-certificate 2
 instance 2 3 2
 d 1 3
@@ -588,10 +590,10 @@ central: the plans fly 1 listed central flight with the listed durations (checke
 …
 $ lake exe zeno-check ex510.cert
 accepted: the 2 points are the Pareto front of all feasible plans (version 2 with 1 central flight(s), fastest work: for every central flight table satisfying the hub triangles (T) that agrees with the listed central flights; ZenoFront.CentralCert.check_sound_listed)</code></pre>
-<p>The statement is for fewer tables than without the block: those that satisfy (T) and give the flight between cities 1 and 2 the duration 2. The bounds are the same as in a certificate without the block, and do not read it. The Lean theorem is <a href="../proofs.html#node-theorem-8-12">Theorem 8.12</a>. Both checkers reject a leg between central cities that is not listed or does not last the listed duration, a pair listed twice, and an entry that no table satisfying the listed assumptions can have (here, under <code>T</code>, a duration below <span class="math inline">\(\max(|d_1 - d_2|, |\bar d_1 - \bar d_2|) = 2\)</span>).</p>
+<p>The statement is for fewer tables than without the block: those that satisfy (T) and give the flight between cities 1 and 2 the duration 2. The bounds are the same as without the block, and do not read it. The Lean theorem is <a href="../proofs.html#node-theorem-8-12">Theorem 8.12</a>. Here, under <code>T</code>, the checkers reject an entry for cities 1 and 2 with a duration below <span class="math inline">\(\max(|d_1 - d_2|, |\bar d_1 - \bar d_2|) = 2\)</span>.</p>
 </section>
-<section id="the-specification" class="level2">
-<h2 class="anchored" data-anchor-id="the-specification">The specification</h2>
+<section id="specification" class="level2">
+<h2 class="anchored" data-anchor-id="specification">The specification</h2>
 <p><code>zeno --certificate FILE</code> writes, next to the front, a certificate that a checker can verify without trusting the solver. The reference checker is <code>zeno check FILE</code>; the Lean checker in <code>lean/</code> (<code>lake exe zeno-check FILE</code>), whose soundness is proved in Lean, reads the same format. This page defines the format and what a checker must verify. The proofs behind each obligation are in <code>doc/theory/exact-front.md</code>.</p>
 <section id="what-a-certificate-proves" class="level3">
 <h3 class="anchored" data-anchor-id="what-a-certificate-proves">What a certificate proves</h3>

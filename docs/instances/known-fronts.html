@@ -324,18 +324,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -346,11 +334,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -421,12 +421,6 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluate a planner</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../instances/model.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Model and data files</span></a>
   </div>
@@ -488,7 +482,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Instances with known fronts</h1>
-<p class="subtitle lead">Closed forms, the Table 1 family, and small instances with checked fronts</p>
+<p class="subtitle lead">Closed forms, the family n = t, p = 2, and small instances with checked fronts</p>
 </div>
 
 
@@ -505,10 +499,11 @@ window.Quarto = {
 </header>
 
 
-<p>Some instances have fronts known independently of <code>zeno</code>: in closed form, or computed by an exhaustive oracle. They are the natural test cases for a planner or another solver.</p>
+<p>Some instances have fronts known independently of <code>zeno</code>: in closed form, or computed by an exhaustive oracle. They are test cases for solvers. To evaluate a planner, use the <a href="../suite/v1/index.html">benchmark suite</a>.</p>
 <section id="linear" class="level2">
 <h2 class="anchored" data-anchor-id="linear">The linear family (default generator)</h2>
-<p>With the default options (<code>-C 3 -D 3</code>) and <code>-r r</code>, the generator builds <span class="math inline">\(d_i = r\,(n + 1 - i)\)</span> and <span class="math inline">\(c_i = r\,i\)</span> for <span class="math inline">\(i = 1, \dots, n\)</span>; numbering the cities by increasing duration, <span class="math inline">\(d_i = r\,i\)</span> and <span class="math inline">\(c_i = r\,(n + 1 - i)\)</span>. Cost is affine and decreasing in duration, and the order of the cities does not matter to the front. Revision 2 of the theory note gave the front in closed form (its Theorem 10.1, with a written proof). Revision 3 removed it with every claim about generator families, so the formula is not part of the machine-checked theory; it agrees with <code>zeno</code> on the 603 instances of experiment E9. Let <span class="math inline">\(s = 2t - p\)</span>, <span class="math inline">\(\kappa = \lceil s/p \rceil\)</span>, <span class="math inline">\(q_0 = \lfloor s/p \rfloor\)</span>, <span class="math inline">\(\rho = s - p q_0\)</span>, and <span class="math display">\[\Phi(T) = (p - \rho)\min(T,\ n q_0) + \rho \min(T,\ n(q_0 + 1)).\]</span> Then the front is <span class="math display">\[\mathcal F = \big\{\big(r\,((n+1)\,s - \Phi(T)),\ 2rT\big) : \kappa \le T \le n\kappa\big\},\]</span> with <strong><span class="math inline">\((n - 1)\kappa + 1\)</span> points</strong>, every <span class="math inline">\(T\)</span> in the range being a breakpoint. The written proof needs only (S): the front is the same <strong>whatever the central flights</strong>, and every certificate of this family has only <code>relaxed</code> gaps. In general, the formula covers <span class="math inline">\(d_i = i\)</span> and <span class="math inline">\(c_i = \alpha - \beta i\)</span> with <span class="math inline">\(\beta &gt; 0\)</span> and <span class="math inline">\(\alpha \ge \beta n\)</span>.</p>
+<p>With the default options (<code>-C 3 -D 3</code>) and <code>-r r</code>, the generator builds <span class="math inline">\(d_i = r\,(n + 1 - i)\)</span> and <span class="math inline">\(c_i = r\,i\)</span> for <span class="math inline">\(i = 1, \dots, n\)</span>; numbering the cities by increasing duration, <span class="math inline">\(d_i = r\,i\)</span> and <span class="math inline">\(c_i = r\,(n + 1 - i)\)</span>. Cost is affine and decreasing in duration, and the order of the cities does not matter to the front.</p>
+<p>The closed form below was proved in an earlier revision of the theory note, by a written proof that needs only (S). It is not part of the current note, nor machine-checked. It agrees with <code>zeno</code> on 603 instances of the family. Let <span class="math inline">\(s = 2t - p\)</span>, <span class="math inline">\(\kappa = \lceil s/p \rceil\)</span>, <span class="math inline">\(q_0 = \lfloor s/p \rfloor\)</span>, <span class="math inline">\(\rho = s - p q_0\)</span>, and <span class="math display">\[\Phi(T) = (p - \rho)\min(T,\ n q_0) + \rho \min(T,\ n(q_0 + 1)).\]</span> Then the front is <span class="math display">\[\mathcal F = \big\{\big(r\,((n+1)\,s - \Phi(T)),\ 2rT\big) : \kappa \le T \le n\kappa\big\},\]</span> with <strong><span class="math inline">\((n - 1)\kappa + 1\)</span> points</strong>, every <span class="math inline">\(T\)</span> in the range being a breakpoint. Since the proof needs only (S), the front is the same whatever the central flights, and on the 603 instances every certificate has only <code>relaxed</code> gaps. The formula covers <span class="math inline">\(d_i = i\)</span> and <span class="math inline">\(c_i = \alpha - \beta i\)</span> with <span class="math inline">\(\beta &gt; 0\)</span> and <span class="math inline">\(\alpha \ge \beta n\)</span>.</p>
 <p>The same in Python, by increasing cost as <code>zeno</code> prints it:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> linear_front(n, t, p, r<span class="op">=</span><span class="dv">1</span>):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Front of zeno -n n -t t -p p -r r (default generator), by the closed form above."""</span></span>
@@ -517,11 +512,10 @@ window.Quarto = {
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    kappa <span class="op">=</span> <span class="op">-</span>(<span class="op">-</span>s <span class="op">//</span> p)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    phi <span class="op">=</span> <span class="kw">lambda</span> T: (p <span class="op">-</span> rho) <span class="op">*</span> <span class="bu">min</span>(T, n <span class="op">*</span> q0) <span class="op">+</span> rho <span class="op">*</span> <span class="bu">min</span>(T, n <span class="op">*</span> (q0 <span class="op">+</span> <span class="dv">1</span>))</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sorted</span>((r <span class="op">*</span> ((n <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> s <span class="op">-</span> phi(T)), <span class="dv">2</span> <span class="op">*</span> r <span class="op">*</span> T) <span class="cf">for</span> T <span class="kw">in</span> <span class="bu">range</span>(kappa, n <span class="op">*</span> kappa <span class="op">+</span> <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>It agrees with <code>zeno</code> point for point on, among others, <code>-n 10 -t 8 -p 3</code> (46 points), <code>-n 7 -t 5 -p 4</code> (13), <code>-n 5 -t 9 -p 4 -r 3</code> (17), <code>-n 20 -t 6 -p 2 -r 7</code> (96) and <code>-n 12 -t 13 -p 5</code> (56). The note’s own check compared the closed form with the link-forest DP on 336 instances and 5,844 levels.</p>
-<p>The count matches the suite: the <code>regimes</code> instances have fronts of 399 (<span class="math inline">\(n = 200\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>), 540 (<span class="math inline">\(n = 50\)</span>, <span class="math inline">\(t = 30\)</span>, <span class="math inline">\(p = 5\)</span>) and 1,090 points (<span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>), each <span class="math inline">\((n-1)\kappa + 1\)</span>.</p>
+<p>It agrees with <code>zeno</code> point for point on, among others, <code>-n 10 -t 8 -p 3</code> (46 points), <code>-n 7 -t 5 -p 4</code> (13), <code>-n 5 -t 9 -p 4 -r 3</code> (17), <code>-n 20 -t 6 -p 2 -r 7</code> (96) and <code>-n 12 -t 13 -p 5</code> (56). The <code>regimes</code> instances have fronts of 399 (<span class="math inline">\(n = 200\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>), 540 (<span class="math inline">\(n = 50\)</span>, <span class="math inline">\(t = 30\)</span>, <span class="math inline">\(p = 5\)</span>) and 1,090 points (<span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>), each <span class="math inline">\((n-1)\kappa + 1\)</span>.</p>
 <section id="table1" class="level3">
 <h3 class="anchored" data-anchor-id="table1">The family <code>-n N -t N -p 2</code></h3>
-<p>For <span class="math inline">\(n = t = N\)</span> and <span class="math inline">\(p = 2\)</span>: <span class="math inline">\(s = 2N - 2\)</span>, <span class="math inline">\(\kappa = q_0 = N - 1\)</span> and <span class="math inline">\(\rho = 0\)</span>, so <span class="math inline">\(\Phi(T) = 2T\)</span> on the range and <span class="math display">\[\mathcal F = \{(2(N^2 - 1) - 2T,\ 2T) : N - 1 \le T \le N(N-1)\}.\]</span> Every point has cost + makespan <span class="math inline">\(= 2(N^2 - 1)\)</span>. The front runs from <span class="math inline">\((2N(N-1),\ 2(N-1))\)</span>, the fastest, to <span class="math inline">\((2(N-1),\ 2N(N-1))\)</span>, the cheapest, and has exactly <span class="math display">\[(N-1)^2 + 1 \text{ points}.\]</span> <code>zeno</code> reproduces it for every <span class="math inline">\(N\)</span> up to 50 (2,402 points at <span class="math inline">\(N = 50\)</span>). The timing suite <code>paper-table1</code> holds <span class="math inline">\(N = 3, \dots, 10\)</span>:</p>
+<p>For <span class="math inline">\(n = t = N\)</span> and <span class="math inline">\(p = 2\)</span>: <span class="math inline">\(s = 2N - 2\)</span>, <span class="math inline">\(\kappa = q_0 = N - 1\)</span> and <span class="math inline">\(\rho = 0\)</span>, so <span class="math inline">\(\Phi(T) = 2T\)</span> on the range and <span class="math display">\[\mathcal F = \{(2(N^2 - 1) - 2T,\ 2T) : N - 1 \le T \le N(N-1)\}.\]</span> Every point has cost + makespan <span class="math inline">\(= 2(N^2 - 1)\)</span>. The front runs from <span class="math inline">\((2N(N-1),\ 2(N-1))\)</span>, the fastest, to <span class="math inline">\((2(N-1),\ 2N(N-1))\)</span>, the cheapest, and has exactly <span class="math display">\[(N-1)^2 + 1 \text{ points}.\]</span> <code>zeno</code> reproduces it for every <span class="math inline">\(N\)</span> up to 50 (2,402 points at <span class="math inline">\(N = 50\)</span>). A timing suite holds <span class="math inline">\(N = 3, \dots, 10\)</span> (<a href="../instances/suites.html#bench">suites</a>):</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -576,24 +570,24 @@ window.Quarto = {
 </section>
 <section id="what-the-closed-form-does-not-cover" class="level3">
 <h3 class="anchored" data-anchor-id="what-the-closed-form-does-not-cover">What the closed form does not cover</h3>
-<p><strong>Offset progressions</strong> <span class="math inline">\(d_i = a + bi\)</span> with <span class="math inline">\(a &gt; 0\)</span>: <span class="math inline">\(G\)</span> need not be convex and <span class="math inline">\(L &lt; E\)</span> occurs. With <span class="math inline">\(d = (5, 7, 9, 11)\)</span>, <span class="math inline">\(c_i = 24 - 2d_i\)</span>, <span class="math inline">\(t = 7\)</span> and <span class="math inline">\(p = 4\)</span>, <span class="math inline">\(L(20) = 80 &lt; E(20) = 84\)</span>.</p>
+<p><strong>Offset progressions</strong> <span class="math inline">\(d_i = a + bi\)</span> with <span class="math inline">\(a &gt; 0\)</span>. There the lower bound <span class="math inline">\(L\)</span> can lie below the least cost <span class="math inline">\(E\)</span> of a level (<a href="../solver/algorithm.html#bracket">the bracket</a>). With <span class="math inline">\(d = (5, 7, 9, 11)\)</span>, <span class="math inline">\(c_i = 24 - 2d_i\)</span>, <span class="math inline">\(t = 7\)</span> and <span class="math inline">\(p = 4\)</span>, <span class="math inline">\(L(20) = 80 &lt; E(20) = 84\)</span>, and the certificate needs a <code>forest</code> gap there.</p>
 </section>
 </section>
 <section id="ends" class="level2">
 <h2 class="anchored" data-anchor-id="ends">The ends of every front</h2>
-<p>Whatever the family, under (S), <a href="../proofs.html#node-proposition-3-6">Proposition 3.6</a> bounds the two ends of the front: every plan has makespan at least <span class="math inline">\(2\,d_{\min}\,\kappa\)</span> and costs at least <span class="math inline">\(s\,c_{\min}\)</span>. Certificates rely on both bounds (obligations 2 and 4 of the <a href="../solver/certificates.html">format</a>). Both are attained:</p>
+<p>Under (S), <a href="../proofs.html#node-proposition-3-6">Proposition 3.6</a> bounds the two ends of the front: every plan has makespan at least <span class="math inline">\(2\,d_{\min}\,\kappa\)</span> and costs at least <span class="math inline">\(s\,c_{\min}\)</span>. Certificates rely on both bounds (obligations 2 and 4 of the <a href="../solver/certificates.html">format</a>). Both are attained:</p>
 <ul>
 <li>the fastest makespan is <span class="math inline">\(M_1 = 2\,d_{\min}\,\kappa\)</span>;</li>
 <li>the cheapest cost is <span class="math inline">\(s\,c_{\min}\)</span>, reached first at makespan <span class="math inline">\(2\,d_{\rm cheap}\,\kappa\)</span>, where <span class="math inline">\(d_{\rm cheap}\)</span> is the shortest duration among the cheapest cities.</li>
 </ul>
-<p>Revision 2 of the note proved the attainment; revision 3 keeps only the bounds, and every certificate checks its end points against them.</p>
+<p>Only the bounds are machine-checked. Attainment was proved in an earlier revision of the theory note, by a written proof. Every certificate checks its end points against the bounds.</p>
 </section>
 <section id="checked" class="level2">
 <h2 class="anchored" data-anchor-id="checked">Small instances with checked fronts</h2>
 <ul>
 <li><p><strong>The 27 golden instances</strong> (<a href="../instances/suites.html#golden">suites</a>): fronts of the exhaustive oracle, in <code>tests/golden/fronts/</code>.</p></li>
 <li><p><strong>The LPT counterexample</strong>, <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>: six points, (160, 80), (200, 72), (240, 64), (260, 60), (280, 56) and (320, 48). A greedy schedule misses (260, 60). This front is proved in Lean by the kernel alone, for every table of central flights (<code>Examples.lptCounterexample_front</code>, <a href="../proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>).</p></li>
-<li><p><strong>Proposition 5.7</strong>, non-symmetric: <span class="math inline">\(d = (3, 19)\)</span>, <span class="math inline">\(\bar d = (3, 11)\)</span>, <span class="math inline">\(c = (5, 1)\)</span>, <span class="math inline">\(t = 7\)</span>, <span class="math inline">\(p = 4\)</span>, with any central flights satisfying (A1-NS). The front is (10, 90), (14, 74), (18, 68), (22, 66), (26, 52), (34, 42), (38, 36), (42, 30), (50, 18), as (cost, makespan). An exhaustive search over all plans (937 million states) gives the same front. It is the instance on which waiting is harmful: the role-load bound alone stays below the front, and two of its gaps are closed only by the <code>search</code> kind (<a href="../proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span>).</p></li>
+<li><p><strong>Proposition 5.7</strong>, non-symmetric: <span class="math inline">\(d = (3, 19)\)</span>, <span class="math inline">\(\bar d = (3, 11)\)</span>, <span class="math inline">\(c = (5, 1)\)</span>, <span class="math inline">\(t = 7\)</span>, <span class="math inline">\(p = 4\)</span>, with any central flights satisfying (A1-NS). The front is (10, 90), (14, 74), (18, 68), (22, 66), (26, 52), (34, 42), (38, 36), (42, 30), (50, 18), as (cost, makespan). An exhaustive search over all plans (937 million states) gives the same front. Waiting is harmful on this instance: the role-load bound alone stays below the front, and two of its gaps are closed only by the <code>search</code> kind (<a href="../proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span>).</p></li>
 <li><p><strong>Zero costs</strong>, <span class="math inline">\(n = 1\)</span>, <span class="math inline">\(d_1 = 1\)</span>, <span class="math inline">\(c_1 = 0\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 3\)</span>: the front is the single point (0, 6), and plans with more than <span class="math inline">\(s\)</span> landings also reach it (<a href="../proofs.html#node-example-4-6" title="Theory note, §4">Example 4.6</a> <span class="badge ok">machine-checked</span>).</p></li>
 <li><p><strong>An aligned instance</strong>, non-symmetric: <span class="math inline">\(d = (4, 6, 9)\)</span>, <span class="math inline">\(\bar d = (5, 7, 8)\)</span>, <span class="math inline">\(c = (9, 4, 1)\)</span>, <span class="math inline">\(t = 4\)</span>, <span class="math inline">\(p = 2\)</span>, and central flights <span class="math inline">\(d_c(1, 2) = 3\)</span>, <span class="math inline">\(d_c(1, 3) = 5\)</span>, <span class="math inline">\(d_c(2, 3) = 3\)</span>. Every central flight is shorter than both detours through the hubs, so (A1-NS) fails, but the flights satisfy the hub triangles (T) and the hubs rank the cities alike. <code>zeno</code> finds 13 points, (6, 51), (9, 49), (12, 47), (15, 45), (18, 43), (21, 41), (24, 39), (29, 37), (34, 35), (39, 33), (44, 31), (49, 29) and (54, 27), and reports “the front is exact, assuming T+AL” (<a href="../proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>). Its certificate lists <code>T+AL</code>, <code>zeno check</code> accepts it, and the Lean checker is proved sound for such certificates (<a href="../proofs.html#node-theorem-8-8" title="Theory note, §8">Theorem 8.8</a> <span class="badge ok">machine-checked</span>). The data file, for <code>zeno -n 3 -t 4 -p 2 -d aligned.dat</code>:</p>
 <pre class="text"><code>4 6 9

@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../instances/evaluate.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -79,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles/site.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -258,18 +259,6 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../instances/index.html"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -280,11 +269,23 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../instances/index.html"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -330,10 +331,39 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../suite/index.html">Benchmark suite</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plans and scoring</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../suite/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Benchmark suite</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
@@ -369,10 +399,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The MultiZeno benchmark suite is a set of bi-objective planning instances (cost and makespan) for comparing planners. Each one is drawn on a map, comes with its exact Pareto front or, in its open part, with proved bounds, and belongs to a grid of families, sizes and front shapes, or to a pair that isolates one difficulty. The instances were chosen by a fixed rule from a seeded pool, before any method ran on them.</p>
+<p>The MultiZeno benchmark suite is a set of bi-objective planning instances, cost against makespan, for comparing planners. Each instance is drawn on a map. It comes with its exact Pareto front or, in the open part of the suite, with proved bounds. It belongs to a grid of families, sizes and front shapes, or to a pair that isolates one difficulty. The instances were chosen by a fixed rule from a seeded pool, before any method ran on them. <a href="../instances/evaluate.html">Plans and scoring</a> says how to run a planner on them and score its plans.</p>
 <section id="versions" class="level2">
 <h2 class="anchored" data-anchor-id="versions">Versions</h2>
-<p>Each major version has its own address, which does not change: a result reported on v1 can always be checked against <a href="../suite/v1/index.html">suite/v1/</a>. The page of a version shows its latest revision.</p>
+<p>Each major version has a fixed address: a result reported on v1 can always be checked against <a href="../suite/v1/index.html">suite/v1/</a>. The page of a version shows its latest revision.</p>
 <!-- generated by site/gen_suite.py from the suite's release; do not edit -->
 <table class="caption-top table">
 <thead>
@@ -396,11 +426,11 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Within a major version, a revision only adds descriptors or files. The instances and their fronts never change, so results stay comparable across revisions. Errors are published as errata. A new major version changes the instances; it gets a new address, and the earlier versions stay online.</p>
+<p>Within a major version, a revision only adds descriptors or files. The instances and their fronts do not change, so results stay comparable across revisions. Errors are published as errata. A new major version changes the instances; it gets a new address, and the earlier versions stay online.</p>
 </section>
 <section id="not-to-be-confused-with" class="level2">
 <h2 class="anchored" data-anchor-id="not-to-be-confused-with">Not to be confused with</h2>
-<p>The <a href="../instances/suites.html">test and timing suites</a> of the solver’s repository, which test and time exact solvers and were not designed as a benchmark.</p>
+<p>The <a href="../instances/suites.html">test and timing suites</a> of the repository test and time exact solvers. They were not designed as a benchmark.</p>
 
 
 </section>
@@ -818,6 +848,15 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../instances/evaluate.html" class="pagination-link" aria-label="Plans and scoring">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Plans and scoring</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

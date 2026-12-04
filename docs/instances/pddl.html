@@ -324,18 +324,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -346,11 +334,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -417,12 +417,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../instances/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Instances</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluate a planner</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -503,10 +497,10 @@ window.Quarto = {
 </header>
 
 
-<p>MultiZenoTravel was designed as a benchmark for multi-objective temporal planners. <code>zeno pddl</code> writes any instance as a PDDL 2.1 problem for the domain in <code>pddl/</code>, with its exact front as comments, so that a planner’s output can be scored against the true front (<a href="../instances/evaluate.html">Evaluate a planner</a>).</p>
+<p><code>zeno pddl</code> writes an instance as a PDDL 2.1 problem for the domain in <code>pddl/</code>. To run a planner on the benchmark, take the problems and fronts of the <a href="../suite/v1/index.html">benchmark suite</a> and follow <a href="../instances/evaluate.html">Plans and scoring</a>.</p>
 <section id="the-domain" class="level2">
 <h2 class="anchored" data-anchor-id="the-domain">The domain</h2>
-<p><code>pddl/multi-zeno-travel.pddl</code> (PDDL 2.1 level 3: durative actions and numeric fluents), as it stands in the repository:</p>
+<p><code>pddl/multi-zeno-travel.pddl</code> (PDDL 2.1 level 3: durative actions and numeric fluents):</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode lisp code-with-copy"><code class="sourceCode commonlisp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">; MultiZenoTravel domain (PDDL 2.1, level 3: durative actions and numeric fluents).</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">; Cities: city0 is the initial city C_I, city1..cityN are the central cities,</span></span>
@@ -563,12 +557,7 @@ window.Quarto = {
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    :effect (<span class="kw">and</span> (at start (<span class="kw">not</span> (at ?a ?from)))</span>
 <span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>                 (at end (at ?a ?to))</span>
 <span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>                 (at end (increase (total-cost) (citythreat ?to))))))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<ul>
-<li><code>fly</code> lasts <code>(timeTerre ?from ?to)</code>. Its conditions, both at the start, are that the plane is at <code>?from</code> and that <code>(route ?from ?to)</code> holds. It adds <code>(citythreat ?to)</code> to <code>total-cost</code> when it lands.</li>
-<li><code>route</code> is a static predicate: it holds for the pairs of cities joined by a flight, which are the pairs with a <code>timeTerre</code> value. There is no flight between <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span>, nor from a city to itself, and <code>timeTerre</code> is undefined there. Without <code>route</code>, a planner that reads an undefined fluent as 0 can fly from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span> in no time. A numeric condition such as <code>(&gt; (timeTerre ?from ?to) 0)</code> would not do, since a flight may last 0 and several planners do not support numeric conditions.</li>
-<li><code>board</code> and <code>debark</code> are instantaneous, and <code>(libre ?a)</code> holds while plane <code>?a</code> is empty, which enforces capacity one.</li>
-<li>The metric minimises <code>total-time</code> and <code>total-cost</code> together.</li>
-</ul>
+<p>The header comments give the conventions. <code>route</code> is static: there is no flight between <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span>, nor from a city to itself, and <code>timeTerre</code> is undefined there. A numeric condition such as <code>(&gt; (timeTerre ?from ?to) 0)</code> could not replace <code>route</code>: a flight may last 0, and several planners do not support numeric conditions. The metric, in each problem, minimises <code>total-time</code> and <code>total-cost</code> together.</p>
 </section>
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">Problems</h2>
@@ -636,24 +625,22 @@ window.Quarto = {
 <span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="co">; 10 4</span></span>
 <span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="co">; 12 3</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
-<li><code>city0</code> is <span class="math inline">\(C_I\)</span>, <code>city1</code>…<code>cityN</code> the central cities, <code>city(N+1)</code> is <span class="math inline">\(C_G\)</span>; <code>citythreat</code> is the landing cost, 0 for both hubs.</li>
-<li><code>timeTerre</code> is written for both orders of every pair: <span class="math inline">\(d_i\)</span> between <span class="math inline">\(C_I\)</span> and <span class="math inline">\(i\)</span>, <span class="math inline">\(\bar d_i\)</span> between <span class="math inline">\(C_G\)</span> and <span class="math inline">\(i\)</span>, and <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span> between two central cities. Central flights are never faster than through a hub, so every problem satisfies (A1) when symmetric and (A1-NS) otherwise. They are written for every pair, so the file is quadratic in <span class="math inline">\(n\)</span>.</li>
+<li><code>timeTerre</code> is written for both orders of every pair: <span class="math inline">\(d_i\)</span> between <span class="math inline">\(C_I\)</span> and <span class="math inline">\(i\)</span>, <span class="math inline">\(\bar d_i\)</span> between <span class="math inline">\(C_G\)</span> and <span class="math inline">\(i\)</span>. Between two central cities it is the instance’s central table, when it has one: a <code>central</code> block in the data file (<a href="../instances/model.html#data-files">data files</a>), or the distances of a metric instance. Without a table, a central flight lasts <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>, never faster than through a hub, and the problem satisfies (A1) when symmetric and (A1-NS) otherwise. With a table, it satisfies them only if the table does.</li>
 <li>Every <code>timeTerre</code> line is followed by the <code>(route a b)</code> fact of the same pair, and there is no other <code>route</code> fact.</li>
-<li>Every person and every plane starts in <span class="math inline">\(C_I\)</span>, and the goal puts all of them in <span class="math inline">\(C_G\)</span>.</li>
-<li>The trailing comments list the durations (both sides when non-symmetric), the costs, and, for a symmetric instance without <code>--no-front</code>, the Pareto front as <code>makespan cost</code> lines. Note the order: makespan first, the reverse of <code>zeno front</code>’s <code>cost makespan</code>.</li>
+<li>The trailing comments list the durations (both sides when non-symmetric), the costs, the central table when the instance has one, and, for a symmetric instance without <code>--no-front</code>, the Pareto front as <code>makespan cost</code> lines: makespan first, the reverse of <code>zeno front</code>’s <code>cost makespan</code>. If the central table satisfies neither (A1) nor (AΔ) and the front may not be exact, <code>zeno pddl</code> warns and writes no front.</li>
 </ul>
 </section>
 <section id="plane-goals" class="level2">
 <h2 class="anchored" data-anchor-id="plane-goals">Plane goals</h2>
-<p>The goal requires every <strong>plane</strong> to end in <span class="math inline">\(C_G\)</span> as well as every person. Problem files written before plane goals were added (pull request #9) only constrain the persons: planes may end anywhere, and the makespan is the last arrival. For symmetric instances under (A1) that variant has the same front (<a href="../proofs.html#node-theorem-4-5">Theorem 4.5</a>, machine-checked), so the fronts in old files remain valid. The Lean checker covers it too, for certificates of version 1 (<code>Cert.check_sound_anywhere</code>).</p>
+<p>The goal requires every <strong>plane</strong> to end in <span class="math inline">\(C_G\)</span>, as well as every person. In the variant where the goal constrains only the persons, planes may end anywhere and the makespan is the last arrival. For symmetric instances under (A1) the variant has the same front (<a href="../proofs.html#node-theorem-4-5">Theorem 4.5</a>, machine-checked), and the Lean checker is proved sound for it on certificates of version 1 (<code>Cert.check_sound_anywhere</code>).</p>
 </section>
 <section id="semantics" class="level2">
 <h2 class="anchored" data-anchor-id="semantics">Makespan semantics</h2>
-<p><code>board</code> and <code>debark</code> take no time in the model. Under the ε-separation of PDDL 2.1, a planner’s plan with <span class="math inline">\(k\)</span> actions on its critical path ends at <span class="math inline">\(M + O(k\varepsilon)\)</span>, where <span class="math inline">\(M\)</span> is the sum of the flight durations on that path. ZenoSolver reports <span class="math inline">\(M\)</span>, the makespan in the limit <span class="math inline">\(\varepsilon \to 0\)</span>. Revision 2 of the note argued the correspondence in both directions (its Statement 1.2, a sketch); revision 3 removed it, and §1.3 of the note now describes the encoding and claims nothing about PDDL plans. The fronts of the note are those of the plans of its model (<a href="../proofs.html#node-theorem-4-5">Theorem 4.5</a>, <a href="../proofs.html#node-corollary-5-6">Corollary 5.6</a>), a model that abstracts the domain (§1.3 of the note). Whether PDDL planners and VAL accept zero-duration actions is not checked.</p>
+<p>The makespan of the model ignores the ε-separation of PDDL 2.1 between dependent actions, as the domain header states. A plan with <span class="math inline">\(k\)</span> actions on its critical path ends at <span class="math inline">\(M + O(k\varepsilon)\)</span>, where <span class="math inline">\(M\)</span> is the sum of the flight durations on that path; ZenoSolver reports <span class="math inline">\(M\)</span>. The scorer recovers <span class="math inline">\(M\)</span> from a PDDL plan with <code>--floor-makespan</code> (<a href="../instances/evaluate.html#makespan">Plans and scoring</a>). The fronts are those of the plans of the model (<a href="../proofs.html#node-theorem-4-5">Theorem 4.5</a>, <a href="../proofs.html#node-corollary-5-6">Corollary 5.6</a>), which abstracts the domain (§1.3 of the theory note). The theory proves nothing about PDDL plans themselves. Whether PDDL planners and VAL accept zero-duration actions is not checked.</p>
 </section>
 <section id="size" class="level2">
 <h2 class="anchored" data-anchor-id="size">Size</h2>
-<p>The writer is quadratic in <span class="math inline">\(n\)</span>, because of the central flights: about <span class="math inline">\(n^2\)</span> <code>timeTerre</code> lines and as many <code>route</code> facts. On an Apple M4 Max, a problem with <span class="math inline">\(n = 1000\)</span> is written in 0.46 s and takes 78 MB. Without <code>--no-front</code>, <code>zeno pddl</code> also solves the instance first, which adds its solve time (<a href="../instances/sizing.html">size guidance</a>).</p>
+<p>The writer is quadratic in <span class="math inline">\(n\)</span>, because of the central flights: about <span class="math inline">\(n^2\)</span> <code>timeTerre</code> lines and as many <code>route</code> facts. On an Apple M4 Max, a problem with <span class="math inline">\(n = 1000\)</span> is written in 0.46 s and takes 78 MB. Without <code>--no-front</code>, <code>zeno pddl</code> first solves a symmetric instance, which adds its solve time (<a href="../instances/sizing.html">size guidance</a>).</p>
 
 
 </section>

@@ -289,18 +289,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -311,11 +299,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -382,12 +382,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../instances/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Instances</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluate a planner</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -467,7 +461,7 @@ window.Quarto = {
 </header>
 
 
-<p>Without <code>-d</code>, <code>zeno</code> builds the instance with a family of generating functions, from the options <code>-n -t -p -C -D -E -W -r -j -k -l -m -x -y</code> (<a href="../solver/cli.html#instance-options">command line</a>). Every option means what its name says: <code>-C</code> sets the <strong>costs</strong>, <code>-D</code> the <strong>durations</strong>, <code>-E</code> the <strong><span class="math inline">\(C_I\)</span>-side</strong> and <code>-W</code> the <strong><span class="math inline">\(C_G\)</span>-side</strong> durations. The construction is <code>legacy::buildInstance</code> (<code>src/zeno/legacy_input.cpp</code>).</p>
+<p>Without <code>-d</code>, <code>zeno</code> builds the instance from generating functions and the options <code>-n -t -p -C -D -E -W -r -j -k -l -m -x -y</code> (<a href="../solver/cli.html#instance-options">command line</a>). <code>-C</code> sets the <strong>costs</strong>, <code>-D</code> the <strong>durations</strong>, <code>-E</code> the <strong><span class="math inline">\(C_I\)</span>-side</strong> and <code>-W</code> the <strong><span class="math inline">\(C_G\)</span>-side</strong> durations. The construction is <code>legacy::buildInstance</code> (<code>src/zeno/legacy_input.cpp</code>).</p>
 <section id="generating-functions" class="level2">
 <h2 class="anchored" data-anchor-id="generating-functions">Generating functions</h2>
 <p><code>-C</code>, <code>-D</code>, <code>-E</code> and <code>-W</code> each take a code:</p>
@@ -521,11 +515,11 @@ window.Quarto = {
 <li>Costs on increasing arguments, durations on <strong>decreasing</strong> ones: <span class="math display">\[c_i = x\,f_C(\lfloor j\,i + k \rfloor) + y, \qquad d_i = x\,f_D(\lfloor l\,(n+1-i) + m \rfloor) + y.\]</span> With <code>-E</code> and <code>-W</code> (both needed; <code>-D</code> is then ignored) the instance is non-symmetric: <span class="math display">\[d_i = x\,f_E(\lfloor l\,(n+1-i) + m \rfloor) + y, \qquad \bar d_i = x\,f_W(\lfloor l\,(n+1-i) + m \rfloor) + y.\]</span> Otherwise <span class="math inline">\(\bar d = d\)</span>.</li>
 <li>Every value is multiplied by <span class="math inline">\(r\)</span> and truncated toward zero: <span class="math inline">\(v \leftarrow \operatorname{trunc}(r\,v)\)</span>. <code>-r 100</code> keeps slowly growing functions such as <span class="math inline">\(\ln\)</span> from collapsing onto a few integers.</li>
 </ol>
-<p>With increasing functions, the first city is the slowest and the cheapest: faster cities cost more, which is what makes the front non-trivial. The order of the cities does not matter to the front.</p>
+<p>With increasing functions, the first city is the slowest and the cheapest: faster cities cost more, which makes the front non-trivial. The order of the cities does not matter to the front.</p>
 </section>
 <section id="examples" class="level2">
 <h2 class="anchored" data-anchor-id="examples">Examples</h2>
-<p>These are the outputs of <code>zeno generate</code> (durations, then costs; 3 lines when non-symmetric):</p>
+<p>Outputs of <code>zeno generate</code> (durations, then costs; 3 lines when non-symmetric):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -560,12 +554,12 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Zero values are allowed and do occur: <span class="math inline">\(\ln 1 = 0\)</span>, so the log family has a city of duration or cost 0.</p>
+<p>Zero values occur: <span class="math inline">\(\ln 1 = 0\)</span>, so the log family has a city of duration or cost 0.</p>
 </section>
 <section id="the-families-in-the-suites" class="level2">
 <h2 class="anchored" data-anchor-id="the-families-in-the-suites">The families in the suites</h2>
 <p>The <code>families</code> suite runs every family on <span class="math inline">\(n = 10\)</span>, <span class="math inline">\(t = 8\)</span>, <span class="math inline">\(p = 3\)</span> (<a href="../instances/suites.html#suite-families">suites</a>): <code>linear</code> (<code>-C 3 -D 3</code>), <code>log</code> (<code>-C 1 -D 1 -r 100</code>), <code>sqrt</code> (<code>-C 2 -D 2 -r 100</code>), <code>pow2</code> (<code>-C 4 -D 4</code>), <code>staircase</code> (<code>-C 5 -D 5 -r 10</code>), and the mixed <code>log-linear</code> (logarithmic durations and linear costs, <code>-C 3 -D 1 -r 100</code>) and <code>sqrt-linear</code> (<code>-C 3 -D 2 -r 100</code>). The default family is the only one with a closed-form front (<a href="../instances/known-fronts.html">known fronts</a>). The others need the general algorithm, and on them a greedy schedule of the landings can miss points.</p>
-<p>Every instance the generator builds without <code>-E</code>/<code>-W</code> is symmetric, and every PDDL problem <code>zeno</code> writes from it satisfies (A1), so its front is exact.</p>
+<p>A generated instance has no central table, so its central flights take the default duration, which satisfies (A1) (<a href="../instances/model.html">model</a>). Without <code>-E</code>/<code>-W</code> it is also symmetric, and its front is exact.</p>
 
 
 </section>
