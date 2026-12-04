@@ -89,8 +89,7 @@ Every result of this note is meant to be machine-checked: Lean proves every asse
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
 (`lean/scripts/CheckAxioms.lean`). Concrete examples are decided by the Lean kernel
 (`decide +kernel`), never by `native_decide`. Declarations live in the namespace `ZenoFront`, in
-`lean/ZenoFront/`. The names given here are those of the development once pull requests #83, #85, #86,
-#88, #89 and #90 are merged. Each name exists in one of them.
+`lean/ZenoFront/`; `lean/README.md` maps the file names cited here to their directories.
 
 * §1 Model: instances, plans, the rounding of rational and real times, the assumptions on central
   flights, fronts, aligned instances.
@@ -416,7 +415,8 @@ respectively.
 visits of type $A$ number one more than those of type $\bar A$. On a closed walk of visits, from a hub
 back to it, they are equally many.
 
-*Lean:* `TChain.countP_isA`, `TRoute.countP_isA`, `TLoop.countP_isA` (Rewire.lean).
+*Lean:* `TChain.countP_isA`, `TRoute.countP_isA`, `TChain.countP_isA_of_closed`, `TLoop.countP_isA`
+(Rewire.lean); the last is the case of a closed walk flown at one time.
 
 *Proof.* Along a sequence of visits from a hub, $\#A + [\text{it ends in } C_I] = \#\bar A + [\text{it
 starts in } C_I]$, by induction on the visits: a visit of type $A$ moves the walk from $C_I$ to $C_G$,
@@ -429,8 +429,8 @@ $C_G$. (b) If the plan has no central flight, every passenger rides a leg $C_I \
 \to C_G$ that leaves no earlier than the first one arrives.
 
 *Lean:* `ToGoal`, `exists_chain`, `Feasible.exists_chains` (ConverseTri.lean);
-`FeasibleAnywhere.exists_chains`, `ToGoal.dst_ne_ci` (Bridge.lean); `exists_transfer_pw`
-(DominationAll.lean).
+`FeasibleAnywhere.exists_chains`, `ToGoal.dst_ne_ci` (Bridge.lean); `exists_transfer_pw` (a route),
+`FeasibleAnywhere.exists_transfer`, `Feasible.exists_transfer` (a plan) (DominationAll.lean).
 
 *Proof.* (a) By item 3 of Definition 1.2, which the variant keeps, the legs carrying the passenger form
 a route from $C_I$ that ends in $C_G$. It leaves $C_I$ at least once. Take its last departure from $C_I$
@@ -581,9 +581,16 @@ In (a), a larger $\Phi$ gives a stronger bound, and no potential has a $\Phi$ ab
 shortest route from $C_I$ to $C_G$. The first inequality of (a) rounds down per plane, before the sum
 over the planes. Under (A1-NS), or under (T) for aligned durations, the bounds of §5 hold as well; (b)
 needs neither, and applies to the instance of Example 5.10, whose two cities are crossed. The solver
-knows the central table, so it takes $\Phi$ the length of the shortest route from $C_I$ to $C_G$ and
-$\varphi_i$ that of the shortest route from $C_I$ to $i$, capped at $\Phi$, a potential for every table;
-a certificate does not hold the table, so its kind `work` uses (b) (Theorem 8.9). Under the hub
+knows the central table, which it requires to be symmetric ($d_c(i, j) = d_c(j, i)$), so it takes
+$\Phi$ the length of the shortest route from $C_I$ to $C_G$ and $\varphi_i$ that of the shortest route
+from $C_I$ to $i$, capped at $\Phi$, and tests the inequalities of (a) on them before it uses the bound.
+Lean proves (a) for every potential, and (b); for a symmetric table it also proves that $\varphi_i =
+\min(\delta_i, \Phi)$ is a potential whenever $\delta_i \le d_i$, $\delta_j \le \delta_i + d_c(i, j)$
+and $\Phi \le \delta_i + \bar d_i$ for all $i$ and $j$ (`Network.isPotential_of_symm`, WorkBound.lean).
+These are the inequalities that the lengths of the shortest routes satisfy; no shortest route is
+defined in Lean, so that step is not formalised. Nothing is claimed here for a table that is not
+symmetric: a potential must satisfy $|\varphi_i - \varphi_j| \le d_c(i, j)$ for both orders of every
+pair. A certificate does not hold the table, so its kind `work` uses (b) (Theorem 8.9). Under the hub
 triangles, through $C_I$ or through $C_G$, the largest value $\Phi$ of a potential is $\Phi_0 = \min_x (d_x +
 \bar d_x)$, the symbol of Proposition 3.9 and Theorem 5.22: (b) gives a potential with that value, and the
 route $C_I \to x \to C_G$ bounds every $\Phi$ by $d_x + \bar d_x$.
@@ -1281,7 +1288,8 @@ feasible plan has cost at most 14 and makespan at most 73.
 
 *Lean:* `Prop65.cfg14`, `Prop65.cfg14_load`, `Prop65.rolesBound_73`, `Prop65.cheapest_roleConfig`,
 `Prop65.search73`, `Prop65.search73_closed`, `Prop65.tmpl_gt_of_cost_lt`,
-`Prop65.cost_ge_of_makespan_le`, `Prop65.prop65`, `Prop65.harmful_waiting` (Counterexamples.lean).
+`Prop65.cost_ge_of_makespan_le`, `Prop65.prop65`, `Prop65.harmful_waiting`,
+`Prop65.front_ne_loadPoints` (Counterexamples.lean).
 
 *Proof.* (a) Plane 1 crosses at city 1 and picks up three times at city 2: $\lambda_1 = 6 + 3 \cdot 22
 = 72$. Planes 2, 3 and 4 cross at city 2 and drop off once at city 2: $\lambda_k = 30 + 38 = 68$. The
@@ -1295,7 +1303,10 @@ arXiv:2304.14659 notes that a plane may have to wait (its §2.1 and §3.2), but 
 stays optimal when only the total duration of each pattern counts (§3.3, p. 14; §4.2, item 1, p. 16), so
 that the front follows from the role loads. Harmful waiting, a pick-up that must wait for the passenger it
 collects, makes this false: by (b) and Lemma 5.5, every template of the configuration of (a) ends after 73,
-above its largest role load 72: its pick-up plane waits.
+above its largest role load 72: its pick-up plane waits. In front form, the front of the instance is
+not the set of the minimal points of (cost, largest role load) over the role configurations with 10
+landings (`Prop65.front_ne_loadPoints`): a minimal such point below that of the configuration of (a)
+has cost at most 14 and largest role load at most 72.
 
 **Definition 5.8 (flight graphs, the reduction).** A *flight graph* $U$ has the hubs $C_I$, $C_G$,
 central vertices $1, \dots, n$, an optional duration $\mathrm{dur}_U(a, b) \in \mathbb N$ for every
@@ -1311,7 +1322,12 @@ arXiv:2304.14659 §2.4 is the clique instance without central flights, with the 
 has one city $v = (i, w, e)$ for every central vertex $i$, every simple path $w$ from $C_I$ to $i$ and
 every simple path $e$ from $i$ to $C_G$ (the paths may pass through a hub), with $d_v = \varphi(w)$,
 $\bar d_v = \varphi(e)$ and $c_v = \omega(w) + \omega(e)$. The paper claims $\mathcal F_U = \mathcal
-F_{f(U)}$.
+F_{f(U)}$. The paper's §2.4 says "all the paths"; *simple* is the reading of this note, under which
+$f(U)$ has finitely many cities, and Example 5.9 refutes the claim in that reading only. With walks that
+repeat a vertex the reduction has infinitely many cities and is not an instance of Definition 1.1:
+nothing is proved about it here. The paper then keeps the non-dominated paths only; in the graph of
+Example 5.9 every central vertex has one simple path from $C_I$ and one to $C_G$, so this changes
+nothing there.
 
 *Lean:* `FlightGraph`, `GFlies`, `GFeasible`, `gAchievable`, `Network.toGraph`, `cliqueGraph`,
 `simplePaths`, `pathDur`, `pathCost`, `VCity`, `vcities`, `Reduced.graph`, `Reduced.c` (Graph.lean).
@@ -1383,7 +1399,9 @@ not the front of the instance.
 `Shuttle.TConfig`, `Shuttle.TConfig.Valid`, `Shuttle.points`, `Shuttle.net_ATri`,
 `Shuttle.not_net_A1NS`, `Shuttle.plan`, `Shuttle.plan_feasible`, `Shuttle.plan_cost`,
 `Shuttle.plan_makespan`, `Shuttle.front_le`, `Shuttle.load_ge`, `Shuttle.points_ge`, `Shuttle.mem_points`,
-`Shuttle.shuttle_misses` (Counterexamples.lean).
+`Shuttle.shuttle_misses`; for the pick-up read as $2\bar d_j$, `Shuttle.shuttleCityCorr`,
+`Shuttle.augmentCorr`, `Shuttle.citiesCorr`, `Shuttle.mem_pointsCorr`, `Shuttle.loadCorr_ge`,
+`Shuttle.pointsCorr_ge`, `Shuttle.shuttleCorr_misses` (Counterexamples.lean).
 
 *Proof.* (AΔ) is a finite check, decided by the kernel; (A1-NS) fails as $2 < \min(d_1 + d_2,\ \bar d_1 +
 \bar d_2) = 4$. The plan is checked by the sound simulator for optional durations, with cost 15 and
@@ -1400,8 +1418,18 @@ instance has a point of makespan at most 8, the two fronts differ. $\square$
 
 Plane 2 of the plan flies a *split crossing* $C_I \to 2 \to 1 \to C_G$: it leaves a passenger in 2 and
 takes another from 1, a link between two cities, which neither role configurations nor the shuttle
-construction contain. The construction is formalised as printed; with the pick-up at the virtual city
-lasting $2\bar d_j$ instead of $2d_j$, a correction proposed in revision 2, nothing is proved here.
+construction contain. The construction above is the one printed. Revision 2 proposed to read the
+pick-up at the virtual city as lasting $2\bar d_j$ instead of $2d_j$. That construction misses the front
+of the same instance too (`Shuttle.shuttleCityCorr`, `Shuttle.shuttleCorr_misses`, with the cities
+`Shuttle.citiesCorr`): its virtual cities last $(4, 8, 2, 2)$ and $(4, 4, 6, 6)$. With the shuttle
+counted, a pair at a virtual city needs an $\bar A$ there, so every configuration still has a plane
+whose patterns last at least 10 (`Shuttle.pointsCorr_ge`). With the shuttle not counted, both planes
+crossing at city 2 and a pair at the virtual city of $(1, 2)$ give the point $(9, 6)$
+(`Shuttle.mem_pointsCorr`), faster than every plan of the instance, whose fastest makespan is 8
+(Proposition 3.7(c)); this case reads the makespan of a configuration as its largest load, which is
+the least makespan that the set of points above allows. So four readings are refuted: the pick-up as
+printed or corrected, the shuttle counted or not. Nothing is proved about a reading that schedules the
+patterns of the corrected construction with waiting when the shuttle is not counted.
 
 ### One scheduled configuration for a family of objectives
 
@@ -1676,8 +1704,10 @@ among the legs of $E$, and $C_I$ has at least $k$ more arrivals than departures.
 $Y$ of the central landings of $E$ (one copy of city $i$ for every leg of $E$ that lands in $i$) has
 $|Y| = k$ and $w(Y)$ at most the sum of the durations of the legs of $E$.
 
-*Lean:* `exists_cross_landing`, `exists_cross_landing_aux`, `exists_returns`, `exists_returns_aux`,
-`legLand`, `mLand`, `mDur`, `routeLandings_eq_mLand`, `durSum_eq_mDur` (NoHandover.lean).
+*Lean:* `exists_cross_landing_half`, `exists_cross_landing_half_aux`, `exists_returns`,
+`exists_returns_aux`, `legLand`, `mLand`, `mDur`, `routeLandings_eq_mLand`, `durSum_eq_mDur`
+(NoHandover.lean); `exists_cross_landing` and `exists_cross_landing_aux` are (a) under both halves of
+(H) on the central legs.
 
 *Proof.* (a) Generalise to a route from a location $a$ that is $C_I$, or a central city $x$ with
 $d_x \le B$ for a budget $B$: some $y$, a landing of the route or $a$ itself, has $w_y \le B$ plus the
@@ -1752,7 +1782,7 @@ $C_I \to x \to C_G$ carrying a new passenger and $C_G \to x \to C_I$ empty, alte
 without waiting. (b) Assume $p \le t$, and (H) or (A1-NS). Then
 $$\mathcal F_{\rm nh} = \mathrm{Min}\,\mathcal A'_{\rm nh} = \mathrm{Min}\,\mathcal O.$$
 
-*Lean:* `exists_noHandover_plan`, `oddSched`, `oddSched_valid`, `oddSched_size`, `oddSched_landings`,
+*Lean:* `exists_noHandover_plan`, `exists_noHandover_plan_crossings`, `oddSched`, `oddSched_valid`, `oddSched_size`, `oddSched_landings`,
 `oddSched_tmpl`, `noHandover_tmplPlan_oddSched`, `oddPoints_subset_achievableNH`,
 `achievableNH_subset_anywhere`, `minimal_achievableNH_iff_oddPoints_hub`,
 `minimal_achievableAnywhereNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`,
@@ -1951,7 +1981,7 @@ feasible plan, in which every plane carries one passenger through $x$. Under (H)
 $$\mathcal F = \mathrm{Min}\,\{(t\,c_x,\ w_x) : x \text{ a central city}\}.$$
 
 *Lean:* `endTime_le_of_forall_arr_le`, `Feasible.arr_le_planMakespan`, `exists_plan_replicate`,
-`Feasible.exists_pax_cross_landing`, `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`,
+`exists_plan_cross_one`, `Feasible.exists_pax_cross_landing`, `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`,
 `crossPoints_subset_achievable`, `achievable_dominated_crossPoints`,
 `minimal_achievable_iff_crossPoints_of_eq` (Guarantees.lean).
 
@@ -2258,17 +2288,20 @@ T$, and let $X$ attain $E(T)$. Then $T' = \max_k \delta(X_k) \le T$ and $E(T') \
 $(C, 2T) \in \mathcal P$. A point $(C', 2T'') \in \mathcal P$ below it has $T'' \le T$ and $E(T'') \le C'
 \le C$, so $T'' = T$ and $C' = C$. $\square$
 
-**Proposition 6.4 (bracket).** Let $U_2(T)$ be the least cost of a partition of $2t - p$ landings, with
-every load at most $T$, whose link forest has trees of one or two planes: a single plane with an odd
-number of landings, or two planes linked at a city $b$ in the image of $\mathrm{domRep}$ (Proposition
-6.5), each with one copy of $b$ and an odd number of free landings; the free landings come from the
-table of Lemma 6.1. At every level $T \le T_{\max}$,
+**Proposition 6.4 (bracket).** Let $U_2(T) \in \mathbb N \cup \{+\infty\}$ be the value of the *pairs
+program* at level $T$, a dynamic program over the partitions of $2t - p$ landings, with every load at
+most $T$, whose link forest has trees of one or two planes: a single plane with an odd number of
+landings, or two planes linked at a city $b$ in the image of $\mathrm{domRep}$ (Proposition 6.5), each
+with one copy of $b$ and an odd number of free landings; the free landings come from the table of
+Lemma 6.1. Every finite value of $U_2(T)$ is the cost of such a partition. At every level $T \le
+T_{\max}$,
 $L(T) \le E(T) \le U_2(T)$, where $L = L_d$ is the relaxation of Lemma 3.5 computed from the table of
 Lemma 6.1, and where $L(T) = U_2(T)$, $E(T) = L(T)$.
 
 *Lean:* `relaxedBoundAt`, `relaxRow_getD`, `relaxedBoundAt_le_totalCost` (Relaxation.lean);
-`pairsBoundAt`, `relaxedBoundAt_le_minCost`, `minCost_le_pairsBoundAt`, `minCost_eq_of_bracket`
-(PairBound.lean).
+`pairsBoundAt`, `pairRows_attained`, `relaxedBoundAt_le_minCost`, `minCost_le_pairsBoundAt`,
+`minCost_eq_of_bracket` (PairBound.lean). That no such partition is cheaper than $U_2(T)$ is neither
+used nor proved.
 
 *Proof.* The groups of an admissible partition are non-empty (Lemma 2.4), so the partition is among the
 groupings over which $L$ minimises: $L \le E$. Every finite value of $U_2$ is the cost of such a forest
@@ -2532,7 +2565,7 @@ formalised.
 trusting the solver. The format is `doc/certificate-format.md`. Two checkers read it: `zeno check` (C++,
 the reference reader) and the Lean checker `lake exe zeno-check`, whose soundness is proved below. A
 certificate lists the assumptions it is claimed under; both checkers reject one that lists an
-assumption other than `S`, `A1`, `A1|AD`, `A1-NS`, `T+AL` and `T` (in Lean in the parser,
+assumption other than `S`, `A1`, `A1|AD`, `A1-NS`, `T+AL`, `T` and `H` (in Lean in the parser,
 `Parse.knownAssumptions`, outside the verified `check`). A central table is not part of a certificate, so
 no checker tests it: the soundness theorems quantify over the tables.
 

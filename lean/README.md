@@ -258,11 +258,11 @@ with four exceptions: `Symmetric/Achievability` imports `Scheduled/NonSymmetric`
 | `ZenoFront/Examples/Counterexamples.lean` | The index of the kernel-checked counterexamples: it imports the six files of `ZenoFront/Examples/`, which no file of the theory and neither executable imports | |
 | `ZenoFront/Examples/Greedy.lean` | Proposition 4.8: the per-PPP greedy of both papers is not exact | `Greedy.evocop_misses_lpt`, `Greedy.arxiv_misses_lpt`, `Greedy.arxiv_misses_p3First`, `Greedy.evocop_reaches_p3First` |
 | `ZenoFront/Examples/Ex413.lean` | Example 4.7: the triangles through a hub cannot be dropped | `Ex413.plan_feasible`, `Ex413.not_admissible_le`, `Ex413.not_isParetoFront` |
-| `ZenoFront/Examples/Prop65.lean` | Proposition 5.7: harmful waiting | `Prop65.prop65`, `Prop65.harmful_waiting` |
+| `ZenoFront/Examples/Prop65.lean` | Proposition 5.7: harmful waiting | `Prop65.prop65`, `Prop65.harmful_waiting`, `Prop65.front_ne_loadPoints` |
 | `ZenoFront/Examples/Prop65/Search.lean`, `SearchOpts.lean`, `Search0.lean`, `Search29.lean`, `Search58.lean`, `Roles.lean` | Proposition 5.7: the instance and its search; the kernel checks, in files that import only what they need so that they are built in parallel (the options, the eight pieces of the search, the role-load bound) | `Prop65.search73`, `Prop65.opts73_eq`, `Prop65.search73_0` to `Prop65.search73_83`, `Prop65.rolesBound_73`, `Prop65.cheapest_roleConfig` |
 | `ZenoFront/Examples/Ex611.lean` | Example 5.9: the reduction of arXiv §2.4 misses the front | `Ex611.reduced_front`, `Ex611.fronts_differ` |
 | `ZenoFront/Examples/PropI.lean` | Example 4.6: a Pareto-optimal plan with more than `2t − p` landings | `PropI.plan9_pareto` |
-| `ZenoFront/Examples/Shuttle.lean` | Example 5.10: the shuttle construction of arXiv §3.3 misses the front; the work bound and the price bound on its instance; the instance is not aligned and the conclusion of Theorem 5.12 fails on it | `Shuttle.shuttle_misses`, `Shuttle.fastest_makespan`, `Shuttle.front_point`, `Shuttle.net_not_aligned`, `Shuttle.not_schedDominated` |
+| `ZenoFront/Examples/Shuttle.lean` | Example 5.10: the shuttle construction of arXiv §3.3 misses the front; the work bound and the price bound on its instance; the instance is not aligned and the conclusion of Theorem 5.12 fails on it | `Shuttle.shuttle_misses`, `Shuttle.shuttleCorr_misses`, `Shuttle.fastest_makespan`, `Shuttle.front_point`, `Shuttle.net_not_aligned`, `Shuttle.not_schedDominated` |
 | `ZenoCheck.lean` | The `zeno-check` executable (untrusted wrapper) | `main` |
 
 ### Theorems
@@ -366,6 +366,9 @@ for every ordered pair (the table `dc` is directed). Nothing else is assumed on 
   `Network.ATriHubGoal.isPotential`: under the triangles through `C_G` (`Network.ATriHubGoal`, the
   second half of (T)), `φ i = Φ − min(d̄ i, Φ)` is one. So `Feasible.work_bound_hub`,
   `Feasible.work_bound_goal` and, under (T), `Feasible.work_bound_hub2`.
+  `Network.isPotential_of_symm`: on a symmetric table, `min(δ i, Φ)` is a potential when
+  `δ i ≤ d i`, `δ j ≤ δ i + dc i j` and `Φ ≤ δ i + d̄ i`, the inequalities of the lengths of the
+  shortest routes (no shortest route is defined in Lean).
 * `workBound d dbar t p = ⌈(2t − p) · min_i (d i + d̄ i) / p⌉`, the bound computed from the hub
   durations, and `Feasible.workBound_le_makespan`: it is at most the makespan of every feasible
   plan under the hub triangles through `C_I` or through `C_G`.
@@ -608,8 +611,9 @@ cites (`_ATri` for (AΔ)).
   `oddPoints`: the points `(c(X), max_k w(X_k))` of the partitions into `p` groups of odd sizes with
   `2t − p` landings; `achievableNH`, `achievableAnywhereNH`: the points of the feasible plans, and of
   the plans of the variant, without hand-over.
-* `exists_cross_landing` (**Lemma 5.15(a)**): a route from `C_I` reaching `C_G`, whose central legs
-  satisfy the first half of (H), lands in some `y` with `w y` at most its flight time.
+* `exists_cross_landing_half` (**Lemma 5.15(a)**): a route from `C_I` reaching `C_G`, whose central
+  legs satisfy the first half of (H), lands in some `y` with `w y` at most its flight time
+  (`exists_cross_landing`: the same under both halves, `HubLegs`).
   `exists_returns` (**Lemma 5.15(b)**): a multiset of legs with at most as many departures as
   arrivals at every central city and `k` more arrivals than departures at `C_I`, whose central legs
   satisfy the second half of (H), lands in `k` cities of total weight at most its flight time
@@ -622,7 +626,9 @@ cites (`_ATri` for (AΔ)).
   flights are split first (`FeasibleAnywhere.split`, `NoHandover.split`).
 * `exists_noHandover_plan` (**Theorem 5.17(a)**): the template of Lemma 5.5 with crossings only
   (`oddSched`) flies every odd partition without hand-over, with its landings and makespan
-  `max_k w(X_k)`. `minimal_achievableNH_iff_oddPoints_hub` and the `Anywhere`, `A1NS` variants
+  `max_k w(X_k)`; `exists_noHandover_plan_crossings` adds the shape: every plane flies
+  `tCrossLegs` on a list of its group, from time `0`, with distinct passengers.
+  `minimal_achievableNH_iff_oddPoints_hub` and the `Anywhere`, `A1NS` variants
   (**Theorem 5.17(b)**); `minimal_achievable_iff_oddPoints_one_hub` (**Corollary 5.18**).
 * `minCostOdd` (`E_odd`), `oddCost_eq_minCostOdd`, `oddBoundAt_eq_minCostOdd`, `minimal_oddPoints_iff`
   (**Proposition 6.10**); `solveFrontNH`, `solveFrontNH_isParetoFront_odd` (no assumption),
@@ -636,6 +642,8 @@ cites (`_ATri` for (AΔ)).
   `Feasible.exists_cross_city_mul_cost_le` (**Theorem 5.21(a)**): for every number of planes, a
   feasible plan of `t ≥ 1` passengers costs at least `t · c x` for a city `x` with `w x` at most its
   makespan; the legs of different passengers are different legs (`sum_paxLegs_le`).
+* `exists_plan_cross_one` (**Theorem 5.21(b)**, the plan): with `p = t ≥ 1`, a feasible plan of cost
+  `t · c x` and makespan `w x` in which every plane flies `C_I → x → C_G` with one passenger.
 * `exists_plan_replicate`: with `p · m = 2t − p`, `m` odd and `p ≥ 1`, the plan in which every plane
   crosses city `x` `m` times costs `(2t − p) · c x` and has makespan `m · w x` (from
   `exists_noHandover_plan`). `crossPoints`: the points `(t · c x, w x)`;
@@ -750,7 +758,7 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
 * `threePartition_iff` (**Theorem 7.1**): for `a_1, …, a_{3m}`, `B` with `Σ a_i = mB` and
   `B/4 < a_i < B/2`, the instance with durations `a_i` and `p = m` planes has `M(X) ≤ 2B`, for
   `X` every city once, iff the `a_i` split into `m` triples of sum `B`.
-* `partition_iff` (**Proposition 7.2**, NP-hard half): for `a_1, …, a_m` with sum `2B`, `r ≥ m`
+* `partition_iff` (**Proposition 7.2**, the reduction from Partition): for `a_1, …, a_m` with sum `2B`, `r ≥ m`
   odd and `K = B + 1`, the instance with `2r` cities of durations `a_i + K` (`i ≤ m`) and `K`
   (`partitionDur`, all positive) and `p = 2` has `M(X) ≤ 2(B + rK)` iff some sub-multiset of
   the `a_i` sums to `B`.
@@ -1050,8 +1058,9 @@ among them.
   * Plans may fly central–central legs of any duration `dc`, may wait anywhere and may hand
     passengers over anywhere.
   * Planes must end in `C_G` in `Cert.check_sound` (the format's semantics).
-    `Cert.check_sound_anywhere` lets them end anywhere, with the last arrival as makespan (PDDL
-    without plane goals), for every `dc` satisfying (A1) (bridge B3).
+    `Cert.check_sound_anywhere` lets them end anywhere, with the last arrival as makespan (the
+    reading of a PDDL problem without plane goals; nothing is proved about PDDL plans themselves),
+    for every `dc` satisfying (A1) (bridge B3).
   * With `forest` gaps, the theorem assumes (A1) on `dc` (`dc i j ≥ d i + d j`, including
     `i = j`). Every PDDL file the generator emits satisfies it. `Cert.check_sound_ATri` assumes
     (AΔ) instead (`dur(a, b) ≤ dur(a, x) + dur(x, b)` for `a ≠ b`).
@@ -1129,7 +1138,8 @@ needed for soundness: the plan of every listed point is checked by simulation.
 **P4.**
 
 - [x] Checker performance at suite scale: the 66 suite certificates in 4.9 s (478 s before).
-- [x] Bridge B3: the PDDL semantics (planes end anywhere, makespan = last action) has the same
+- [x] Bridge B3: the variant in which planes end anywhere, with the last arrival as makespan
+      (the reading of a PDDL problem without plane goals; no statement is about PDDL), has the same
       front under (S) + the triangles through a hub (`FeasibleAnywhere.exists_admissible_hub`,
       `Cert.check_sound_anywhere_hub`). On every instance, with Theorem 4.1:
       `minimal_achievable_iff_anywhere_hub`.

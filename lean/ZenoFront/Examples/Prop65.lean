@@ -6,6 +6,7 @@ module
 
 public import ZenoFront.Extensions.Graph
 public import ZenoFront.Scheduled.DominationAll
+public import ZenoFront.Aligned.TwoPlanes
 public import ZenoFront.Examples.Prop65.Roles
 public import ZenoFront.Examples.Prop65.SearchOpts
 public import ZenoFront.Examples.Prop65.Search0
@@ -37,6 +38,8 @@ Every computation is done by the Lean **kernel** (`decide +kernel`): no compiled
 ## Main results
 
 * `ZenoFront.Prop65.prop65`, `ZenoFront.Prop65.harmful_waiting`: Proposition 5.7.
+* `ZenoFront.Prop65.front_ne_loadPoints`: the front is not the Pareto set of
+  `(c(cfg), max_k λ_k)` over the role configurations.
 -/
 
 @[expose] public section
@@ -115,6 +118,24 @@ theorem harmful_waiting (dc : Fin 2 → Fin 2 → ℕ) (hA : (⟨d, db, dc⟩ : 
   ⟨cfg14_load dc, fun S hS hsize hcost => tmpl_gt_of_cost_lt S hS hsize (by omega),
     ⟨cfg14, cfg14_size, cfg14_cost.le, fun k => (cfg14_load dc k).trans (by decide)⟩,
     fun ⟨x, hx, h₁, h₂⟩ => absurd ((prop65 dc hA).2.2 x hx h₂) (by omega)⟩
+
+/-- **The front-level form fails** (Proposition 5.7): for every central table satisfying
+(A1-NS), the Pareto front of the feasible plans is not the Pareto set of the points
+`(c(cfg), max_k λ_k(cfg))` of the role configurations with `2t − p = 10` landings. A minimal such
+point below that of `cfg14` has cost at most 14 and largest role load at most 72, and no feasible
+plan has cost at most 14 and makespan at most 73. -/
+theorem front_ne_loadPoints (dc : Fin 2 → Fin 2 → ℕ) (hA : (⟨d, db, dc⟩ : Network 2).A1NS) :
+    ¬ ∀ x, Minimal (· ∈ achievable ⟨d, db, dc⟩ c 7 4) x ↔
+      Minimal (· ∈ loadPoints ⟨d, db, dc⟩ c 7 4) x := by
+  intro h
+  have hmem : (totalCost c cfg14.groups, cfg14.maxRoleLoad ⟨d, db, dc⟩) ∈
+      loadPoints ⟨d, db, dc⟩ c 7 4 := ⟨cfg14, cfg14_size, rfl⟩
+  obtain ⟨y, hy, hmin⟩ := (Set.isPWO_of_wellQuasiOrderedLE _).exists_le_minimal hmem
+  have h₁ : y.1 ≤ 14 := (Prod.le_def.mp hy).1.trans cfg14_cost.le
+  have hload : cfg14.maxRoleLoad ⟨d, db, dc⟩ ≤ 73 :=
+    Finset.sup_le fun k _ => (cfg14_load dc k).trans (by decide)
+  have h₂ : y.2 ≤ 73 := (Prod.le_def.mp hy).2.trans hload
+  exact (harmful_waiting dc hA).2.2.2 ⟨y, ((h y).mpr hmin).prop, h₁, h₂⟩
 
 end Prop65
 

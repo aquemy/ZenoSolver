@@ -23,8 +23,8 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited by the n
 * `threePartition_iff` (**Theorem 7.1**): for `a_1, …, a_{3m}`, `B` with `Σ a_i = mB` and
   `B/4 < a_i < B/2`, the instance with durations `a_i` and `p = m` planes (`t = 2m`) has
   `M(X) ≤ 2B`, for `X` every city once, iff the `a_i` split into `m` triples of sum `B`.
-* `partition_iff` (**Proposition 7.2**, the NP-hard half): for `a_1, …, a_m` with sum `2B`,
-  `r ≥ m` odd and `K = B + 1`, the instance with `2r` cities of durations `a_i + K` and `K`
+* `partition_iff` (**Proposition 7.2**, the reduction from Partition): for `a_1, …, a_m` with sum
+  `2B`, `r ≥ m` odd and `K = B + 1`, the instance with `2r` cities of durations `a_i + K` and `K`
   (`partitionDur`), `p = 2` (`t = r + 1`) has `M(X) ≤ 2(B + rK)` iff some sub-multiset of the
   `a_i` sums to `B`.
 * `treeBoundSteps`, `treeBoundSteps_value`, `treeBoundSteps_le` (**Theorem 7.3 (a)**, the

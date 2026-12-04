@@ -13,9 +13,9 @@ public import ZenoFront.Checker.CheckerCentral
 Reads the text format of `doc/certificate-format.md` into a `Cert` (v1) or a `Cert2` (v2),
 mirroring `readCertificate`
 in `src/zeno/certificate.cpp`: blank lines and lines starting with `#` are ignored, tokens are
-separated by white space, numbers are non-negative integers, plans, planes and gaps are listed
-in order, and nothing may follow `end`. An assumption other than `S`, `A1`, `A1|AD`, `A1-NS`,
-`T+AL` and `T` is rejected.
+separated by white space, numbers are non-negative integers written with decimal digits only (no
+sign, no `_`), plans, planes and gaps are listed in order, and nothing may follow `end`. An
+assumption other than `S`, `A1`, `A1|AD`, `A1-NS`, `T+AL`, `T` and `H` is rejected.
 
 The parser is **not** part of the verified statement: `Cert.check_sound` is about the `Cert`
 value. A wrong parser could make the checker verify a different front than the file's. It is
@@ -53,9 +53,13 @@ def nextLine (keyword : String) (arity : Option ℕ) : ParseM (ℕ × List Strin
         throw s!"certificate, line {num}: expected {a} tokens"
     return (num, toks)
 
-/-- A non-negative integer. -/
+/-- A non-empty list of decimal digits `0`–`9`. `String.toNat?` also accepts `_` between digits
+(`0_5`), which the reader of `src/zeno/certificate.cpp` rejects. -/
+def isDigits (cs : List Char) : Bool := !cs.isEmpty && cs.all Char.isDigit
+
+/-- A non-negative integer: decimal digits only, no sign and no separator. -/
 def number (num : ℕ) (tok : String) : ParseM ℕ :=
-  match tok.toNat? with
+  match (if isDigits tok.toList then tok.toNat? else none) with
   | some v => pure v
   | none => throw s!"certificate, line {num}: expected a non-negative integer, found '{tok}'"
 
@@ -117,9 +121,12 @@ def gap (i : ℕ) : ParseM GapKind := do
   | "forest" => return .forest
   | other => throw s!"certificate, line {num}: unknown lower bound '{other}'"
 
-/-- A signed integer (a Lagrangian multiplier). -/
+/-- A signed integer (a Lagrangian multiplier): decimal digits, after an optional `-`. -/
 def signedNumber (num : ℕ) (tok : String) : ParseM ℤ :=
-  match tok.toInt? with
+  let digits := match tok.toList with
+    | '-' :: cs => cs
+    | cs => cs
+  match (if isDigits digits then tok.toInt? else none) with
   | some v => pure v
   | none => throw s!"certificate, line {num}: expected an integer, found '{tok}'"
 

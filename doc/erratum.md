@@ -21,7 +21,8 @@ Both papers present ZenoSolver as computing the *true* Pareto front (total cost,
 
 **No polynomial schedule of a fixed PPP can be exact, unless P = NP.**
 
-- Deciding whether a fixed multiset of landings can be flown within a given makespan is as hard as 3-Partition (note, Theorem 7.1, proved in Lean): with 3m cities of durations a_i, B/4 < a_i < B/2 and Σ a_i = mB, p = m planes and t = 2m passengers, the multiset that lands once in every city can be flown within makespan 2B iff the a_i split into m triples of sum B.
+- Deciding whether a fixed multiset of landings has an admissible partition within a given makespan is as hard as 3-Partition (note, Theorem 7.1, proved in Lean as a statement about admissible partitions): with 3m cities of durations a_i, B/4 < a_i < B/2 and Σ a_i = mB, p = m planes and t = 2m passengers, the multiset X that lands once in every city has an admissible partition with every load at most B, that is M(X) ≤ 2B, iff the a_i split into m triples of sum B.
+- In terms of plans: under (S), which this instance satisfies, and (H) on the central flights, a feasible plan that lands exactly on X within makespan 2B exists iff M(X) ≤ 2B, by Theorem 4.1 one way and Theorem 4.4 the other (the partition it gives is a sub-multiset of the plan's landings with as many landings, so it is X). Both theorems are proved in Lean; their composition with Theorem 7.1 is not a Lean declaration.
 - 3-Partition is strongly NP-complete (Garey & Johnson, *Computers and Intractability*, 1979; cited, not formalised), and the reduction writes its instance in polynomial time. So, unless P = NP, no polynomial rule that schedules each PPP on its own can be exact.
 
 **Non-symmetric durations: waiting can be harmful** (note, Proposition 5.7).
@@ -36,7 +37,7 @@ Both papers present ZenoSolver as computing the *true* Pareto front (total cost,
 
 **The reduction of general flight graphs does not keep the front** (note, Example 5.9).
 
-- arXiv:2304.14659 §2.4 reduces an arbitrary flight graph to the clique model, with one virtual city for each central vertex i and pair of simple paths I → i and i → G. It claims that the two instances have the same front.
+- arXiv:2304.14659 §2.4 reduces an arbitrary flight graph to the clique model, with one virtual city for each central vertex i and pair of paths I → i and i → G; the paper says "all the paths", read here as simple paths, which makes the reduction finite. It claims that the two instances have the same front.
 - They do not. Take the path I – a – b – G with durations 1, 2, 1, landing costs 1 and 1, t = 3 passengers and p = 2 planes.
   - The reduced instance has two cities and the front {(8, 10)}, also with any central flights no faster than a detour through a hub. The graph has a plan of cost 8 and makespan 8, so (8, 10) is not on its front.
   - In the plan of makespan 8, one plane flies I → a → b → a → b → G. In this single trip between hubs it drops a passenger at b, flies back to a and picks up another passenger there.
@@ -73,7 +74,7 @@ The repository's solver `zeno` (2026) computes the exact front.
 
 **Symmetric instances.**
 
-- A pseudo-polynomial dynamic program over "link forests" (note §6, Theorem 6.7; its step count is Theorem 7.3).
+- A pseudo-polynomial dynamic program over "link forests" (note §6, Theorem 6.7). Theorem 7.3 bounds the steps of the Lean version of this program, counted with a unit-cost counter; it is not a statement about the C++ code.
 - It reproduces all 27 golden fronts of an exhaustive oracle, including the five on which ZenoSolver 2016 was still wrong after its bookkeeping fixes.
 - It solves every instance of the benchmark suites within 61 ms. ZenoSolver 2016 finishes 21 of the 66 within 30 s.
 - A second solver, written in Lean, is proved to return the front under symmetric durations and the hub triangles (note, Theorem 6.9).

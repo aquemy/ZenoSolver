@@ -82,6 +82,32 @@ theorem exists_plan_replicate (N : Network n) (c : Fin n → ℕ) (x : Fin n) {m
     have hne : (Finset.univ : Finset (Fin p)).Nonempty := ⟨⟨0, hp⟩, Finset.mem_univ _⟩
     simp [maxLoad, load, hX, Finset.sup_const hne]
 
+/-- **Theorem 5.21(b), with the shape of the plan.** With as many planes as passengers, for every
+central table and all durations, some feasible plan costs `t · c_x`, has makespan `w_x`, and every
+plane of it carries one passenger through `x`: its legs are `C_I → x` from time `0` and `x → C_G`
+on arrival, with the same passenger. -/
+theorem exists_plan_cross_one (N : Network n) (c : Fin n → ℕ) (x : Fin n) (ht : 1 ≤ t) :
+    ∃ P : Plan n t t, Feasible N P ∧ planCost c P = t * c x ∧ planMakespan P = N.wcross x ∧
+      ∀ k, ∃ π : Fin t, P k = [⟨.ci, .city x, 0, N.d x, some π⟩,
+        ⟨.city x, .cg, N.d x, N.d x + N.dbar x, some π⟩] := by
+  set X : Groups n t := fun _ => {x} with hX
+  have hodd : ∀ k, Odd (X k).card := fun k => by simp [hX]
+  have hs : size X = 2 * t - t := by simp [size, hX]; omega
+  obtain ⟨P, hP, -, hland, hmk, hshape⟩ := exists_noHandover_plan_crossings N hodd hs
+  refine ⟨P, hP, ?_, ?_, fun k => ?_⟩
+  · rw [planCost_eq_cost_planLandings, hland, ← totalCost_eq_cost_landings]
+    simp [totalCost, cost, hX]
+  · rw [hmk]
+    have hne : (Finset.univ : Finset (Fin t)).Nonempty := ⟨⟨0, ht⟩, Finset.mem_univ _⟩
+    simp [maxLoad, load, hX, Finset.sup_const hne]
+  · obtain ⟨L, ls, hL, -, hlen, hlt, hPk⟩ := hshape k
+    obtain rfl : L = [x] := by
+      have : (L : Multiset (Fin n)) = ↑[x] := by rw [hL]; rfl
+      exact List.perm_singleton.mp (Multiset.coe_eq_coe.mp this)
+    obtain ⟨l, rfl⟩ : ∃ l, ls = [l] := List.length_eq_one_iff.mp (by simpa using hlen)
+    have hl : l < t := hlt l (by simp)
+    exact ⟨⟨l, hl⟩, by simp [hPk, tCrossLegs, pid, hl]⟩
+
 /-! ### As many planes as passengers -/
 
 /-- The legs that carry a passenger land in a city `y` with `w_y` at most the makespan, under the
