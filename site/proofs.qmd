@@ -5,16 +5,15 @@ toc: true
 toc-depth: 3
 ---
 
-The blueprint follows the theory note
+The blueprint has one node per numbered result of the theory note
 [`doc/theory/exact-front.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md)
-(revision 3), one node per numbered result, and links each result to the Lean declarations of
-`lean/ZenoFront` that formalise it. The badges
+(revision 3), linked to the Lean declarations of `lean/ZenoFront` that formalise it. The badges
 follow the claim ledger
 [`claims.toml`](https://github.com/aquemy/ZenoSolver/blob/master/claims.toml): a result is
 [machine-checked]{.badge .ok} when Lean proves every assertion of it with no axiom beyond
-`propext`, `Classical.choice` and `Quot.sound`, [parts in Lean]{.badge .informal} when Lean proves
-part of it (one line says what is missing), and [informal]{.badge .informal} otherwise. Each node
-opens on its statement; its proof, its remarks and its Lean source are folded under it. The
+`propext`, `Classical.choice` and `Quot.sound`; [parts in Lean]{.badge .informal} when Lean proves
+part of it, with one line saying what is missing; [informal]{.badge .informal} otherwise. Each
+node shows its statement; its proof, its remarks and its Lean source are folded under it. The
 blueprint is also a [PDF](blueprint.pdf).
 
 {{< include proofs/_progress.md >}}
@@ -29,9 +28,9 @@ blueprint is also a [PDF](blueprint.pdf).
 
 {{< include _blueprint-stats.md >}}
 
-The *Note* column gives the section of the theory note, and the *Ledger* column the claim's stable
-ID in `claims.toml`, the slug that commit footers cite (the note's numbers can change between
-revisions; the slugs do not).
+The *Note* column gives the section of the theory note. The *Ledger* column gives the claim's
+stable ID in `claims.toml`, the slug that commit footers cite: the note's numbers can change
+between revisions, the slugs do not.
 
 ```{=html}
 <details class="node-more"><summary>The status table</summary>

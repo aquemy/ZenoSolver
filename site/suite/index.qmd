@@ -3,24 +3,25 @@ title: "Benchmark suite"
 subtitle: "Instances of MultiZenoTravel with known exact Pareto fronts, chosen by a fixed rule"
 ---
 
-The MultiZeno benchmark suite is a set of bi-objective planning instances (cost and makespan) for
-comparing planners. Each one is drawn on a map, comes with its exact Pareto front or, in its open
-part, with proved bounds, and belongs to a grid of families, sizes and front shapes, or to a pair
-that isolates one difficulty. The instances were chosen by a fixed rule from a seeded pool, before
-any method ran on them.
+The MultiZeno benchmark suite is a set of bi-objective planning instances, cost against makespan,
+for comparing planners. Each instance is drawn on a map. It comes with its exact Pareto front or,
+in the open part of the suite, with proved bounds. It belongs to a grid of families, sizes and
+front shapes, or to a pair that isolates one difficulty. The instances were chosen by a fixed rule
+from a seeded pool, before any method ran on them. [Plans and scoring](../instances/evaluate.qmd)
+says how to run a planner on them and score its plans.
 
 ## Versions
 
-Each major version has its own address, which does not change: a result reported on v1 can always
-be checked against [suite/v1/](v1/index.qmd). The page of a version shows its latest revision.
+Each major version has a fixed address: a result reported on v1 can always be checked against
+[suite/v1/](v1/index.qmd). The page of a version shows its latest revision.
 
 {{< include _versions.md >}}
 
 Within a major version, a revision only adds descriptors or files. The instances and their fronts
-never change, so results stay comparable across revisions. Errors are published as errata. A new
+do not change, so results stay comparable across revisions. Errors are published as errata. A new
 major version changes the instances; it gets a new address, and the earlier versions stay online.
 
 ## Not to be confused with
 
-The [test and timing suites](../instances/suites.qmd) of the solver's repository, which test and
-time exact solvers and were not designed as a benchmark.
+The [test and timing suites](../instances/suites.qmd) of the repository test and time exact
+solvers. They were not designed as a benchmark.
