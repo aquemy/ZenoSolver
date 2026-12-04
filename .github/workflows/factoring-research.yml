@@ -317,6 +317,21 @@ jobs:
           python3 -O doc/theory/checks/factoring_dyadic_budget_controls.py --output /tmp/factoring-dyadic-budget-optimized.json
           cmp doc/theory/checks/factoring_dyadic_budget_results.json /tmp/factoring-dyadic-budget.json
           cmp /tmp/factoring-dyadic-budget.json /tmp/factoring-dyadic-budget-optimized.json
+      - name: Reproduce signed-orbit collision and exact physical-form controls
+        run: |
+          python3 doc/theory/checks/factoring_orbit_controls.py --output /tmp/factoring-orbit-controls.json
+          python3 -O doc/theory/checks/factoring_orbit_controls.py --output /tmp/factoring-orbit-controls-optimized.json
+          cmp doc/theory/checks/factoring_orbit_controls_results.json /tmp/factoring-orbit-controls.json
+          cmp /tmp/factoring-orbit-controls.json /tmp/factoring-orbit-controls-optimized.json
+          python3 doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls.json
+          python3 -O doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls-optimized.json
+          cmp doc/theory/checks/factoring_form_controls_results.json /tmp/factoring-form-controls.json
+          cmp /tmp/factoring-form-controls.json /tmp/factoring-form-controls-optimized.json
+      - name: Audit frozen physical-form comparison without retiming
+        run: |
+          python3 doc/theory/checks/factoring_form_comparison.py --audit --replay > /tmp/factoring-form-audit.json
+          cmp doc/theory/checks/factoring_form_compression_audit_results.json /tmp/factoring-form-audit.json
+          python3 -O doc/theory/checks/factoring_form_comparison.py --audit > /tmp/factoring-form-audit-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
