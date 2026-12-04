@@ -1,82 +1,125 @@
 ---
-title: "Evaluate a planner"
-subtitle: "Score a multi-objective planner against the exact Pareto fronts"
-description: "Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, IGD+, impossible points."
+title: "Plans and scoring"
+subtitle: "What a planner is given, what it returns, how its plans are checked and how a run is scored"
+description: "How to run a multi-objective planner on MultiZenoTravel: the PDDL problem it is given, the IPC plans it returns, how they are checked with VAL, and how a run is scored against the exact Pareto front."
 ---
 
 <!-- The sample output below is bench/tools/score_front.py run on tests/score/example.pddl (the
      homepage example) and three runs: runs/a = tests/score/plan-20-14.ipc plus the points
      "4 20" and "36 8"; runs/b.txt = "6 20, 20 14, 24 12, 40 8"; runs/c.txt = "3 20, 36 8".
      Rerun it when the script's output changes. The hypervolumes quoted for --ref 1.5 come from the
-     same runs; tests/score checks that runs/a and runs/b swap places. -->
+     same runs; tests/score checks that runs/a and runs/b swap places. The reference plan is
+     zeno -n 3 -t 3 -p 2 -d site/problem/example.dat --plans. -->
 
-MultiZenoTravel was designed as a benchmark for multi-objective temporal planners
-[[KSV+13](#ref-KSV13-eval)]. Here its fronts are known exactly, so a planner's output can be scored against the
-true front rather than the best front any planner found. Three steps: write the problems, run the
-planner, score its runs with `bench/tools/score_front.py`.
+MultiZenoTravel was introduced as a benchmark for multi-objective temporal planners
+[[KSV+13](#ref-KSV13-eval)]. A planner is given one instance as a PDDL problem. It returns plans. Each valid plan is one point
+(cost, makespan). The points of a run are compared with the exact Pareto front $F$ of the instance.
+A perfect run returns $|F|$ plans, one for each point of $F$.
 
-## 1. Write the problems {#problems}
+## 1. The problem {#problems}
 
-`zeno pddl` writes an instance as a PDDL 2.1 problem for the domain `pddl/multi-zeno-travel.pddl`,
-and for a symmetric instance it lists the exact front in the problem's trailing comments
-([PDDL](pddl.qmd)).
+The domain is `pddl/multi-zeno-travel.pddl`: PDDL 2.1 level 3, with durative actions and numeric
+fluents ([PDDL](pddl.qmd)). `zeno pddl` writes an instance as a problem for this domain.
 
-Start with the 27 golden instances, as a smoke test: they are tiny ($t \le 5$), all symmetric, and
-their fronts are also confirmed by a brute-force oracle. The other instance files in the repository
-are the solver's [test and timing suites](suites.qmd), built to test and time exact solvers; they
-are not a designed benchmark. `zeno pddl` writes any instance the same way, from its options.
-
-```bash
-# From the repository root, after building zeno (Solver > Install).
-mkdir -p problems
-grep -v '^#' tests/golden/instances.txt | while IFS='|' read -r name args; do
-  [ -n "$name" ] || continue
-  build/release/zeno pddl ${args//@DATA@/tests/golden/data} -O "problems/golden-$name.pddl"
-done
-```
-
-That writes the 27 problems in well under a second. The loop is bash; under zsh, run it with
-`bash`.
-
-## 2. Run the planner {#run}
-
-The domain is PDDL 2.1 level 3, with durative actions and numeric fluents. The problem's metric,
-`(:metric (and (minimize (total-time)) (minimize (total-cost))))`, names both objectives, but
-PDDL 2.1 allows a single metric expression, so a single-objective planner needs it replaced:
-
-- by a weighted sum, `(:metric minimize (+ (* 2 (total-time)) (total-cost)))`, one planner call
-  per weight. Even an optimal planner then reaches only the front points on its convex hull;
-- or by a bound on one objective, adding `(<= (total-cost) 20)` to the goal and minimizing
-  `(total-time)`, one planner call per bound. This can reach every point of the front, if the
-  planner supports numeric goals.
-
-Keep the output of each run apart: a directory per run holding its plans in the IPC format
-(`0.001: (fly plane1 city0 city1) [2.000]`), or a file of `cost makespan` lines. The plans of all
-the weights or bounds of one run go in the same directory, which the scorer reads as one front.
-
-Validate the plans with [VAL](https://github.com/KCL-Planning/VAL), with `-t` set to the separation
-the planner leaves between dependent actions ([below](#makespan)). The scorer reads the cost and
-the makespan of a plan; it does not check that the plan is valid. On a problem that keeps the
-two-objective metric, the "Final value" VAL prints is neither the cost nor the makespan (it prints 16
-for the sample plan of cost 20 and makespan 14), so read both from the scorer.
-
-## 3. Score the runs {#score}
+Each instance of the [benchmark suite](../suite/v1/index.qmd) has a sheet in the explorer. The sheet
+offers the instance file (`.dat`), the exact front as `cost makespan` lines (`.front`), and the
+commands below with the instance's options filled in.
 
 ```bash
-bench/tools/score_front.py problems/n5t5p2.pddl runs/n5t5p2/* --floor-makespan
+zeno pddl -n 7 -t 3 -p 2 -d ID.dat --no-front -O ID.pddl
 ```
 
-The first argument holds the exact front: a problem file, or `cost makespan` lines such as the
-output of `zeno front`. Each further argument is one run, scored on its own:
+`--no-front` skips the front comments. For a symmetric instance `zeno pddl` can write them, but it
+solves the instance to do so; the `.front` file already holds the front.
 
-- a file of `cost makespan` lines;
-- an IPC plan, which counts as one point: its cost is the sum of the landing costs (`citythreat`)
-  of its `fly` actions, read from the problem, and its makespan is the end of its last action;
-- a directory, whose files are pooled into one run.
+## 2. The plans {#plans}
 
-On the homepage example (3 central cities, 3 passengers, 2 planes; front (4, 20), (14, 16),
-(20, 14), (24, 12), (30, 10), (36, 8)), three runs written by hand to illustrate the indicators,
-not produced by a planner, score as follows:
+A plan is a file in the IPC format: one action per line, with its start time, and its duration for
+`fly`.
+
+```text
+0.000: (board person1 plane1 city0)
+0.001: (fly plane1 city0 city1) [2.000]
+2.002: (debark person1 plane1 city1)
+```
+
+`city0` is the start hub $C_I$, `city1` to `cityN` are the central cities, `city(N+1)` is the goal
+hub $C_G$. Every person and every plane must end in $C_G$.
+
+The two objectives of a plan are:
+
+cost
+: the sum of `(citythreat ?to)` over its `fly` actions: each landing pays the landing cost of its
+  city, and the hubs cost 0. This is the value of `total-cost` at the end of the plan.
+
+makespan
+: the end of its last action. Durations are integers and `board` and `debark` take no time, so
+  the makespan of a plan of the model is an integer ([below](#makespan)).
+
+Write one plan per file, and put all the plans of one run in one directory.
+
+**Reference plans.** `zeno --plans` prints, after the front, one plan for every front point,
+checked by simulation. On the instance of the homepage (3 central cities, 3 passengers, 2 planes),
+the plan for the point (20, 14) is:
+
+```text
+# cost 20, makespan 14
+plane 1: CI->c1[0,2]p1 c1->CI[2,4] CI->c3[4,9]p2 c3->CG[9,14]p2
+plane 2: CI->c3[0,5]p3 c3->CG[5,10]p3 CG->c1[10,12] c1->CG[12,14]p1
+```
+
+Each leg is `from->to[depart,arrive]`, followed by the passenger it carries. Passenger 1 changes
+plane at central city 1: plane 1 leaves them there at time 2, plane 2 picks them up at time 12. The
+same plan in the IPC format, as a PDDL 2.1 planner prints it, is
+[`tests/score/plan-20-14.ipc`](https://github.com/aquemy/ZenoSolver/blob/master/tests/score/plan-20-14.ipc).
+
+## 3. Single-objective planners {#run}
+
+The problem's metric is `(:metric (and (minimize (total-time)) (minimize (total-cost))))`. PDDL 2.1
+allows a single metric expression, so a single-objective planner needs one of two replacements:
+
+- a weighted sum, `(:metric minimize (+ (* 2 (total-time)) (total-cost)))`, one call per weight.
+  An optimal planner then reaches only the front points on the convex hull of the front. The
+  explorer marks the other points as unsupported.
+- a bound on one objective: add `(<= (total-cost) 20)` to the goal and minimise `(total-time)`,
+  one call per bound. This reaches every front point, if the planner supports numeric goals.
+
+The plans of all the weights or bounds of one run go in the same directory.
+
+## 4. Checking the plans {#check}
+
+Validate every plan with [VAL](https://github.com/KCL-Planning/VAL) before scoring it. The scorer
+reads the cost and the makespan of a plan. It does not check that the plan is valid.
+
+- Set `-t` to the separation the planner leaves between dependent actions.
+- Some planners print times in single precision. Above 8,192 time units their printed starts can
+  precede the end of the flight they depend on, and VAL rejects the plan.
+  `bench/tools/retime_plan.py PROBLEM PLAN` orders the actions by their integer instants and raises
+  every start that lacks a separation of 0.001, in exact arithmetic. It never lowers a start.
+  Validate its output with `-t 0.001`.
+- With the two-objective metric, the "Final value" VAL prints is neither the cost nor the makespan.
+  For the sample plan above it prints 16. Read both from the scorer.
+
+The front is exact, so a point that no point of $F$ weakly dominates comes from no valid plan. The
+scorer reports such points as `impossible`: either the plan is invalid, or its cost or makespan was
+measured another way.
+
+## 5. Scoring a run {#score}
+
+```bash
+bench/tools/score_front.py ID.front runs/ID --problem ID.pddl --floor-makespan
+```
+
+The first argument is the exact front: `cost makespan` lines, or a problem written by `zeno pddl`
+with its front comments. `--problem` gives the problem the plans solve, to read the landing costs
+from. Each further argument is one run, scored on its own:
+
+- a directory, whose files are pooled into one run;
+- an IPC plan, which counts as one point;
+- a file of `cost makespan` lines.
+
+Three runs on the homepage instance (front (4, 20), (14, 16), (20, 14), (24, 12), (30, 10),
+(36, 8)). They were written by hand to show the indicators; no planner produced them.
 
 ```text
 $ bench/tools/score_front.py example.pddl runs/a runs/b.txt runs/c.txt --floor-makespan
@@ -87,108 +130,96 @@ runs/b.txt       4    2/6  0.8252  0.1875  0.0903           0
 runs/c.txt       2    1/6  0.2836  1.0000  0.4583           1
 ```
 
-- `runs/a` is a plan for (20, 14) and the two ends of the front: three exact points.
-- `runs/b.txt` finds two exact points, (20, 14) and (24, 12), and two dominated ones, (6, 20) and
-  (40, 8). By `eps` and `igd+`, which need no reference point, it ties with `runs/a`. The
-  hypervolume ranks it first with the default reference point, and second with `--ref 1.5`, which
-  gives the ends of the front more weight: 0.8994 against 0.9057. Report all the indicators, and
-  the reference point with the hypervolume.
-- `runs/c.txt` claims (3, 20), which is cheaper than the cheapest plan. No plan achieves it, so
-  either the plan is invalid or its cost or makespan was counted another way. The point is left
-  out of `hv`, `eps` and `igd+`, and the exit status is 1.
+- `runs/a` holds the plan above and the two ends of the front: three exact points.
+- `runs/b.txt` has two exact points, (20, 14) and (24, 12), and two dominated ones, (6, 20) and
+  (40, 8). By `eps` and `igd+` it ties with `runs/a`. The hypervolume ranks it first with the
+  default reference point, and second with `--ref 1.5`, which weighs the ends of the front more:
+  0.8994 against 0.9057.
+- `runs/c.txt` claims (3, 20), cheaper than the cheapest plan. The point is left out of `hv`, `eps`
+  and `igd+`, and the exit status is 1.
 
-`--json` prints one JSON object per run, to collect scores over a suite:
+Report every indicator, and the reference point with the hypervolume. `--json` prints one JSON
+object per run, for collecting scores over the suite:
 
 ```bash
-for p in problems/*.pddl; do
-  name=$(basename "$p" .pddl)
-  bench/tools/score_front.py "$p" runs/"$name"/* --floor-makespan --json
+for f in fronts/*.front; do
+  id=$(basename "$f" .front)
+  bench/tools/score_front.py "$f" runs/"$id" --problem problems/"$id".pddl --floor-makespan --json
 done > scores.jsonl
 ```
 
-Summarise a suite with medians as well as means: one instance far from its front can dominate a
-mean. Instances whose front has a single point are scored relative to that point (below); the JSON
-field `scale` says so.
+Summarise with medians as well as means: one instance far from its front can dominate a mean.
+Instances without a certified front have no `.front` file and are not scored.
 
 ## The indicators {#indicators}
 
-Let $F$ be the exact front and $A$ the points of a run, both as (cost, makespan) pairs.
+$F$ is the exact front and $A$ the points of a run, both as (cost, makespan) pairs.
 
 found
-: The number of points of $F$ that the run reaches: $|A \cap F|$, out of $|F|$.
+: $|A \cap F|$, out of $|F|$.
 
 impossible
-: The points of $A$ that no point of $F$ weakly dominates. Since $F$ is exact, no plan achieves
-  them. Hypervolume, $\varepsilon$ and IGD^+^ are computed without them.
+: The points of $A$ that no point of $F$ weakly dominates. They are left out of the three
+  indicators below.
 
-The other three indicators work on normalized objectives. Cost and makespan are mapped to $[0, 1]$ by
-the ideal and nadir points of $F$:
+The other indicators use normalised objectives. Cost and makespan are mapped to $[0, 1]$ by the
+ideal and nadir points of $F$:
 $$
 \hat c = \frac{c - c_{\min}(F)}{c_{\max}(F) - c_{\min}(F)},
 \qquad
-\hat M = \frac{M - M_{\min}(F)}{M_{\max}(F) - M_{\min}(F)},
+\hat M = \frac{M - M_{\min}(F)}{M_{\max}(F) - M_{\min}(F)}.
 $$
-A front of one point $(c^*, M^*)$ has no range: each objective is then measured relative to the
-optimum, $\hat c = (c - c^*)/c^*$ and $\hat M = (M - M^*)/M^*$ (with a divisor of 1 when the optimum
-is 0), so that $\varepsilon = 0.25$ means 25% above it. The table says so, and the JSON field
-`scale` is `relative` instead of `range`.
+A front of one point $(c^*, M^*)$ has no range. Each objective is then measured relative to the
+optimum, $\hat c = (c - c^*)/c^*$ and $\hat M = (M - M^*)/M^*$ (with a divisor of 1 when the
+optimum is 0), so that $\varepsilon = 0.25$ means 25% above it. The JSON field `scale` is then
+`relative` instead of `range`.
 
 hv
-: The hypervolume of $A$ over that of $F$, with the reference point $(\rho, \rho)$:
-  $\mathrm{HV}(A) / \mathrm{HV}(F)$, where $\rho = 1 + 1/(|F| - 1)$, and $\rho = 1$, twice the
-  optimum, when $|F| = 1$.
-  It is 1 exactly when $A$ contains $F$. Points beyond the reference point add no volume.
+: $\mathrm{HV}(A) / \mathrm{HV}(F)$, the hypervolumes with the reference point $(\rho, \rho)$,
+  where $\rho = 1 + 1/(|F| - 1)$, and $\rho = 1$ when $|F| = 1$. It is 1 exactly when $A$ contains
+  $F$. Points beyond the reference point add no volume.
 
 eps
-: The additive $\varepsilon$ indicator: the smallest shift $\varepsilon$ such that every point of
-  $F$ is weakly dominated by a point of $A$ moved by $\varepsilon$ in both objectives,
+: The additive $\varepsilon$ indicator,
   $$
   I_{\varepsilon+}(A, F) = \max_{f \in F} \min_{a \in A} \max\bigl(\hat a_c - \hat f_c,\ \hat a_M - \hat f_M\bigr).
   $$
   It is 0 exactly when $A$ contains $F$, and infinite for an empty run.
 
 igd+
-: IGD^+^ [[IMTN15](#ref-IMTN15-eval)]: the mean distance from a point of $F$ to the nearest point
-  of $A$, counting in each objective only how much worse the point of $A$ is,
+: IGD^+^ [[IMTN15](#ref-IMTN15-eval)], the mean distance from a point of $F$ to the nearest point
+  of $A$, counting only how much worse the point of $A$ is in each objective:
   $$
   \mathrm{IGD}^+(A, F) = \frac{1}{|F|} \sum_{f \in F} \min_{a \in A}
   \sqrt{\max(\hat a_c - \hat f_c, 0)^2 + \max(\hat a_M - \hat f_M, 0)^2}.
   $$
-  Counting only the shortfalls makes it weakly Pareto compliant: if every point of a run $B$ is
-  weakly dominated by a point of a run $A$, then $\mathrm{IGD}^+(A, F) \le \mathrm{IGD}^+(B, F)$.
-  The plain IGD, with the Euclidean distance, lacks this property. It is 0 exactly when $A$
-  contains $F$, and infinite for an empty run.
+  It is weakly Pareto compliant: if every point of a run $B$ is weakly dominated by a point of a
+  run $A$, then $\mathrm{IGD}^+(A, F) \le \mathrm{IGD}^+(B, F)$. The plain IGD is not. It is 0
+  exactly when $A$ contains $F$, and infinite for an empty run.
 
-The reference point adapts Ishibuchi et al. [[IISN18](#ref-IISN18-eval)], who set
-$\rho = 1 + 1/(n - 1)$ for sets of $n$ solutions; here $n = |F|$, the number of points a perfect
-run returns. For $|F|$ points evenly spread on a line, the volume that only an end of the front
-dominates then equals the volume that only a point between them dominates. The fronts of
-MultiZenoTravel are not evenly spread, and on them the points weigh differently. A reference point
-at the nadir itself would give the two ends no volume of their own.
-
-The reference point never changes which run is best: `hv` is 1 exactly when $A$ contains $F$,
-whatever $\rho$. It changes how partial runs rank, as `runs/a` and `runs/b.txt` show above. `--ref`
-sets another $\rho$; state it with the results, since hypervolumes computed with different reference
-points cannot be compared. `eps` and `igd+` need no reference point.
+The reference point follows Ishibuchi et al. [[IISN18](#ref-IISN18-eval)], who set
+$\rho = 1 + 1/(n - 1)$ for sets of $n$ solutions; here $n = |F|$. With $|F|$ points evenly spread
+on a line, an end of the front and an inner point then dominate the same volume of their own. A
+reference point at the nadir would give the two ends none. The choice of $\rho$ does not change
+which run is perfect, but it changes how partial runs rank, as `runs/a` and `runs/b.txt` show.
+Hypervolumes computed with different reference points cannot be compared. `eps` and `igd+` need no
+reference point.
 
 ## Makespans of PDDL plans {#makespan}
 
-Durations are integers, and boarding and debarking take no time in the model, so a plan's makespan
-is an integer. PDDL 2.1 planners separate dependent actions by a small $\varepsilon$, so a plan with
-$k$ actions on its critical path reports $M + k\varepsilon$. `--floor-makespan` rounds makespans
-down, which recovers $M$ while $k\varepsilon < 1$. Without it, such a plan never reaches a point of
-the front exactly. The separation depends on the planner and its settings, so check $k\varepsilon < 1$
-on the longest plans before flooring: with $\varepsilon = 0.01$, a critical path of 100 actions
-already adds 1 to the makespan. The [PDDL page](pddl.qmd#semantics) gives the semantics in more
-detail.
+PDDL 2.1 planners separate dependent actions by a small $\varepsilon$, so a plan with $k$ actions
+on its critical path reports $M + k\varepsilon$ instead of the model's makespan $M$.
+`--floor-makespan` rounds makespans down, which recovers $M$ while $k\varepsilon < 1$. Without it, a
+PDDL plan never reaches a front point exactly. Check $k\varepsilon < 1$ on the longest plans first:
+with $\varepsilon = 0.01$, a critical path of 100 actions adds 1. The [PDDL page](pddl.qmd#semantics)
+states how the model relates to the domain.
 
 ## What the fronts guarantee {#guarantee}
 
-The fronts are exact, not the best known ones. For each of the 66 instances of the benchmark
-suites, `zeno-check`, a certificate checker proved sound in Lean 4, accepts the certificate of its
-front ([results](../results.qmd), [certificates](../solver/certificates.qmd)). For each of the 27
-golden instances, `zeno check` accepts the certificate, and a brute-force oracle recomputes the
-front. A run with `hv = 1` has found the whole Pareto front of the instance.
+The fronts are exact, not the best found so far. For every suite instance with a certified front,
+the solver wrote a certificate of its front, and the checker proved sound in Lean 4 accepted it
+([Theorem 8.2](../proofs.qmd#node-theorem-8-2), [Theorem 8.8](../proofs.qmd#node-theorem-8-8)). A
+run with `found` equal to $|F|$ has found the whole Pareto front of the instance.
 
 ## References {#references .unnumbered}
 
