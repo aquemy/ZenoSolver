@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Installation and build – ZenoSolver</title>
+<title>Installation and build – ZenoBench</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -314,7 +314,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">ZenoSolver</span>
+    <span class="navbar-title">ZenoBench</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -711,7 +711,7 @@ window.Quarto = {
 <p>The site is a <a href="https://quarto.org">Quarto</a> project in <code>site/</code>, rendered into <code>docs/</code>, which GitHub Pages serves from <code>master</code>. The build needs Quarto, Python ≥ 3.11, XeLaTeX for the blueprint PDF, and a built Lean project unless <code>--no-lean</code> is given:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> site/build.sh             <span class="co"># regenerate the blueprint and the tables, render into docs/</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> site/build.sh <span class="at">--no-lean</span>   <span class="co"># reuse site/lean-status.json instead of querying Lean</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>With a built <code>build/release/zeno</code>, the build also recomputes the help text, the PDDL example, the plans, the instance fronts and the algorithm figures; without one it keeps the committed copies. With <code>SUITE_SRC</code> set to the release folder of the benchmark suite, it regenerates the data of the <a href="../suite/v1/index.html">suite explorer</a>; without it, it keeps <code>site/suite/v1/data/</code>.</p>
+<p>With a built <code>build/release/zeno</code>, the build also recomputes the help text, the PDDL example, the plans, the instance fronts and the algorithm figures; without one it keeps the committed copies. With <code>SUITE_SRC</code> set to the release folder of ZenoBench, it regenerates the data of the <a href="../suite/v1/index.html">ZenoBench v1 explorer</a>; without it, it keeps <code>site/suite/v1/data/</code>.</p>
 
 
 </section>
@@ -1142,7 +1142,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
+<p>ZenoBench, the solver ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
