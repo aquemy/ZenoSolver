@@ -1,6 +1,6 @@
 ---
-title: "MultiZeno benchmark suite, v1"
-description: "The instances of the MultiZeno benchmark suite, version 1, each with its exact Pareto front or its proved bounds: browse, filter and compare them."
+title: "ZenoBench v1"
+description: "The instances of ZenoBench v1, each with its exact Pareto front or its proved bounds: browse, filter and compare them."
 page-layout: full
 toc: false
 css: explorer.css
