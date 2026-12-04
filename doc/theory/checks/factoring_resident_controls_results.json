@@ -1,0 +1,40 @@
+{
+  "cases": 104,
+  "exits": [
+    {
+      "cohort": "cf",
+      "count": 6,
+      "reason": "exact_line"
+    },
+    {
+      "cohort": "cf",
+      "count": 11,
+      "reason": "order_gcd"
+    },
+    {
+      "cohort": "cf",
+      "count": 7,
+      "reason": "polynomial_gcd"
+    },
+    {
+      "cohort": "coarse",
+      "count": 40,
+      "reason": "exact_line"
+    },
+    {
+      "cohort": "coarse",
+      "count": 39,
+      "reason": "order_gcd"
+    },
+    {
+      "cohort": "coarse",
+      "count": 1,
+      "reason": "polynomial_gcd"
+    }
+  ],
+  "invalid_inputs": 6,
+  "outcomes_sha256": "2ac1b582ed50c064ee344c41721ef1e2b70adb4578f33eea713862299a4924e9",
+  "profile_equivalences": 104,
+  "schema": "resident_controls_v1",
+  "status": "passed"
+}
