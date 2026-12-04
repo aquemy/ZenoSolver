@@ -1,7 +1,6 @@
 ---
 title: "Plans and scoring"
 subtitle: "What a planner is given, what it returns, how its plans are checked and how a run is scored"
-description: "How to run a multi-objective planner on MultiZenoTravel: the PDDL problem it is given, the IPC plans it returns, how they are checked with VAL, and how a run is scored against the exact Pareto front."
 ---
 
 <!-- The sample output below is bench/tools/score_front.py run on tests/score/example.pddl (the

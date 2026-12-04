@@ -167,7 +167,7 @@ css: [styles/problem.css, styles/home.css]
         <p class="ledger-text">The front of a symmetric instance is the front of the admissible partitions of its landings.</p>
       </li>
       <li>
-        <a class="ledger-ref" href="proofs.html#node-theorem-6-7">Thm 6.7</a>
+        <a class="ledger-ref" href="proofs.html#node-theorem-6-7">Thm. 6.7</a>
         <p class="ledger-text">The link-forest dynamic program computes the least cost at every makespan.</p>
       </li>
       <li>
