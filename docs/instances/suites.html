@@ -336,6 +336,21 @@ window.Quarto = {
     <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
 <span class="menu-text">Instances</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Benchmark</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-benchmark">    
+        <li>
+    <a class="dropdown-item" href="../suite/v1/index.html">
+ <span class="dropdown-text">Suite v1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../suite/index.html">
+ <span class="dropdown-text">All versions</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -500,7 +515,7 @@ window.Quarto = {
 
 <section id="bench" class="level2">
 <h2 class="anchored" data-anchor-id="bench">Test and timing suites</h2>
-<p><code>bench/instances/*.txt</code> hold the instances that every solver is tested and timed on. They were built to test and time exact solvers, not designed as a benchmark for planners. For a planner, start with the <a href="#golden">golden instances</a> (<a href="../instances/evaluate.html">Evaluate a planner</a>).</p>
+<p><code>bench/instances/*.txt</code> hold the instances that every solver is tested and timed on. They were built to test and time exact solvers, not designed as a benchmark for planners: the benchmark is the <a href="../suite/index.html">benchmark suite</a>. For a planner, start with the <a href="#golden">golden instances</a> (<a href="../instances/evaluate.html">Evaluate a planner</a>).</p>
 <p>One instance per line, <code>name|arguments</code>, where the arguments are <code>zeno</code> instance options and <code>@DATA@</code> stands for <code>bench/instances/data/</code> (data files in the <a href="../instances/model.html#data-files">2-line format</a>). Lines starting with <code>#</code> are comments.</p>
 <table class="caption-top table">
 <thead>
