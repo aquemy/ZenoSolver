@@ -780,6 +780,31 @@ void testCentral()
     check(mentions(zeno::checkCertificate(bad), "the price-central bound"), "halved prices are rejected");
 }
 
+/// The certificate guard of the command line (fixed in d4ae314): a front whose gaps the bracket
+/// leaves open and prices certify is exact, and its certificate can be made and is accepted.
+void testOpenGapsByPrices()
+{
+    // tests/price-central/open-gaps.dat (E15's cell asymmetric-between-hubs, n = 6, p = 4, t = 12, draw 75).
+    zeno::Instance in = instance({6, 16, 16, 7, 22, 15}, {27, 21, 17, 23, 13, 17}, {26, 11, 22, 35, 14, 26}, 12, 4);
+    in.central = zeno::FlightTable{{0, 11, 16, 7, 17, 15}, {11, 0, 18, 13, 8, 16}, {16, 18, 0, 9, 17, 2},
+                                   {7, 13, 9, 0, 16, 8},   {17, 8, 17, 16, 0, 15}, {15, 16, 2, 8, 15, 0}};
+    zeno::SolveOptions options;
+    options.plans = true;
+    options.threads = 1;
+    const zeno::BracketResult r = zeno::solveBracket(in, options);
+    std::size_t open = 0;
+    for(std::size_t i = 0; i < r.gapProof.size(); ++i)
+    {
+        const bool byPrice = i < r.gapPrice.size() && r.gapPrice[i].has_value();
+        open += r.gapProof[i] == zeno::GapProof::Open;
+        check(r.gapProof[i] != zeno::GapProof::Open || byPrice, "every gap the bracket leaves open is certified by prices");
+    }
+    check(open > 0, "the bracket leaves some gap open: " + std::to_string(open));
+    check(r.exact(), "a front whose open gaps are all certified by prices is exact");
+    check(!zeno::noCertificateReason(in, r).has_value(), "and a certificate can state it");
+    const zeno::CertificateCheck verdict = zeno::checkCertificate(roundTrip(zeno::makeBracketCertificate(in, r)));
+    check(verdict.ok, "its certificate is accepted" + (verdict.errors.empty() ? std::string() : ": " + verdict.errors[0]));
+}
 } // namespace
 
 int main()
@@ -797,6 +822,7 @@ int main()
         testProgramChain();
         testProgramBracket();
         testCentral();
+        testOpenGapsByPrices();
     }
     catch(const std::exception& e)
     {

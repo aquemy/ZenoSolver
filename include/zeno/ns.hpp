@@ -183,6 +183,9 @@ struct BracketResult
         int programUnfinished = 0;
         std::uint64_t pivots = 0;
         double seconds = 0;
+        /// A gap or a fastest point whose prices come from the program on the
+        /// instance's table and verify on the least table as well is counted in
+        /// gapsCertified or fastestCertified above, and has the kind `price`.
         /// The programs on the instance's central table (switch price-central):
         /// whether they were tried (some target was left, and the table is not
         /// the least one), the targets given to them and those they certified,

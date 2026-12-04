@@ -682,6 +682,34 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                     if(program.proof)
                         proofs.push_back({i, std::move(*program.proof)});
                 }
+                // Prices found on the instance's table may verify on the least table as well (the
+                // program of the least table had stopped at its work limit): such a bound assumes
+                // nothing of the central flights, and is stated as the others (the kind `price`).
+                {
+                    std::vector<Central> onListed;
+                    for(Central& c : proofs)
+                    {
+                        const bool costs = c.target != fastest;
+                        ++ps.centralListEvaluations;
+                        const PriceEvaluation e = evaluatePrice(instance, c.proof, costs);
+                        if(!(e.verified && (costs ? e.bound >= *targetOf(c.target) : e.infeasible)))
+                        {
+                            onListed.push_back(std::move(c));
+                            continue;
+                        }
+                        if(c.target == fastest)
+                        {
+                            ps.fastestCertified = true;
+                            result.fastestPrice = std::move(c.proof);
+                        }
+                        else
+                        {
+                            ++ps.gapsCertified;
+                            result.gapPrice[c.target] = std::move(c.proof);
+                        }
+                    }
+                    proofs = std::move(onListed);
+                }
                 if(!proofs.empty())
                 {
                     // The flights to list. Those the plans fly are listed whatever the bounds
@@ -733,6 +761,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                     // The bounds as the certificate will state them, on the flights it lists.
                     if(!verified(listed))
                         throw std::logic_error("solveBracket: a price bound of the instance's central table does not verify on the flights it lists");
+                    if(listed.empty())
+                        throw std::logic_error("solveBracket: a price bound that verifies on no listed flight was kept for the instance's table");
                     result.priceCentral = listed;
                     for(const CentralEntry& e : listed)
                         ps.centralListed += std::ranges::find(byPlans, e) == byPlans.end();
