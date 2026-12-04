@@ -5,6 +5,7 @@ on:
     paths:
       - "doc/theory/factoring-*.md"
       - "doc/theory/checks/factoring_*"
+      - "doc/theory/checks/native/**"
       - "include/**"
       - "src/**"
       - "CMakeLists.txt"
@@ -14,6 +15,7 @@ on:
     paths:
       - "doc/theory/factoring-*.md"
       - "doc/theory/checks/factoring_*"
+      - "doc/theory/checks/native/**"
       - "include/**"
       - "src/**"
       - "CMakeLists.txt"
@@ -31,9 +33,41 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install exact native factoring dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev pkg-config
+      - name: Build and verify exact native factoring blocks
+        run: |
+          python3 doc/theory/checks/factoring_native_search.py --build /tmp/libfactoring-search.so --output /tmp/factoring-native-build.json
+          python3 doc/theory/checks/factoring_native_geometry_controls.py --output /tmp/factoring-native-geometry.json
+          python3 -O doc/theory/checks/factoring_native_geometry_controls.py --output /tmp/factoring-native-geometry-optimized.json
+          cmp doc/theory/checks/factoring_native_geometry_results.json /tmp/factoring-native-geometry.json
+          cmp /tmp/factoring-native-geometry.json /tmp/factoring-native-geometry-optimized.json
+          c++ -std=c++17 -O3 doc/theory/checks/native/factoring_kernel_controls.cpp -o /tmp/factoring-native-kernel $(pkg-config --cflags --libs gmpxx)
+          python3 doc/theory/checks/factoring_native_kernel_controls.py --binary /tmp/factoring-native-kernel --output /tmp/factoring-native-kernel.json
+          python3 -O doc/theory/checks/factoring_native_kernel_controls.py --binary /tmp/factoring-native-kernel --output /tmp/factoring-native-kernel-optimized.json
+          cmp doc/theory/checks/factoring_native_kernel_results.json /tmp/factoring-native-kernel.json
+          cmp /tmp/factoring-native-kernel.json /tmp/factoring-native-kernel-optimized.json
+      - name: Check native bridge memory and undefined behavior
+        run: |
+          c++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined doc/theory/checks/native/factoring_native.cpp doc/theory/checks/native/factoring_bridge_sanitizer.cpp -o /tmp/factoring-native-sanitizer $(pkg-config --cflags --libs gmpxx)
+          /tmp/factoring-native-sanitizer
+      - name: Verify complete screened and native factoring searches
+        run: |
+          python3 doc/theory/checks/factoring_screened_search_controls.py --output /tmp/factoring-screened-search.json
+          python3 -O doc/theory/checks/factoring_screened_search_controls.py --output /tmp/factoring-screened-search-optimized.json
+          cmp doc/theory/checks/factoring_screened_search_results.json /tmp/factoring-screened-search.json
+          cmp /tmp/factoring-screened-search.json /tmp/factoring-screened-search-optimized.json
+          python3 doc/theory/checks/factoring_native_search_controls.py --library /tmp/libfactoring-search.so --output /tmp/factoring-native-search.json
+          python3 -O doc/theory/checks/factoring_native_search_controls.py --library /tmp/libfactoring-search.so --output /tmp/factoring-native-search-optimized.json
+          cmp doc/theory/checks/factoring_native_search_results.json /tmp/factoring-native-search.json
+          cmp /tmp/factoring-native-search.json /tmp/factoring-native-search-optimized.json
       - name: Reproduce exact arithmetic and interface controls
         run: |
           python3 doc/theory/checks/factoring_transition_path.py
