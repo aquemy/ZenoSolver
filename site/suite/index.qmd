@@ -1,9 +1,9 @@
 ---
-title: "Benchmark suite"
+title: "ZenoBench versions"
 subtitle: "Instances of MultiZenoTravel with known exact Pareto fronts, chosen by a fixed rule"
 ---
 
-The MultiZeno benchmark suite is a set of bi-objective planning instances, cost against makespan,
+ZenoBench is a suite of bi-objective planning instances, cost against makespan,
 for comparing planners. Each instance is drawn on a map. It comes with its exact Pareto front or,
 in the open part of the suite, with proved bounds. It belongs to a grid of families, sizes and
 front shapes, or to a pair that isolates one difficulty. The instances were chosen by a fixed rule

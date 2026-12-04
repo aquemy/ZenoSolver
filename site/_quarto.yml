@@ -1,4 +1,4 @@
-# ZenoSolver website, rendered into ../docs for classic GitHub Pages (master, /docs).
+# The ZenoBench website (repository ZenoSolver), rendered into ../docs for classic GitHub Pages (master, /docs).
 # Build: bash site/build.sh. Generated, do not edit by hand: the blueprint partials (proofs/_*.qmd)
 # and _nodes.json (gen_blueprint.py), the result tables (_results-*.md, gen_pages.py), the claim
 # graph (graph/, _graph-*.md, _history-table.md, gen_graph.py), the instance fronts
@@ -48,15 +48,15 @@ project:
     - images/
 
 website:
-  title: "ZenoSolver"
+  title: "ZenoBench"
   site-url: https://quemy.info/ZenoSolver/
   repo-url: https://github.com/aquemy/ZenoSolver
-  description: "Exact Pareto fronts of MultiZenoTravel planning instances, with certificates and a Lean 4 formalization."
+  description: "ZenoBench: a benchmark of MultiZenoTravel planning instances with exact Pareto fronts, certified by a checker proved sound in Lean 4."
   reader-mode: false
   search: true
   page-navigation: true
   page-footer:
-    left: "ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy."
+    left: "ZenoBench, the solver ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy."
     right: "© Hother. Text and data [CC BY 4.0](https://github.com/aquemy/ZenoSolver/blob/master/LICENSES/CC-BY-4.0.txt), code [Apache 2.0](https://github.com/aquemy/ZenoSolver/blob/master/LICENSE); exceptions in [NOTICE](https://github.com/aquemy/ZenoSolver/blob/master/NOTICE)."
   navbar:
     left:

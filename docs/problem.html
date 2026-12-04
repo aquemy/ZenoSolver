@@ -8,7 +8,7 @@
 
 <meta name="description" content="MultiZenoTravel: fly every passenger from the start hub to the goal hub, trading the total landing cost against the makespan.">
 
-<title>The problem – ZenoSolver</title>
+<title>The problem – ZenoBench</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -318,7 +318,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">ZenoSolver</span>
+    <span class="navbar-title">ZenoBench</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -569,7 +569,7 @@ Front, as (cost, makespan): (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36
 </section>
 <section id="splitting-the-landings-among-the-planes" class="level3">
 <h3 class="anchored" data-anchor-id="splitting-the-landings-among-the-planes">Splitting the landings among the planes</h3>
-<p>Even for a fixed multiset of landings, the best split is a scheduling problem, and the greedy rule “longest landing first, onto the least-loaded plane” is not exact. On <code>lpt-counterexample</code> (<a href="./instances/index.html">catalogue</a>; <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>), three landings in the <span class="math inline">\(d = 10\)</span> city and five in the <span class="math inline">\(d = 6\)</span> city split as <span class="math inline">\(\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}\)</span>: both planes fly 60, which gives the front point (260, 60). Longest first ends at 64, a makespan the cheaper point (240, 64) already reaches (<a href="./proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>). Deciding whether a multiset can be flown within a given makespan is strongly NP-hard: <a href="./proofs.html#node-theorem-7-1" title="Theory note, §7">Theorem 7.1</a> <span class="badge ok">machine-checked</span>, proved in Lean, reduces 3-Partition to it, and 3-Partition is strongly NP-complete (Garey and Johnson, a cited result). No polynomial rule of this kind is exact unless P = NP.</p>
+<p>Even for a fixed multiset of landings, the best split is a scheduling problem, and the greedy rule “longest landing first, onto the least-loaded plane” is not exact. On <code>lpt-counterexample</code> (<a href="./instances/index.html">catalogue</a>; <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>), three landings in the <span class="math inline">\(d = 10\)</span> city and five in the <span class="math inline">\(d = 6\)</span> city split as <span class="math inline">\(\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}\)</span>: both planes fly 60, which gives the front point (260, 60). Longest first ends at 64, a makespan the cheaper point (240, 64) already reaches (<a href="./proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>). Finding the best admissible split is strongly NP-hard. Write <span class="math inline">\(M(X)\)</span> for the least <span class="math inline">\(2\max_k \delta(X_k)\)</span> over the admissible splits of the landings <span class="math inline">\(X\)</span> among the planes, where <span class="math inline">\(\delta(X_k)\)</span> is the sum of the durations <span class="math inline">\(d_i\)</span> in group <span class="math inline">\(k\)</span>. <a href="./proofs.html#node-theorem-7-1" title="Theory note, §7">Theorem 7.1</a> <span class="badge ok">machine-checked</span>, proved in Lean, reduces 3-Partition to deciding <span class="math inline">\(M(X) \le 2B\)</span>: in the symmetric instance with one city of duration <span class="math inline">\(a_i\)</span> for each number, <span class="math inline">\(m\)</span> planes and <span class="math inline">\(2m\)</span> passengers, the landings that visit every city once have <span class="math inline">\(M(X) \le 2B\)</span> iff the numbers split into <span class="math inline">\(m\)</span> triples of sum <span class="math inline">\(B\)</span>. 3-Partition is strongly NP-complete (Garey and Johnson, a cited result), so no polynomial rule for the split is exact unless P = NP. The theorem is about admissible splits, not plans. The front of the plans is proved to be that of the admissible splits in symmetric instances under the hub triangles (H) <a href="#proved">below</a>, with <span class="math inline">\(p \le t\)</span> (<a href="./proofs.html#node-theorem-4-5" title="Theory note, §4">Theorem 4.5</a> <span class="badge ok">machine-checked</span>).</p>
 </section>
 <section id="waiting-can-cost-time" class="level3">
 <h3 class="anchored" data-anchor-id="waiting-can-cost-time">Waiting can cost time</h3>
@@ -1065,7 +1065,7 @@ Front, as (cost, makespan): (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
+<p>ZenoBench, the solver ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

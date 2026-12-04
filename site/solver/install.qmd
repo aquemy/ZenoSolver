@@ -160,5 +160,5 @@ bash site/build.sh --no-lean   # reuse site/lean-status.json instead of querying
 
 With a built `build/release/zeno`, the build also recomputes the help text, the PDDL example, the
 plans, the instance fronts and the algorithm figures; without one it keeps the committed copies. With
-`SUITE_SRC` set to the release folder of the benchmark suite, it regenerates the data of the
-[suite explorer](../suite/v1/index.qmd); without it, it keeps `site/suite/v1/data/`.
+`SUITE_SRC` set to the release folder of ZenoBench, it regenerates the data of the
+[ZenoBench v1 explorer](../suite/v1/index.qmd); without it, it keeps `site/suite/v1/data/`.

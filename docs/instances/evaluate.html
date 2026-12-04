@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Plans and scoring – ZenoSolver</title>
+<title>Plans and scoring – ZenoBench</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -314,7 +314,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">ZenoSolver</span>
+    <span class="navbar-title">ZenoBench</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -421,7 +421,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../suite/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Benchmark suite</span></a>
+ <span class="menu-text">ZenoBench versions</span></a>
   </div>
 </li>
     </ul>
@@ -480,7 +480,7 @@ window.Quarto = {
 <section id="problems" class="level2">
 <h2 class="anchored" data-anchor-id="problems">1. The problem</h2>
 <p>The domain is <code>pddl/multi-zeno-travel.pddl</code>: PDDL 2.1 level 3, with durative actions and numeric fluents (<a href="../instances/pddl.html">PDDL</a>). <code>zeno pddl</code> writes an instance as a problem for this domain.</p>
-<p>Each instance of the <a href="../suite/v1/index.html">benchmark suite</a> has a sheet in the explorer. The sheet offers the instance file (<code>.dat</code>), the exact front as <code>cost makespan</code> lines (<code>.front</code>), and the commands below with the instance’s options filled in.</p>
+<p>Each instance of <a href="../suite/v1/index.html">ZenoBench v1</a> has a sheet in the explorer. The sheet offers the instance file (<code>.dat</code>), the exact front as <code>cost makespan</code> lines (<code>.front</code>), and the commands below with the instance’s options filled in.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 7 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-d</span> ID.dat <span class="at">--no-front</span> <span class="at">-O</span> ID.pddl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><code>--no-front</code> skips the front comments. For a symmetric instance <code>zeno pddl</code> can write them, but it solves the instance to do so; the <code>.front</code> file already holds the front.</p>
 </section>
@@ -1031,8 +1031,8 @@ IGD<sup>+</sup> [<a href="#ref-IMTN15-eval">IMTN15</a>], the mean distance from 
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../suite/index.html" class="pagination-link" aria-label="Benchmark suite">
-        <span class="nav-page-text">Benchmark suite</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../suite/index.html" class="pagination-link" aria-label="ZenoBench versions">
+        <span class="nav-page-text">ZenoBench versions</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1040,7 +1040,7 @@ IGD<sup>+</sup> [<a href="#ref-IMTN15-eval">IMTN15</a>], the mean distance from 
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
+<p>ZenoBench, the solver ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
