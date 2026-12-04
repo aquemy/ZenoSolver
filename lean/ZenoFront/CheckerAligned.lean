@@ -23,8 +23,8 @@ differently, because a certificate holds the durations to the hubs and not the c
 Theorem 5.12 (`schedDominated_of_aligned`) then gives schedulable domination, which is all that
 the `roles`, `lagrangian`, `balanced` and `search` bounds of the checker use
 (`Cert2.check_sound_of_schedDominated`, CheckerV2.lean). This file is separate from
-CheckerV2.lean because the proof of Theorem 5.12 imports Counterexamples.lean, which imports the
-checker.
+CheckerV2.lean so that the checker of the other certificates does not import the proof of
+Theorem 5.12.
 
 ## Main results
 

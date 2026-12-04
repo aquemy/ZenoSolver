@@ -6,6 +6,7 @@ module
 
 public import ZenoFront.TwoPlanes
 public import ZenoFront.NoHandover
+public import ZenoFront.Graph
 
 /-!
 # Harmful waiting within the triangle inequality (Example 5.20)
