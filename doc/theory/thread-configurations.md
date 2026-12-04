@@ -34,15 +34,17 @@ samples with at most four cities (five in one example); they are not proofs, and
 ## 0. Summary
 
 Throughout $1 \le p$, $r = t - p \ge 1$, every flight between two different locations lasts at least 1, and flights
-$x \to x$ are ignored.
+$x \to x$ are ignored. Definition 1.1 of the note allows flights of duration 0: **instances with a zero duration are
+not covered** by any statement here, and not tested (the time-expanded network is then not a model of the plans: it
+has cycles).
 
 | Result | Hypotheses | Status |
 |---|---|---|
 | Lemma 1.2: a plane flow $Y$ has a plan with $p + r$ passengers iff it has a thread system of size $r$ | flights at least 1 | proved (Lemma 7.1 of the guarantees paper, restated) |
 | Definition 2.1: thread configurations; the makespan is a longest path | — | definition |
 | Lemma 3.1: a plan with $t = p + r$ gives one, with landings among its own, whose $r$ threads each visit every location once | flights at least 1 | proved on paper; the reduction ran on 31,234 plans (§4.2, §4.3) |
-| Theorem 3.2: (a) a thread configuration with a timetable is flown by a plan; (b) every plan with $t = p + r$ is weakly dominated by one, with landings among the plan's | (b): (AΔ) | proved on paper; checked on 1,674 least makespans and 683 fronts, 1,593 points (§4.1), and the reduction on 31,234 plans (§4.2, §4.3) |
-| Corollary 3.3: the front for $t = p + r$ is the Pareto set of a finite list of configurations | (AΔ) | proved on paper |
+| Theorem 3.2: (a) a thread configuration with a timetable is flown by a plan; (b) every plan with $t = p + r$ is weakly dominated by one, with landings among the plan's | flights at least 1, $c \ge 0$; (b): (AΔ) | proved on paper; checked on 1,674 least makespans and 683 fronts, 1,593 points (§4.1), and the reduction on 31,234 plans (§4.2, §4.3) |
+| Corollary 3.3: the front for $t = p + r$ is the Pareto set of a finite list of configurations | (AΔ), flights at least 1, $c \ge 0$ | proved on paper |
 | Candidate (ii), exchange of ends at a common city, the planes kept | — | false (Example 4.3); not needed |
 | Restricted families (no common city, no common flight, no plane on two threads, one flight per plane, equal routes) | — | each loses a least makespan (Examples 4.4 to 4.7) |
 
@@ -220,11 +222,12 @@ shared a flight arc of $Q$ with $P_1$, two planes flew it, and one still does.
 *Rests on:* Lemma 1.2. *New:* the packing condition as the invariant; the surgery is that of Lemma 7.6 of the
 guarantees paper. The proof does not use the central table.
 
-**Theorem 3.2 (thread configurations give the front for $t = p + r$).** Let $t = p + r$, $r \ge 1$, and $c \ge 0$.
+**Theorem 3.2 (thread configurations give the front for $t = p + r$).** Let $t = p + r$, $r \ge 1$, $c \ge 0$, and let
+every flight between two different locations last at least 1.
 
 * (a) A thread configuration with a timetable is flown by a feasible plan with its landings, hence its cost, and
   the latest arrival of the timetable as makespan.
-* (b) Assume (AΔ). Every feasible plan of makespan at most $M$ is weakly dominated by the plan of a thread
+* (b) Assume (AΔ) (and, as above, every flight at least 1). Every feasible plan of makespan at most $M$ is weakly dominated by the plan of a thread
   configuration that has a timetable of makespan at most $M$ and whose landings form a sub-multiset of the plan's.
 
 *Proof.* (a) The routes of the planes and the timetable give a plane flow $Y$ (a plane waits wherever it is early,
@@ -254,7 +257,9 @@ run so as to arrive when the run did; it leaves at once for the origin of its ne
 after its last run it flies to $C_G$. "Flies from $a$ to $b$" is nothing if $a = b$, the direct flight if there is
 one, and $C_I \to z \to C_G$ if $a = C_I$ and $b = C_G$, through a city $z$ of a segment of the old route between
 these two points that joins $C_I$ to $C_G$. A run from $C_G$ to $C_I$, which is then the only run of its thread, is
-flown as $C_G \to z \to C_I$ through a city $z$ of the run, arriving when the run did. A plane without run flies
+flown as $C_G \to z \to C_I$ through a city $z$ of the run, arriving when the run did and leaving $C_G$ at that
+arrival minus $w_z$: the plane does not wait in $z$; it waits in $C_G$, where it is by the time the run began, and
+the thread waits back there that much longer. A plane without run flies
 $C_I \to z \to C_G$ through a city $z$ of a segment of its old route that joins $C_I$ to $C_G$. *Times.* Under (AΔ)
 a direct flight is a shortest route, and a route from one hub to the other through $z$ lasts at least the two
 flights through $z$, which last $w_z$ (the hub flights are symmetric). So,
@@ -265,7 +270,9 @@ leg by which the old route reached the origin of a run, the last leg of the run 
 lands in $z$. *Threads.* Let $Y'$ be the new plane flow. For each thread follow the new flights of its runs in
 order; from $(v_i, \mathrm{arr}_i)$ wait back to the departure of the new flight of $R_{i+1}$ if it is no later than
 $\mathrm{arr}_i$, and forward to it otherwise. Each is a path whose nodes at each location are consecutive.
-*Packing.* A flight arc is used once by each new flight on it, and as many planes fly it. A thread waits forward at
+*Packing.* A flight arc is used once by each new flight on it, and as many planes fly it. A new thread waits forward
+only between the new flights of two consecutive runs: inside a run $C_G \to z \to C_I$ the plane does not wait. It
+waits forward at
 $u_{i+1}$ from $\mathrm{arr}_i$ to the new departure of $R_{i+1}$, and the plane of $R_{i+1}$ is on the ground there
 from $\mathrm{dep}_{i+1} < \mathrm{arr}_i$ to that departure. If two threads wait forward on one waiting arc, their
 two runs are on two planes: were they on one plane, which flies the run $R$ before the run $R'$, the wait before $R$
@@ -276,17 +283,22 @@ system of simple threads, of makespan at most $M$, with landings among the old o
 *Step 3: iterate.* If no new thread waits forward, the plan is that of the thread configuration whose routes are
 those of the new flights of the threads (a run $C_G \to z \to C_I$ giving two flights, which follow one another in
 a block), with the blocks given by the planes and the departures as timetable: $\mathrm{dep}^k_{i+1} \le
-\mathrm{dep}^k_i + \ell^k_i$ says that the thread does not wait forward. Otherwise two consecutive new flights of a
-thread are in one run, the total number of runs has decreased, and Steps 1 and 2 are applied again; the cities of
-each thread are among its old ones, so they stay distinct. This stops. $\square$
+\mathrm{dep}^k_i + \ell^k_i$ says that the thread does not wait forward. Otherwise some thread waits forward between
+the new flights of two of its consecutive old runs, which are then in one run of the new thread; no old run gives
+more than one new run (a run $C_G \to z \to C_I$ gives one, as its two flights follow one another without wait). So
+the total number of runs has decreased, and Steps 1 and 2 are applied again; the cities of each thread are among
+its old ones, so they stay distinct. The number of runs is at least $r$, so this stops. $\square$
 
 *Rests on:* the flow model, Lemma 1.2, Lemma 3.1. *New:* Steps 1 and 2 for several threads: runs that share arcs,
 and the count of the planes on the ground under the threads that wait forward. The rest is the proof of Theorem 7.7
 of the guarantees paper, which is the case $r = 1$. Like it, this proof is on paper only.
 
-**Corollary 3.3 (the front).** Under (AΔ), for $t = p + r$, $F(M)$ is the least cost of a thread configuration with
-$r$ routes and $p$ planes of makespan at most $M$. The front is the Pareto set of a finite list of configurations
-with closed-form makespans: there are $\rho_n = \sum_{k=1}^{n} n!/(n - k)!$ return routes, at most $\binom{\rho_n + r -
+**Corollary 3.3 (the front).** Assume (AΔ), every flight between two different locations at least 1, and $c \ge 0$.
+For $t = p + r$, $F(M)$ is the least cost of a thread configuration with $r$ routes and $p$ planes of makespan at
+most $M$. The front is the Pareto set of a finite list of configurations; the makespan of each is the least latest
+arrival over its timetables, which is a longest path of its precedence graph, a maximum of finitely many sums of
+durations, when it has a timetable, and $\infty$ otherwise (whether it has one depends on the durations: the graph
+must have no cycle of positive weight). There are $\rho_n = \sum_{k=1}^{n} n!/(n - k)!$ return routes, at most $\binom{\rho_n + r -
 1}{r}$ lists of routes, each with at most $r(n + 1)$ flights, finitely many partitions of these into ordered blocks,
 and at most $n$ cities for each connection and each plane without block.
 
@@ -512,7 +524,8 @@ and those hops that no later insertion can remove; both are bounds for every com
 exactly. `p = 1` is run on two cities only (with $\Phi_0 \le 8$ in `fronts` and `normal`): the one-plane front is
 Corollary 5.18 of the note.
 
-*Not checked:* more than four cities, except Example 2.2 (five); directed central tables (the reviewer did, §7);
+*Not checked by the script:* more than four cities, except Example 2.2 (five), and directed central tables (the
+reviewer and the referee did both, §7);
 zero durations; the family against the flow model for $r \ge 4$ (the reduction only: `stress` and `scale`); E18's
 instances; Lemma 3.1 and the steps of Theorem 3.2 as statements about all plans (the reduction runs them on the
 plans above).
@@ -570,6 +583,46 @@ Its findings, all taken into account:
 15. *Script.* The oracle's restriction on the passengers' flights and the start of the search at proved bounds:
     §6.
 16. *Wording.* The row of Lemma 1.2 in §0 (not a bijection), "alternately" in §2.
+
+**Second review, a hostile referee.** A referee who had seen neither the first report nor the script's results
+reviewed the paper at commit `0e84f50` with code of its own (a flow model for directed tables in which passengers
+ride any flight, an integer program for the pairs of a plane flow and $r$ simple threads of flight arcs and waits
+back, an evaluator of Definition 2.1 from the text; none of it uses the script or `flowplan.py`). It found **no
+error in the statements and no counterexample**, re-derived Lemma 1.2, Lemma 3.1 and Theorem 3.2 by hand, and made
+three findings, all taken into account:
+
+1. *Gap in the proof.* Step 2 did not say when a plane leaves $C_G$ for a run $C_G \to z \to C_I$. If it left when
+   the run began and waited in $z$, the thread would wait forward there with the number of runs unchanged, and Step
+   3 would not stop as written. The sentence of the proof of Theorem 7.7 of the guarantees paper is restored (the
+   plane leaves $C_G$ at the arrival minus $w_z$), Step 3 now says why the number of runs decreases, and that it is
+   at least $r$. (The script's `normalise` already flew the run that way.)
+2. *Hypothesis.* "Every flight at least 1" was only in the first line of §0. It is now in Theorem 3.2, Corollary
+   3.3 and the table, and §0 says that zero durations, which the note allows, are neither covered nor tested.
+3. *Wording.* "Closed-form makespans" in Corollary 3.3: the makespan is a maximum of sums only when the
+   configuration has a timetable, which depends on the durations. Reworded.
+
+*Its coverage* (CP-SAT, one worker; every instance under (AΔ)). The instances that refuted earlier conjectures (the
+line of Proposition 1.1, Proposition 10.7, Examples 11.1, 14.5 and 15.8 and Proposition 15.3 of the general paper,
+Example 4.4 of the guarantees paper) and Examples 4.4, 4.5, 4.7 here: 48 front points, $r = 1$ to 4. 99 instances
+with 5 or 6 cities, $r = 2$ to 5, $p = 1$ to 5, directed and symmetric tables, ties, costs with zeros: 286 checks
+pass. 48 instances with 3 or 4 cities: 289 pass. Scaling, on 37 instances, at integer $(t, p)$ up to $t = 24$ on
+the multiples of the fractional optimum: 1,178 pass, $r$ up to 12. Lemma 3.1 arc by arc on 339 plans with extra
+flights and loops. 30,805 random configurations with a timetable, up to 6 cities, are plans (Theorem 3.2(a)). No
+miss anywhere. **Unfinished: 25 checks** (19 at 5 or 6 cities after one passed on a rerun, with $p \le 3$, $r = 4$
+or 5; 6 in the scaling run, at $M = 3\Phi_0$ with $p/t = 1/2$) **and 11 flow solves** with one plane; they are
+evidence neither way.
+
+*Where it says an error could still hide.* (1) The flow model itself: every check, here and the referee's, takes
+"plans are pairs of integral flows on $N_M$" as given, and it is not machine-checked; an exhaustive search over
+plans on tiny instances with directed tables, $p \ge 2$, $r \ge 2$ would test it. (2) Large $r$ with few planes
+at 5 cities and more, where its solves did not finish. (3) The iteration of Steps 1 to 3 on plans whose threads
+wait forward several times on shared planes: the referee checked the conclusion, not the steps; the script and the
+first reviewer run the steps, on at most 4 cities.
+
+**From the Lean design** (PR #181, stacked on this paper; reported by its author, not checked here). Two remarks
+on the proof: Step 2's replacement of a run by one direct flight is not needed for the statement to be formalised;
+and the network of the Lean development has flights from a city to itself, which this paper ignores (§0), so a
+formal statement has to delete them first or carry them.
 
 **Open points.**
 
