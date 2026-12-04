@@ -1,0 +1,5783 @@
+{
+  "claim": "exp-e19-price-program",
+  "criterion": "on every instance where neither run reached --refine-seconds, the solver with the switch price-program off and on has the same points, and no fastest point or gap certified with the switch off is uncertified with it on (the differences on the instances that reached the time limit are counted apart); no item certified with it on is one where the flow model of all plans has a better plan (E18's class a), nor one where E18's program found no prices; the default command writes a certificate whenever it reports a front exact, and no checker rejects one; no checker accepts a mutant that must be rejected; no instance fails. The shares and the times are measurements, not a criterion",
+  "experiment": "E19_price_program",
+  "explanation": "E18's 4680 instances: 3687 of 3687 items of class b1 certified; fronts certified 2745 before, 3502 after. E15's 44800 crossed instances: fronts certified 26769 before, 34042 after; seconds per instance, median 0.0034 before and 0.003 after, 95% quantile 0.451 and 0.4863. 0 contradictions, 0 problems, 0 items lost (905 instances reached the time limit: 7 of them have different points in the two arms and 9 items are certified before only), 0 certificates rejected, 0 mutants accepted that must be rejected. Timings on a shared machine: indicative only.",
+  "figures": [],
+  "hypothesis": "The linear program of the prices finds, within the default command and its certificates, the prices of Proposition 3.8 that E18 showed to exist where the supergradient ascent finds none, at no cost in run time.",
+  "metrics": {
+    "commit": "6f7cbaf8d88a773b044b8ff98362173665bc0c17",
+    "contradictions": [],
+    "e15": {
+      "all": {
+        "after": {
+          "exact": {
+            "count": 34042,
+            "of": 44800,
+            "share": 0.7599,
+            "wilson95": [
+              0.7559,
+              0.7638
+            ]
+          },
+          "fastest_certified": {
+            "count": 40555,
+            "of": 44800,
+            "share": 0.9052,
+            "wilson95": [
+              0.9025,
+              0.9079
+            ]
+          },
+          "gaps_certified": {
+            "count": 207890,
+            "of": 261676,
+            "share": 0.7945,
+            "wilson95": [
+              0.7929,
+              0.796
+            ]
+          },
+          "items_by_price": 144121,
+          "price": {
+            "evaluations": 208456,
+            "fastest_certified": 11606,
+            "fastest_skipped": 0,
+            "fastest_tried": 15746,
+            "gaps_certified": 132515,
+            "gaps_skipped": 0,
+            "gaps_tried": 165952,
+            "iterations": 6987280,
+            "out_of_time": 20454,
+            "pivots": 23239734,
+            "program_certified": 143889,
+            "program_searches": 179902,
+            "program_unfinished": 5324,
+            "program_without_prices": 30689
+          },
+          "price_seconds": {
+            "count": 44800,
+            "max": 3.857414,
+            "median": 4.1e-05,
+            "p95": 0.036718,
+            "sum": 1015.5
+          },
+          "seconds": {
+            "count": 44800,
+            "max": 13.1938,
+            "median": 0.003,
+            "p95": 0.4863,
+            "sum": 11906.3
+          }
+        },
+        "before": {
+          "exact": {
+            "count": 26769,
+            "of": 44800,
+            "share": 0.5975,
+            "wilson95": [
+              0.593,
+              0.6021
+            ]
+          },
+          "fastest_certified": {
+            "count": 36576,
+            "of": 44800,
+            "share": 0.8164,
+            "wilson95": [
+              0.8128,
+              0.82
+            ]
+          },
+          "gaps_certified": {
+            "count": 138203,
+            "of": 261683,
+            "share": 0.5281,
+            "wilson95": [
+              0.5262,
+              0.53
+            ]
+          },
+          "items_by_price": 70455,
+          "price": {
+            "evaluations": 673561,
+            "fastest_certified": 7627,
+            "fastest_skipped": 0,
+            "fastest_tried": 15746,
+            "gaps_certified": 62828,
+            "gaps_skipped": 0,
+            "gaps_tried": 165965,
+            "iterations": 133447175,
+            "out_of_time": 20448,
+            "pivots": 0,
+            "program_certified": 0,
+            "program_searches": 0,
+            "program_unfinished": 0,
+            "program_without_prices": 0
+          },
+          "price_seconds": {
+            "count": 44800,
+            "max": 2.790449,
+            "median": 8.4e-05,
+            "p95": 0.123761,
+            "sum": 1107.6
+          },
+          "seconds": {
+            "count": 44800,
+            "max": 13.0126,
+            "median": 0.0034,
+            "p95": 0.451,
+            "sum": 11985.1
+          }
+        },
+        "instances": 44800
+      },
+      "by": {
+        "family": {
+          "asymmetric-between-hubs": {
+            "after": {
+              "exact": {
+                "count": 16193,
+                "of": 22400,
+                "share": 0.7229,
+                "wilson95": [
+                  0.717,
+                  0.7287
+                ]
+              },
+              "fastest_certified": {
+                "count": 19302,
+                "of": 22400,
+                "share": 0.8617,
+                "wilson95": [
+                  0.8571,
+                  0.8662
+                ]
+              },
+              "gaps_certified": {
+                "count": 96971,
+                "of": 126443,
+                "share": 0.7669,
+                "wilson95": [
+                  0.7646,
+                  0.7692
+                ]
+              },
+              "items_by_price": 65238,
+              "price": {
+                "evaluations": 120202,
+                "fastest_certified": 5132,
+                "fastest_skipped": 0,
+                "fastest_tried": 8157,
+                "gaps_certified": 60106,
+                "gaps_skipped": 0,
+                "gaps_tried": 79199,
+                "iterations": 6974280,
+                "out_of_time": 10452,
+                "pivots": 17939959,
+                "program_certified": 65006,
+                "program_searches": 85560,
+                "program_unfinished": 5311,
+                "program_without_prices": 15243
+              },
+              "price_seconds": {
+                "count": 22400,
+                "max": 3.857414,
+                "median": 6.1e-05,
+                "p95": 0.137827,
+                "sum": 894.4
+              },
+              "seconds": {
+                "count": 22400,
+                "max": 12.0076,
+                "median": 0.0031,
+                "p95": 0.8251,
+                "sum": 7377.5
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 12121,
+                "of": 22400,
+                "share": 0.5411,
+                "wilson95": [
+                  0.5346,
+                  0.5476
+                ]
+              },
+              "fastest_certified": {
+                "count": 16714,
+                "of": 22400,
+                "share": 0.7462,
+                "wilson95": [
+                  0.7404,
+                  0.7518
+                ]
+              },
+              "gaps_certified": {
+                "count": 57740,
+                "of": 126448,
+                "share": 0.4566,
+                "wilson95": [
+                  0.4539,
+                  0.4594
+                ]
+              },
+              "items_by_price": 23419,
+              "price": {
+                "evaluations": 145365,
+                "fastest_certified": 2544,
+                "fastest_skipped": 0,
+                "fastest_tried": 8157,
+                "gaps_certified": 20875,
+                "gaps_skipped": 0,
+                "gaps_tried": 79195,
+                "iterations": 70077252,
+                "out_of_time": 10461,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 22400,
+                "max": 2.790449,
+                "median": 0.000256,
+                "p95": 0.178081,
+                "sum": 804.2
+              },
+              "seconds": {
+                "count": 22400,
+                "max": 11.8994,
+                "median": 0.004,
+                "p95": 0.5349,
+                "sum": 7278.4
+              }
+            },
+            "instances": 22400
+          },
+          "ns-crossed": {
+            "after": {
+              "exact": {
+                "count": 17849,
+                "of": 22400,
+                "share": 0.7968,
+                "wilson95": [
+                  0.7915,
+                  0.802
+                ]
+              },
+              "fastest_certified": {
+                "count": 21253,
+                "of": 22400,
+                "share": 0.9488,
+                "wilson95": [
+                  0.9458,
+                  0.9516
+                ]
+              },
+              "gaps_certified": {
+                "count": 110919,
+                "of": 135233,
+                "share": 0.8202,
+                "wilson95": [
+                  0.8182,
+                  0.8222
+                ]
+              },
+              "items_by_price": 78883,
+              "price": {
+                "evaluations": 88254,
+                "fastest_certified": 6474,
+                "fastest_skipped": 0,
+                "fastest_tried": 7589,
+                "gaps_certified": 72409,
+                "gaps_skipped": 0,
+                "gaps_tried": 86753,
+                "iterations": 13000,
+                "out_of_time": 10002,
+                "pivots": 5299775,
+                "program_certified": 78883,
+                "program_searches": 94342,
+                "program_unfinished": 13,
+                "program_without_prices": 15446
+              },
+              "price_seconds": {
+                "count": 22400,
+                "max": 0.712808,
+                "median": 3.1e-05,
+                "p95": 0.013146,
+                "sum": 121.1
+              },
+              "seconds": {
+                "count": 22400,
+                "max": 13.1938,
+                "median": 0.0029,
+                "p95": 0.2349,
+                "sum": 4528.7
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 14648,
+                "of": 22400,
+                "share": 0.6539,
+                "wilson95": [
+                  0.6477,
+                  0.6601
+                ]
+              },
+              "fastest_certified": {
+                "count": 19862,
+                "of": 22400,
+                "share": 0.8867,
+                "wilson95": [
+                  0.8825,
+                  0.8908
+                ]
+              },
+              "gaps_certified": {
+                "count": 80463,
+                "of": 135235,
+                "share": 0.595,
+                "wilson95": [
+                  0.5924,
+                  0.5976
+                ]
+              },
+              "items_by_price": 47036,
+              "price": {
+                "evaluations": 528196,
+                "fastest_certified": 5083,
+                "fastest_skipped": 0,
+                "fastest_tried": 7589,
+                "gaps_certified": 41953,
+                "gaps_skipped": 0,
+                "gaps_tried": 86770,
+                "iterations": 63369923,
+                "out_of_time": 9987,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 22400,
+                "max": 1.2213,
+                "median": 4.6e-05,
+                "p95": 0.067472,
+                "sum": 303.4
+              },
+              "seconds": {
+                "count": 22400,
+                "max": 13.0126,
+                "median": 0.0032,
+                "p95": 0.2817,
+                "sum": 4706.7
+              }
+            },
+            "instances": 22400
+          }
+        },
+        "family and n": {
+          "asymmetric-between-hubs, n = 12": {
+            "after": {
+              "exact": {
+                "count": 1718,
+                "of": 3200,
+                "share": 0.5369,
+                "wilson95": [
+                  0.5196,
+                  0.5541
+                ]
+              },
+              "fastest_certified": {
+                "count": 2500,
+                "of": 3200,
+                "share": 0.7812,
+                "wilson95": [
+                  0.7666,
+                  0.7952
+                ]
+              },
+              "gaps_certified": {
+                "count": 15701,
+                "of": 29425,
+                "share": 0.5336,
+                "wilson95": [
+                  0.5279,
+                  0.5393
+                ]
+              },
+              "items_by_price": 7474,
+              "price": {
+                "evaluations": 42535,
+                "fastest_certified": 346,
+                "fastest_skipped": 0,
+                "fastest_tried": 1005,
+                "gaps_certified": 7128,
+                "gaps_skipped": 0,
+                "gaps_tried": 16261,
+                "iterations": 6974280,
+                "out_of_time": 4632,
+                "pivots": 15824169,
+                "program_certified": 7242,
+                "program_searches": 15470,
+                "program_unfinished": 5311,
+                "program_without_prices": 2917
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 3.857414,
+                "median": 0.000373,
+                "p95": 1.266983,
+                "sum": 861.4
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 12.0076,
+                "median": 0.0607,
+                "p95": 10.0111,
+                "sum": 3525.4
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1426,
+                "of": 3200,
+                "share": 0.4456,
+                "wilson95": [
+                  0.4285,
+                  0.4629
+                ]
+              },
+              "fastest_certified": {
+                "count": 2200,
+                "of": 3200,
+                "share": 0.6875,
+                "wilson95": [
+                  0.6712,
+                  0.7033
+                ]
+              },
+              "gaps_certified": {
+                "count": 11436,
+                "of": 29430,
+                "share": 0.3886,
+                "wilson95": [
+                  0.383,
+                  0.3942
+                ]
+              },
+              "items_by_price": 2909,
+              "price": {
+                "evaluations": 17148,
+                "fastest_certified": 46,
+                "fastest_skipped": 0,
+                "fastest_tried": 1005,
+                "gaps_certified": 2863,
+                "gaps_skipped": 0,
+                "gaps_tried": 16261,
+                "iterations": 15155707,
+                "out_of_time": 4637,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 2.790449,
+                "median": 0.00018,
+                "p95": 0.509444,
+                "sum": 369.0
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 11.8994,
+                "median": 0.0393,
+                "p95": 10.0109,
+                "sum": 3026.7
+              }
+            },
+            "instances": 3200
+          },
+          "asymmetric-between-hubs, n = 2": {
+            "after": {
+              "exact": {
+                "count": 2836,
+                "of": 3200,
+                "share": 0.8862,
+                "wilson95": [
+                  0.8748,
+                  0.8968
+                ]
+              },
+              "fastest_certified": {
+                "count": 2953,
+                "of": 3200,
+                "share": 0.9228,
+                "wilson95": [
+                  0.913,
+                  0.9316
+                ]
+              },
+              "gaps_certified": {
+                "count": 5438,
+                "of": 5776,
+                "share": 0.9415,
+                "wilson95": [
+                  0.9351,
+                  0.9472
+                ]
+              },
+              "items_by_price": 4827,
+              "price": {
+                "evaluations": 5491,
+                "fastest_certified": 990,
+                "fastest_skipped": 0,
+                "fastest_tried": 1237,
+                "gaps_certified": 3837,
+                "gaps_skipped": 0,
+                "gaps_tried": 4175,
+                "iterations": 0,
+                "out_of_time": 0,
+                "pivots": 24730,
+                "program_certified": 4827,
+                "program_searches": 5412,
+                "program_unfinished": 0,
+                "program_without_prices": 585
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.000667,
+                "median": 2e-05,
+                "p95": 0.00015,
+                "sum": 0.1
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 2.4173,
+                "median": 0.0028,
+                "p95": 0.0054,
+                "sum": 12.7
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 2416,
+                "of": 3200,
+                "share": 0.755,
+                "wilson95": [
+                  0.7398,
+                  0.7696
+                ]
+              },
+              "fastest_certified": {
+                "count": 2867,
+                "of": 3200,
+                "share": 0.8959,
+                "wilson95": [
+                  0.8849,
+                  0.906
+                ]
+              },
+              "gaps_certified": {
+                "count": 3733,
+                "of": 5776,
+                "share": 0.6463,
+                "wilson95": [
+                  0.6339,
+                  0.6585
+                ]
+              },
+              "items_by_price": 3036,
+              "price": {
+                "evaluations": 21955,
+                "fastest_certified": 904,
+                "fastest_skipped": 0,
+                "fastest_tried": 1237,
+                "gaps_certified": 2132,
+                "gaps_skipped": 0,
+                "gaps_tried": 4175,
+                "iterations": 3014253,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.075558,
+                "median": 3.2e-05,
+                "p95": 0.015774,
+                "sum": 7.9
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 2.3519,
+                "median": 0.003,
+                "p95": 0.0201,
+                "sum": 20.6
+              }
+            },
+            "instances": 3200
+          },
+          "asymmetric-between-hubs, n = 3": {
+            "after": {
+              "exact": {
+                "count": 2612,
+                "of": 3200,
+                "share": 0.8163,
+                "wilson95": [
+                  0.8025,
+                  0.8293
+                ]
+              },
+              "fastest_certified": {
+                "count": 2856,
+                "of": 3200,
+                "share": 0.8925,
+                "wilson95": [
+                  0.8813,
+                  0.9028
+                ]
+              },
+              "gaps_certified": {
+                "count": 10153,
+                "of": 11080,
+                "share": 0.9163,
+                "wilson95": [
+                  0.911,
+                  0.9213
+                ]
+              },
+              "items_by_price": 7783,
+              "price": {
+                "evaluations": 9276,
+                "fastest_certified": 882,
+                "fastest_skipped": 0,
+                "fastest_tried": 1226,
+                "gaps_certified": 6901,
+                "gaps_skipped": 0,
+                "gaps_tried": 7828,
+                "iterations": 0,
+                "out_of_time": 0,
+                "pivots": 60026,
+                "program_certified": 7783,
+                "program_searches": 9054,
+                "program_unfinished": 0,
+                "program_without_prices": 1271
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.003211,
+                "median": 6.1e-05,
+                "p95": 0.000585,
+                "sum": 0.4
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 1.3815,
+                "median": 0.0029,
+                "p95": 0.0126,
+                "sum": 24.0
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1989,
+                "of": 3200,
+                "share": 0.6216,
+                "wilson95": [
+                  0.6046,
+                  0.6382
+                ]
+              },
+              "fastest_certified": {
+                "count": 2598,
+                "of": 3200,
+                "share": 0.8119,
+                "wilson95": [
+                  0.798,
+                  0.825
+                ]
+              },
+              "gaps_certified": {
+                "count": 6178,
+                "of": 11080,
+                "share": 0.5576,
+                "wilson95": [
+                  0.5483,
+                  0.5668
+                ]
+              },
+              "items_by_price": 3550,
+              "price": {
+                "evaluations": 21940,
+                "fastest_certified": 624,
+                "fastest_skipped": 0,
+                "fastest_tried": 1226,
+                "gaps_certified": 2926,
+                "gaps_skipped": 0,
+                "gaps_tried": 7828,
+                "iterations": 6394515,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.298341,
+                "median": 0.000383,
+                "p95": 0.046294,
+                "sum": 25.6
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 1.4648,
+                "median": 0.0034,
+                "p95": 0.0595,
+                "sum": 49.2
+              }
+            },
+            "instances": 3200
+          },
+          "asymmetric-between-hubs, n = 4": {
+            "after": {
+              "exact": {
+                "count": 2400,
+                "of": 3200,
+                "share": 0.75,
+                "wilson95": [
+                  0.7347,
+                  0.7647
+                ]
+              },
+              "fastest_certified": {
+                "count": 2791,
+                "of": 3200,
+                "share": 0.8722,
+                "wilson95": [
+                  0.8602,
+                  0.8833
+                ]
+              },
+              "gaps_certified": {
+                "count": 13330,
+                "of": 15345,
+                "share": 0.8687,
+                "wilson95": [
+                  0.8633,
+                  0.8739
+                ]
+              },
+              "items_by_price": 9757,
+              "price": {
+                "evaluations": 12122,
+                "fastest_certified": 810,
+                "fastest_skipped": 0,
+                "fastest_tried": 1219,
+                "gaps_certified": 8947,
+                "gaps_skipped": 0,
+                "gaps_tried": 10585,
+                "iterations": 0,
+                "out_of_time": 377,
+                "pivots": 120947,
+                "program_certified": 9757,
+                "program_searches": 11804,
+                "program_unfinished": 0,
+                "program_without_prices": 2047
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.006535,
+                "median": 0.00015,
+                "p95": 0.001471,
+                "sum": 1.1
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.0145,
+                "median": 0.003,
+                "p95": 0.0333,
+                "sum": 333.2
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1722,
+                "of": 3200,
+                "share": 0.5381,
+                "wilson95": [
+                  0.5208,
+                  0.5553
+                ]
+              },
+              "fastest_certified": {
+                "count": 2370,
+                "of": 3200,
+                "share": 0.7406,
+                "wilson95": [
+                  0.7252,
+                  0.7555
+                ]
+              },
+              "gaps_certified": {
+                "count": 7674,
+                "of": 15345,
+                "share": 0.5001,
+                "wilson95": [
+                  0.4922,
+                  0.508
+                ]
+              },
+              "items_by_price": 3680,
+              "price": {
+                "evaluations": 23739,
+                "fastest_certified": 389,
+                "fastest_skipped": 0,
+                "fastest_tried": 1219,
+                "gaps_certified": 3291,
+                "gaps_skipped": 0,
+                "gaps_tried": 10585,
+                "iterations": 9118771,
+                "out_of_time": 377,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.508014,
+                "median": 0.001609,
+                "p95": 0.082809,
+                "sum": 50.0
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.0173,
+                "median": 0.0052,
+                "p95": 0.1489,
+                "sum": 382.0
+              }
+            },
+            "instances": 3200
+          },
+          "asymmetric-between-hubs, n = 5": {
+            "after": {
+              "exact": {
+                "count": 2292,
+                "of": 3200,
+                "share": 0.7163,
+                "wilson95": [
+                  0.7004,
+                  0.7316
+                ]
+              },
+              "fastest_certified": {
+                "count": 2784,
+                "of": 3200,
+                "share": 0.87,
+                "wilson95": [
+                  0.8579,
+                  0.8812
+                ]
+              },
+              "gaps_certified": {
+                "count": 15774,
+                "of": 18635,
+                "share": 0.8465,
+                "wilson95": [
+                  0.8412,
+                  0.8516
+                ]
+              },
+              "items_by_price": 11163,
+              "price": {
+                "evaluations": 14521,
+                "fastest_certified": 781,
+                "fastest_skipped": 0,
+                "fastest_tried": 1197,
+                "gaps_certified": 10382,
+                "gaps_skipped": 0,
+                "gaps_tried": 12486,
+                "iterations": 0,
+                "out_of_time": 757,
+                "pivots": 220008,
+                "program_certified": 11163,
+                "program_searches": 13683,
+                "program_unfinished": 0,
+                "program_without_prices": 2520
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.01389,
+                "median": 0.000312,
+                "p95": 0.003463,
+                "sum": 2.3
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.4389,
+                "median": 0.0032,
+                "p95": 0.0898,
+                "sum": 595.8
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1592,
+                "of": 3200,
+                "share": 0.4975,
+                "wilson95": [
+                  0.4802,
+                  0.5148
+                ]
+              },
+              "fastest_certified": {
+                "count": 2280,
+                "of": 3200,
+                "share": 0.7125,
+                "wilson95": [
+                  0.6966,
+                  0.7279
+                ]
+              },
+              "gaps_certified": {
+                "count": 8683,
+                "of": 18635,
+                "share": 0.466,
+                "wilson95": [
+                  0.4588,
+                  0.4731
+                ]
+              },
+              "items_by_price": 3568,
+              "price": {
+                "evaluations": 22190,
+                "fastest_certified": 277,
+                "fastest_skipped": 0,
+                "fastest_tried": 1197,
+                "gaps_certified": 3291,
+                "gaps_skipped": 0,
+                "gaps_tried": 12486,
+                "iterations": 11087708,
+                "out_of_time": 757,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.641856,
+                "median": 0.004212,
+                "p95": 0.14143,
+                "sum": 78.6
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.4549,
+                "median": 0.0076,
+                "p95": 0.2888,
+                "sum": 671.8
+              }
+            },
+            "instances": 3200
+          },
+          "asymmetric-between-hubs, n = 6": {
+            "after": {
+              "exact": {
+                "count": 2234,
+                "of": 3200,
+                "share": 0.6981,
+                "wilson95": [
+                  0.682,
+                  0.7138
+                ]
+              },
+              "fastest_certified": {
+                "count": 2736,
+                "of": 3200,
+                "share": 0.855,
+                "wilson95": [
+                  0.8424,
+                  0.8668
+                ]
+              },
+              "gaps_certified": {
+                "count": 17909,
+                "of": 21488,
+                "share": 0.8334,
+                "wilson95": [
+                  0.8284,
+                  0.8384
+                ]
+              },
+              "items_by_price": 12236,
+              "price": {
+                "evaluations": 16537,
+                "fastest_certified": 717,
+                "fastest_skipped": 0,
+                "fastest_tried": 1181,
+                "gaps_certified": 11519,
+                "gaps_skipped": 0,
+                "gaps_tried": 13777,
+                "iterations": 0,
+                "out_of_time": 1321,
+                "pivots": 402127,
+                "program_certified": 12236,
+                "program_searches": 14958,
+                "program_unfinished": 0,
+                "program_without_prices": 2722
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.031886,
+                "median": 0.000594,
+                "p95": 0.007397,
+                "sum": 5.1
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.5286,
+                "median": 0.0037,
+                "p95": 0.4304,
+                "sum": 893.6
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1506,
+                "of": 3200,
+                "share": 0.4706,
+                "wilson95": [
+                  0.4534,
+                  0.4879
+                ]
+              },
+              "fastest_certified": {
+                "count": 2213,
+                "of": 3200,
+                "share": 0.6916,
+                "wilson95": [
+                  0.6753,
+                  0.7073
+                ]
+              },
+              "gaps_certified": {
+                "count": 9701,
+                "of": 21488,
+                "share": 0.4515,
+                "wilson95": [
+                  0.4448,
+                  0.4581
+                ]
+              },
+              "items_by_price": 3505,
+              "price": {
+                "evaluations": 19799,
+                "fastest_certified": 194,
+                "fastest_skipped": 0,
+                "fastest_tried": 1181,
+                "gaps_certified": 3311,
+                "gaps_skipped": 0,
+                "gaps_tried": 13781,
+                "iterations": 12431599,
+                "out_of_time": 1317,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.804822,
+                "median": 0.005843,
+                "p95": 0.179437,
+                "sum": 109.1
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.6294,
+                "median": 0.01,
+                "p95": 0.5367,
+                "sum": 996.6
+              }
+            },
+            "instances": 3200
+          },
+          "asymmetric-between-hubs, n = 8": {
+            "after": {
+              "exact": {
+                "count": 2101,
+                "of": 3200,
+                "share": 0.6566,
+                "wilson95": [
+                  0.6399,
+                  0.6728
+                ]
+              },
+              "fastest_certified": {
+                "count": 2682,
+                "of": 3200,
+                "share": 0.8381,
+                "wilson95": [
+                  0.825,
+                  0.8505
+                ]
+              },
+              "gaps_certified": {
+                "count": 18666,
+                "of": 24694,
+                "share": 0.7559,
+                "wilson95": [
+                  0.7505,
+                  0.7612
+                ]
+              },
+              "items_by_price": 11998,
+              "price": {
+                "evaluations": 19720,
+                "fastest_certified": 606,
+                "fastest_skipped": 0,
+                "fastest_tried": 1092,
+                "gaps_certified": 11392,
+                "gaps_skipped": 0,
+                "gaps_tried": 14087,
+                "iterations": 0,
+                "out_of_time": 3365,
+                "pivots": 1287952,
+                "program_certified": 11998,
+                "program_searches": 15179,
+                "program_unfinished": 0,
+                "program_without_prices": 3181
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.16328,
+                "median": 0.000175,
+                "p95": 0.035259,
+                "sum": 24.0
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 11.058,
+                "median": 0.0068,
+                "p95": 10.007,
+                "sum": 1992.9
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1470,
+                "of": 3200,
+                "share": 0.4594,
+                "wilson95": [
+                  0.4422,
+                  0.4767
+                ]
+              },
+              "fastest_certified": {
+                "count": 2186,
+                "of": 3200,
+                "share": 0.6831,
+                "wilson95": [
+                  0.6668,
+                  0.699
+                ]
+              },
+              "gaps_certified": {
+                "count": 10335,
+                "of": 24694,
+                "share": 0.4185,
+                "wilson95": [
+                  0.4124,
+                  0.4247
+                ]
+              },
+              "items_by_price": 3171,
+              "price": {
+                "evaluations": 18594,
+                "fastest_certified": 110,
+                "fastest_skipped": 0,
+                "fastest_tried": 1092,
+                "gaps_certified": 3061,
+                "gaps_skipped": 0,
+                "gaps_tried": 14079,
+                "iterations": 12874699,
+                "out_of_time": 3373,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 1.475613,
+                "median": 0.001158,
+                "p95": 0.248684,
+                "sum": 164.0
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 11.1702,
+                "median": 0.0158,
+                "p95": 10.0061,
+                "sum": 2131.5
+              }
+            },
+            "instances": 3200
+          },
+          "ns-crossed, n = 12": {
+            "after": {
+              "exact": {
+                "count": 2342,
+                "of": 3200,
+                "share": 0.7319,
+                "wilson95": [
+                  0.7163,
+                  0.7469
+                ]
+              },
+              "fastest_certified": {
+                "count": 2973,
+                "of": 3200,
+                "share": 0.9291,
+                "wilson95": [
+                  0.9196,
+                  0.9375
+                ]
+              },
+              "gaps_certified": {
+                "count": 23709,
+                "of": 30899,
+                "share": 0.7673,
+                "wilson95": [
+                  0.7626,
+                  0.772
+                ]
+              },
+              "items_by_price": 15618,
+              "price": {
+                "evaluations": 19242,
+                "fastest_certified": 819,
+                "fastest_skipped": 0,
+                "fastest_tried": 1021,
+                "gaps_certified": 14799,
+                "gaps_skipped": 0,
+                "gaps_tried": 17231,
+                "iterations": 13000,
+                "out_of_time": 4783,
+                "pivots": 3995844,
+                "program_certified": 15618,
+                "program_searches": 18252,
+                "program_unfinished": 13,
+                "program_without_prices": 2621
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.712808,
+                "median": 0.000261,
+                "p95": 0.202866,
+                "sum": 111.7
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 13.1938,
+                "median": 0.0062,
+                "p95": 10.0092,
+                "sum": 2006.5
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1627,
+                "of": 3200,
+                "share": 0.5084,
+                "wilson95": [
+                  0.4911,
+                  0.5257
+                ]
+              },
+              "fastest_certified": {
+                "count": 2466,
+                "of": 3200,
+                "share": 0.7706,
+                "wilson95": [
+                  0.7557,
+                  0.7849
+                ]
+              },
+              "gaps_certified": {
+                "count": 13740,
+                "of": 30901,
+                "share": 0.4446,
+                "wilson95": [
+                  0.4391,
+                  0.4502
+                ]
+              },
+              "items_by_price": 5142,
+              "price": {
+                "evaluations": 67172,
+                "fastest_certified": 312,
+                "fastest_skipped": 0,
+                "fastest_tried": 1021,
+                "gaps_certified": 4830,
+                "gaps_skipped": 0,
+                "gaps_tried": 17231,
+                "iterations": 15335059,
+                "out_of_time": 4785,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 1.2213,
+                "median": 8.9e-05,
+                "p95": 0.229124,
+                "sum": 144.9
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 13.0126,
+                "median": 0.0081,
+                "p95": 10.0087,
+                "sum": 2034.2
+              }
+            },
+            "instances": 3200
+          },
+          "ns-crossed, n = 2": {
+            "after": {
+              "exact": {
+                "count": 2890,
+                "of": 3200,
+                "share": 0.9031,
+                "wilson95": [
+                  0.8924,
+                  0.9129
+                ]
+              },
+              "fastest_certified": {
+                "count": 3033,
+                "of": 3200,
+                "share": 0.9478,
+                "wilson95": [
+                  0.9396,
+                  0.955
+                ]
+              },
+              "gaps_certified": {
+                "count": 4850,
+                "of": 5302,
+                "share": 0.9147,
+                "wilson95": [
+                  0.9069,
+                  0.922
+                ]
+              },
+              "items_by_price": 4351,
+              "price": {
+                "evaluations": 4741,
+                "fastest_certified": 1003,
+                "fastest_skipped": 0,
+                "fastest_tried": 1170,
+                "gaps_certified": 3348,
+                "gaps_skipped": 0,
+                "gaps_tried": 3800,
+                "iterations": 0,
+                "out_of_time": 0,
+                "pivots": 22106,
+                "program_certified": 4351,
+                "program_searches": 4970,
+                "program_unfinished": 0,
+                "program_without_prices": 619
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.000284,
+                "median": 1.2e-05,
+                "p95": 6.8e-05,
+                "sum": 0.1
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 2.3177,
+                "median": 0.0028,
+                "p95": 0.0041,
+                "sum": 12.0
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 2662,
+                "of": 3200,
+                "share": 0.8319,
+                "wilson95": [
+                  0.8185,
+                  0.8444
+                ]
+              },
+              "fastest_certified": {
+                "count": 2993,
+                "of": 3200,
+                "share": 0.9353,
+                "wilson95": [
+                  0.9263,
+                  0.9433
+                ]
+              },
+              "gaps_certified": {
+                "count": 4091,
+                "of": 5302,
+                "share": 0.7716,
+                "wilson95": [
+                  0.7601,
+                  0.7827
+                ]
+              },
+              "items_by_price": 3552,
+              "price": {
+                "evaluations": 35406,
+                "fastest_certified": 963,
+                "fastest_skipped": 0,
+                "fastest_tried": 1170,
+                "gaps_certified": 2589,
+                "gaps_skipped": 0,
+                "gaps_tried": 3800,
+                "iterations": 2191583,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.029724,
+                "median": 9e-06,
+                "p95": 0.005019,
+                "sum": 2.4
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 2.3089,
+                "median": 0.003,
+                "p95": 0.0093,
+                "sum": 14.7
+              }
+            },
+            "instances": 3200
+          },
+          "ns-crossed, n = 3": {
+            "after": {
+              "exact": {
+                "count": 2711,
+                "of": 3200,
+                "share": 0.8472,
+                "wilson95": [
+                  0.8343,
+                  0.8592
+                ]
+              },
+              "fastest_certified": {
+                "count": 3063,
+                "of": 3200,
+                "share": 0.9572,
+                "wilson95": [
+                  0.9496,
+                  0.9637
+                ]
+              },
+              "gaps_certified": {
+                "count": 10496,
+                "of": 12027,
+                "share": 0.8727,
+                "wilson95": [
+                  0.8666,
+                  0.8785
+                ]
+              },
+              "items_by_price": 8025,
+              "price": {
+                "evaluations": 8668,
+                "fastest_certified": 968,
+                "fastest_skipped": 0,
+                "fastest_tried": 1105,
+                "gaps_certified": 7057,
+                "gaps_skipped": 0,
+                "gaps_tried": 8549,
+                "iterations": 0,
+                "out_of_time": 39,
+                "pivots": 55617,
+                "program_certified": 8025,
+                "program_searches": 9654,
+                "program_unfinished": 0,
+                "program_without_prices": 1629
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.001098,
+                "median": 2.4e-05,
+                "p95": 0.000235,
+                "sum": 0.2
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.0146,
+                "median": 0.0028,
+                "p95": 0.0085,
+                "sum": 36.0
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 2363,
+                "of": 3200,
+                "share": 0.7384,
+                "wilson95": [
+                  0.7229,
+                  0.7534
+                ]
+              },
+              "fastest_certified": {
+                "count": 2985,
+                "of": 3200,
+                "share": 0.9328,
+                "wilson95": [
+                  0.9236,
+                  0.941
+                ]
+              },
+              "gaps_certified": {
+                "count": 8806,
+                "of": 12027,
+                "share": 0.7322,
+                "wilson95": [
+                  0.7242,
+                  0.74
+                ]
+              },
+              "items_by_price": 6257,
+              "price": {
+                "evaluations": 62592,
+                "fastest_certified": 890,
+                "fastest_skipped": 0,
+                "fastest_tried": 1105,
+                "gaps_certified": 5367,
+                "gaps_skipped": 0,
+                "gaps_tried": 8549,
+                "iterations": 4989945,
+                "out_of_time": 39,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.089143,
+                "median": 3.9e-05,
+                "p95": 0.015526,
+                "sum": 8.4
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.0163,
+                "median": 0.0031,
+                "p95": 0.0264,
+                "sum": 44.5
+              }
+            },
+            "instances": 3200
+          },
+          "ns-crossed, n = 4": {
+            "after": {
+              "exact": {
+                "count": 2560,
+                "of": 3200,
+                "share": 0.8,
+                "wilson95": [
+                  0.7858,
+                  0.8135
+                ]
+              },
+              "fastest_certified": {
+                "count": 3052,
+                "of": 3200,
+                "share": 0.9537,
+                "wilson95": [
+                  0.9459,
+                  0.9605
+                ]
+              },
+              "gaps_certified": {
+                "count": 14069,
+                "of": 16584,
+                "share": 0.8483,
+                "wilson95": [
+                  0.8428,
+                  0.8537
+                ]
+              },
+              "items_by_price": 10416,
+              "price": {
+                "evaluations": 11235,
+                "fastest_certified": 948,
+                "fastest_skipped": 0,
+                "fastest_tried": 1096,
+                "gaps_certified": 9468,
+                "gaps_skipped": 0,
+                "gaps_tried": 11662,
+                "iterations": 0,
+                "out_of_time": 321,
+                "pivots": 102268,
+                "program_certified": 10416,
+                "program_searches": 12758,
+                "program_unfinished": 0,
+                "program_without_prices": 2342
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.002288,
+                "median": 3.7e-05,
+                "p95": 0.000549,
+                "sum": 0.4
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.3853,
+                "median": 0.0029,
+                "p95": 0.0167,
+                "sum": 235.0
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 2165,
+                "of": 3200,
+                "share": 0.6766,
+                "wilson95": [
+                  0.6602,
+                  0.6926
+                ]
+              },
+              "fastest_certified": {
+                "count": 2943,
+                "of": 3200,
+                "share": 0.9197,
+                "wilson95": [
+                  0.9098,
+                  0.9286
+                ]
+              },
+              "gaps_certified": {
+                "count": 11437,
+                "of": 16584,
+                "share": 0.6896,
+                "wilson95": [
+                  0.6826,
+                  0.6966
+                ]
+              },
+              "items_by_price": 7675,
+              "price": {
+                "evaluations": 80711,
+                "fastest_certified": 839,
+                "fastest_skipped": 0,
+                "fastest_tried": 1096,
+                "gaps_certified": 6836,
+                "gaps_skipped": 0,
+                "gaps_tried": 11662,
+                "iterations": 7382649,
+                "out_of_time": 321,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.138265,
+                "median": 7.6e-05,
+                "p95": 0.031125,
+                "sum": 16.3
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.4665,
+                "median": 0.0032,
+                "p95": 0.0555,
+                "sum": 250.9
+              }
+            },
+            "instances": 3200
+          },
+          "ns-crossed, n = 5": {
+            "after": {
+              "exact": {
+                "count": 2494,
+                "of": 3200,
+                "share": 0.7794,
+                "wilson95": [
+                  0.7647,
+                  0.7934
+                ]
+              },
+              "fastest_certified": {
+                "count": 3055,
+                "of": 3200,
+                "share": 0.9547,
+                "wilson95": [
+                  0.9469,
+                  0.9614
+                ]
+              },
+              "gaps_certified": {
+                "count": 16914,
+                "of": 20322,
+                "share": 0.8323,
+                "wilson95": [
+                  0.8271,
+                  0.8374
+                ]
+              },
+              "items_by_price": 12092,
+              "price": {
+                "evaluations": 12957,
+                "fastest_certified": 936,
+                "fastest_skipped": 0,
+                "fastest_tried": 1081,
+                "gaps_certified": 11156,
+                "gaps_skipped": 0,
+                "gaps_tried": 13648,
+                "iterations": 0,
+                "out_of_time": 916,
+                "pivots": 170560,
+                "program_certified": 12092,
+                "program_searches": 14729,
+                "program_unfinished": 0,
+                "program_without_prices": 2637
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.004886,
+                "median": 5e-05,
+                "p95": 0.001046,
+                "sum": 0.8
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.6162,
+                "median": 0.003,
+                "p95": 0.0437,
+                "sum": 446.7
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 2065,
+                "of": 3200,
+                "share": 0.6453,
+                "wilson95": [
+                  0.6286,
+                  0.6617
+                ]
+              },
+              "fastest_certified": {
+                "count": 2912,
+                "of": 3200,
+                "share": 0.91,
+                "wilson95": [
+                  0.8996,
+                  0.9194
+                ]
+              },
+              "gaps_certified": {
+                "count": 13255,
+                "of": 20322,
+                "share": 0.6522,
+                "wilson95": [
+                  0.6457,
+                  0.6588
+                ]
+              },
+              "items_by_price": 8290,
+              "price": {
+                "evaluations": 90308,
+                "fastest_certified": 793,
+                "fastest_skipped": 0,
+                "fastest_tried": 1081,
+                "gaps_certified": 7497,
+                "gaps_skipped": 0,
+                "gaps_tried": 13648,
+                "iterations": 9277012,
+                "out_of_time": 916,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.240757,
+                "median": 0.000118,
+                "p95": 0.046728,
+                "sum": 26.0
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.6119,
+                "median": 0.0034,
+                "p95": 0.1132,
+                "sum": 471.8
+              }
+            },
+            "instances": 3200
+          },
+          "ns-crossed, n = 6": {
+            "after": {
+              "exact": {
+                "count": 2463,
+                "of": 3200,
+                "share": 0.7697,
+                "wilson95": [
+                  0.7548,
+                  0.7839
+                ]
+              },
+              "fastest_certified": {
+                "count": 3049,
+                "of": 3200,
+                "share": 0.9528,
+                "wilson95": [
+                  0.9449,
+                  0.9596
+                ]
+              },
+              "gaps_certified": {
+                "count": 19500,
+                "of": 23364,
+                "share": 0.8346,
+                "wilson95": [
+                  0.8298,
+                  0.8393
+                ]
+              },
+              "items_by_price": 13770,
+              "price": {
+                "evaluations": 15232,
+                "fastest_certified": 920,
+                "fastest_skipped": 0,
+                "fastest_tried": 1071,
+                "gaps_certified": 12850,
+                "gaps_skipped": 0,
+                "gaps_tried": 15474,
+                "iterations": 0,
+                "out_of_time": 1240,
+                "pivots": 283741,
+                "program_certified": 13770,
+                "program_searches": 16545,
+                "program_unfinished": 0,
+                "program_without_prices": 2775
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.009483,
+                "median": 9.5e-05,
+                "p95": 0.002322,
+                "sum": 1.7
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.4194,
+                "median": 0.003,
+                "p95": 0.1278,
+                "sum": 584.7
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1963,
+                "of": 3200,
+                "share": 0.6134,
+                "wilson95": [
+                  0.5964,
+                  0.6302
+                ]
+              },
+              "fastest_certified": {
+                "count": 2849,
+                "of": 3200,
+                "share": 0.8903,
+                "wilson95": [
+                  0.879,
+                  0.9007
+                ]
+              },
+              "gaps_certified": {
+                "count": 14568,
+                "of": 23364,
+                "share": 0.6235,
+                "wilson95": [
+                  0.6173,
+                  0.6297
+                ]
+              },
+              "items_by_price": 8638,
+              "price": {
+                "evaluations": 100768,
+                "fastest_certified": 720,
+                "fastest_skipped": 0,
+                "fastest_tried": 1071,
+                "gaps_certified": 7918,
+                "gaps_skipped": 0,
+                "gaps_tried": 15474,
+                "iterations": 11086671,
+                "out_of_time": 1240,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.353613,
+                "median": 0.000251,
+                "p95": 0.073133,
+                "sum": 39.8
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 10.5226,
+                "median": 0.0035,
+                "p95": 0.2254,
+                "sum": 622.8
+              }
+            },
+            "instances": 3200
+          },
+          "ns-crossed, n = 8": {
+            "after": {
+              "exact": {
+                "count": 2389,
+                "of": 3200,
+                "share": 0.7466,
+                "wilson95": [
+                  0.7312,
+                  0.7613
+                ]
+              },
+              "fastest_certified": {
+                "count": 3028,
+                "of": 3200,
+                "share": 0.9463,
+                "wilson95": [
+                  0.9379,
+                  0.9535
+                ]
+              },
+              "gaps_certified": {
+                "count": 21381,
+                "of": 26735,
+                "share": 0.7997,
+                "wilson95": [
+                  0.7949,
+                  0.8045
+                ]
+              },
+              "items_by_price": 14611,
+              "price": {
+                "evaluations": 16179,
+                "fastest_certified": 880,
+                "fastest_skipped": 0,
+                "fastest_tried": 1045,
+                "gaps_certified": 13731,
+                "gaps_skipped": 0,
+                "gaps_tried": 16389,
+                "iterations": 0,
+                "out_of_time": 2703,
+                "pivots": 669639,
+                "program_certified": 14611,
+                "program_searches": 17434,
+                "program_unfinished": 0,
+                "program_without_prices": 2823
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.05016,
+                "median": 0.000154,
+                "p95": 0.009539,
+                "sum": 6.4
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 11.691,
+                "median": 0.0032,
+                "p95": 0.5248,
+                "sum": 1207.8
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 1803,
+                "of": 3200,
+                "share": 0.5634,
+                "wilson95": [
+                  0.5462,
+                  0.5805
+                ]
+              },
+              "fastest_certified": {
+                "count": 2714,
+                "of": 3200,
+                "share": 0.8481,
+                "wilson95": [
+                  0.8353,
+                  0.8601
+                ]
+              },
+              "gaps_certified": {
+                "count": 14566,
+                "of": 26735,
+                "share": 0.5448,
+                "wilson95": [
+                  0.5389,
+                  0.5508
+                ]
+              },
+              "items_by_price": 7482,
+              "price": {
+                "evaluations": 91239,
+                "fastest_certified": 566,
+                "fastest_skipped": 0,
+                "fastest_tried": 1045,
+                "gaps_certified": 6916,
+                "gaps_skipped": 0,
+                "gaps_tried": 16406,
+                "iterations": 13107004,
+                "out_of_time": 2686,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 3200,
+                "max": 0.559271,
+                "median": 0.000188,
+                "p95": 0.121012,
+                "sum": 65.7
+              },
+              "seconds": {
+                "count": 3200,
+                "max": 11.4709,
+                "median": 0.0039,
+                "p95": 0.6447,
+                "sum": 1267.8
+              }
+            },
+            "instances": 3200
+          }
+        },
+        "n": {
+          "12": {
+            "after": {
+              "exact": {
+                "count": 4060,
+                "of": 6400,
+                "share": 0.6344,
+                "wilson95": [
+                  0.6225,
+                  0.6461
+                ]
+              },
+              "fastest_certified": {
+                "count": 5473,
+                "of": 6400,
+                "share": 0.8552,
+                "wilson95": [
+                  0.8463,
+                  0.8636
+                ]
+              },
+              "gaps_certified": {
+                "count": 39410,
+                "of": 60324,
+                "share": 0.6533,
+                "wilson95": [
+                  0.6495,
+                  0.6571
+                ]
+              },
+              "items_by_price": 23092,
+              "price": {
+                "evaluations": 61777,
+                "fastest_certified": 1165,
+                "fastest_skipped": 0,
+                "fastest_tried": 2026,
+                "gaps_certified": 21927,
+                "gaps_skipped": 0,
+                "gaps_tried": 33492,
+                "iterations": 6987280,
+                "out_of_time": 9415,
+                "pivots": 19820013,
+                "program_certified": 22860,
+                "program_searches": 33722,
+                "program_unfinished": 5324,
+                "program_without_prices": 5538
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 3.857414,
+                "median": 0.000357,
+                "p95": 0.950538,
+                "sum": 973.0
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 13.1938,
+                "median": 0.0103,
+                "p95": 10.0103,
+                "sum": 5531.8
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3053,
+                "of": 6400,
+                "share": 0.477,
+                "wilson95": [
+                  0.4648,
+                  0.4893
+                ]
+              },
+              "fastest_certified": {
+                "count": 4666,
+                "of": 6400,
+                "share": 0.7291,
+                "wilson95": [
+                  0.718,
+                  0.7398
+                ]
+              },
+              "gaps_certified": {
+                "count": 25176,
+                "of": 60331,
+                "share": 0.4173,
+                "wilson95": [
+                  0.4134,
+                  0.4212
+                ]
+              },
+              "items_by_price": 8051,
+              "price": {
+                "evaluations": 84320,
+                "fastest_certified": 358,
+                "fastest_skipped": 0,
+                "fastest_tried": 2026,
+                "gaps_certified": 7693,
+                "gaps_skipped": 0,
+                "gaps_tried": 33492,
+                "iterations": 30490766,
+                "out_of_time": 9422,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 2.790449,
+                "median": 0.000162,
+                "p95": 0.372133,
+                "sum": 513.8
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 13.0126,
+                "median": 0.0122,
+                "p95": 10.0101,
+                "sum": 5060.9
+              }
+            },
+            "instances": 6400
+          },
+          "2": {
+            "after": {
+              "exact": {
+                "count": 5726,
+                "of": 6400,
+                "share": 0.8947,
+                "wilson95": [
+                  0.8869,
+                  0.902
+                ]
+              },
+              "fastest_certified": {
+                "count": 5986,
+                "of": 6400,
+                "share": 0.9353,
+                "wilson95": [
+                  0.929,
+                  0.9411
+                ]
+              },
+              "gaps_certified": {
+                "count": 10288,
+                "of": 11078,
+                "share": 0.9287,
+                "wilson95": [
+                  0.9237,
+                  0.9333
+                ]
+              },
+              "items_by_price": 9178,
+              "price": {
+                "evaluations": 10232,
+                "fastest_certified": 1993,
+                "fastest_skipped": 0,
+                "fastest_tried": 2407,
+                "gaps_certified": 7185,
+                "gaps_skipped": 0,
+                "gaps_tried": 7975,
+                "iterations": 0,
+                "out_of_time": 0,
+                "pivots": 46836,
+                "program_certified": 9178,
+                "program_searches": 10382,
+                "program_unfinished": 0,
+                "program_without_prices": 1204
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.000667,
+                "median": 1.4e-05,
+                "p95": 0.000117,
+                "sum": 0.2
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 2.4173,
+                "median": 0.0028,
+                "p95": 0.0046,
+                "sum": 24.7
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 5078,
+                "of": 6400,
+                "share": 0.7934,
+                "wilson95": [
+                  0.7833,
+                  0.8032
+                ]
+              },
+              "fastest_certified": {
+                "count": 5860,
+                "of": 6400,
+                "share": 0.9156,
+                "wilson95": [
+                  0.9086,
+                  0.9222
+                ]
+              },
+              "gaps_certified": {
+                "count": 7824,
+                "of": 11078,
+                "share": 0.7063,
+                "wilson95": [
+                  0.6977,
+                  0.7147
+                ]
+              },
+              "items_by_price": 6588,
+              "price": {
+                "evaluations": 57361,
+                "fastest_certified": 1867,
+                "fastest_skipped": 0,
+                "fastest_tried": 2407,
+                "gaps_certified": 4721,
+                "gaps_skipped": 0,
+                "gaps_tried": 7975,
+                "iterations": 5205836,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.075558,
+                "median": 1.3e-05,
+                "p95": 0.009903,
+                "sum": 10.3
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 2.3519,
+                "median": 0.003,
+                "p95": 0.0151,
+                "sum": 35.3
+              }
+            },
+            "instances": 6400
+          },
+          "3": {
+            "after": {
+              "exact": {
+                "count": 5323,
+                "of": 6400,
+                "share": 0.8317,
+                "wilson95": [
+                  0.8224,
+                  0.8407
+                ]
+              },
+              "fastest_certified": {
+                "count": 5919,
+                "of": 6400,
+                "share": 0.9248,
+                "wilson95": [
+                  0.9181,
+                  0.9311
+                ]
+              },
+              "gaps_certified": {
+                "count": 20649,
+                "of": 23107,
+                "share": 0.8936,
+                "wilson95": [
+                  0.8896,
+                  0.8975
+                ]
+              },
+              "items_by_price": 15808,
+              "price": {
+                "evaluations": 17944,
+                "fastest_certified": 1850,
+                "fastest_skipped": 0,
+                "fastest_tried": 2331,
+                "gaps_certified": 13958,
+                "gaps_skipped": 0,
+                "gaps_tried": 16377,
+                "iterations": 0,
+                "out_of_time": 39,
+                "pivots": 115643,
+                "program_certified": 15808,
+                "program_searches": 18708,
+                "program_unfinished": 0,
+                "program_without_prices": 2900
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.003211,
+                "median": 3e-05,
+                "p95": 0.000411,
+                "sum": 0.6
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.0146,
+                "median": 0.0028,
+                "p95": 0.0107,
+                "sum": 60.0
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 4352,
+                "of": 6400,
+                "share": 0.68,
+                "wilson95": [
+                  0.6685,
+                  0.6913
+                ]
+              },
+              "fastest_certified": {
+                "count": 5583,
+                "of": 6400,
+                "share": 0.8723,
+                "wilson95": [
+                  0.8639,
+                  0.8803
+                ]
+              },
+              "gaps_certified": {
+                "count": 14984,
+                "of": 23107,
+                "share": 0.6485,
+                "wilson95": [
+                  0.6423,
+                  0.6546
+                ]
+              },
+              "items_by_price": 9807,
+              "price": {
+                "evaluations": 84532,
+                "fastest_certified": 1514,
+                "fastest_skipped": 0,
+                "fastest_tried": 2331,
+                "gaps_certified": 8293,
+                "gaps_skipped": 0,
+                "gaps_tried": 16377,
+                "iterations": 11384460,
+                "out_of_time": 39,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.298341,
+                "median": 7.2e-05,
+                "p95": 0.029742,
+                "sum": 34.1
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.0163,
+                "median": 0.0032,
+                "p95": 0.0462,
+                "sum": 93.7
+              }
+            },
+            "instances": 6400
+          },
+          "4": {
+            "after": {
+              "exact": {
+                "count": 4960,
+                "of": 6400,
+                "share": 0.775,
+                "wilson95": [
+                  0.7646,
+                  0.7851
+                ]
+              },
+              "fastest_certified": {
+                "count": 5843,
+                "of": 6400,
+                "share": 0.913,
+                "wilson95": [
+                  0.9058,
+                  0.9196
+                ]
+              },
+              "gaps_certified": {
+                "count": 27399,
+                "of": 31929,
+                "share": 0.8581,
+                "wilson95": [
+                  0.8543,
+                  0.8619
+                ]
+              },
+              "items_by_price": 20173,
+              "price": {
+                "evaluations": 23357,
+                "fastest_certified": 1758,
+                "fastest_skipped": 0,
+                "fastest_tried": 2315,
+                "gaps_certified": 18415,
+                "gaps_skipped": 0,
+                "gaps_tried": 22247,
+                "iterations": 0,
+                "out_of_time": 698,
+                "pivots": 223215,
+                "program_certified": 20173,
+                "program_searches": 24562,
+                "program_unfinished": 0,
+                "program_without_prices": 4389
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.006535,
+                "median": 5e-05,
+                "p95": 0.000944,
+                "sum": 1.5
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.3853,
+                "median": 0.0029,
+                "p95": 0.0247,
+                "sum": 568.2
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3887,
+                "of": 6400,
+                "share": 0.6073,
+                "wilson95": [
+                  0.5953,
+                  0.6192
+                ]
+              },
+              "fastest_certified": {
+                "count": 5313,
+                "of": 6400,
+                "share": 0.8302,
+                "wilson95": [
+                  0.8208,
+                  0.8392
+                ]
+              },
+              "gaps_certified": {
+                "count": 19111,
+                "of": 31929,
+                "share": 0.5985,
+                "wilson95": [
+                  0.5932,
+                  0.6039
+                ]
+              },
+              "items_by_price": 11355,
+              "price": {
+                "evaluations": 104450,
+                "fastest_certified": 1228,
+                "fastest_skipped": 0,
+                "fastest_tried": 2315,
+                "gaps_certified": 10127,
+                "gaps_skipped": 0,
+                "gaps_tried": 22247,
+                "iterations": 16501420,
+                "out_of_time": 698,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.508014,
+                "median": 0.000183,
+                "p95": 0.055647,
+                "sum": 66.3
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.4665,
+                "median": 0.0034,
+                "p95": 0.095,
+                "sum": 632.9
+              }
+            },
+            "instances": 6400
+          },
+          "5": {
+            "after": {
+              "exact": {
+                "count": 4786,
+                "of": 6400,
+                "share": 0.7478,
+                "wilson95": [
+                  0.737,
+                  0.7583
+                ]
+              },
+              "fastest_certified": {
+                "count": 5839,
+                "of": 6400,
+                "share": 0.9123,
+                "wilson95": [
+                  0.9052,
+                  0.919
+                ]
+              },
+              "gaps_certified": {
+                "count": 32688,
+                "of": 38957,
+                "share": 0.8391,
+                "wilson95": [
+                  0.8354,
+                  0.8427
+                ]
+              },
+              "items_by_price": 23255,
+              "price": {
+                "evaluations": 27478,
+                "fastest_certified": 1717,
+                "fastest_skipped": 0,
+                "fastest_tried": 2278,
+                "gaps_certified": 21538,
+                "gaps_skipped": 0,
+                "gaps_tried": 26134,
+                "iterations": 0,
+                "out_of_time": 1673,
+                "pivots": 390568,
+                "program_certified": 23255,
+                "program_searches": 28412,
+                "program_unfinished": 0,
+                "program_without_prices": 5157
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.01389,
+                "median": 8.1e-05,
+                "p95": 0.002225,
+                "sum": 3.1
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.6162,
+                "median": 0.0031,
+                "p95": 0.0646,
+                "sum": 1042.5
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3657,
+                "of": 6400,
+                "share": 0.5714,
+                "wilson95": [
+                  0.5592,
+                  0.5835
+                ]
+              },
+              "fastest_certified": {
+                "count": 5192,
+                "of": 6400,
+                "share": 0.8113,
+                "wilson95": [
+                  0.8015,
+                  0.8206
+                ]
+              },
+              "gaps_certified": {
+                "count": 21938,
+                "of": 38957,
+                "share": 0.5631,
+                "wilson95": [
+                  0.5582,
+                  0.5681
+                ]
+              },
+              "items_by_price": 11858,
+              "price": {
+                "evaluations": 112498,
+                "fastest_certified": 1070,
+                "fastest_skipped": 0,
+                "fastest_tried": 2278,
+                "gaps_certified": 10788,
+                "gaps_skipped": 0,
+                "gaps_tried": 26134,
+                "iterations": 20364720,
+                "out_of_time": 1673,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.641856,
+                "median": 0.000344,
+                "p95": 0.087952,
+                "sum": 104.6
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.6119,
+                "median": 0.0038,
+                "p95": 0.195,
+                "sum": 1143.6
+              }
+            },
+            "instances": 6400
+          },
+          "6": {
+            "after": {
+              "exact": {
+                "count": 4697,
+                "of": 6400,
+                "share": 0.7339,
+                "wilson95": [
+                  0.7229,
+                  0.7446
+                ]
+              },
+              "fastest_certified": {
+                "count": 5785,
+                "of": 6400,
+                "share": 0.9039,
+                "wilson95": [
+                  0.8964,
+                  0.9109
+                ]
+              },
+              "gaps_certified": {
+                "count": 37409,
+                "of": 44852,
+                "share": 0.8341,
+                "wilson95": [
+                  0.8306,
+                  0.8375
+                ]
+              },
+              "items_by_price": 26006,
+              "price": {
+                "evaluations": 31769,
+                "fastest_certified": 1637,
+                "fastest_skipped": 0,
+                "fastest_tried": 2252,
+                "gaps_certified": 24369,
+                "gaps_skipped": 0,
+                "gaps_tried": 29251,
+                "iterations": 0,
+                "out_of_time": 2561,
+                "pivots": 685868,
+                "program_certified": 26006,
+                "program_searches": 31503,
+                "program_unfinished": 0,
+                "program_without_prices": 5497
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.031886,
+                "median": 0.00016,
+                "p95": 0.004508,
+                "sum": 6.7
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.5286,
+                "median": 0.0032,
+                "p95": 0.3587,
+                "sum": 1478.3
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3469,
+                "of": 6400,
+                "share": 0.542,
+                "wilson95": [
+                  0.5298,
+                  0.5542
+                ]
+              },
+              "fastest_certified": {
+                "count": 5062,
+                "of": 6400,
+                "share": 0.7909,
+                "wilson95": [
+                  0.7808,
+                  0.8007
+                ]
+              },
+              "gaps_certified": {
+                "count": 24269,
+                "of": 44852,
+                "share": 0.5411,
+                "wilson95": [
+                  0.5365,
+                  0.5457
+                ]
+              },
+              "items_by_price": 12143,
+              "price": {
+                "evaluations": 120567,
+                "fastest_certified": 914,
+                "fastest_skipped": 0,
+                "fastest_tried": 2252,
+                "gaps_certified": 11229,
+                "gaps_skipped": 0,
+                "gaps_tried": 29255,
+                "iterations": 23518270,
+                "out_of_time": 2557,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.804822,
+                "median": 0.000685,
+                "p95": 0.118282,
+                "sum": 148.9
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 10.6294,
+                "median": 0.0044,
+                "p95": 0.4374,
+                "sum": 1619.4
+              }
+            },
+            "instances": 6400
+          },
+          "8": {
+            "after": {
+              "exact": {
+                "count": 4490,
+                "of": 6400,
+                "share": 0.7016,
+                "wilson95": [
+                  0.6902,
+                  0.7126
+                ]
+              },
+              "fastest_certified": {
+                "count": 5710,
+                "of": 6400,
+                "share": 0.8922,
+                "wilson95": [
+                  0.8844,
+                  0.8996
+                ]
+              },
+              "gaps_certified": {
+                "count": 40047,
+                "of": 51429,
+                "share": 0.7787,
+                "wilson95": [
+                  0.7751,
+                  0.7823
+                ]
+              },
+              "items_by_price": 26609,
+              "price": {
+                "evaluations": 35899,
+                "fastest_certified": 1486,
+                "fastest_skipped": 0,
+                "fastest_tried": 2137,
+                "gaps_certified": 25123,
+                "gaps_skipped": 0,
+                "gaps_tried": 30476,
+                "iterations": 0,
+                "out_of_time": 6068,
+                "pivots": 1957591,
+                "program_certified": 26609,
+                "program_searches": 32613,
+                "program_unfinished": 0,
+                "program_without_prices": 6004
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 0.16328,
+                "median": 0.000156,
+                "p95": 0.020928,
+                "sum": 30.3
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 11.691,
+                "median": 0.0037,
+                "p95": 1.6149,
+                "sum": 3200.8
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3273,
+                "of": 6400,
+                "share": 0.5114,
+                "wilson95": [
+                  0.4992,
+                  0.5236
+                ]
+              },
+              "fastest_certified": {
+                "count": 4900,
+                "of": 6400,
+                "share": 0.7656,
+                "wilson95": [
+                  0.7551,
+                  0.7758
+                ]
+              },
+              "gaps_certified": {
+                "count": 24901,
+                "of": 51429,
+                "share": 0.4842,
+                "wilson95": [
+                  0.4799,
+                  0.4885
+                ]
+              },
+              "items_by_price": 10653,
+              "price": {
+                "evaluations": 109833,
+                "fastest_certified": 676,
+                "fastest_skipped": 0,
+                "fastest_tried": 2137,
+                "gaps_certified": 9977,
+                "gaps_skipped": 0,
+                "gaps_tried": 30485,
+                "iterations": 25981703,
+                "out_of_time": 6059,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 6400,
+                "max": 1.475613,
+                "median": 0.000215,
+                "p95": 0.171512,
+                "sum": 229.7
+              },
+              "seconds": {
+                "count": 6400,
+                "max": 11.4709,
+                "median": 0.0059,
+                "p95": 1.7619,
+                "sum": 3399.3
+              }
+            },
+            "instances": 6400
+          }
+        },
+        "p": {
+          "1": {
+            "after": {
+              "exact": {
+                "count": 8400,
+                "of": 8400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 8400,
+                "of": 8400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 73517,
+                "of": 73517,
+                "share": 1.0,
+                "wilson95": [
+                  0.9999,
+                  1.0
+                ]
+              },
+              "items_by_price": 0,
+              "price": {
+                "evaluations": 0,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 0,
+                "gaps_skipped": 0,
+                "gaps_tried": 0,
+                "iterations": 0,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 8400,
+                "max": 0,
+                "median": 0,
+                "p95": 0,
+                "sum": 0
+              },
+              "seconds": {
+                "count": 8400,
+                "max": 0.0106,
+                "median": 0.0027,
+                "p95": 0.0034,
+                "sum": 23.2
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 8400,
+                "of": 8400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 8400,
+                "of": 8400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 73517,
+                "of": 73517,
+                "share": 1.0,
+                "wilson95": [
+                  0.9999,
+                  1.0
+                ]
+              },
+              "items_by_price": 0,
+              "price": {
+                "evaluations": 0,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 0,
+                "gaps_skipped": 0,
+                "gaps_tried": 0,
+                "iterations": 0,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 8400,
+                "max": 0,
+                "median": 0,
+                "p95": 0,
+                "sum": 0
+              },
+              "seconds": {
+                "count": 8400,
+                "max": 0.0263,
+                "median": 0.0028,
+                "p95": 0.0035,
+                "sum": 24.1
+              }
+            },
+            "instances": 8400
+          },
+          "2": {
+            "after": {
+              "exact": {
+                "count": 6449,
+                "of": 8400,
+                "share": 0.7677,
+                "wilson95": [
+                  0.7586,
+                  0.7766
+                ]
+              },
+              "fastest_certified": {
+                "count": 8153,
+                "of": 8400,
+                "share": 0.9706,
+                "wilson95": [
+                  0.9668,
+                  0.974
+                ]
+              },
+              "gaps_certified": {
+                "count": 38514,
+                "of": 51819,
+                "share": 0.7432,
+                "wilson95": [
+                  0.7395,
+                  0.747
+                ]
+              },
+              "items_by_price": 40190,
+              "price": {
+                "evaluations": 59791,
+                "fastest_certified": 2052,
+                "fastest_skipped": 0,
+                "fastest_tried": 2299,
+                "gaps_certified": 38138,
+                "gaps_skipped": 0,
+                "gaps_tried": 51443,
+                "iterations": 3851984,
+                "out_of_time": 0,
+                "pivots": 7121077,
+                "program_certified": 40128,
+                "program_searches": 52515,
+                "program_unfinished": 2663,
+                "program_without_prices": 9724
+              },
+              "price_seconds": {
+                "count": 8400,
+                "max": 3.857414,
+                "median": 0.000118,
+                "p95": 0.136001,
+                "sum": 420.1
+              },
+              "seconds": {
+                "count": 8400,
+                "max": 8.2,
+                "median": 0.0031,
+                "p95": 0.4105,
+                "sum": 710.9
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 4523,
+                "of": 8400,
+                "share": 0.5385,
+                "wilson95": [
+                  0.5278,
+                  0.5491
+                ]
+              },
+              "fastest_certified": {
+                "count": 7275,
+                "of": 8400,
+                "share": 0.8661,
+                "wilson95": [
+                  0.8586,
+                  0.8732
+                ]
+              },
+              "gaps_certified": {
+                "count": 14323,
+                "of": 51819,
+                "share": 0.2764,
+                "wilson95": [
+                  0.2726,
+                  0.2803
+                ]
+              },
+              "items_by_price": 15121,
+              "price": {
+                "evaluations": 189785,
+                "fastest_certified": 1174,
+                "fastest_skipped": 0,
+                "fastest_tried": 2299,
+                "gaps_certified": 13947,
+                "gaps_skipped": 0,
+                "gaps_tried": 51443,
+                "iterations": 43758084,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 8400,
+                "max": 2.790449,
+                "median": 0.001267,
+                "p95": 0.330006,
+                "sum": 519.2
+              },
+              "seconds": {
+                "count": 8400,
+                "max": 7.2597,
+                "median": 0.0045,
+                "p95": 0.4263,
+                "sum": 804.1
+              }
+            },
+            "instances": 8400
+          },
+          "3": {
+            "after": {
+              "exact": {
+                "count": 5849,
+                "of": 8400,
+                "share": 0.6963,
+                "wilson95": [
+                  0.6864,
+                  0.7061
+                ]
+              },
+              "fastest_certified": {
+                "count": 7534,
+                "of": 8400,
+                "share": 0.8969,
+                "wilson95": [
+                  0.8902,
+                  0.9032
+                ]
+              },
+              "gaps_certified": {
+                "count": 32542,
+                "of": 42758,
+                "share": 0.7611,
+                "wilson95": [
+                  0.757,
+                  0.7651
+                ]
+              },
+              "items_by_price": 34706,
+              "price": {
+                "evaluations": 44928,
+                "fastest_certified": 2585,
+                "fastest_skipped": 0,
+                "fastest_tried": 3451,
+                "gaps_certified": 32121,
+                "gaps_skipped": 0,
+                "gaps_tried": 39962,
+                "iterations": 1761887,
+                "out_of_time": 2375,
+                "pivots": 6225294,
+                "program_certified": 34625,
+                "program_searches": 42989,
+                "program_unfinished": 1379,
+                "program_without_prices": 6985
+              },
+              "price_seconds": {
+                "count": 8400,
+                "max": 2.33896,
+                "median": 0.000122,
+                "p95": 0.090747,
+                "sum": 253.9
+              },
+              "seconds": {
+                "count": 8400,
+                "max": 10.7373,
+                "median": 0.0031,
+                "p95": 0.4694,
+                "sum": 1419.4
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 4344,
+                "of": 8400,
+                "share": 0.5171,
+                "wilson95": [
+                  0.5065,
+                  0.5278
+                ]
+              },
+              "fastest_certified": {
+                "count": 6581,
+                "of": 8400,
+                "share": 0.7835,
+                "wilson95": [
+                  0.7745,
+                  0.7921
+                ]
+              },
+              "gaps_certified": {
+                "count": 15840,
+                "of": 42761,
+                "share": 0.3704,
+                "wilson95": [
+                  0.3659,
+                  0.375
+                ]
+              },
+              "items_by_price": 17051,
+              "price": {
+                "evaluations": 144131,
+                "fastest_certified": 1632,
+                "fastest_skipped": 0,
+                "fastest_tried": 3451,
+                "gaps_certified": 15419,
+                "gaps_skipped": 0,
+                "gaps_tried": 39962,
+                "iterations": 31970779,
+                "out_of_time": 2378,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 8400,
+                "max": 1.289463,
+                "median": 0.00148,
+                "p95": 0.159896,
+                "sum": 244.6
+              },
+              "seconds": {
+                "count": 8400,
+                "max": 10.6765,
+                "median": 0.0048,
+                "p95": 0.4224,
+                "sum": 1407.9
+              }
+            },
+            "instances": 8400
+          },
+          "4": {
+            "after": {
+              "exact": {
+                "count": 6835,
+                "of": 9800,
+                "share": 0.6974,
+                "wilson95": [
+                  0.6883,
+                  0.7065
+                ]
+              },
+              "fastest_certified": {
+                "count": 8507,
+                "of": 9800,
+                "share": 0.8681,
+                "wilson95": [
+                  0.8612,
+                  0.8746
+                ]
+              },
+              "gaps_certified": {
+                "count": 35552,
+                "of": 50724,
+                "share": 0.7009,
+                "wilson95": [
+                  0.6969,
+                  0.7049
+                ]
+              },
+              "items_by_price": 38739,
+              "price": {
+                "evaluations": 56162,
+                "fastest_certified": 3715,
+                "fastest_skipped": 0,
+                "fastest_tried": 4903,
+                "gaps_certified": 35024,
+                "gaps_skipped": 0,
+                "gaps_tried": 42343,
+                "iterations": 1005428,
+                "out_of_time": 7958,
+                "pivots": 5991714,
+                "program_certified": 38688,
+                "program_searches": 47126,
+                "program_unfinished": 915,
+                "program_without_prices": 7523
+              },
+              "price_seconds": {
+                "count": 9800,
+                "max": 1.515576,
+                "median": 0.000132,
+                "p95": 0.065843,
+                "sum": 216.3
+              },
+              "seconds": {
+                "count": 9800,
+                "max": 11.3299,
+                "median": 0.0034,
+                "p95": 1.2198,
+                "sum": 4193.9
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 4653,
+                "of": 9800,
+                "share": 0.4748,
+                "wilson95": [
+                  0.4649,
+                  0.4847
+                ]
+              },
+              "fastest_certified": {
+                "count": 7138,
+                "of": 9800,
+                "share": 0.7284,
+                "wilson95": [
+                  0.7195,
+                  0.7371
+                ]
+              },
+              "gaps_certified": {
+                "count": 17372,
+                "of": 50728,
+                "share": 0.3425,
+                "wilson95": [
+                  0.3383,
+                  0.3466
+                ]
+              },
+              "items_by_price": 19190,
+              "price": {
+                "evaluations": 202509,
+                "fastest_certified": 2346,
+                "fastest_skipped": 0,
+                "fastest_tried": 4903,
+                "gaps_certified": 16844,
+                "gaps_skipped": 0,
+                "gaps_tried": 42334,
+                "iterations": 34065546,
+                "out_of_time": 7971,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 9800,
+                "max": 0.551846,
+                "median": 0.00184,
+                "p95": 0.121777,
+                "sum": 213.6
+              },
+              "seconds": {
+                "count": 9800,
+                "max": 11.2758,
+                "median": 0.0061,
+                "p95": 1.1141,
+                "sum": 4191.0
+              }
+            },
+            "instances": 9800
+          },
+          "6": {
+            "after": {
+              "exact": {
+                "count": 6509,
+                "of": 9800,
+                "share": 0.6642,
+                "wilson95": [
+                  0.6548,
+                  0.6735
+                ]
+              },
+              "fastest_certified": {
+                "count": 7961,
+                "of": 9800,
+                "share": 0.8123,
+                "wilson95": [
+                  0.8045,
+                  0.82
+                ]
+              },
+              "gaps_certified": {
+                "count": 27765,
+                "of": 42858,
+                "share": 0.6478,
+                "wilson95": [
+                  0.6433,
+                  0.6523
+                ]
+              },
+              "items_by_price": 30486,
+              "price": {
+                "evaluations": 47575,
+                "fastest_certified": 3254,
+                "fastest_skipped": 0,
+                "fastest_tried": 5093,
+                "gaps_certified": 27232,
+                "gaps_skipped": 0,
+                "gaps_tried": 32204,
+                "iterations": 367981,
+                "out_of_time": 10121,
+                "pivots": 3901649,
+                "program_certified": 30448,
+                "program_searches": 37272,
+                "program_unfinished": 367,
+                "program_without_prices": 6457
+              },
+              "price_seconds": {
+                "count": 9800,
+                "max": 1.316425,
+                "median": 8.9e-05,
+                "p95": 0.02575,
+                "sum": 125.2
+              },
+              "seconds": {
+                "count": 9800,
+                "max": 13.1938,
+                "median": 0.0033,
+                "p95": 10.0061,
+                "sum": 5559.0
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 4849,
+                "of": 9800,
+                "share": 0.4948,
+                "wilson95": [
+                  0.4849,
+                  0.5047
+                ]
+              },
+              "fastest_certified": {
+                "count": 7182,
+                "of": 9800,
+                "share": 0.7329,
+                "wilson95": [
+                  0.724,
+                  0.7415
+                ]
+              },
+              "gaps_certified": {
+                "count": 17151,
+                "of": 42858,
+                "share": 0.4002,
+                "wilson95": [
+                  0.3956,
+                  0.4048
+                ]
+              },
+              "items_by_price": 19093,
+              "price": {
+                "evaluations": 137136,
+                "fastest_certified": 2475,
+                "fastest_skipped": 0,
+                "fastest_tried": 5093,
+                "gaps_certified": 16618,
+                "gaps_skipped": 0,
+                "gaps_tried": 32226,
+                "iterations": 23652766,
+                "out_of_time": 10099,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 9800,
+                "max": 0.429778,
+                "median": 0.001003,
+                "p95": 0.066715,
+                "sum": 130.2
+              },
+              "seconds": {
+                "count": 9800,
+                "max": 13.0126,
+                "median": 0.005,
+                "p95": 10.0057,
+                "sum": 5557.9
+              }
+            },
+            "instances": 9800
+          }
+        },
+        "r = t - p": {
+          "0": {
+            "after": {
+              "exact": {
+                "count": 7000,
+                "of": 7000,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 7000,
+                "of": 7000,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 8284,
+                "of": 8284,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "items_by_price": 6368,
+              "price": {
+                "evaluations": 6368,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 6368,
+                "gaps_skipped": 0,
+                "gaps_tried": 6368,
+                "iterations": 0,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 6368,
+                "program_searches": 6368,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 0.000425,
+                "median": 3e-06,
+                "p95": 0.000214,
+                "sum": 0.2
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 0.0173,
+                "median": 0.0026,
+                "p95": 0.0033,
+                "sum": 18.9
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 7000,
+                "of": 7000,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "fastest_certified": {
+                "count": 7000,
+                "of": 7000,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 8284,
+                "of": 8284,
+                "share": 1.0,
+                "wilson95": [
+                  0.9995,
+                  1.0
+                ]
+              },
+              "items_by_price": 6368,
+              "price": {
+                "evaluations": 6368,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 6368,
+                "gaps_skipped": 0,
+                "gaps_tried": 6368,
+                "iterations": 6368,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 0.00022,
+                "median": 1e-06,
+                "p95": 6.6e-05,
+                "sum": 0.1
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 0.0159,
+                "median": 0.0027,
+                "p95": 0.0034,
+                "sum": 19.6
+              }
+            },
+            "instances": 7000
+          },
+          "1": {
+            "after": {
+              "exact": {
+                "count": 4828,
+                "of": 7000,
+                "share": 0.6897,
+                "wilson95": [
+                  0.6788,
+                  0.7004
+                ]
+              },
+              "fastest_certified": {
+                "count": 5835,
+                "of": 7000,
+                "share": 0.8336,
+                "wilson95": [
+                  0.8247,
+                  0.8421
+                ]
+              },
+              "gaps_certified": {
+                "count": 25611,
+                "of": 29918,
+                "share": 0.856,
+                "wilson95": [
+                  0.852,
+                  0.86
+                ]
+              },
+              "items_by_price": 23872,
+              "price": {
+                "evaluations": 37001,
+                "fastest_certified": 4175,
+                "fastest_skipped": 0,
+                "fastest_tried": 5340,
+                "gaps_certified": 19697,
+                "gaps_skipped": 0,
+                "gaps_tried": 24004,
+                "iterations": 244491,
+                "out_of_time": 0,
+                "pivots": 3745742,
+                "program_certified": 23836,
+                "program_searches": 29319,
+                "program_unfinished": 248,
+                "program_without_prices": 5235
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 0.983875,
+                "median": 0.000145,
+                "p95": 0.074333,
+                "sum": 112.4
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 1.2138,
+                "median": 0.0031,
+                "p95": 0.4721,
+                "sum": 513.9
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 4014,
+                "of": 7000,
+                "share": 0.5734,
+                "wilson95": [
+                  0.5618,
+                  0.585
+                ]
+              },
+              "fastest_certified": {
+                "count": 5011,
+                "of": 7000,
+                "share": 0.7159,
+                "wilson95": [
+                  0.7052,
+                  0.7263
+                ]
+              },
+              "gaps_certified": {
+                "count": 21631,
+                "of": 29918,
+                "share": 0.723,
+                "wilson95": [
+                  0.7179,
+                  0.7281
+                ]
+              },
+              "items_by_price": 19068,
+              "price": {
+                "evaluations": 88521,
+                "fastest_certified": 3351,
+                "fastest_skipped": 0,
+                "fastest_tried": 5340,
+                "gaps_certified": 15717,
+                "gaps_skipped": 0,
+                "gaps_tried": 24004,
+                "iterations": 14796665,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 0.405991,
+                "median": 0.001213,
+                "p95": 0.062084,
+                "sum": 86.2
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 0.7159,
+                "median": 0.0043,
+                "p95": 0.4559,
+                "sum": 487.1
+              }
+            },
+            "instances": 7000
+          },
+          "12": {
+            "after": {
+              "exact": {
+                "count": 928,
+                "of": 1400,
+                "share": 0.6629,
+                "wilson95": [
+                  0.6377,
+                  0.6871
+                ]
+              },
+              "fastest_certified": {
+                "count": 1400,
+                "of": 1400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9973,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 3580,
+                "of": 12438,
+                "share": 0.2878,
+                "wilson95": [
+                  0.2799,
+                  0.2958
+                ]
+              },
+              "items_by_price": 3478,
+              "price": {
+                "evaluations": 3594,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 3478,
+                "gaps_skipped": 0,
+                "gaps_tried": 3828,
+                "iterations": 10000,
+                "out_of_time": 8508,
+                "pivots": 74322,
+                "program_certified": 3478,
+                "program_searches": 3828,
+                "program_unfinished": 10,
+                "program_without_prices": 340
+              },
+              "price_seconds": {
+                "count": 1400,
+                "max": 1.142149,
+                "median": 5e-06,
+                "p95": 0.001149,
+                "sum": 2.8
+              },
+              "seconds": {
+                "count": 1400,
+                "max": 13.1938,
+                "median": 0.0053,
+                "p95": 10.4354,
+                "sum": 4223.2
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 656,
+                "of": 1400,
+                "share": 0.4686,
+                "wilson95": [
+                  0.4426,
+                  0.4948
+                ]
+              },
+              "fastest_certified": {
+                "count": 1400,
+                "of": 1400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9973,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 1105,
+                "of": 12438,
+                "share": 0.0888,
+                "wilson95": [
+                  0.084,
+                  0.094
+                ]
+              },
+              "items_by_price": 1003,
+              "price": {
+                "evaluations": 28365,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 1003,
+                "gaps_skipped": 0,
+                "gaps_tried": 3849,
+                "iterations": 3369988,
+                "out_of_time": 8487,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 1400,
+                "max": 0.427932,
+                "median": 3e-06,
+                "p95": 0.067056,
+                "sum": 15.4
+              },
+              "seconds": {
+                "count": 1400,
+                "max": 13.0126,
+                "median": 0.0214,
+                "p95": 10.4094,
+                "sum": 4230.3
+              }
+            },
+            "instances": 1400
+          },
+          "2": {
+            "after": {
+              "exact": {
+                "count": 4714,
+                "of": 7000,
+                "share": 0.6734,
+                "wilson95": [
+                  0.6623,
+                  0.6843
+                ]
+              },
+              "fastest_certified": {
+                "count": 5443,
+                "of": 7000,
+                "share": 0.7776,
+                "wilson95": [
+                  0.7677,
+                  0.7872
+                ]
+              },
+              "gaps_certified": {
+                "count": 27758,
+                "of": 31667,
+                "share": 0.8766,
+                "wilson95": [
+                  0.8729,
+                  0.8801
+                ]
+              },
+              "items_by_price": 19853,
+              "price": {
+                "evaluations": 29307,
+                "fastest_certified": 2187,
+                "fastest_skipped": 0,
+                "fastest_tried": 3744,
+                "gaps_certified": 17666,
+                "gaps_skipped": 0,
+                "gaps_tried": 21575,
+                "iterations": 686037,
+                "out_of_time": 0,
+                "pivots": 3872373,
+                "program_certified": 19797,
+                "program_searches": 25172,
+                "program_unfinished": 574,
+                "program_without_prices": 4801
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 1.260032,
+                "median": 9.4e-05,
+                "p95": 0.057264,
+                "sum": 136.1
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 1.2692,
+                "median": 0.003,
+                "p95": 0.0644,
+                "sum": 160.9
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3693,
+                "of": 7000,
+                "share": 0.5276,
+                "wilson95": [
+                  0.5159,
+                  0.5392
+                ]
+              },
+              "fastest_certified": {
+                "count": 4868,
+                "of": 7000,
+                "share": 0.6954,
+                "wilson95": [
+                  0.6845,
+                  0.7061
+                ]
+              },
+              "gaps_certified": {
+                "count": 21177,
+                "of": 31667,
+                "share": 0.6687,
+                "wilson95": [
+                  0.6635,
+                  0.6739
+                ]
+              },
+              "items_by_price": 12697,
+              "price": {
+                "evaluations": 88165,
+                "fastest_certified": 1612,
+                "fastest_skipped": 0,
+                "fastest_tried": 3744,
+                "gaps_certified": 11085,
+                "gaps_skipped": 0,
+                "gaps_tried": 21575,
+                "iterations": 16253836,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 0.483331,
+                "median": 0.001188,
+                "p95": 0.076053,
+                "sum": 106.4
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 0.4962,
+                "median": 0.0042,
+                "p95": 0.0813,
+                "sum": 131.1
+              }
+            },
+            "instances": 7000
+          },
+          "3": {
+            "after": {
+              "exact": {
+                "count": 4875,
+                "of": 7000,
+                "share": 0.6964,
+                "wilson95": [
+                  0.6856,
+                  0.7071
+                ]
+              },
+              "fastest_certified": {
+                "count": 6233,
+                "of": 7000,
+                "share": 0.8904,
+                "wilson95": [
+                  0.8829,
+                  0.8975
+                ]
+              },
+              "gaps_certified": {
+                "count": 36125,
+                "of": 43191,
+                "share": 0.8364,
+                "wilson95": [
+                  0.8329,
+                  0.8399
+                ]
+              },
+              "items_by_price": 25009,
+              "price": {
+                "evaluations": 42944,
+                "fastest_certified": 2811,
+                "fastest_skipped": 0,
+                "fastest_tried": 3578,
+                "gaps_certified": 22198,
+                "gaps_skipped": 0,
+                "gaps_tried": 29264,
+                "iterations": 1808352,
+                "out_of_time": 0,
+                "pivots": 6098464,
+                "program_certified": 24948,
+                "program_searches": 32464,
+                "program_unfinished": 1462,
+                "program_without_prices": 6054
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 1.825901,
+                "median": 0.000134,
+                "p95": 0.163123,
+                "sum": 255.4
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 1.888,
+                "median": 0.0032,
+                "p95": 0.1815,
+                "sum": 295.3
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3340,
+                "of": 7000,
+                "share": 0.4771,
+                "wilson95": [
+                  0.4655,
+                  0.4889
+                ]
+              },
+              "fastest_certified": {
+                "count": 4947,
+                "of": 7000,
+                "share": 0.7067,
+                "wilson95": [
+                  0.6959,
+                  0.7173
+                ]
+              },
+              "gaps_certified": {
+                "count": 23384,
+                "of": 43191,
+                "share": 0.5414,
+                "wilson95": [
+                  0.5367,
+                  0.5461
+                ]
+              },
+              "items_by_price": 10982,
+              "price": {
+                "evaluations": 105278,
+                "fastest_certified": 1525,
+                "fastest_skipped": 0,
+                "fastest_tried": 3578,
+                "gaps_certified": 9457,
+                "gaps_skipped": 0,
+                "gaps_tried": 29264,
+                "iterations": 25848764,
+                "out_of_time": 0,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 0.865443,
+                "median": 0.002562,
+                "p95": 0.149338,
+                "sum": 198.6
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 0.9251,
+                "median": 0.0057,
+                "p95": 0.1677,
+                "sum": 237.9
+              }
+            },
+            "instances": 7000
+          },
+          "4": {
+            "after": {
+              "exact": {
+                "count": 5268,
+                "of": 7000,
+                "share": 0.7526,
+                "wilson95": [
+                  0.7423,
+                  0.7625
+                ]
+              },
+              "fastest_certified": {
+                "count": 6463,
+                "of": 7000,
+                "share": 0.9233,
+                "wilson95": [
+                  0.9168,
+                  0.9293
+                ]
+              },
+              "gaps_certified": {
+                "count": 44928,
+                "of": 52430,
+                "share": 0.8569,
+                "wilson95": [
+                  0.8539,
+                  0.8599
+                ]
+              },
+              "items_by_price": 28397,
+              "price": {
+                "evaluations": 45479,
+                "fastest_certified": 1548,
+                "fastest_skipped": 0,
+                "fastest_tried": 2085,
+                "gaps_certified": 26849,
+                "gaps_skipped": 0,
+                "gaps_tried": 34335,
+                "iterations": 2433950,
+                "out_of_time": 16,
+                "pivots": 6070242,
+                "program_certified": 28327,
+                "program_searches": 35840,
+                "program_unfinished": 1885,
+                "program_without_prices": 5628
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 2.292945,
+                "median": 7.4e-05,
+                "p95": 0.148731,
+                "sum": 291.0
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 10.0073,
+                "median": 0.0032,
+                "p95": 0.2444,
+                "sum": 450.8
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3651,
+                "of": 7000,
+                "share": 0.5216,
+                "wilson95": [
+                  0.5099,
+                  0.5333
+                ]
+              },
+              "fastest_certified": {
+                "count": 5711,
+                "of": 7000,
+                "share": 0.8159,
+                "wilson95": [
+                  0.8066,
+                  0.8248
+                ]
+              },
+              "gaps_certified": {
+                "count": 27592,
+                "of": 52430,
+                "share": 0.5263,
+                "wilson95": [
+                  0.522,
+                  0.5305
+                ]
+              },
+              "items_by_price": 10309,
+              "price": {
+                "evaluations": 147987,
+                "fastest_certified": 796,
+                "fastest_skipped": 0,
+                "fastest_tried": 2085,
+                "gaps_certified": 9513,
+                "gaps_skipped": 0,
+                "gaps_tried": 34335,
+                "iterations": 30747395,
+                "out_of_time": 16,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 1.310025,
+                "median": 0.001592,
+                "p95": 0.202843,
+                "sum": 278.3
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 10.0065,
+                "median": 0.0048,
+                "p95": 0.2898,
+                "sum": 436.3
+              }
+            },
+            "instances": 7000
+          },
+          "6": {
+            "after": {
+              "exact": {
+                "count": 5451,
+                "of": 7000,
+                "share": 0.7787,
+                "wilson95": [
+                  0.7688,
+                  0.7883
+                ]
+              },
+              "fastest_certified": {
+                "count": 6781,
+                "of": 7000,
+                "share": 0.9687,
+                "wilson95": [
+                  0.9644,
+                  0.9725
+                ]
+              },
+              "gaps_certified": {
+                "count": 55557,
+                "of": 70925,
+                "share": 0.7833,
+                "wilson95": [
+                  0.7803,
+                  0.7863
+                ]
+              },
+              "items_by_price": 31166,
+              "price": {
+                "evaluations": 37363,
+                "fastest_certified": 885,
+                "fastest_skipped": 0,
+                "fastest_tried": 999,
+                "gaps_certified": 30281,
+                "gaps_skipped": 0,
+                "gaps_tried": 39087,
+                "iterations": 1775450,
+                "out_of_time": 6667,
+                "pivots": 3141802,
+                "program_certified": 31157,
+                "program_searches": 39420,
+                "program_unfinished": 1116,
+                "program_without_prices": 7147
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 3.857414,
+                "median": 6e-06,
+                "p95": 0.025886,
+                "sum": 208.9
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 10.7373,
+                "median": 0.0034,
+                "p95": 4.9434,
+                "sum": 3918.8
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 3762,
+                "of": 7000,
+                "share": 0.5374,
+                "wilson95": [
+                  0.5257,
+                  0.5491
+                ]
+              },
+              "fastest_certified": {
+                "count": 6239,
+                "of": 7000,
+                "share": 0.8913,
+                "wilson95": [
+                  0.8838,
+                  0.8984
+                ]
+              },
+              "gaps_certified": {
+                "count": 33435,
+                "of": 70933,
+                "share": 0.4714,
+                "wilson95": [
+                  0.4677,
+                  0.475
+                ]
+              },
+              "items_by_price": 8502,
+              "price": {
+                "evaluations": 167077,
+                "fastest_certified": 343,
+                "fastest_skipped": 0,
+                "fastest_tried": 999,
+                "gaps_certified": 8159,
+                "gaps_skipped": 0,
+                "gaps_tried": 39087,
+                "iterations": 35707118,
+                "out_of_time": 6675,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 7000,
+                "max": 2.790449,
+                "median": 4e-06,
+                "p95": 0.25098,
+                "sum": 381.1
+              },
+              "seconds": {
+                "count": 7000,
+                "max": 10.6765,
+                "median": 0.0042,
+                "p95": 4.238,
+                "sum": 4085.0
+              }
+            },
+            "instances": 7000
+          },
+          "8": {
+            "after": {
+              "exact": {
+                "count": 978,
+                "of": 1400,
+                "share": 0.6986,
+                "wilson95": [
+                  0.674,
+                  0.722
+                ]
+              },
+              "fastest_certified": {
+                "count": 1400,
+                "of": 1400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9973,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 6047,
+                "of": 12823,
+                "share": 0.4716,
+                "wilson95": [
+                  0.4629,
+                  0.4802
+                ]
+              },
+              "items_by_price": 5978,
+              "price": {
+                "evaluations": 6400,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 5978,
+                "gaps_skipped": 0,
+                "gaps_tried": 7491,
+                "iterations": 29000,
+                "out_of_time": 5263,
+                "pivots": 236789,
+                "program_certified": 5978,
+                "program_searches": 7491,
+                "program_unfinished": 29,
+                "program_without_prices": 1484
+              },
+              "price_seconds": {
+                "count": 1400,
+                "max": 1.515576,
+                "median": 6e-06,
+                "p95": 0.006478,
+                "sum": 8.7
+              },
+              "seconds": {
+                "count": 1400,
+                "max": 11.3299,
+                "median": 0.0037,
+                "p95": 10.0569,
+                "sum": 2324.5
+              }
+            },
+            "before": {
+              "exact": {
+                "count": 653,
+                "of": 1400,
+                "share": 0.4664,
+                "wilson95": [
+                  0.4404,
+                  0.4926
+                ]
+              },
+              "fastest_certified": {
+                "count": 1400,
+                "of": 1400,
+                "share": 1.0,
+                "wilson95": [
+                  0.9973,
+                  1.0
+                ]
+              },
+              "gaps_certified": {
+                "count": 1595,
+                "of": 12822,
+                "share": 0.1244,
+                "wilson95": [
+                  0.1188,
+                  0.1302
+                ]
+              },
+              "items_by_price": 1526,
+              "price": {
+                "evaluations": 41800,
+                "fastest_certified": 0,
+                "fastest_skipped": 0,
+                "fastest_tried": 0,
+                "gaps_certified": 1526,
+                "gaps_skipped": 0,
+                "gaps_tried": 7483,
+                "iterations": 6717041,
+                "out_of_time": 5270,
+                "pivots": 0,
+                "program_certified": 0,
+                "program_searches": 0,
+                "program_unfinished": 0,
+                "program_without_prices": 0
+              },
+              "price_seconds": {
+                "count": 1400,
+                "max": 0.551846,
+                "median": 4e-06,
+                "p95": 0.158531,
+                "sum": 41.6
+              },
+              "seconds": {
+                "count": 1400,
+                "max": 11.2758,
+                "median": 0.0164,
+                "p95": 10.0733,
+                "sum": 2357.8
+              }
+            },
+            "instances": 1400
+          }
+        }
+      },
+      "certificates": {
+        "certificate_without_exact": 0,
+        "certificates": 34042,
+        "cpp": {
+          "accepted": 34042
+        },
+        "exact_without_certificate": 0,
+        "lean": {
+          "accepted": 34042
+        }
+      },
+      "denominators_stated": {
+        "above_12": 1896,
+        "counts": {
+          "1": 100210,
+          "10": 685,
+          "100": 3,
+          "102": 3,
+          "103": 1,
+          "105": 3,
+          "107": 1,
+          "108": 3,
+          "11": 892,
+          "111": 5,
+          "112": 3,
+          "114": 2,
+          "116": 2,
+          "117": 1,
+          "118": 1,
+          "119": 1,
+          "12": 564,
+          "120": 2,
+          "121": 2,
+          "122": 1,
+          "124": 3,
+          "125": 1,
+          "126": 1,
+          "128": 1,
+          "129": 1,
+          "13": 194,
+          "130": 2,
+          "131": 1,
+          "132": 2,
+          "133": 1,
+          "134": 1,
+          "135": 1,
+          "136": 3,
+          "137": 2,
+          "138": 2,
+          "14": 125,
+          "140": 1,
+          "143": 1,
+          "148": 3,
+          "15": 178,
+          "150": 2,
+          "151": 1,
+          "152": 2,
+          "153": 2,
+          "155": 1,
+          "156": 1,
+          "159": 1,
+          "16": 63,
+          "160": 1,
+          "164": 1,
+          "165": 1,
+          "166": 1,
+          "168": 2,
+          "17": 105,
+          "175": 1,
+          "176": 1,
+          "178": 1,
+          "18": 28,
+          "180": 1,
+          "182": 3,
+          "19": 84,
+          "192": 2,
+          "196": 1,
+          "198": 2,
+          "2": 13338,
+          "20": 55,
+          "200": 2,
+          "202": 1,
+          "203": 1,
+          "204": 1,
+          "208": 1,
+          "209": 1,
+          "21": 61,
+          "213": 1,
+          "219": 1,
+          "22": 39,
+          "220": 3,
+          "226": 1,
+          "228": 1,
+          "23": 44,
+          "24": 14,
+          "249": 1,
+          "25": 47,
+          "255": 2,
+          "26": 32,
+          "268": 1,
+          "27": 32,
+          "270": 1,
+          "28": 22,
+          "280": 1,
+          "282": 1,
+          "29": 8,
+          "290": 1,
+          "3": 11218,
+          "30": 49,
+          "31": 57,
+          "32": 21,
+          "33": 43,
+          "34": 26,
+          "35": 20,
+          "352": 1,
+          "36": 14,
+          "37": 26,
+          "38": 14,
+          "385": 1,
+          "39": 18,
+          "4": 3614,
+          "40": 13,
+          "41": 11,
+          "419": 1,
+          "42": 17,
+          "43": 16,
+          "44": 13,
+          "448": 1,
+          "45": 12,
+          "450": 1,
+          "451": 1,
+          "456": 1,
+          "459": 1,
+          "46": 10,
+          "47": 5,
+          "48": 6,
+          "489": 1,
+          "49": 10,
+          "496": 1,
+          "5": 5219,
+          "50": 13,
+          "51": 9,
+          "515": 1,
+          "52": 14,
+          "53": 8,
+          "535": 1,
+          "54": 10,
+          "55": 7,
+          "56": 6,
+          "57": 2,
+          "58": 5,
+          "59": 6,
+          "6": 1334,
+          "60": 6,
+          "61": 5,
+          "62": 9,
+          "63": 6,
+          "64": 5,
+          "65": 9,
+          "66": 10,
+          "67": 6,
+          "68": 4,
+          "69": 2,
+          "7": 2772,
+          "70": 5,
+          "71": 6,
+          "72": 4,
+          "73": 5,
+          "735": 1,
+          "74": 6,
+          "748": 1,
+          "75": 4,
+          "76": 2,
+          "77": 3,
+          "78": 11,
+          "8": 907,
+          "80": 1,
+          "806": 1,
+          "81": 2,
+          "82": 3,
+          "83": 2,
+          "84": 8,
+          "85": 4,
+          "86": 2,
+          "87": 2,
+          "88": 2,
+          "89": 1,
+          "9": 1472,
+          "90": 3,
+          "91": 2,
+          "92": 4,
+          "93": 2,
+          "95": 3,
+          "96": 2,
+          "98": 1,
+          "99": 6
+        },
+        "denominator_1": 100210,
+        "in_the_ascent_list": 131185,
+        "largest": 806,
+        "uses": 144121
+      },
+      "instances": 44800,
+      "resolved": 44800,
+      "two_planes_or_more": {
+        "after": {
+          "exact": {
+            "count": 25642,
+            "of": 36400,
+            "share": 0.7045,
+            "wilson95": [
+              0.6997,
+              0.7091
+            ]
+          },
+          "fastest_certified": {
+            "count": 32155,
+            "of": 36400,
+            "share": 0.8834,
+            "wilson95": [
+              0.88,
+              0.8866
+            ]
+          },
+          "gaps_certified": {
+            "count": 134373,
+            "of": 188159,
+            "share": 0.7141,
+            "wilson95": [
+              0.7121,
+              0.7162
+            ]
+          },
+          "items_by_price": 144121,
+          "price": {
+            "evaluations": 208456,
+            "fastest_certified": 11606,
+            "fastest_skipped": 0,
+            "fastest_tried": 15746,
+            "gaps_certified": 132515,
+            "gaps_skipped": 0,
+            "gaps_tried": 165952,
+            "iterations": 6987280,
+            "out_of_time": 20454,
+            "pivots": 23239734,
+            "program_certified": 143889,
+            "program_searches": 179902,
+            "program_unfinished": 5324,
+            "program_without_prices": 30689
+          },
+          "price_seconds": {
+            "count": 36400,
+            "max": 3.857414,
+            "median": 0.000114,
+            "p95": 0.068246,
+            "sum": 1015.5
+          },
+          "seconds": {
+            "count": 36400,
+            "max": 13.1938,
+            "median": 0.0033,
+            "p95": 0.6543,
+            "sum": 11883.1
+          }
+        },
+        "before": {
+          "exact": {
+            "count": 18369,
+            "of": 36400,
+            "share": 0.5046,
+            "wilson95": [
+              0.4995,
+              0.5098
+            ]
+          },
+          "fastest_certified": {
+            "count": 28176,
+            "of": 36400,
+            "share": 0.7741,
+            "wilson95": [
+              0.7697,
+              0.7783
+            ]
+          },
+          "gaps_certified": {
+            "count": 64686,
+            "of": 188166,
+            "share": 0.3438,
+            "wilson95": [
+              0.3416,
+              0.3459
+            ]
+          },
+          "items_by_price": 70455,
+          "price": {
+            "evaluations": 673561,
+            "fastest_certified": 7627,
+            "fastest_skipped": 0,
+            "fastest_tried": 15746,
+            "gaps_certified": 62828,
+            "gaps_skipped": 0,
+            "gaps_tried": 165965,
+            "iterations": 133447175,
+            "out_of_time": 20448,
+            "pivots": 0,
+            "program_certified": 0,
+            "program_searches": 0,
+            "program_unfinished": 0,
+            "program_without_prices": 0
+          },
+          "price_seconds": {
+            "count": 36400,
+            "max": 2.790449,
+            "median": 0.001339,
+            "p95": 0.151786,
+            "sum": 1107.6
+          },
+          "seconds": {
+            "count": 36400,
+            "max": 13.0126,
+            "median": 0.0052,
+            "p95": 0.5213,
+            "sum": 11961.0
+          }
+        },
+        "instances": 36400
+      }
+    },
+    "e18": {
+      "b1": {
+        "all": {
+          "count": 3687,
+          "of": 3687,
+          "share": 1.0,
+          "wilson95": [
+            0.999,
+            1.0
+          ]
+        },
+        "by_e18_denominator": {
+          "another denominator": {
+            "count": 354,
+            "of": 354,
+            "share": 1.0,
+            "wilson95": [
+              0.9893,
+              1.0
+            ]
+          },
+          "in the ascent's list": {
+            "count": 3333,
+            "of": 3333,
+            "share": 1.0,
+            "wilson95": [
+              0.9988,
+              1.0
+            ]
+          }
+        },
+        "by_e18_search_again": {
+          "found by the ascent with 5,000 iterations": {
+            "count": 3042,
+            "of": 3042,
+            "share": 1.0,
+            "wilson95": [
+              0.9987,
+              1.0
+            ]
+          },
+          "not found with 100,000": {
+            "count": 127,
+            "of": 127,
+            "share": 1.0,
+            "wilson95": [
+              0.9706,
+              1.0
+            ]
+          },
+          "with 100,000": {
+            "count": 37,
+            "of": 37,
+            "share": 1.0,
+            "wilson95": [
+              0.9059,
+              1.0
+            ]
+          },
+          "with 20,000": {
+            "count": 481,
+            "of": 481,
+            "share": 1.0,
+            "wilson95": [
+              0.9921,
+              1.0
+            ]
+          }
+        },
+        "by_family": {
+          "asymmetric-between-hubs": {
+            "count": 1007,
+            "of": 1007,
+            "share": 1.0,
+            "wilson95": [
+              0.9962,
+              1.0
+            ]
+          },
+          "ns-crossed": {
+            "count": 2680,
+            "of": 2680,
+            "share": 1.0,
+            "wilson95": [
+              0.9986,
+              1.0
+            ]
+          }
+        },
+        "by_position": {
+          "fastest point": {
+            "count": 301,
+            "of": 301,
+            "share": 1.0,
+            "wilson95": [
+              0.9874,
+              1.0
+            ]
+          },
+          "gap": {
+            "count": 3386,
+            "of": 3386,
+            "share": 1.0,
+            "wilson95": [
+              0.9989,
+              1.0
+            ]
+          }
+        },
+        "denominators_stated": {
+          "above_12": 112,
+          "counts": {
+            "1": 11945,
+            "10": 82,
+            "11": 130,
+            "12": 52,
+            "13": 33,
+            "14": 18,
+            "15": 9,
+            "16": 3,
+            "17": 8,
+            "19": 8,
+            "2": 1475,
+            "20": 2,
+            "21": 4,
+            "22": 2,
+            "23": 2,
+            "25": 2,
+            "26": 2,
+            "27": 2,
+            "3": 1224,
+            "30": 2,
+            "31": 4,
+            "32": 2,
+            "33": 2,
+            "35": 1,
+            "37": 3,
+            "4": 379,
+            "49": 1,
+            "5": 638,
+            "59": 1,
+            "6": 149,
+            "7": 367,
+            "75": 1,
+            "8": 122,
+            "9": 167
+          },
+          "denominator_1": 11945,
+          "in_the_ascent_list": 15346,
+          "largest": 75,
+          "uses": 16842
+        },
+        "remaining": 0,
+        "remaining_why": {}
+      },
+      "before_arm_differs_from_e18_items": 0,
+      "by_class": {
+        "a": {
+          "count": 0,
+          "of": 344,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.011
+          ]
+        },
+        "b1": {
+          "count": 3687,
+          "of": 3687,
+          "share": 1.0,
+          "wilson95": [
+            0.999,
+            1.0
+          ]
+        },
+        "b2": {
+          "count": 0,
+          "of": 539,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.0071
+          ]
+        },
+        "c": {
+          "count": 0,
+          "of": 2112,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.0018
+          ]
+        },
+        "d": {
+          "count": 0,
+          "of": 36,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.0964
+          ]
+        },
+        "unknown": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "certificates": {
+        "certificate_without_exact": 0,
+        "certificates": 3502,
+        "cpp": {
+          "accepted": 3502
+        },
+        "exact_without_certificate": 0,
+        "lean": {
+          "accepted": 3502
+        }
+      },
+      "fronts": {
+        "asymmetric-between-hubs": {
+          "after": {
+            "exact": {
+              "count": 1284,
+              "of": 1680,
+              "share": 0.7643,
+              "wilson95": [
+                0.7434,
+                0.784
+              ]
+            },
+            "fastest_certified": {
+              "count": 1398,
+              "of": 1680,
+              "share": 0.8321,
+              "wilson95": [
+                0.8135,
+                0.8493
+              ]
+            },
+            "gaps_certified": {
+              "count": 3944,
+              "of": 4233,
+              "share": 0.9317,
+              "wilson95": [
+                0.9237,
+                0.9389
+              ]
+            },
+            "items_by_price": 4774,
+            "price": {
+              "evaluations": 5257,
+              "fastest_certified": 869,
+              "fastest_skipped": 0,
+              "fastest_tried": 1151,
+              "gaps_certified": 3905,
+              "gaps_skipped": 0,
+              "gaps_tried": 4194,
+              "iterations": 0,
+              "out_of_time": 0,
+              "pivots": 43559,
+              "program_certified": 4774,
+              "program_searches": 5345,
+              "program_unfinished": 0,
+              "program_without_prices": 571
+            },
+            "price_seconds": {
+              "count": 1680,
+              "max": 0.00087,
+              "median": 9.6e-05,
+              "p95": 0.00045,
+              "sum": 0.2
+            },
+            "seconds": {
+              "count": 1680,
+              "max": 0.0262,
+              "median": 0.0029,
+              "p95": 0.0046,
+              "sum": 5.2
+            }
+          },
+          "before": {
+            "exact": {
+              "count": 984,
+              "of": 1680,
+              "share": 0.5857,
+              "wilson95": [
+                0.562,
+                0.609
+              ]
+            },
+            "fastest_certified": {
+              "count": 1282,
+              "of": 1680,
+              "share": 0.7631,
+              "wilson95": [
+                0.7422,
+                0.7828
+              ]
+            },
+            "gaps_certified": {
+              "count": 3053,
+              "of": 4233,
+              "share": 0.7212,
+              "wilson95": [
+                0.7075,
+                0.7345
+              ]
+            },
+            "items_by_price": 3767,
+            "price": {
+              "evaluations": 19478,
+              "fastest_certified": 753,
+              "fastest_skipped": 0,
+              "fastest_tried": 1151,
+              "gaps_certified": 3014,
+              "gaps_skipped": 0,
+              "gaps_tried": 4194,
+              "iterations": 2394878,
+              "out_of_time": 0,
+              "pivots": 0,
+              "program_certified": 0,
+              "program_searches": 0,
+              "program_unfinished": 0,
+              "program_without_prices": 0
+            },
+            "price_seconds": {
+              "count": 1680,
+              "max": 0.064667,
+              "median": 0.001346,
+              "p95": 0.018453,
+              "sum": 6.7
+            },
+            "seconds": {
+              "count": 1680,
+              "max": 0.0727,
+              "median": 0.0042,
+              "p95": 0.0219,
+              "sum": 11.8
+            }
+          },
+          "e18_certified_by_zeno": 984,
+          "e18_forecast": {
+            "the best prices of Proposition 3.8 (extracted and verified)": 1284,
+            "zeno's search with 5,000 iterations": 1204
+          },
+          "instances": 1680,
+          "items_uncertified_before": 1578
+        },
+        "both": {
+          "after": {
+            "exact": {
+              "count": 3502,
+              "of": 4680,
+              "share": 0.7483,
+              "wilson95": [
+                0.7357,
+                0.7605
+              ]
+            },
+            "fastest_certified": {
+              "count": 4204,
+              "of": 4680,
+              "share": 0.8983,
+              "wilson95": [
+                0.8893,
+                0.9066
+              ]
+            },
+            "gaps_certified": {
+              "count": 14732,
+              "of": 17287,
+              "share": 0.8522,
+              "wilson95": [
+                0.8468,
+                0.8574
+              ]
+            },
+            "items_by_price": 16842,
+            "price": {
+              "evaluations": 18450,
+              "fastest_certified": 2376,
+              "fastest_skipped": 0,
+              "fastest_tried": 2852,
+              "gaps_certified": 14466,
+              "gaps_skipped": 0,
+              "gaps_tried": 17021,
+              "iterations": 0,
+              "out_of_time": 0,
+              "pivots": 223861,
+              "program_certified": 16842,
+              "program_searches": 19873,
+              "program_unfinished": 0,
+              "program_without_prices": 3031
+            },
+            "price_seconds": {
+              "count": 4680,
+              "max": 0.004542,
+              "median": 8.7e-05,
+              "p95": 0.000905,
+              "sum": 1.1
+            },
+            "seconds": {
+              "count": 4680,
+              "max": 0.4095,
+              "median": 0.0029,
+              "p95": 0.0079,
+              "sum": 19.8
+            }
+          },
+          "before": {
+            "exact": {
+              "count": 2745,
+              "of": 4680,
+              "share": 0.5865,
+              "wilson95": [
+                0.5724,
+                0.6006
+              ]
+            },
+            "fastest_certified": {
+              "count": 3903,
+              "of": 4680,
+              "share": 0.834,
+              "wilson95": [
+                0.823,
+                0.8444
+              ]
+            },
+            "gaps_certified": {
+              "count": 11346,
+              "of": 17287,
+              "share": 0.6563,
+              "wilson95": [
+                0.6492,
+                0.6634
+              ]
+            },
+            "items_by_price": 13155,
+            "price": {
+              "evaluations": 102090,
+              "fastest_certified": 2075,
+              "fastest_skipped": 0,
+              "fastest_tried": 2852,
+              "gaps_certified": 11080,
+              "gaps_skipped": 0,
+              "gaps_tried": 17021,
+              "iterations": 10307694,
+              "out_of_time": 0,
+              "pivots": 0,
+              "program_certified": 0,
+              "program_searches": 0,
+              "program_unfinished": 0,
+              "program_without_prices": 0
+            },
+            "price_seconds": {
+              "count": 4680,
+              "max": 0.140114,
+              "median": 0.000997,
+              "p95": 0.025104,
+              "sum": 24.9
+            },
+            "seconds": {
+              "count": 4680,
+              "max": 0.4058,
+              "median": 0.004,
+              "p95": 0.0347,
+              "sum": 43.7
+            }
+          },
+          "e18_certified_by_zeno": 2745,
+          "e18_forecast": {
+            "the best prices of Proposition 3.8 (extracted and verified)": 3502,
+            "zeno's search with 5,000 iterations": 3306
+          },
+          "instances": 4680,
+          "items_uncertified_before": 6718
+        },
+        "ns-crossed": {
+          "after": {
+            "exact": {
+              "count": 2218,
+              "of": 3000,
+              "share": 0.7393,
+              "wilson95": [
+                0.7233,
+                0.7547
+              ]
+            },
+            "fastest_certified": {
+              "count": 2806,
+              "of": 3000,
+              "share": 0.9353,
+              "wilson95": [
+                0.926,
+                0.9436
+              ]
+            },
+            "gaps_certified": {
+              "count": 10788,
+              "of": 13054,
+              "share": 0.8264,
+              "wilson95": [
+                0.8198,
+                0.8328
+              ]
+            },
+            "items_by_price": 12068,
+            "price": {
+              "evaluations": 13193,
+              "fastest_certified": 1507,
+              "fastest_skipped": 0,
+              "fastest_tried": 1701,
+              "gaps_certified": 10561,
+              "gaps_skipped": 0,
+              "gaps_tried": 12827,
+              "iterations": 0,
+              "out_of_time": 0,
+              "pivots": 180302,
+              "program_certified": 12068,
+              "program_searches": 14528,
+              "program_unfinished": 0,
+              "program_without_prices": 2460
+            },
+            "price_seconds": {
+              "count": 3000,
+              "max": 0.004542,
+              "median": 8.4e-05,
+              "p95": 0.001287,
+              "sum": 0.8
+            },
+            "seconds": {
+              "count": 3000,
+              "max": 0.4095,
+              "median": 0.0029,
+              "p95": 0.01,
+              "sum": 14.6
+            }
+          },
+          "before": {
+            "exact": {
+              "count": 1761,
+              "of": 3000,
+              "share": 0.587,
+              "wilson95": [
+                0.5693,
+                0.6045
+              ]
+            },
+            "fastest_certified": {
+              "count": 2621,
+              "of": 3000,
+              "share": 0.8737,
+              "wilson95": [
+                0.8613,
+                0.8851
+              ]
+            },
+            "gaps_certified": {
+              "count": 8293,
+              "of": 13054,
+              "share": 0.6353,
+              "wilson95": [
+                0.627,
+                0.6435
+              ]
+            },
+            "items_by_price": 9388,
+            "price": {
+              "evaluations": 82612,
+              "fastest_certified": 1322,
+              "fastest_skipped": 0,
+              "fastest_tried": 1701,
+              "gaps_certified": 8066,
+              "gaps_skipped": 0,
+              "gaps_tried": 12827,
+              "iterations": 7912816,
+              "out_of_time": 0,
+              "pivots": 0,
+              "program_certified": 0,
+              "program_searches": 0,
+              "program_unfinished": 0,
+              "program_without_prices": 0
+            },
+            "price_seconds": {
+              "count": 3000,
+              "max": 0.140114,
+              "median": 0.000833,
+              "p95": 0.031408,
+              "sum": 18.1
+            },
+            "seconds": {
+              "count": 3000,
+              "max": 0.4058,
+              "median": 0.0038,
+              "p95": 0.043,
+              "sum": 31.9
+            }
+          },
+          "e18_certified_by_zeno": 1761,
+          "e18_forecast": {
+            "the best prices of Proposition 3.8 (extracted and verified)": 2218,
+            "zeno's search with 5,000 iterations": 2102
+          },
+          "instances": 3000,
+          "items_uncertified_before": 5140
+        }
+      },
+      "instances": 4680,
+      "items_unknown_to_e18": 0,
+      "resolved": 4680,
+      "uncertified_items_before": 6718
+    },
+    "failed": 0,
+    "failed_list": [],
+    "files": {
+      "cells": "cells.csv",
+      "items": "items.csv",
+      "tables": "tables.md"
+    },
+    "lost_items": [],
+    "lost_items_count": 0,
+    "mutants": {
+      "bases": 300,
+      "by_mutation": {
+        "change-passenger": {
+          "cpp_rejected": 279,
+          "cpp_unfinished": 0,
+          "lean_rejected": 279,
+          "lean_unfinished": 0,
+          "must_reject": 279,
+          "mutants": 279
+        },
+        "double-denominator": {
+          "cpp_rejected": 222,
+          "cpp_unfinished": 0,
+          "lean_rejected": 222,
+          "lean_unfinished": 0,
+          "must_reject": 222,
+          "mutants": 300
+        },
+        "drop-assumption": {},
+        "drop-point": {
+          "cpp_rejected": 267,
+          "cpp_unfinished": 0,
+          "lean_rejected": 267,
+          "lean_unfinished": 0,
+          "must_reject": 267,
+          "mutants": 267
+        },
+        "drop-prices": {
+          "cpp_rejected": 300,
+          "cpp_unfinished": 0,
+          "lean_rejected": 300,
+          "lean_unfinished": 0,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "halve-prices": {
+          "cpp_rejected": 290,
+          "cpp_unfinished": 0,
+          "lean_rejected": 290,
+          "lean_unfinished": 0,
+          "must_reject": 290,
+          "mutants": 300
+        },
+        "lower-cost": {
+          "cpp_rejected": 274,
+          "cpp_unfinished": 0,
+          "lean_rejected": 274,
+          "lean_unfinished": 0,
+          "must_reject": 274,
+          "mutants": 274
+        },
+        "lower-makespan": {
+          "cpp_rejected": 300,
+          "cpp_unfinished": 0,
+          "lean_rejected": 300,
+          "lean_unfinished": 0,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "shift-leg": {
+          "cpp_rejected": 276,
+          "cpp_unfinished": 0,
+          "lean_rejected": 276,
+          "lean_unfinished": 0,
+          "must_reject": 276,
+          "mutants": 279
+        },
+        "weaken-gap": {
+          "cpp_rejected": 267,
+          "cpp_unfinished": 0,
+          "lean_rejected": 267,
+          "lean_unfinished": 0,
+          "must_reject": 0,
+          "mutants": 267
+        }
+      },
+      "generated": 2566,
+      "must_reject": 2208,
+      "unsound_acceptances": []
+    },
+    "problems": [],
+    "problems_count": 0,
+    "rejected_certificates": [],
+    "time_limited": {
+      "different_points": [
+        "asymmetric-between-hubs-n8p3t9-72",
+        "asymmetric-between-hubs-n8p4t12-84",
+        "asymmetric-between-hubs-n12p3t9-42",
+        "asymmetric-between-hubs-n12p3t9-63",
+        "asymmetric-between-hubs-n12p4t10-96",
+        "ns-crossed-n12p3t9-57",
+        "ns-crossed-n12p4t12-22"
+      ],
+      "instances": 905,
+      "lost_items": [
+        "ns-crossed-n8p6t18-37 item 5",
+        "ns-crossed-n8p6t18-37 item 7",
+        "ns-crossed-n8p6t18-37 item 8",
+        "ns-crossed-n8p6t18-37 item 9",
+        "ns-crossed-n8p6t18-37 item 10",
+        "ns-crossed-n8p6t18-37 item 11",
+        "ns-crossed-n8p6t18-37 item 12",
+        "ns-crossed-n8p6t18-37 item 13",
+        "ns-crossed-n8p6t18-37 item 14"
+      ]
+    }
+  },
+  "passed": true,
+  "refutes": [],
+  "seed": 0,
+  "sizes": {
+    "arms": {
+      "after": "the default command",
+      "before": "--switches price-program=off"
+    },
+    "e15": {
+      "cells_per_family": 224,
+      "draws_per_cell": 100,
+      "families": [
+        "asymmetric-between-hubs",
+        "ns-crossed"
+      ]
+    },
+    "e18": {
+      "classes": "E18's committed items.csv",
+      "families": {
+        "asymmetric-between-hubs": {
+          "draws_per_cell": 80,
+          "n": [
+            2,
+            3,
+            4
+          ],
+          "p_t": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        "ns-crossed": {
+          "draws_per_cell": 50,
+          "n": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "p_t": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ]
+          ]
+        }
+      }
+    },
+    "limits": {
+      "checker_timeout_s": 120,
+      "processes": 4,
+      "zeno_timeout_s": 300
+    },
+    "mutants": {
+      "bases": 300,
+      "mutations": [
+        "drop-point",
+        "lower-cost",
+        "lower-makespan",
+        "shift-leg",
+        "change-passenger",
+        "weaken-gap",
+        "drop-assumption",
+        "drop-prices",
+        "double-denominator",
+        "halve-prices"
+      ]
+    },
+    "overrides": {
+      "ZS_E19_DRAWS": null,
+      "ZS_E19_NS": null
+    },
+    "zeno": "--threads 1 --refine-seconds 10 --stats-json --certificate, as E15"
+  },
+  "tests": []
+}
