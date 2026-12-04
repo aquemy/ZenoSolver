@@ -267,21 +267,24 @@ add_test(NAME price-central/listed-certificate
 set_tests_properties(price-central/listed-certificate PROPERTIES LABELS "certificate" TIMEOUT 300
     PASS_REGULAR_EXPRESSION "central: the certificate lists 2 central flights")
 
-# price-central/least-table.dat (E15's cell ns-crossed, n = 12, p = 2, t = 6, draw 82): the program of the
-# least table stops at its work limit on one gap, and the prices that the program of the instance's table
-# finds verify on the least table as well. The gap is stated as `price`, and the certificate has no block.
+# price-central/least-table.dat (E15's cell ns-crossed, n = 12, p = 2, t = 6, draw 82). On the machine of E20's
+# first run the program of the least table stopped at its work limit on one gap, and the prices that the program
+# of the instance's table found verified on the least table as well: zeno wrote a `price-central` bound with no
+# listed flight, which both checkers reject. Such a bound is now stated as `price`. Which program finds the
+# prices depends on the floating-point arithmetic of the platform, so the test asks only what must hold
+# everywhere: the front is exact and its certificate is accepted.
 set(ZS_PRICE_CENTRAL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/price-central)
 add_test(NAME price-central/least-table
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|12|-t|6|-p|2|-d|${ZS_PRICE_CENTRAL_DIR}/least-table.dat|--threads|1|--stats" -DCODE=0
-            "-DEXPECT=15 of 15 gaps certified; the front is exact, assuming T@price bound: searched yes, gaps tried 15, certified 15@price central: searched yes, gaps tried 1, certified 0, fastest tried no, certified no"
-            "-DREJECT=Theorem 8.13@verified on the listed central flights"
+            "-DEXPECT=15 of 15 gaps certified; the front is exact, assuming T"
+            "-DREJECT=the front is a bracket"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 add_test(NAME price-central/least-table-certificate
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|12|-t|6|-p|2|-d|${ZS_PRICE_CENTRAL_DIR}/least-table.dat|--threads|1"
             -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/price-central-least-table.cert
             -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
 set_tests_properties(price-central/least-table-certificate PROPERTIES LABELS "certificate" TIMEOUT 300
-    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T" FAIL_REGULAR_EXPRESSION "central: ")
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T")
 
 # The certificate guard of the command line (fixed in d4ae314). price-central/open-gaps.dat (E15's cell
 # asymmetric-between-hubs, n = 6, p = 4, t = 12, draw 75): the bracket leaves one gap open (`open 1` in the
