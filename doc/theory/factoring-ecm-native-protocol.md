@@ -59,15 +59,18 @@ factor must independently divide N and lie strictly between 1 and N.
 ## Cost boundary, planning and recovery
 
 Whole-call time encloses initialization, parameter setup, factor search,
-proper-factor validation, cleanup and any fallback. Input parsing and cohort
-construction are outside this common boundary. Record monotonic wall time and
+proper-factor validation, ECM-state and result-integer cleanup and any fallback.
+Returned-GCD conversion to decimal is charged before its integer is cleared.
+Input parsing, cohort construction, JSON output, and the lifetime of the parsed
+inputs and returned decimal string are outside this common boundary. Record monotonic wall time and
 process CPU time. Allocation and curve setup are included. Do not time root
 tracing or record a successful-looking value after an error.
 
 After an override has applied, a candidate error or a reported factor equal
 to the whole modulus triggers a complete unchanged-baseline retry with the
-original N, sigma and parameters. Charge both attempts, including repeated
-stage one. A valid proper factor may be returned immediately. A normal no-factor
+original N, sigma and parameters. The retry uses the instrumented library with
+the override disabled, so its instrumentation overhead is also charged. Charge
+both attempts, including repeated stage one. A valid proper factor may be returned immediately. A normal no-factor
 outcome remains a no-factor outcome. Report all branches and factors.
 
 These are two fixed source-derived table entries, so online selection is a
