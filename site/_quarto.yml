@@ -11,8 +11,6 @@ project:
   render:
     - index.qmd
     - problem.qmd
-    # the paper, on one page; its sections are the partials paper/_*.qmd
-    - paper/index.qmd
     - instances/index.qmd
     - instances/evaluate.qmd
     - instances/model.qmd
@@ -47,12 +45,7 @@ project:
     - instances/fronts.json
     - suite/v1/explorer.js
     - suite/v1/data/
-    - paper/figures/
     - images/
-    # redirects from the former paper pages, and from /experiments.html, to their section of
-    # paper/index.html (Quarto aliases cannot point to an anchor)
-    - paper/*.html
-    - experiments.html
 
 website:
   title: "ZenoSolver"
@@ -67,18 +60,18 @@ website:
     right: "© Hother. Text and data [CC BY 4.0](https://github.com/aquemy/ZenoSolver/blob/master/LICENSES/CC-BY-4.0.txt), code [Apache 2.0](https://github.com/aquemy/ZenoSolver/blob/master/LICENSE); exceptions in [NOTICE](https://github.com/aquemy/ZenoSolver/blob/master/NOTICE)."
   navbar:
     left:
-      - text: "Problem"
-        href: problem.qmd
-      - text: "Paper"
-        href: paper/index.qmd
-      - text: "Instances"
-        href: instances/index.qmd
       - text: "Benchmark"
         menu:
           - text: "Suite v1"
             href: suite/v1/index.qmd
+          - text: "Plans and scoring"
+            href: instances/evaluate.qmd
           - text: "All versions"
             href: suite/index.qmd
+      - text: "Problem"
+        href: problem.qmd
+      - text: "Instances"
+        href: instances/index.qmd
       - text: "Solver"
         href: solver/install.qmd
       - text: "Theory"
@@ -97,14 +90,18 @@ website:
       - icon: github
         href: https://github.com/aquemy/ZenoSolver
         aria-label: "GitHub repository"
-  # The paper is a single page, navigated by its table of contents, so it has no sidebar.
   sidebar:
+    - id: benchmark
+      title: "Benchmark"
+      style: docked
+      contents:
+        - instances/evaluate.qmd
+        - suite/index.qmd
     - id: instances
       title: "Instances"
       style: docked
       contents:
         - instances/index.qmd
-        - instances/evaluate.qmd
         - instances/model.qmd
         - instances/generator.qmd
         - instances/pddl.qmd

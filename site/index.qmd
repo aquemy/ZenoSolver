@@ -1,6 +1,6 @@
 ---
 pagetitle: "ZenoSolver"
-description: "MultiZenoTravel, a multi-objective planning benchmark: ZenoSolver computes its exact Pareto fronts, cost against makespan, with machine-checked proofs in Lean 4."
+description: "MultiZenoTravel, a multi-objective planning benchmark with exact Pareto fronts of cost against makespan, certified by a checker proved sound in Lean 4."
 page-layout: custom
 toc: false
 anchor-sections: false
@@ -12,8 +12,6 @@ css: [styles/problem.css, styles/home.css]
     plans the player shows: site/problem/plans.json, written by gen_problem.py from
       build/release/zeno -n 3 -t 3 -p 2 -d site/problem/example.dat --plans
     The front SVG is drawn by hand from the same points.
-  - 66 of 66, slowest 61 ms (zeno); 66 of 66 with the same front (zeno-front); 66 of 66 accepted
-    (zeno-check): site/_results-summary.md, written by gen_pages.py from the committed baselines.
   - The Lean tally (machine-checked results, results with parts in Lean, Lean definitions) is
     site/_home-lean.md, written by gen_blueprint.py from the claim ledger claims.toml at every
     build; it is included below and is not edited by hand.
@@ -23,10 +21,10 @@ css: [styles/problem.css, styles/home.css]
 <div class="zs-home">
 
 <section class="home-hero" aria-labelledby="home-title">
-  <h1 class="home-title" id="home-title">A multi-objective planning benchmark with exact, <span class="nobr">proven</span> Pareto fronts.</h1>
+  <h1 class="home-title" id="home-title">MultiZenoTravel: a multi-objective planning benchmark with exact Pareto fronts.</h1>
   <div class="home-copy">
-    <p class="home-lede"><strong>MultiZenoTravel</strong>: planes carry passengers from C<sub>I</sub> to C<sub>G</sub> through central cities. Every landing has a price, and the cheap cities are the far ones, so each plan trades its <strong>cost</strong> against its <strong>makespan</strong>. The best trade-offs form the Pareto front.</p>
-    <p class="home-lede"><strong>ZenoSolver</strong> computes that front exactly. Lean 4 proves what the front is for symmetric durations and for several classes of non-symmetric ones, one plane among them, under <a href="problem.html#proved">conditions on the flights</a>. It also proves a solver for the symmetric case, and a certificate checker that accepts the fronts of all 66 test and timing instances.</p>
+    <p class="home-lede">Planes carry passengers from a start hub C<sub>I</sub> to a goal hub C<sub>G</sub> through central cities. A plan has two objectives: its <strong>cost</strong>, the sum of the landing prices, and its <strong>makespan</strong>, the time its last plane lands. The Pareto front is the set of points (cost, makespan) that no plan improves on both.</p>
+    <p class="home-lede">Each instance of the <a href="suite/v1/index.html">benchmark suite</a> comes with its exact front, certified by a checker proved sound in Lean 4, or, in one open family, with proved bounds. A planner returns plans; each valid plan is one point; the run is <a href="instances/evaluate.html">scored against the exact front</a>.</p>
   </div>
 
   <div class="home-demo" id="home-demo" data-zs-plans="problem/plans.json" data-featured="20">
@@ -37,7 +35,7 @@ css: [styles/problem.css, styles/home.css]
         <div data-part="controls" class="zs-plan-controls"></div>
         <p data-part="story" class="zs-plan-story" aria-live="polite"></p>
       </div>
-      <figcaption>The numbers on the flights are durations; each central city shows its landing cost. A plane carries one passenger at a time, and a passenger may change planes in a central city.</figcaption>
+      <figcaption>Numbers on the flights are durations; each central city shows its landing cost. A plane carries one passenger at a time; a passenger may change plane at a central city.</figcaption>
       <noscript><p>The plan player needs JavaScript. The plans are in <a href="problem/plans.json">problem/plans.json</a>.</p></noscript>
     </figure>
 
@@ -115,7 +113,7 @@ css: [styles/problem.css, styles/home.css]
         </svg>
       <div class="front-tip" hidden><b class="tip-c"></b> <span>cost</span><br><b class="tip-m"></b> <span>makespan</span></div>
       <figcaption>
-        Each point is a plan, and no plan is both cheaper and faster. Pick a point to play its plan on the map. <a href="problem.html">The problem, worked through</a>
+        Each point is a plan; no plan is both cheaper and faster. Select a point to play its plan. <a href="problem.html">The problem</a>
         <ul class="front-points" aria-label="The six points of the front, as (cost, makespan)">
           <li>(4, 20)</li><li>(14, 16)</li><li>(20, 14)</li><li>(24, 12)</li><li>(30, 10)</li><li>(36, 8)</li>
         </ul>
@@ -125,65 +123,38 @@ css: [styles/problem.css, styles/home.css]
 </section>
 
 <section aria-labelledby="home-routes">
-  <h2 class="home-section" id="home-routes">Read on</h2>
+  <h2 class="home-section" id="home-routes">Contents</h2>
   <ul class="home-routes">
+    <li><a class="route" href="suite/v1/index.html">
+      <span class="route-name">Benchmark suite<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">The instances of suite v1 and their fronts, by family, size, front shape and difficulty.</span>
+      <span class="route-fact">suite v1 · explorer</span>
+    </a></li>
+    <li><a class="route" href="instances/evaluate.html">
+      <span class="route-name">Plans and scoring<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">What a planner returns, how its plans are checked, and how a run is scored against the exact front.</span>
+      <span class="route-fact">PDDL · IPC plans · indicators</span>
+    </a></li>
     <li><a class="route" href="problem.html">
       <span class="route-name">Problem<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">The model, a plan played step by step with its cost and makespan, why the problem is hard, and what is proved.</span>
-      <span class="route-fact">model · plans · what is proved</span>
-    </a></li>
-    <li><a class="route" href="paper/index.html">
-      <span class="route-name">Paper<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">The theory, written out: the model, the front theorem, the exact algorithm and the non-symmetric case.</span>
-      <span class="route-fact">model · front · algorithm</span>
+      <span class="route-text">The model, a plan step by step, and what is proved about the front.</span>
+      <span class="route-fact">model · plans · results</span>
     </a></li>
     <li><a class="route" href="instances/index.html">
       <span class="route-name">Instances<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">The test and timing suites with their fronts plotted, the PDDL problems, and how to score a planner against the exact fronts.</span>
-      <span class="route-fact">66 suite instances</span>
-    </a></li>
-    <li><a class="route" href="suite/v1/index.html">
-      <span class="route-name">Benchmark<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">The benchmark suite for planners: instances on maps with exact Pareto fronts, explored by family, size, front shape and difficulty.</span>
-      <span class="route-fact">suite v1 · explorer</span>
+      <span class="route-text">Generate instances, write them as PDDL problems, and the solver's test and timing suites.</span>
+      <span class="route-fact">generator · PDDL</span>
     </a></li>
     <li><a class="route" href="solver/install.html">
       <span class="route-name">Solver<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">Build <code>zeno</code>, compute fronts, write certificates and check them with the Lean tools.</span>
+      <span class="route-text">Build <code>zeno</code>, compute fronts and plans, write certificates and check them.</span>
       <span class="route-fact">C++23 · Lean 4</span>
     </a></li>
   </ul>
 </section>
 
-<section aria-labelledby="home-suites">
-  <h2 class="home-section" id="home-suites">The 66 test and timing instances</h2>
-  <svg class="waffle-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="hw-on" width="11" height="11" patternUnits="userSpaceOnUse"><rect class="on" width="9" height="9" rx="1.5"/></pattern>
-    </defs>
-  </svg>
-  <ul class="home-tally">
-    <li>
-      <svg class="waffle" viewBox="0 0 119 64" role="img" aria-label="66 squares, one per instance, all filled"><rect width="119" height="64" fill="url(#hw-on)"/></svg>
-      <p class="tally-figure">66<span class="of">of 66</span></p>
-      <p class="tally-text">solved by <code>zeno</code>, the C++ solver, the slowest in 61 ms</p>
-    </li>
-    <li>
-      <svg class="waffle" viewBox="0 0 119 64" role="img" aria-label="66 squares, one per instance, all filled"><rect width="119" height="64" fill="url(#hw-on)"/></svg>
-      <p class="tally-figure">66<span class="of">of 66</span></p>
-      <p class="tally-text">with the same front from <code>zeno-front</code>, the solver proved correct in Lean 4</p>
-    </li>
-    <li>
-      <svg class="waffle" viewBox="0 0 119 64" role="img" aria-label="66 squares, one per instance, all filled"><rect width="119" height="64" fill="url(#hw-on)"/></svg>
-      <p class="tally-figure">66<span class="of">of 66</span></p>
-      <p class="tally-text">certificates accepted by <code>zeno-check</code>, the checker proved sound in Lean 4</p>
-    </li>
-  </ul>
-  <p class="home-note">One square per instance. Apple M4 Max; time limit 30 s, and 60 s for <code>zeno-front</code>. <a href="results.html">Every instance and timing</a></p>
-</section>
-
 <section aria-labelledby="home-lean">
-  <h2 class="home-section" id="home-lean">The theory in Lean 4</h2>
+  <h2 class="home-section" id="home-lean">Why the fronts are exact</h2>
   <div class="home-lean">
 ```
 
@@ -209,7 +180,7 @@ css: [styles/problem.css, styles/home.css]
       </li>
     </ul>
   </div>
-  <p class="home-note">Every statement, with its Lean declarations and a status from the claim ledger and <code>#print axioms</code>: <a href="proofs.html">the blueprint</a></p>
+  <p class="home-note">Every statement with its Lean declarations and status: <a href="proofs.html">the blueprint</a></p>
 </section>
 
 </div>

@@ -6,8 +6,8 @@ International Airport (ATL). The goal city C_G is Beijing Capital International 
 FRA, AMS, SFO, SEA, ORD, LAS, DFW, DEN and IAH.
 
 The instance is non-symmetric because ATL and PEK are two different points. With direct flights
-between the central airports it satisfies (AΔ) but not (A1-NS). Its exact Pareto front is open: see
-the open problems at the end of the [paper](https://quemy.info/ZenoSolver/paper/index.html#sec-open).
+between the central airports it satisfies (AΔ) but not (A1-NS). Its exact Pareto front is open:
+[What is proved](https://quemy.info/ZenoSolver/problem.html#proved) lists the cases a theorem covers.
 
 | File | Content |
 |---|---|
