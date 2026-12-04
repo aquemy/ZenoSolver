@@ -164,23 +164,23 @@ css: [styles/problem.css, styles/home.css]
     <ul class="home-ledger">
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-4-5">Thm. 4.5</a>
-        <p class="ledger-text">The front of a symmetric instance is the front of the admissible partitions of its landings.</p>
+        <p class="ledger-text">In a symmetric instance with the hub triangles (H) and p ≤ t, the front is the front of the admissible partitions of the landings.</p>
       </li>
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-6-7">Thm. 6.7</a>
-        <p class="ledger-text">The link-forest dynamic program computes the least cost at every makespan.</p>
+        <p class="ledger-text">With p ≥ 1, the link-forest dynamic program computes E(T), the least cost of an admissible partition with every load at most T, at every level its tables cover.</p>
       </li>
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-6-9">zeno-front</a>
-        <p class="ledger-text">The verified solver returns exactly the Pareto front of the feasible plans.</p>
+        <p class="ledger-text">In a symmetric instance with (H) and 1 ≤ p ≤ t, the verified solver returns exactly the Pareto front of the feasible plans.</p>
       </li>
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-8-2">zeno-check</a>
-        <p class="ledger-text">The checker accepts a certificate only if its points are the Pareto front.</p>
+        <p class="ledger-text">If the checker accepts a v1 certificate, its points are the Pareto front for every central table with (H).</p>
       </li>
     </ul>
   </div>
-  <p class="home-note">Every statement with its Lean declarations and status: <a href="proofs.html">the blueprint</a></p>
+  <p class="home-note">(H), the hub triangles: <a href="problem.html#proved">what is proved</a>. Every statement with its Lean declarations and status: <a href="proofs.html">the blueprint</a></p>
 </section>
 
 </div>
