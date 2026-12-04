@@ -142,7 +142,7 @@ warning: central flights violate (A1-NS), which every bound but lemma R needs (C
 non-symmetric instance: 2 achieved points; fastest makespan certified; 1 of 1 gaps certified; the front is exact, assuming T
   work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 8, so W certifies it
   run configurations (t = p + 1; doc/theory/guarantees.md, Definition 7.5): 1 of the 2 achieved points is the plan of a run configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing
-  gap between makespans 8 and 10 certified by the price bound (Proposition 3.8): a plan with makespan < 10 costs at least 15 (achieved: 15; prices on 5 flights, denominator 3, verified on the least central table that the hub triangles (T) allow)
+  gap between makespans 8 and 10 certified by the price bound (Proposition 3.8): a plan with makespan < 10 costs at least 15 (achieved: 15; prices on 5 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)
 ```
 
 The plan of the point (15, 8), from the standard output:
@@ -175,15 +175,17 @@ non-symmetric instance: 1 achieved points; fastest makespan certified; 0 of 0 ga
   no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of this instance, which a certificate does not hold, and they violate the hub triangles (T), under which a checker could recompute it
 ```
 
-Where the price bound certifies a gap, a line names it, instead of the open gap line below; on `--metric plane --hubs apart --seed 5 -n 6 -t 5 -p 2 --random-costs 1,20`,
-it certifies 3 of 42 gaps, the first one as:
+Where the price bound certifies the fastest point or a gap, a line names it, instead of the open
+gap line below. On `--metric plane --hubs apart --seed 5 -n 6 -t 5 -p 2 --random-costs 1,20`, it
+certifies the fastest point and 8 of the 42 gaps; the first two lines:
 
 ```text
-  gap between makespans 372 and 379 certified by the price bound (Proposition 3.8): a plan with makespan < 379 costs at least 71 (achieved: 71; prices on 39 flights, denominator 3, verified on the least central table that the hub triangles (T) allow)
+  price bound (Proposition 3.8): no plan has makespan at most 309, so the fastest plan found (310) is the fastest; prices on 17 flights, denominator 7, verified on the least central table that the hub triangles (T) allow
+  gap between makespans 310 and 326 certified by the price bound (Proposition 3.8): a plan with makespan < 326 costs at least 96 (achieved: 96; prices on 17 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)
 ```
 
-When it certifies the fastest point instead, the line starts with `price bound (Proposition 3.8):
-no plan has makespan at most`, followed by the makespan below the fastest plan found.
+The denominator is the least that states the prices of the linear program as integers, or one of
+the supergradient ascent's where the program stopped at its work limit ([algorithm](algorithm.qmd#nonsymmetric)).
 
 Otherwise, when a gap stays open, the report says `the front is a bracket` and lists each open gap:
 
@@ -279,7 +281,7 @@ command also gives, with a certificate. With `--plans`,
   - `seconds`: time in the one-plane table, the bracket, the chains bound, the exact DP and the
     plans.
 
-  On a non-symmetric instance, five more lines follow: `gap proofs`, how many gaps each kind of
+  On a non-symmetric instance, six more lines follow: `gap proofs`, how many gaps each kind of
   bound closed, and `open`; `flights`, whether the central flights satisfy (A1-NS) and (T), whether
   the durations are aligned, and the number of crossed pairs; `work bound`, the bounds on the
   fastest makespan ($\Phi$ and $W$ of {{< node "Proposition 3.7" >}}, the one-city $\Phi$ and $W$
@@ -290,7 +292,11 @@ command also gives, with a certificate. With `--plans`,
   went through, the points they gave and those with central flights, and the plans the simulation
   rejected; `price bound`, whether the price search ran, how many gaps it tried and certified,
   whether it tried and certified the fastest point, what its size caps and time budget skipped, and
-  its iterations, evaluations and seconds.
+  the iterations of the ascent, the verified evaluations and the seconds; `price program`, on how
+  many searches the linear program of the prices ran, how many it certified, how many it solved to
+  an optimum below the target (the ascent then does not run), how many it left without a verdict
+  (its work limit, or prices that no denominator rounds to a proof; the ascent runs on these), and
+  its simplex pivots.
 
 `--stats-json FILE`
 : Write the same statistics to `FILE` as one JSON object, with the front, whether it is
@@ -312,9 +318,11 @@ command also gives, with a certificate. With `--plans`,
   right, where `all` sets every switch. Each optimisation is exact: the front does not change, only
   the time. The symmetric solver has `forest-prune`, `forest-merge`, `step-functions`, `table-merge`
   and `thread-pool`, the non-symmetric bracket `role-dp`, `schedule-search` and `gap-search`
-  (`include/zeno/switches.hpp`). Three switches turn off a part of the non-symmetric solver rather
-  than an optimisation: `price-bound` and `one-plane` drop bounds, so fewer gaps may be certified,
-  and `run-configs` drops the plans through central flights of $t = p + 1$ from the achieved points.
+  (`include/zeno/switches.hpp`). Four switches turn off a part of the non-symmetric solver rather
+  than an optimisation: `price-bound` and `one-plane` drop bounds, so fewer gaps may be certified;
+  `price-program` leaves the search for prices to the supergradient ascent alone, which may certify
+  fewer gaps ([results](../results.qmd#price-program)); and `run-configs` drops the plans through
+  central flights of $t = p + 1$ from the achieved points.
   All are on by default but `thread-pool`. The measured effect of the optimisations is on the
   [results page](../results.qmd#ablation).
 
@@ -387,6 +395,7 @@ the defaults for the others; the [library](api.qmd) can change all of them.
 | `refineSeconds` | 30 | Time after which the refinement of open gaps stops; the remaining gaps stay open, with their lower bounds. |
 | `searchWork` | 20,000,000 | Work of the exhaustive gap search (role configurations with exact schedules), per gap. |
 | `runWork` | 2,000,000 | Timetables solved and route extensions tried by the enumeration of the run configurations ($t = p + 1$). It does not read the clock. |
+| `priceProgramWork` | 2,000,000,000 | Work of the linear programs of the prices, per instance, about 1 s on an Apple M-series machine. The programs run one after the other, and each may use half of what remains; one that stops at its share leaves its gap to the supergradient ascent. It does not read the clock. |
 
 A gap left open by a limit is reported as such (`the exact balanced program gave up`). It is not
 an error: the printed points are still achieved by simulated plans, and the reported lower bounds

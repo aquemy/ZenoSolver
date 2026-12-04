@@ -776,13 +776,25 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
      certifies. Prices $\mu$ on the flights and a denominator $q$: each plane pays $q$ times the
      landing costs of its walk minus the prices of its flights, within the makespan, and each
      passenger the prices of a route, so every plan within the level costs at least
-     $\lceil (p\,V + t\,\rho)/q\rceil$ {{< node "Proposition 3.8" >}}. `zeno` searches the prices by
-     supergradient ascent with Polyak steps towards the gap's cost (at most 1000 iterations, on the
-     times divided by the gcd of the durations), rounds them for $q \in \{1, 2, 3, 4, 6, 8, 12\}$,
-     and evaluates them on the least table that (T) allows exactly as the checkers do: $V$ by
-     dynamic programming over the times, $\rho$ by Bellman–Ford, every inequality checked. A level
-     whose program exceeds the size caps is skipped. It does not see harmful waiting: the route
-     bound drops the passengers' times.
+     $\lceil (p\,V + t\,\rho)/q\rceil$ {{< node "Proposition 3.8" >}}. `zeno` finds the prices on
+     the least table that (T) allows by solving the linear program whose optimum is the best price
+     bound at the level: planes over walks, passengers over routes, one row per flight, the prices
+     being the duals of the flights' rows. It solves it by column generation in floating point
+     (`solvePriceProgram`): a walk enters from the dynamic program over the times, a route from a
+     shortest route. The programs of a front's gaps run one after the other, each from the basis of
+     the one before, within a work limit that does not read the clock (`priceProgramWork`,
+     [command line](cli.qmd#limits)). The prices of a basis are fractions, stated with the least
+     denominator $q$ up to 1000 that makes them integers, or else rounded for the ascent's
+     denominators below. Where a program stops at its limit,
+     `zeno` searches the prices by supergradient ascent with Polyak steps towards the gap's cost
+     instead (at most 1000 iterations, on the times divided by the gcd of the durations), rounded
+     for $q \in \{1, 2, 3, 4, 6, 8, 12\}$. Every set of prices is evaluated on the least table
+     exactly as the checkers do, $V$ by dynamic programming over the times, $\rho$ by Bellman–Ford,
+     every inequality checked, and used only if that exact bound reaches the gap's cost: the
+     floating point decides only which prices are tried. A level whose dynamic program exceeds the
+     size caps is skipped. The price bound does not see harmful waiting: the route bound drops the
+     passengers' times. E19 measures the program against the ascent alone
+     ([results](../results.qmd#price-program)).
 
    The fastest makespan has the same bounds, at the level just below the fastest point, and one
    more, the *work bound* {{< node "Proposition 3.7" >}}. Every passenger must be carried from
@@ -798,7 +810,8 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    instances within (T), the price bound certifies 165 of the 211 gaps and 33 of the 42 fastest
    points left uncertified, and 55 more fronts become exact; it never exceeds the least cost of all
    plans, and adds under 2 ms per instance
-   ([E14](https://github.com/aquemy/ZenoSolver/tree/master/experiments/results/E14_price_bound)).
+   ([E14](https://github.com/aquemy/ZenoSolver/tree/master/experiments/results/E14_price_bound),
+   with the supergradient ascent alone, before the linear program).
 
    If the Lean checker accepts a certificate of version 2, its points are the front for every table
    of central flights satisfying (A1-NS) when the certificate lists that assumption
