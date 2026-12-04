@@ -71,6 +71,20 @@ jobs:
           python3 -O doc/theory/checks/factoring_native_search_controls.py --library /tmp/libfactoring-search.so --output /tmp/factoring-native-search-optimized.json
           cmp doc/theory/checks/factoring_native_search_results.json /tmp/factoring-native-search.json
           cmp /tmp/factoring-native-search.json /tmp/factoring-native-search-optimized.json
+      - name: Verify analytic fine covers and complete native integration
+        run: |
+          python3 doc/theory/checks/factoring_fine_cover_controls.py --output /tmp/factoring-fine-cover.json
+          python3 -O doc/theory/checks/factoring_fine_cover_controls.py --output /tmp/factoring-fine-cover-opt.json
+          cmp doc/theory/checks/factoring_fine_cover_results.json /tmp/factoring-fine-cover.json
+          cmp /tmp/factoring-fine-cover.json /tmp/factoring-fine-cover-opt.json
+          python3 doc/theory/checks/factoring_periodic_cover_controls.py --output /tmp/factoring-periodic-cover.json
+          python3 -O doc/theory/checks/factoring_periodic_cover_controls.py --output /tmp/factoring-periodic-cover-opt.json
+          cmp doc/theory/checks/factoring_periodic_cover_results.json /tmp/factoring-periodic-cover.json
+          cmp /tmp/factoring-periodic-cover.json /tmp/factoring-periodic-cover-opt.json
+          FACTORING_SEARCH_LIBRARY=/tmp/libfactoring-search.so python3 doc/theory/checks/factoring_fine_cover_native_controls.py > /tmp/factoring-fine-native-controls.json
+          FACTORING_SEARCH_LIBRARY=/tmp/libfactoring-search.so python3 -O doc/theory/checks/factoring_fine_cover_native_controls.py > /tmp/factoring-fine-native-controls-opt.json
+          cmp doc/theory/checks/factoring_fine_cover_native_controls_results.json /tmp/factoring-fine-native-controls.json
+          cmp /tmp/factoring-fine-native-controls.json /tmp/factoring-fine-native-controls-opt.json
       - name: Reproduce exact arithmetic and interface controls
         run: |
           python3 doc/theory/checks/factoring_transition_path.py
@@ -386,6 +400,24 @@ jobs:
           python3 -O doc/theory/checks/factoring_ecm_plan_gate.py --source-dir /tmp/factoring-ecm-source --check-upstream --output /tmp/factoring-ecm-plan-gate-optimized.json
           cmp doc/theory/checks/factoring_ecm_plan_gate_results.json /tmp/factoring-ecm-plan-gate.json
           cmp /tmp/factoring-ecm-plan-gate.json /tmp/factoring-ecm-plan-gate-optimized.json
+      - name: Audit frozen native development gates without retiming
+        run: |
+          python3 doc/theory/checks/factoring_ecm_native_runner_controls.py --output /tmp/factoring-ecm-runner.json
+          python3 -O doc/theory/checks/factoring_ecm_native_runner_controls.py --output /tmp/factoring-ecm-runner-opt.json
+          cmp doc/theory/checks/factoring_ecm_native_runner_results.json /tmp/factoring-ecm-runner.json
+          cmp /tmp/factoring-ecm-runner.json /tmp/factoring-ecm-runner-opt.json
+          python3 doc/theory/checks/factoring_ecm_native_experiment.py audit --freeze doc/theory/checks/factoring_ecm_native_freeze.json --controls doc/theory/checks/factoring_ecm_native_controls_results.json --profile doc/theory/checks/factoring_ecm_native_profile_results.json --comparison doc/theory/checks/factoring_ecm_native_comparison_results.json --output /tmp/factoring-ecm-native-audit.json > /tmp/factoring-ecm-native-audit.log
+          python3 -O doc/theory/checks/factoring_ecm_native_experiment.py audit --freeze doc/theory/checks/factoring_ecm_native_freeze.json --controls doc/theory/checks/factoring_ecm_native_controls_results.json --profile doc/theory/checks/factoring_ecm_native_profile_results.json --comparison doc/theory/checks/factoring_ecm_native_comparison_results.json --output /tmp/factoring-ecm-native-audit-opt.json > /tmp/factoring-ecm-native-audit-opt.log
+          cmp doc/theory/checks/factoring_ecm_native_audit_results.json /tmp/factoring-ecm-native-audit.json
+          cmp /tmp/factoring-ecm-native-audit.json /tmp/factoring-ecm-native-audit-opt.json
+          python3 doc/theory/checks/factoring_ecm_native_report.py --output /tmp/factoring-ecm-native-report.json
+          python3 -O doc/theory/checks/factoring_ecm_native_report.py --output /tmp/factoring-ecm-native-report-opt.json
+          cmp doc/theory/checks/factoring_ecm_native_report_results.json /tmp/factoring-ecm-native-report.json
+          cmp /tmp/factoring-ecm-native-report.json /tmp/factoring-ecm-native-report-opt.json
+          python3 doc/theory/checks/factoring_fine_cover_native_audit.py --input doc/theory/checks/factoring_fine_cover_native_results.json --output /tmp/factoring-fine-native-audit.json
+          python3 -O doc/theory/checks/factoring_fine_cover_native_audit.py --input doc/theory/checks/factoring_fine_cover_native_results.json --output /tmp/factoring-fine-native-audit-opt.json
+          cmp doc/theory/checks/factoring_fine_cover_native_audit_results.json /tmp/factoring-fine-native-audit.json
+          cmp /tmp/factoring-fine-native-audit.json /tmp/factoring-fine-native-audit-opt.json
       - name: Restore the repository validation runtime
         uses: actions/setup-python@v5
         with:
