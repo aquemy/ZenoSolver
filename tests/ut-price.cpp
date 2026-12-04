@@ -215,7 +215,9 @@ void testRejections()
 void testRandom()
 {
     std::mt19937 rng(2026);
-    int instances = 0, compared = 0, certified = 0, infeasible = 0;
+    int instances = 0, compared = 0, certified = 0, infeasible = 0, ascentOnly = 0;
+    zeno::PriceSearchOptions ascent;
+    ascent.program = false;
     for(int trial = 0; trial < 120; ++trial)
     {
         const int n = 2 + static_cast<int>(rng() % 3);
@@ -263,6 +265,9 @@ void testRandom()
         {
             const zeno::Time level = bracket.upper[i + 1].makespan - 1;
             const zeno::PriceSearch s = zeno::searchPrices(in, level, bracket.upper[i].cost);
+            ascentOnly += zeno::searchPrices(in, level, bracket.upper[i].cost, ascent).proof.has_value();
+            check(s.proof.has_value() || !zeno::searchPrices(in, level, bracket.upper[i].cost, ascent).proof,
+                  "the program misses no gap that the ascent alone certifies");
             if(!s.proof)
                 continue;
             ++certified;
@@ -275,6 +280,8 @@ void testRandom()
         const zeno::Time first = bracket.upper.front().makespan;
         if(const zeno::PriceSearch s = zeno::searchPrices(in, first - 1, std::nullopt); s.proof)
             ++infeasible;
+        else
+            check(!zeno::searchPrices(in, first - 1, std::nullopt, ascent).proof, "the program misses no fastest point that the ascent alone certifies");
         for(zeno::Time level : {first, first + 3})
             if(const zeno::PriceSearch s = zeno::searchPrices(in, level, std::nullopt); s.proof)
                 check(false, "infeasibility claimed at or above the makespan of an achieved plan");
@@ -282,8 +289,9 @@ void testRandom()
     check(instances > 80 && compared > 400, "enough random instances");
     check(certified > 20, "the search certifies some gaps: " + std::to_string(certified));
     check(infeasible > 20, "the search certifies some fastest points: " + std::to_string(infeasible));
-    std::cout << "random: " << instances << " instances, " << compared << " DP comparisons, " << certified << " gaps and " << infeasible
-              << " fastest points certified\n";
+    check(certified >= ascentOnly, "the program certifies at least the gaps of the ascent");
+    std::cout << "random: " << instances << " instances, " << compared << " DP comparisons, " << certified << " gaps (" << ascentOnly
+              << " by the ascent alone) and " << infeasible << " fastest points certified\n";
 }
 
 /// The crossed instance of tests/aligned/price-crossed.dat.
@@ -405,7 +413,196 @@ void testSizeCap()
     check(zeno::searchPrices(in, 9, zeno::Cost{15}, tight).skipped, "a level beyond the verification cap is skipped");
     zeno::PriceSearchOptions little;
     little.work = 100;
-    check(zeno::searchPrices(in, 9, zeno::Cost{15}, little).skipped, "a level beyond the work budget is skipped");
+    little.program = false;
+    check(zeno::searchPrices(in, 9, zeno::Cost{15}, little).skipped, "a level beyond the work budget of the ascent is skipped");
+    // With the program on, the ascent's budget does not matter where the program finds the prices.
+    little.program = true;
+    const zeno::PriceSearch s = zeno::searchPrices(in, 9, zeno::Cost{15}, little);
+    check(s.proof.has_value() && s.byProgram && !s.skipped && s.iterations == 0, "the program does not use the ascent's budget");
+    // A program that does not fit its own budget is not started: the search is the ascent's.
+    zeno::PriceSearchOptions noProgram;
+    noProgram.programWork = 10;
+    const zeno::PriceProgram none = zeno::solvePriceProgram(in, 9, zeno::Cost{15}, noProgram);
+    check(!none.ran && !none.proof && !none.finished && none.pivots == 0, "a program beyond its work budget is not started");
+    zeno::PriceSearchOptions ascent;
+    ascent.program = false;
+    const zeno::PriceSearch a = zeno::searchPrices(in, 9, zeno::Cost{15}, ascent), b = zeno::searchPrices(in, 9, zeno::Cost{15}, noProgram);
+    check(a.proof.has_value() && a.proof == b.proof && a.iterations == b.iterations && !b.program && !b.byProgram,
+          "without its budget the program leaves the search to the ascent, unchanged");
+    check(!zeno::solvePriceProgram(in, 9, zeno::Cost{15}, tight).ran, "the program skips a level beyond the verification cap");
+}
+
+/// One search of E18 (experiments/E18_gap_diagnosis): prices that reach the target exist, and the
+/// ascent does not find them.
+struct Missed
+{
+    zeno::Instance in;
+    zeno::Time level;
+    std::optional<zeno::Cost> target;
+    const char* why;
+    /// The ascent fails at any number of iterations tried (E18: up to 100,000), not only at its
+    /// default: checked here. Otherwise only the program's side is checked.
+    bool never = true;
+};
+
+std::vector<Missed> missedByTheAscent()
+{
+    return {
+        // The optimum of the program is 25 + 1/6: above 25 by less than the ascent's steps resolve.
+        {instance({2, 3, 9}, {5, 2, 7}, {5, 6, 0}, 4, 2), 25, zeno::Cost{26}, "an optimum 1/6 above the target minus one"},
+        {instance({2, 3, 9}, {5, 2, 7}, {5, 6, 0}, 4, 2), 33, zeno::Cost{18}, "an optimum 1/5 above the target minus one"},
+        // Fastest points: the prices need a denominator outside 1, 2, 3, 4, 6, 8, 12.
+        {instance({5, 6, 9}, {9, 8, 4}, {2, 4, 6}, 5, 2), 54, std::nullopt, "a fastest point"},
+        {instance({6, 9, 6, 5, 8}, {6, 7, 8, 7, 1}, {2, 2, 4, 5, 2}, 7, 3), 36, std::nullopt, "a fastest point, five cities"},
+        // Cities 1 and 3 have the same durations: flights of duration 0 between them, whose prices are capped.
+        // (The ascent finds these with five times its default iterations.)
+        {instance({3, 5, 3}, {5, 2, 5}, {6, 7, 0}, 5, 2), 29, zeno::Cost{49}, "two cities with the same durations", false},
+        // The map family: the optimum is 13.5, half above the target minus one.
+        {instance({11, 20, 12}, {19, 15, 19}, {2, 1, 25}, 6, 3), 99, zeno::Cost{14}, "a map instance"},
+    };
+}
+
+void testProgram()
+{
+    // Example 5.10: the program finds what the ascent finds, and finishes where no prices exist.
+    const zeno::Instance in = example510();
+    const zeno::PriceProgram found = zeno::solvePriceProgram(in, 9, zeno::Cost{15});
+    check(found.ran && found.proof.has_value() && !found.finished && found.pivots > 0 && found.work > 0, "the program certifies cost >= 15 at level 9");
+    if(found.proof)
+        check(zeno::evaluatePrice(in, *found.proof, true).bound >= 15, "the program's proof evaluates to at least 15");
+    const zeno::PriceProgram beyond = zeno::solvePriceProgram(in, 9, zeno::Cost{16});
+    check(beyond.ran && !beyond.proof && beyond.finished, "the program finishes without prices for 16 at level 9");
+    const zeno::PriceSearch stopped = zeno::searchPrices(in, 9, zeno::Cost{16});
+    check(!stopped.proof && stopped.program && stopped.programFinished && stopped.iterations == 0, "the ascent is not run after the program's verdict");
+    const zeno::PriceProgram fast = zeno::solvePriceProgram(in, 7, std::nullopt);
+    check(fast.proof.has_value() && zeno::evaluatePrice(in, *fast.proof, false).infeasible, "the program proves that no plan has makespan at most 7");
+    const zeno::PriceProgram open = zeno::solvePriceProgram(in, 8, std::nullopt);
+    check(!open.proof && open.finished, "the program finishes without an infeasibility proof at level 8");
+    // No walk reaches C_G within the level: any prices prove it.
+    const zeno::PriceProgram unreachable = zeno::solvePriceProgram(in, 1, std::nullopt);
+    check(unreachable.proof.has_value() && unreachable.proof->prices.empty() && unreachable.pivots == 0, "no walk within the level: empty prices");
+
+    zeno::PriceSearchOptions ascent;
+    ascent.program = false;
+    for(const Missed& m : missedByTheAscent())
+    {
+        const std::string name = m.why;
+        const bool costs = m.target.has_value();
+        const zeno::PriceSearch before = zeno::searchPrices(m.in, m.level, m.target, ascent);
+        check(!before.program && before.pivots == 0 && before.iterations > 0, name + ": the ascent alone runs no program");
+        if(m.never)
+            check(!before.proof, name + ": the ascent alone finds no prices");
+        const zeno::PriceSearch after = zeno::searchPrices(m.in, m.level, m.target);
+        check(after.proof.has_value() && after.byProgram && after.program && after.iterations == 0, name + ": the program finds prices");
+        if(!after.proof)
+            continue;
+        const zeno::PriceEvaluation e = zeno::evaluatePrice(m.in, *after.proof, costs);
+        check(e.verified && (costs ? e.bound >= *m.target : e.infeasible), name + ": the checkers' evaluation reaches the target");
+        check(after.proof->level == m.level && after.proof->q >= 1 && after.proof->q <= zeno::PriceSearchOptions{}.maxDenominator,
+              name + ": the level and the denominator");
+        // The same search again gives the same prices.
+        const zeno::PriceSearch again = zeno::searchPrices(m.in, m.level, m.target);
+        check(again.proof == after.proof && again.pivots == after.pivots && again.evaluations == after.evaluations, name + ": the search is deterministic");
+        // One more than the target is out of reach (the target is the cost of a plan within the level).
+        if(costs)
+        {
+            const zeno::PriceSearch more = zeno::searchPrices(m.in, m.level, *m.target + 1);
+            check(!more.proof, name + ": no prices reach the target plus one");
+        }
+    }
+}
+
+void testProgramChain()
+{
+    // The four gaps of tests/aligned/price-program.dat, in the order of the front: the program of a
+    // gap starts from the basis of the gap before it.
+    const zeno::Instance in = instance({11, 20, 12}, {19, 15, 19}, {2, 1, 25}, 6, 3);
+    const std::vector<std::pair<zeno::Time, zeno::Cost>> gaps{{94, 18}, {97, 15}, {99, 14}, {104, 12}};
+    constexpr std::uint64_t work = 200'000'000;
+    const auto valid = [&](const zeno::PriceProgram& r, zeno::Time level, zeno::Cost target) {
+        return r.ran && r.proof.has_value() && r.proof->level == level && zeno::evaluatePrice(in, *r.proof, true).bound >= target;
+    };
+    zeno::PricePrograms chain(in), again(in);
+    int warm = 0, cold = 0;
+    for(const auto& [level, target] : gaps)
+    {
+        const zeno::PriceProgram r = chain.solve(level, target, work), same = again.solve(level, target, work);
+        check(valid(r, level, target), "the chain certifies the gap at level " + std::to_string(level));
+        check(r.proof == same.proof && r.pivots == same.pivots && r.work == same.work, "two chains give the same prices");
+        check(r.work <= work, "a program stays within its work");
+        warm += r.pivots;
+        const zeno::PriceProgram alone = zeno::solvePriceProgram(in, level, target);
+        check(valid(alone, level, target), "the program alone certifies the gap at level " + std::to_string(level));
+        cold += alone.pivots;
+    }
+    check(warm < cold, "the chain needs fewer pivots than four programs alone: " + std::to_string(warm) + " against " + std::to_string(cold));
+    // A program without a target does not use the basis and does not disturb it; a lower level starts again.
+    const zeno::PriceProgram fast = chain.solve(60, std::nullopt, work);
+    check(fast.ran && (!fast.proof || zeno::evaluatePrice(in, *fast.proof, false).infeasible), "a program without a target inside a chain");
+    check(valid(chain.solve(104, 12, work), 104, 12), "the same level again");
+    check(valid(chain.solve(94, 18, work), 94, 18), "a lower level after a higher one");
+    // One more than the cost of a plan within the level is out of reach, from a kept basis too.
+    const zeno::PriceProgram beyond = chain.solve(94, 19, work);
+    check(!beyond.proof && beyond.finished, "the chain finishes without prices for the target plus one");
+    // Without work nothing runs, and the chain goes on afterwards.
+    const zeno::PriceProgram none = chain.solve(97, 15, 0);
+    check(!none.ran && !none.proof && !none.finished && none.work == 0, "a program without work does not run");
+    check(valid(chain.solve(97, 15, work), 97, 15), "the chain after a program that did not run");
+    // A budget that stops a program leaves no verdict; the next call goes on from its basis.
+    int stoppedSeen = 0;
+    for(std::uint64_t budget = 1; budget < work; budget *= 2)
+    {
+        zeno::PricePrograms cut(in);
+        const zeno::PriceProgram stopped = cut.solve(99, 14, budget);
+        check(stopped.work <= budget && (stopped.ran || (!stopped.proof && stopped.pivots == 0)), "a program stays within its work");
+        check(!stopped.proof || valid(stopped, 99, 14), "a proof within a small budget is a proof");
+        if(stopped.proof)
+            break;
+        check(!stopped.finished, "a program stopped by its work has no verdict");
+        if(stopped.ran)
+        {
+            ++stoppedSeen;
+            check(valid(cut.solve(99, 14, work), 99, 14), "the next program goes on from the basis of a stopped one");
+        }
+    }
+    check(stoppedSeen > 0, "some budget stops the program after it started");
+}
+
+void testProgramBracket()
+{
+    // tests/aligned/price-program.dat: one gap of the front needs the program.
+    zeno::Instance in = instance({11, 20, 12}, {19, 15, 19}, {2, 1, 25}, 6, 3);
+    in.central = zeno::FlightTable{{0, 11, 5}, {11, 0, 15}, {5, 15, 0}};
+    zeno::SolveOptions options;
+    options.plans = true;
+    options.threads = 1;
+    const zeno::BracketResult on = zeno::solveBracket(in, options);
+    options.threads = 3;
+    const zeno::BracketResult threaded = zeno::solveBracket(in, options);
+    options.threads = 1;
+    options.switches.priceProgram = false;
+    const zeno::BracketResult off = zeno::solveBracket(in, options);
+    check(on.upper == off.upper && on.upper.size() == 5, "the program does not change the points");
+    const auto certified = [](const zeno::BracketResult& r) { return std::ranges::count_if(r.gapPrice, [](const auto& g) { return g.has_value(); }); };
+    check(certified(on) == 4 && certified(off) == 3, "four gaps certified by prices with the program, three without");
+    for(std::size_t i = 0; i < off.gapPrice.size(); ++i)
+        check(!off.gapPrice[i] || on.gapPrice[i], "a gap certified by the ascent is certified with the program");
+    check(on.price.programSearches == 4 && on.price.programCertified == 4 && on.price.programWithoutPrices == 0 && on.price.programUnfinished == 0 &&
+              on.price.pivots > 0 && on.price.iterations == 0,
+          "the statistics of the program");
+    check(off.price.programSearches == 0 && off.price.programCertified == 0 && off.price.pivots == 0 && off.price.iterations > 0,
+          "no program with the switch off");
+    check(on.gapPrice == threaded.gapPrice && on.price.pivots == threaded.price.pivots, "the prices do not depend on the threads");
+    // The instance's work limit is shared among the searches: too small a share and no program
+    // starts, so the result is the ascent's.
+    options.switches.priceProgram = true;
+    options.priceProgramWork = 100;
+    const zeno::BracketResult starved = zeno::solveBracket(in, options);
+    check(starved.price.programSearches == 0 && starved.gapPrice == off.gapPrice, "without work the programs do not start");
+    // The certificate with the program's prices: every gap is `price`, and the reference checker accepts it.
+    const zeno::Certificate cert = zeno::makeBracketCertificate(in, on);
+    const zeno::CertificateCheck accepted = zeno::checkCertificate(roundTrip(cert));
+    check(accepted.ok && accepted.reliedPrice, "the reference checker accepts the certificate with the program's prices");
 }
 } // namespace
 
@@ -420,6 +617,9 @@ int main()
         testBracket();
         testLeanCertificates();
         testSizeCap();
+        testProgram();
+        testProgramChain();
+        testProgramBracket();
     }
     catch(const std::exception& e)
     {

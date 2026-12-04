@@ -35,6 +35,14 @@ struct SolveOptions
     /// RunConfigOptions::work in zeno/run_configs.hpp): timetables solved plus
     /// route extensions tried. It does not read the clock.
     std::uint64_t runWork = 2'000'000;
+    /// Work limit of the linear programs of the prices of one instance (switch
+    /// price-program), in the units of PriceProgram::work (zeno/flights.hpp;
+    /// measured at about 0.5 ns each on an Apple M-series, -O3, so about 1 s
+    /// per instance at most). The programs run one after the other
+    /// (PricePrograms), and each may use half of what remains; a program that
+    /// stops at its share leaves its gap to the supergradient ascent, and its
+    /// basis to the next program. It does not read the clock.
+    std::uint64_t priceProgramWork = 2'000'000'000;
     /// The algorithmic optimisations, all on by default (zeno/switches.hpp).
     Switches switches;
 };

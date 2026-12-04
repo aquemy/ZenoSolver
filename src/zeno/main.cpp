@@ -473,8 +473,10 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     writeStatsFile(statsJson, instance, result);
     if(certificate)
     {
-        if(std::ranges::any_of(result.gapProof, [](zeno::GapProof proof) { return proof == zeno::GapProof::Open; }))
-            throw std::runtime_error("no certificate: the front is a bracket with open gaps");
+        // A gap that the bracket left open and prices certify is not open (BracketResult::exact).
+        for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+            if(result.gapProof[i] == zeno::GapProof::Open && !byPrice(i))
+                throw std::runtime_error("no certificate: the front is a bracket with open gaps");
         if(!result.exact())
             throw std::runtime_error("no certificate: the front is a bracket, its fastest makespan is not certified");
         auto out = openOutput(*certificate);
@@ -518,6 +520,9 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                   << yesNo(ps.fastestCertified) << ", beyond the size caps " << yesNo(ps.fastestSkipped) << ", out of time " << ps.outOfTime
                   << ", iterations " << ps.iterations
                   << ", evaluations " << ps.evaluations << ", seconds " << ps.seconds << "\n";
+        // The linear program of the prices (switch price-program), which each search solves first.
+        std::cerr << "price program: searches " << ps.programSearches << ", certified " << ps.programCertified << ", finished without prices "
+                  << ps.programWithoutPrices << ", no verdict " << ps.programUnfinished << ", pivots " << ps.pivots << "\n";
     }
     return 0;
 }

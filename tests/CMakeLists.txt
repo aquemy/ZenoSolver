@@ -350,6 +350,30 @@ add_test(NAME price/off
             "-DREJECT=the front is exact@certified by the price bound"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
+# aligned/price-program.dat: d = (11, 20, 12), dbar = (19, 15, 19), c = (2, 1, 25), t = 6, p = 3, a
+# central table within (T) that violates (A1-NS) (E18's draw 55 of the map family for n = 3). The
+# work bound certifies the fastest point (90) and prices the four gaps. The supergradient ascent
+# finds three of them; the gap between 98 and 100 needs the linear program of the prices (switch
+# price-program), which certifies all four, so the front is exact and both checkers accept its
+# certificate. With the switch off the search is the ascent alone and the front is a bracket.
+add_test(NAME price-program/on
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|6|-p|3|-d|${ZS_ALIGNED_DIR}/price-program.dat|--stats" -DCODE=0
+            "-DEXPECT=fastest makespan certified; 4 of 4 gaps certified; the front is exact, assuming T@gap between makespans 98 and 100 certified by the price bound (Proposition 3.8): a plan with makespan < 100 costs at least 14 (achieved: 14@price bound: searched yes, gaps tried 4, certified 4, beyond the size caps 0, fastest tried no, certified no, beyond the size caps no, out of time 0, iterations 0, evaluations @price program: searches 4, certified 4, finished without prices 0, no verdict 0, pivots "
+            "-DREJECT=unproved@open gap"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME price-program/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|3|-t|6|-p|3|-d|${ZS_ALIGNED_DIR}/price-program.dat"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/price-program.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(price-program/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[^+]")
+add_test(NAME price-program/off
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|3|-t|6|-p|3|-d|${ZS_ALIGNED_DIR}/price-program.dat|--stats|--switches|price-program=off" -DCODE=0
+            "-DEXPECT=3 of 4 gaps certified; the front is a bracket@unproved gap between makespans 98 and 100@price bound: searched yes, gaps tried 4, certified 3@price program: searches 0, certified 0, finished without prices 0, no verdict 0, pivots 0"
+            "-DREJECT=the front is exact"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
 ######################################################################################
 ### The planner scorer (bench/tools/score_front.py)
 ######################################################################################

@@ -3,6 +3,7 @@
 #include <zeno/instance.hpp>
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -212,6 +213,88 @@ struct PriceSearchOptions
     std::uint64_t verifyWork = 4'000'000;
     /// Denominators tried, in order, when the real prices reach the target.
     std::vector<std::int64_t> denominators{1, 2, 3, 4, 6, 8, 12};
+    /// Solve the linear program of the prices first (solvePriceProgram), and
+    /// run the ascent only if the program stops without a verdict. Off, the
+    /// search is the ascent alone, as it was before the program (switch
+    /// price-program).
+    bool program = true;
+    /// Work budget of the program of one search, in the units of
+    /// PriceProgram::work. It does not read the clock, so a run is
+    /// reproducible. Measured at about 0.5 ns per unit (Apple M-series, -O3):
+    /// at most about 0.1 s per search.
+    std::uint64_t programWork = 200'000'000;
+    /// The program's prices are fractions: the least denominator up to this
+    /// one that makes them all integers is tried first, then `denominators`.
+    std::int64_t maxDenominator = 1000;
+};
+
+/// Outcome of the linear program of the prices (solvePriceProgram).
+struct PriceProgram
+{
+    std::optional<PriceProof> proof; ///< verified prices that reach the target, if found
+    bool ran = false;                ///< false: the level is beyond the size caps, or the program does not fit its budget
+    /// The program was solved to its optimum and the optimum does not reach
+    /// the target: no prices do, up to the floating-point arithmetic of the
+    /// program. It is a reason to stop searching, not a statement about the instance.
+    bool finished = false;
+    int pivots = 0;                  ///< simplex pivots
+    int evaluations = 0;             ///< verified evaluations (evaluatePrice) run
+    /// Work done: per pivot, twice the square of the number of rows, and the
+    /// flight relaxations of its dynamic program when a walk or a route is
+    /// priced ((level / g + 1) * flights, g the gcd of the hub durations); the
+    /// cube of the number of rows per factorisation of the basis.
+    std::uint64_t work = 0;
+};
+
+/// The linear program whose optimum is the best price bound of Proposition
+/// 3.8 at a level: maximise p minwalk(c - mu) + t minroute(mu) over the prices
+/// mu >= 0 (without a target, minimise the prices p planes can collect on
+/// their walks when every route costs a passenger at least 1: below t, no
+/// plan has makespan at most the level), on Network.triLower with the times divided by the
+/// gcd of the hub durations. It is solved in its column form: p units of
+/// planes over walks from C_I at time 0 to C_G by the level, t units of
+/// passengers over routes, every flight carrying at most as many passengers as
+/// planes; a walk or a route enters the basis when the dynamic program of the
+/// walks or the shortest route finds one of negative reduced cost (a revised
+/// simplex in floating point, with a dense inverse of the basis, and the
+/// right-hand sides of the flights perturbed against cycling). The prices are
+/// the dual values of the flights. Whenever their real value reaches the goal,
+/// they are scaled by a denominator (the least one up to
+/// PriceSearchOptions::maxDenominator that makes them integers, then
+/// PriceSearchOptions::denominators), rounded, and evaluated by evaluatePrice:
+/// a proof is returned only if that exact evaluation reaches the target, so
+/// the floating-point arithmetic of the program decides what is tried and
+/// nothing else. A proof with a denominator up to 12 is returned at once;
+/// with a larger one the program goes on to its optimum and returns the proof
+/// of the least denominator it met. Deterministic: no clock, no random number.
+/// The instance must be valid.
+[[nodiscard]] PriceProgram solvePriceProgram(const Instance& instance, Time level, std::optional<Cost> target,
+                                             const PriceSearchOptions& options = {});
+
+/// The linear programs of the gaps of one instance, solved one after the other.
+/// A program with a target starts from the basis that the program before it
+/// reached, when that one had a target and a level not above its own: the
+/// walks of a lower level are walks of this one and the rows are the same, so
+/// that basis is feasible, and the gaps of a front differ by a few time units.
+/// Without it (the first program, the fastest point, a lower level) the
+/// program starts as solvePriceProgram does. The result of a call therefore
+/// depends on the calls before it, and on nothing else. The instance must
+/// outlive the object.
+class PricePrograms
+{
+public:
+    explicit PricePrograms(const Instance& instance, const PriceSearchOptions& options = {});
+    ~PricePrograms();
+    PricePrograms(PricePrograms&&) noexcept;
+    PricePrograms& operator=(PricePrograms&&) noexcept;
+
+    /// As solvePriceProgram, within `work` units of PriceProgram::work
+    /// (PriceSearchOptions::programWork is not read).
+    [[nodiscard]] PriceProgram solve(Time level, std::optional<Cost> target, std::uint64_t work);
+
+private:
+    struct State;
+    std::unique_ptr<State> state_;
 };
 
 /// Outcome of one price search.
@@ -220,10 +303,18 @@ struct PriceSearch
     std::optional<PriceProof> proof; ///< verified prices that reach the target, if found
     bool skipped = false;            ///< the level is beyond the size caps: nothing was tried
     int iterations = 0;              ///< supergradient iterations run
-    int evaluations = 0;             ///< verified evaluations (evaluatePrice) run
+    int evaluations = 0;             ///< verified evaluations (evaluatePrice) run, by the program and by the ascent
+    bool program = false;            ///< the linear program ran (PriceProgram::ran)
+    bool byProgram = false;          ///< the proof is the program's
+    bool programFinished = false;    ///< PriceProgram::finished: the ascent was not run
+    int pivots = 0;                  ///< simplex pivots of the program
 };
 
-/// The solver's search for prices: projected supergradient ascent with
+/// The solver's search for prices. First the linear program of the prices
+/// (solvePriceProgram, unless PriceSearchOptions::program is off): its proof
+/// is returned, and if it finishes without one nothing else is tried. If it
+/// stops without a verdict (its work budget, or prices that no denominator
+/// rounds to a proof), or if it is off: projected supergradient ascent with
 /// Polyak steps on real prices of p minwalk(c - mu) + t minroute(mu) (or of
 /// p minwalk(-mu) + t minroute(mu) without a target), on Network.triLower with
 /// the times divided by the gcd of the hub durations; whenever the real value

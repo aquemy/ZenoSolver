@@ -551,15 +551,49 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             // --refine-seconds has run out.
             std::vector<PriceSearch> found(targets.size());
             std::vector<char> late(targets.size(), 0);
+            const auto levelOf = [&](std::size_t i) { return i == fastest ? first - 1 : result.upper[i + 1].makespan - 1; };
+            const auto targetOf = [&](std::size_t i) { return i == fastest ? std::optional<Cost>{} : std::optional<Cost>{result.upper[i].cost}; };
+            // First the linear programs of the prices, one after the other in the order of the
+            // front: the program of a gap starts from the basis of the gap before it
+            // (PricePrograms). They run on one thread whatever --threads is and read no clock
+            // but the time limit above, so the same instance gives the same prices. Each may
+            // use half of what remains of the instance's work limit.
+            std::vector<char> programmed(targets.size(), 0);
+            if(options.switches.priceProgram)
+            {
+                PricePrograms programs(instance);
+                std::uint64_t remaining = options.priceProgramWork;
+                for(std::size_t k = 0; k < targets.size() && std::chrono::steady_clock::now() < refineUntil; ++k)
+                {
+                    PriceProgram program = programs.solve(levelOf(targets[k]), targetOf(targets[k]), remaining / 2);
+                    remaining -= std::min(remaining, program.work);
+                    PriceSearch& f = found[k];
+                    programmed[k] = 1;
+                    f.program = program.ran;
+                    f.pivots = program.pivots;
+                    f.evaluations = program.evaluations;
+                    f.programFinished = program.finished;
+                    f.byProgram = program.proof.has_value();
+                    f.proof = std::move(program.proof);
+                }
+            }
+            // Then the supergradient ascent, on the targets that the programs left without a verdict.
+            PriceSearchOptions ascent;
+            ascent.program = false;
             parallelFor(targets.size(), threads, [&](std::size_t k) {
+                PriceSearch& f = found[k];
+                if(f.proof || f.programFinished)
+                    return;
                 if(std::chrono::steady_clock::now() >= refineUntil)
                 {
-                    late[k] = 1;
+                    late[k] = !programmed[k];
                     return;
                 }
-                const std::size_t i = targets[k];
-                found[k] = i == fastest ? searchPrices(instance, first - 1, std::nullopt)
-                                        : searchPrices(instance, result.upper[i + 1].makespan - 1, result.upper[i].cost);
+                PriceSearch climbed = searchPrices(instance, levelOf(targets[k]), targetOf(targets[k]), ascent);
+                f.iterations = climbed.iterations;
+                f.evaluations += climbed.evaluations;
+                f.skipped = climbed.skipped && !f.program;
+                f.proof = std::move(climbed.proof);
             });
             for(std::size_t k = 0; k < targets.size(); ++k)
             {
@@ -572,6 +606,11 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 }
                 ps.iterations += static_cast<std::uint64_t>(f.iterations);
                 ps.evaluations += static_cast<std::uint64_t>(f.evaluations);
+                ps.pivots += static_cast<std::uint64_t>(f.pivots);
+                ps.programSearches += f.program;
+                ps.programCertified += f.byProgram;
+                ps.programWithoutPrices += f.programFinished;
+                ps.programUnfinished += f.program && !f.byProgram && !f.programFinished;
                 if(i == fastest)
                 {
                     ps.fastestTried = !f.skipped;

@@ -398,6 +398,11 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                 {"out_of_time", ps.outOfTime},
                                                 {"iterations", ps.iterations},
                                                 {"evaluations", ps.evaluations},
+                                                {"program_searches", ps.programSearches},
+                                                {"program_certified", ps.programCertified},
+                                                {"program_without_prices", ps.programWithoutPrices},
+                                                {"program_unfinished", ps.programUnfinished},
+                                                {"pivots", ps.pivots},
                                                 {"seconds", ps.seconds}});
     Json::Array runPoints, centralPoints;
     for(std::size_t i = 0; i < result.runPoint.size(); ++i)

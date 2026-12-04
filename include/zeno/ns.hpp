@@ -108,7 +108,10 @@ struct GapBounds
 /// the gap (or shows that no plan is faster than the fastest point). It reads
 /// the central flights only through (T), and it never adds a point. Like the
 /// refinement, it does not start a search once SolveOptions::refineSeconds
-/// has run out.
+/// has run out. The linear programs of the prices come first (switch
+/// price-program; PricePrograms in zeno/flights.hpp), one after the other on
+/// one thread, within SolveOptions::priceProgramWork; the supergradient ascent
+/// then runs on the gaps that the programs left without a verdict.
 struct BracketResult
 {
     Front upper;
@@ -146,6 +149,15 @@ struct BracketResult
         int outOfTime = 0;            ///< targets not searched: --refine-seconds had run out
         std::uint64_t iterations = 0; ///< supergradient iterations, over all searches
         std::uint64_t evaluations = 0; ///< verified evaluations, over all searches
+        /// The linear program of the prices (switch price-program), over all
+        /// searches, the fastest point included: searches where it ran, those
+        /// it certified, those it finished without prices (the ascent is then
+        /// not run), those it left without a verdict, and its simplex pivots.
+        int programSearches = 0;
+        int programCertified = 0;
+        int programWithoutPrices = 0;
+        int programUnfinished = 0;
+        std::uint64_t pivots = 0;
         double seconds = 0;
     } price;
     std::vector<GapBounds> gapBounds; ///< per gap: every bound computed
