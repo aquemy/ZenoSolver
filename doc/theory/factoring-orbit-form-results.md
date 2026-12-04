@@ -171,6 +171,16 @@ repeat records. An untimed replay reproduces all 72 distinct search results and
 work records. Normal and optimized Python both audit the saved records. CI runs
 the arithmetic controls and replay without retiming the experiment.
 
+Exact counter replay uses CPython 3.15.2, the version recorded in the freeze.
+The controls also pass on CPython 3.12.8, but that version's sort routine makes
+a different number of comparisons on 23 of the 24 cohort inputs. With identical
+142-row input for `24-balanced-0`, sorting takes 451 comparisons on 3.12.8 and
+452 on 3.15.2; the merged rows are identical. The full control records differ
+only in those comparison counters and the digest derived from them. CI therefore
+checks correctness and normal/optimized agreement on Python 3.12, then uses
+3.15.2 for byte-for-byte saved-counter replay. Frozen sources and timing records
+remain unchanged.
+
 **Decision:** retain exact merging as an improvement to the experimental fine
 cover. Keep the existing coarse method as the practical research comparator.
 Do not port this fine variant to native code merely on the basis of its internal
@@ -187,7 +197,7 @@ factorization algorithm remains open.
 
 ## Reproduction
 
-From the repository root:
+From the repository root, using CPython 3.15.2 for exact counter replay:
 
 ```sh
 python3 doc/theory/checks/factoring_orbit_controls.py --output /tmp/orbit.json

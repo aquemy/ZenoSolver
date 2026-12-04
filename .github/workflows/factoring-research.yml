@@ -317,6 +317,17 @@ jobs:
           python3 -O doc/theory/checks/factoring_dyadic_budget_controls.py --output /tmp/factoring-dyadic-budget-optimized.json
           cmp doc/theory/checks/factoring_dyadic_budget_results.json /tmp/factoring-dyadic-budget.json
           cmp /tmp/factoring-dyadic-budget.json /tmp/factoring-dyadic-budget-optimized.json
+      - name: Check physical-form correctness on Python 3.12
+        # These controls check their oracles internally. Sort comparison counts
+        # are implementation work, so byte replay below uses the frozen runtime.
+        run: |
+          python3 doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls-python312.json
+          python3 -O doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls-python312-optimized.json
+          cmp /tmp/factoring-form-controls-python312.json /tmp/factoring-form-controls-python312-optimized.json
+      - name: Select the frozen physical-form experiment runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15.2'
       - name: Reproduce signed-orbit collision and exact physical-form controls
         run: |
           python3 doc/theory/checks/factoring_orbit_controls.py --output /tmp/factoring-orbit-controls.json
@@ -338,6 +349,10 @@ jobs:
           python3 doc/theory/checks/factoring_form_comparison.py --audit --replay > /tmp/factoring-form-audit.json
           cmp doc/theory/checks/factoring_form_compression_audit_results.json /tmp/factoring-form-audit.json
           python3 -O doc/theory/checks/factoring_form_comparison.py --audit > /tmp/factoring-form-audit-optimized.json
+      - name: Restore the repository validation runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
