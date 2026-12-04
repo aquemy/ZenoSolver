@@ -80,6 +80,34 @@ theorem exists_transfer_pw {N : Network n} {α : Type*} (f : α → Leg n t) (r 
       exact ⟨a, List.mem_cons_self, b, List.mem_cons_of_mem _ List.mem_cons_self, hsrc,
         ⟨x, hx, hbsrc⟩, hcg, hab, (List.pairwise_cons.mp hpw).1 b List.mem_cons_self⟩
 
+/-- **Lemma 3.2(b), for a plan.** In a plan without central flights whose planes end anywhere,
+every passenger rides a leg `C_I → x` and a leg `x → C_G` of the plan that leaves no earlier than
+the first one arrives. -/
+theorem FeasibleAnywhere.exists_transfer {N : Network n} {P : Plan n t p}
+    (hP : FeasibleAnywhere N P) (hcentral : ∀ k, ∀ ℓ ∈ P k, ℓ.central = false) (π : Fin t) :
+    ∃ a ∈ allLegs P, ∃ b ∈ allLegs P, a.pax = some π ∧ b.pax = some π ∧ a.src = .ci ∧
+      (∃ x, a.dst = .city x ∧ b.src = .city x) ∧ b.dst = .cg ∧ a.arr ≤ b.dep := by
+  obtain ⟨route, hperm, hr, hfin⟩ := hP.pax π
+  have hmem : ∀ ℓ ∈ route, ℓ ∈ allLegs P ∧ ℓ.pax = some π := fun ℓ hℓ =>
+    mem_allLegs_of_mem_paxLegs (hperm.mem_iff.mp hℓ)
+  have hcent : ∀ ℓ ∈ allLegs P, ℓ.central = false := fun ℓ hℓ => by
+    obtain ⟨k, -, hk⟩ := List.mem_flatMap.mp hℓ
+    exact hcentral k ℓ hk
+  obtain ⟨a, ha, b, hb, hsrc, hcity, hdst, htime, -⟩ :=
+    exists_transfer_pw (N := N) id (fun _ _ : Leg n t => True) route 0
+      (List.pairwise_of_forall fun _ _ => trivial) (by simpa using hr)
+      (fun ℓ hℓ => ⟨hP.flies_of_mem_allLegs (hmem ℓ hℓ).1, hcent ℓ (hmem ℓ hℓ).1⟩)
+      (by simpa using hfin)
+  exact ⟨a, (hmem a ha).1, b, (hmem b hb).1, (hmem a ha).2, (hmem b hb).2, hsrc, hcity, hdst,
+    htime⟩
+
+/-- **Lemma 3.2(b), for a feasible plan.** -/
+theorem Feasible.exists_transfer {N : Network n} {P : Plan n t p} (hP : Feasible N P)
+    (hcentral : ∀ k, ∀ ℓ ∈ P k, ℓ.central = false) (π : Fin t) :
+    ∃ a ∈ allLegs P, ∃ b ∈ allLegs P, a.pax = some π ∧ b.pax = some π ∧ a.src = .ci ∧
+      (∃ x, a.dst = .city x ∧ b.src = .city x) ∧ b.dst = .cg ∧ a.arr ≤ b.dep :=
+  hP.anywhere.exists_transfer hcentral π
+
 /-- Consecutive elements, two by two. -/
 def pairs {α : Type*} : List α → List (α × α)
   | a :: b :: rest => (a, b) :: pairs rest

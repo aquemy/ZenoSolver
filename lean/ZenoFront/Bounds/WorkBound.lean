@@ -384,6 +384,20 @@ theorem Network.ATriHubGoal.isPotential {N : Network n} (h : N.ATriHubGoal) {Φ 
   le_goal i := by omega
   central i j := by have := h i j; omega
 
+/-- **A potential from route lengths, on a symmetric table.** Let `dc` be symmetric, and let `δ`
+satisfy the inequalities of the lengths of the shortest routes from `C_I`: `δ i ≤ d i` and
+`δ j ≤ δ i + dc i j`. Then `δ` capped at `Φ` is a potential, for every `Φ` that is at most every
+`δ i + d̄ i`, as the length of the shortest route from `C_I` to `C_G` is. No shortest route is
+defined here: the inequalities are hypotheses. Symmetry is used for the second inequality of
+`Network.IsPotential.central`. -/
+theorem Network.isPotential_of_symm {N : Network n} (hsym : ∀ i j, N.dc i j = N.dc j i)
+    {δ : Fin n → ℕ} (hd : ∀ i, δ i ≤ N.d i) (hstep : ∀ i j, δ j ≤ δ i + N.dc i j) {Φ : ℕ}
+    (hΦ : ∀ i, Φ ≤ δ i + N.dbar i) : N.IsPotential (fun i => min (δ i) Φ) Φ where
+  le_d i := (min_le_left _ _).trans (hd i)
+  goal_le i := by have := hΦ i; omega
+  le_goal i := by omega
+  central i j := by have := hstep i j; have := hstep j i; have := hsym i j; omega
+
 /-- **Proposition 3.7 under the hub triangles through `C_I`** (H): for every `Φ` that is at most
 every `d i + d̄ i`, every feasible plan has `2 t Φ ≤ p (M + Φ)`. -/
 theorem Feasible.work_bound_hub {N : Network n} (h : N.ATriHub) {Φ : ℕ}

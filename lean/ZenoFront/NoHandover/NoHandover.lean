@@ -19,7 +19,7 @@ holds under the hub triangles through `C_I` (H) alone, whatever `d̄` (no symmet
 and under (A1-NS); it holds for feasible plans and for plans whose planes end anywhere. A verified
 function computes this front.
 
-* **Crossing bound** (`exists_cross_landing`, Lemma N3): a route from `C_I` that reaches `C_G`
+* **Crossing bound** (`exists_cross_landing_half`, Lemma N3): a route from `C_I` that reaches `C_G`
   lands in some city `y` with `w_y` at most its flight time, under the first inequality of (H) on
   its central legs.
 * **Returns** (`exists_returns`, Lemma N4): a multiset of legs with at most as many departures as
@@ -146,9 +146,10 @@ theorem countP_src_add_final (v : Loc n) : ∀ (L : List (Leg n t)) (a : Loc n) 
 city `x` with `d_x ≤ B`, whose legs are flights satisfying the first inequality of (H) on their
 central legs, and which arrives in `C_G` at some leg, has a city `y`, a landing of the route or
 `a` itself, with `w_y ≤ B + ` its flight time. -/
-theorem exists_cross_landing_aux {N : Network n} : ∀ (L : List (Leg n t)) (a : Loc n) (τ B : ℕ),
-    IsRoute a τ L → (∀ ℓ ∈ L, Flies N ℓ) → HubLegs N L → (∃ ℓ ∈ L, ℓ.dst = .cg) →
-    (a = .ci ∨ ∃ x, a = .city x ∧ N.d x ≤ B) →
+theorem exists_cross_landing_half_aux {N : Network n} : ∀ (L : List (Leg n t)) (a : Loc n)
+    (τ B : ℕ), IsRoute a τ L → (∀ ℓ ∈ L, Flies N ℓ) →
+    (∀ ℓ ∈ L, ∀ i j : Fin n, ℓ.src = .city i → ℓ.dst = .city j → N.d j ≤ N.d i + N.dc i j) →
+    (∃ ℓ ∈ L, ℓ.dst = .cg) → (a = .ci ∨ ∃ x, a = .city x ∧ N.d x ≤ B) →
     ∃ y, (y ∈ routeLandings L ∨ a = .city y) ∧ N.wcross y ≤ B + durSum L
   | [], _, _, _, _, _, _, ⟨_, h, _⟩, _ => absurd h List.not_mem_nil
   | ⟨src, dst, dep, arr, pax⟩ :: rest, a, τ, B, hr, hf, hH, hcg, ha => by
@@ -158,7 +159,8 @@ theorem exists_cross_landing_aux {N : Network n} : ∀ (L : List (Leg n t)) (a :
     obtain ⟨τ₀, hdur, hsub⟩ := (hf _ List.mem_cons_self).sub_eq
     simp only at hdur hsub
     have hfr : ∀ ℓ ∈ rest, Flies N ℓ := fun ℓ hℓ => hf ℓ (List.mem_cons_of_mem _ hℓ)
-    have hHr : HubLegs N rest := fun ℓ hℓ => hH ℓ (List.mem_cons_of_mem _ hℓ)
+    have hHr : ∀ ℓ ∈ rest, ∀ i j : Fin n, ℓ.src = .city i → ℓ.dst = .city j →
+        N.d j ≤ N.d i + N.dc i j := fun ℓ hℓ => hH ℓ (List.mem_cons_of_mem _ hℓ)
     have hds : durSum (⟨src, dst, dep, arr, pax⟩ :: rest) = τ₀ + durSum rest := by
       simp [durSum, hsub]
     rw [hds]
@@ -175,7 +177,8 @@ theorem exists_cross_landing_aux {N : Network n} : ∀ (L : List (Leg n t)) (a :
         rcases List.mem_cons.mp hℓ with rfl | hℓ
         · simp at h
         · exact ⟨ℓ, hℓ, h⟩
-      obtain ⟨y, hy, hw⟩ := exists_cross_landing_aux rest .ci arr 0 hrest hfr hHr hcg' (Or.inl rfl)
+      obtain ⟨y, hy, hw⟩ :=
+        exists_cross_landing_half_aux rest .ci arr 0 hrest hfr hHr hcg' (Or.inl rfl)
       refine ⟨y, Or.inl ?_, by omega⟩
       rcases hy with hy | hy
       · simpa [routeLandings] using hy
@@ -191,26 +194,43 @@ theorem exists_cross_landing_aux {N : Network n} : ∀ (L : List (Leg n t)) (a :
         · simp only [Network.duration, Option.some.injEq] at hdur
           omega
         · simp only [Network.duration, Option.some.injEq] at hdur
-          have := (hH _ List.mem_cons_self x z rfl rfl).1
+          have := hH _ List.mem_cons_self x z rfl rfl
           omega
-      obtain ⟨y, hy, hw⟩ := exists_cross_landing_aux rest (.city z) arr (B + τ₀) hrest hfr hHr hcg'
-        (Or.inr ⟨z, rfl, hz⟩)
+      obtain ⟨y, hy, hw⟩ := exists_cross_landing_half_aux rest (.city z) arr (B + τ₀) hrest hfr
+        hHr hcg' (Or.inr ⟨z, rfl, hz⟩)
       refine ⟨y, Or.inl ?_, by omega⟩
       rcases hy with hy | hy
       · simp [routeLandings, hy]
       · cases hy
         simp [routeLandings]
 
-/-- **Lemma N3 (crossing bound).** A route from `C_I` whose legs are flights satisfying the first
-inequality of (H) on their central legs, and which arrives in `C_G` at some leg, lands in a city
-`y` with `w_y = d_y + d̄_y` at most its flight time. -/
-theorem exists_cross_landing {N : Network n} {L : List (Leg n t)} {τ : ℕ} (hr : IsRoute .ci τ L)
-    (hf : ∀ ℓ ∈ L, Flies N ℓ) (hH : HubLegs N L) (hcg : ∃ ℓ ∈ L, ℓ.dst = .cg) :
-    ∃ y ∈ routeLandings L, N.wcross y ≤ durSum L := by
-  obtain ⟨y, hy, hw⟩ := exists_cross_landing_aux L .ci τ 0 hr hf hH hcg (Or.inl rfl)
+/-- **Lemma N3 (crossing bound), general form, under both inequalities of (H)** on the central
+legs: `exists_cross_landing_half_aux`, which needs the first one only. -/
+theorem exists_cross_landing_aux {N : Network n} (L : List (Leg n t)) (a : Loc n) (τ B : ℕ)
+    (hr : IsRoute a τ L) (hf : ∀ ℓ ∈ L, Flies N ℓ) (hH : HubLegs N L)
+    (hcg : ∃ ℓ ∈ L, ℓ.dst = .cg) (ha : a = .ci ∨ ∃ x, a = .city x ∧ N.d x ≤ B) :
+    ∃ y, (y ∈ routeLandings L ∨ a = .city y) ∧ N.wcross y ≤ B + durSum L :=
+  exists_cross_landing_half_aux L a τ B hr hf (fun ℓ hℓ i j hi hj => (hH ℓ hℓ i j hi hj).1) hcg ha
+
+/-- **Lemma N3 (crossing bound), Lemma 5.15(a).** A route from `C_I` whose legs are flights
+satisfying the first inequality of (H), `d_j ≤ d_i + d_c(i, j)`, on their central legs, and which
+arrives in `C_G` at some leg, lands in a city `y` with `w_y = d_y + d̄_y` at most its flight
+time. -/
+theorem exists_cross_landing_half {N : Network n} {L : List (Leg n t)} {τ : ℕ}
+    (hr : IsRoute .ci τ L) (hf : ∀ ℓ ∈ L, Flies N ℓ)
+    (hH : ∀ ℓ ∈ L, ∀ i j : Fin n, ℓ.src = .city i → ℓ.dst = .city j → N.d j ≤ N.d i + N.dc i j)
+    (hcg : ∃ ℓ ∈ L, ℓ.dst = .cg) : ∃ y ∈ routeLandings L, N.wcross y ≤ durSum L := by
+  obtain ⟨y, hy, hw⟩ := exists_cross_landing_half_aux L .ci τ 0 hr hf hH hcg (Or.inl rfl)
   rcases hy with hy | hy
   · exact ⟨y, hy, by omega⟩
   · cases hy
+
+/-- **Lemma N3 (crossing bound) under both inequalities of (H)** on the central legs: the form
+used with `HubLegs`; `exists_cross_landing_half` needs the first inequality only. -/
+theorem exists_cross_landing {N : Network n} {L : List (Leg n t)} {τ : ℕ} (hr : IsRoute .ci τ L)
+    (hf : ∀ ℓ ∈ L, Flies N ℓ) (hH : HubLegs N L) (hcg : ∃ ℓ ∈ L, ℓ.dst = .cg) :
+    ∃ y ∈ routeLandings L, N.wcross y ≤ durSum L :=
+  exists_cross_landing_half hr hf (fun ℓ hℓ i j hi hj => (hH ℓ hℓ i j hi hj).1) hcg
 
 /-! ### Lemma N4: returns -/
 
@@ -839,6 +859,38 @@ theorem exists_noHandover_plan (N : Network n) {X : Groups n p} (hodd : ∀ k, O
   obtain ⟨hF, hL, -, hM⟩ := Sched.tmplPlan_spec (N := N) (t := t) (oddSched_valid hodd) hs
   exact ⟨_, hF, noHandover_tmplPlan_oddSched X N.d N.dbar, hL.trans (oddSched_landings X),
     hM.trans (oddSched_tmpl N X)⟩
+
+/-- **Theorem 5.17(a), with the shape of the plan.** The plan of `exists_noHandover_plan` flies the
+group of every plane as crossings from time `0` without waiting: the legs of plane `k` are
+`tCrossLegs N.d N.dbar L true 0 ls` for a list `L` of the cities of `X_k`, that is `C_I → x → C_G`
+then `C_G → x → C_I` empty, alternately, each leg leaving when the previous one arrives. The
+labels `ls` of the passengers carried from `C_I` to `C_G` are distinct passengers, one for each
+of the `(|X_k| + 1) / 2` crossings from `C_I`. -/
+theorem exists_noHandover_plan_crossings (N : Network n) {X : Groups n p}
+    (hodd : ∀ k, Odd (X k).card) (hsize : size X = 2 * t - p) :
+    ∃ P : Plan n t p, Feasible N P ∧ NoHandover P ∧ planLandings P = landings X ∧
+      planMakespan P = maxLoad N.wcross X ∧
+      ∀ k, ∃ (L : List (Fin n)) (ls : List ℕ), (L : Multiset (Fin n)) = X k ∧ ls.Nodup ∧
+        2 * ls.length = L.length + 1 ∧ (∀ l ∈ ls, l < t) ∧
+        P k = tCrossLegs N.d N.dbar L true 0 ls := by
+  have hv := oddSched_valid hodd
+  have hs : (oddSched X).size = 2 * t - p := by rw [oddSched_size, hsize]
+  obtain ⟨hF, hL, -, hM⟩ := Sched.tmplPlan_spec (N := N) (t := t) hv hs
+  refine ⟨_, hF, noHandover_tmplPlan_oddSched X N.d N.dbar, hL.trans (oddSched_landings X),
+    hM.trans (oddSched_tmpl N X), fun k => ⟨(oddSched X).crossList k, (oddSched X).xLabs k,
+      Multiset.sort_eq _ _, ?_, ?_, ?_, ?_⟩⟩
+  · exact List.nodup_ofFn.mpr fun i j h => by
+      have := (oddSched X).labelEquiv.injective (Fin.ext h)
+      simpa using this
+  · obtain ⟨m, hm⟩ := hodd k
+    simp only [Sched.xLabs, List.length_ofFn, Sched.nCarry, Sched.crossList, Multiset.length_sort,
+      oddSched, hm]
+    omega
+  · intro l hl
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hl
+    have := ((oddSched X).labelEquiv (.inr ⟨k, i⟩)).isLt
+    exact this.trans_eq (hv.count_eq hs).1
+  · simp [Sched.tmplPlan, Sched.dropPart, Sched.pickPart, Sched.crossPart, oddSched]
 
 /-! ### The front without hand-over -/
 
