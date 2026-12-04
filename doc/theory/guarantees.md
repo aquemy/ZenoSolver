@@ -491,13 +491,29 @@ p)$ when a city is closest to both hubs; otherwise when the arithmetic of Theore
 
 ## 6. What `zeno` reports and certifies today
 
-Read from `src/zeno/` at commit `99a93d3` and from runs of the binary built from it (`zeno front -d FILE -n N -t T -p
-P --certificate CERT`, then `zeno check CERT`). For a non-symmetric instance `zeno` prints achieved points, which are
-simulated plans without central flight, and says which of them it certifies. For a table that satisfies (T) and has a
-crossed pair, the bounds that count are lemma R (Lemma 3.5 of the note, kind `relaxed`), the work bound (`fastest
-work`, with $W = \lceil s\Phi/p\rceil$) and the price bound (kind `price`, by a search for prices), under the
-assumption `T` of the certificate (Theorems 8.9 and 8.10 of the note). The bounds `roles`, `lagrangian`, `balanced`
-and `search` are computed and reported as needing (A1-NS), or (T) and aligned durations.
+Read from `src/zeno/` and from runs of the binary built from it (`zeno front -d FILE -n N -t T -p P --certificate
+CERT`, then `zeno check CERT`). This section was first written for the solver at commit `99a93d3`. Four changes have
+been made to the solver since, and the section now describes it with them:
+
+- with one plane and a table that satisfies (H), `zeno front` returns the front of Corollary 5.18 of the note, exact,
+  with a certificate of the kind `odd` under the assumption `H` (pull request #164; Theorem 8.11 of the note);
+- with $t = p + 1$ and two planes or more, it builds the run configurations of §7, plans that may fly between central
+  cities, and a certificate lists the central flights that its plans fly (#167; Theorem 8.12 of the note);
+- the prices of the price bound come from a linear program, whose optimum is the best bound that prices give at the
+  level (#171);
+- that program is solved again on the instance's own central table for the gaps and the fastest point that the least
+  table leaves open, and the certificate then lists the central flights that the bound relies on (the kind
+  `price-central`; Theorem 8.13 of the note).
+
+For a non-symmetric instance `zeno` prints achieved points, which are simulated plans, without central flight but for
+the run configurations, and says which of them it certifies. For a table that satisfies (T) and has a crossed pair,
+the bounds that count are lemma R (Lemma 3.5 of the note, kind `relaxed`), the work bound (`fastest work`, with $W =
+\lceil s\Phi/p\rceil$) and the price bound, under the assumption `T` of the certificate (Theorems 8.9, 8.10 and 8.13
+of the note): the kind `price` is verified on the least central table that (T) allows, and holds for every table under
+(T); the kind `price-central` is verified on the central flights that the certificate lists, and holds for the tables
+under (T) that agree with them, among which is the instance's. With one plane the kind `odd` certifies the whole
+front. The bounds `roles`, `lagrangian`, `balanced` and `search` are computed and reported as needing (A1-NS), or (T)
+and aligned durations.
 
 **Example 6.1.** $d = (1, 3, 5)$, $\bar d = (5, 6, 3)$, $d_c(1, 2) = 2$, $d_c(1, 3) = 5$, $d_c(2, 3) = 3$ (the instance
 of Proposition 15.3 of the general paper; (AΔ) holds; cities 1 and 3, and 2 and 3, are crossed), with $c = (9, 4, 1)$.
@@ -510,44 +526,56 @@ The true fronts are those of the flow model (`guarantee_checks.py examples`).
 | $(3, 2)$ | $(12, 16)$, $(4, 18)$: "a bracket"; fastest makespan not certified (no plan is faster than 12); the gap by `price`; no certificate | $(29, 15)$, $(12, 16)$, $(4, 18)$ | $L = 12$, $B = 14$, $M^*_{\rm NS} = 16$: $M^* \in [14, 16]$; $C_\times = 3 + 5 = 8$: Corollary 4.2 gives $(4, 18)$, and a plan of makespan below 18 costs at least 8; $(12, 16)$ is above $C_\times$; the run configurations (§7) give the three points |
 | $(3, 1)$ | six points from $(45, 30)$ to $(5, 40)$: "a bracket", three of five gaps by `price`, two "closed by the roles bound, which needs (A1-NS), or (T) and aligned durations"; no certificate. `zeno front --no-handover` prints the same six points, "exact (Theorem 5.17)" | the same six points | Corollary 5.18 of the note |
 
+The column `zeno front` is that of commit `99a93d3`. Today its first two rows are unchanged, and the last two read as
+follows. For $(3, 2)$, `zeno front` prints the three points of the true front, the first one by a run configuration
+whose second plane flies $C_I \to 3 \to 1 \to C_G$, and reports "the front is exact, assuming T": the fastest point
+by `price-central`, on the listed central flight between cities 1 and 3, which lasts 5 (on the least table that (T)
+allows it lasts 4, and the linear program finds no prices that rule out makespan 14); the two gaps by `price`; both checkers accept the certificate,
+which states the front for the central tables under (T) in which that flight lasts 5. For $(3, 1)$, `zeno front`
+prints the six points and reports "the front is exact, assuming H": `fastest odd` and five gaps `odd`; certificate
+accepted.
+
 **A sample** (`guarantee_checks.py solver`). `zeno front --threads 1 --refine-seconds 10` on 60 crossed instances
 under (AΔ), 20 of each of the families `chord`, `map` and `l1` of §9, with 2 to 4 cities and costs from 1 to 9,
 against the front of the flow model (for $p = 1$, against `zeno front --no-handover`, exact by Corollary 5.18 of the
-note). On every instance and cell the achieved points are the front of $F_{\rm NS}$, and `zeno` never calls exact a
-front that is not the true one. The counts of certified gaps depend on the time limit of the refinement.
+note). The table is that of the solver as it is now; the counts of the first version of this section, at commit
+`99a93d3`, are in brackets where they differ. `zeno` never calls exact a front that is not the true one. The
+achieved points are the front of $F_{\rm NS}$ on every instance of every cell but those with $t = p + 1$, where the
+run configurations add points: there they are the front of $F_{\rm NS}$ on 50 instances for $(3, 2)$ and 32 for
+$(4, 3)$, and the true front on all 60. The counts of certified gaps depend on the time limit of the refinement.
 
 | $(t, p)$ | "the front is exact" | fastest makespan certified | gaps certified | achieved points are the true front |
 |---|---|---|---|---|
 | $(2, 2)$ | 60 | 60 | 28 of 28 | 60 |
 | $(3, 3)$ | 60 | 60 | 28 of 28 | 60 |
-| $(4, 2)$ | 52 | 60 | 109 of 121 | 60 |
-| $(6, 3)$ | 49 | 60 | 107 of 129 | 60 |
-| $(3, 2)$ | 46 | 51 | 87 of 94 | 50 |
-| $(4, 3)$ | 30 | 33 | 84 of 95 | 32 |
-| $(5, 3)$ | 50 | 54 | 110 of 118 | 58 |
-| $(5, 2)$ | 32 | 46 | 126 of 196 | 57 |
-| $(2, 1)$ | 50 | 60 | 65 of 86 | 60 |
-| $(3, 1)$ | 43 | 60 | 79 of 144 | 60 |
+| $(4, 2)$ | 56 [52] | 60 | 114 of 121 [109] | 60 |
+| $(6, 3)$ | 51 [49] | 60 | 114 of 129 [107] | 60 |
+| $(3, 2)$ | 56 [46] | 60 [51] | 99 of 103 [87 of 94] | 60 [50] |
+| $(4, 3)$ | 58 [30] | 60 [33] | 125 of 127 [84 of 95] | 60 [32] |
+| $(5, 3)$ | 54 [50] | 58 [54] | 111 of 118 [110] | 58 |
+| $(5, 2)$ | 47 [32] | 58 [46] | 156 of 196 [126] | 57 |
+| $(2, 1)$ | 60 [50] | 60 | 86 of 86 [65] | 60 |
+| $(3, 1)$ | 60 [43] | 60 | 144 of 144 [79] | 60 |
 
 So, on this sample: with $t = p$ the front is certified on every instance; with $p \mid t$ the fastest makespan is
-certified on every instance and the whole front on 101 of 120, and the achieved points were the true front on all 120
-(the uncertified gaps are gaps of the true front that the price search did not close; this is not a rule, Example
-4.4); with $p = 1$ the points are
-the true front on all 120 and are certified on 93; with $p \nmid t$, $p \ge 2$, the achieved points are not the
-front on 43 of 240, where central flights pay.
+certified on every instance and the whole front on 107 of 120, and the achieved points are the true front on all 120
+(the uncertified gaps are gaps of the true front that no price bound closes; this is not a rule, Example 4.4); with
+$p = 1$ the points are the true front on all 120 and are certified on all 120; with $t = p + 1$ and $p \ge 2$ the
+achieved points are the true front on all 120 and are certified on 114; with $t \ge p + 2$, $p \nmid t$, the achieved
+points are not the front on 5 of 120, where central flights pay, and the front is certified on 101.
 
 | Guarantee | Reported today | Certified today | What would need a change |
 |---|---|---|---|
 | $t = p$, whole front (Theorem 3.1) | yes | yes, when the price search succeeds: the price bound with all prices 0 is $p\,\gamma_w(M)$, the bound of Theorem 3.1 (`fastest work`, gaps `price`, assumption `T`) | nothing in the theory; a closed-form kind would make the certificate independent of the search |
 | $p \mid t$, fastest makespan (Theorem 2.6(a)) | yes | yes: `fastest work` | — |
 | $p \mid t$, cost at the fastest point (Theorem 3.2) | yes (the first achieved point) | only through the next gap, when prices are found | a gap kind for the equality case of the work bound |
-| $p = 1$, whole front (Corollary 5.18 of the note) | by `zeno front --no-handover`; `zeno front` prints the same points as a bracket | no: the default command does not use Corollary 5.18, and no certificate kind states it | use Theorem 6.11 of the note (`solveFrontNH`) for $p = 1$ under (H), and a certificate kind for it |
+| $p = 1$, whole front (Corollary 5.18 of the note) | yes: under (H), `zeno front` returns the front of Theorem 6.11 of the note (`solveFrontNH`) | yes: the kind `odd` for the fastest point and every gap, assumption `H` (Theorem 8.11 of the note) | — |
 | per-plane rounding $W^+$ (Proposition 2.1) | no: the bound printed is $W$ | no (`work` checks $M_1 = W$) | $W^+$ in `workBound` and in the kind `work`; the Lean statement exists (`Feasible.work_bound_div`) |
-| segment bound (Proposition 2.5(a)); fastest makespan when a city is closest to both hubs (Theorem 2.6(b)) | the achieved point is $M^*_{\rm NS}$; the bound is not computed | only through `price`, when the search finds prices | a `fastest` kind with the segment bound |
+| segment bound (Proposition 2.5(a)); fastest makespan when a city is closest to both hubs (Theorem 2.6(b)) | the achieved point is $M^*_{\rm NS}$; the bound is not computed | only through `price` or `price-central`, when the linear program finds prices | a `fastest` kind with the segment bound |
 | cheapest point (Corollary 4.2), front below $C_\times$ (Theorem 4.1) | the achieved points; the bounds that would certify them are computed and reported as not applicable | no | accept `roles`, `lagrangian`, `balanced`, `search` under `T` for a gap whose left cost is at most $C_\times$ (Theorem 4.1): for such a gap they bound every plan. The gap before the cheapest point is of this kind only if the point before it costs at most $C_\times$; Corollary 4.2 alone certifies the level of the cheapest point, not the cost before it (in Example 4.4 the points $(18, 20)$ and $(0, 24)$ are not consecutive) |
-| return bound $B$ for $t > p$ (Theorem 7.2), plans with central flights, the front for $t = p + 1$ (Theorem 7.7) | no: every achieved point is a plan without central flight, so for a crossed instance `zeno` prints the front of $F_{\rm NS}$, an upper envelope | no | a `fastest` kind for $B$; chain plans and run configurations as achieved points; for $t = p + 1$, the enumeration of the run configurations, with a certificate that would need Theorem 7.7 in Lean |
+| return bound $B$ for $t > p$ (Theorem 7.2), plans with central flights, the front for $t = p + 1$ (Theorem 7.7) | for $t = p + 1$ and $p \ge 2$: the run configurations are achieved points, each a simulated plan, so `zeno` prints the front of Theorem 7.7 where its enumeration finishes; $B$ is not computed. For $t \ge p + 2$: every achieved point is a plan without central flight, so for a crossed instance `zeno` prints the front of $F_{\rm NS}$, an upper envelope | for $t = p + 1$: when lemma R, the work bound and the price bound (`price`, `price-central`) close the fastest point and every gap; the certificate lists the central flights that its plans fly and those that its bounds rely on, and states the front for the tables that agree with them (Theorems 8.12 and 8.13 of the note). Theorem 7.7 is not used: no bound, no certificate | a `fastest` kind for $B$; chain plans as achieved points for $t \ge p + 2$; Theorem 7.7 in Lean, to certify the front of $t = p + 1$ where no bound closes it |
 
-The solver was not changed.
+This paper did not change the solver; the four changes listed at the head of this section came after it.
 
 ## 7. The first rung: $t = p + 1$
 
