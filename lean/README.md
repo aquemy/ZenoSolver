@@ -174,7 +174,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/TriSegments.lean` | (AΔ) and its triangles through a hub; the segment bound (Lemma 3.4(b) under (S)); Lemma 4.3 | `Network.ATri`, `Network.ATriHub`, `Network.A1.hub`, `Network.ATri.hub`, `segment_bound`, `PlaneFeasible.exists_segments_tri`, `Admissible.exists_remove_two` |
 | `ZenoFront/TriCore.lean` | Theorem 4.4, Steps 2–5 on abstract data: the `T`-join of the plane–city graph, re-pairing ends with their payments, the selection and its parity witness | `TriCore.Data`, `TriCore.exists_tjoin`, `TriCore.Inv.step`, `TriCore.exists_selection`, `exists_admissible_of_blocks` |
 | `ZenoFront/ConverseTri.lean` | Theorem 4.4, the one symmetric converse (under (S) and the triangles through a hub, so under (A1) and under (AΔ)): passengers' chains, counting per sharing class, merging segments, the per-plane bound `ℓ(X_k) ≤ F_k`, the landings of the partition among those of the plan; Corollary 4.9 | `ToGoal`, `Feasible.exists_chains`, `exists_merge`, `exists_admissible_of_chains`, `Feasible.exists_admissible_hub`, `Feasible.exists_admissible_hub_family` |
-| `ZenoFront/Bridge.lean` | Planes ending anywhere (bridge B3, Theorem 4.5): the variant's plans, cutting routes after their last chain leg, the converse, the checker's soundness for the variant | `FeasibleAnywhere`, `cutTri`, `FeasibleAnywhere.exists_admissible_hub`, `Cert.check_sound_anywhere_hub` |
+| `ZenoFront/Bridge.lean` | Planes ending anywhere (bridge B3, Theorem 4.5): the variant's plans, cutting routes after their last chain leg, the converse | `FeasibleAnywhere`, `cutTri`, `FeasibleAnywhere.exists_admissible_hub`, `minimal_iff_of_subset_of_dominated` |
 | `ZenoFront/MinCost.lean` | `E(T)`, the least cost of an admissible partition with loads `≤ T` | `minCost`, `minCost_antitone`, `minCost_attained` |
 | `ZenoFront/TreeExact.lean` | Lemma 2.6 "if" and the iff; the link-forest DP is exact | `admissible_iff_exists_linkForest`, `admissible_forestPartition`, `treeBoundAt_eq_minCost` |
 | `ZenoFront/PairBound.lean` | The bracket `L(T) ≤ E(T) ≤ U₂(T)`: the pairs bound (forests of single planes and linked pairs), attained | `pairsBoundAt`, `minCost_le_pairsBoundAt`, `minCost_eq_of_bracket` |
@@ -188,7 +188,9 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/TreeBound.lean` | The link-forest DP (Theorem 6.7, lower-bound direction), memoised by layers; the checker's `forest` gap bound, choosing it or the σ-DP | `buildLayers`, `TreeData`, `TreeData.value`, `treeBoundAt`, `useTreeDP`, `forestBoundAt` |
 | `ZenoFront/Complexity.lean` | §7: Lemma 2.3 for disjoint groups, the 3-Partition and Partition reductions for `M(X)`, the link-forest DP and the scan of every level with a step counter (Theorem 7.3) | `admissible_iff_odd_of_disjoint`, `threePartition_iff`, `partition_iff`, `treeBoundSteps`, `treeBoundSteps_le`, `scanSteps_le` |
 | `ZenoFront/Simulate.lean` | Computable plan check (mirrors `src/zeno/plan.cpp`) | `legOK`, `planeOK`, `pickLeg`, `follow`, `paxOK`, `planOK` |
-| `ZenoFront/Checker.lean` | Pareto fronts, certificates, `check`, soundness | `achievable`, `IsParetoFront`, `Cert`, `Cert.check`, `Cert.check_sound_hub` |
+| `ZenoFront/Front.lean` | Pareto fronts: the points of the feasible plans, the front of a set, the closed forms of its first and last point | `achievable`, `IsParetoFront`, `IsParetoFront.mem_iff_minimal`, `minOf`, `exists_ceil_le_card` |
+| `ZenoFront/Checker.lean` | Certificates (format v1), `check`, soundness | `Cert`, `Cert.check`, `Cert.check_sound_hub` |
+| `ZenoFront/CheckerAnywhere.lean` | The checker of format v1 for planes ending anywhere (Theorem 4.5 on certified instances) | `Cert.exists_le_of_admissible`, `Cert.check_sound_anywhere_hub`, `Cert.minimal_achievable_iff_anywhere_hub` |
 | `ZenoFront/RationalPlans.lean` | Plans with times in any `FloorRing` (`ℚ`, `ℝ`), rounding down (Lemma 1.3), soundness against them | `QPlan`, `QFeasible`, `floorPlan`, `Cert.check_sound_rat_hub` |
 | `ZenoFront/PriceCheck.lean` | Checking the price bound in a certificate: the dynamic programs (untrusted) on the least table that (T) allows, the Boolean checks proved to imply a walk bound and a route bound, the cost bound and the infeasibility check of a use, and the tables on which they hold (Theorem 8.10(b)) | `Network.PriceBounded`, `Network.ATriHub2.priceBounded`, `SchedDominated.priceBounded`, `walkBoundOK_spec`, `routeBoundOK_spec`, `priceRun`, `priceCostBound_le`, `lt_makespan_of_priceFastOK` |
 | `ZenoFront/CheckerV2.lean` | Format v2 (non-symmetric): certificates, `check` and its test of alignment, soundness under schedulable domination and under (A1-NS), with `fastest work` under the hub triangles (Theorem 8.9), and with `price` (Theorem 8.10) | `Kind2`, `Cert2`, `Cert2.check`, `Cert2.aligned`, `Cert2.check_sound_of_workBounded`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`, `Cert2.check_sound`, `Cert2.check_sound_work`, `Cert2.priceWith_le`, `Cert2.price_of_check` |
@@ -214,10 +216,17 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Repair.lean` | Theorem 5.12: the re-pairing of the hub departures and arrivals, (R) or (F) on every full path | `LegSys.OK.ModeR`, `LegSys.OK.shift`, `LegSys.OK.mate`, `LegSys.OK.d_le_of_not_modeR` |
 | `ZenoFront/Payment.lean` | Theorem 5.12: every pair is flown through a city or idle, the pairs are paid by distinct legs, every passenger has a crossing or a link | `LegSys.OK.role`, `LegSys.OK.pair_flown`, `LegSys.OK.freeStop_spec`, `LegSys.OK.pay_inj`, `LegSys.OK.exists_pax_pair` |
 | `ZenoFront/PairSched.lean` | Theorem 5.12, Steps 3–5: from pairs to a scheduled configuration (planes as tracks, zero-time cycles) | `PairSys`, `PairSys.OK`, `PairSys.OK.exists_sched` |
-| `ZenoFront/AlignedDomination.lean` | Theorem 5.12 (schedulable domination for aligned instances) and Corollary 5.13; Example 5.10 is not aligned | `schedulableDomination_aligned`, `schedDominated_of_aligned`, `minimal_achievable_iff_schedPoints_aligned`, `minimal_achievable_congr_aligned`, `Shuttle.not_schedDominated` |
+| `ZenoFront/AlignedDomination.lean` | Theorem 5.12 (schedulable domination for aligned instances) and Corollary 5.13 | `schedulableDomination_aligned`, `schedDominated_of_aligned`, `minimal_achievable_iff_schedPoints_aligned`, `minimal_achievable_congr_aligned` |
 | `ZenoFront/SchedMap.lean` | Scheduled configurations on representatives, rescaled | `Sched.map`, `Sched.tmpl_map_le`, `Sched.mul_tmpl_map_le` |
 | `ZenoFront/Parse.lean` | Parser for both versions of the text format (untrusted) | `parseAnyCert`, `parseCert` |
 | `ZenoFront/Examples.lean` | Two certificates checked by the kernel alone | `Examples.lptCounterexample_front` |
+| `ZenoFront/Counterexamples.lean` | The index of the kernel-checked counterexamples: it imports the six files of `ZenoFront/Examples/`, which no file of the theory and neither executable imports | |
+| `ZenoFront/Examples/Greedy.lean` | Proposition 4.8: the per-PPP greedy of both papers is not exact | `Greedy.evocop_misses_lpt`, `Greedy.arxiv_misses_lpt`, `Greedy.arxiv_misses_p3First`, `Greedy.evocop_reaches_p3First` |
+| `ZenoFront/Examples/Ex413.lean` | Example 4.7: the triangles through a hub cannot be dropped | `Ex413.plan_feasible`, `Ex413.not_admissible_le`, `Ex413.not_isParetoFront` |
+| `ZenoFront/Examples/Prop65.lean` | Proposition 5.7: harmful waiting | `Prop65.prop65`, `Prop65.harmful_waiting` |
+| `ZenoFront/Examples/Ex611.lean` | Example 5.9: the reduction of arXiv §2.4 misses the front | `Ex611.reduced_front`, `Ex611.fronts_differ` |
+| `ZenoFront/Examples/PropI.lean` | Example 4.6: a Pareto-optimal plan with more than `2t − p` landings | `PropI.plan9_pareto` |
+| `ZenoFront/Examples/Shuttle.lean` | Example 5.10: the shuttle construction of arXiv §3.3 misses the front; the work bound and the price bound on its instance; the instance is not aligned and the conclusion of Theorem 5.12 fails on it | `Shuttle.shuttle_misses`, `Shuttle.fastest_makespan`, `Shuttle.front_point`, `Shuttle.net_not_aligned`, `Shuttle.not_schedDominated` |
 | `ZenoCheck.lean` | The `zeno-check` executable (untrusted wrapper) | `main` |
 
 ### Theorems
@@ -328,7 +337,7 @@ for every ordered pair (the table `dc` is directed). Nothing else is assumed on 
   `FeasibleAnywhere.work_bound_ceil`: the same for planes that may end anywhere, for a potential
   with `φ i ≤ Φ` for every city; `FeasibleAnywhere.work_bound_hub`,
   `FeasibleAnywhere.work_bound_goal`, `FeasibleAnywhere.workBound_le_makespan`.
-* `Shuttle.makespan_ge`, `Shuttle.fastest_makespan` (`Counterexamples.lean`): on the instance of
+* `Shuttle.makespan_ge`, `Shuttle.fastest_makespan` (`Examples/Shuttle.lean`): on the instance of
   Example 5.10 the bound is 8, the makespan of the example's plan, so 8 is its fastest makespan.
 * `WorkBounded N t p`: every feasible plan has makespan at least `workBound`. It holds under the
   hub triangles through either hub (`workBounded_of_hub`, `Network.ATriHub2.workBounded`), and
@@ -373,7 +382,7 @@ duration `δ` with `τ + δ ≤ M`. A route bound (`Network.IsRouteBound N μ ρ
   (`SchedDominated.priceBounded`, through the template plan, which flies hub flights only).
   `priceCostBound_le`: the cost bound of a use is a lower bound there; `lt_makespan_of_priceFastOK`:
   an accepted infeasibility check rules out every plan of makespan at most the level.
-* `Shuttle.cost_ge_of_makespan_le`, `Shuttle.front_point` (`Counterexamples.lean`): on the instance
+* `Shuttle.cost_ge_of_makespan_le`, `Shuttle.front_point` (`Examples/Shuttle.lean`): on the instance
   of Example 5.10, every plan of makespan at most 9 costs at least 15 for every table under (T), and
   `(15, 8)` is a point of the front.
 
@@ -498,7 +507,8 @@ cites (`_ATri` for (AΔ)).
   chains then applies to the planes that are not idle, and AP to the idle ones
   (`Admissible.addPlanes_le`). Under (A1): `FeasibleAnywhere.exists_admissible`; under (AΔ):
   `FeasibleAnywhere.exists_admissible_ATri`.
-* `Cert.check_sound_anywhere_hub`: if `check` accepts, the listed points are the Pareto front of
+* `Cert.check_sound_anywhere_hub` (`CheckerAnywhere.lean`): if `check` accepts, the listed points
+  are the Pareto front of
   the variant, for every `dc` satisfying `ATriHub` (`Cert.check_sound_anywhere`,
   `Cert.check_sound_anywhere_ATri`). So the two fronts are equal on every certified instance
   (`Cert.minimal_achievable_iff_anywhere_hub`, `Cert.minimal_achievable_iff_anywhere`,
@@ -685,7 +695,7 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   table and the DP at every level `0, …, Tmax = (2t − p) · d_max` give `solveFront` (the Pareto
   front under (S) and (A1)) in at most `(Tmax + 1) · P(n, t, p, Tmax)` steps.
 
-**Checker (`Simulate.lean`, `Checker.lean`, `Examples.lean`)**
+**Checker (`Simulate.lean`, `Front.lean`, `Checker.lean`, `Examples.lean`)**
 
 * `planOK_feasible`: a plan accepted by the simulation is feasible, for every `dc`.
 * `follow_sound`: the greedy passenger walk, when it uses all the passenger's legs, orders them
@@ -839,7 +849,7 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   `minimal_achievable_congr_aligned`: the front of an aligned instance does not depend on its
   central table, among those that satisfy (T). Alignment cannot be dropped: the instance of
   Example 5.10 satisfies (AΔ), is not aligned (`Shuttle.net_not_aligned`), and its plan of
-  makespan 8 is dominated by no scheduled configuration (`Shuttle.not_schedDominated`). The
+  makespan 8 is dominated by no scheduled configuration (`Shuttle.not_schedDominated`, `Examples/Shuttle.lean`). The
   checker accepts the assumption (T) for aligned durations: `Cert2.check_sound_aligned` above.
 * `Cert2.searchWith_le` (**`search`**): Theorem 5.3, the configuration mapped to representatives
   (`Sched.map`, `Sched.mul_tmpl_map_le`), and the completeness of the search

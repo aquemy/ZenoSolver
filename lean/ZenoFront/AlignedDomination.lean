@@ -7,7 +7,6 @@ module
 public import ZenoFront.Payment
 public import ZenoFront.PairSched
 public import ZenoFront.NSFront
-public import ZenoFront.Counterexamples
 
 /-!
 # Theorem 5.3 for aligned instances
@@ -38,7 +37,7 @@ segments (`LegSys.OK.exists_sched`), and the corollaries of Theorem 5.3 are inst
 Corollary 5.11 hold under (T) for an aligned instance. With a crossed pair the statement can
 fail: the instance of Example 5.10 satisfies (AΔ), is not aligned (`Shuttle.net_not_aligned`),
 and has a feasible plan that no scheduled configuration dominates
-(`Shuttle.not_schedDominated`).
+(`Shuttle.not_schedDominated`); this control is in `Examples/Shuttle.lean`.
 
 ## Main results
 
@@ -54,9 +53,6 @@ and has a feasible plan that no scheduled configuration dominates
   template, of Corollaries 5.4 and 5.6 and of Corollary 5.11.
 * `ZenoFront.minimal_achievable_congr_aligned`: the front of an aligned instance does not depend
   on its central table, among those that satisfy (T).
-* `ZenoFront.Shuttle.net_not_aligned`, `ZenoFront.Shuttle.lt_tmpl`,
-  `ZenoFront.Shuttle.not_schedDominated`: the instance of Example 5.10 is not aligned, and the
-  conclusion of Theorem 5.12 fails on it.
 -/
 
 @[expose] public section
@@ -386,106 +382,5 @@ theorem schedulableDomination_family_aligned {N : Network n} (hT : N.ATriHub2)
       planLandings (S.tmplPlan (t := t) N.d N.dbar) = S.landings ∧
       planMakespan (S.tmplPlan (t := t) N.d N.dbar) = S.tmpl N.d N.dbar :=
   (schedDominated_of_aligned hT hAl hpt).family hP
-
-/-! ### A control: Example 5.10 is not aligned -/
-
-/-- The instance of Example 5.10 (`d = (1, 3)`, `d̄ = (3, 1)`, a central flight of 2), which
-satisfies (AΔ) (`Shuttle.net_ATri`), is not aligned: its two cities are crossed. Its front is not
-that of the instance without the central flight (Example 5.10), so alignment cannot be dropped
-from Theorem 5.12. -/
-theorem Shuttle.net_not_aligned : ¬ Shuttle.net.Aligned := by
-  intro h
-  have := h 0 1
-  simp [Shuttle.net, Shuttle.d, Shuttle.db] at this
-
-/-- On the hub durations of Example 5.10, `d = (1, 3)` and `d̄ = (3, 1)`, every valid scheduled
-configuration on 2 planes with 4 landings has closed form more than 8. If its role loads were at
-most 8, each plane would have one crossing, which weighs 4 in either city, and the configuration
-one drop-off and one pick-up at one city, which weigh 2 and 6 in some order: the plane with the
-heavier one has role load at least 10. -/
-theorem Shuttle.lt_tmpl (S : Sched 2 2) (hv : S.Valid) (hsize : S.size = 4) :
-    8 < S.tmpl Shuttle.d Shuttle.db := by
-  by_contra hle
-  have htmpl : S.tmpl Shuttle.d Shuttle.db ≤ 8 := not_lt.mp hle
-  have hload : ∀ k, S.load Shuttle.d Shuttle.db k ≤ 8 :=
-    fun k => (S.load_le_tmpl _ _ k).trans htmpl
-  have hd : ∀ i : Fin 2, 1 ≤ Shuttle.d i ∧ 1 ≤ Shuttle.db i ∧
-      Shuttle.d i + Shuttle.db i = 4 := by decide
-  have hlen : ∀ f : Fin 2 → ℕ, (∀ i, 1 ≤ f i) → ∀ l : List (Fin 2),
-      l.length ≤ (l.map f).sum := by
-    intro f hf l
-    induction l with
-    | nil => simp
-    | cons a l ih =>
-      simp only [List.length_cons, List.map_cons, List.sum_cons]
-      have := hf a
-      omega
-  have hmem : ∀ (f : Fin 2 → ℕ) (l : List (Fin 2)) (a : Fin 2), a ∈ l → f a ≤ (l.map f).sum :=
-    fun f l a ha => List.single_le_sum (fun _ _ => Nat.zero_le _) _ (List.mem_map_of_mem ha)
-  have hcross : ∀ k, load Shuttle.d (S.cross k) + load Shuttle.db (S.cross k) =
-      4 * (S.cross k).card := fun k => by
-    rw [← load_add_fun]
-    have : (fun i => Shuttle.d i + Shuttle.db i) = fun _ => 4 := funext fun i => (hd i).2.2
-    rw [this]
-    simp [load, Multiset.map_const', Multiset.sum_replicate, mul_comm]
-  -- Every plane has exactly one crossing.
-  have hC : ∀ k, (S.cross k).card = 1 := fun k => by
-    have h₁ := hlen Shuttle.d (fun i => (hd i).1) (S.drops k)
-    have h₂ := hlen Shuttle.db (fun i => (hd i).2.1) (S.picks k)
-    have h₃ := hload k
-    have h₄ := hcross k
-    obtain ⟨m, hm⟩ := hv.odd k
-    unfold Sched.load at h₃
-    omega
-  -- So there is one drop-off and one pick-up.
-  have hcnt : (S.drops 0).length + (S.drops 1).length =
-      (S.picks 0).length + (S.picks 1).length := by
-    simpa [Fin.sum_univ_two] using hv.count
-  have hsz : (S.drops 0).length + (S.picks 0).length + (S.drops 1).length +
-      (S.picks 1).length = 2 := by
-    have := hsize
-    simp only [Sched.size, Fin.sum_univ_two, hC] at this
-    omega
-  obtain ⟨v, hv1⟩ : ∃ v, 0 < (S.picks v).length := by
-    by_contra hne
-    push Not at hne
-    have h0 := hne 0
-    have h1 := hne 1
-    omega
-  have hcity := hv.city v 0 hv1
-  rw [List.getElem?_eq_getElem hv1] at hcity
-  obtain ⟨y, hy⟩ : ∃ y, (S.picks v)[0] = y := ⟨_, rfl⟩
-  rw [hy] at hcity
-  have hymem : y ∈ S.picks v := hy ▸ List.getElem_mem hv1
-  have hdmem : y ∈ S.drops (S.mate v 0).1 := List.mem_of_getElem? hcity
-  rcases (by omega : y.val = 0 ∨ y.val = 1) with h0 | h1
-  · -- At city 1 the pick-up weighs 6.
-    obtain rfl : y = 0 := Fin.ext h0
-    have h₁ := hmem Shuttle.db _ _ hymem
-    have h₃ := hload v
-    have h₄ := hcross v
-    have h₅ := hC v
-    have e : Shuttle.db 0 = 3 := rfl
-    unfold Sched.load at h₃
-    omega
-  · -- At city 2 the drop-off weighs 6.
-    obtain rfl : y = 1 := Fin.ext h1
-    have h₁ := hmem Shuttle.d _ _ hdmem
-    have h₃ := hload (S.mate v 0).1
-    have h₄ := hcross (S.mate v 0).1
-    have h₅ := hC (S.mate v 0).1
-    have e : Shuttle.d 1 = 3 := rfl
-    unfold Sched.load at h₃
-    omega
-
-/-- **Alignment cannot be dropped.** On the instance of Example 5.10, which satisfies (AΔ) and
-whose two cities are crossed, the conclusion of Theorem 5.12 fails for `t = 3` and `p = 2`: the
-plan of Example 5.10 has makespan 8, and no valid scheduled configuration with `2t − p = 4`
-landings has closed form at most 8 (`Shuttle.lt_tmpl`). -/
-theorem Shuttle.not_schedDominated : ¬ SchedDominated Shuttle.net 3 2 := by
-  intro h
-  obtain ⟨S, hv, hsize, -, -, htmpl⟩ := h (Shuttle.plan_feasible Shuttle.dc rfl)
-  rw [Shuttle.plan_makespan] at htmpl
-  exact absurd htmpl (not_le.mpr (Shuttle.lt_tmpl S hv hsize))
 
 end ZenoFront
