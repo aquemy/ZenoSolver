@@ -21,7 +21,7 @@ The assumptions on central flights, from §1.4 of the theory note: (A1) $d_{ij} 
 
 ## Syntax
 
-A text file of lines. Blank lines and lines starting with `#` are ignored. Tokens are separated by spaces. All numbers are non-negative integers.
+A text file of lines. Blank lines and lines starting with `#` are ignored. Tokens are separated by spaces. All numbers are non-negative integers, written with decimal digits only: both readers reject a sign or a separator (`+2`, `0_4`); the multipliers of a `lagrangian` bound may start with `-`.
 
 ```
 zeno-certificate 1

@@ -854,6 +854,14 @@ theorem TLoop.countP_isA {τ : ℕ} {L : List (Visit n t K)} (h : TLoop N τ L) 
   rw [he] at this
   simpa using this
 
+/-- **Lemma 3.1, closed walks.** A closed chain of visits, whatever its times, has as many `A` as
+`Ā` visits. `TLoop.countP_isA` is the case of a loop flown at one time. -/
+theorem TChain.countP_isA_of_closed {s : TState n} {L : List (Visit n t K)} (hc : TChain N s L)
+    (he : (tEnd s L).1 = s.1) : L.countP Visit.isA = L.countP Visit.isAbar := by
+  have := hc.countP_isA
+  rw [he] at this
+  omega
+
 /-- A visit at one time has flight time `0`. -/
 theorem Visit.w_of_atTime {τ : ℕ} {v : Visit n t K} (h : v.AtTime τ) : v.w = 0 := by
   obtain ⟨h₁, h₂, h₃, h₄⟩ := h

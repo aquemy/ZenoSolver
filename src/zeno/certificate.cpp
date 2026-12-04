@@ -171,17 +171,21 @@ public:
 
     std::int64_t number(const std::string& token) const
     {
+        // Decimal digits only: std::stoll alone would also read a leading '+',
+        // which the Lean reader (Parse.number) rejects.
+        const bool digits = !token.empty() && std::ranges::all_of(token, [](char ch) { return ch >= '0' && ch <= '9'; });
         std::size_t used = 0;
         long long v = -1;
         try
         {
-            v = std::stoll(token, &used);
+            if(digits)
+                v = std::stoll(token, &used);
         }
         catch(const std::exception&)
         {
             used = 0;
         }
-        if(used != token.size() || v < 0)
+        if(!digits || used != token.size() || v < 0)
             fail("expected a non-negative integer, found '" + token + "'");
         if(v > kMaxValue)
             fail("value " + token + " exceeds the limit 2^36 of this reader");

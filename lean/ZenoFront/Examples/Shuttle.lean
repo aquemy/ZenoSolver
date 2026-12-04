@@ -16,7 +16,8 @@ For each `B Ā B̄` situation through two central cities `i` and `j`, arXiv:2304
 virtual city whose patterns have their own durations and costs (`Shuttle.shuttleCity`,
 `Shuttle.augment`). The augmented instance is modelled by role configurations with per-pattern
 durations (`Shuttle.TConfig`). The construction is formalised as printed: the pick-up at the new
-city lasts `2 d_j` (equation (4)). The erratum's correction, `2 d̄_j`, is not formalised. The paper
+city lasts `2 d_j` (equation (4)). The erratum's correction, `2 d̄_j`, is formalised apart
+(`Shuttle.shuttleCityCorr`) and misses the front too (`Shuttle.shuttleCorr_misses`). The paper
 says the situation becomes a `B B̄` pair "and a `Ā` with a null multiplicity". Both readings are
 covered: the shuttle `Ā` is counted or not (the flag `shuttle`). One choice is left open by the
 paper and taken here: every ordered pair `i ≠ j` gets a virtual city (in the Lean model every pair
@@ -44,6 +45,7 @@ Every computation is done by the Lean **kernel** (`decide +kernel`): no compiled
 ## Main results
 
 * `ZenoFront.Shuttle.shuttle_misses`: Example 5.10.
+* `ZenoFront.Shuttle.shuttleCorr_misses`: Example 5.10 with equation (4) read as `d^B̄ = 2 d̄_j`.
 * `ZenoFront.Shuttle.fastest_makespan`: the fastest makespan of the instance of Example 5.10 is 8,
   by the work bound (Proposition 3.7).
 * `ZenoFront.Shuttle.cost_ge_of_makespan_le`, `ZenoFront.Shuttle.front_point`: on that instance,
@@ -390,6 +392,111 @@ theorem front_point {dc' : Fin 2 → Fin 2 → ℕ} (hT : (⟨d, db, dc'⟩ : Ne
   have h₂ := cost_ge_of_makespan_le hT hP (by simp only [Prod.mk_le_mk] at hle; omega)
   simp only [Prod.mk_le_mk] at hle ⊢
   omega
+
+/-! #### The corrected reading of equation (4)
+
+Equation (4) of arXiv:2304.14659 prints `d^B̄ = 2 d_j` for the pick-up at the virtual city. The
+pick-up is flown from `C_G`, so the erratum reads it as `2 d̄_j`. The construction with that
+duration misses the front of the same instance too. -/
+
+/-- **The virtual city of arXiv §3.3 with equation (4) corrected**: `shuttleCity` with
+`d^B̄ = 2 d̄_j` instead of `2 d_j`. -/
+def shuttleCityCorr (d dbar c : Fin n → ℕ) (dc : Fin n → Fin n → ℕ) (i j : Fin n) : TCity :=
+  ⟨min (d i + dbar i) (d j + dbar j), dbar i + dc i j + d j, 2 * d i, 2 * dbar j, c i + c j,
+    c i + c j, c i, c j, true⟩
+
+/-- The augmented instance with equation (4) corrected: `augment` with `shuttleCityCorr`. -/
+def augmentCorr (d dbar c : Fin n → ℕ) (dc : Fin n → Fin n → ℕ) : List TCity :=
+  (List.finRange n).map (plainCity d dbar c) ++
+    (List.finRange n).flatMap fun i =>
+      ((List.finRange n).filter (· ≠ i)).map (shuttleCityCorr d dbar c dc i)
+
+/-- The cities of the corrected augmented instance of Example 5.10. -/
+def citiesCorr : Fin 4 → TCity := fun x =>
+  (augmentCorr d db c dc).getD x ⟨0, 0, 0, 0, 0, 0, 0, 0, false⟩
+
+theorem augmentCorr_length : (augmentCorr d db c dc).length = 4 := by decide +kernel
+
+theorem citiesCorr_0 : citiesCorr 0 = ⟨4, 4, 2, 6, 6, 6, 6, 6, false⟩ := by decide +kernel
+
+theorem citiesCorr_1 : citiesCorr 1 = ⟨4, 4, 6, 2, 1, 1, 1, 1, false⟩ := by decide +kernel
+
+theorem citiesCorr_2 : citiesCorr 2 = ⟨4, 8, 2, 2, 7, 7, 6, 1, true⟩ := by decide +kernel
+
+theorem citiesCorr_3 : citiesCorr 3 = ⟨4, 4, 6, 6, 7, 7, 1, 6, true⟩ := by decide +kernel
+
+/-- A configuration of the corrected construction without the shuttle counted, cost 9 and loads
+6 and 6: both planes cross at city 2, and plane 1 drops a passenger at the virtual city of the
+pair `(1, 2)` that plane 2 picks up there, each in 2. -/
+def cfg9 : TConfig 2 4 where
+  a := fun _ x => if x = 1 then 1 else 0
+  ab := fun _ _ => 0
+  b := fun k x => if k = 0 ∧ x = 2 then 1 else 0
+  bb := fun k x => if k = 1 ∧ x = 2 then 1 else 0
+
+/-- **Without the shuttle counted, the corrected construction has the point `(9, 6)`**, faster
+than every plan of the instance (`fastest_makespan`). -/
+theorem mem_pointsCorr : ((9, 6) : ℕ × ℕ) ∈ points citiesCorr false 3 2 :=
+  ⟨cfg9, ⟨by decide +kernel, by decide +kernel, by decide +kernel, fun h => by cases h⟩,
+    by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **With the shuttle counted, every configuration of the corrected construction has a plane
+that flies at least 10.** A `B B̄` pair at a virtual city needs an `Ā` there, and with 3
+passengers no plane has room for one below 10; the other pairs last `(2, 6)` or `(6, 2)`. -/
+theorem loadCorr_ge (cfg : TConfig 2 4) (h : cfg.Valid citiesCorr true 3) :
+    10 ≤ cfg.load citiesCorr 0 ∨ 10 ≤ cfg.load citiesCorr 1 := by
+  obtain ⟨halt, hbal, hpax, hshut⟩ := h
+  have h₀ := halt 0
+  have h₁ := halt 1
+  have hb₀ := hbal 0
+  have hb₁ := hbal 1
+  have hb₂ := hbal 2
+  have hb₃ := hbal 3
+  have hs₂ := hshut rfl 2 (by rw [citiesCorr_2])
+  have hs₃ := hshut rfl 3 (by rw [citiesCorr_3])
+  simp only [TConfig.load, Fin.sum_univ_two, Fin.sum_univ_four, citiesCorr_0, citiesCorr_1,
+    citiesCorr_2, citiesCorr_3] at h₀ h₁ hb₀ hb₁ hb₂ hb₃ hpax hs₂ hs₃ ⊢
+  have hb2 : cfg.b 0 2 + cfg.b 1 2 = 0 := by omega
+  have hb3 : cfg.b 0 3 + cfg.b 1 3 = 0 := by omega
+  clear hs₂ hs₃
+  omega
+
+/-- So, with the shuttle counted, every point of the corrected construction has makespan at
+least 10. -/
+theorem pointsCorr_ge : ∀ x ∈ points citiesCorr true 3 2, 10 ≤ x.2 := by
+  rintro x ⟨cfg, hv, -, -, hload⟩
+  rcases loadCorr_ge cfg hv with h | h
+  · exact h.trans (hload 0)
+  · exact h.trans (hload 1)
+
+/-- **Example 5.10 with equation (4) corrected: the construction still misses the front**, in
+both readings of the shuttle. With the shuttle counted, every point of the construction has
+makespan at least 10 (`pointsCorr_ge`) and the front has a point of makespan at most 8. Without
+it, the construction has the point `(9, 6)` (`mem_pointsCorr`), and no plan of the instance is
+faster than 8 (`fastest_makespan`). The second case reads the makespan of a configuration as its
+largest load: `points` holds every makespan at least the loads, and its minimal points have the
+largest load. -/
+theorem shuttleCorr_misses (shuttle : Bool) :
+    ¬ ∀ x, Minimal (· ∈ achievable net c 3 2) x ↔
+      Minimal (· ∈ points citiesCorr shuttle 3 2) x := by
+  intro h
+  cases shuttle with
+  | false =>
+    obtain ⟨y, hy, hmin⟩ :=
+      (Set.isPWO_of_wellQuasiOrderedLE (points citiesCorr false 3 2)).exists_le_minimal
+        mem_pointsCorr
+    obtain ⟨P, hP, hPy⟩ := ((h y).mpr hmin).prop
+    have h8 := fastest_makespan.2 P hP
+    have h6 := (Prod.le_def.mp hy).2
+    have : y.2 = planMakespan P := by rw [← hPy]
+    simp only at h6
+    omega
+  | true =>
+    obtain ⟨y, hy, hmin⟩ := front_le dc rfl
+    have h₁ := pointsCorr_ge y ((h y).mp hmin).prop
+    have h₂ := (Prod.le_def.mp hy).2
+    simp only at h₂
+    omega
 
 end Shuttle
 
