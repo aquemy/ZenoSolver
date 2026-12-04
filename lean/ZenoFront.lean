@@ -74,3 +74,6 @@ public import ZenoFront.Threads.Front
 public import ZenoFront.Threads.Examples
 public import ZenoFront.Threads.Shortest
 public import ZenoFront.Threads.System
+public import ZenoFront.Threads.Moves
+public import ZenoFront.Threads.Normal
+public import ZenoFront.Threads.OfPlan
