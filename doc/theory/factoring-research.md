@@ -13,7 +13,24 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest results: orbit limits and exact form merging
+## Latest results: direct-cover and reusable-planning gates
+
+The [new bounded cycle](factoring-cover-cycle-results.md) proves exact
+finite-grid optimization and a quarter-exponent floor for that grid, then
+runs two separate development cohorts. An integer-only reach query is
+7.0007 times faster than the matched rational implementation, but adaptive
+cover construction alone still costs 2.3907 times the complete incumbent
+on the fresh follow-up workload. It is not promoted to a complete solver.
+
+A periodic-strip product has an explicit paid-pattern and localization bound;
+it does not yet beat the stronger complete-search comparator. A pinned ECM
+source audit shows no equal-block permutation saving and limited ordinary
+root-generation headroom. Only a narrow base-two source-model candidate
+remains for possible native validation. These are informal proofs, exact
+controls and scoped development results, not a competitive new factorer or
+an exponent breakthrough. Frozen earlier evidence remains unchanged.
+
+## Previous results: orbit limits and exact form merging
 
 The [three-direction result](factoring-orbit-form-results.md) pursues signed CRT
 orbits, exact union of repeated physical forms, then coupled projections. The orbit identities
