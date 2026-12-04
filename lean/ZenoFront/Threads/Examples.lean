@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ZenoFront.Threads.Front
+public import ZenoFront.Threads.Shortest
+public import ZenoFront.Graph
 
 /-!
 # Two thread configurations checked by the kernel
@@ -30,6 +32,21 @@ def ofTable {r : ℕ} (T : List (List ℕ)) (f : Fin r × ℕ) : ℕ := (T.getD 
 /-- A function on `Fin n` from the list of its values. -/
 def ofList {n : ℕ} (l : List ℕ) (i : Fin n) : ℕ := l.getD i.val 0
 
+/-- (AΔ) from the finitely many triangles of a network. -/
+theorem aTri_of_forall_mem {n : ℕ} {N : Network n}
+    (h : ∀ a ∈ allLocs n, ∀ x ∈ allLocs n, ∀ b ∈ allLocs n, a ≠ b →
+      ∀ u ∈ (N.duration a b).toList, ∀ v ∈ (N.duration a x).toList,
+        ∀ w ∈ (N.duration x b).toList, u ≤ v + w) : N.ATri :=
+  fun a x b hab τab τax τxb h₁ h₂ h₃ =>
+    h a (mem_allLocs a) x (mem_allLocs x) b (mem_allLocs b) hab τab (by simp [h₁]) τax
+      (by simp [h₂]) τxb (by simp [h₃])
+
+/-- Positive durations from the finitely many flights of a network. -/
+theorem positive_of_forall_mem {n : ℕ} {N : Network n}
+    (h : ∀ a ∈ allLocs n, ∀ b ∈ allLocs n, a ≠ b → ∀ u ∈ (N.duration a b).toList, 0 < u) :
+    N.Positive :=
+  fun a b hab τ hτ => h a (mem_allLocs a) b (mem_allLocs b) hab τ (by simp [hτ])
+
 namespace Shuttle
 
 /-- The network of Example 5.10: `d = (1, 3)`, `d̄ = (3, 1)`, and the two central flights last
@@ -48,6 +65,11 @@ def config : ThreadConfig 2 2 1 where
 
 /-- The departures of the three flights. -/
 def dep : Fin 1 × ℕ → ℕ := ofTable [[6, 3, 1]]
+
+/-- The hypotheses of Theorem 3.2(b) hold on this network (its flights `x → x` last `0`). -/
+theorem net_aTri : net.ATri := aTri_of_forall_mem (by decide +kernel)
+
+theorem net_positive : net.Positive := positive_of_forall_mem (by decide +kernel)
 
 theorem config_valid : config.Valid := by decide
 
@@ -86,6 +108,11 @@ def config : ThreadConfig 5 2 2 where
 
 /-- The departures of the five flights. -/
 def dep : Fin 2 × ℕ → ℕ := ofTable [[16, 5, 3], [12, 9]]
+
+/-- The hypotheses of Theorem 3.2(b) hold on this network. -/
+theorem net_aTri : net.ATri := aTri_of_forall_mem (by decide +kernel)
+
+theorem net_positive : net.Positive := positive_of_forall_mem (by decide +kernel)
 
 theorem config_valid : config.Valid := by decide
 

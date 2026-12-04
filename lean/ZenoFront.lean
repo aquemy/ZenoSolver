@@ -72,3 +72,5 @@ public import ZenoFront.Threads.ConfigPlan
 public import ZenoFront.Threads.ConfigPax
 public import ZenoFront.Threads.Front
 public import ZenoFront.Threads.Examples
+public import ZenoFront.Threads.Shortest
+public import ZenoFront.Threads.System
