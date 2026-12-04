@@ -45,10 +45,11 @@ Consider the supplied rational strip
 
 where m,n>0 and all other coefficients are signed integers. The physical
 coordinate is x_i=z+D*i. A nonzero starting coordinate is absorbed into b,d,z.
-The product is over each supported i once, regardless of how many v values
-its column contains. It is a distinct-coordinate product, not a product over
-all lattice points. Empty strips and columns with either endpoint integral
-are included.
+The product is over each supported index i once, regardless of how many v
+values its column contains. For D!=0 these are distinct physical coordinates.
+For D=0 identical physical leaves retain their multiplicity across supported
+indices. It is not a product over all lattice points. Empty strips and columns
+with either endpoint integral are included.
 
 Put
 
@@ -262,7 +263,7 @@ with exact integers and rationals:
 - literal integer-v existence against (3), the two wrap ranges (5), and an
   independent canonical range decomposition, including signed coefficients,
   equality, repeated residues, empty support, and incomplete blocks;
-- the resulting distinct-coordinate products modulo composite numbers,
+- the resulting supported-index products modulo composite numbers,
   with a separate proper-domain nonunit localization check;
 - actual physical triangle supports and represented thin-tail residues for
   bounded complete partitions, followed by the acquisition inequality (9)
