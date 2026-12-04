@@ -6,7 +6,9 @@ passengers, the front is the Pareto set of the thread configurations. The case $
 `doc/theory/guarantees.md`.
 
 **Machine-checked so far: Theorem 3.2(a)** (Stage 1, nodes D1, D2, A1 to A3, T-a, E1 of §5; Stage 2, the library
-for (b), nodes S1, S2, P1 and X1, proves no statement of the paper):
+for (b), nodes S1, S2, P1 and X1, proves no statement of the paper; Stage 3, nodes P0, T1, M1 to M4, T2: the
+counterparts on legs of Lemma 1.2(b), `Feasible.exists_threadSys`, and of Lemma 3.1, `ThreadSys.OK.exists_normal`
+and `ThreadSys.OK.flown_spec`):
 `ThreadConfig.exists_plan` and `threadPoints_subset_achievable`, for every central table, and the two examples
 `ThreadExamples.Shuttle.mem_achievable` (Example 5.10 of the note, the point $(15, 8)$) and
 `ThreadExamples.TwoThreads.mem_achievable` (Example 2.2 of the paper, the point $(15, 22)$). **Theorem 3.2(b) and
