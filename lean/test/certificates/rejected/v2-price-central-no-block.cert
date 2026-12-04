@@ -1,0 +1,30 @@
+# d = (8, 6, 2, 3), dbar = (1, 6, 6, 6), c = (5, 5, 1, 8), central flights 7 6 6 / 4 9 / 3, t = 4, p = 3
+# (lean/test/instances/v2pc-n4.dat). zeno's certificate: one point, whose fastest makespan rests on the price bound verified
+# on two listed central flights (`fastest price-central`, Theorem 8.13). No plan flies between central cities, and four of
+# the six pairs of cities are not listed: for them the bound uses the least duration that (T) allows.
+# corrupted: the block `central` is removed; the kind price-central needs it.
+zeno-certificate 2
+instance 4 4 3
+d 8 6 2 3
+dbar 1 6 6 6
+c 5 5 1 8
+assume T
+front 1
+5 20
+fastest price-central 19 1 7 0 1 1 2 1 1 2 5 1 3 1 1 3 5 1 4 1 1 4 5 1
+plan 1 3
+plane 1 2
+0 3 0 2 1
+3 5 2 8 1
+plane 2 4
+0 3 0 2 2
+3 0 2 4 0
+0 3 4 6 3
+3 5 6 12 3
+plane 3 4
+0 3 0 2 4
+3 5 2 8 4
+5 3 8 14 0
+3 5 14 20 2
+lower-bounds 0
+end

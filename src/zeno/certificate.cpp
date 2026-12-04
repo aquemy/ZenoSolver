@@ -110,6 +110,7 @@ const char* kindName(GapBound kind)
         case GapBound::Closed: return "closed";
         case GapBound::Work: return "work";
         case GapBound::Price: return "price";
+        case GapBound::PriceCentral: return "price-central";
         case GapBound::Odd: return "odd";
     }
     return "?";
@@ -118,7 +119,7 @@ const char* kindName(GapBound kind)
 std::optional<GapBound> kindFromName(const std::string& name)
 {
     for(GapBound k : {GapBound::Relaxed, GapBound::Forest, GapBound::Roles, GapBound::Lagrangian, GapBound::Balanced, GapBound::Search, GapBound::Closed,
-                      GapBound::Work, GapBound::Price, GapBound::Odd})
+                      GapBound::Work, GapBound::Price, GapBound::PriceCentral, GapBound::Odd})
         if(name == kindName(k))
             return k;
     return std::nullopt;
@@ -306,8 +307,16 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
     cert.instance = instance;
     cert.front = result.upper;
     cert.plans = result.plans;
-    // The central flights the plans fly, if any: the certificate lists them.
+    // The central flights the plans fly, if any, and those that the price
+    // bounds verified on listed flights rely on: the certificate lists them.
     cert.central = centralFlightsOf(instance, cert.plans);
+    if(result.usesPriceCentral())
+    {
+        for(const CentralEntry& e : result.priceCentral)
+            if(std::ranges::find(cert.central, e) == cert.central.end())
+                cert.central.push_back(e);
+        std::ranges::sort(cert.central);
+    }
     if(result.onePlane())
     {
         // Corollary 5.18: one plane, under (H). The front is solveOnePlane's.
@@ -346,7 +355,7 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         PriceProof prices;
         if(i < result.gapPrice.size() && result.gapPrice[i])
         {
-            cert.gaps.push_back(GapBound::Price);
+            cert.gaps.push_back(i < result.gapPriceCentral.size() && result.gapPriceCentral[i] ? GapBound::PriceCentral : GapBound::Price);
             prices = *result.gapPrice[i];
             needsT = true;
         }
@@ -386,7 +395,7 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
     }
     else if(result.fastestPrice)
     {
-        cert.fastest = GapBound::Price;
+        cert.fastest = result.fastestPriceCentral ? GapBound::PriceCentral : GapBound::Price;
         cert.fastestPrice = *result.fastestPrice;
         needsT = true;
     }
@@ -465,7 +474,7 @@ void writeCertificate(std::ostream& out, const Certificate& cert)
     if(cert.version >= 2)
     {
         out << "fastest " << kindName(cert.fastest);
-        if(cert.fastest == GapBound::Price)
+        if(cert.fastest == GapBound::Price || cert.fastest == GapBound::PriceCentral)
             prices(cert.fastestPrice);
         out << "\n";
     }
@@ -487,7 +496,7 @@ void writeCertificate(std::ostream& out, const Certificate& cert)
         if(cert.gaps[i] == GapBound::Lagrangian)
             for(Cost mu : cert.multipliers[i])
                 out << " " << mu;
-        if(cert.gaps[i] == GapBound::Price)
+        if(cert.gaps[i] == GapBound::Price || cert.gaps[i] == GapBound::PriceCentral)
             prices(cert.gapPrices[i]);
         out << "\n";
     }
@@ -587,7 +596,7 @@ Certificate readCertificate(std::istream& input)
         const auto kind = kindFromName(fastest[1]);
         if(!kind || *kind == GapBound::Forest || *kind == GapBound::Lagrangian)
             lines.fail("unknown fastest bound '" + fastest[1] + "'");
-        if(*kind == GapBound::Price)
+        if(*kind == GapBound::Price || *kind == GapBound::PriceCentral)
             cert.fastestPrice = readPrices(fastest, 2);
         else if(fastest.size() != 2)
             lines.fail("expected 2 tokens");
@@ -642,7 +651,7 @@ Certificate readCertificate(std::istream& input)
             for(std::size_t k = 2; k < gap.size(); ++k)
                 mu.push_back(lines.signedNumber(gap[k]));
         }
-        else if(*kind == GapBound::Price)
+        else if(*kind == GapBound::Price || *kind == GapBound::PriceCentral)
             prices = readPrices(gap, 2);
         else if(gap.size() != 2)
             lines.fail("unexpected values after '" + gap[1] + "'");
@@ -823,6 +832,12 @@ CertificateCheck checkCertificate(const Certificate& cert)
     // (T) allows, so it holds for every table under (T), which "T" and "T+AL" state.
     const bool triangles = assumed(kHubTriangles) || assumed(kAlignedRoute);
     const std::string needsTriangles = std::string("the price bound needs assumption ") + kHubTriangles + " or " + kAlignedRoute;
+    // The kind `price-central`: the same bound on the listed central flights (the listed
+    // duration for a listed pair, the least one that (T) allows for the others), so it holds
+    // for every table under (T) that agrees with the entries (Theorem 8.13). It needs the block.
+    const std::string needsTrianglesCentral = std::string("the price-central bound needs assumption ") + kHubTriangles + " or " + kAlignedRoute;
+    const std::string needsBlock = "the price-central bound needs a central block";
+    std::size_t usedPriceCentral = 0;
     // The bounds on role and scheduled configurations need every plan to be
     // weakly dominated by a scheduled configuration: Theorem 5.3 under A1-NS
     // (every plan, also with cities where d = dbar = 0), Theorem 5.12 under
@@ -875,6 +890,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
             case GapBound::Closed: break;
             case GapBound::Work: break;  // fastest point only, handled below
             case GapBound::Price: break; // handled by the callers
+            case GapBound::PriceCentral: break; // handled by the callers
             case GapBound::Odd: break;   // handled by the callers
         }
         why = "this bound does not apply here";
@@ -926,6 +942,28 @@ CertificateCheck checkCertificate(const Certificate& cert)
             fail("fastest point: the price bound does not rule out faster plans (p V + t rho = " + std::to_string(e.value) + " is not positive)");
         else
             usedPrice = true;
+    }
+    else if(cert.fastest == GapBound::PriceCentral)
+    {
+        // As `price`: nothing is faster than a first makespan of 0, whatever the bound.
+        const Time first = f.front().makespan;
+        if(first == 0)
+        {
+        }
+        else if(cert.central.empty())
+            fail("fastest point: " + needsBlock);
+        else if(!triangles)
+            fail("fastest point: " + needsTrianglesCentral);
+        else if(cert.fastestPrice.level + 1 != first)
+            fail("fastest point: the price-central bound is at level " + std::to_string(cert.fastestPrice.level) + ", not M_1 - 1 = " +
+                 std::to_string(first - 1));
+        else if(const PriceEvaluation e = evaluatePrice(in, cert.fastestPrice, false, cert.central); !e.verified)
+            fail("fastest point: the price-central bound does not verify on the listed central flights: " + e.error);
+        else if(!e.infeasible)
+            fail("fastest point: the price-central bound does not rule out faster plans (p V + t rho = " + std::to_string(e.value) +
+                 " is not positive)");
+        else
+            ++usedPriceCentral;
     }
     else if(cert.fastest == GapBound::Odd)
     {
@@ -989,6 +1027,26 @@ CertificateCheck checkCertificate(const Certificate& cert)
                 usedPrice = true;
             continue;
         }
+        if(cert.gaps[i] == GapBound::PriceCentral)
+        {
+            const std::string gap = "gap " + std::to_string(i + 1) + ": ";
+            if(cert.gapPrices.size() != cert.gaps.size())
+                fail(gap + "one price list per gap is required");
+            else if(cert.central.empty())
+                fail(gap + needsBlock);
+            else if(!triangles)
+                fail(gap + needsTrianglesCentral);
+            else if(cert.gapPrices[i].level + 1 != f[i + 1].makespan)
+                fail(gap + "the price-central bound is at level " + std::to_string(cert.gapPrices[i].level) + ", not M_{i+1} - 1 = " +
+                     std::to_string(f[i + 1].makespan - 1));
+            else if(const PriceEvaluation e = evaluatePrice(in, cert.gapPrices[i], true, cert.central); !e.verified)
+                fail(gap + "the price-central bound does not verify on the listed central flights: " + e.error);
+            else if(e.bound < f[i].cost)
+                fail(gap + "the price-central bound " + std::to_string(e.bound) + " is below the cost " + std::to_string(f[i].cost));
+            else
+                ++usedPriceCentral;
+            continue;
+        }
         if(cert.gaps[i] == GapBound::Odd)
         {
             const auto bound = oddBelow(f[i + 1].makespan, why);
@@ -1024,7 +1082,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
         report.relied.push_back(assumed("A1-NS") ? "A1-NS" : kAlignedRoute);
     // The work and price bounds rely on (T): "T" when it is listed, otherwise
     // "T+AL", once, whether or not the bounds above relied on it already.
-    if((usedTriangles || usedPrice) &&
+    if((usedTriangles || usedPrice || usedPriceCentral > 0) &&
        (assumed(kHubTriangles) || std::ranges::find(report.relied, std::string(kAlignedRoute)) == report.relied.end()))
         report.relied.push_back(assumed(kHubTriangles) ? kHubTriangles : kAlignedRoute);
     if(usedOdd)
@@ -1032,6 +1090,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
     report.reliedOdd = usedOdd;
     report.reliedWork = usedTriangles;
     report.reliedPrice = usedPrice;
+    report.priceCentral = usedPriceCentral;
     report.centralFlights = cert.central.size();
     report.ok = report.errors.empty();
     return report;

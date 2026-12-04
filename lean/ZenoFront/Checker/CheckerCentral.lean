@@ -254,12 +254,12 @@ theorem entriesOK_of_check (h : K.check = true) : K.entriesOK = true := by
   simp only [check, Bool.and_eq_true] at h
   exact h.2
 
-/-- In an accepted certificate, the listed duration of a pair is the duration of its entry. -/
-theorem lookup_of_mem (h : K.check = true) {e : Fin K.base.n × Fin K.base.n × ℕ}
+/-- With well-formed entries (`entriesOK`), the listed duration of a pair is the duration of its
+entry. -/
+theorem lookup_of_entriesOK (hok : K.entriesOK = true) {e : Fin K.base.n × Fin K.base.n × ℕ}
     (he : e ∈ K.central) :
     centralLookup K.central e.1 e.2.1 = some e.2.2 ∧
       centralLookup K.central e.2.1 e.1 = some e.2.2 := by
-  have hok := K.entriesOK_of_check h
   simp only [entriesOK, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at hok
   obtain ⟨⟨⟨⟨⟨-, hlt⟩, hnd⟩, -⟩, -⟩, -⟩ := hok
   -- Any entry that names the pair of `e`, in either order, is `e`.
@@ -292,20 +292,27 @@ theorem lookup_of_mem (h : K.check = true) {e : Fin K.base.n × Fin K.base.n × 
     simp only [decide_eq_true_eq] at hp
     rw [huniq f (List.mem_of_find?_eq_some hf) hp.symm]
 
-/-- The table of an accepted certificate agrees with its entries. -/
-theorem table_agrees (h : K.check = true) : CentralAgrees K.table K.central := fun e he => by
-  obtain ⟨h1, h2⟩ := K.lookup_of_mem h he
-  simp only [table, h1, h2, and_self]
+/-- In an accepted certificate, the listed duration of a pair is the duration of its entry. -/
+theorem lookup_of_mem (h : K.check = true) {e : Fin K.base.n × Fin K.base.n × ℕ}
+    (he : e ∈ K.central) :
+    centralLookup K.central e.1 e.2.1 = some e.2.2 ∧
+      centralLookup K.central e.2.1 e.1 = some e.2.2 :=
+  K.lookup_of_entriesOK (K.entriesOK_of_check h) he
 
-/-- **The statement of Theorem 8.12 is not empty.** An accepted certificate that lists `T` or
-`T+AL` has a table of central flights that agrees with its entries and satisfies the hub
-triangles (T): the least table that (T) allows, with the listed entries in their places. The
-checker has tested that no entry is below what (T) allows. -/
-theorem exists_table (h : K.check = true) (ht : K.base.triAssumed = true) :
-    ∃ dc : Fin K.base.n → Fin K.base.n → ℕ,
-      CentralAgrees dc K.central ∧ (K.base.network dc).ATriHub2 := by
-  refine ⟨K.table, K.table_agrees h, ?_⟩
-  have hok := K.entriesOK_of_check h
+/-- With well-formed entries, the table agrees with them. -/
+theorem table_agrees_of_entriesOK (hok : K.entriesOK = true) : CentralAgrees K.table K.central :=
+  fun e he => by
+    obtain ⟨h1, h2⟩ := K.lookup_of_entriesOK hok he
+    simp only [table, h1, h2, and_self]
+
+/-- The table of an accepted certificate agrees with its entries. -/
+theorem table_agrees (h : K.check = true) : CentralAgrees K.table K.central :=
+  K.table_agrees_of_entriesOK (K.entriesOK_of_check h)
+
+/-- With well-formed entries and `T` or `T+AL` listed, the table satisfies the hub triangles (T):
+the checker has tested that no entry is below what (T) allows. -/
+theorem table_aTriHub2 (hok : K.entriesOK = true) (ht : K.base.triAssumed = true) :
+    (K.base.network K.table).ATriHub2 := by
   simp only [entriesOK, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq, Bool.or_eq_true,
     Bool.not_eq_true'] at hok
   obtain ⟨⟨⟨-, htri⟩, -⟩, -⟩ := hok
@@ -330,6 +337,15 @@ theorem exists_table (h : K.check = true) (ht : K.base.triAssumed = true) :
       simp only [decide_eq_true_eq] at hp
       rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> omega
   exact ⟨fun i j => (key i j).1, fun i j => (key i j).2⟩
+
+/-- **The statement of Theorem 8.12 is not empty.** An accepted certificate that lists `T` or
+`T+AL` has a table of central flights that agrees with its entries and satisfies the hub
+triangles (T): the least table that (T) allows, with the listed entries in their places. The
+checker has tested that no entry is below what (T) allows. -/
+theorem exists_table (h : K.check = true) (ht : K.base.triAssumed = true) :
+    ∃ dc : Fin K.base.n → Fin K.base.n → ℕ,
+      CentralAgrees dc K.central ∧ (K.base.network dc).ATriHub2 :=
+  ⟨K.table, K.table_agrees h, K.table_aTriHub2 (K.entriesOK_of_check h) ht⟩
 
 end CentralCert
 

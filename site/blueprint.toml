@@ -371,6 +371,21 @@ section = "nonsymmetric"
 label = "Theorem 5.22"
 lean = ["ZenoFront.workBound_of_dvd", "ZenoFront.Feasible.fastest_le_makespan_of_dvd", "ZenoFront.fastest_makespan_of_dvd", "ZenoFront.Network.IsPotential.legRise_add_legFall_eq", "ZenoFront.Feasible.mul_le_sum_riseSum", "ZenoFront.Feasible.legRise_add_legFall_eq_of_makespan_le", "ZenoFront.Feasible.wcross_eq_of_src_isHub", "ZenoFront.hubDepartures", "ZenoFront.hubDepartures_add_final", "ZenoFront.Feasible.le_sum_hubDepartures", "ZenoFront.Feasible.fastest_cost_of_dvd", "ZenoFront.fastest_point_of_dvd", "ZenoFront.minimal_achievable_fastest_of_dvd"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Definition 5.23"
+lean = ["ZenoFront.ThreadConfig", "ZenoFront.ThreadConfig.orig", "ZenoFront.ThreadConfig.dest", "ZenoFront.ThreadConfig.flights", "ZenoFront.ThreadConfig.Valid", "ZenoFront.Network.hop", "ZenoFront.hopLandings", "ZenoFront.ThreadConfig.len", "ZenoFront.ThreadConfig.BlockOK", "ZenoFront.ThreadConfig.blockArr", "ZenoFront.ThreadConfig.IsTimetable", "ZenoFront.ThreadConfig.arrival", "ZenoFront.ThreadConfig.makespan", "ZenoFront.ThreadConfig.blockLandings", "ZenoFront.ThreadConfig.landings", "ZenoFront.ThreadConfig.cost", "ZenoFront.threadPoints", "ZenoFront.ThreadConfig.IsTimetable.makespan_le", "ZenoFront.ThreadConfig.exists_isTimetable_of_makespan_eq", "ZenoFront.ThreadConfig.IsTimetable.min"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.24"
+lean = ["ZenoFront.hopLegs", "ZenoFront.ThreadConfig.blockLegs", "ZenoFront.ThreadConfig.plan", "ZenoFront.ThreadConfig.Valid.planeFeasible_plan", "ZenoFront.ThreadConfig.Valid.planLandings_plan", "ZenoFront.ThreadConfig.planMakespan_plan", "ZenoFront.ThreadConfig.Valid.next", "ZenoFront.ThreadConfig.Valid.paxOf", "ZenoFront.ThreadConfig.Valid.pax_plan", "ZenoFront.ThreadConfig.exists_plan", "ZenoFront.Network.Positive", "ZenoFront.Network.ATri.hop_add_le_endTime", "ZenoFront.hopLandings_le_routeLandings", "ZenoFront.ThreadSys", "ZenoFront.ThreadSys.Step", "ZenoFront.ThreadSys.Base", "ZenoFront.ThreadSys.OK", "ZenoFront.ThreadSys.OK.onTrack", "ZenoFront.ThreadSys.OK.isRoute_track", "ZenoFront.dropLoops", "ZenoFront.Feasible.dropLoops", "ZenoFront.threadNext", "ZenoFront.exists_threads_of_chains", "ZenoFront.Feasible.exists_threadSys", "ZenoFront.ThreadSys.OK.shortcut", "ZenoFront.ThreadSys.contract", "ZenoFront.ThreadSys.Base.contract", "ZenoFront.ThreadSys.Base.contract_loop", "ZenoFront.ThreadSys.OK.loop", "ZenoFront.ThreadSys.OK.delay", "ZenoFront.ThreadSys.Normal", "ZenoFront.ThreadSys.OK.exists_normal", "ZenoFront.ThreadSys.flown", "ZenoFront.ThreadSys.Flown", "ZenoFront.ThreadSys.OK.flown_spec", "ZenoFront.exists_via_of_isRoute", "ZenoFront.ThreadSys.OK.exists_threadConfig", "ZenoFront.threadPoints_subset_achievable", "ZenoFront.Feasible.exists_threadConfig", "ZenoFront.achievable_dominated_threadPoints"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.25"
+lean = ["ZenoFront.minimal_achievable_iff_threadPoints", "ZenoFront.isParetoFront_achievable_iff_threadPoints", "ZenoFront.threadMakespanPoints", "ZenoFront.minimal_achievable_iff_threadMakespanPoints", "ZenoFront.achievable_le_iff_threadPoints", "ZenoFront.Shuttle.net_positive", "ZenoFront.Shuttle.exists_threadConfig", "ZenoFront.Shuttle.minimal_threadPoints", "ZenoFront.Shuttle.threadConfig", "ZenoFront.Shuttle.threadConfig_makespan", "ZenoFront.ThreadExamples.TwoThreads.mem_achievable"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"
@@ -538,6 +553,11 @@ lean = ["ZenoFront.noHandover_of_eq_one", "ZenoFront.Cert2.wcross", "ZenoFront.C
 section = "certificates"
 label = "Theorem 8.12"
 lean = ["ZenoFront.CentralCert", "ZenoFront.CentralAgrees", "ZenoFront.centralLookup", "ZenoFront.legOKC", "ZenoFront.planOKC", "ZenoFront.planOKC_feasible", "ZenoFront.CentralCert.entriesOK", "ZenoFront.CentralCert.check", "ZenoFront.Cert2.sound_of_obligations", "ZenoFront.CentralCert.check_sound_of_workBounded", "ZenoFront.CentralCert.check_sound_listed", "ZenoFront.CentralCert.check_sound_listed_minimal", "ZenoFront.CentralCert.check_sound_tri", "ZenoFront.CentralCert.table", "ZenoFront.CentralCert.table_agrees", "ZenoFront.CentralCert.exists_table"]
+
+[[node]]
+section = "certificates"
+label = "Theorem 8.13"
+lean = ["ZenoFront.Network.PriceBoundedBy", "ZenoFront.Network.priceBounded_iff", "ZenoFront.Network.PriceBoundedBy.of_dc_le", "ZenoFront.SchedDominated.priceBoundedBy", "ZenoFront.priceCostBound_le_of_boundedBy", "ZenoFront.lt_makespan_of_priceFastOK_of_boundedBy", "ZenoFront.Kind2.isPriceCentral", "ZenoFront.gapsOK_congr", "ZenoFront.CentralCert.priceNet", "ZenoFront.CentralCert.table_le_of_agrees", "ZenoFront.CentralCert.priceBoundedBy_of_agrees", "ZenoFront.CentralCert.priceCentralWith", "ZenoFront.CentralCert.usesPriceCentral", "ZenoFront.CentralCert.boundWithP", "ZenoFront.CentralCert.fastCentralOK", "ZenoFront.CentralCert.fastestOKP", "ZenoFront.CentralCert.boundsCheckP", "ZenoFront.CentralCert.boundP", "ZenoFront.CentralCert.boundsCheckP_eq", "ZenoFront.CentralCert.checkPrice", "ZenoFront.CentralCert.fastestOKP_eq", "ZenoFront.CentralCert.boundWithP_eq", "ZenoFront.CentralCert.checkPrice_eq_check", "ZenoFront.CentralCert.priceCentralWith_le", "ZenoFront.CentralCert.checkPrice_sound_of_workBounded", "ZenoFront.CentralCert.checkPrice_sound_listed", "ZenoFront.CentralCert.checkPrice_sound_listed_minimal", "ZenoFront.CentralCert.checkPrice_sound_tri", "ZenoFront.CentralCert.entriesOK_of_checkPrice", "ZenoFront.CentralCert.priceCentral_of_checkPrice", "ZenoFront.CentralCert.fastest_priceCentral_of_checkPrice", "ZenoFront.CentralCert.exists_table_of_checkPrice", "ZenoFront.CentralCert.lookup_of_entriesOK", "ZenoFront.CentralCert.table_agrees_of_entriesOK", "ZenoFront.CentralCert.table_aTriHub2", "ZenoFront.Cert2.bound_le", "ZenoFront.Cert2.le_makespan_of_fastestOK", "ZenoFront.Cert2.front_of_bounds"]
 
 
 # The main results, shown first on the page: the four headline theorems of §0 of the note, and the

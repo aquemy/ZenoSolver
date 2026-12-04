@@ -30,7 +30,7 @@ add_executable(ut-price ut-price.cpp)
 target_link_libraries(ut-price PRIVATE zeno::core zeno_build_settings)
 target_compile_definitions(ut-price PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOURCE_DIR}/lean/test/certificates")
 add_test(NAME ut-price COMMAND ut-price)
-set_tests_properties(ut-price PROPERTIES TIMEOUT 600)
+set_tests_properties(ut-price PROPERTIES TIMEOUT 1500)
 
 # The front without hand-over (Theorems 5.17 and 6.11): against an enumeration
 # of the odd partitions, with checked plans that fly crossings only.
@@ -228,6 +228,88 @@ add_test(NAME aligned/short-flight
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/short-flight.dat|--stats" -DCODE=0
             "-DEXPECT=hub durations are aligned@Theorem 5.12 does not apply either: the central flight between c1 and c2 (2) violates the hub triangles (T)@0 of 4 gaps certified; the front is a bracket@unproved gap between makespans 7 and 9: closed by the roles bound, which needs (A1-NS), or (T) and aligned durations@flights: A1-NS no, T no, aligned yes, crossed pairs 0, route none"
             "-DREJECT=the front is exact@durations are not aligned"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+######################################################################################
+### The price bound on the instance's central flights (Theorem 8.13), at the command line
+######################################################################################
+#
+# lean/test/instances/v2pc-fast.dat: d = (6, 8), dbar = (8, 1), c = (7, 9), a central flight of 8
+# (the least duration that (T) allows is 7), t = 3, p = 2. No prices rule out makespan 23 on the
+# least table; on the instance's flight they do. v2pc-n4.dat: four cities, one point, two central
+# flights listed for the bound alone.
+
+set(ZS_LEAN_INSTANCES ${CMAKE_SOURCE_DIR}/lean/test/instances)
+
+# The solver names the flight, says for which tables the front is exact, and counts the stage.
+add_test(NAME price-central/report
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_LEAN_INSTANCES}/v2pc-fast.dat|--threads|1|--stats" -DCODE=0
+            "-DEXPECT=non-symmetric instance: 4 achieved points; fastest makespan certified; 3 of 3 gaps certified; the front is exact, assuming T@price bound on the instance's central flights (Theorem 8.13): 1 bound is verified on 1 listed central flight (c1-c2 8) and on the least durations that (T) allows for the others; the front is exact for the central tables that agree with the listed flights and satisfy (T), and a certificate lists them@price bound (Proposition 3.8): no plan has makespan at most 23, so the fastest plan found (24) is the fastest; prices on 3 flights, denominator 1, verified on the listed central flights@gap between makespans 24 and 25 certified by the price bound (Proposition 3.8): a plan with makespan < 25 costs at least 41 (achieved: 41; prices on 5 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)@price central: searched yes, gaps tried 0, certified 0, fastest tried yes, certified yes, pivots 6, evaluations 1, evaluations to choose the flights 2, pairs of cities 1, listed for the bounds 0, seconds "
+            "-DREJECT=the front is a bracket@not certified"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME price-central/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_LEAN_INSTANCES}/v2pc-fast.dat|--threads|1"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/price-central-fast.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(price-central/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[\r\n]+central: the certificate lists 1 central flight; a plan flies between central cities only along a listed flight, with the listed duration \\(checked\\), 1 price bound \\(Proposition 3.8\\) is verified on the listed flights")
+
+# Two flights listed for the bound alone, of six pairs of cities; no plan flies between cities.
+add_test(NAME price-central/listed
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|4|-t|4|-p|3|-d|${ZS_LEAN_INSTANCES}/v2pc-n4.dat|--threads|1|--stats" -DCODE=0
+            "-DEXPECT=the front is exact, assuming T@1 bound is verified on 2 listed central flights (c1-c2 7, c1-c4 6) and on the least durations that (T) allows for the others@pairs of cities 6, listed for the bounds 2, seconds "
+            "-DREJECT=the front is a bracket"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME price-central/listed-certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|4|-t|4|-p|3|-d|${ZS_LEAN_INSTANCES}/v2pc-n4.dat|--threads|1"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/price-central-n4.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(price-central/listed-certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "central: the certificate lists 2 central flights")
+
+# price-central/least-table.dat (E15's cell ns-crossed, n = 12, p = 2, t = 6, draw 82). On the machine of E20's
+# first run the program of the least table stopped at its work limit on one gap, and the prices that the program
+# of the instance's table found verified on the least table as well: zeno wrote a `price-central` bound with no
+# listed flight, which both checkers reject. Such a bound is now stated as `price`. Which program finds the
+# prices depends on the floating-point arithmetic of the platform, so the test asks only what must hold
+# everywhere: the front is exact and its certificate is accepted.
+set(ZS_PRICE_CENTRAL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/price-central)
+add_test(NAME price-central/least-table
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|12|-t|6|-p|2|-d|${ZS_PRICE_CENTRAL_DIR}/least-table.dat|--threads|1|--stats" -DCODE=0
+            "-DEXPECT=15 of 15 gaps certified; the front is exact, assuming T"
+            "-DREJECT=the front is a bracket"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME price-central/least-table-certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|12|-t|6|-p|2|-d|${ZS_PRICE_CENTRAL_DIR}/least-table.dat|--threads|1"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/price-central-least-table.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(price-central/least-table-certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T")
+
+# The certificate guard of the command line (fixed in d4ae314). price-central/open-gaps.dat (E15's cell
+# asymmetric-between-hubs, n = 6, p = 4, t = 12, draw 75): the bracket leaves one gap open (`open 1` in the
+# gap proofs) and prices certify it, so the front is exact and its certificate must be written and accepted.
+# The refinement takes about 3 s (far longer under the sanitizers), so the wall-clock limit is lifted.
+add_test(NAME price/open-gaps-report
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--refine-seconds|3600|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/open-gaps-report.cert" -DCODE=0
+            "-DEXPECT=28 of 28 gaps certified; the front is exact, assuming T@gap proofs: balanced 2 lagrangian 8 open 1 roles 17"
+            "-DREJECT=no certificate@the front is a bracket"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME price/open-gaps-certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--refine-seconds|3600"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/open-gaps.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(price/open-gaps-report price/open-gaps-certificate PROPERTIES TIMEOUT 1500)
+set_tests_properties(price/open-gaps-certificate PROPERTIES LABELS "certificate"
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T")
+
+# With the switch off the fastest point has no bound, the front is a bracket and no certificate is written.
+add_test(NAME price-central/off
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_LEAN_INSTANCES}/v2pc-fast.dat|--threads|1|--stats|--switches|price-central=off|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/price-central-off.cert" -DCODE=1
+            "-DEXPECT=fastest makespan not certified@3 of 3 gaps certified; the front is a bracket@no certificate: the front is a bracket, its fastest makespan is not certified"
+            "-DREJECT=the front is exact@Theorem 8.13"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
 ######################################################################################

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <zeno/instance.hpp>
+#include <zeno/plan.hpp>
 
 #include <cstdint>
 #include <memory>
@@ -125,6 +126,16 @@ struct WorkBound
 // central flight lasts at least as long, and a walk bound of the shorter
 // network is one of the instance (Feasible.price_bound_hub2). The solver and
 // both checkers run exactly this computation (evaluatePrice).
+//
+// A certificate that lists central flights (its block `central`) states the
+// front for the tables that agree with them, so a bound may use them: the
+// kind `price-central` is the same computation on the table that gives a
+// listed pair of cities its listed duration and every other pair the least
+// duration that (T) allows (listedFlights; CentralCert.table in Lean). Under
+// (T) a table that agrees with the entries is nowhere below it, so its walk
+// bounds are walk bounds of the instance (CentralCert.priceBoundedBy_of_agrees,
+// Theorem 8.13). The functions below take the listed flights as their last
+// argument; without them they work on the least table, as before.
 // ---------------------------------------------------------------------------
 
 /// A price on a directed flight: locations 0 = C_I, 1..n the central cities,
@@ -161,6 +172,18 @@ struct PriceFlight
 /// increasing (from, to).
 [[nodiscard]] std::vector<PriceFlight> triLowerFlights(const Instance& instance);
 
+/// The flights of the table of a certificate that lists central flights
+/// (CentralCert.table): as triLowerFlights, but the flights i -> j and j -> i
+/// between two different cities last the duration of the first entry of
+/// `listed` that names the pair, in either order, if there is one. The central
+/// table of the instance is not read. With no entry it is triLowerFlights.
+[[nodiscard]] std::vector<PriceFlight> listedFlights(const Instance& instance, const std::vector<CentralEntry>& listed);
+
+/// Every pair of central cities i < j with the duration of the instance's
+/// table, sorted: listed in full, they make listedFlights the instance's own
+/// table.
+[[nodiscard]] std::vector<CentralEntry> centralTable(const Instance& instance);
+
 /// The checker's evaluation of one use of the price bound.
 struct PriceEvaluation
 {
@@ -188,7 +211,12 @@ struct PriceEvaluation
 /// time at a time. With `costs` the weights are q c(b) - mu(a, b) (a gap);
 /// without, -mu(a, b) (the fastest point). Exact 64-bit arithmetic: an overflow
 /// makes the evaluation unverified. O(level * (n + 2)^2).
-[[nodiscard]] PriceEvaluation evaluatePrice(const Instance& instance, const PriceProof& proof, bool costs);
+///
+/// With `listed`, the evaluation is on listedFlights(instance, listed), the
+/// table of a certificate that lists these central flights (the kind
+/// `price-central`).
+[[nodiscard]] PriceEvaluation evaluatePrice(const Instance& instance, const PriceProof& proof, bool costs,
+                                            const std::vector<CentralEntry>& listed = {});
 
 /// Limits of the price search of the solver (searchPrices).
 struct PriceSearchOptions
@@ -268,8 +296,12 @@ struct PriceProgram
 /// with a larger one the program goes on to its optimum and returns the proof
 /// of the least denominator it met. Deterministic: no clock, no random number.
 /// The instance must be valid.
+///
+/// With `listed`, the program and its evaluations are on listedFlights(instance,
+/// listed), and the times are divided by the gcd of the hub durations and of
+/// the listed durations.
 [[nodiscard]] PriceProgram solvePriceProgram(const Instance& instance, Time level, std::optional<Cost> target,
-                                             const PriceSearchOptions& options = {});
+                                             const PriceSearchOptions& options = {}, const std::vector<CentralEntry>& listed = {});
 
 /// The linear programs of the gaps of one instance, solved one after the other.
 /// A program with a target starts from the basis that the program before it
@@ -283,7 +315,8 @@ struct PriceProgram
 class PricePrograms
 {
 public:
-    explicit PricePrograms(const Instance& instance, const PriceSearchOptions& options = {});
+    /// With `listed`, the programs are on listedFlights(instance, listed).
+    explicit PricePrograms(const Instance& instance, const PriceSearchOptions& options = {}, const std::vector<CentralEntry>& listed = {});
     ~PricePrograms();
     PricePrograms(PricePrograms&&) noexcept;
     PricePrograms& operator=(PricePrograms&&) noexcept;

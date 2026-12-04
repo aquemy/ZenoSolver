@@ -118,7 +118,10 @@ open Finset
 `lagrangian` with one multiplier per city, `balanced`, `search`, `price`). A `price` kind holds
 its level, its denominator `q` and its prices `(from, to, price)`, locations numbered by
 `Loc.code`. The kind `odd` (fastest point and gaps) is the bound of the one-plane certificates;
-`Cert2.check` gives it no bound, and `Cert2.checkOdd` (CheckerOnePlane.lean) verifies it. -/
+`Cert2.check` gives it no bound, and `Cert2.checkOdd` (CheckerOnePlane.lean) verifies it. The kind
+`priceCentral` (`price-central` in the file; fastest point and gaps) is the price bound verified
+on the central flights that the certificate lists; `Cert2.check` and `CentralCert.check` give it
+no bound, and `CentralCert.checkPrice` (CheckerCentralPrice.lean) verifies it. -/
 inductive Kind2 where
   | closed
   | relaxed
@@ -130,6 +133,7 @@ inductive Kind2 where
   | work
   | price (level q : ℕ) (prices : List (ℕ × ℕ × ℕ))
   | odd
+  | priceCentral (level q : ℕ) (prices : List (ℕ × ℕ × ℕ))
   deriving DecidableEq, Repr
 
 /-- The name of a kind, as in the file. -/
@@ -144,6 +148,7 @@ def Kind2.name : Kind2 → String
   | .work => "work"
   | .price .. => "price"
   | .odd => "odd"
+  | .priceCentral .. => "price-central"
 
 /-- Whether a kind is `price`. -/
 def Kind2.isPrice : Kind2 → Bool
@@ -696,6 +701,137 @@ theorem fastest_price_of_check (h : C.check = true) {level q : ℕ}
   · exact .inl h0
   · exact .inr ⟨ht, hl⟩
 
+/-- **Every bound of the checker is a lower bound**: on a table `dc` under which the bound's
+assumption holds (schedulable domination for `roles`, `lagrangian`, `balanced` and `search`, the
+price bound of the least table for `price`), a feasible plan with makespan below `M` costs at
+least the bound named by `g` below `M`. The kinds the checker does not verify have the bound
+`0`. -/
+theorem bound_le (hp : 1 ≤ C.p) (hpt : C.p ≤ C.t) {dc : Fin C.n → Fin C.n → ℕ}
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p) (g : Kind2)
+    (hPr : g.isPrice = true → C.triAssumed = true → (C.network dc).PriceBounded C.t C.p)
+    {P : Plan C.n C.t C.p} (hP : Feasible (C.network dc) P) {M : ℕ} (hM : planMakespan P < M) :
+    C.bound g M ≤ (planCost C.c P : WithTop ℕ) := by
+  cases g with
+  | relaxed => exact C.relaxedWith_le hpt _ hP hM
+  | roles => exact C.rolesWith_le hD hP hM
+  | lagrangian mu => exact C.lagWith_le hD mu hP hM
+  | balanced => exact C.balWith_le hD hp hpt hP hM
+  | search => exact C.searchWith_le hD hP hM
+  | price level q prices =>
+    exact C.priceWith_le (hPr rfl) hp level q prices hP hM
+  | _ => exact bot_le
+
+/-- **Obligation 2 of the checker**: if `fastestOK` passes, no feasible plan is faster than the
+first point, on a table `dc` under which the bound it names holds. -/
+theorem le_makespan_of_fastestOK (hp : 1 ≤ C.p) (hpt : C.p ≤ C.t)
+    {dc : Fin C.n → Fin C.n → ℕ}
+    (hD : C.schedAssumed = true → SchedDominated (C.network dc) C.t C.p)
+    (hW : C.fastest = .work → C.triAssumed = true → WorkBounded (C.network dc) C.t C.p)
+    (hPr : C.fastest.isPrice = true → C.triAssumed = true →
+      (C.network dc).PriceBounded C.t C.p)
+    (hfast : C.fastestOK C.bound = true) {P : Plan C.n C.t C.p}
+    (hP : Feasible (C.network dc) P) : ∀ x ∈ C.front.head?, x.2 ≤ planMakespan P := by
+  intro x hx
+  have hno : ∀ g : Kind2, g.isPrice = false → g.isPrice = true → C.triAssumed = true →
+      (C.network dc).PriceBounded C.t C.p :=
+    fun g hf ht => absurd (hf ▸ ht) (by decide)
+  rw [Option.mem_def] at hx
+  simp only [fastestOK, hx] at hfast
+  by_cases h0 : x.2 = 0
+  · rw [h0]
+    exact Nat.zero_le _
+  simp only [h0, decide_false, Bool.false_or] at hfast
+  cases hk : C.fastest with
+  | closed =>
+    rw [hk] at hfast
+    simp only [Bool.and_eq_true, decide_eq_true_eq, symmetric] at hfast
+    have hS : (C.network dc).dbar = (C.network dc).d := funext fun i => (hfast.1 i).symm
+    rw [hfast.2]
+    exact hP.minOf_le_makespan hS C.c hp hpt
+  | relaxed =>
+    rw [hk] at hfast
+    simp only [decide_eq_true_eq] at hfast
+    by_contra hlt
+    push Not at hlt
+    have := C.bound_le hp hpt hD .relaxed (hno _ rfl) hP hlt
+    rw [hfast] at this
+    exact absurd this (by simp)
+  | roles =>
+    rw [hk] at hfast
+    simp only [decide_eq_true_eq] at hfast
+    by_contra hlt
+    push Not at hlt
+    have := C.bound_le hp hpt hD .roles (hno _ rfl) hP hlt
+    rw [hfast] at this
+    exact absurd this (by simp)
+  | balanced =>
+    rw [hk] at hfast
+    simp only [decide_eq_true_eq] at hfast
+    by_contra hlt
+    push Not at hlt
+    have := C.bound_le hp hpt hD .balanced (hno _ rfl) hP hlt
+    rw [hfast] at this
+    exact absurd this (by simp)
+  | search =>
+    rw [hk] at hfast
+    simp only [decide_eq_true_eq] at hfast
+    by_contra hlt
+    push Not at hlt
+    have := C.bound_le hp hpt hD .search (hno _ rfl) hP hlt
+    rw [hfast] at this
+    exact absurd this (by simp)
+  | work =>
+    rw [hk] at hfast
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hfast
+    rw [hfast.2]
+    exact hW hk hfast.1 hP
+  | price level q prices =>
+    rw [hk] at hfast
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hfast
+    obtain ⟨⟨htri, hlev⟩, hok⟩ := hfast
+    have := lt_makespan_of_priceFastOK (N := C.network dc) (hPr (by simp [hk, Kind2.isPrice]) htri)
+      hp hok hP
+    omega
+  | _ => rw [hk] at hfast; simp at hfast
+
+/-- **The obligations imply the front, for any family of gap bounds.** The header, the monotone
+points and the last cost are the checker's; the plans are feasible on `C.network dc` with their
+points; `gapsOK` passes for bounds that are lower bounds on that network; and no feasible plan is
+faster than the first point. `sound_of_obligations` is the case of the bounds of `Cert2.check`;
+`CentralCert.checkPrice` (CheckerCentralPrice.lean) adds the kind `price-central`. -/
+theorem front_of_bounds (hhead : C.headerOK = true)
+    (hmono : strictlyMonotone C.front = true) (hlast : C.lastOK = true)
+    (dc : Fin C.n → Fin C.n → ℕ)
+    (hplans : C.plans.length = C.front.length ∧ ∀ x ∈ C.plans.zip C.front,
+      Feasible (C.network dc) x.1 ∧ planCost C.c x.1 = x.2.1 ∧ planMakespan x.1 = x.2.2)
+    (bound : Kind2 → ℕ → WithTop ℕ) (hgaps : gapsOK bound C.front C.gaps = true)
+    (hbound : ∀ g ∈ C.gaps, ∀ {P : Plan C.n C.t C.p}, Feasible (C.network dc) P →
+      ∀ M, planMakespan P < M → bound g M ≤ (planCost C.c P : WithTop ℕ))
+    (hfast : ∀ {P : Plan C.n C.t C.p}, Feasible (C.network dc) P →
+      ∀ x ∈ C.front.head?, x.2 ≤ planMakespan P) :
+    IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
+  simp only [headerOK, Bool.and_eq_true, decide_eq_true_eq] at hhead
+  obtain ⟨⟨⟨⟨-, -⟩, hpt⟩, -⟩, -⟩ := hhead
+  refine ⟨fun x hx => ?_, fun y hy => ?_, ?_⟩
+  · -- 1. Every point is achieved by its plan.
+    obtain ⟨P, hPx⟩ := exists_mem_zip_of_mem hplans.1 hx
+    obtain ⟨hok, hcost, hmk⟩ := hplans.2 _ hPx
+    exact ⟨P, hok, Prod.ext hcost hmk⟩
+  · -- 2–4. Every feasible plan is weakly dominated.
+    obtain ⟨P, hP, rfl⟩ := hy
+    refine exists_le_of_gapsOK bound _ C.front C.gaps
+      (fun g hg M hM => hbound g hg hP M hM) hgaps (hfast hP) (fun x hx => ?_)
+    simp only [lastOK] at hlast
+    rw [Option.mem_def] at hx
+    rw [hx] at hlast
+    simp only [decide_eq_true_eq] at hlast
+    rw [hlast]
+    exact hP.minOf_le_cost_emin C.c hpt
+  · -- The points are pairwise incomparable.
+    refine (pairwise_of_strictlyMonotone hmono).imp fun {a b} hab => ⟨fun hle => ?_, fun hle => ?_⟩
+    · exact absurd (Prod.le_def.mp hle).1 (not_le.mpr hab.2)
+    · exact absurd (Prod.le_def.mp hle).2 (not_le.mpr hab.1)
+
 /-- **The obligations of the v2 checker, with the plans' feasibility as a hypothesis.** The
 header, the monotone points, the last cost and the bounds are the checker's; obligation 1 is
 stated for the table `dc`: one plan per point, each feasible on `C.network dc` with the point's
@@ -713,103 +849,15 @@ theorem sound_of_obligations (hhead : C.headerOK = true)
     IsParetoFront (achievable (C.network dc) C.c C.t C.p) C.front := by
   rw [boundsCheck_eq, Bool.and_eq_true] at hbounds
   obtain ⟨hfast, hgaps⟩ := hbounds
-  simp only [headerOK, Bool.and_eq_true, decide_eq_true_eq] at hhead
-  obtain ⟨⟨⟨⟨-, hp⟩, hpt⟩, -⟩, -⟩ := hhead
-  -- Every bound named in the certificate is a lower bound.
-  have hbound : ∀ g : Kind2, (g.isPrice = true → C.usesPrice = true) →
-      ∀ {P : Plan C.n C.t C.p}, Feasible (C.network dc) P →
-      ∀ M, planMakespan P < M → C.bound g M ≤ (planCost C.c P : WithTop ℕ) := by
-    intro g hg P hP M hM
-    cases g with
-    | relaxed => exact C.relaxedWith_le hpt _ hP hM
-    | roles => exact C.rolesWith_le hD hP hM
-    | lagrangian mu => exact C.lagWith_le hD mu hP hM
-    | balanced => exact C.balWith_le hD hp hpt hP hM
-    | search => exact C.searchWith_le hD hP hM
-    | price level q prices =>
-      exact C.priceWith_le (hPr (hg rfl)) hp level q prices hP hM
-    | _ => exact bot_le
-  have hno : ∀ g : Kind2, g.isPrice = false → g.isPrice = true → C.usesPrice = true :=
-    fun g hf ht => absurd (hf ▸ ht) (by decide)
-  refine ⟨fun x hx => ?_, fun y hy => ?_, ?_⟩
-  · -- 1. Every point is achieved by its plan.
-    obtain ⟨P, hPx⟩ := exists_mem_zip_of_mem hplans.1 hx
-    obtain ⟨hok, hcost, hmk⟩ := hplans.2 _ hPx
-    exact ⟨P, hok, Prod.ext hcost hmk⟩
-  · -- 2–4. Every feasible plan is weakly dominated.
-    obtain ⟨P, hP, rfl⟩ := hy
-    refine exists_le_of_gapsOK C.bound _ C.front C.gaps
-      (fun g hg M hM => hbound g (fun _ => by
-        simp only [usesPrice, Bool.or_eq_true, List.any_eq_true]
-        exact .inr ⟨g, hg, by assumption⟩) hP M hM) hgaps (fun x hx => ?_) (fun x hx => ?_)
-    · rw [Option.mem_def] at hx
-      simp only [fastestOK, hx] at hfast
-      by_cases h0 : x.2 = 0
-      · rw [h0]
-        exact Nat.zero_le _
-      simp only [h0, decide_false, Bool.false_or] at hfast
-      cases hk : C.fastest with
-      | closed =>
-        rw [hk] at hfast
-        simp only [Bool.and_eq_true, decide_eq_true_eq, symmetric] at hfast
-        have hS : (C.network dc).dbar = (C.network dc).d := funext fun i => (hfast.1 i).symm
-        rw [hfast.2]
-        exact hP.minOf_le_makespan hS C.c hp hpt
-      | relaxed =>
-        rw [hk] at hfast
-        simp only [decide_eq_true_eq] at hfast
-        by_contra hlt
-        push Not at hlt
-        have := hbound .relaxed (hno _ rfl) hP x.2 hlt
-        rw [hfast] at this
-        exact absurd this (by simp)
-      | roles =>
-        rw [hk] at hfast
-        simp only [decide_eq_true_eq] at hfast
-        by_contra hlt
-        push Not at hlt
-        have := hbound .roles (hno _ rfl) hP x.2 hlt
-        rw [hfast] at this
-        exact absurd this (by simp)
-      | balanced =>
-        rw [hk] at hfast
-        simp only [decide_eq_true_eq] at hfast
-        by_contra hlt
-        push Not at hlt
-        have := hbound .balanced (hno _ rfl) hP x.2 hlt
-        rw [hfast] at this
-        exact absurd this (by simp)
-      | search =>
-        rw [hk] at hfast
-        simp only [decide_eq_true_eq] at hfast
-        by_contra hlt
-        push Not at hlt
-        have := hbound .search (hno _ rfl) hP x.2 hlt
-        rw [hfast] at this
-        exact absurd this (by simp)
-      | work =>
-        rw [hk] at hfast
-        simp only [Bool.and_eq_true, decide_eq_true_eq] at hfast
-        rw [hfast.2]
-        exact hW hk hfast.1 hP
-      | price level q prices =>
-        rw [hk] at hfast
-        simp only [Bool.and_eq_true, decide_eq_true_eq] at hfast
-        obtain ⟨⟨htri, hlev⟩, hok⟩ := hfast
-        have hu : C.usesPrice = true := by simp [usesPrice, hk, Kind2.isPrice]
-        have := lt_makespan_of_priceFastOK (N := C.network dc) (hPr hu htri) hp hok hP
-        omega
-      | _ => rw [hk] at hfast; simp at hfast
-    · simp only [lastOK] at hlast
-      rw [Option.mem_def] at hx
-      rw [hx] at hlast
-      simp only [decide_eq_true_eq] at hlast
-      rw [hlast]
-      exact hP.minOf_le_cost_emin C.c hpt
-  · -- The points are pairwise incomparable.
-    refine (pairwise_of_strictlyMonotone hmono).imp fun {a b} hab => ⟨fun hle => ?_, fun hle => ?_⟩
-    · exact absurd (Prod.le_def.mp hle).1 (not_le.mpr hab.2)
-    · exact absurd (Prod.le_def.mp hle).2 (not_le.mpr hab.1)
+  have hhead' := hhead
+  simp only [headerOK, Bool.and_eq_true, decide_eq_true_eq] at hhead'
+  obtain ⟨⟨⟨⟨-, hp⟩, hpt⟩, -⟩, -⟩ := hhead'
+  refine C.front_of_bounds hhead hmono hlast dc hplans C.bound hgaps
+    (fun g hg P hP M hM => C.bound_le hp hpt hD g (fun hpr => hPr (by
+      simp only [usesPrice, Bool.or_eq_true, List.any_eq_true]
+      exact .inr ⟨g, hg, hpr⟩)) hP hM)
+    fun hP => C.le_makespan_of_fastestOK hp hpt hD hW
+      (fun hf => hPr (by simp [usesPrice, hf])) hfast hP
 
 /-- **Soundness of the v2 checker, in terms of what its bounds use of the central table.** If
 `check` accepts a certificate, its points are exactly the Pareto front of every feasible plan,

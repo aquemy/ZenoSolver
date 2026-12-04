@@ -587,7 +587,9 @@ void testBracket(const std::string& fixtures)
         {
             check(!zeno::noCertificateReason(f.in, on).has_value(), "no obstacle to the certificate: " + where);
             const zeno::Certificate made = zeno::makeBracketCertificate(f.in, on);
-            check(made.central.empty() == !on.fliesCentral(), "central flights are listed exactly when flown: " + where);
+            check(made.central.empty() == !(on.fliesCentral() || on.usesPriceCentral()), "central flights are listed exactly when flown, or when a price bound is verified on them: " + where);
+            for(const zeno::CentralEntry& e : zeno::centralFlightsOf(f.in, on.plans))
+                check(std::ranges::find(made.central, e) != made.central.end(), "the flights flown are listed: " + where);
             for(const zeno::CentralEntry& e : made.central)
                 check(e.i < e.j && e.duration == f.in.centralFlight(e.i, e.j), "an entry is the table's: " + where);
             std::stringstream text;
@@ -625,7 +627,21 @@ void testExamples(const char* dump)
     options.plans = true;
     const zeno::BracketResult r61 = zeno::solveBracket(ex61, options);
     check(asPoints(r61.upper) == Points{{29, 15}, {12, 16}, {4, 18}}, "Example 6.1:" + show(asPoints(r61.upper)));
-    check(!certified(ex61, r61), "Example 6.1: the fastest point (15) is above every bound, so the front stays a bracket");
+    // The fastest point (15) is above every bound verified on the least table that (T) allows; the
+    // price bound on the instance's own central flights certifies it (switch price-central), and
+    // the certificate then lists the flights it relies on.
+    check(certified(ex61, r61) && r61.fastestPriceCentral && !r61.priceCentral.empty(),
+          "Example 6.1: the fastest point (15) is certified by prices on the instance's central flights");
+    {
+        const zeno::Certificate cert61 = zeno::makeBracketCertificate(ex61, r61);
+        const zeno::CertificateCheck verdict61 = zeno::checkCertificate(cert61);
+        check(cert61.fastest == zeno::GapBound::PriceCentral && cert61.central == r61.priceCentral && verdict61.ok && verdict61.priceCentral >= 1,
+              "Example 6.1: the certificate lists the central flights and is accepted");
+    }
+    options.switches.priceCentral = false;
+    check(!certified(ex61, zeno::solveBracket(ex61, options)),
+          "Example 6.1 without the price bound on the instance's flights: the fastest point (15) is above every bound, so the front stays a bracket");
+    options.switches.priceCentral = true;
     options.switches.runConfigs = false;
     check(asPoints(zeno::solveBracket(ex61, options).upper) == Points{{12, 16}, {4, 18}}, "Example 6.1 without the run configurations");
     options.switches.runConfigs = true;

@@ -121,7 +121,8 @@ Timings on an Apple-silicon laptop (M4 Max), for the compiled checker
 `test/certificates/` holds two groups:
 
 * `accepted/`: certificates written by the C++ solver, with `relaxed` and `forest` gaps (and
-  version 2 certificates, below; `v2-central-*` list central flights);
+  version 2 certificates, below; `v2-central-*` list central flights, and `v2-price-central-*`
+  verify a price bound on them);
 * `rejected/`: corrupted copies, each with a comment saying what was broken:
   * a wrong cost, a wrong duration, a broken passenger route;
   * asymmetric durations, a missing `S`, non-monotone points;
@@ -144,7 +145,15 @@ Timings on an Apple-silicon laptop (M4 Max), for the compiled checker
     (`accepted/v2-central-ex510.cert`, whose first plan flies from city 2 to city 1) without its
     block `central` (`v2-central-leg.cert`), with the central leg one longer, with the entry
     changed, below what the listed `T` allows, with its cities out of order, listed twice, with a
-    passenger of another plane on the central leg, with `fastest odd`, and under version 1.
+    passenger of another plane on the central leg, with `fastest odd`, and under version 1;
+  * version 2, the kind `price-central` (`v2-price-central-*`): a certificate whose fastest point
+    rests on prices verified on two listed central flights that no plan flies
+    (`accepted/v2-price-central-n4.cert`) without its block, with one entry removed, with a
+    listed duration lowered to the least one that (T) allows, or below it, with a pair listed
+    twice, with the kind renamed `price`, without `T`, at the wrong level, with `q = 0`, without
+    its prices; and one with two `price-central` gaps (`accepted/v2-price-central-gaps.cert`)
+    without the entry that no plan flies, with the prices of a gap halved, with a gap renamed
+    `price`.
 
 The `v2-*` certificates are version 2 certificates of non-symmetric instances (`relaxed`,
 `roles`, `lagrangian`, `balanced` and `search` bounds; `v2-search-prop65.cert` is the
@@ -170,12 +179,14 @@ The files of `ZenoFront/` are grouped by directory. `ZenoFront.lean` imports all
 | `Solver/` | The verified solver; §7 |
 | `Checker/` | The plan simulator, the certificate checkers and their soundness, the parser |
 | `Extensions/` | General flight graphs, rational and real times |
-| `Examples/` | The kernel-checked examples and counterexamples; nothing outside imports them |
+| `Threads/` | §5: thread configurations (Definition 5.23 to Corollary 5.25) |
+| `Examples/` | The kernel-checked examples and counterexamples |
 
 The grouping moves whole files. A directory imports only the directories above it in this table,
-with three exceptions, which go when the files concerned are split: `Symmetric/Achievability`
-imports `Scheduled/NonSymmetric`, `NoHandover/NoHandover` imports `Solver/Solver`, and
-`Bounds/PriceBound` imports `Extensions/Graph`.
+with four exceptions: `Symmetric/Achievability` imports `Scheduled/NonSymmetric`,
+`NoHandover/NoHandover` imports `Solver/Solver`, `Bounds/PriceBound` imports `Extensions/Graph`
+(these three go when the files concerned are split), and `Threads/NonVacuity` imports
+`Examples/Shuttle`, the only import of an example from outside `Examples/`.
 
 | File | Content | Main declarations |
 |---|---|---|
@@ -204,6 +215,7 @@ imports `Scheduled/NonSymmetric`, `NoHandover/NoHandover` imports `Solver/Solver
 | `ZenoFront/Solver/Solver.lean` | `E(T)`, the exactness of the σ-DP, the front from the breakpoints of `E` (Proposition 6.3), the verified solver | `minCost`, `sigmaBoundAt_eq_minCost`, `minimal_achievable_iff_minCost_hub`, `solveFront`, `solveFront_isParetoFront_hub` |
 | `ZenoFront/NoHandover/NoHandover.lean` | Plans without hand-over (§5, Definition 5.14 to Corollary 5.18; §6, Proposition 6.10 and Theorem 6.11): the crossing bound and the returns (Lemma 5.15), the converse to odd partitions under (H) or (A1-NS), for the variant too, achievability by crossings, the front, one plane, `E_odd` and its DP over odd groups, the verified solver `solveFrontNH` | `NoHandover`, `Network.wcross`, `oddPoints`, `exists_cross_landing`, `exists_returns`, `FeasibleAnywhere.exists_oddPartition_hub`, `exists_noHandover_plan`, `minimal_achievableNH_iff_oddPoints_hub`, `minCostOdd`, `oddCost_eq_minCostOdd`, `solveFrontNH`, `solveFrontNH_isParetoFront_hub` |
 | `ZenoFront/Bounds/Guarantees.lean` | Guarantees for every central table under the hub triangles, crossed pairs of cities included (§5, Theorems 5.21 and 5.22; §3, Proposition 3.9): with as many planes as passengers, under (H), the front is that of the points `(t · c x, w x)` of the cities; when `p` divides `t`, under (T) and with hub durations at least 1, the fastest point of the front, by the case of equality of the work bound; the work bound rounded per plane | `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`, `minimal_achievable_iff_crossPoints_of_eq`, `fastest_makespan_of_dvd`, `Feasible.fastest_cost_of_dvd`, `fastest_point_of_dvd`, `workBoundPlus`, `Feasible.workBoundPlus_le_makespan` |
+| `ZenoFront/Threads/` | Thread configurations (§5, Definition 5.23, Theorem 5.24, Corollary 5.25): the front for `p` planes and `p + r` passengers under (AΔ) with flights of at least 1 between different locations. `Config` (the definition), `ConfigPlan`, `ConfigPax` (a configuration is flown by a plan), `Shortest` (a way is a shortest route under (AΔ)), `System`, `OfPlan`, `Moves`, `Normal` (thread systems on legs, the threads of a plan, their normal form), `Extract`, `Front` (the configuration of a plan, the front), `Examples`, `NonVacuity` (kernel-checked instances) | `ThreadConfig`, `ThreadConfig.Valid`, `ThreadConfig.IsTimetable`, `threadPoints`, `ThreadConfig.exists_plan`, `Network.Positive`, `ThreadSys`, `Feasible.exists_threadSys`, `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`, `Feasible.exists_threadConfig`, `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, `Shuttle.minimal_threadPoints` |
 | `ZenoFront/Symmetric/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/Bounds/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/Symmetric/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -218,6 +230,7 @@ imports `Scheduled/NonSymmetric`, `NoHandover/NoHandover` imports `Solver/Solver
 | `ZenoFront/Checker/CheckerV2.lean` | Format v2 (non-symmetric): certificates, `check` and its test of alignment, soundness under schedulable domination and under (A1-NS), with `fastest work` under the hub triangles (Theorem 8.9), and with `price` (Theorem 8.10) | `Kind2`, `Cert2`, `Cert2.check`, `Cert2.aligned`, `Cert2.check_sound_of_workBounded`, `Cert2.check_sound_of_schedDominated`, `Cert2.check_sound_A1NS`, `Cert2.check_sound`, `Cert2.check_sound_work`, `Cert2.priceWith_le`, `Cert2.price_of_check` |
 | `ZenoFront/Checker/CheckerOnePlane.lean` | Format v2 one-plane certificates (Theorem 8.11): the kind `odd` under `H`, the hub triangles through `C_I`, for any `d̄`; the checker tests that there is one plane | `Cert2.checkOdd`, `Cert2.oddBound_le`, `Cert2.checkOdd_sound`, `Cert2.checkOdd_sound_A1NS`, `Cert2.one_of_checkOdd`, `Cert2.checkOdd_eq_false_of_two_planes` |
 | `ZenoFront/Checker/CheckerCentral.lean` | Format v2 certificates that list central flights (Theorem 8.12): the simulation with legs between central cities of the listed durations, the test of the entries against the listed assumptions, soundness for the tables that agree with the entries, and a table that does | `CentralCert`, `CentralAgrees`, `planOKC`, `planOKC_feasible`, `CentralCert.check`, `CentralCert.check_sound_listed`, `CentralCert.check_sound_tri`, `CentralCert.exists_table` |
+| `ZenoFront/Checker/CheckerCentralPrice.lean` | The price bound verified on the listed central flights (Theorem 8.13): where the walk and route bounds of another network hold, the table of a certificate against the tables that agree with its entries, the checker with the kind `price-central`, its soundness, and that it is `CentralCert.check` on a certificate without the kind | `Network.PriceBoundedBy`, `Network.PriceBoundedBy.of_dc_le`, `SchedDominated.priceBoundedBy`, `CentralCert.table_le_of_agrees`, `CentralCert.checkPrice`, `CentralCert.checkPrice_sound_listed`, `CentralCert.checkPrice_sound_tri`, `CentralCert.checkPrice_eq_check`, `CentralCert.exists_table_of_checkPrice` |
 | `ZenoFront/Checker/CheckerAligned.lean` | Format v2 certificates that list `T+AL` (Theorem 8.8): soundness under the hub triangles (T); every certificate, in particular one that uses `price`, under (T) (Theorem 8.10(c)) | `Cert2.check_sound_aligned`, `Cert2.check_sound_aligned_ATri`, `Cert2.check_sound_listed`, `Cert2.check_sound_price` |
 | `ZenoFront/Scheduled/NonSymmetric.lean` | (A1-NS), splitting central flights, role loads | `Network.A1NS`, `Feasible.split`, `RoleConfig.roleLoad` |
 | `ZenoFront/Bounds/RoleBound.lean` | The `roles` bound (role relaxation), memoised | `roleLayers`, `rolesBoundAt`, `rolesBoundAt_le_totalCost` |
@@ -246,6 +259,7 @@ imports `Scheduled/NonSymmetric`, `NoHandover/NoHandover` imports `Solver/Solver
 | `ZenoFront/Examples/Greedy.lean` | Proposition 4.8: the per-PPP greedy of both papers is not exact | `Greedy.evocop_misses_lpt`, `Greedy.arxiv_misses_lpt`, `Greedy.arxiv_misses_p3First`, `Greedy.evocop_reaches_p3First` |
 | `ZenoFront/Examples/Ex413.lean` | Example 4.7: the triangles through a hub cannot be dropped | `Ex413.plan_feasible`, `Ex413.not_admissible_le`, `Ex413.not_isParetoFront` |
 | `ZenoFront/Examples/Prop65.lean` | Proposition 5.7: harmful waiting | `Prop65.prop65`, `Prop65.harmful_waiting` |
+| `ZenoFront/Examples/Prop65/Search.lean`, `SearchOpts.lean`, `Search0.lean`, `Search29.lean`, `Search58.lean`, `Roles.lean` | Proposition 5.7: the instance and its search; the kernel checks, in files that import only what they need so that they are built in parallel (the options, the eight pieces of the search, the role-load bound) | `Prop65.search73`, `Prop65.opts73_eq`, `Prop65.search73_0` to `Prop65.search73_83`, `Prop65.rolesBound_73`, `Prop65.cheapest_roleConfig` |
 | `ZenoFront/Examples/Ex611.lean` | Example 5.9: the reduction of arXiv §2.4 misses the front | `Ex611.reduced_front`, `Ex611.fronts_differ` |
 | `ZenoFront/Examples/PropI.lean` | Example 4.6: a Pareto-optimal plan with more than `2t − p` landings | `PropI.plan9_pareto` |
 | `ZenoFront/Examples/Shuttle.lean` | Example 5.10: the shuttle construction of arXiv §3.3 misses the front; the work bound and the price bound on its instance; the instance is not aligned and the conclusion of Theorem 5.12 fails on it | `Shuttle.shuttle_misses`, `Shuttle.fastest_makespan`, `Shuttle.front_point`, `Shuttle.net_not_aligned`, `Shuttle.not_schedDominated` |
@@ -647,6 +661,38 @@ cites (`_ATri` for (AΔ)).
   `Feasible.work_bound_div`). `workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ`
   (**Proposition 3.9(b)**): for `p ≥ 1`, `workBound ≤ workBoundPlus ≤ workBound + 1`.
 
+**Thread configurations (`Threads/`)**
+
+* `ThreadConfig`, `ThreadConfig.Valid`, `ThreadConfig.IsTimetable`, `ThreadConfig.arrival`,
+  `ThreadConfig.makespan`, `ThreadConfig.landings`, `threadPoints` (**Definition 5.23**): `r` return
+  routes `C_G → y₁ → … → C_I` through distinct cities, the block of every plane (the flights of the
+  routes that it flies, in order), a city for every connection; a timetable; the latest arrival; the
+  makespan, least over the timetables and attained (`exists_isTimetable_of_makespan_eq`).
+* `ThreadConfig.exists_plan`, `threadPoints_subset_achievable` (**Theorem 5.24(a)**): a valid
+  configuration with a timetable is flown by a feasible plan with `p` planes and `p + r`
+  passengers, its landings and the latest arrival as makespan, for every network. The passengers
+  are the tracks of a partial injection on the ways of the planes (`ThreadConfig.Valid.next`).
+* `Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` (**Theorem 5.24(b)**): under
+  `Network.ATri` and `Network.Positive` (at least 1 between two different locations), every
+  feasible plan gives a valid configuration with a timetable, no later, with landings among the
+  plan's. The proof is on legs: `Feasible.dropLoops` (no leg from a location to itself),
+  `Feasible.exists_threadSys` (the threads of a plan, a `ThreadSys` on its legs),
+  `ThreadSys.OK.shortcut`, `ThreadSys.OK.loop`, `ThreadSys.OK.delay` (three moves),
+  `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec` (the normal form),
+  `Network.ATri.hop_add_le_endTime` (a way is a shortest route) and
+  `ThreadSys.OK.exists_threadConfig` (the configuration).
+* `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`,
+  `minimal_achievable_iff_threadMakespanPoints`, `achievable_le_iff_threadPoints`
+  (**Corollary 5.25**): the front is that of the thread configurations.
+* `Shuttle.exists_threadConfig`, `Shuttle.minimal_threadPoints`, `Shuttle.threadConfig_makespan`
+  (`Threads/NonVacuity.lean`): on Example 5.10, whose two cities are crossed and whose plan flies a
+  central flight, the theorem gives a configuration, `(15, 8)` is a minimal point of the thread
+  configurations, and the configuration of the plan has makespan `8`.
+  `ThreadExamples.TwoThreads.mem_achievable`: Example 2.2 of the working paper, two routes.
+* Not formalised: the flow lemmas of the working paper as written, its longest-path formula for
+  the makespan, its counts. The plan of the formalisation is
+  `doc/theory/thread-configurations-lean.md`.
+
 **Forest bound (`AdmissibleBound.lean`)**
 
 * `groupOption_le_cost`: a group with witness set `H` costs at least
@@ -805,6 +851,29 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   plans' feasibility as a hypothesis. `CentralCert.exists_table`: under `T` or `T+AL` some table
   agrees with the entries and satisfies (T), since the checker rejects an entry below what a
   listed assumption allows.
+* `CentralCert.checkPrice_sound_listed` (**the price bound on listed central flights**, Theorem
+  8.13, `CheckerCentralPrice.lean`): if `CentralCert.checkPrice` accepts a certificate with a block
+  `central`, its points are the Pareto front of the feasible plans for every central table that
+  agrees with the listed entries and satisfies the listed assumptions: the statement of
+  `CentralCert.check_sound_listed`. `checkPrice` is `CentralCert.check` with one more kind of
+  bound, `price-central` (`Kind2.priceCentral`), the price bound of Proposition 3.8 computed and
+  checked on `CentralCert.priceNet`: the hub durations of the certificate and its table
+  (`CentralCert.table`), the listed duration for a listed pair of cities and the least duration
+  that (T) allows for the others. `Network.PriceBoundedBy N' N t p` says that walk and route
+  bounds of `N'` bound the plans of `N` (`Network.PriceBounded N` is the case `N' = N.triLower`);
+  it holds when `N'` has the hub durations of `N` and a central table that is nowhere longer
+  (`Network.PriceBoundedBy.of_dc_le`, Proposition 3.8(b)), and a table that agrees with the entries
+  and satisfies (T) is nowhere below the certificate's table (`CentralCert.table_le_of_agrees`).
+  A `price-central` gap needs `T` or `T+AL` (`CentralCert.priceCentral_of_checkPrice`), and so does
+  `fastest price-central` with a first makespan other than 0
+  (`CentralCert.fastest_priceCentral_of_checkPrice`). `Cert2.check` and `CentralCert.check` give
+  the kind no bound, and their theorems are unchanged in statement:
+  `Cert2.sound_of_obligations` is now proved from `Cert2.bound_le` (every bound of the checker is
+  a lower bound), `Cert2.le_makespan_of_fastestOK` (obligation 2) and `Cert2.front_of_bounds` (the
+  obligations imply the front, for any family of gap bounds), which `checkPrice` shares.
+  `CentralCert.checkPrice_eq_check`: on a certificate that does not use the kind, `checkPrice` is
+  `check`. `CentralCert.exists_table_of_checkPrice`: under `T` or `T+AL` the certificate's table
+  agrees with the entries and satisfies (T).
 * `Cert2.checkOdd_sound` (**soundness on one-plane certificates**, Theorem 8.11,
   `CheckerOnePlane.lean`): a one-plane certificate has the kind `odd` for its fastest point and
   every gap, and lists `H`. `Cert2.checkOdd` tests that there is one plane
@@ -1104,4 +1173,6 @@ needed for soundness: the plan of every listed point is checked by simulation.
 - [x] `price`: the price bound of Proposition 3.8 on gaps and on the fastest point, checked on the
       least table that (T) allows, under `T` or `T+AL` (`Cert2.check_sound_price`, Theorem 8.10),
       also for instances with a crossed pair of cities.
+- [x] `price-central`: the same bound checked on the central flights that the certificate lists,
+      for the tables that agree with them (`CentralCert.checkPrice_sound_listed`, Theorem 8.13).
 - [ ] Simulation with waiting.

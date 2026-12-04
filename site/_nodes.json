@@ -398,6 +398,27 @@
 "class": "ok",
 "where": "§5"
 },
+"Definition 5.23": {
+"anchor": "node-definition-5-23",
+"title": "Definition 5.23 (thread configurations)",
+"lean": "Lean definition",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.24": {
+"anchor": "node-theorem-5-24",
+"title": "Theorem 5.24 (thread configurations and plans)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.25": {
+"anchor": "node-corollary-5-25",
+"title": "Corollary 5.25 (the front for $t = p + r$)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",
@@ -576,6 +597,13 @@
 "Theorem 8.12": {
 "anchor": "node-theorem-8-12",
 "title": "Theorem 8.12 (v2 checker, certificates that list central flights, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
+},
+"Theorem 8.13": {
+"anchor": "node-theorem-8-13",
+"title": "Theorem 8.13 (v2 checker, the price bound on listed central flights, H3)",
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"

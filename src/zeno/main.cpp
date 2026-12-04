@@ -53,6 +53,12 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           checked by simulation; they add points and no bound, and the
           certificate of a front with such a plan lists the central
           flights the plans fly.
+          Under the hub triangles (T), a gap or a fastest point that the
+          price bound (Proposition 3.8) leaves open on the least central
+          table that (T) allows is tried on the instance's own central
+          flights; the front is then exact for the central tables that
+          agree with the central flights the bound relies on, which stderr
+          names and the certificate lists (Theorem 8.13).
           Exact for a non-symmetric instance with one plane whose central
           flights satisfy the hub triangles through C_I (H), crossed
           durations included (Corollary 5.18; in Lean,
@@ -69,7 +75,9 @@ check     verify a front certificate (doc/certificate-format.md) and print
           triangles through C_I, for one plane, which the checker tests,
           Cert2.checkOdd_sound). A certificate that lists central flights
           (a `central` block) states the front for the central tables that
-          agree with them, CentralCert.check_sound_listed
+          agree with them, CentralCert.check_sound_listed; its bounds of the
+          kind price-central are verified on the listed flights,
+          CentralCert.checkPrice_sound_listed
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -103,7 +111,10 @@ Solver (front):
                        Each is exact: the front does not change. One switch
                        is not an optimisation: run-configs=off drops the plans
                        that fly between central cities (t = p + 1) from the
-                       achieved points of a bracket
+                       achieved points of a bracket. And price-central=off
+                       keeps the price bound on the least central table that
+                       the hub triangles (T) allow: fewer fronts are certified,
+                       and a certified front holds for every table under (T)
   -h, --help           this help
 )";
 
@@ -443,21 +454,38 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                       << (result.run.routeCities == 1 ? " city)" : " cities)");
         std::cerr << "\n";
     }
-    const auto describe = [](const zeno::PriceProof& proof) {
+    // A price bound verified on the listed central flights (switch price-central).
+    const auto onListed = [&](std::size_t i) { return i < result.gapPriceCentral.size() && result.gapPriceCentral[i] != 0; };
+    const auto describe = [&](const zeno::PriceProof& proof, bool listed) {
         return "prices on " + std::to_string(proof.prices.size()) + (proof.prices.size() == 1 ? " flight" : " flights") + ", denominator " +
-               std::to_string(proof.q) + ", verified on the least central table that the hub triangles (T) allow";
+               std::to_string(proof.q) +
+               (listed ? ", verified on the listed central flights" : ", verified on the least central table that the hub triangles (T) allow");
     };
+    if(result.usesPriceCentral())
+    {
+        std::size_t bounds = result.fastestPriceCentral ? 1 : 0;
+        for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+            bounds += onListed(i);
+        std::cerr << "  price bound on the instance's central flights (Theorem 8.13): " << bounds << (bounds == 1 ? " bound is" : " bounds are")
+                  << " verified on " << result.priceCentral.size() << " listed central " << (result.priceCentral.size() == 1 ? "flight" : "flights") << " (";
+        for(std::size_t k = 0; k < result.priceCentral.size(); ++k)
+            std::cerr << (k ? ", " : "") << city(result.priceCentral[k].i) << "-" << city(result.priceCentral[k].j) << " "
+                      << result.priceCentral[k].duration;
+        std::cerr << ") and on the least durations that (T) allows for the others; " << (exact ? "the front is exact" : "these bounds hold")
+                  << " for the central tables that agree with the listed flights and satisfy (T), and a certificate lists them\n";
+    }
     if(fastestByPrice)
         std::cerr << "  price bound (Proposition 3.8): no plan has makespan at most " << fastestMakespan - 1 << ", so the fastest plan found ("
-                  << fastestMakespan << ") is the fastest; " << describe(*result.fastestPrice) << "\n";
+                  << fastestMakespan << ") is the fastest; " << describe(*result.fastestPrice, result.fastestPriceCentral) << "\n";
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
         if(!proved(result.gapProof[i]) && byPrice(i))
         {
-            const zeno::PriceEvaluation e = zeno::evaluatePrice(instance, *result.gapPrice[i], true);
+            const zeno::PriceEvaluation e =
+                zeno::evaluatePrice(instance, *result.gapPrice[i], true, onListed(i) ? result.priceCentral : std::vector<zeno::CentralEntry>{});
             std::cerr << "  gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
                       << " certified by the price bound (Proposition 3.8): a plan with makespan < " << result.upper[i + 1].makespan << " costs at least "
                       << (zeno::isInf(e.bound) ? std::string("infinity") : std::to_string(e.bound)) << " (achieved: " << result.upper[i].cost << "; "
-                      << describe(*result.gapPrice[i]) << ")\n";
+                      << describe(*result.gapPrice[i], onListed(i)) << ")\n";
         }
         else if(result.gapProof[i] != zeno::GapProof::Open && !proved(result.gapProof[i]))
             std::cerr << "  unproved gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
@@ -523,6 +551,12 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         // The linear program of the prices (switch price-program), which each search solves first.
         std::cerr << "price program: searches " << ps.programSearches << ", certified " << ps.programCertified << ", finished without prices "
                   << ps.programWithoutPrices << ", no verdict " << ps.programUnfinished << ", pivots " << ps.pivots << "\n";
+        // The same programs on the instance's central table (switch price-central), for what was left.
+        std::cerr << "price central: searched " << yesNo(ps.centralSearched) << ", gaps tried " << ps.centralGapsTried << ", certified "
+                  << ps.centralGapsCertified << ", fastest tried " << yesNo(ps.centralFastestTried) << ", certified "
+                  << yesNo(ps.centralFastestCertified) << ", pivots " << ps.centralPivots << ", evaluations " << ps.centralEvaluations
+                  << ", evaluations to choose the flights " << ps.centralListEvaluations << ", pairs of cities " << ps.centralPairs
+                  << ", listed for the bounds " << ps.centralListed << ", seconds " << ps.centralSeconds << "\n";
     }
     return 0;
 }
@@ -606,7 +640,15 @@ int runCheck(const std::vector<std::string>& args)
     for(const auto& a : report.relied)
         std::cout << " " << a;
     std::cout << "\n";
-    if(report.centralFlights > 0)
+    if(report.centralFlights > 0 && report.priceCentral > 0)
+        std::cout << "central: the certificate lists " << report.centralFlights << (report.centralFlights == 1 ? " central flight" : " central flights")
+                  << "; a plan flies between central cities only along a listed flight, with the listed duration (checked), "
+                  << report.priceCentral << (report.priceCentral == 1 ? " price bound (Proposition 3.8) is" : " price bounds (Proposition 3.8) are")
+                  << " verified on the listed flights and on the least durations that the hub triangles (T) allow for the others (checked), and "
+                  << "no entry contradicts a listed assumption (checked); the points are the front for the central tables that agree with the "
+                  << "listed flights and satisfy the assumptions; the Lean checker is proved sound for such tables "
+                  << "(CentralCert.checkPrice_sound_listed)\n";
+    else if(report.centralFlights > 0)
         std::cout << "central: the plans fly " << report.centralFlights << (report.centralFlights == 1 ? " listed central flight" : " listed central flights")
                   << " with the listed durations (checked), and no entry contradicts a listed assumption (checked); the points are the front for "
                   << "the central tables that agree with the listed flights and satisfy the assumptions; the Lean checker is proved sound for such "
