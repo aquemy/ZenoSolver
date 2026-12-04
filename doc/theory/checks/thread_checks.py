@@ -987,7 +987,8 @@ def main_selftest(count=12, seed=1):
             theirs = GK.run_front([x for x in I.d], I.db, I.D, I.c, p)
             need(mine == theirs, "r = 1: brute against run_front", I.key(), p, mine, theirs)
     print(f"selftest: r = 1, {count} instances with 2 or 3 cities and costs, p = 1, 2, 3: the front of the thread "
-          f"configurations by enumeration ({cfgs} configurations with a timetable) is the front of the run "
+          f"configurations by enumeration ({cfgs} configurations with a timetable, connections and planes without block on "
+          f"the Pareto-minimal cities) is the front of the run "
           f"configurations of guarantee_checks.py at each")
     cases = levels = 0
     for i in range(count):
@@ -1011,7 +1012,8 @@ def main_selftest(count=12, seed=1):
                         levels += 1
                 Mmin = front[0][1]
                 need(find_config(I, r, p, Mmin - 1) is None and find_config(I, r, p, Mmin) is not None, "search, costs 0")
-    print(f"selftest: r = 2 and 3 on two cities, r = 2 on three: {cases} (instance, r, p); the search answers as the "
+    print(f"selftest: r = 2 on two cities with p = 1, 2, 3; r = 3 on two cities and r = 2 on three with p = 1 (one "
+          f"block) on {max(1, count // 6)} instances each: {cases} (instance, r, p); the search answers as the "
           f"enumeration at {levels} (cost, level) queries on and next to the fronts; {sims} configurations found "
           f"were simulated")
 
@@ -1071,6 +1073,9 @@ def main_least(fam, count, seed, r, procs, nmin=2, nmax=4, K=5, pmin=1, pmax=4, 
           f"{len(rows)} cases ({left} left out, a solve not finished in {LIMIT} s); a thread configuration at the least "
           f"makespan of the flow model at {len(rows) - len(miss)}, none one below at {len(rows) - len(below)}")
     ok = [row for row in rows if row["found"]]
+    print(f"  cases by p: {sorted(Counter(row['p'] for row in rows).items())}; least makespan above the three bounds at "
+          f"{sum(row['M'] > max(row['B'], row['work'], row['seg']) for row in rows)}; flights of the longest route of the "
+          f"configuration found: {sorted(Counter(row['feat']['longest_route'] for row in ok).items())}")
     print(f"  least makespan = return bound B at {sum(row['M'] == row['B'] for row in rows)}, = work bound at "
           f"{sum(row['M'] == row['work'] for row in rows)}, = segment bound at {sum(row['M'] == row['seg'] for row in rows)}")
     ft = Counter()
@@ -1089,7 +1094,7 @@ def main_least(fam, count, seed, r, procs, nmin=2, nmax=4, K=5, pmin=1, pmax=4, 
         print(f"    smallest configuration with an exchange that leaves no timetable within the level: d = {s['d']}, "
               f"dbar = {s['db']}, D = {s['D']}, p = {s['p']}, M = {s['M']}, {s['cfg']}")
     for f in list(FLAGS) + ["nomix+noflight"]:
-        for lo in (1, 2, r + 1):
+        for lo in (1, 2, r + 1, r + 2):
             sel = [row for row in ok if row["p"] >= lo]
             bad = [row for row in sel if not row["sub"][f]]
             s = smallest(bad)
@@ -1230,7 +1235,7 @@ def report_reduction(label, res):
           f"configuration within the level, with landings among the plan's, simulated: {stats['reduced']}")
     if stats["unfinished"]:
         print(f"  left out: {stats['unfinished']} (instance, p), a solve of the flow model not finished in {LIMIT} s")
-    print(f"  closed walks dropped (Lemma 7.1): {stats['closed']}; loops removed (Lemma 3.1): {stats['loops_back']} "
+    print(f"  closed parts cut from a thread, and plans with empty flow left over (Lemma 7.1): {stats['closed']}; loops removed (Lemma 3.1): {stats['loops_back']} "
           f"by waiting back, {stats['loops_forward']} by planes left on the ground; passes of Steps 1 and 2: "
           f"{stats['straighten']}")
     print(f"  the configurations: threads with a common city at {stats['cfg_shared_city']}, with a common flight at "
@@ -1274,14 +1279,15 @@ def scale_one(job):
             continue
         rho, L, y, z = got
         t, p = L, int(rho * L)
+        need(abs(float(rho) - val) < 1e-6, "the exact plan is not the solver's optimum", I.key(), M)
+        if GC.certify_bound(inst, M, "all", arcs, w) == rho:  # the duals, in rationals: no fractional plan has fewer
+            stats["certified"] += 1
         if t > cap:
             stats["too_large"] += 1
             continue
         stats["plans"] += 1
         rs.append(t - p)
-        res = reduce_state(I, state_of_arcs(I, M, p, t, arcs, y, z, stats), stats, fails, f"lp t={t} p={p}")
-        if res is not None:
-            need(len(res[1]["legs"]) == p and len(res[0]["routes"]) == t - p, "planes and threads")
+        reduce_state(I, state_of_arcs(I, M, p, t, arcs, y, z, stats), stats, fails, f"lp t={t} p={p}")
     return dict(stats=dict(stats), fails=trim(fails), rs=rs)
 
 
@@ -1292,10 +1298,11 @@ def main_scale(fam, count, seed, procs, nmin=2, nmax=4, K=5, cap=60, out=None):
     rs = sorted(r for x in res for r in x["rs"])
     print(f"  {stats['levels']} levels: one plane per passenger at {stats['rho1']} (all below the return bound B); "
           f"fewer at the others (all at B or above), where the fractional optimum was made exact and scaled to "
-          f"(t, p) = (L, rho L): {stats['plans']} plans, r = t - p from {rs[0] if rs else '-'} to "
+          f"(t, p) = (L, rho L), rho within 1e-6 of the solver's value at each and proved least by the duals in rationals "
+          f"at {stats['certified']}: {stats['plans']} plans, r = t - p from {rs[0] if rs else '-'} to "
           f"{rs[-1] if rs else '-'} (median {rs[len(rs) // 2] if rs else '-'}); left out: {stats['too_large']} with "
           f"t > {cap}, {stats['not_exact']} not made exact. Each reduced plan is a thread configuration with the "
-          f"same p and t at the same level: the family has the planes per passenger of all plans there")
+          f"same p and t at the same level")
     need(not fails, "the reduction fails on a scaled plan")
 
 
@@ -1452,9 +1459,12 @@ def main_examples():
     need(simulate_config(I, cfg, ev) == (15, 22), "Example 4.4: simulated")
     got = find_config(I, 2, 2, 22, 15)
     need(got is not None and simulate_config(I, got) == (15, 22), "Example 4.4: the search at (15, 22)")
+    need(flow_solve(I, 4, 2, 22)[0] == 15 and flow_solve(I, 4, 2, 21)[0] == 18, "Example 4.4: the flow model")
+    need(flow_solve(Inst(I.d, I.db, GK.no_flights(5), I.c), 4, 2, 22)[0] == 18, "Example 4.4: without central flight")
     print("examples: Example 4.4 of guarantees.md (five cities, t = 4, p = 2): the point (15, 22) of the front is the "
           "thread configuration with the routes C_G, 5, 2, C_I and C_G, 2, C_I, one plane flying 2 -> C_I, 2 -> C_I "
-          "and C_G -> 5, the other 5 -> 2 and C_G -> 2; simulated; the search finds a configuration there too")
+          "and C_G -> 5, the other 5 -> 2 and C_G -> 2; simulated; the search finds a configuration there too; the flow "
+          "model has least cost 15 at 22, 18 at 21, and 18 at 22 without central flight")
     # Example 4.3: the ends of two threads cannot be exchanged at a common city
     I = Inst([4, 5], [4, 3], [[0, 1], [1, 0]])
     cfg = dict(routes=[(1,), (2, 1)], blocks=[[(1, 2), (0, 1)], [(1, 1), (1, 0), (0, 0)]], conn=[[1], []], plain=[])

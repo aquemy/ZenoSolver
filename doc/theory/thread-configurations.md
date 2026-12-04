@@ -22,7 +22,7 @@ simple return threads, whose makespan is the longest path of its precedence grap
 4. observes that, with (i), the proof of the guarantees paper for $r = 1$ goes through for every $r$, once the
    condition that makes $r$ paths the empty flights of a plan is stated for the $r$ paths together (the *packing
    condition*, Definition 1.1). So the conjecture is proved on paper, by that argument: Lemma 3.1 and Theorem 3.2.
-   The proof was written after the data and is run on them, step by step, as an algorithm (§4.2);
+   The proof was written after the first data and is run on plans, step by step, as an algorithm (§4.2);
 5. shows by the smallest examples met that none of the natural restrictions of the family holds (§4.5): threads
    without common city, without common flight, on different planes, with one flight per plane, or all equal.
 
@@ -38,12 +38,12 @@ $x \to x$ are ignored.
 
 | Result | Hypotheses | Status |
 |---|---|---|
-| Lemma 1.2: the plans with plane flow $Y$ and $p + r$ passengers are the thread systems of size $r$ for $Y$ | flights at least 1 | proved (Lemma 7.1 of the guarantees paper, restated) |
+| Lemma 1.2: a plane flow $Y$ has a plan with $p + r$ passengers iff it has a thread system of size $r$ | flights at least 1 | proved (Lemma 7.1 of the guarantees paper, restated) |
 | Definition 2.1: thread configurations; the makespan is a longest path | — | definition |
-| Lemma 3.1: a plan with $t = p + r$ gives one, with landings among its own, whose $r$ threads each visit every location once | flights at least 1 | proved on paper; the reduction ran on TBD plans (§4.2) |
-| Theorem 3.2: (a) a thread configuration with a timetable is flown by a plan; (b) every plan with $t = p + r$ is weakly dominated by one, with landings among the plan's | (b): (AΔ) | proved on paper; checked on TBD least makespans and TBD fronts (§4.1), and the reduction on TBD plans (§4.2, §4.3) |
+| Lemma 3.1: a plan with $t = p + r$ gives one, with landings among its own, whose $r$ threads each visit every location once | flights at least 1 | proved on paper; the reduction ran on 31,234 plans (§4.2, §4.3) |
+| Theorem 3.2: (a) a thread configuration with a timetable is flown by a plan; (b) every plan with $t = p + r$ is weakly dominated by one, with landings among the plan's | (b): (AΔ) | proved on paper; checked on 1,674 least makespans and 683 fronts, 1,593 points (§4.1), and the reduction on 31,234 plans (§4.2, §4.3) |
 | Corollary 3.3: the front for $t = p + r$ is the Pareto set of a finite list of configurations | (AΔ) | proved on paper |
-| Candidate (ii), exchange of ends at a common city | — | false (Example 4.3); not needed |
+| Candidate (ii), exchange of ends at a common city, the planes kept | — | false (Example 4.3); not needed |
 | Restricted families (no common city, no common flight, no plane on two threads, one flight per plane, equal routes) | — | each loses a least makespan (Examples 4.4 to 4.7) |
 
 ## 1. Setting
@@ -56,6 +56,9 @@ that of the landings of $Y$ and its makespan depends on $Y$ only. $H(Y)$ is the 
 flight arcs and the waiting arcs on which $Y \ge 1$, and the reverse $(a, \tau + 1) \to (a, \tau)$ of every waiting
 arc. A path $P$ of $H(Y)$ *uses forward* its flight arcs and its waiting arcs, and *uses in reverse* the waiting
 arcs whose reverse it takes; $\chi_P$ is $1$ on the former, $-1$ on the latter, 0 elsewhere. $w_x = d_x + \bar d_x$.
+The costs $c_x$ are nonnegative, and the hub flights are symmetric as in the note: $C_I \to x$ and $x \to C_I$ last
+$d_x$, $x \to C_G$ and $C_G \to x$ last $\bar d_x$. The central table need not be symmetric in §3 (the script and the
+samples of §4 have symmetric tables only).
 (AΔ) is the triangle inequality on all flights: every flight exists and is a shortest route (the flow paper,
 Lemma 2.1). A plan $\pi'$ *weakly dominates* $\pi$ if its cost and its makespan are at most those of $\pi$.
 
@@ -105,10 +108,18 @@ of
 
 The plane of a block $(f_1, \dots, f_j)$ flies from $C_I$ to the origin of $f_1$, then $f_1$, then to the origin of
 $f_2$, and so on, and after $f_j$ to $C_G$; "to" is nothing if it is already there, the direct flight if there is
-one, and $C_I \to z \to C_G$ through the connection's city $z$ otherwise. A plane without block flies $C_I \to x \to
-C_G$. A *timetable* gives every flight $e^k_i$ a departure $\mathrm{dep}^k_i$ such that the legs of every block
-follow one another from time 0, and
+one, and $C_I \to z \to C_G$ through the connection's city $z$ if it goes from $C_I$ to $C_G$. A list in which a
+plane would need a flight between two cities that does not exist is not a configuration (under (AΔ) every flight
+exists). A plane without block flies $C_I \to x \to C_G$. Let $h(a, b)$ be the duration of "to" from $a$ to $b$: 0 if
+$a = b$, $w_z$ at a connection through $z$, the duration of the direct flight otherwise. A *timetable* gives every
+flight $e^k_i$ a departure $\mathrm{dep}^k_i$ such that, for every block $(f_1, \dots, f_j)$, with $o(f)$ and $v(f)$
+the origin and the destination of $f$,
+$$\mathrm{dep}(f_1) \ge h(C_I, o(f_1)),\qquad \mathrm{dep}(f_{i+1}) \ge \mathrm{dep}(f_i) + \ell(f_i) + h(v(f_i),
+o(f_{i+1}))$$
+(the plane flies each "to" as soon as it can and waits at the origin of its next flight), and, for every route,
 $$\mathrm{dep}^k_{i+1} \;\le\; \mathrm{dep}^k_i + \ell^k_i \qquad (1 \le k \le r,\ 1 \le i < m_k).$$
+The plane of the block arrives in $C_G$ at $\mathrm{dep}(f_j) + \ell(f_j) + h(v(f_j), C_G)$, and a plane without
+block at $w_x$.
 The *makespan* of the configuration is the least latest arrival over its timetables ($\infty$ if it has none), and
 its *cost* that of the landings of its planes.
 
@@ -117,8 +128,7 @@ a flight never ends in $C_G$ and never starts in $C_I$, so a plane goes from $C_
 start of its block or after a flight into $C_I$.
 
 **The makespan is a longest path.** The timetables are the solutions of a system of difference constraints on the
-departures. Let $h(a, b)$ be the duration of "to" from $a$ to $b$: 0 if $a = b$, $w_z$ at a connection through $z$,
-the duration of the direct flight otherwise. The *precedence graph* has a source $s$, a sink $s'$, the flights as
+departures. The *precedence graph* has a source $s$, a sink $s'$, the flights as
 nodes, and the arcs
 
 * $e^k_{i+1} \to e^k_i$ of weight $-\ell^k_i$ (the thread: $\mathrm{dep}^k_i \ge \mathrm{dep}^k_{i+1} - \ell^k_i$);
@@ -129,7 +139,7 @@ nodes, and the arcs
 The configuration has a timetable iff this graph has no cycle of positive weight; then the largest weights of the
 paths from $s$ to the flights are a timetable (the earliest one), and the makespan is the larger of the largest
 weight of a path from $s$ to $s'$ and of the $w_x$ of the planes without block: a maximum of finitely many sums of
-durations. A cycle passes through arcs of threads and of blocks alternately; it is positive when the planes of the
+durations. A cycle has arcs of threads and arcs of blocks; it is positive when the planes of the
 blocks cannot fly their flights in the order of the blocks and also leave each flight of a thread before the
 previous one arrives.
 
@@ -143,8 +153,9 @@ previous one arrives.
   These are two flights of the configuration, each with its departure: one plane flies them at two times, or two
   planes fly them, possibly at the same time. A route may also occur twice: then all its flights do.
 * (F4) *The threads of a plan are not unique.* Two threads of a plan that pass through one node of $N_M$ can exchange
-  their ends there; the empty flow $\sum_k \chi_{P_k}$, hence the plan, does not change. So a plan may be the plan of
-  several configurations, which differ by the routes to which the flights are given.
+  their ends there; the empty flow $\sum_k \chi_{P_k}$, hence the plan, does not change (the two new threads are
+  walks, which may repeat a node: up to closed walks). So a plan may be the plan of several configurations, which
+  differ by the routes to which the flights are given.
 * (F5) *No closed walk.* The empty flow of a plan is $r$ threads and closed walks of empty flights and waits (Lemma
   7.1 of the guarantees paper). A configuration has none; Lemma 1.2(b) drops them without changing the planes.
 * (F6) *No merging and no revisit.* Each flight of a configuration belongs to one route, and each route passes
@@ -209,7 +220,7 @@ shared a flight arc of $Q$ with $P_1$, two planes flew it, and one still does.
 *Rests on:* Lemma 1.2. *New:* the packing condition as the invariant; the surgery is that of Lemma 7.6 of the
 guarantees paper. The proof does not use the central table.
 
-**Theorem 3.2 (thread configurations give the front for $t = p + r$).** Let $t = p + r$, $r \ge 1$.
+**Theorem 3.2 (thread configurations give the front for $t = p + r$).** Let $t = p + r$, $r \ge 1$, and $c \ge 0$.
 
 * (a) A thread configuration with a timetable is flown by a feasible plan with its landings, hence its cost, and
   the latest arrival of the timetable as makespan.
@@ -245,7 +256,8 @@ one, and $C_I \to z \to C_G$ if $a = C_I$ and $b = C_G$, through a city $z$ of a
 these two points that joins $C_I$ to $C_G$. A run from $C_G$ to $C_I$, which is then the only run of its thread, is
 flown as $C_G \to z \to C_I$ through a city $z$ of the run, arriving when the run did. A plane without run flies
 $C_I \to z \to C_G$ through a city $z$ of a segment of its old route that joins $C_I$ to $C_G$. *Times.* Under (AΔ)
-a direct flight is a shortest route, and a route from one hub to the other through $z$ lasts at least $w_z$. So,
+a direct flight is a shortest route, and a route from one hub to the other through $z$ lasts at least the two
+flights through $z$, which last $w_z$ (the hub flights are symmetric). So,
 along its new route, the plane reaches the origin of each of its runs no later than on its old route, hence by the
 time the run began; its new flight leaves no earlier than the run began, as the run lasted at least as long; and it
 reaches $C_G$ by $M$. *Landings.* The landings of the new route are landings of different legs of the old one: the
@@ -292,25 +304,37 @@ block, and Corollary 5.18 of the note gives the front without (AΔ).
 Computations on samples, with 2 to 4 cities; they check the statements and prove none. The families are those of
 §9 of the guarantees paper under (AΔ) with a crossed pair: `line`, `l1`, `metric`, `tree`, `chord`, `map`, and
 `l1_total`, `metric_total`, `chord_total` (every two cities crossed). The oracle is the flow model of `flowplan.py`
-by CP-SAT. The commands are in §6. The data came first; §3 was written after §4.1 showed no miss.
+by CP-SAT. The commands are in §6. §3 was written after the first runs of §4.1 showed no miss.
 
 ### 4.1 The family against the flow model
 
 *Least makespans, $r = 2$.* On 360 instances (40 of each family, 2 to 4 cities), $p = 1, \dots, 4$ and $t = p + 2$
 ($p = 1$ on two cities only): 1,223 cases. At each, the family has a configuration at the least makespan of the flow
-model, found by search and simulated, and none one below (the search is exhaustive). The least makespan is the work
+model, found by search and simulated, and none one below: the search goes through every list of routes and every
+partition into blocks, and prunes only with bounds that hold for every completion (§6; its test against enumeration
+is below, and the reviewer's against a search of its own in §7). The least makespan is the work
 bound $W^+$ at 930 cases, the segment bound at 208, the return bound $B$ at 254, and above the three at 148: there
 the bracket of the guarantees paper does not close, and the family gives the value.
 
-*Least makespans, $r = 3$.* L3TBD
+*Least makespans, $r = 3$.* On 180 instances (20 of each family, 2 or 3 cities), $p = 1, 2, 3$ and $t = p + 3$ ($p
+= 1$ on two cities only): 451 cases, and 6 left out (a solve of the flow model not finished in 150 s). At each, a
+configuration at the least makespan and none one below. The least makespan is above the three bounds at 42.
 
-*Fronts with costs.* F2TBD F3TBD
+*Fronts with costs.* For $r = 2$: 270 instances (30 of each family, 2 to 4 cities), costs 0 to 9, $p = 1, 2, 3$ ($p
+= 1$ on two cities with $\Phi_0 \le 8$ only): 595 fronts (1 left out), 1,381 points. At each point the search finds a
+thread configuration within its level and its cost, and its simulated plan has that cost. 29 of these fronts differ
+from the front without central flight, at 35 points. For $r = 3$: 40 instances (8 of each of `line`, `l1`, `metric`,
+`chord`, `map`, 2 or 3 cities), 88 fronts, 212 points, with the same result; 2 fronts differ from the front without
+central flight.
 
 *The search against enumeration.* For $r = 1$, on 12 instances with 2 or 3 cities, costs, $p = 1, 2, 3$, the front of
-the family computed by enumerating every configuration (STBD configurations with a timetable) is the front of the run
-configurations of `guarantee_checks.py`, which is other code. For $r = 2$ and 3 on two cities and $r = 2$ on three
-(STBD cases), the search used above answers as the enumeration at every point of the front and next to it (STBD
-queries).
+the family computed by enumerating every configuration (16,638 with a timetable, the connections and the planes
+without block on the Pareto-minimal cities) is the front of the run configurations of `guarantee_checks.py`, which
+is other code. The search used above answers as the enumeration at every point of the front and next to it (189
+queries on 40 cases): for $r = 2$ on two cities with $p = 1, 2, 3$, and, with $p = 1$ only (one block, so the
+pruning of the partitions is not exercised) and on 2 instances each, for $r = 3$ on two cities and $r = 2$ on three.
+The enumeration and the search share the evaluation of a configuration; §7 reports the comparison with a search and
+an evaluator written by the reviewer.
 
 **No miss was found**: no least makespan and no point of a front of the flow model without a thread configuration,
 and no configuration better than the flow model.
@@ -322,14 +346,15 @@ closed walks (Lemma 1.2(b)); the loops of each thread are removed one at a time,
 3.1), and the packing condition is checked after each removal; the runs are given to planes and flown directly
 (Steps 1 and 2 of Theorem 3.2), with the three time claims of Step 2 checked on every plane and the packing condition
 on the new threads; this is repeated while a thread waits forward (Step 3). The configuration read at the end is
-evaluated by the longest path, its landings are compared with the plan's, and its plan is simulated.
+evaluated by the longest path, its landings are compared with the plan's, and its plan is simulated. The landings
+and $Y' \le Y$ are checked at the end, as counts per city, not after each step.
 
 | Plans | Number | Result |
 |---|---|---|
-| least-cost plans at the points of the fronts of the flow model and plans drawn with random objectives (extra flights, loops, closed walks), $r = 2$, 270 instances | N2TBD | N2RTBD |
-| the same, $r = 3$, 135 instances | N3TBD | N3RTBD |
+| least-cost plans at the points of the fronts of the flow model (2,192) and plans drawn with random objectives (4,106: extra flights, loops, closed walks), $r = 2$, 270 instances | 6,298 | all reduced; 541 loops removed by waiting back, 23 by planes left on the ground |
+| the same, $r = 3$, 75 instances (15 of each of `line`, `l1`, `metric`, `chord`, `map`); one (instance, $p$) left out | 1,427 | all reduced; 202 and 5 loops removed |
 | plans drawn far from a configuration, without solver: return walks that come back to cities, flights dealt at random to 1 to 4 planes and delayed at random, threads that wait forward; $r = 1, \dots, 4$ (12,084, 5,918, 2,494 and 894 plans), 300 instances | 21,390 | all reduced; 1,089 loops removed by waiting back and 136 by planes left on the ground; Step 3 needed at 295 |
-| the scaled fractional optima of §4.3, $r$ up to 27 | 2,119 | all reduced; 197 closed walks dropped, 22 loops removed |
+| the scaled fractional optima of §4.3, $r$ up to 27 | 2,119 | all reduced; 22 loops removed |
 
 So candidates (i) and (iii) hold on every plan tried: every loop of a thread was removed with the other threads
 fixed, and the landings of every configuration obtained were among the plan's. The plans of the flow model seldom
@@ -347,9 +372,11 @@ all}(M)$ planes at level $M$ (Proposition 15.1 of the general paper). It is then
 
 Of 4,290 levels, 2,132 have $\rho_{\rm all} = 1$, all below the return bound $B$, and 2,158 have $\rho_{\rm all} <
 1$, all at $B$ or above (Theorem 7.2 of the guarantees paper). At 2,119 of these the scaled plan has $t \le 60$ (39
-are left out), with $r = t - p$ from 1 to 27: $r \ge 2$ at 1,358, $r \ge 5$ at 425, $r \ge 10$ at 132. **Each is
+are left out), with $r = t - p$ from 1 to 27: $r \ge 2$ at 1,358, $r \ge 5$ at 425, $r \ge 10$ at 132. The exact value $\rho$ of each scaled plan is
+within $10^{-6}$ of the solver's, and at all 2,158 levels the dual prices of the linear program, rounded to
+rationals, prove in exact arithmetic that no fractional plan has fewer planes per passenger. **Each scaled plan is
 reduced to a thread configuration with the same $p$, $t$ and level.** So at each of these levels the family reaches
-the number of planes per passenger of all plans: the test finds no gap, hence no counterexample at larger $(t, p)$.
+the number of planes per passenger of all plans: the test finds no gap.
 This is what Theorem 3.2 predicts, since it is stated for every $r$ and the family grows with $r$; the test would
 have caught a family with a bounded number of threads, or a wrong reduction.
 
@@ -360,8 +387,10 @@ have caught a family with a bounded number of threads, or a wrong reduction.
   every loop of §4.2, no failure.
 * **(ii) Two threads that meet can exchange their ends without anyone arriving later: true at a common node, false
   at a common city, not needed.** At a common node of $N_M$ the exchange changes the names of the threads and
-  nothing else (F4). At a common city the two threads are there at different times in general, and the exchanged
-  system need not have a timetable: Example 4.3. On the configurations obtained in §4.2, with the planes kept: X2TBD.
+  nothing else, up to closed walks (F4). At a common city the two threads are there at different times in general, and the exchanged
+  system need not have a timetable: Example 4.3. On the configurations obtained in §4.2, with the planes kept, the exchanged system keeps a timetable within the
+  level at 6,773 of 6,979 exchanges for $r = 2$, 3,266 of 3,974 for $r = 3$, 8,097 of 9,075 on the drawn plans and
+  29,701 of 33,120 on the scaled plans.
   The proof of Theorem 3.2 never compares two threads; it only counts them on each arc.
 * **(iii) The landings of the configuration are a sub-multiset of the plan's: holds.** It is part of Theorem
   3.2(b); on data, at every reduction of §4.2 and §4.3.
@@ -383,10 +412,13 @@ cases with $p \ge 2$ and the 360 with $p = 4$:
 | the routes have no common city | 427 | 79 | Example 4.4 |
 | the routes have no common flight | 449 | 97 | Example 4.4 |
 | no plane flies flights of two routes | 734 | 360 | Example 4.5 |
-| one flight per plane (the chain plans of Proposition 7.3 of the guarantees paper, for each route) | 297 | 297 | Example 4.6 |
+| one flight per plane (the chain plans of Proposition 7.3 of the guarantees paper, for each route); it needs at least 4 planes, so only $p = 4$ counts | — | 297 | Example 4.6 |
 | the routes are equal | 1,079 | 360 | Example 4.7 |
 
-S3TBD
+For $r = 3$, over the 360 cases with $p = 2, 3$: no common city 56, no common flight 56, no plane on two routes 180,
+equal routes 353 (one flight per plane needs 6 planes). At the points of the fronts with costs, on at most three
+cities and $p \ge 2$: for $r = 2$ (906 points) 259, 259, 422 and 808; for $r = 3$ (204 points) 15, 15, 76 and 167.
+With costs the routes differ more often: one thread through the cheap city and one through the fast one.
 
 * **Example 4.4 (a common city, a common flight).** $d = (1, 3)$, $\bar d = (2, 1)$, $d_c = 3$, $t = 4$, $p = 2$: the
   least makespan is 9, with both routes $C_G \to 1 \to C_I$; each plane flies $1 \to C_I$, crosses through city 1 and
@@ -403,12 +435,15 @@ S3TBD
   \to C_I$. With two equal routes it is 29. With costs, Example 2.2 needs two different routes as well.
 
 So "simple" cannot mean more than "each thread simple", and the family cannot be cut to copies of one route. Equal
-routes reach the least makespan at all but one case here; this is a regularity of small cases with costs 0 and
+routes reach the least makespan at all but one case for $r = 2$ and all but 7 for $r = 3$; this is a regularity of small cases with costs 0 and
 nothing is claimed from it (the scaling trap of the general paper, and Example 4.7).
 
 ### 4.6 Under (T) alone
 
-ATBD
+Theorem 3.2(b) is not claimed without (AΔ). On 30 tables of the family `loose` ((T) only; 18 of them violate (AΔ)),
+$r = 2$, $p = 1, 2, 3$: the reduction succeeded on each of the 257 least-cost plans of the fronts, and the search
+found a configuration at each point. No failure was found, as for $r = 1$ (§11 of the guarantees paper); this is a
+small sample and proves nothing.
 
 ## 5. What the solver would gain
 
@@ -420,20 +455,22 @@ ATBD
   central flight. By Theorem 3.2 each better plan of E18 is weakly dominated by a thread configuration with $r$
   routes, so a solver that builds them has these plans. This is a consequence of the theorem, which is on paper;
   E18's own instances were not run here (they are drawn through the solver, which this work does not build). The
-  same situation on the samples of §4.1: G2TBD
+  same situation on the samples of §4.1: 29 of the 595 fronts with $r = 2$ differ from the front without central
+  flight, at 35 points, and each of these points is a thread configuration.
 * **No bound is gained.** A configuration is a plan. The other 95% of the uncertified items lack a bound; thread
   configurations do nothing for them.
 * **The list is long.** For $r = 1$ the solver enumerates routes and partitions of at most $n + 1$ flights. For $r
   = 2$ there are up to $2(n + 1)$ flights and pairs of routes: with four cities, 64 routes, 2,080 pairs and up to 10
   flights. The script does not enumerate: `find_config` inserts the flights one by one into the blocks and prunes
   with the level (the timetable of the blocks built so far, a relaxation that only tightens under (AΔ)) and with the
-  cost. Only the flights with $\omega \le M$ (Theorem 7.2 of the guarantees paper) can occur. In Python it finds a
-  configuration at the least makespan in under 0.1 s on almost every case with 4 cities; on 27 cases with 5 cities
-  ($r = 2$, $p = 3, 4$ and $r = 3$, $p = 3$) it took under 0.1 s at 24 and 3 s, 3 s and 34 s at the others. Proving
+  cost. Only the flights with $\omega \le M$ (Theorem 7.2 of the guarantees paper) can occur. A timing made once, not a
+  check of the script: in Python, on 27 cases with 5 cities ($r = 2$, $p = 3, 4$ and $r = 3$, $p = 3$), it found a
+  configuration at the least makespan in under 0.1 s at 24, and in 3 s, 3 s and 34 s at the others. Proving
   that no configuration exists at a level is what costs.
 * **What cannot be assumed** to shorten the list: §4.5. **What the samples suggest**, without proof: the routes
-  are short (at the least makespans of §4.1 the configuration found has routes of 2 flights at 1,125 cases of 1,223,
-  3 at 90, 4 at 7, 5 at 1) and a plane flies at most 4 flights of the routes.
+  are short (at the least makespans of §4.1 for $r = 2$ the longest route of the configuration found has 2 flights
+  at 1,125 cases of 1,223, 3 at 90, 4 at 7, 5 at 1) and a plane flies at most 4 flights of the routes (6 for $r =
+  3$).
 
 ## 6. Numerical checks
 
@@ -444,8 +481,105 @@ returns is decomposed and simulated by `flowplan.simulate`. The families and the
 built from the timetable and Lemma 1.2(a), and simulated by `flowplan.simulate`, which shares no code with the
 script. These are computations on samples: they check the statements and prove none.
 
-CTBD
+| Run (`python3 thread_checks.py …`) | Cases | Result |
+|---|---|---|
+| `selftest 12 1` | 12 instances, $r = 1$; 40 (instance, $r$, $p$) for $r = 2, 3$ | the front by enumeration is that of `guarantee_checks.run_front` ($r = 1$); the search answers as the enumeration at 189 queries; 63 configurations simulated |
+| `least F 40 21 2 3 2 4 5 1 4`, the nine families | 360 instances, $t = p + 2$, $p \le 4$: 1,223 cases | a configuration at the least makespan at each, none one below; least makespan $= W^+$ at 930, the segment bound at 208, $B$ at 254, above the three at 148; the sub-families of §4.5; 1,283 exchanges of ends on the configurations found, which keep a timetable (the search returns equal routes first) |
+| `least F 20 22 3 3 2 3 5 1 3`, the nine families | 180 instances with 2 or 3 cities, $t = p + 3$, $p \le 3$: 451 cases, 6 left out | the same; above the three bounds at 42 |
+| `fronts F 30 23 2 3 2 4 5 1 3`, the nine families | 270 instances with costs, $t = p + 2$, $p \le 3$: 595 fronts (1 left out), 1,381 points | a configuration within the level and the cost at each point; 29 fronts differ from the front without central flight; the sub-families on at most three cities |
+| `fronts F 8 24 3 3 2 3 5 1 3`, F = `line`, `l1`, `metric`, `chord`, `map` | 40 instances, $t = p + 3$: 88 fronts, 212 points | the same; 2 fronts differ from the front without central flight |
+| `normal F 30 25 2 3 2 4 5 1 4 2`, the nine families | 270 instances, $t = p + 2$: 6,298 plans, 4,106 of them drawn with random objectives | every plan reduced (§4.2) |
+| `normal F 15 26 3 3 2 4 5 1 3 2`, F = `line`, `l1`, `metric`, `chord`, `map` | 75 instances, $t = p + 3$: 1,427 plans, 879 drawn | every plan reduced |
+| `stress 300 28 3 200` | 60,000 draws, 21,390 plans, $r = 1$ to 4 | every plan reduced; 1,089 and 136 loops; Step 3 at 295 |
+| `scale F 40 27 3 2 4 5 60`, F = `line`, `l1`, `metric`, `tree`, `chord`, `map` | 240 instances, 4,290 levels, 2,119 scaled plans, $r$ up to 27 | §4.3 |
+| `ablate 30 29 3` | 30 tables with (T) only, 257 plans | §4.6 |
+| `examples` | Examples 2.2, 4.3 to 4.7; Example 5.10 of the note with $(t, p) = (3, 1), (4, 2), (5, 3), (5, 2), (6, 3)$ | as stated; Example 2.2 against the flow model ($F(22) = 15$, $F(21) = 18$, 18 at 22 without central flight); for Example 5.10 the front of all plans is that of the family |
+
+(The third argument after the family is $r$ and the next the number of processes, which does not change a result.
+The counts that §4 quotes and a mode does not print, by $p$ and for $r = 3$, were read from the files of JSON lines
+that the modes write.)
+
+*What the checks rest on.* The search for the least makespan starts at the bounds $W^+$ and the segment bound of
+the guarantees paper (Theorem 2.6), which are proved on paper and in part in Lean; nothing is looked for below them
+in the modes `fronts` and `normal`. The oracle restricts the passengers to the flights that neither arrive in $C_I$
+nor leave $C_G$, which loses no plan (the note), and reads the central table as symmetric. A solve of the flow
+model that does not finish in 150 s leaves its case out; the count is given. The runs `least` with $r = 2$ and
+most of the runs `normal` with $r = 2$ were made with a limit of 600 s, which none of their solves reached. The
+plans drawn with random objectives are those CP-SAT holds after 0.3 s (1 s in the first of these runs), so their
+number depends on the machine. In `find_config` the pruning uses, for the time, the blocks built so far with every
+hop a shortest route and every connection at $\Phi_0$, and for the cost the landings of the flights of the routes
+and those hops that no later insertion can remove; both are bounds for every completion, and the leaf is evaluated
+exactly. `p = 1` is run on two cities only (with $\Phi_0 \le 8$ in `fronts` and `normal`): the one-plane front is
+Corollary 5.18 of the note.
+
+*Not checked:* more than four cities, except Example 2.2 (five); directed central tables (the reviewer did, §7);
+zero durations; the family against the flow model for $r \ge 4$ (the reduction only: `stress` and `scale`); E18's
+instances; Lemma 3.1 and the steps of Theorem 3.2 as statements about all plans (the reduction runs them on the
+plans above).
 
 ## 7. Review and open points
 
-RTBD
+**Independent adversarial review.** A reviewer who had not taken part in the work was given this paper and the
+script (and the cited statements of the guarantees paper and of the general paper), asked to check every proof line
+by line, to refute the statements with code of its own, and to check that the script tests what the paper says. It
+was interrupted once and resumed. Its verdict: Lemma 1.2, Lemma 3.1, Theorem 3.2(a) and (b) and Corollary 3.3 are
+correct, with three gaps of statement; no counterexample. It re-derived the six arc cases of the packing condition
+in Lemma 3.1 and the well-foundedness of its order, the injection of the landings in Step 2, the count of the planes
+under two threads that wait forward, and that no hop leaves $C_G$ or enters $C_I$; it found that the proofs use
+neither the symmetry of $d_c$ nor $p \le t$.
+
+With its own code (a flow model for directed tables without restriction on the passengers, an evaluator of
+Definition 2.1 written from the text, a search that only appends flights to blocks): least makespans on 181 cases
+($n = 2$, $r = 2, 3$, 160 of them on directed tables), a configuration at the least makespan and none below at
+each; fronts with costs on 535 cases, 889 points, symmetric and directed, $n = 2$ ($r = 2, 3$) and $n = 3$ ($r =
+2$), $p = 2, 3$, no miss and no configuration cheaper than the flow model; its evaluator against `evaluate` on
+60,000 random configurations, no disagreement, and the 32,834 with a timetable are plans (Theorem 3.2(a)); its
+search against `find_config` at 1,686 queries and 1,130 sub-family queries on 113 cases ($n \le 4$, $p \le 4$), no
+disagreement; 47,403 random thread systems given to `normalise` (9,041 with a flight arc shared by two threads, 180
+with a shared forward wait, 1,827 forward loops), all reduced; hand-made states, the two invalid ones rejected.
+Examples 2.2 and 4.3 to 4.7 recomputed as written. One batch ($n = 3$, $r = 3$, its search against `find_config`)
+did not finish and is not cross-checked.
+
+Its findings, all taken into account:
+
+1. *Overclaim.* "The search is exhaustive" rested on a self-test that compares the search with the enumeration for
+   $r = 3$ and for three cities with one plane only, on two instances, and both share the evaluation. §4.1 now says
+   so and points to the reviewer's independent comparison.
+2. *Gap.* "Weakly dominated" from "landings a sub-multiset" needs $c \ge 0$: now in §1 and in Theorem 3.2.
+3. *Gap.* Step 2 used the symmetry of the hub flights for a route through $z$ between the hubs: now in §1 and in
+   the step.
+4. *Gap.* Definition 2.1 did not say what a missing flight between two cities does: such a list is not a
+   configuration.
+5. *Wording.* The timetable of Definition 2.1 was not a formula: the inequalities are now in the definition.
+6. *Overclaim.* §4.3 called the scaled plan the least number of planes per passenger on the word of a
+   floating-point solver. The mode `scale` now compares the exact value with the solver's and proves it least from
+   the duals in rationals (all 2,158 levels); "hence no counterexample at larger $(t, p)$" is removed. A check
+   that could not fail was removed.
+7. *Script.* The count printed as "closed walks dropped" counted closed parts cut from threads and plans with
+   empty flow left over: renamed, and no longer quoted in §4.2.
+8. *Script.* Counts quoted in §4 had no printed line: `least` now prints the cases above the three bounds, the
+   column $p \ge r + 2$ and the lengths of the routes; §6 says which counts come from the files.
+9. *Wording.* One flight per plane needs four planes for $r = 2$: the table of §4.5 gives $p = 4$ only.
+10. *Script.* Example 2.2 was not compared with the flow model in `examples`: it is.
+11. *Wording.* An exchange at a common node keeps the empty flow up to closed walks: (F4) and §4.4.
+12. *Script.* `normalise` checks the landings and $Y' \le Y$ at the end, per city, not after each step: §4.2 says so.
+13. *Script.* Three assertions of `evaluate` follow from the longest path and cannot fail (kept as guards); it
+    does not check the number of planes, which the callers fix.
+14. *Wording.* The enumeration puts connections and planes without block on the Pareto-minimal cities: said in
+    §4.1.
+15. *Script.* The oracle's restriction on the passengers' flights and the start of the search at proved bounds:
+    §6.
+16. *Wording.* The row of Lemma 1.2 in §0 (not a bijection), "alternately" in §2.
+
+**Open points.**
+
+1. Theorem 3.2(b) under (T) alone (no failure on a small sample, §4.6), and all of §3 in Lean, where there is no
+   flow model. The proof is on paper and was reviewed once.
+2. A shorter list. None of the five restrictions of §4.5 holds. Bounds on the number of flights of a route or of a
+   block, as functions of $n$, $p$, $r$, are not known; the samples show short routes.
+3. The family against the flow model for $r \ge 4$ and for more than four cities: only the reduction was run
+   there. The reviewer's batch $n = 3$, $r = 3$ against the search is missing.
+4. E18's instances were not run: that thread configurations supply its missing plans is Theorem 3.2, not a
+   measurement.
+5. A closed form for the least makespan when it is above $W^+$, the segment bound and $B$ (148 of 1,223 cases for
+   $r = 2$): it is the least makespan of the family, and no formula simpler than the list is known.
