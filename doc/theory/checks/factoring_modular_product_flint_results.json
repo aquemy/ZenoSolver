@@ -1,0 +1,41 @@
+{
+  "backend": "flint",
+  "counts": {
+    "corrupted_results_rejected": 648,
+    "empty_selected_products": 682,
+    "evaluation_points": 1921,
+    "generator_disabled_checks": 54,
+    "growing_default_block_cases": 3,
+    "literal_indices": 37414,
+    "malformed_inputs_rejected": 37,
+    "modular_product_cases": 1607,
+    "monic_remainders": 240,
+    "multipoint_problems": 240,
+    "polynomial_multiplications": 240,
+    "repeated_selected_leaves": 9060,
+    "retained_literal_leaves": 21020,
+    "semantic_verifications": 1607
+  },
+  "evidence_sha256": "760a83c5a89fe1d5b420dccbdf347bf3212c5004a65e924ea6170a5b84e7bd56",
+  "recovery_reasons": {
+    "block_gcd": 9,
+    "leaf_gcd": 2,
+    "localization_domain_not_certified": 316,
+    "product_gcd": 80,
+    "unit_product": 1200
+  },
+  "schema": "modular_product_controls_v1",
+  "scope": "literal arithmetic, clipping, localization and malformed-result controls; no timings or complete factorer",
+  "seed": "0x4D4F4450524F44",
+  "source_sha256": "ab5365148a3d1a23c2dc74daeb767bc526ce71a64eccc4a38d07f007b07dc57d",
+  "status": "passed",
+  "statuses": {
+    "coprime": 1200,
+    "factor": 91,
+    "unresolved": 316
+  },
+  "structural_maxima": {
+    "base_residues": 80,
+    "canonical_requests": 377
+  }
+}
