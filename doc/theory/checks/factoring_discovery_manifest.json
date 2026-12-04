@@ -1,0 +1,397 @@
+{
+  "candidates_drawn": 626,
+  "rows": [
+    {
+      "family": "balanced",
+      "n": 2788321001,
+      "p": 45893,
+      "q": 60757,
+      "sample": 0,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 1899800737,
+      "p": 42979,
+      "q": 44203,
+      "sample": 1,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 3020576033,
+      "p": 47059,
+      "q": 64187,
+      "sample": 2,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 2501324803,
+      "p": 41627,
+      "q": 60089,
+      "sample": 3,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 2021442859,
+      "p": 38351,
+      "q": 52709,
+      "sample": 4,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 2666546681,
+      "p": 50833,
+      "q": 52457,
+      "sample": 5,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 2174479511,
+      "p": 34549,
+      "q": 62939,
+      "sample": 6,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 2221671743,
+      "p": 37501,
+      "q": 59243,
+      "sample": 7,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2508824537,
+      "p": 191,
+      "q": 13135207,
+      "sample": 0,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 1804432871,
+      "p": 157,
+      "q": 11493203,
+      "sample": 1,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 1368489301,
+      "p": 137,
+      "q": 9988973,
+      "sample": 2,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 1701078199,
+      "p": 167,
+      "q": 10186097,
+      "sample": 3,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2113675931,
+      "p": 163,
+      "q": 12967337,
+      "sample": 4,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 1155337303,
+      "p": 137,
+      "q": 8433119,
+      "sample": 5,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2679818819,
+      "p": 251,
+      "q": 10676569,
+      "sample": 6,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2706225133,
+      "p": 229,
+      "q": 11817577,
+      "sample": 7,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 635580248759,
+      "p": 662327,
+      "q": 959617,
+      "sample": 0,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 614253329749,
+      "p": 630101,
+      "q": 974849,
+      "sample": 1,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 590001197939,
+      "p": 735073,
+      "q": 802643,
+      "sample": 2,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 712186660489,
+      "p": 827867,
+      "q": 860267,
+      "sample": 3,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 629628327959,
+      "p": 666929,
+      "q": 944071,
+      "sample": 4,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 781310677789,
+      "p": 838157,
+      "q": 932177,
+      "sample": 5,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 422873675743,
+      "p": 568387,
+      "q": 743989,
+      "sample": 6,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 578776542899,
+      "p": 752603,
+      "q": 769033,
+      "sample": 7,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 628832560417,
+      "p": 953,
+      "q": 659845289,
+      "sample": 0,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 336888170627,
+      "p": 619,
+      "q": 544245833,
+      "sample": 1,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 692410106737,
+      "p": 673,
+      "q": 1028841169,
+      "sample": 2,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 929470283617,
+      "p": 991,
+      "q": 937911487,
+      "sample": 3,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 596439686971,
+      "p": 641,
+      "q": 930483131,
+      "sample": 4,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 1061732155277,
+      "p": 1019,
+      "q": 1041935383,
+      "sample": 5,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 577175875271,
+      "p": 541,
+      "q": 1066868531,
+      "sample": 6,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 764302030237,
+      "p": 857,
+      "q": 891834341,
+      "sample": 7,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 106847234527199,
+      "p": 9376403,
+      "q": 11395333,
+      "sample": 0,
+      "size": 48
+    },
+    {
+      "family": "balanced",
+      "n": 235774073318417,
+      "p": 14995633,
+      "q": 15722849,
+      "sample": 1,
+      "size": 48
+    },
+    {
+      "family": "balanced",
+      "n": 152393148267389,
+      "p": 11200303,
+      "q": 13606163,
+      "sample": 2,
+      "size": 48
+    },
+    {
+      "family": "balanced",
+      "n": 220589876830789,
+      "p": 14370823,
+      "q": 15349843,
+      "sample": 3,
+      "size": 48
+    },
+    {
+      "family": "balanced",
+      "n": 184016465075603,
+      "p": 11825893,
+      "q": 15560471,
+      "sample": 4,
+      "size": 48
+    },
+    {
+      "family": "balanced",
+      "n": 125274523843619,
+      "p": 10188301,
+      "q": 12295919,
+      "sample": 5,
+      "size": 48
+    },
+    {
+      "family": "balanced",
+      "n": 203687225537891,
+      "p": 12524977,
+      "q": 16262483,
+      "sample": 6,
+      "size": 48
+    },
+    {
+      "family": "balanced",
+      "n": 235255476178631,
+      "p": 14168431,
+      "q": 16604201,
+      "sample": 7,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 167559936684659,
+      "p": 2539,
+      "q": 65994461081,
+      "sample": 0,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 107009635413991,
+      "p": 2411,
+      "q": 44383921781,
+      "sample": 1,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 104206898071741,
+      "p": 2843,
+      "q": 36653850887,
+      "sample": 2,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 213337019454791,
+      "p": 3697,
+      "q": 57705442103,
+      "sample": 3,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 180393237956101,
+      "p": 3793,
+      "q": 47559514357,
+      "sample": 4,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 147337557798793,
+      "p": 2657,
+      "q": 55452599849,
+      "sample": 5,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 110723756618677,
+      "p": 2551,
+      "q": 43404059827,
+      "sample": 6,
+      "size": 48
+    },
+    {
+      "family": "unbalanced",
+      "n": 135236739214063,
+      "p": 3079,
+      "q": 43922292697,
+      "sample": 7,
+      "size": 48
+    }
+  ],
+  "samples_per_family": 8,
+  "schema_version": 1,
+  "seed": "zenosolver-discovery-v1-2026-12-03",
+  "sizes": [
+    32,
+    40,
+    48
+  ]
+}

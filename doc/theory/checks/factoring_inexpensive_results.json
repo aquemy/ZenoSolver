@@ -1,0 +1,90 @@
+{
+  "all_algorithms_receive": "N alone",
+  "cohort": [
+    {
+      "exponent": 10,
+      "family": "close_balanced",
+      "n": 8929747
+    },
+    {
+      "exponent": 10,
+      "family": "separated_balanced",
+      "n": 8573291
+    },
+    {
+      "exponent": 10,
+      "family": "prime",
+      "n": 8932589
+    },
+    {
+      "exponent": 10,
+      "family": "unbalanced",
+      "n": 10352347
+    },
+    {
+      "exponent": 13,
+      "family": "close_balanced",
+      "n": 103461497
+    },
+    {
+      "exponent": 13,
+      "family": "separated_balanced",
+      "n": 137357939
+    },
+    {
+      "exponent": 13,
+      "family": "prime",
+      "n": 103464323
+    },
+    {
+      "exponent": 13,
+      "family": "unbalanced",
+      "n": 173854771
+    },
+    {
+      "exponent": 16,
+      "family": "close_balanced",
+      "n": 4560550853
+    },
+    {
+      "exponent": 16,
+      "family": "separated_balanced",
+      "n": 6716786977
+    },
+    {
+      "exponent": 16,
+      "family": "prime",
+      "n": 4560553693
+    },
+    {
+      "exponent": 16,
+      "family": "unbalanced",
+      "n": 8741428133
+    },
+    {
+      "exponent": 19,
+      "family": "close_balanced",
+      "n": 276967328629
+    },
+    {
+      "exponent": 19,
+      "family": "separated_balanced",
+      "n": 414486779129
+    },
+    {
+      "exponent": 19,
+      "family": "prime",
+      "n": 276967331453
+    },
+    {
+      "exponent": 19,
+      "family": "unbalanced",
+      "n": 211259452309
+    }
+  ],
+  "complete_searches": 2385,
+  "protocol": "doc/theory/factoring-inexpensive-protocol.md",
+  "rejected_invalid_inputs": 90,
+  "result_sha256": "46056bc5208362c072c8631a0080fcac4b83a082f61f7a74aba0698e316ece15",
+  "schema_version": 1
+}

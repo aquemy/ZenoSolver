@@ -1,0 +1,90 @@
+{
+  "all_algorithms_receive": "N alone",
+  "cohort": [
+    {
+      "exponent": 10,
+      "family": "close_balanced",
+      "n": 51009913
+    },
+    {
+      "exponent": 10,
+      "family": "separated_balanced",
+      "n": 62821141
+    },
+    {
+      "exponent": 10,
+      "family": "prime",
+      "n": 51018133
+    },
+    {
+      "exponent": 10,
+      "family": "unbalanced",
+      "n": 24912631
+    },
+    {
+      "exponent": 13,
+      "family": "close_balanced",
+      "n": 205018141
+    },
+    {
+      "exponent": 13,
+      "family": "separated_balanced",
+      "n": 279460339
+    },
+    {
+      "exponent": 13,
+      "family": "prime",
+      "n": 205026403
+    },
+    {
+      "exponent": 13,
+      "family": "unbalanced",
+      "n": 395167939
+    },
+    {
+      "exponent": 16,
+      "family": "close_balanced",
+      "n": 5133367783
+    },
+    {
+      "exponent": 16,
+      "family": "separated_balanced",
+      "n": 7559811913
+    },
+    {
+      "exponent": 16,
+      "family": "prime",
+      "n": 5133376019
+    },
+    {
+      "exponent": 16,
+      "family": "unbalanced",
+      "n": 15789181091
+    },
+    {
+      "exponent": 19,
+      "family": "close_balanced",
+      "n": 281330455667
+    },
+    {
+      "exponent": 19,
+      "family": "separated_balanced",
+      "n": 420945735289
+    },
+    {
+      "exponent": 19,
+      "family": "prime",
+      "n": 281330463893
+    },
+    {
+      "exponent": 19,
+      "family": "unbalanced",
+      "n": 322393248943
+    }
+  ],
+  "complete_searches": 1855,
+  "protocol": "doc/theory/factoring-sparse-protocol.md",
+  "rejected_invalid_inputs": 70,
+  "result_sha256": "14488cd84711bea4bfbd0550fed883cc8a11eb2fafb46bff1f89e2d5ea17cea4",
+  "schema_version": 1
+}

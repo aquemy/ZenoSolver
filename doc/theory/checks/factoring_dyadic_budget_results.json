@@ -1,0 +1,204 @@
+{
+  "counts": {
+    "algebra_cases": 8153,
+    "alternate_budget_checks": 1905,
+    "full_modulus_order_exits": 1,
+    "independently_split_rows": 2592,
+    "large_preparation_pairs": 10,
+    "literal_coordinate_positions": 8190,
+    "literal_mask_cases": 24,
+    "literal_signed_levels": 21124,
+    "precheck_countercases": 3,
+    "preparation_pairs": 529,
+    "proper_order_exits": 1,
+    "reached_giant_fixtures": 2,
+    "rejected_witness_inputs": 7,
+    "signed_direction_cases": 240,
+    "threshold_pairs": 62
+  },
+  "evidence_sha256": "c1458771b14d8f11f80544fa34cc652afb225e1ca99a59ebd69c090674689249",
+  "examples": {
+    "excluded_nonunit_context": {
+      "left": 8,
+      "n": 1029,
+      "unit_mask": []
+    },
+    "kernel_phases": [
+      {
+        "baby_length": 3,
+        "baby_loop_exit": 1,
+        "factor": 13,
+        "n": 1027,
+        "reason": null,
+        "status": "factor",
+        "work": {
+          "baby_length": 3,
+          "gcds": 2,
+          "layer_groups": 6,
+          "layer_total": 7,
+          "modular_multiplications": 1,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        }
+      },
+      {
+        "baby_length": 2,
+        "baby_loop_exit": null,
+        "factor": 11,
+        "n": 187,
+        "reason": "exact_line",
+        "status": "factor",
+        "work": {
+          "baby_length": 2,
+          "exact_collisions": 1,
+          "gcds": 2,
+          "giant_steps": 3,
+          "layer_groups": 3,
+          "layer_total": 3,
+          "line_checks": 1,
+          "modular_multiplications": 3,
+          "modular_power_calls": 5,
+          "power_exponent_bits": 22
+        }
+      },
+      {
+        "baby_length": 2,
+        "baby_loop_exit": null,
+        "factor": null,
+        "n": 257,
+        "reason": null,
+        "status": "no_prime_factor",
+        "work": {
+          "baby_length": 2,
+          "coefficient_visits": 20,
+          "gcds": 4,
+          "giant_steps": 2,
+          "layer_groups": 2,
+          "layer_total": 2,
+          "maximum_packed_bits": 125,
+          "maximum_polynomial_degree": 5,
+          "modular_multiplications": 26,
+          "modular_power_calls": 7,
+          "packed_input_bits_total": 176,
+          "packed_output_bits_total": 174,
+          "polynomial_products": 2,
+          "power_exponent_bits": 19,
+          "retained_giants": 2
+        }
+      },
+      {
+        "baby_length": 105,
+        "baby_loop_exit": 31,
+        "factor": null,
+        "n": 2147483647,
+        "reason": "order",
+        "status": "unresolved",
+        "work": {
+          "baby_length": 105,
+          "gcds": 32,
+          "layer_groups": 28,
+          "layer_total": 10947,
+          "modular_multiplications": 31,
+          "modular_power_calls": 1,
+          "power_exponent_bits": 4
+        }
+      }
+    ],
+    "large_preparations": [
+      {
+        "baby_length": 8,
+        "bits": 16,
+        "left": 32,
+        "n": 65533,
+        "selected_total": 64,
+        "witness_retained": 10
+      },
+      {
+        "baby_length": 8,
+        "bits": 17,
+        "left": 64,
+        "n": 65537,
+        "selected_total": 52,
+        "witness_retained": 22
+      },
+      {
+        "baby_length": 128,
+        "bits": 32,
+        "left": 8192,
+        "n": 4294967293,
+        "selected_total": 16384,
+        "witness_retained": 2730
+      },
+      {
+        "baby_length": 117,
+        "bits": 33,
+        "left": 16384,
+        "n": 4294967297,
+        "selected_total": 13652,
+        "witness_retained": 5462
+      },
+      {
+        "baby_length": 32768,
+        "bits": 64,
+        "left": 536870912,
+        "n": 18446744073709551613,
+        "selected_total": 1073741824,
+        "witness_retained": 178956970
+      },
+      {
+        "baby_length": 29913,
+        "bits": 65,
+        "left": 1073741824,
+        "n": 18446744073709551617,
+        "selected_total": 894784852,
+        "witness_retained": 357913942
+      },
+      {
+        "baby_length": 8388608,
+        "bits": 96,
+        "left": 35184372088832,
+        "n": 79228162514264337593543950333,
+        "selected_total": 70368744177664,
+        "witness_retained": 11728124029610
+      },
+      {
+        "baby_length": 7657717,
+        "bits": 97,
+        "left": 70368744177664,
+        "n": 79228162514264337593543950337,
+        "selected_total": 58640620148052,
+        "witness_retained": 23456248059222
+      },
+      {
+        "baby_length": 2147483648,
+        "bits": 128,
+        "left": 2305843009213693952,
+        "n": 340282366920938463463374607431768211453,
+        "selected_total": 4611686018427387904,
+        "witness_retained": 768614336404564650
+      },
+      {
+        "baby_length": 1960375394,
+        "bits": 129,
+        "left": 4611686018427387904,
+        "n": 340282366920938463463374607431768211457,
+        "selected_total": 3843071682022823252,
+        "witness_retained": 1537228672809129302
+      }
+    ],
+    "small_zero_witness": {
+      "left": 2,
+      "n": 67,
+      "retained": 0
+    }
+  },
+  "schema_version": 1,
+  "scope": "exact algebra, literal masks, preparation and bounded kernel-phase controls; no timing or universal factoring lower bound",
+  "source_sha256": {
+    "factoring_dyadic_budget_controls.py": "fbdc7d6d31262b51d07f06058e773c05abdcf9a089a8bea1cc46890cf5075a07",
+    "factoring_global_batching.py": "ff4e2767db7cf7ab82b7ab79b26d9d08e4da240ed7f2c7990d96b6e3e4b8565f",
+    "factoring_screened_search.py": "72fc1917b1a6a7641f57957499160c50693fc97ac814df2056ca6486842ca939",
+    "factoring_sparse_search.py": "7b53d2de4e91976387cc376fcbcb397a45bfdae9f718eb214ce669b051a563c7"
+  },
+  "status": "passed"
+}

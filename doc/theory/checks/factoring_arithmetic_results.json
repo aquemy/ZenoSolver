@@ -1,0 +1,811 @@
+{
+  "and": {
+    "durations": [
+      11,
+      12,
+      22,
+      23,
+      46,
+      44,
+      89,
+      88,
+      176
+    ],
+    "landings": 5,
+    "load": 344,
+    "accepted": [
+      {
+        "u": 0,
+        "v": 0,
+        "z": 0,
+        "w": 0
+      },
+      {
+        "u": 0,
+        "v": 1,
+        "z": 0,
+        "w": 1
+      },
+      {
+        "u": 1,
+        "v": 0,
+        "z": 0,
+        "w": 1
+      },
+      {
+        "u": 1,
+        "v": 1,
+        "z": 1,
+        "w": 0
+      }
+    ]
+  },
+  "full_adder": [
+    {
+      "result_bit": 0,
+      "durations": [
+        11,
+        12,
+        22,
+        23,
+        44,
+        45,
+        90,
+        88,
+        176
+      ],
+      "landings": 5,
+      "load": 343,
+      "accepted": [
+        {
+          "a": 0,
+          "b": 0,
+          "q": 0,
+          "r": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "q": 1,
+          "r": 1
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "q": 1,
+          "r": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "q": 0,
+          "r": 1
+        }
+      ]
+    },
+    {
+      "result_bit": 1,
+      "durations": [
+        11,
+        12,
+        22,
+        23,
+        44,
+        45,
+        90,
+        88,
+        176
+      ],
+      "landings": 5,
+      "load": 344,
+      "accepted": [
+        {
+          "a": 0,
+          "b": 0,
+          "q": 1,
+          "r": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "q": 0,
+          "r": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "q": 0,
+          "r": 0
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "q": 1,
+          "r": 1
+        }
+      ]
+    }
+  ],
+  "fanout": [
+    {
+      "copies": 2,
+      "durations": [
+        1,
+        2,
+        6,
+        4
+      ],
+      "landings": 3,
+      "load": 8,
+      "accepted_multiplicities": [
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 4,
+      "durations": [
+        1,
+        2,
+        10,
+        6
+      ],
+      "landings": 5,
+      "load": 14,
+      "accepted_multiplicities": [
+        [
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 6,
+      "durations": [
+        1,
+        2,
+        14,
+        8
+      ],
+      "landings": 7,
+      "load": 20,
+      "accepted_multiplicities": [
+        [
+          6,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 8,
+      "durations": [
+        1,
+        2,
+        18,
+        10
+      ],
+      "landings": 9,
+      "load": 26,
+      "accepted_multiplicities": [
+        [
+          8,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 10,
+      "durations": [
+        1,
+        2,
+        22,
+        12
+      ],
+      "landings": 11,
+      "load": 32,
+      "accepted_multiplicities": [
+        [
+          10,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 12,
+      "durations": [
+        1,
+        2,
+        26,
+        14
+      ],
+      "landings": 13,
+      "load": 38,
+      "accepted_multiplicities": [
+        [
+          12,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 14,
+      "durations": [
+        1,
+        2,
+        30,
+        16
+      ],
+      "landings": 15,
+      "load": 44,
+      "accepted_multiplicities": [
+        [
+          14,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          14,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 16,
+      "durations": [
+        1,
+        2,
+        34,
+        18
+      ],
+      "landings": 17,
+      "load": 50,
+      "accepted_multiplicities": [
+        [
+          16,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 18,
+      "durations": [
+        1,
+        2,
+        38,
+        20
+      ],
+      "landings": 19,
+      "load": 56,
+      "accepted_multiplicities": [
+        [
+          18,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 20,
+      "durations": [
+        1,
+        2,
+        42,
+        22
+      ],
+      "landings": 21,
+      "load": 62,
+      "accepted_multiplicities": [
+        [
+          20,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 22,
+      "durations": [
+        1,
+        2,
+        46,
+        24
+      ],
+      "landings": 23,
+      "load": 68,
+      "accepted_multiplicities": [
+        [
+          22,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 24,
+      "durations": [
+        1,
+        2,
+        50,
+        26
+      ],
+      "landings": 25,
+      "load": 74,
+      "accepted_multiplicities": [
+        [
+          24,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          24,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 26,
+      "durations": [
+        1,
+        2,
+        54,
+        28
+      ],
+      "landings": 27,
+      "load": 80,
+      "accepted_multiplicities": [
+        [
+          26,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          26,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 28,
+      "durations": [
+        1,
+        2,
+        58,
+        30
+      ],
+      "landings": 29,
+      "load": 86,
+      "accepted_multiplicities": [
+        [
+          28,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          28,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 30,
+      "durations": [
+        1,
+        2,
+        62,
+        32
+      ],
+      "landings": 31,
+      "load": 92,
+      "accepted_multiplicities": [
+        [
+          30,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          30,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 32,
+      "durations": [
+        1,
+        2,
+        66,
+        34
+      ],
+      "landings": 33,
+      "load": 98,
+      "accepted_multiplicities": [
+        [
+          32,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 34,
+      "durations": [
+        1,
+        2,
+        70,
+        36
+      ],
+      "landings": 35,
+      "load": 104,
+      "accepted_multiplicities": [
+        [
+          34,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 36,
+      "durations": [
+        1,
+        2,
+        74,
+        38
+      ],
+      "landings": 37,
+      "load": 110,
+      "accepted_multiplicities": [
+        [
+          36,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 38,
+      "durations": [
+        1,
+        2,
+        78,
+        40
+      ],
+      "landings": 39,
+      "load": 116,
+      "accepted_multiplicities": [
+        [
+          38,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          38,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "copies": 40,
+      "durations": [
+        1,
+        2,
+        82,
+        42
+      ],
+      "landings": 41,
+      "load": 122,
+      "accepted_multiplicities": [
+        [
+          40,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "spurious_prime": {
+    "number": 31,
+    "product_bits": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "local_inputs": {
+      "(0, 0)": [
+        1,
+        1
+      ],
+      "(0, 1)": [
+        1,
+        1
+      ],
+      "(0, 2)": [
+        1,
+        1
+      ],
+      "(1, 0)": [
+        0,
+        1
+      ],
+      "(1, 1)": [
+        1,
+        1
+      ],
+      "(1, 2)": [
+        0,
+        1
+      ],
+      "(2, 0)": [
+        1,
+        1
+      ],
+      "(2, 1)": [
+        1,
+        0
+      ],
+      "(2, 2)": [
+        1,
+        1
+      ]
+    },
+    "carries": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "true_products": [
+      25,
+      35,
+      49
+    ]
+  },
+  "path_attachment": {
+    "planes": 6,
+    "landings": 42,
+    "passengers": 24,
+    "base": 257,
+    "target_load": 595069398,
+    "makespan": 1190138796,
+    "cost": 21422498370,
+    "durations": {
+      "A0": 595213,
+      "Af0": 1057813,
+      "A1": 17569806,
+      "Af1": 18032406,
+      "Aleftanchor": 594474185,
+      "Arightanchor": 361110720,
+      "B0": 595213,
+      "Bf0": 1057813,
+      "B1": 17569806,
+      "Bf1": 18032406,
+      "Bleftanchor": 594474185,
+      "Brightanchor": 361110720,
+      "z0": 1,
+      "z1": 2,
+      "w0": 1,
+      "G0anchor": 593878970,
+      "G1anchor": 559929783
+    },
+    "groups": {
+      "Aleft": [
+        "A0",
+        "Aleftanchor"
+      ],
+      "Aright": [
+        "A1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Af1",
+        "Arightanchor"
+      ],
+      "Bleft": [
+        "B0",
+        "Bleftanchor"
+      ],
+      "Bright": [
+        "B1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Bf1",
+        "Brightanchor"
+      ],
+      "G0": [
+        "A0",
+        "B0",
+        "z0",
+        "w0",
+        "G0anchor"
+      ],
+      "G1": [
+        "A1",
+        "B1",
+        "z1",
+        "w0",
+        "G1anchor"
+      ]
+    },
+    "parity_witness": {
+      "Aleft": [
+        "A0"
+      ],
+      "Aright": [
+        "A1"
+      ],
+      "Bleft": [
+        "B0"
+      ],
+      "Bright": [
+        "B1"
+      ],
+      "G0": [
+        "A0",
+        "B0"
+      ],
+      "G1": [
+        "A1",
+        "B1"
+      ]
+    },
+    "both_paths_inconsistent": true,
+    "scope": "Explicit feasible partition invalidates generic fanout attachment, not every modified encoding."
+  }
+}

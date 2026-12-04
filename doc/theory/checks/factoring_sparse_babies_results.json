@@ -1,0 +1,620 @@
+{
+  "controls": {
+    "adversarial_hash_controls": 2,
+    "checker_flow_independence_controls": 1,
+    "dense_layout_covers": 264,
+    "explicit_mechanism_witnesses": 9,
+    "literal_evaluation_points": 23491,
+    "literal_kernel_cases": 3215,
+    "literal_multipoint_evaluations": 2500,
+    "literal_polynomial_remainders": 2500,
+    "literal_separation_identities": 360,
+    "normalized_mask_covers": 1260,
+    "planted_prime_row_checks": 1200,
+    "rejected_arithmetic_inputs": 13,
+    "rejected_kernel_inputs": 33,
+    "safe_extra_indices": 3486
+  },
+  "evidence_sha256": "f9b99fa1f88062e5ce86ea538a3f827261e251922a8c07b1b059bbca1cf0980b",
+  "mechanism_witnesses": [
+    {
+      "exponents": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "mechanism": "duplicate_baby_residue",
+      "n": 75,
+      "outcome": {
+        "factor": null,
+        "reason": "duplicate_baby_residue",
+        "status": "unresolved",
+        "work": {
+          "baby_duplicate_comparisons": 1,
+          "baby_exponent_count": 4,
+          "baby_lookup_entries_sorted": 4,
+          "baby_values_prepared": 4,
+          "exponents_sorted": 4,
+          "gcds": 1,
+          "giant_bound": 2,
+          "input_exponents_checked": 4,
+          "input_rows_checked": 1,
+          "modular_power_calls": 5,
+          "power_exponent_bits": 11,
+          "row_groups": 1,
+          "row_index_total": 7
+        }
+      },
+      "rows": [
+        [
+          -1,
+          -1,
+          -7,
+          7,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        0,
+        3,
+        8
+      ],
+      "mechanism": "separation_gcd",
+      "n": 329,
+      "outcome": {
+        "factor": 7,
+        "reason": "separation_gcd",
+        "status": "factor",
+        "work": {
+          "baby_duplicate_comparisons": 2,
+          "baby_exponent_count": 3,
+          "baby_lookup_entries_sorted": 3,
+          "baby_values_prepared": 3,
+          "coefficient_visits": 66,
+          "evaluated_points": 3,
+          "exponents_sorted": 3,
+          "gcds": 2,
+          "giant_bound": 5,
+          "input_exponents_checked": 3,
+          "input_rows_checked": 3,
+          "maximum_packed_bits": 73,
+          "maximum_polynomial_degree": 3,
+          "modular_multiplications": 3,
+          "modular_power_calls": 4,
+          "multipoint_evaluations": 1,
+          "packed_input_bits_total": 443,
+          "packed_output_bits_total": 431,
+          "polynomial_products": 12,
+          "power_exponent_bits": 9,
+          "remainder_calls": 6,
+          "ring_coefficient_operations": 13,
+          "row_groups": 3,
+          "row_index_total": 18,
+          "series_inverse_calls": 4,
+          "series_inverse_steps": 1,
+          "subproduct_leaves": 3,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 29
+        }
+      },
+      "rows": [
+        [
+          -1,
+          0,
+          5,
+          8,
+          4,
+          1
+        ],
+        [
+          -2,
+          1,
+          -5,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          -4,
+          10,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mechanism": "separation_difference_gcd",
+      "n": 287,
+      "outcome": {
+        "factor": 7,
+        "reason": "separation_difference_gcd",
+        "status": "factor",
+        "work": {
+          "baby_duplicate_comparisons": 5,
+          "baby_exponent_count": 6,
+          "baby_lookup_entries_sorted": 6,
+          "baby_values_prepared": 6,
+          "coefficient_visits": 235,
+          "evaluated_points": 6,
+          "exponents_sorted": 6,
+          "gcds": 5,
+          "giant_bound": 5,
+          "input_exponents_checked": 6,
+          "input_rows_checked": 3,
+          "maximum_packed_bits": 157,
+          "maximum_polynomial_degree": 6,
+          "modular_multiplications": 6,
+          "modular_power_calls": 7,
+          "multipoint_evaluations": 1,
+          "packed_input_bits_total": 1818,
+          "packed_output_bits_total": 1786,
+          "polynomial_products": 35,
+          "power_exponent_bits": 18,
+          "remainder_calls": 12,
+          "ring_coefficient_operations": 40,
+          "row_groups": 3,
+          "row_index_total": 16,
+          "separation_localizations": 1,
+          "series_inverse_calls": 10,
+          "series_inverse_steps": 5,
+          "subproduct_leaves": 6,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 76
+        }
+      },
+      "rows": [
+        [
+          2,
+          2,
+          -3,
+          10,
+          8,
+          2
+        ],
+        [
+          2,
+          -1,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          -2,
+          1,
+          -2,
+          4,
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "mechanism": "separation_localized_gcd",
+      "n": 243,
+      "outcome": {
+        "factor": 81,
+        "reason": "separation_localized_gcd",
+        "status": "factor",
+        "work": {
+          "baby_duplicate_comparisons": 3,
+          "baby_exponent_count": 4,
+          "baby_lookup_entries_sorted": 4,
+          "baby_values_prepared": 4,
+          "coefficient_visits": 109,
+          "evaluated_points": 4,
+          "exponents_sorted": 4,
+          "gcds": 3,
+          "giant_bound": 1,
+          "input_exponents_checked": 4,
+          "input_rows_checked": 1,
+          "maximum_packed_bits": 97,
+          "maximum_polynomial_degree": 4,
+          "modular_multiplications": 4,
+          "modular_power_calls": 5,
+          "multipoint_evaluations": 1,
+          "packed_input_bits_total": 695,
+          "packed_output_bits_total": 676,
+          "polynomial_products": 19,
+          "power_exponent_bits": 14,
+          "remainder_calls": 7,
+          "ring_coefficient_operations": 20,
+          "row_groups": 1,
+          "row_index_total": 2,
+          "separation_localizations": 1,
+          "series_inverse_calls": 6,
+          "series_inverse_steps": 2,
+          "subproduct_leaves": 4,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 39
+        }
+      },
+      "rows": [
+        [
+          2,
+          0,
+          6,
+          2,
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        8
+      ],
+      "mechanism": "polynomial_gcd",
+      "n": 55,
+      "outcome": {
+        "factor": 11,
+        "reason": "polynomial_gcd",
+        "status": "factor",
+        "work": {
+          "baby_exponent_count": 1,
+          "baby_lookup_comparisons": 2,
+          "baby_lookup_entries_sorted": 1,
+          "baby_values_prepared": 1,
+          "coefficient_visits": 31,
+          "evaluated_points": 2,
+          "exponents_sorted": 1,
+          "gcds": 3,
+          "giant_bound": 2,
+          "giant_steps": 2,
+          "input_exponents_checked": 1,
+          "input_rows_checked": 1,
+          "maximum_packed_bits": 43,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 3,
+          "modular_power_calls": 4,
+          "multipoint_evaluations": 2,
+          "packed_input_bits_total": 155,
+          "packed_output_bits_total": 151,
+          "polynomial_products": 5,
+          "power_exponent_bits": 17,
+          "remainder_calls": 2,
+          "retained_giants": 2,
+          "ring_coefficient_operations": 5,
+          "row_groups": 1,
+          "row_index_total": 11,
+          "series_inverse_calls": 1,
+          "series_inverse_steps": 1,
+          "subproduct_leaves": 1,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 8
+        }
+      },
+      "rows": [
+        [
+          -2,
+          1,
+          -9,
+          11,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        1
+      ],
+      "mechanism": "localized_gcd",
+      "n": 35,
+      "outcome": {
+        "factor": 7,
+        "reason": "localized_gcd",
+        "status": "factor",
+        "work": {
+          "baby_exponent_count": 1,
+          "baby_lookup_comparisons": 5,
+          "baby_lookup_entries_sorted": 1,
+          "baby_values_prepared": 1,
+          "coefficient_visits": 126,
+          "collision_localizations": 1,
+          "evaluated_points": 2,
+          "exponents_sorted": 1,
+          "gcds": 5,
+          "giant_bound": 5,
+          "giant_steps": 5,
+          "input_exponents_checked": 1,
+          "input_rows_checked": 2,
+          "maximum_packed_bits": 138,
+          "maximum_polynomial_degree": 8,
+          "modular_multiplications": 6,
+          "modular_power_calls": 6,
+          "multipoint_evaluations": 2,
+          "packed_input_bits_total": 768,
+          "packed_output_bits_total": 756,
+          "polynomial_products": 12,
+          "power_exponent_bits": 19,
+          "remainder_calls": 2,
+          "retained_giants": 5,
+          "ring_coefficient_operations": 14,
+          "row_groups": 2,
+          "row_index_total": 7,
+          "series_inverse_calls": 1,
+          "series_inverse_steps": 3,
+          "subproduct_leaves": 1,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 11
+        }
+      },
+      "rows": [
+        [
+          2,
+          0,
+          1,
+          5,
+          2,
+          2
+        ],
+        [
+          -1,
+          -2,
+          5,
+          2,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        0,
+        1
+      ],
+      "mechanism": "exact_line",
+      "n": 133,
+      "outcome": {
+        "factor": 19,
+        "reason": "exact_line",
+        "status": "factor",
+        "work": {
+          "baby_duplicate_comparisons": 1,
+          "baby_exponent_count": 2,
+          "baby_lookup_comparisons": 7,
+          "baby_lookup_entries_sorted": 2,
+          "baby_values_prepared": 2,
+          "coefficient_visits": 23,
+          "evaluated_points": 2,
+          "exact_collisions": 1,
+          "exponents_sorted": 2,
+          "gcds": 2,
+          "giant_bound": 10,
+          "giant_steps": 5,
+          "input_exponents_checked": 2,
+          "input_rows_checked": 3,
+          "line_recoveries": 1,
+          "maximum_packed_bits": 33,
+          "maximum_polynomial_degree": 2,
+          "modular_multiplications": 6,
+          "modular_power_calls": 7,
+          "multipoint_evaluations": 1,
+          "packed_input_bits_total": 78,
+          "packed_output_bits_total": 73,
+          "polynomial_products": 5,
+          "power_exponent_bits": 24,
+          "remainder_calls": 3,
+          "ring_coefficient_operations": 6,
+          "row_groups": 3,
+          "row_index_total": 21,
+          "series_inverse_calls": 2,
+          "subproduct_leaves": 2,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 13
+        }
+      },
+      "rows": [
+        [
+          -1,
+          1,
+          4,
+          8,
+          3,
+          0
+        ],
+        [
+          1,
+          -1,
+          4,
+          5,
+          2,
+          1
+        ],
+        [
+          -1,
+          2,
+          -5,
+          8,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mechanism": "padding_collisions",
+      "n": 211,
+      "outcome": {
+        "factor": null,
+        "reason": null,
+        "status": "no_prime_factor",
+        "work": {
+          "baby_duplicate_comparisons": 7,
+          "baby_exponent_count": 8,
+          "baby_lookup_comparisons": 14,
+          "baby_lookup_entries_sorted": 8,
+          "baby_values_prepared": 8,
+          "coefficient_visits": 476,
+          "evaluated_points": 16,
+          "exact_collisions": 2,
+          "exponents_sorted": 8,
+          "gcds": 10,
+          "giant_bound": 4,
+          "giant_steps": 4,
+          "input_exponents_checked": 8,
+          "input_rows_checked": 3,
+          "line_recoveries": 1,
+          "maximum_packed_bits": 193,
+          "maximum_polynomial_degree": 8,
+          "modular_multiplications": 12,
+          "modular_power_calls": 15,
+          "multipoint_evaluations": 2,
+          "packed_input_bits_total": 3229,
+          "packed_output_bits_total": 3157,
+          "padding_collisions": 1,
+          "polynomial_products": 76,
+          "power_exponent_bits": 55,
+          "remainder_calls": 30,
+          "retained_giants": 2,
+          "ring_coefficient_operations": 76,
+          "row_groups": 3,
+          "row_index_total": 14,
+          "series_inverse_calls": 26,
+          "series_inverse_steps": 8,
+          "subproduct_leaves": 8,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 187
+        }
+      },
+      "rows": [
+        [
+          1,
+          -1,
+          0,
+          2,
+          6,
+          0
+        ],
+        [
+          -2,
+          2,
+          8,
+          6,
+          4,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          6,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "exponents": [
+        1
+      ],
+      "mechanism": "wrong_family_collisions",
+      "n": 345,
+      "outcome": {
+        "factor": 15,
+        "reason": "polynomial_gcd",
+        "status": "factor",
+        "work": {
+          "baby_exponent_count": 1,
+          "baby_lookup_comparisons": 14,
+          "baby_lookup_entries_sorted": 1,
+          "baby_values_prepared": 1,
+          "coefficient_visits": 338,
+          "evaluated_points": 2,
+          "exact_collisions": 1,
+          "exponents_sorted": 1,
+          "gcds": 3,
+          "giant_bound": 14,
+          "giant_steps": 14,
+          "input_exponents_checked": 1,
+          "input_rows_checked": 2,
+          "maximum_packed_bits": 588,
+          "maximum_polynomial_degree": 24,
+          "modular_multiplications": 15,
+          "modular_power_calls": 6,
+          "multipoint_evaluations": 2,
+          "packed_input_bits_total": 3226,
+          "packed_output_bits_total": 3204,
+          "polynomial_products": 22,
+          "power_exponent_bits": 22,
+          "remainder_calls": 2,
+          "retained_giants": 13,
+          "ring_coefficient_operations": 30,
+          "row_groups": 2,
+          "row_index_total": 19,
+          "series_inverse_calls": 1,
+          "series_inverse_steps": 4,
+          "subproduct_leaves": 1,
+          "subproduct_trees": 1,
+          "validated_polynomial_coefficients": 19,
+          "wrong_family_collisions": 1
+        }
+      },
+      "rows": [
+        [
+          1,
+          -2,
+          -9,
+          10,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          -1,
+          9,
+          4,
+          2
+        ]
+      ]
+    }
+  ],
+  "outcome_counts": {
+    "base": 1,
+    "base_gcd": 1,
+    "duplicate_baby_residue": 201,
+    "exact_line": 604,
+    "localized_gcd": 183,
+    "no_prime_factor": 1071,
+    "polynomial_gcd": 579,
+    "separation_difference_gcd": 103,
+    "separation_gcd": 430,
+    "separation_localized_gcd": 42
+  },
+  "schema_version": 1,
+  "scope": "represented prime-divisor rows only; caller mask coverage is separate",
+  "seed": 202612035,
+  "status": "passed",
+  "timing_claim": false
+}

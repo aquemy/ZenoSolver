@@ -1,0 +1,423 @@
+{
+  "complete_cover": {
+    "clipped": 1,
+    "n": 1099511627773,
+    "nonterminal_saturated": 241,
+    "panels": 243
+  },
+  "counts": {
+    "band_cases": 1290,
+    "closed_saturation_boundaries": 177,
+    "complete_cover_clipped_panels": 1,
+    "complete_cover_nonterminal_panels": 241,
+    "large_local_panels": 36,
+    "literal_band_coordinates": 32700,
+    "phase_cases": 4356,
+    "phase_coordinates": 56034,
+    "q3_saturation_panels": 18,
+    "shared_block_evaluations": 10692,
+    "signed_range_lower_bounds": 1500
+  },
+  "evidence_sha256": "446920effc08b4b88472671e615af5344946a850c297d293ce9c787bdc4949f4",
+  "local_panels": [
+    {
+      "j": 256,
+      "left": 131073,
+      "levels": 254,
+      "n_bits": 40,
+      "normal": [
+        32,
+        1
+      ],
+      "radius": 1232
+    },
+    {
+      "j": 256,
+      "left": 584718,
+      "levels": 172,
+      "n_bits": 40,
+      "normal": [
+        2,
+        1
+      ],
+      "radius": 5574
+    },
+    {
+      "j": 256,
+      "left": 1038365,
+      "levels": 248,
+      "n_bits": 40,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 32607
+    },
+    {
+      "j": 256,
+      "left": 131073,
+      "levels": 254,
+      "n_bits": 40,
+      "normal": [
+        65,
+        2
+      ],
+      "radius": 1023
+    },
+    {
+      "j": 256,
+      "left": 589823,
+      "levels": 178,
+      "n_bits": 40,
+      "normal": [
+        2,
+        1
+      ],
+      "radius": 5404
+    },
+    {
+      "j": 256,
+      "left": 1048575,
+      "levels": 249,
+      "n_bits": 40,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 32766
+    },
+    {
+      "j": 257,
+      "left": 132099,
+      "levels": 249,
+      "n_bits": 41,
+      "normal": [
+        32,
+        1
+      ],
+      "radius": 1458
+    },
+    {
+      "j": 257,
+      "left": 590337,
+      "levels": 175,
+      "n_bits": 41,
+      "normal": [
+        2,
+        1
+      ],
+      "radius": 5564
+    },
+    {
+      "j": 257,
+      "left": 1048576,
+      "levels": 249,
+      "n_bits": 41,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 32831
+    },
+    {
+      "j": 257,
+      "left": 132099,
+      "levels": 256,
+      "n_bits": 41,
+      "normal": [
+        98,
+        3
+      ],
+      "radius": 757
+    },
+    {
+      "j": 257,
+      "left": 595472,
+      "levels": 180,
+      "n_bits": 41,
+      "normal": [
+        2,
+        1
+      ],
+      "radius": 5395
+    },
+    {
+      "j": 257,
+      "left": 1058846,
+      "levels": 249,
+      "n_bits": 41,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 32992
+    },
+    {
+      "j": 512,
+      "left": 524289,
+      "levels": 510,
+      "n_bits": 45,
+      "normal": [
+        64,
+        1
+      ],
+      "radius": 2446
+    },
+    {
+      "j": 512,
+      "left": 3213504,
+      "levels": 132,
+      "n_bits": 45,
+      "normal": [
+        24,
+        11
+      ],
+      "radius": 9261
+    },
+    {
+      "j": 512,
+      "left": 5902720,
+      "levels": 502,
+      "n_bits": 45,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 109948
+    },
+    {
+      "j": 512,
+      "left": 524289,
+      "levels": 510,
+      "n_bits": 45,
+      "normal": [
+        129,
+        2
+      ],
+      "radius": 2047
+    },
+    {
+      "j": 512,
+      "left": 3227964,
+      "levels": 511,
+      "n_bits": 45,
+      "normal": [
+        11,
+        5
+      ],
+      "radius": 11569
+    },
+    {
+      "j": 512,
+      "left": 5931641,
+      "levels": 503,
+      "n_bits": 45,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 110217
+    },
+    {
+      "j": 4096,
+      "left": 33554433,
+      "levels": 4094,
+      "n_bits": 60,
+      "normal": [
+        512,
+        1
+      ],
+      "radius": 19450
+    },
+    {
+      "j": 4096,
+      "left": 553320507,
+      "levels": 4095,
+      "n_bits": 60,
+      "normal": [
+        50,
+        21
+      ],
+      "radius": 285316
+    },
+    {
+      "j": 4096,
+      "left": 1073086583,
+      "levels": 4080,
+      "n_bits": 60,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 4193023
+    },
+    {
+      "j": 4096,
+      "left": 33554433,
+      "levels": 4094,
+      "n_bits": 60,
+      "normal": [
+        1025,
+        2
+      ],
+      "radius": 16383
+    },
+    {
+      "j": 4096,
+      "left": 553648127,
+      "levels": 4095,
+      "n_bits": 60,
+      "normal": [
+        50,
+        21
+      ],
+      "radius": 294031
+    },
+    {
+      "j": 4096,
+      "left": 1073741823,
+      "levels": 4081,
+      "n_bits": 60,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 4194302
+    },
+    {
+      "j": 65536,
+      "left": 8589934593,
+      "levels": 65534,
+      "n_bits": 80,
+      "normal": [
+        8192,
+        1
+      ],
+      "radius": 310956
+    },
+    {
+      "j": 65536,
+      "left": 554029809903,
+      "levels": 65535,
+      "n_bits": 80,
+      "normal": [
+        200,
+        81
+      ],
+      "radius": 18163420
+    },
+    {
+      "j": 65536,
+      "left": 1099469685215,
+      "levels": 65504,
+      "n_bits": 80,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 536860671
+    },
+    {
+      "j": 65536,
+      "left": 8589934593,
+      "levels": 65534,
+      "n_bits": 80,
+      "normal": [
+        16385,
+        2
+      ],
+      "radius": 262143
+    },
+    {
+      "j": 65536,
+      "left": 554050781183,
+      "levels": 65534,
+      "n_bits": 80,
+      "normal": [
+        200,
+        81
+      ],
+      "radius": 18301991
+    },
+    {
+      "j": 65536,
+      "left": 1099511627775,
+      "levels": 65505,
+      "n_bits": 80,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 536870910
+    },
+    {
+      "j": 67108864,
+      "left": 9007199254740993,
+      "levels": 67108862,
+      "n_bits": 130,
+      "normal": [
+        8388608,
+        1
+      ],
+      "radius": 318402226
+    },
+    {
+      "j": 67108864,
+      "left": 18451246986142162431,
+      "levels": 67108863,
+      "n_bits": 130,
+      "normal": [
+        6400,
+        2561
+      ],
+      "radius": 594114487143
+    },
+    {
+      "j": 67108864,
+      "left": 36893486773029583871,
+      "levels": 67108683,
+      "n_bits": 130,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 99516430529576
+    },
+    {
+      "j": 67108864,
+      "left": 9007199254740993,
+      "levels": 67108862,
+      "n_bits": 130,
+      "normal": [
+        16777217,
+        2
+      ],
+      "radius": 268435455
+    },
+    {
+      "j": 67108864,
+      "left": 18451247673336922111,
+      "levels": 67108862,
+      "n_bits": 130,
+      "normal": [
+        6400,
+        2561
+      ],
+      "radius": 594256068116
+    },
+    {
+      "j": 67108864,
+      "left": 36893488147419103231,
+      "levels": 67108683,
+      "n_bits": 130,
+      "normal": [
+        1,
+        1
+      ],
+      "radius": 99516432383214
+    }
+  ],
+  "schema_version": 1,
+  "scope": "exact band/phase identities and bounded CF geometry; no factorer, timing, or full-triangle density claim",
+  "status": "passed"
+}

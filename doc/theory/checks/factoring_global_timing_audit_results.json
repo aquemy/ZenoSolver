@@ -1,0 +1,20 @@
+{
+  "distinct_queries": 132,
+  "input_bits": [
+    22,
+    39
+  ],
+  "ratios": {
+    "fifth_width_over_coordinate": 1.9228227575918149,
+    "global_dyadic_over_rho_composites": 26.49456509463327,
+    "hyperbola_over_width": 8.030178184578222,
+    "local_over_global_dyadic": 1.7241276483378152
+  },
+  "raw_rows": 660,
+  "raw_sha256": "e5018bfe1d9c3383ca3025d3e5d79266ce7b10dc57b02e7a9f19339cacbcb81e",
+  "recomputed_queries": 132,
+  "recomputed_sha256": "58bd1869252a9354e8732b6786409f4d257c645cf181322b5e0135d846913542",
+  "schema_version": 1,
+  "status": "passed",
+  "summary_sha256": "a6194e44fb9147340bc34df65b80f1bbb72e8e3120a6bba0cf8051c06cdb6ab4"
+}

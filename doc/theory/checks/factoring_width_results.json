@@ -1,0 +1,125 @@
+{
+  "cohort_sha256": "a796b7a9b1a616a1b9618836110dfd3fa938fc17aab65c4e26c6302fbfb8c84c",
+  "counts": {
+    "cap_boundary_controls": 68,
+    "closed_panels": 325,
+    "factor_recovery_comparisons": 325,
+    "factoring_panels": 325,
+    "independent_directions": 2346,
+    "invalid_inputs": 9,
+    "peel_two_closed": 292,
+    "peel_two_dominated_at_35": 292,
+    "physical_points": 5297,
+    "rejected_corruptions": 7,
+    "specialized_checker_controls": 1,
+    "triangles": 200,
+    "unimodular_controls": 29,
+    "unresolved_panels": 0
+  },
+  "examples": [
+    {
+      "panel": [
+        4623071,
+        1024,
+        2047,
+        64,
+        11,
+        61,
+        41,
+        3
+      ],
+      "points": 4,
+      "status": "closed",
+      "work": {
+        "width_direction_tests": 16,
+        "width_gauss_steps": 4,
+        "width_layer_count": 1,
+        "width_panel_count_queries": 1
+      }
+    },
+    {
+      "panel": [
+        347,
+        8,
+        15,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "points": 3,
+      "status": "closed",
+      "work": {
+        "width_direction_tests": 16,
+        "width_gauss_steps": 3,
+        "width_layer_count": 2,
+        "width_panel_count_queries": 1
+      }
+    },
+    {
+      "panel": [
+        4623071,
+        32,
+        63,
+        16,
+        7,
+        9,
+        1,
+        6
+      ],
+      "points": 96,
+      "status": "closed",
+      "work": {
+        "width_direction_tests": 16,
+        "width_gauss_steps": 2,
+        "width_layer_count": 2,
+        "width_panel_count_queries": 1
+      }
+    },
+    {
+      "panel": [
+        100160063,
+        2048,
+        4095,
+        64,
+        3,
+        21,
+        57,
+        24
+      ],
+      "points": 29,
+      "status": "closed",
+      "work": {
+        "width_direction_tests": 16,
+        "width_gauss_steps": 3,
+        "width_layer_count": 3,
+        "width_panel_count_queries": 1
+      }
+    },
+    {
+      "panel": [
+        4623071,
+        1024,
+        2047,
+        32,
+        5,
+        19,
+        9,
+        4
+      ],
+      "points": 12,
+      "status": "closed",
+      "work": {
+        "width_direction_tests": 16,
+        "width_gauss_steps": 3,
+        "width_layer_count": 2,
+        "width_panel_count_queries": 1
+      }
+    }
+  ],
+  "max_gauss_steps": 61,
+  "schema_version": 1,
+  "scope": "exact width and cover correctness controls; no timing or novelty claim",
+  "seed": 20261208
+}

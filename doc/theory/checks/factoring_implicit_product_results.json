@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "balanced_cost_checks": 14877,
+    "block_polynomials": 32040,
+    "full_gcd_localizations": 5124,
+    "localized_full_gcd_blocks": 3272,
+    "nonunit_leading_coefficient_cases": 6941,
+    "period_acquisitions": 2300,
+    "period_products": 37740,
+    "proper_domain_cases": 34251,
+    "selected_period_positions": 4806,
+    "strips": 12580,
+    "transpose_identities": 1792
+  },
+  "evidence_sha256": "d548270f851f395fc9df6e771923ab4c73aa4cff11035b00102e52bf7685b971",
+  "noninvertible_quotient_example": {
+    "a": 1,
+    "b": 0,
+    "denominator": 60,
+    "m": 3,
+    "modulus": 15,
+    "n": 4,
+    "numerator": 360,
+    "weighted_product": 6,
+    "z": 3
+  },
+  "purpose": "exact periodic-strip product identities; no timing claim",
+  "schema_version": 1
+}

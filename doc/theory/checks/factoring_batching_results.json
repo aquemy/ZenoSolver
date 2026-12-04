@@ -1,0 +1,1594 @@
+{
+  "additional_composite_controls": 11,
+  "additional_fallback_control": {
+    "n": 2147483647,
+    "result_sha256": "d6e48a99ba8cee59de162cf619630b1b7c9d854d08f798df85437620f366f043"
+  },
+  "aggregate": {
+    "bounded_fermat_trial": {
+      "negatives": 172,
+      "positives": 863,
+      "searches": 1035
+    },
+    "bounded_rho_trial": {
+      "negatives": 172,
+      "positives": 863,
+      "searches": 1035
+    },
+    "layer_bsgs": {
+      "negatives": 176,
+      "positives": 863,
+      "searches": 1039
+    },
+    "odd_trial": {
+      "negatives": 172,
+      "positives": 863,
+      "searches": 1035
+    },
+    "width_52": {
+      "negatives": 176,
+      "positives": 863,
+      "searches": 1039
+    }
+  },
+  "all_algorithms_receive": "N alone",
+  "checked_searches": 5183,
+  "cohort": [
+    {
+      "exponent": 10,
+      "family": "close_balanced",
+      "n": 2086163
+    },
+    {
+      "exponent": 10,
+      "family": "separated_balanced",
+      "n": 2325373
+    },
+    {
+      "exponent": 10,
+      "family": "prime",
+      "n": 2087051
+    },
+    {
+      "exponent": 10,
+      "family": "unbalanced",
+      "n": 4916851
+    },
+    {
+      "exponent": 14,
+      "family": "close_balanced",
+      "n": 282705809
+    },
+    {
+      "exponent": 14,
+      "family": "separated_balanced",
+      "n": 413630291
+    },
+    {
+      "exponent": 14,
+      "family": "prime",
+      "n": 282706727
+    },
+    {
+      "exponent": 14,
+      "family": "unbalanced",
+      "n": 501274537
+    },
+    {
+      "exponent": 18,
+      "family": "close_balanced",
+      "n": 68950318247
+    },
+    {
+      "exponent": 18,
+      "family": "separated_balanced",
+      "n": 103259517593
+    },
+    {
+      "exponent": 18,
+      "family": "prime",
+      "n": 68950319167
+    },
+    {
+      "exponent": 18,
+      "family": "unbalanced",
+      "n": 84691540963
+    },
+    {
+      "exponent": 22,
+      "family": "close_balanced",
+      "n": 17596011417199
+    },
+    {
+      "exponent": 22,
+      "family": "separated_balanced",
+      "n": 26391187895753
+    },
+    {
+      "exponent": 22,
+      "family": "prime",
+      "n": 17596011418099
+    },
+    {
+      "exponent": 22,
+      "family": "unbalanced",
+      "n": 18562849152503
+    }
+  ],
+  "fallback_inputs": [
+    2147483647
+  ],
+  "fresh_records": [
+    {
+      "expected_smallest_factor": 1259,
+      "exponent": 10,
+      "family": "close_balanced",
+      "n": 2086163,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 1657,
+          "factor": 1259,
+          "result_sha256": "1d4ae105da0be4aaa84201ce26f832e00ef9ca943d2615ab0d81a990f505a789",
+          "work": {
+            "fermat_steps": 14,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 1657,
+          "factor": 1259,
+          "result_sha256": "17117a3a262eed202073245a2147e5343e9dc556dd6fe7c0d3150006e0924357",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 40,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 1259,
+          "factor": 1657,
+          "result_sha256": "6ee97c91a9ad0f303394a31ab9116b39d1140600e0134f9baf9bd79b1a5fb93c",
+          "work": {
+            "kernel": {
+              "baby_steps": 12,
+              "coefficient_visits": 121,
+              "gcds": 24,
+              "giant_steps": 11,
+              "maximum_packed_bits": 568,
+              "maximum_polynomial_degree": 11,
+              "modular_multiplications": 148,
+              "modular_power_calls": 30,
+              "packed_input_bits_total": 2227,
+              "packed_output_bits_total": 2217,
+              "polynomial_products": 11,
+              "power_exponent_bits": 75,
+              "retained_giants": 11,
+              "width_direction_tests": 80,
+              "width_gauss_steps": 10,
+              "width_layer_count": 31
+            },
+            "panels": 5,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 1657,
+          "factor": 1259,
+          "result_sha256": "f4206d880059d3393a1572a425e0d2153e04125afa1d5d516382b31e102dadb9",
+          "work": {
+            "trial_divisions": 629
+          }
+        },
+        "width_52": {
+          "cofactor": 1657,
+          "factor": 1259,
+          "result_sha256": "bce21ea501a13d3fa19095b8806b8ece62b8ab6ec16c2a24c32e62cdc26c88fb",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 22,
+            "covers": 16,
+            "depth_bound": 7,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 6,
+            "line_leaves": 16,
+            "max_depth": 2,
+            "moment_calls": 0,
+            "n": 2086163,
+            "nodes": 22,
+            "panels": 22,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 352,
+              "width_gauss_steps": 53,
+              "width_layer_count": 952,
+              "width_panel_count_queries": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 1259,
+      "exponent": 10,
+      "family": "separated_balanced",
+      "n": 2325373,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 1847,
+          "factor": 1259,
+          "result_sha256": "7ecfe56fdf4e93f49854ff6a0299d94caea51a8307c2e874e75a614dd27958f4",
+          "work": {
+            "fermat_steps": 29,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 1847,
+          "factor": 1259,
+          "result_sha256": "50b2384e788e9b5a2551f329fb5b5f44bbecc384d4e40dbb8466770b5d8c58b9",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 40,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 1259,
+          "factor": 1847,
+          "result_sha256": "d2ec05916a8dbe8fa6ab8cc34d33317e7719fce8bd5e4c857b84b630823cf250",
+          "work": {
+            "kernel": {
+              "baby_steps": 54,
+              "coefficient_visits": 755,
+              "gcds": 102,
+              "giant_steps": 51,
+              "maximum_packed_bits": 2200,
+              "maximum_polynomial_degree": 45,
+              "modular_multiplications": 648,
+              "modular_power_calls": 54,
+              "packed_input_bits_total": 14798,
+              "packed_output_bits_total": 14751,
+              "polynomial_products": 51,
+              "power_exponent_bits": 196,
+              "retained_giants": 51,
+              "width_direction_tests": 144,
+              "width_gauss_steps": 18,
+              "width_layer_count": 491
+            },
+            "panels": 9,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 1847,
+          "factor": 1259,
+          "result_sha256": "865aea50adeff7e0c584428ca2b4ee2b0a4fabd79f728d438e89a6d3f032a73a",
+          "work": {
+            "trial_divisions": 629
+          }
+        },
+        "width_52": {
+          "cofactor": 1847,
+          "factor": 1259,
+          "result_sha256": "a20af81dba276d575b69b56262b22d68744f3398dd5311fa5e81f7c663a8ef12",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 23,
+            "covers": 16,
+            "depth_bound": 8,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 7,
+            "line_leaves": 16,
+            "max_depth": 2,
+            "moment_calls": 0,
+            "n": 2325373,
+            "nodes": 23,
+            "panels": 23,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 368,
+              "width_gauss_steps": 56,
+              "width_layer_count": 1051,
+              "width_panel_count_queries": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 10,
+      "family": "prime",
+      "n": 2087051,
+      "outcomes": {
+        "layer_bsgs": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "1eda1fa646f7d89e77347c1fc604f1e3c82b01d72cd706c0bf11e507fbebf0de",
+          "work": {
+            "kernel": {
+              "baby_steps": 60,
+              "coefficient_visits": 854,
+              "gcds": 120,
+              "giant_steps": 58,
+              "maximum_packed_bits": 2147,
+              "maximum_polynomial_degree": 44,
+              "modular_multiplications": 728,
+              "modular_power_calls": 60,
+              "packed_input_bits_total": 16709,
+              "packed_output_bits_total": 16656,
+              "polynomial_products": 58,
+              "power_exponent_bits": 230,
+              "retained_giants": 58,
+              "width_direction_tests": 160,
+              "width_gauss_steps": 22,
+              "width_layer_count": 509
+            },
+            "panels": 10,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "552a048b78ccc28d7f6edc03017ccf0d99b66aaa8cc03e7d69c6cad93eb71d18",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 22,
+            "covers": 16,
+            "depth_bound": 7,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 6,
+            "line_leaves": 16,
+            "max_depth": 2,
+            "moment_calls": 0,
+            "n": 2087051,
+            "nodes": 22,
+            "panels": 22,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 352,
+              "width_gauss_steps": 53,
+              "width_layer_count": 951,
+              "width_panel_count_queries": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 149,
+      "exponent": 10,
+      "family": "unbalanced",
+      "n": 4916851,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 32999,
+          "factor": 149,
+          "result_sha256": "48a23278091a8566fa238ddc87cb28e6d26f1b401a3d0b4d19bcb789a262b5c8",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 74,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 32999,
+          "factor": 149,
+          "result_sha256": "f9fd4fb60a52e599dca1ffcfe07d4119ea0445c7bd8316d0e4261f7fbad65161",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 14,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 32999,
+          "factor": 149,
+          "result_sha256": "64d4f6e94ec6dc06e4a00c29fd324e7d4acbc6e489e06013e6de9593a8a9a22e",
+          "work": {
+            "kernel": {
+              "baby_steps": 18,
+              "coefficient_visits": 205,
+              "gcds": 36,
+              "giant_steps": 17,
+              "maximum_packed_bits": 856,
+              "maximum_polynomial_degree": 17,
+              "modular_multiplications": 222,
+              "modular_power_calls": 36,
+              "packed_input_bits_total": 3864,
+              "packed_output_bits_total": 3850,
+              "polynomial_products": 17,
+              "power_exponent_bits": 98,
+              "retained_giants": 17,
+              "width_direction_tests": 96,
+              "width_gauss_steps": 12,
+              "width_layer_count": 63
+            },
+            "panels": 6,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 32999,
+          "factor": 149,
+          "result_sha256": "321fff47c07bc40cd7f6b61d62330fba459f9c61e23e290525c8e3c5cc0dabd5",
+          "work": {
+            "trial_divisions": 74
+          }
+        },
+        "width_52": {
+          "cofactor": 32999,
+          "factor": 149,
+          "result_sha256": "34d07e541bc9667301b6f915220d1f6c55b0e61ade6b222c442bd3c439e3230a",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 8,
+            "covers": 7,
+            "depth_bound": 8,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 1,
+            "line_leaves": 7,
+            "max_depth": 1,
+            "moment_calls": 0,
+            "n": 4916851,
+            "nodes": 8,
+            "panels": 8,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 128,
+              "width_gauss_steps": 16,
+              "width_layer_count": 159,
+              "width_panel_count_queries": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 16619,
+      "exponent": 14,
+      "family": "close_balanced",
+      "n": 282705809,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 17011,
+          "factor": 16619,
+          "result_sha256": "1b6a82b66112569ee7fcaf2a046a5d8164a4dca30dc0a596399ca85f930d56e6",
+          "work": {
+            "fermat_steps": 2,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 16619,
+          "factor": 17011,
+          "result_sha256": "cc905d272fe67f094ef96612741f22542306f49cc04c988dddfb1cbed7999ac8",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 30,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 17011,
+          "factor": 16619,
+          "result_sha256": "47256f0cdb9c319026d0ee5389e053466a6b5057f463a920e6feda334e46d4e1",
+          "work": {
+            "kernel": {
+              "baby_steps": 203,
+              "coefficient_visits": 3686,
+              "exact_collisions": 1,
+              "gcds": 408,
+              "giant_steps": 201,
+              "line_checks": 1,
+              "maximum_packed_bits": 9207,
+              "maximum_polynomial_degree": 143,
+              "modular_multiplications": 2445,
+              "modular_power_calls": 81,
+              "packed_input_bits_total": 99699,
+              "packed_output_bits_total": 99505,
+              "polynomial_products": 200,
+              "power_exponent_bits": 392,
+              "retained_giants": 200,
+              "width_direction_tests": 224,
+              "width_gauss_steps": 30,
+              "width_layer_count": 6363
+            },
+            "panels": 14,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 17011,
+          "factor": 16619,
+          "result_sha256": "12b8b81695afe7de6a48b9b56b17cee9a353952c074c8d912de0d60c98131225",
+          "work": {
+            "trial_divisions": 8309
+          }
+        },
+        "width_52": {
+          "cofactor": 17011,
+          "factor": 16619,
+          "result_sha256": "30200fe8ed11526b743c9e78428c4e33412159ea15644f384dc6e7aa195ac340",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 158,
+            "covers": 86,
+            "depth_bound": 10,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 72,
+            "line_leaves": 86,
+            "max_depth": 5,
+            "moment_calls": 0,
+            "n": 282705809,
+            "nodes": 158,
+            "panels": 158,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 2528,
+              "width_gauss_steps": 422,
+              "width_layer_count": 19541,
+              "width_panel_count_queries": 86
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 16619,
+      "exponent": 14,
+      "family": "separated_balanced",
+      "n": 413630291,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 24889,
+          "factor": 16619,
+          "result_sha256": "bacc595d2279f5202692c30081c3ea5b10ff95e5d4cdec633e7af4df94eb0ebf",
+          "work": {
+            "fermat_steps": 417,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 16619,
+          "factor": 24889,
+          "result_sha256": "30caa99d43a06eba219c511b1d707758222371db3bee82ffbbe1fe9ea88b6012",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 108,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 16619,
+          "factor": 24889,
+          "result_sha256": "4ff6e26b2680aab387f069e33793a846d84fdb956a05cc2966b3370fe171974a",
+          "work": {
+            "kernel": {
+              "baby_steps": 77,
+              "coefficient_visits": 1191,
+              "gcds": 151,
+              "giant_steps": 75,
+              "maximum_packed_bits": 4404,
+              "maximum_polynomial_degree": 68,
+              "modular_multiplications": 932,
+              "modular_power_calls": 60,
+              "packed_input_bits_total": 31448,
+              "packed_output_bits_total": 31374,
+              "polynomial_products": 75,
+              "power_exponent_bits": 222,
+              "retained_giants": 75,
+              "width_direction_tests": 160,
+              "width_gauss_steps": 20,
+              "width_layer_count": 1023
+            },
+            "panels": 10,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 24889,
+          "factor": 16619,
+          "result_sha256": "9010ed0f0c3255b684e022d31b1b2670051f6c405799a900383b35494d9e8987",
+          "work": {
+            "trial_divisions": 8309
+          }
+        },
+        "width_52": {
+          "cofactor": 24889,
+          "factor": 16619,
+          "result_sha256": "ce54501cc1d33c911625fdc92d67f9be8350b0185e44b37a2c335fa765222015",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 169,
+            "covers": 90,
+            "depth_bound": 10,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 79,
+            "line_leaves": 90,
+            "max_depth": 5,
+            "moment_calls": 0,
+            "n": 413630291,
+            "nodes": 169,
+            "panels": 169,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 2704,
+              "width_gauss_steps": 444,
+              "width_layer_count": 22517,
+              "width_panel_count_queries": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 14,
+      "family": "prime",
+      "n": 282706727,
+      "outcomes": {
+        "layer_bsgs": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "5ee1d808c35b623f2ce6556ca6abbbf061bc4dcef69ee8218f4fa5756cf2cb31",
+          "work": {
+            "kernel": {
+              "baby_steps": 205,
+              "coefficient_visits": 3706,
+              "gcds": 410,
+              "giant_steps": 202,
+              "maximum_packed_bits": 9207,
+              "maximum_polynomial_degree": 143,
+              "modular_multiplications": 2470,
+              "modular_power_calls": 84,
+              "packed_input_bits_total": 100160,
+              "packed_output_bits_total": 99966,
+              "polynomial_products": 202,
+              "power_exponent_bits": 397,
+              "retained_giants": 202,
+              "width_direction_tests": 224,
+              "width_gauss_steps": 30,
+              "width_layer_count": 6364
+            },
+            "panels": 14,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "5302ee9e2cae0bde2346a1b505a0598b225cdc5f52de8a47cd3b0dffb0c45f4f",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 158,
+            "covers": 86,
+            "depth_bound": 10,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 72,
+            "line_leaves": 86,
+            "max_depth": 5,
+            "moment_calls": 0,
+            "n": 282706727,
+            "nodes": 158,
+            "panels": 158,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 2528,
+              "width_gauss_steps": 422,
+              "width_layer_count": 19545,
+              "width_panel_count_queries": 86
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 239,
+      "exponent": 14,
+      "family": "unbalanced",
+      "n": 501274537,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 2097383,
+          "factor": 239,
+          "result_sha256": "ca233b9192fd2e9b014dc6057024943153ef4ca71e02cc1333a28e80053ed417",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 119,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 2097383,
+          "factor": 239,
+          "result_sha256": "f03db728ef15d2ce2c9ae3d099a30cf378491e29ebb28db61f7b43311d2ea3d7",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 6,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 2097383,
+          "factor": 239,
+          "result_sha256": "62e1266af6cd115bafbe9272ed95fceb052ad872d6a7f7fdef5173bf7f425b39",
+          "work": {
+            "kernel": {
+              "baby_steps": 26,
+              "coefficient_visits": 323,
+              "gcds": 52,
+              "giant_steps": 25,
+              "maximum_packed_bits": 1525,
+              "maximum_polynomial_degree": 23,
+              "modular_multiplications": 320,
+              "modular_power_calls": 42,
+              "packed_input_bits_total": 8214,
+              "packed_output_bits_total": 8192,
+              "polynomial_products": 25,
+              "power_exponent_bits": 125,
+              "retained_giants": 25,
+              "width_direction_tests": 112,
+              "width_gauss_steps": 14,
+              "width_layer_count": 127
+            },
+            "panels": 7,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 2097383,
+          "factor": 239,
+          "result_sha256": "15fa1467229136f4352ab56751fb1beb459634b49a0de62de0bce7bf4e4c65e4",
+          "work": {
+            "trial_divisions": 119
+          }
+        },
+        "width_52": {
+          "cofactor": 2097383,
+          "factor": 239,
+          "result_sha256": "8ead587e5235c7d139822775de20c573cad9bc84ec4a178ce6ed193faa273329",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 9,
+            "covers": 8,
+            "depth_bound": 10,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 1,
+            "line_leaves": 8,
+            "max_depth": 1,
+            "moment_calls": 0,
+            "n": 501274537,
+            "nodes": 9,
+            "panels": 9,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 144,
+              "width_gauss_steps": 18,
+              "width_layer_count": 191,
+              "width_panel_count_queries": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 262387,
+      "exponent": 18,
+      "family": "close_balanced",
+      "n": 68950318247,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 262781,
+          "factor": 262387,
+          "result_sha256": "421c8e56681e824ed20653821e58638fa5396cb274e8909af85d17d07d619112",
+          "work": {
+            "fermat_steps": 1,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 262781,
+          "factor": 262387,
+          "result_sha256": "ff3ec3e9fd24b9bc5ed36b2ceaa2ff9dbcc8d5041bd323f494001c4d5b129ecf",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 684,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 262781,
+          "factor": 262387,
+          "result_sha256": "2623e09a388e4570a41a3fb4788741a5d33f41d12bde7b910111c1d541c5cec4",
+          "work": {
+            "kernel": {
+              "baby_steps": 219,
+              "coefficient_visits": 4054,
+              "gcds": 434,
+              "giant_steps": 216,
+              "maximum_packed_bits": 15352,
+              "maximum_polynomial_degree": 191,
+              "modular_multiplications": 2636,
+              "modular_power_calls": 78,
+              "packed_input_bits_total": 137365,
+              "packed_output_bits_total": 137156,
+              "polynomial_products": 216,
+              "power_exponent_bits": 347,
+              "retained_giants": 216,
+              "width_direction_tests": 208,
+              "width_gauss_steps": 26,
+              "width_layer_count": 8191
+            },
+            "panels": 13,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 262781,
+          "factor": 262387,
+          "result_sha256": "00d52d43dd6baecf61a1961455ca39848ef0333fd80470b78e85f94fa7bf4c2d",
+          "work": {
+            "trial_divisions": 131193
+          }
+        },
+        "width_52": {
+          "cofactor": 262781,
+          "factor": 262387,
+          "result_sha256": "ce43fe9368f7047ca03fa63f9f6efe3a5f7ef22e386429e48c948f4dd190c843",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 1232,
+            "covers": 625,
+            "depth_bound": 13,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 607,
+            "line_leaves": 625,
+            "max_depth": 7,
+            "moment_calls": 0,
+            "n": 68950318247,
+            "nodes": 1232,
+            "panels": 1232,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 19712,
+              "width_gauss_steps": 3608,
+              "width_layer_count": 375072,
+              "width_panel_count_queries": 625
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 262387,
+      "exponent": 18,
+      "family": "separated_balanced",
+      "n": 103259517593,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 393539,
+          "factor": 262387,
+          "result_sha256": "fa8337763d65796b03fffccdbc0347720509a6280d6b7b086c4f70b39d45522a",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 131193,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 393539,
+          "factor": 262387,
+          "result_sha256": "be770cd722cd64d0963555cff0cc52bbdce23439c5e388599bbc55b2e58bbc0b",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 684,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 393539,
+          "factor": 262387,
+          "result_sha256": "dc48de4081980da186753b42f54b5f6c0bc94b5c5eae818390fcd6ea852739e0",
+          "work": {
+            "kernel": {
+              "baby_steps": 219,
+              "coefficient_visits": 4054,
+              "gcds": 434,
+              "giant_steps": 216,
+              "maximum_packed_bits": 15352,
+              "maximum_polynomial_degree": 191,
+              "modular_multiplications": 2636,
+              "modular_power_calls": 78,
+              "packed_input_bits_total": 137379,
+              "packed_output_bits_total": 137168,
+              "polynomial_products": 216,
+              "power_exponent_bits": 347,
+              "retained_giants": 216,
+              "width_direction_tests": 208,
+              "width_gauss_steps": 26,
+              "width_layer_count": 8191
+            },
+            "panels": 13,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 393539,
+          "factor": 262387,
+          "result_sha256": "9e467f2381feece5f23b536b90776ec77df8490d6c7c9b07f0c3114b00a54ed3",
+          "work": {
+            "trial_divisions": 131193
+          }
+        },
+        "width_52": {
+          "cofactor": 393539,
+          "factor": 262387,
+          "result_sha256": "78e4b33a3b9aff335f69a3c0fcab312255283be6d1d3518c12831e7f56483cf2",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 1363,
+            "covers": 688,
+            "depth_bound": 13,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 675,
+            "line_leaves": 688,
+            "max_depth": 8,
+            "moment_calls": 0,
+            "n": 103259517593,
+            "nodes": 1363,
+            "panels": 1363,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 21808,
+              "width_gauss_steps": 3972,
+              "width_layer_count": 434418,
+              "width_panel_count_queries": 688
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 18,
+      "family": "prime",
+      "n": 68950319167,
+      "outcomes": {
+        "layer_bsgs": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "99a0dc714a4a6c980a98b068401e210b3dae4002f8b70fa0e8d1f26ed5eaa28e",
+          "work": {
+            "kernel": {
+              "baby_steps": 803,
+              "coefficient_visits": 17861,
+              "gcds": 1606,
+              "giant_steps": 799,
+              "maximum_packed_bits": 43672,
+              "maximum_polynomial_degree": 545,
+              "modular_multiplications": 9648,
+              "modular_power_calls": 108,
+              "packed_input_bits_total": 621120,
+              "packed_output_bits_total": 620326,
+              "polynomial_products": 799,
+              "power_exponent_bits": 614,
+              "retained_giants": 799,
+              "width_direction_tests": 288,
+              "width_gauss_steps": 38,
+              "width_layer_count": 98524
+            },
+            "panels": 18,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "e3170ef437515a9e36157fa26514d8a6c05ba301d96732f89b8353ffc2753f8c",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 1232,
+            "covers": 625,
+            "depth_bound": 13,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 607,
+            "line_leaves": 625,
+            "max_depth": 7,
+            "moment_calls": 0,
+            "n": 68950319167,
+            "nodes": 1232,
+            "panels": 1232,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 19712,
+              "width_gauss_steps": 3608,
+              "width_layer_count": 375070,
+              "width_panel_count_queries": 625
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 631,
+      "exponent": 18,
+      "family": "unbalanced",
+      "n": 84691540963,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 134217973,
+          "factor": 631,
+          "result_sha256": "b00fe7a80c67df023251d9748e0dbf55ca2061b250e6c892aa89f6488067fc3e",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 315,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 134217973,
+          "factor": 631,
+          "result_sha256": "4627fb5638cab1355eb2813cf8ddb1b172882ca4676e66256fc28313c63ae599",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 26,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 134217973,
+          "factor": 631,
+          "result_sha256": "eb086aaa31782a4bdcbfe1aa92afe38b51c30960a7bbfc2272e088530c9a0c85",
+          "work": {
+            "kernel": {
+              "baby_steps": 18,
+              "coefficient_visits": 205,
+              "gcds": 32,
+              "giant_steps": 17,
+              "maximum_packed_bits": 1432,
+              "maximum_polynomial_degree": 17,
+              "modular_multiplications": 222,
+              "modular_power_calls": 36,
+              "packed_input_bits_total": 6414,
+              "packed_output_bits_total": 6398,
+              "polynomial_products": 17,
+              "power_exponent_bits": 98,
+              "retained_giants": 17,
+              "width_direction_tests": 96,
+              "width_gauss_steps": 12,
+              "width_layer_count": 63
+            },
+            "panels": 6,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 134217973,
+          "factor": 631,
+          "result_sha256": "d08d4c4cf14d71fe7738a63427134797b1870c3cc0a9c0a1024c0f3299e1b61f",
+          "work": {
+            "trial_divisions": 315
+          }
+        },
+        "width_52": {
+          "cofactor": 134217973,
+          "factor": 631,
+          "result_sha256": "b194a746fd211826db1912a9f80bb871c5e829bee681b64d4b8b7aafe29775bb",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 21,
+            "covers": 14,
+            "depth_bound": 13,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 7,
+            "line_leaves": 14,
+            "max_depth": 3,
+            "moment_calls": 0,
+            "n": 84691540963,
+            "nodes": 21,
+            "panels": 21,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 336,
+              "width_gauss_steps": 42,
+              "width_layer_count": 1087,
+              "width_panel_count_queries": 14
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 4194559,
+      "exponent": 22,
+      "family": "close_balanced",
+      "n": 17596011417199,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 4194961,
+          "factor": 4194559,
+          "result_sha256": "2fdcf1afcba9252b45a02b98f167ed4f374338b88989f6ee3ed98390be208420",
+          "work": {
+            "fermat_steps": 1,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 4194559,
+          "factor": 4194961,
+          "result_sha256": "46c2d55c6fd85acb03f9c74a6219ba5761ea0c49d79e7d54b837aac1cc0bff4e",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 598,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 4194559,
+          "factor": 4194961,
+          "result_sha256": "caf36b8b1229a9d1aaf4b6ba6470f2e376f4ff33632ef5e92e7d9e211d4b2826",
+          "work": {
+            "kernel": {
+              "baby_steps": 620,
+              "coefficient_visits": 13430,
+              "gcds": 1065,
+              "giant_steps": 616,
+              "maximum_packed_bits": 52212,
+              "maximum_polynomial_degree": 543,
+              "modular_multiplications": 7448,
+              "modular_power_calls": 96,
+              "packed_input_bits_total": 558259,
+              "packed_output_bits_total": 557647,
+              "polynomial_products": 616,
+              "power_exponent_bits": 498,
+              "retained_giants": 616,
+              "width_direction_tests": 256,
+              "width_gauss_steps": 32,
+              "width_layer_count": 65535
+            },
+            "panels": 16,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 4194961,
+          "factor": 4194559,
+          "result_sha256": "e43116e679d4bb1b084c1adf8092c8bd8915053db130ed0aa4465b06d4b695bd",
+          "work": {
+            "trial_divisions": 2097279
+          }
+        },
+        "width_52": {
+          "cofactor": 4194961,
+          "factor": 4194559,
+          "result_sha256": "cd1f27976ba315729c30ec375e69f58cff15893bdf37dfaa6845cbd2b131c9e4",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 9296,
+            "covers": 4659,
+            "depth_bound": 15,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 4637,
+            "line_leaves": 4659,
+            "max_depth": 10,
+            "moment_calls": 0,
+            "n": 17596011417199,
+            "nodes": 9296,
+            "panels": 9296,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 148736,
+              "width_gauss_steps": 29517,
+              "width_layer_count": 6536562,
+              "width_panel_count_queries": 4659
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 4194559,
+      "exponent": 22,
+      "family": "separated_balanced",
+      "n": 26391187895753,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 6291767,
+          "factor": 4194559,
+          "result_sha256": "ce814262cbf5d3e4fe20b9876feec8050c37b5bed8d47d885478e247fc8c0baf",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 2097279,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 6291767,
+          "factor": 4194559,
+          "result_sha256": "945cbd753527bead1387a4e56da32383968abd0d89ac736e5dc8180d9ce9a4c8",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 1172,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 6291767,
+          "factor": 4194559,
+          "result_sha256": "b0502a604721e597b5125ca19ddf46c3abb0a3fcefa53b21d9b39882b5f58c0c",
+          "work": {
+            "kernel": {
+              "baby_steps": 3201,
+              "coefficient_visits": 84216,
+              "gcds": 5828,
+              "giant_steps": 3194,
+              "maximum_packed_bits": 225976,
+              "maximum_polynomial_degree": 2172,
+              "modular_multiplications": 38412,
+              "modular_power_calls": 126,
+              "packed_input_bits_total": 3699878,
+              "packed_output_bits_total": 3696693,
+              "polynomial_products": 3194,
+              "power_exponent_bits": 830,
+              "retained_giants": 3194,
+              "width_direction_tests": 336,
+              "width_gauss_steps": 43,
+              "width_layer_count": 1572978
+            },
+            "panels": 21,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 6291767,
+          "factor": 4194559,
+          "result_sha256": "1636916c226d9b5d511fadf8ffaea106dcb7ac918a2476b21a1ab5a84f91aa67",
+          "work": {
+            "trial_divisions": 2097279
+          }
+        },
+        "width_52": {
+          "cofactor": 6291767,
+          "factor": 4194559,
+          "result_sha256": "3613604adc275511346d90af86e6fc31c635fc969250583e634af1ba4cf82814",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 10353,
+            "covers": 5184,
+            "depth_bound": 15,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 5169,
+            "line_leaves": 5184,
+            "max_depth": 10,
+            "moment_calls": 0,
+            "n": 26391187895753,
+            "nodes": 10353,
+            "panels": 10353,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 165648,
+              "width_gauss_steps": 32596,
+              "width_layer_count": 7554020,
+              "width_panel_count_queries": 5184
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": null,
+      "exponent": 22,
+      "family": "prime",
+      "n": 17596011418099,
+      "outcomes": {
+        "layer_bsgs": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "964bd755d7aa869dc1f0c8db44f81219a664d641b5490b8f90f35896af42ae08",
+          "work": {
+            "kernel": {
+              "baby_steps": 3202,
+              "coefficient_visits": 84223,
+              "gcds": 6404,
+              "giant_steps": 3195,
+              "maximum_packed_bits": 225975,
+              "maximum_polynomial_degree": 2172,
+              "modular_multiplications": 38426,
+              "modular_power_calls": 132,
+              "packed_input_bits_total": 3664669,
+              "packed_output_bits_total": 3661483,
+              "polynomial_products": 3195,
+              "power_exponent_bits": 882,
+              "retained_giants": 3195,
+              "width_direction_tests": 352,
+              "width_gauss_steps": 46,
+              "width_layer_count": 1573092
+            },
+            "panels": 22,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "width_52": {
+          "cofactor": null,
+          "factor": null,
+          "result_sha256": "c2c45ee0b085ae6a2a87f5078c168d6915a893d9b42d44a11c0ec9ffdf7135ac",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 9296,
+            "covers": 4659,
+            "depth_bound": 15,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 4637,
+            "line_leaves": 4659,
+            "max_depth": 10,
+            "moment_calls": 0,
+            "n": 17596011418099,
+            "nodes": 9296,
+            "panels": 9296,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 148736,
+              "width_gauss_steps": 29517,
+              "width_layer_count": 6536607,
+              "width_panel_count_queries": 4659
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected_smallest_factor": 2161,
+      "exponent": 22,
+      "family": "unbalanced",
+      "n": 18562849152503,
+      "outcomes": {
+        "bounded_fermat_trial": {
+          "cofactor": 8589934823,
+          "factor": 2161,
+          "result_sha256": "5367803016e947055d5bf7fedc6c832ad302f6b116706171d6b0ec4aa3267bdf",
+          "work": {
+            "fermat_steps": 4096,
+            "trial_divisions": 1080,
+            "used_trial_fallback": true
+          }
+        },
+        "bounded_rho_trial": {
+          "cofactor": 8589934823,
+          "factor": 2161,
+          "result_sha256": "d459f57ec60f111cb5d41d6140dd30feccc11ba8f9bb20f03ea40c130d6ca1d5",
+          "work": {
+            "rho_constants": 1,
+            "rho_iterations": 50,
+            "trial_divisions": 0,
+            "used_trial_fallback": false
+          }
+        },
+        "layer_bsgs": {
+          "cofactor": 8589934823,
+          "factor": 2161,
+          "result_sha256": "fe71062309a26bb93e2e1273623602685c17379deb7c0946758e38db340d65b4",
+          "work": {
+            "kernel": {
+              "baby_steps": 54,
+              "coefficient_visits": 772,
+              "gcds": 107,
+              "giant_steps": 52,
+              "maximum_packed_bits": 4593,
+              "maximum_polynomial_degree": 47,
+              "modular_multiplications": 654,
+              "modular_power_calls": 54,
+              "packed_input_bits_total": 30179,
+              "packed_output_bits_total": 30131,
+              "polynomial_products": 52,
+              "power_exponent_bits": 187,
+              "retained_giants": 52,
+              "width_direction_tests": 144,
+              "width_gauss_steps": 18,
+              "width_layer_count": 511
+            },
+            "panels": 9,
+            "singleton_checks": 0,
+            "used_width_fallback": false
+          }
+        },
+        "odd_trial": {
+          "cofactor": 8589934823,
+          "factor": 2161,
+          "result_sha256": "3d7f6cc579af34b0ad2f0b30b1bd7fef9d5c6723ac365efa58aa9cc1f8fc3f19",
+          "work": {
+            "trial_divisions": 1080
+          }
+        },
+        "width_52": {
+          "cofactor": 8589934823,
+          "factor": 2161,
+          "result_sha256": "3dd4780c8a65c04ae7c886409fb76722c229139c5c2b4cb656f78972c0d48bf3",
+          "stats": {
+            "abscissas": 0,
+            "analyses": 69,
+            "covers": 38,
+            "depth_bound": 15,
+            "empty_leaves": 1,
+            "exception_leaves": 0,
+            "interval_splits": 31,
+            "line_leaves": 38,
+            "max_depth": 5,
+            "moment_calls": 0,
+            "n": 18562849152503,
+            "nodes": 69,
+            "panels": 69,
+            "work": {
+              "intersection_tests": 0,
+              "line_interval_counts": 0,
+              "line_removals": 0,
+              "panel_count_queries": 0,
+              "sampled_points": 0,
+              "select_requests": 0,
+              "select_steps": 0,
+              "width_direction_tests": 1104,
+              "width_gauss_steps": 138,
+              "width_layer_count": 6207,
+              "width_panel_count_queries": 38
+            }
+          }
+        }
+      }
+    }
+  ],
+  "methods": [
+    "layer_bsgs",
+    "width_52",
+    "odd_trial",
+    "bounded_fermat_trial",
+    "bounded_rho_trial"
+  ],
+  "protocol": "doc/theory/factoring-batching-protocol.md",
+  "rejected_invalid_inputs": 50,
+  "rejected_result_corruptions": 65,
+  "schema_version": 1,
+  "scope": "complete prime-divisor coverage with checked-order batching and width fallback",
+  "small_range": [
+    2,
+    1024
+  ],
+  "small_records_sha256": "b3aa47d129e8b2a17e0dd74c6d3074c206b37f261df0d4ab34c89689c4fe1d17"
+}

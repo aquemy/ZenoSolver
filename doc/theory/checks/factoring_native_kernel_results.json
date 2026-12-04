@@ -1,0 +1,28 @@
+{
+  "branches": {
+    "collision_localizations": 4,
+    "exact_collisions": 422,
+    "padding_collisions": 144
+  },
+  "controls": {
+    "batch": 5129,
+    "evaluate": 42,
+    "line": 5000,
+    "polynomial": 398,
+    "product": 49,
+    "rejected": 16
+  },
+  "deterministic_digest": "f1755c30e5f8ee586012377146f1c991e4c61c9acf5ca53e12024829124732b6",
+  "outcomes": {
+    "factor:None": 3300,
+    "factor:exact_line": 1,
+    "factor:localized_gcd": 4,
+    "factor:polynomial_gcd": 12,
+    "no_prime_factor:None": 1317,
+    "unresolved:base": 50,
+    "unresolved:order": 445
+  },
+  "schema_version": 1,
+  "seed": 2026120407,
+  "total": 10634
+}

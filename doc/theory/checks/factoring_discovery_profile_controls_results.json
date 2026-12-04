@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "forced_fallback_checks": 2,
+    "invalid_input_rejections": 6,
+    "mismatch_rejections": 1,
+    "retained_failure_checks": 1,
+    "scripted_clock_checks": 1,
+    "unchanged_queries": 10
+  },
+  "kernel_source_sha256": "59afa8dd350a644de5fa2f9c792d5cdcc82ba8c44a7cf193ffdacd60534bb117",
+  "result_sha256": "a0244de531804bf87614b7960a662fd86a99a9407087ff0bed81fec6923285d4",
+  "status": "passed"
+}

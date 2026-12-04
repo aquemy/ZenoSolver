@@ -1,0 +1,36 @@
+{
+  "huge_horizon_controls": [
+    {
+      "cost_bound": 7,
+      "denominator": 1,
+      "flight_tests": 10,
+      "horizon_bits": 4,
+      "numerator": 7,
+      "route_tests": 5,
+      "wait_tests": 3
+    },
+    {
+      "cost_bound": 7,
+      "denominator": 1,
+      "flight_tests": 10,
+      "horizon_bits": 333,
+      "numerator": 7,
+      "route_tests": 5,
+      "wait_tests": 3
+    }
+  ],
+  "mutated_dense_comparisons": 250,
+  "q0_infeasibility": {
+    "cost_bound": null,
+    "denominator": 0,
+    "flight_tests": 6,
+    "numerator": 2,
+    "route_tests": 5,
+    "wait_tests": 3
+  },
+  "rejected_controls": 23,
+  "seed": 20261202,
+  "shifted_dense_comparisons": 5000,
+  "status": "all exact controls passed",
+  "valid_dense_certificates": 250
+}

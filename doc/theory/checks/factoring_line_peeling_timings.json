@@ -1,0 +1,59 @@
+{
+  "excludes": "panel construction shared across methods; complete factoring search",
+  "includes": "generation, independent cover verification, factor recovery",
+  "median_seconds": {
+    "peel_two": 0.010777833000247483,
+    "rank": 0.01608499999929336,
+    "rank_plus_four": 0.016501875000358268
+  },
+  "outcomes": {
+    "peel_two": {
+      "closed_panels": 292,
+      "factor_containing_closed_panels": 20
+    },
+    "rank": {
+      "closed_panels": 273,
+      "factor_containing_closed_panels": 18
+    },
+    "rank_plus_four": {
+      "closed_panels": 279,
+      "factor_containing_closed_panels": 19
+    }
+  },
+  "panels": 325,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "repetitions": 7,
+  "runs_seconds": {
+    "peel_two": [
+      0.010754541999631329,
+      0.011007750000317174,
+      0.010806833000060578,
+      0.010777833000247483,
+      0.010856124999918393,
+      0.010692707999623963,
+      0.010579292000329588
+    ],
+    "rank": [
+      0.01608499999929336,
+      0.01617183300004399,
+      0.016320832999554113,
+      0.016260166000392928,
+      0.016044125000007625,
+      0.016023082999709004,
+      0.015742582999337174
+    ],
+    "rank_plus_four": [
+      0.016106582999782404,
+      0.0169475410002633,
+      0.016681459000210452,
+      0.01663470800031064,
+      0.016501875000358268,
+      0.01645474999986618,
+      0.016022583999983908
+    ]
+  },
+  "schema_version": 1,
+  "scope": "exploratory panel costs; coverage differs; no full-search speedup",
+  "seed": 20261205
+}

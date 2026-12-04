@@ -1,0 +1,304 @@
+{
+  "comparison_scope": "complete cover acquisition and planned lists; no timings or factoring advantage",
+  "counts": {
+    "complete_cf_panels": 58,
+    "complete_covers": 272,
+    "convergents": 5600,
+    "corruptions": 17,
+    "large_local_panels": 9,
+    "literal_factor_pairs": 105,
+    "literal_radii": 2499,
+    "malformed": 6,
+    "paid_work_comparisons": 6,
+    "row_projections": 330,
+    "signed_radii": 2500,
+    "width_enclosures": 10000,
+    "zero_width_radii": 52
+  },
+  "deterministic_comparison": [
+    {
+      "cf": {
+        "giants": 4,
+        "h": 4,
+        "layer_total": 10,
+        "panels": 1,
+        "proxy": 9,
+        "selected_groups": 2,
+        "work": {
+          "baby_budget_integer_sqrts": 1,
+          "cf_panels": 0,
+          "coordinate_prefixes": 1,
+          "endpoint_searches": 0,
+          "fifth_root_queries": 1,
+          "fifth_root_trials": 2,
+          "input_bits": 10,
+          "output_panels": 1,
+          "peak_integer_bits": 10,
+          "projection_queries": 1,
+          "search_limit_integer_sqrts": 1,
+          "width_reductions": 0
+        }
+      },
+      "fifth_width": {
+        "giants": 3,
+        "h": 2,
+        "layer_total": 3,
+        "panels": 14,
+        "proxy": 19,
+        "selected_groups": 3,
+        "work": {
+          "direction_tests": 128,
+          "gauss_steps": 26,
+          "projection_queries": 14,
+          "singleton_panels": 6,
+          "width_reductions": 8
+        }
+      },
+      "n": 1009
+    },
+    {
+      "cf": {
+        "giants": 6,
+        "h": 6,
+        "layer_total": 32,
+        "panels": 2,
+        "proxy": 14,
+        "selected_groups": 2,
+        "work": {
+          "analytic_radius_queries": 1,
+          "baby_budget_integer_sqrts": 1,
+          "cf_convergents_formed": 2,
+          "cf_denominator_stops": 1,
+          "cf_divisions": 2,
+          "cf_panels": 1,
+          "cf_partial_quotient_bits": 8,
+          "cf_queries": 1,
+          "coordinate_prefixes": 1,
+          "endpoint_searches": 0,
+          "fifth_root_queries": 1,
+          "fifth_root_trials": 3,
+          "input_bits": 14,
+          "output_panels": 2,
+          "peak_integer_bits": 40,
+          "projection_queries": 2,
+          "radius_integer_sqrts": 1,
+          "radius_sqrt_input_bits": 40,
+          "search_limit_integer_sqrts": 1,
+          "width_reductions": 0
+        }
+      },
+      "fifth_width": {
+        "giants": 7,
+        "h": 3,
+        "layer_total": 7,
+        "panels": 34,
+        "proxy": 44,
+        "selected_groups": 7,
+        "work": {
+          "direction_tests": 352,
+          "gauss_steps": 71,
+          "projection_queries": 34,
+          "singleton_panels": 12,
+          "width_reductions": 22
+        }
+      },
+      "n": 10007
+    },
+    {
+      "cf": {
+        "giants": 10,
+        "h": 9,
+        "layer_total": 72,
+        "panels": 3,
+        "proxy": 22,
+        "selected_groups": 4,
+        "work": {
+          "analytic_radius_queries": 2,
+          "baby_budget_integer_sqrts": 1,
+          "cf_convergents_formed": 5,
+          "cf_denominator_stops": 2,
+          "cf_divisions": 5,
+          "cf_panels": 2,
+          "cf_partial_quotient_bits": 11,
+          "cf_queries": 2,
+          "coordinate_prefixes": 1,
+          "endpoint_searches": 0,
+          "fifth_root_queries": 1,
+          "fifth_root_trials": 4,
+          "input_bits": 17,
+          "output_panels": 3,
+          "peak_integer_bits": 48,
+          "projection_queries": 3,
+          "radius_integer_sqrts": 2,
+          "radius_sqrt_input_bits": 96,
+          "search_limit_integer_sqrts": 1,
+          "width_reductions": 0
+        }
+      },
+      "fifth_width": {
+        "giants": 20,
+        "h": 5,
+        "layer_total": 20,
+        "panels": 55,
+        "proxy": 80,
+        "selected_groups": 20,
+        "work": {
+          "direction_tests": 576,
+          "gauss_steps": 108,
+          "projection_queries": 55,
+          "singleton_panels": 19,
+          "width_reductions": 36
+        }
+      },
+      "n": 65537
+    },
+    {
+      "cf": {
+        "giants": 22,
+        "h": 15,
+        "layer_total": 203,
+        "panels": 7,
+        "proxy": 44,
+        "selected_groups": 12,
+        "work": {
+          "analytic_radius_queries": 6,
+          "baby_budget_integer_sqrts": 1,
+          "cf_convergents_formed": 18,
+          "cf_denominator_stops": 6,
+          "cf_divisions": 18,
+          "cf_panels": 6,
+          "cf_partial_quotient_bits": 41,
+          "cf_queries": 6,
+          "coordinate_prefixes": 1,
+          "endpoint_searches": 0,
+          "fifth_root_queries": 1,
+          "fifth_root_trials": 4,
+          "input_bits": 20,
+          "output_panels": 7,
+          "peak_integer_bits": 59,
+          "projection_queries": 7,
+          "radius_integer_sqrts": 6,
+          "radius_sqrt_input_bits": 346,
+          "search_limit_integer_sqrts": 1,
+          "width_reductions": 0
+        }
+      },
+      "fifth_width": {
+        "giants": 75,
+        "h": 9,
+        "layer_total": 75,
+        "panels": 110,
+        "proxy": 194,
+        "selected_groups": 75,
+        "work": {
+          "direction_tests": 1280,
+          "gauss_steps": 235,
+          "projection_queries": 110,
+          "singleton_panels": 30,
+          "width_reductions": 80
+        }
+      },
+      "n": 1000003
+    },
+    {
+      "cf": {
+        "giants": 46,
+        "h": 26,
+        "layer_total": 674,
+        "panels": 14,
+        "proxy": 86,
+        "selected_groups": 26,
+        "work": {
+          "analytic_radius_queries": 13,
+          "baby_budget_integer_sqrts": 1,
+          "cf_convergents_formed": 42,
+          "cf_denominator_stops": 13,
+          "cf_divisions": 42,
+          "cf_panels": 13,
+          "cf_partial_quotient_bits": 89,
+          "cf_queries": 13,
+          "coordinate_prefixes": 1,
+          "endpoint_searches": 0,
+          "fifth_root_queries": 1,
+          "fifth_root_trials": 5,
+          "input_bits": 24,
+          "output_panels": 14,
+          "peak_integer_bits": 70,
+          "projection_queries": 14,
+          "radius_integer_sqrts": 13,
+          "radius_sqrt_input_bits": 884,
+          "search_limit_integer_sqrts": 1,
+          "width_reductions": 0
+        }
+      },
+      "fifth_width": {
+        "giants": 243,
+        "h": 17,
+        "layer_total": 278,
+        "panels": 226,
+        "proxy": 486,
+        "selected_groups": 243,
+        "work": {
+          "direction_tests": 2752,
+          "gauss_steps": 484,
+          "projection_queries": 226,
+          "singleton_panels": 54,
+          "width_reductions": 172
+        }
+      },
+      "n": 16777213
+    },
+    {
+      "cf": {
+        "giants": 86,
+        "h": 48,
+        "layer_total": 2228,
+        "panels": 30,
+        "proxy": 164,
+        "selected_groups": 54,
+        "work": {
+          "analytic_radius_queries": 29,
+          "baby_budget_integer_sqrts": 1,
+          "cf_convergents_formed": 95,
+          "cf_denominator_stops": 29,
+          "cf_divisions": 95,
+          "cf_panels": 29,
+          "cf_partial_quotient_bits": 197,
+          "cf_queries": 29,
+          "coordinate_prefixes": 1,
+          "endpoint_searches": 0,
+          "fifth_root_queries": 1,
+          "fifth_root_trials": 6,
+          "input_bits": 28,
+          "output_panels": 30,
+          "peak_integer_bits": 82,
+          "projection_queries": 30,
+          "radius_integer_sqrts": 29,
+          "radius_sqrt_input_bits": 2277,
+          "search_limit_integer_sqrts": 1,
+          "width_reductions": 0
+        }
+      },
+      "fifth_width": {
+        "giants": 594,
+        "h": 31,
+        "layer_total": 934,
+        "panels": 454,
+        "proxy": 1079,
+        "selected_groups": 594,
+        "work": {
+          "direction_tests": 5728,
+          "gauss_steps": 1003,
+          "projection_queries": 454,
+          "singleton_panels": 96,
+          "width_reductions": 358
+        }
+      },
+      "n": 268435399
+    }
+  ],
+  "evidence_sha256": "8db8c06c1d7cfa879f4aea12b418ee76e0263bd5a57079ab256545e35f9746db",
+  "policy": "J=ceil fifthrootN; prefix through2J\u00b2; W=J; Q=ceil(L/J\u00b2); last bounded convergent",
+  "schema_version": 1,
+  "status": "passed"
+}
