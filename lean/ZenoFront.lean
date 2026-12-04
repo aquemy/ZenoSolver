@@ -67,3 +67,8 @@ public import ZenoFront.NoHandover
 public import ZenoFront.TwoPlanes
 public import ZenoFront.TriWaiting
 public import ZenoFront.Guarantees
+public import ZenoFront.Threads.Config
+public import ZenoFront.Threads.ConfigPlan
+public import ZenoFront.Threads.ConfigPax
+public import ZenoFront.Threads.Front
+public import ZenoFront.Threads.Examples

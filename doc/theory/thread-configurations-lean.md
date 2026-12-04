@@ -5,10 +5,14 @@ Corollary 3.3 of `doc/theory/thread-configurations.md` ("the paper"): under (AΔ
 passengers, the front is the Pareto set of the thread configurations. The case $r = 1$ is Theorem 7.7 of
 `doc/theory/guarantees.md`.
 
-**Nothing of this is machine-checked yet.** This document chooses the route, gives the statements that the Lean
+**Machine-checked so far: Theorem 3.2(a)** (Stage 1, nodes D1, D2, A1 to A3, T-a, E1 of §5):
+`ThreadConfig.exists_plan` and `threadPoints_subset_achievable`, for every central table, and the two examples
+`ThreadExamples.Shuttle.mem_achievable` (Example 5.10 of the note, the point $(15, 8)$) and
+`ThreadExamples.TwoThreads.mem_achievable` (Example 2.2 of the paper, the point $(15, 22)$). **Theorem 3.2(b) and
+Corollary 3.3 are not machine-checked.** This document chooses the route, gives the statements that the Lean
 files will prove and their order, and says what the kernel will and will not have checked at the end. Lean files
 with `sorry` are not allowed in the repository, so the statements to come live here. §3 is a proof on paper: it was
-written for this plan and has not been reviewed.
+written for this plan and has not been reviewed; §3.6 is now checked by the kernel.
 
 ## 0. Summary
 
