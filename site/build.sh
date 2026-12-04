@@ -33,6 +33,18 @@ else
     echo "build: no build/release/zeno; keeping the committed problem, fronts and algorithm data" >&2
 fi
 
+# The benchmark suite's data comes from its release folder ($SUITE_SRC: v1/, selection/, pool/);
+# without it the committed site/suite/v1/data/ is kept.
+if [[ -n "${SUITE_SRC:-}" ]]; then
+    suite_args=(--suite "$SUITE_SRC")
+    if [[ -x "$root/build/release/zeno" ]]; then
+        suite_args+=(--zeno "$root/build/release/zeno")
+    fi
+    python3 "$here/gen_suite.py" "${suite_args[@]}"
+else
+    echo "build: no SUITE_SRC; keeping the committed benchmark suite data" >&2
+fi
+
 claimgraph_src="${CLAIMGRAPH_SRC:-$HOME/projects/hother/claimgraph}"
 if command -v uv >/dev/null && [[ -d "$claimgraph_src" ]]; then
     uv run --no-project --python 3.13 --with-editable "$claimgraph_src" python "$here/gen_graph.py"
@@ -65,7 +77,8 @@ for page, anchor in bad:
     print(f"build: {page} links to proofs.html#{anchor}, which is not on the blueprint", file=sys.stderr)
 sys.exit(1 if bad else 0)
 EOF
-for f in blueprint.pdf graph/claimgraph-viewer.html graph/history-timeline.html instances/fronts.json; do
+for f in blueprint.pdf graph/claimgraph-viewer.html graph/history-timeline.html instances/fronts.json \
+         suite/v1/explorer.js suite/v1/data/index.json suite/v1/data/examples.json; do
     test -f "$root/docs/$f" || { echo "build: docs/$f is missing" >&2; exit 1; }
 done
 # The claim-graph viewer is one file that grows with every knowledge commit (about 54 KiB each), so

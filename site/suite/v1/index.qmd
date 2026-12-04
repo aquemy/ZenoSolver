@@ -1,0 +1,34 @@
+---
+title: "MultiZeno benchmark suite, v1"
+description: "The instances of the MultiZeno benchmark suite, version 1, each with its exact Pareto front or its proved bounds: browse, filter and compare them."
+page-layout: full
+toc: false
+css: explorer.css
+---
+
+{{< include _revision.md >}}
+
+In four of the five families a theorem makes the solver's front exact, and the front's certificate
+was accepted by the checker proved correct in Lean:
+[Theorem 8.2](../../proofs.qmd#node-theorem-8-2) in the two symmetric families,
+[Theorem 8.8](../../proofs.qmd#node-theorem-8-8) in the two families where both hubs rank the
+cities alike, whose front is that of [Theorem 5.12](../../proofs.qmd#node-theorem-5-12) and
+[Corollary 5.13](../../proofs.qmd#node-corollary-5-13). In the fifth family no theorem applies:
+its instances are published with the points achieved and the bounds proved so far, and they count
+in no score. The fronts without hand-over are those of
+[Theorem 5.17](../../proofs.qmd#node-theorem-5-17), and
+[Example 5.20](../../proofs.qmd#node-example-5-20) is the example of a plane that must wait.
+
+```{=html}
+<div id="mz-suite">
+  <nav id="mz-tabs" aria-label="Views of the suite">
+    <a href="#overview" data-v="overview">Overview</a>
+    <a href="#difficulties" data-v="difficulties">Difficulties</a>
+    <a href="#browse" data-v="browse">Browse</a>
+    <a href="#compare" data-v="compare">Compare<span class="pill" id="npin" hidden>0</span></a>
+  </nav>
+  <div id="mz-view"><p class="muted">Loading the suite…</p></div>
+  <noscript><p>The explorer needs JavaScript. The data it shows is in <a href="data/index.json">data/index.json</a>.</p></noscript>
+</div>
+<script src="explorer.js"></script>
+```

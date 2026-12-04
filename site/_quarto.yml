@@ -2,8 +2,9 @@
 # Build: bash site/build.sh. Generated, do not edit by hand: the blueprint partials (proofs/_*.qmd)
 # and _nodes.json (gen_blueprint.py), the result tables (_results-*.md, gen_pages.py), the claim
 # graph (graph/, _graph-*.md, _history-table.md, gen_graph.py), the instance fronts
-# (instances/fronts.json, gen_fronts.py), the problem-page data (problem/, gen_problem.py) and the
-# algorithm-page data (algorithm/, gen_algorithm.py).
+# (instances/fronts.json, gen_fronts.py), the problem-page data (problem/, gen_problem.py), the
+# algorithm-page data (algorithm/, gen_algorithm.py) and the benchmark suite's data and partials
+# (suite/v1/data/, suite/v1/_revision.md, suite/_versions.md, gen_suite.py).
 project:
   type: website
   output-dir: ../docs
@@ -20,6 +21,9 @@ project:
     - instances/suites.qmd
     - instances/known-fronts.qmd
     - instances/sizing.qmd
+    # the benchmark suite: its versions, and one explorer per major version (suite/vN/)
+    - suite/index.qmd
+    - suite/v1/index.qmd
     - solver/install.qmd
     - solver/cli.qmd
     - solver/api.qmd
@@ -41,6 +45,8 @@ project:
     - algorithm/*.json
     - algorithm/*.svg
     - instances/fronts.json
+    - suite/v1/explorer.js
+    - suite/v1/data/
     - paper/figures/
     - images/
     # redirects from the former paper pages, and from /experiments.html, to their section of
@@ -67,6 +73,12 @@ website:
         href: paper/index.qmd
       - text: "Instances"
         href: instances/index.qmd
+      - text: "Benchmark"
+        menu:
+          - text: "Suite v1"
+            href: suite/v1/index.qmd
+          - text: "All versions"
+            href: suite/index.qmd
       - text: "Solver"
         href: solver/install.qmd
       - text: "Theory"

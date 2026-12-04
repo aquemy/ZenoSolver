@@ -142,6 +142,11 @@ css: [styles/problem.css, styles/home.css]
       <span class="route-text">The test and timing suites with their fronts plotted, the PDDL problems, and how to score a planner against the exact fronts.</span>
       <span class="route-fact">66 suite instances</span>
     </a></li>
+    <li><a class="route" href="suite/v1/index.html">
+      <span class="route-name">Benchmark<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">The benchmark suite for planners: instances on maps with exact Pareto fronts, explored by family, size, front shape and difficulty.</span>
+      <span class="route-fact">suite v1 · explorer</span>
+    </a></li>
     <li><a class="route" href="solver/install.html">
       <span class="route-name">Solver<span class="arrow" aria-hidden="true">→</span></span>
       <span class="route-text">Build <code>zeno</code>, compute fronts, write certificates and check them with the Lean tools.</span>
