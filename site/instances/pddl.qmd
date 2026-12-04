@@ -4,7 +4,7 @@ subtitle: "The domain file, the problems zeno writes, and plane goals"
 ---
 
 `zeno pddl` writes an instance as a PDDL 2.1 problem for the domain in `pddl/`. To run a planner on
-the benchmark, take the problems and fronts of the [benchmark suite](../suite/v1/index.qmd) and
+the benchmark, take the problems and fronts of [ZenoBench v1](../suite/v1/index.qmd) and
 follow [Plans and scoring](evaluate.qmd).
 
 ## The domain

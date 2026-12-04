@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="MultiZenoTravel, a multi-objective planning benchmark with exact Pareto fronts of cost against makespan, certified by a checker proved sound in Lean 4.">
+<meta name="description" content="ZenoBench, a multi-objective planning benchmark of MultiZenoTravel instances with exact Pareto fronts of cost against makespan, certified by a checker proved sound in Lean 4.">
 
-<title>ZenoSolver</title>
+<title>ZenoBench</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -251,7 +251,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">ZenoSolver</span>
+    <span class="navbar-title">ZenoBench</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -355,10 +355,10 @@ ul.task-list li input[type="checkbox"] {
 <div class="zs-home">
 
 <section class="home-hero" aria-labelledby="home-title">
-  <h1 class="home-title" id="home-title">MultiZenoTravel: a multi-objective planning benchmark with exact Pareto fronts.</h1>
+  <h1 class="home-title" id="home-title">ZenoBench: a multi-objective planning benchmark with exact Pareto fronts.</h1>
   <div class="home-copy">
-    <p class="home-lede">Planes carry passengers from a start hub C<sub>I</sub> to a goal hub C<sub>G</sub> through central cities. A plan has two objectives: its <strong>cost</strong>, the sum of the landing prices, and its <strong>makespan</strong>, the time its last plane lands. The Pareto front is the set of points (cost, makespan) that no plan improves on both.</p>
-    <p class="home-lede">Each instance of the <a href="suite/v1/index.html">benchmark suite</a> comes with its exact front, certified by a checker proved sound in Lean 4, or, in one open family, with proved bounds. A planner returns plans; each valid plan is one point; the run is <a href="instances/evaluate.html">scored against the exact front</a>.</p>
+    <p class="home-lede">The instances are of MultiZenoTravel: planes carry passengers from a start hub C<sub>I</sub> to a goal hub C<sub>G</sub> through central cities. A plan has two objectives: its <strong>cost</strong>, the sum of the landing prices, and its <strong>makespan</strong>, the time its last plane lands. The Pareto front is the set of points (cost, makespan) that no plan improves on both.</p>
+    <p class="home-lede">Each instance of <a href="suite/v1/index.html">ZenoBench v1</a> comes with its exact front, certified by a checker proved sound in Lean 4, or, in one open family, with proved bounds. A planner returns plans; each valid plan is one point; the run is <a href="instances/evaluate.html">scored against the exact front</a>.</p>
   </div>
 
   <div class="home-demo" id="home-demo" data-zs-plans="problem/plans.json" data-featured="20">
@@ -458,9 +458,9 @@ ul.task-list li input[type="checkbox"] {
   <h2 class="home-section" id="home-routes">Contents</h2>
   <ul class="home-routes">
     <li><a class="route" href="suite/v1/index.html">
-      <span class="route-name">Benchmark suite<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">The instances of suite v1 and their fronts, by family, size, front shape and difficulty.</span>
-      <span class="route-fact">suite v1 · explorer</span>
+      <span class="route-name">ZenoBench v1<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">The instances and their fronts, by family, size, front shape and difficulty.</span>
+      <span class="route-fact">v1 · explorer</span>
     </a></li>
     <li><a class="route" href="instances/evaluate.html">
       <span class="route-name">Plans and scoring<span class="arrow" aria-hidden="true">→</span></span>
@@ -505,23 +505,23 @@ ul.task-list li input[type="checkbox"] {
     <ul class="home-ledger">
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-4-5">Thm. 4.5</a>
-        <p class="ledger-text">The front of a symmetric instance is the front of the admissible partitions of its landings.</p>
+        <p class="ledger-text">In a symmetric instance with the hub triangles (H) and p ≤ t, the front is the front of the admissible partitions of the landings.</p>
       </li>
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-6-7">Thm. 6.7</a>
-        <p class="ledger-text">The link-forest dynamic program computes the least cost at every makespan.</p>
+        <p class="ledger-text">With p ≥ 1, the link-forest dynamic program computes E(T), the least cost of an admissible partition with every load at most T, at every level its tables cover.</p>
       </li>
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-6-9">zeno-front</a>
-        <p class="ledger-text">The verified solver returns exactly the Pareto front of the feasible plans.</p>
+        <p class="ledger-text">In a symmetric instance with (H) and 1 ≤ p ≤ t, the verified solver returns exactly the Pareto front of the feasible plans.</p>
       </li>
       <li>
         <a class="ledger-ref" href="proofs.html#node-theorem-8-2">zeno-check</a>
-        <p class="ledger-text">The checker accepts a certificate only if its points are the Pareto front.</p>
+        <p class="ledger-text">If the checker accepts a v1 certificate, its points are the Pareto front for every central table with (H).</p>
       </li>
     </ul>
   </div>
-  <p class="home-note">Every statement with its Lean declarations and status: <a href="proofs.html">the blueprint</a></p>
+  <p class="home-note">(H), the hub triangles: <a href="problem.html#proved">what is proved</a>. Every statement with its Lean declarations and status: <a href="proofs.html">the blueprint</a></p>
 </section>
 
 </div>
@@ -1024,7 +1024,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
+<p>ZenoBench, the solver ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

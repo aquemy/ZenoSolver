@@ -9,7 +9,7 @@ css: ../styles/instances.css
 
 These pages describe how instances are built and written, and the solver's own test and timing
 suites. They are not the benchmark. To run a planner, take the instances of the
-[benchmark suite](../suite/v1/index.qmd) and follow [Plans and scoring](evaluate.qmd).
+[ZenoBench v1](../suite/v1/index.qmd) and follow [Plans and scoring](evaluate.qmd).
 
 - [Plans and scoring](evaluate.qmd): what a planner is given and returns, how its plans are checked,
   and how a run is scored.

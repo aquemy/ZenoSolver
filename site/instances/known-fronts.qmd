@@ -5,7 +5,7 @@ subtitle: "Closed forms, the family n = t, p = 2, and small instances with check
 
 Some instances have fronts known independently of `zeno`: in closed form, or computed by an
 exhaustive oracle. They are test cases for solvers. To evaluate a planner, use the
-[benchmark suite](../suite/v1/index.qmd).
+[ZenoBench v1](../suite/v1/index.qmd).
 
 ## The linear family (default generator) {#linear}
 

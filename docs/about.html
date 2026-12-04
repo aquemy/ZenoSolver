@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>About – ZenoSolver</title>
+<title>About – ZenoBench</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -249,7 +249,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">ZenoSolver</span>
+    <span class="navbar-title">ZenoBench</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -372,7 +372,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="the-project" class="level2">
 <h2 class="anchored" data-anchor-id="the-project">The project</h2>
-<p>ZenoSolver computes the exact Pareto fronts of MultiZenoTravel instances, cost against makespan, and proves them. It consists of the solver <code>zeno</code>, the theory note <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md"><code>doc/theory/exact-front.md</code></a>, the Lean 4 formalization in <code>lean/</code>, the certificate format and its two checkers, the benchmarks and the experiments, in the repository <a href="https://github.com/aquemy/ZenoSolver"><code>aquemy/ZenoSolver</code></a>. All are the work of <strong>Alexandre Quemy</strong>.</p>
+<p>ZenoBench is a benchmark of MultiZenoTravel instances, each with its exact Pareto front, cost against makespan, or, in one open family, proved bounds. The fronts are computed and proved with ZenoSolver: the solver <code>zeno</code>, the theory note <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md"><code>doc/theory/exact-front.md</code></a>, the Lean 4 formalization in <code>lean/</code>, the certificate format and its two checkers, the benchmarks and the experiments, in the repository <a href="https://github.com/aquemy/ZenoSolver"><code>aquemy/ZenoSolver</code></a>. All are the work of <strong>Alexandre Quemy</strong>.</p>
 </section>
 <section id="honesty" class="level2">
 <h2 class="anchored" data-anchor-id="honesty">What is proved, and how</h2>
@@ -384,7 +384,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="this-website">This website</h2>
 <p>Built with <a href="https://quarto.org">Quarto</a> from <code>site/</code> into <code>docs/</code> (<a href="./solver/install.html#this-website">how</a>). Generated, never typed by hand:</p>
 <ul>
-<li>the explorer data and the version table of the <a href="./suite/index.html">benchmark suite</a>, from the suite’s release (<code>site/gen_suite.py</code>);</li>
+<li>the explorer data and the version table of <a href="./suite/index.html">ZenoBench</a>, from the suite’s release (<code>site/gen_suite.py</code>);</li>
 <li>the blueprint, from <code>site/blueprint.toml</code>, the theory note and the Lean sources (<code>site/gen_blueprint.py</code>);</li>
 <li>the result tables, from the committed benchmark baselines and experiment summaries (<code>site/gen_pages.py</code>);</li>
 <li>the claim graph and its history, from the knowledge commits and <code>claims.toml</code> (<code>site/gen_graph.py</code>);</li>
@@ -811,7 +811,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
+<p>ZenoBench, the solver ZenoSolver, its theory note and the Lean formalization: Alexandre Quemy.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
