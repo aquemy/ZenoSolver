@@ -795,7 +795,11 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    least table that (T) allows and check them, so it lists `T` (or `T+AL`) too
    {{< node "Theorem 8.10" >}}. When the plans fly between central cities, the certificate lists
    those flights, and its points are the front for every table that agrees with them and satisfies
-   the listed assumptions {{< node "Theorem 8.12" >}}.
+   the listed assumptions {{< node "Theorem 8.12" >}}. Where prices hold only on the instance's
+   own central flights, the kind `price-central` lists the flights they rely on, and the checkers
+   verify the prices on the table that gives those flights their durations and the other pairs the
+   least durations (T) allows; the statement is then for the same tables
+   {{< node "Theorem 8.13" >}}.
 3. *Report.* The front is exact when the fastest makespan is certified, every gap is closed, and a
    certificate can state the bounds. A certificate cannot state the work bound of a central table
    that violates (T): then `zeno` says that the bounds close the front but does not report it

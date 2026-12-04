@@ -150,6 +150,12 @@ The other lines, in their order:
 `  gap between makespans M1 and M2 certified by the price bound (Proposition 3.8): …`
 : One line per gap that only prices certify.
 
+`  price bound on the instance's central flights (Theorem 8.13): N bounds are verified on K listed central flights (…) …`
+: Some prices hold only on the instance's own central flights. The line names the flights they
+  rely on; the front, or these bounds, hold for the central tables that agree with those flights
+  and satisfy (T), and a certificate lists them. The price lines of these bounds end
+  `verified on the listed central flights`.
+
 `  unproved gap between makespans M1 and M2: closed by the KIND bound, which needs (A1-NS), or (T) and aligned durations`
 : One line per gap closed by a bound whose assumption the central flights violate.
 
@@ -348,7 +354,11 @@ the supergradient ascent's where the program stopped at its work limit
   - `price program`: on how many searches the linear program of the prices ran, how many it
     certified, how many it solved to an optimum below the target (the ascent then does not run),
     how many it left without a verdict (its work limit, or prices that no denominator rounds to a
-    proof; the ascent runs on these), and its simplex pivots.
+    proof; the ascent runs on these), and its simplex pivots;
+  - `price central`: the same programs on the instance's central table, for what the price bound
+    left: whether they ran, the gaps and the fastest point they tried and certified, the pivots,
+    the verified evaluations and those spent choosing the flights to list, the pairs of cities, the
+    flights listed for the bounds, and the seconds.
 
 `--stats-json FILE`
 : Write the same statistics to `FILE` as one JSON object, with the front, whether it is
@@ -371,11 +381,13 @@ the supergradient ascent's where the program stopped at its work limit
   right, where `all` sets every switch. Each optimisation is exact: the front does not change, only
   the time. The symmetric solver has `forest-prune`, `forest-merge`, `step-functions`, `table-merge`
   and `thread-pool`, the non-symmetric bracket `role-dp`, `schedule-search` and `gap-search`
-  (`include/zeno/switches.hpp`). Four switches turn off a part of the non-symmetric solver rather
+  (`include/zeno/switches.hpp`). Five switches turn off a part of the non-symmetric solver rather
   than an optimisation: `price-bound` and `one-plane` drop bounds, so fewer gaps may be certified;
   `price-program` leaves the search for prices to the supergradient ascent alone, which may certify
-  fewer gaps ([results](../results.qmd#price-program)); and `run-configs` drops the plans through
-  central flights of $t = p + 1$ from the achieved points. All are on by default but
+  fewer gaps ([results](../results.qmd#price-program)); `price-central` keeps the prices on the
+  least central table that (T) allows, so fewer fronts are certified, but a certified front holds
+  for every table under (T) ([results](../results.qmd#price-central)); and `run-configs` drops the
+  plans through central flights of $t = p + 1$ from the achieved points. All are on by default but
   `thread-pool`. The measured effect of the optimisations is on the
   [results page](../results.qmd#ablation).
 
@@ -406,8 +418,9 @@ assumptions the accepted obligations needed. A line follows that explains each o
   `T+AL` are aligned, and rejects it if a pair of cities is crossed.
 
 `T`
-: `fastest work` and the `price` bounds. The prices are verified on the least central table that
-  the hub triangles (T) allow.
+: `fastest work`, the `price` bounds and the `price-central` bounds. The prices of `price` are
+  verified on the least central table that the hub triangles (T) allow; those of `price-central`
+  on the listed central flights, with the least durations that (T) allows for the other pairs.
 
 `H`
 : The `odd` bounds; `zeno check` tests that the certificate has one plane.
@@ -415,7 +428,8 @@ assumptions the accepted obligations needed. A line follows that explains each o
 `central: …`
 : The certificate lists central flights. The plans fly them with the listed durations, no entry
   contradicts a listed assumption, and the points are the front for the central tables that agree
-  with the listed flights and satisfy the assumptions ({{< node "Theorem 8.12" >}}).
+  with the listed flights and satisfy the assumptions ({{< node "Theorem 8.12" >}};
+  {{< node "Theorem 8.13" >}} when a bound is `price-central`).
 
 On failure it prints one `error:` line per failed obligation, then `certificate rejected`, and
 exits with code 2.

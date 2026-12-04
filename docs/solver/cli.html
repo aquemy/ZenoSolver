@@ -534,6 +534,12 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           checked by simulation; they add points and no bound, and the
           certificate of a front with such a plan lists the central
           flights the plans fly.
+          Under the hub triangles (T), a gap or a fastest point that the
+          price bound (Proposition 3.8) leaves open on the least central
+          table that (T) allows is tried on the instance's own central
+          flights; the front is then exact for the central tables that
+          agree with the central flights the bound relies on, which stderr
+          names and the certificate lists (Theorem 8.13).
           Exact for a non-symmetric instance with one plane whose central
           flights satisfy the hub triangles through C_I (H), crossed
           durations included (Corollary 5.18; in Lean,
@@ -550,7 +556,9 @@ check     verify a front certificate (doc/certificate-format.md) and print
           triangles through C_I, for one plane, which the checker tests,
           Cert2.checkOdd_sound). A certificate that lists central flights
           (a `central` block) states the front for the central tables that
-          agree with them, CentralCert.check_sound_listed
+          agree with them, CentralCert.check_sound_listed; its bounds of the
+          kind price-central are verified on the listed flights,
+          CentralCert.checkPrice_sound_listed
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno&lt;n&gt;n&lt;t&gt;t&lt;p&gt;pMulti.pddl)
@@ -633,7 +641,10 @@ Solver (front):
                        Each is exact: the front does not change. One switch
                        is not an optimisation: run-configs=off drops the plans
                        that fly between central cities (t = p + 1) from the
-                       achieved points of a bracket
+                       achieved points of a bracket. And price-central=off
+                       keeps the price bound on the least central table that
+                       the hub triangles (T) allow: fewer fronts are certified,
+                       and a certified front holds for every table under (T)
   -h, --help           this help</code></pre>
 <p>Exit codes: 0 on success; 1 on an error, with a message on stderr that starts with <code>zeno:</code>; 2 when <code>zeno check</code> rejects a certificate.</p>
 <section id="instance-options" class="level2">
@@ -792,6 +803,10 @@ Prices certify the fastest point.
 <dd>
 One line per gap that only prices certify.
 </dd>
+<dt><code>price bound on the instance's central flights (Theorem 8.13): N bounds are verified on K listed central flights (…) …</code></dt>
+<dd>
+Some prices hold only on the instance’s own central flights. The line names the flights they rely on; the front, or these bounds, hold for the central tables that agree with those flights and satisfy (T), and a certificate lists them. The price lines of these bounds end <code>verified on the listed central flights</code>.
+</dd>
 <dt><code>unproved gap between makespans M1 and M2: closed by the KIND bound, which needs (A1-NS), or (T) and aligned durations</code></dt>
 <dd>
 One line per gap closed by a bound whose assumption the central flights violate.
@@ -893,7 +908,8 @@ seconds: table 4.084e-06, bracket 3.9708e-05, chains 0, exact 0, plans 6.6083e-0
 <li><code>work bound</code>: <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(W\)</span> of <a href="../proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>, the one-city <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(W\)</span> that a certificate can state under (T), lemma R’s bound, the bracket’s bound, the larger of the bracket’s bound and <span class="math inline">\(W\)</span>, the fastest makespan achieved, whether <span class="math inline">\(W\)</span> certifies it, and whether <span class="math inline">\(W\)</span> was needed;</li>
 <li><code>run configurations</code>: whether the plans through central flights of <span class="math inline">\(t = p + 1\)</span> were built, how many timetables were solved, whether the enumeration finished within its work limit, the most cities its return routes went through, the points they gave and those with central flights, and the plans the simulation rejected;</li>
 <li><code>price bound</code>: whether the price search ran, how many gaps it tried and certified, whether it tried and certified the fastest point, what its size caps and time budget skipped, the iterations of the ascent, the verified evaluations and the seconds;</li>
-<li><code>price program</code>: on how many searches the linear program of the prices ran, how many it certified, how many it solved to an optimum below the target (the ascent then does not run), how many it left without a verdict (its work limit, or prices that no denominator rounds to a proof; the ascent runs on these), and its simplex pivots.</li>
+<li><code>price program</code>: on how many searches the linear program of the prices ran, how many it certified, how many it solved to an optimum below the target (the ascent then does not run), how many it left without a verdict (its work limit, or prices that no denominator rounds to a proof; the ascent runs on these), and its simplex pivots;</li>
+<li><code>price central</code>: the same programs on the instance’s central table, for what the price bound left: whether they ran, the gaps and the fastest point they tried and certified, the pivots, the verified evaluations and those spent choosing the flights to list, the pairs of cities, the flights listed for the bounds, and the seconds.</li>
 </ul>
 <dl>
 <dt><code>--stats-json FILE</code></dt>
@@ -906,7 +922,7 @@ Non-symmetric instances: stop refining the open gaps of the bracket after <code>
 </dd>
 <dt><code>--switches LIST</code></dt>
 <dd>
-Turn algorithmic optimisations on or off, for ablation: <code>name=on|off,...</code>, applied left to right, where <code>all</code> sets every switch. Each optimisation is exact: the front does not change, only the time. The symmetric solver has <code>forest-prune</code>, <code>forest-merge</code>, <code>step-functions</code>, <code>table-merge</code> and <code>thread-pool</code>, the non-symmetric bracket <code>role-dp</code>, <code>schedule-search</code> and <code>gap-search</code> (<code>include/zeno/switches.hpp</code>). Four switches turn off a part of the non-symmetric solver rather than an optimisation: <code>price-bound</code> and <code>one-plane</code> drop bounds, so fewer gaps may be certified; <code>price-program</code> leaves the search for prices to the supergradient ascent alone, which may certify fewer gaps (<a href="../results.html#price-program">results</a>); and <code>run-configs</code> drops the plans through central flights of <span class="math inline">\(t = p + 1\)</span> from the achieved points. All are on by default but <code>thread-pool</code>. The measured effect of the optimisations is on the <a href="../results.html#ablation">results page</a>.
+Turn algorithmic optimisations on or off, for ablation: <code>name=on|off,...</code>, applied left to right, where <code>all</code> sets every switch. Each optimisation is exact: the front does not change, only the time. The symmetric solver has <code>forest-prune</code>, <code>forest-merge</code>, <code>step-functions</code>, <code>table-merge</code> and <code>thread-pool</code>, the non-symmetric bracket <code>role-dp</code>, <code>schedule-search</code> and <code>gap-search</code> (<code>include/zeno/switches.hpp</code>). Five switches turn off a part of the non-symmetric solver rather than an optimisation: <code>price-bound</code> and <code>one-plane</code> drop bounds, so fewer gaps may be certified; <code>price-program</code> leaves the search for prices to the supergradient ascent alone, which may certify fewer gaps (<a href="../results.html#price-program">results</a>); <code>price-central</code> keeps the prices on the least central table that (T) allows, so fewer fronts are certified, but a certified front holds for every table under (T) (<a href="../results.html#price-central">results</a>); and <code>run-configs</code> drops the plans through central flights of <span class="math inline">\(t = p + 1\)</span> from the achieved points. All are on by default but <code>thread-pool</code>. The measured effect of the optimisations is on the <a href="../results.html#ablation">results page</a>.
 </dd>
 </dl>
 </section>
@@ -932,7 +948,7 @@ The version 2 kinds <code>roles</code>, <code>lagrangian</code>, <code>balanced<
 </dd>
 <dt><code>T</code></dt>
 <dd>
-<code>fastest work</code> and the <code>price</code> bounds. The prices are verified on the least central table that the hub triangles (T) allow.
+<code>fastest work</code>, the <code>price</code> bounds and the <code>price-central</code> bounds. The prices of <code>price</code> are verified on the least central table that the hub triangles (T) allow; those of <code>price-central</code> on the listed central flights, with the least durations that (T) allows for the other pairs.
 </dd>
 <dt><code>H</code></dt>
 <dd>
@@ -940,7 +956,7 @@ The <code>odd</code> bounds; <code>zeno check</code> tests that the certificate 
 </dd>
 <dt><code>central: …</code></dt>
 <dd>
-The certificate lists central flights. The plans fly them with the listed durations, no entry contradicts a listed assumption, and the points are the front for the central tables that agree with the listed flights and satisfy the assumptions (<a href="../proofs.html#node-theorem-8-12" title="Theory note, §8">Theorem 8.12</a> <span class="badge ok">machine-checked</span>).
+The certificate lists central flights. The plans fly them with the listed durations, no entry contradicts a listed assumption, and the points are the front for the central tables that agree with the listed flights and satisfy the assumptions (<a href="../proofs.html#node-theorem-8-12" title="Theory note, §8">Theorem 8.12</a> <span class="badge ok">machine-checked</span>; <a href="../proofs.html#node-theorem-8-13" title="Theory note, §8">Theorem 8.13</a> <span class="badge ok">machine-checked</span> when a bound is <code>price-central</code>).
 </dd>
 </dl>
 <p>On failure it prints one <code>error:</code> line per failed obligation, then <code>certificate rejected</code>, and exits with code 2.</p>
