@@ -56,8 +56,11 @@ jobs:
           cmp /tmp/factoring-native-kernel.json /tmp/factoring-native-kernel-optimized.json
       - name: Check native bridge memory and undefined behavior
         run: |
-          c++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined doc/theory/checks/native/factoring_native.cpp doc/theory/checks/native/factoring_bridge_sanitizer.cpp -o /tmp/factoring-native-sanitizer $(pkg-config --cflags --libs gmpxx)
+          c++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined doc/theory/checks/native/factoring_native.cpp doc/theory/checks/native/factoring_bridge_sanitizer.cpp -o /tmp/factoring-native-sanitizer $(pkg-config --cflags --libs gmpxx)
           /tmp/factoring-native-sanitizer
+          c++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined doc/theory/checks/native/factoring_kernel_controls.cpp -o /tmp/factoring-kernel-sanitizer $(pkg-config --cflags --libs gmpxx)
+          python3 doc/theory/checks/factoring_native_kernel_controls.py --binary /tmp/factoring-kernel-sanitizer --output /tmp/factoring-kernel-sanitizer.json
+          cmp doc/theory/checks/factoring_native_kernel_results.json /tmp/factoring-kernel-sanitizer.json
       - name: Verify complete screened and native factoring searches
         run: |
           python3 doc/theory/checks/factoring_screened_search_controls.py --output /tmp/factoring-screened-search.json
@@ -291,6 +294,13 @@ jobs:
           python3 -O doc/theory/checks/factoring_discovery_audit.py --output /tmp/factoring-discovery-audit-optimized.json
           cmp doc/theory/checks/factoring_discovery_audit_results.json /tmp/factoring-discovery-audit-optimized.json
           python3 doc/theory/checks/factoring_discovery_audit.py --replay-native --output /tmp/factoring-discovery-audit-native.json
+      - name: Audit frozen native comparison without retiming
+        run: |
+          python3 doc/theory/checks/factoring_native_audit.py --self-test --output /tmp/factoring-native-audit.json
+          python3 -O doc/theory/checks/factoring_native_audit.py --self-test --output /tmp/factoring-native-audit-optimized.json
+          cmp doc/theory/checks/factoring_native_audit_results.json /tmp/factoring-native-audit.json
+          cmp /tmp/factoring-native-audit.json /tmp/factoring-native-audit-optimized.json
+          FACTORING_SEARCH_LIBRARY=/tmp/libfactoring-search.so python3 doc/theory/checks/factoring_native_audit.py --replay --output /tmp/factoring-native-replay.json
       - name: Reproduce joint geometry and unit-image bounds
         run: |
           python3 doc/theory/checks/factoring_joint_selection_controls.py > doc/theory/checks/factoring_joint_selection_results.json
@@ -301,6 +311,12 @@ jobs:
           python3 doc/theory/checks/factoring_coordinate_screen_controls.py > doc/theory/checks/factoring_coordinate_screen_results.json
           python3 -O doc/theory/checks/factoring_coordinate_screen_controls.py > /tmp/factoring-coordinate-screen-optimized.json
           cmp doc/theory/checks/factoring_coordinate_screen_results.json /tmp/factoring-coordinate-screen-optimized.json
+      - name: Reproduce dyadic table-budget floor and early-exit limits
+        run: |
+          python3 doc/theory/checks/factoring_dyadic_budget_controls.py --output /tmp/factoring-dyadic-budget.json
+          python3 -O doc/theory/checks/factoring_dyadic_budget_controls.py --output /tmp/factoring-dyadic-budget-optimized.json
+          cmp doc/theory/checks/factoring_dyadic_budget_results.json /tmp/factoring-dyadic-budget.json
+          cmp /tmp/factoring-dyadic-budget.json /tmp/factoring-dyadic-budget-optimized.json
       - name: Build the physical witness adapter
         run: |
           cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF

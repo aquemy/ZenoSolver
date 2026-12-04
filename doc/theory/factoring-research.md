@@ -13,7 +13,38 @@ The dedicated branch is `research/factoring`. This note is its entry point.
 The results below are informal proofs and reproducible exact checks. They are
 not Lean formalizations, and literature novelty is not established.
 
-## Latest results: complete discovery against a native baseline
+## Latest results: exact native search and the remaining gap
+
+The [screened native comparison](factoring-native-results.md) completes all
+3,200 checked queries on 80 fresh random 31–64-bit semiprimes. On this matched
+cohort, native search with the proved coordinate screen takes 196.050 ms per
+complete workload, versus 571.687 ms for original Python and 7.872 ms for native
+FLINT Pollard-Brent. That is a 2.916-fold internal speedup, with a remaining
+24.904-fold gap to FLINT. Native FLINT wins all 80 input medians. None of the
+ten predeclared size/balance strata meets the useful-class decision gate.
+
+The coordinate screen is now integrated and measured. It reduces complete
+native cost by 8.88% versus the same unscreened native path, while preserving
+all non-geometry outcomes and counters. All 640 distinct results reproduce
+in an independent untimed replay, including native geometry and mask checks.
+The native geometry and arithmetic have extensive differential and sanitizer
+controls. This promotes a preparation shortcut; it does not establish a new
+factoring exponent, novelty or competitiveness.
+
+A new [policy-specific budget proof](factoring-dyadic-budget-floor.md) shows
+that the current full dyadic panels force Omega(sqrt(N)) retained levels and
+an Omega(N^(1/4)) planned baby table. Changing primitive directions alone does
+not remove that floor under the same interval and modulo-three assumptions.
+Early GCD exits remain exceptions; this is not a lower bound for factoring.
+Independent controls include 529 preparation pairs through 129 bits.
+
+The next target must change the cover, exclusion strength or allowed-level
+representation, with complete preparation costs charged. The earlier finer
+partition already escaped this floor theoretically but lost in complete
+Python measurements. The native implementation provides a verified comparator
+for a future costed change. A competitive factorer remains an open goal.
+
+## Previous cycle: complete discovery against a native baseline
 
 The [new frozen comparison](factoring-discovery-results.md) completes all 1200
 queries on 48 fresh random 31–48-bit semiprimes. The existing split solver takes
@@ -33,8 +64,8 @@ goal of a novel competitive factorer remains open.
 A further [exact coordinate screen](factoring-coordinate-screen.md) proves
 that all but at most two dyadic panels can bypass Gauss reduction. It targets
 the largest attributed preparation cost without changing the selected width
-direction. This is a proved shortcut awaiting integration and fresh timing,
-not a measured speedup.
+direction. At that stage it was a proved shortcut awaiting integration and timing.
+The newer comparison above supplies both.
 
 ## Previous cycle: support acquisition and arithmetic filtering
 
