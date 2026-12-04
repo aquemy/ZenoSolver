@@ -5,7 +5,8 @@ Corollary 3.3 of `doc/theory/thread-configurations.md` ("the paper"): under (AΔ
 passengers, the front is the Pareto set of the thread configurations. The case $r = 1$ is Theorem 7.7 of
 `doc/theory/guarantees.md`.
 
-**Machine-checked so far: Theorem 3.2(a)** (Stage 1, nodes D1, D2, A1 to A3, T-a, E1 of §5):
+**Machine-checked so far: Theorem 3.2(a)** (Stage 1, nodes D1, D2, A1 to A3, T-a, E1 of §5; Stage 2, the library
+for (b), nodes S1, S2, P1 and X1, proves no statement of the paper):
 `ThreadConfig.exists_plan` and `threadPoints_subset_achievable`, for every central table, and the two examples
 `ThreadExamples.Shuttle.mem_achievable` (Example 5.10 of the note, the point $(15, 8)$) and
 `ThreadExamples.TwoThreads.mem_achievable` (Example 2.2 of the paper, the point $(15, 22)$). **Theorem 3.2(b) and
@@ -25,8 +26,8 @@ written for this plan and has not been reviewed; §3.6 is now checked by the ker
 * **What it will not have checked.** The proofs of the paper as they are written: Lemma 1.2 and Lemma 3.1 are
   statements about integral flows, and Lean will prove their counterparts on legs (§4). The longest-path formula
   for the makespan and the counts of Corollary 3.3 are left as later nodes.
-* **Hypotheses in Lean.** (b) and the corollary: `Network.ATri` and every flight lasting at least 1, the flights
-  $x \to x$ included, which the Lean network has and the paper ignores (§1). (a): none.
+* **Hypotheses in Lean.** (b) and the corollary: `Network.ATri` and `Network.Positive`, every flight between two
+  different locations lasting at least 1, as in the paper (§1). (a): none.
 * **Found while designing** (§6): Step 2 of the paper replaces every run by one direct flight; this is not needed.
   (AΔ) is used for the ways of the planes between two flights of the routes, and nowhere else.
 * **Size.** About 4,000 to 4,700 lines of Lean in a new directory `lean/ZenoFront/Threads/`, in four stages, each
@@ -104,7 +105,7 @@ points, since the makespan is attained).
 | Paper | Lean |
 |---|---|
 | (AΔ) | `N.ATri` (TriSegments.lean). In (b) and the corollary only |
-| every flight between two different locations lasts at least 1; flights $x \to x$ are ignored | `N.Positive`: every flight lasts at least 1, **the flights `city x → city x` included**. The Lean network has these flights, of duration `dc x x`, and a plan may fly them. The hypothesis on the diagonal can be removed later by a lemma that deletes the legs of duration 0 from a plan; it is not in the first version. In (b) and the corollary only |
+| every flight between two different locations lasts at least 1; flights $x \to x$ are ignored | `N.Positive` (Shortest.lean): every flight between two different locations lasts at least 1. The Lean network has flights `city x → city x`, of duration `dc x x` (0 in Example 5.10 of the note), and a plan may fly them: node P0 deletes the legs from a location to itself from the plan first, so the diagonal is not constrained. In (b) and the corollary only |
 | $c \ge 0$ | costs are natural numbers |
 | the hub flights are symmetric | built into `Network` |
 | $1 \le p$, $r \ge 1$ | not needed: $r = 0$ gives the planes without block (Theorem 3.1 of the guarantees paper), and with $p = 0$ both sets are empty |
@@ -177,7 +178,8 @@ leaves by $o$ at $\mathrm{dep}(o)$. A **step** from a stop $x$ (next leg $o$) to
 * or a *wait back*: $y$ arrives where $o$ leaves, and $\mathrm{arr}(y) \le \mathrm{dep}(o)$. A passenger brought
   by $y$ waits for the plane of $x$.
 
-A **thread** is a list of stops, each followed by a step, the first at $C_G$ and the last at $C_I$. A **thread
+A **thread** is a list of stops, each followed by a step, the first arriving in $C_G$ and the plane of the last
+leaving from $C_I$. A **thread
 system of size $r$** is $r$ threads such that **no stop occurs twice** in the $r$ lists together. Its *flown legs*
 are the legs $o$ of its flight steps.
 
@@ -310,7 +312,7 @@ existing Lean file changes. Lines are estimates of Lean with docstrings.
 | S1 | `ThreadSys`, `Step`, `ThreadSys.OK` and the relaxed `OKExcept x`, the measure, landings and bound | `System.lean` | `PartialInj`, `Plan` | 250 |
 | S2 | under `OK` and `N.Positive`: every live leg is on the track of a start; the track of a start is a route from $C_I$ to $C_G$ | `System.lean` | S1 | 150 |
 | P1 | `Network.toward`: the potentials of §3.5, and "a route from $a$ to $b$ lasts at least the direct flight", "a route from $C_I$ to $C_G$ lasts at least $w_z$, $z$ its first landing" | `Shortest.lean` | `TriSegments` | 200 |
-| **T1** | `Feasible.exists_threadSys` | `OfPlan.lean` | S1, `LegSystem` | 350 |
+| **T1** | `Feasible.exists_threadSys` | `OfPlan.lean` | S1, P0, `LegSystem` | 350 |
 | M1 | (S1) `shortcut` | `Moves.lean` | S1 | 120 |
 | M2 | (C) `contract_flight`, `contract_back`: `OKExcept x` is kept | `Moves.lean` | S1 | 350 |
 | M3 | (S2) `contract_loop`: induction on the stops of the loop | `Moves.lean` | M2 | 150 |
@@ -323,7 +325,7 @@ existing Lean file changes. Lines are estimates of Lean with docstrings.
 | **C** | `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, the forms with `makespan`, and $r = 1$ (Theorem 7.7) | `Front.lean` | T-a, T-b, D2 | 100 |
 | N | the statements at the end of §5 of the note, ledger and blueprint entries, `lean/README.md` | — | C | — |
 | L1 | later: the makespan is the largest weight of a path of the precedence graph | `LongestPath.lean` | D2 | 400 |
-| L2 | later: remove the diagonal from `N.Positive` | — | T-b | 200 |
+| P0 | a feasible plan without leg from a location to itself, no later and with landings among the plan's | `OfPlan.lean` | `Plan` | 200 |
 
 ```mermaid
 graph TD
@@ -354,7 +356,7 @@ graph TD
   D2 --> C
   C --> N
   D2 --> L1
-  Tb --> L2
+  P0 --> T1
 ```
 
 **Order and pull requests.** Each pull request builds with `lake build --wfail`, passes the axiom audit (`propext`,
@@ -383,8 +385,9 @@ None of these is an error of the paper.
 2. **Packing by tokens.** On legs the threads of a plan have no common stop, which is stronger than the packing
    condition and is preserved by the moves for a trivial reason. The six arc cases of Lemma 3.1 have no
    counterpart.
-3. **The diagonal.** The Lean network has flights $x \to x$; the first version of (b) asks that they last at least
-   1 like the others.
+3. **The diagonal.** The Lean network has flights $x \to x$, and Example 5.10 of the note gives them the duration
+   0. A hypothesis "every flight lasts at least 1" on the diagonal too would exclude that instance, so (b) first
+   deletes the legs from a location to itself (node P0); what "flights $x \to x$ are ignored" means in the paper.
 4. **(a) needs no hypothesis** beyond validity and the timetable; it does not use that the cities of a route are
    distinct.
 
