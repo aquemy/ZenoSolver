@@ -30,7 +30,7 @@ add_executable(ut-price ut-price.cpp)
 target_link_libraries(ut-price PRIVATE zeno::core zeno_build_settings)
 target_compile_definitions(ut-price PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOURCE_DIR}/lean/test/certificates")
 add_test(NAME ut-price COMMAND ut-price)
-set_tests_properties(ut-price PROPERTIES TIMEOUT 600)
+set_tests_properties(ut-price PROPERTIES TIMEOUT 1500)
 
 # The front without hand-over (Theorems 5.17 and 6.11): against an enumeration
 # of the odd partitions, with checked plans that fly crossings only.
@@ -289,17 +289,18 @@ set_tests_properties(price-central/least-table-certificate PROPERTIES LABELS "ce
 # The certificate guard of the command line (fixed in d4ae314). price-central/open-gaps.dat (E15's cell
 # asymmetric-between-hubs, n = 6, p = 4, t = 12, draw 75): the bracket leaves one gap open (`open 1` in the
 # gap proofs) and prices certify it, so the front is exact and its certificate must be written and accepted.
+# The refinement takes about 3 s (far longer under the sanitizers), so the wall-clock limit is lifted.
 add_test(NAME price/open-gaps-report
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
-            "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/open-gaps-report.cert" -DCODE=0
+            "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--refine-seconds|3600|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/open-gaps-report.cert" -DCODE=0
             "-DEXPECT=28 of 28 gaps certified; the front is exact, assuming T@gap proofs: balanced 2 lagrangian 8 open 1 roles 17"
             "-DREJECT=no certificate@the front is a bracket"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 add_test(NAME price/open-gaps-certificate
-    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1"
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--refine-seconds|3600"
             -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/open-gaps.cert
             -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
-set_tests_properties(price/open-gaps-report price/open-gaps-certificate PROPERTIES TIMEOUT 600)
+set_tests_properties(price/open-gaps-report price/open-gaps-certificate PROPERTIES TIMEOUT 1500)
 set_tests_properties(price/open-gaps-certificate PROPERTIES LABELS "certificate"
     PASS_REGULAR_EXPRESSION "certificate accepted, assuming T")
 

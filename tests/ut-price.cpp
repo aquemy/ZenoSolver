@@ -791,6 +791,7 @@ void testOpenGapsByPrices()
     zeno::SolveOptions options;
     options.plans = true;
     options.threads = 1;
+    options.refineSeconds = 3600; // the refinement takes about 3 s, far longer under the sanitizers: no wall-clock limit
     const zeno::BracketResult r = zeno::solveBracket(in, options);
     std::size_t open = 0;
     for(std::size_t i = 0; i < r.gapProof.size(); ++i)
