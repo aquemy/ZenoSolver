@@ -78,6 +78,7 @@ No result is renumbered.
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 | Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
 | Fastest point when $p$ divides $t$ | Theorem 5.22 | (T), every hub duration at least 1, $t = qp$; for the makespan alone, (H) for the durations to $C_I$ or to $C_G$ | `fastest_point_of_dvd`, `fastest_makespan_of_dvd` |
+| Front for $t = p + r$, crossed pairs included | Theorem 5.24, Corollary 5.25 | (AΔ), every flight between two different locations lasts at least 1; (a) of the theorem: any durations and central table | `ThreadConfig.exists_plan`, `Feasible.exists_threadConfig`, `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -99,7 +100,7 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
   scheduled configuration for a family of objectives; aligned instances; the front of the plans without
   hand-over; no harmful waiting with two planes, and harmful waiting within the triangle inequality;
   guarantees for every instance: the front with as many planes as passengers, and the fastest point
-  when $p$ divides $t$.
+  when $p$ divides $t$; thread configurations: the front for $t = p + r$ under (AΔ).
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2); the function $E_{\rm odd}$ and a verified solver for the
   front without hand-over.
