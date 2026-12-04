@@ -657,6 +657,55 @@ def price_program_experiment() -> None:
     (SITE / "_results-price-program.md").write_text("\n".join(rows) + "\n")
 
 
+def price_central_experiment() -> None:
+    """E20, the price bound on the instance's central flights, from its summary.json (never typed by
+    hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E20_price_central" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E20_price_central did not pass its criterion; the results page says it did")
+    m, z = s["metrics"], s["sizes"]
+    e15, e18 = m["e15"], m["e18"]
+
+    def arrow(F: dict, key: str) -> str:
+        return f"{percent(F['before'][key]['share'])} → {percent(F['after'][key]['share'])}"
+
+    rows = ["| E15's crossed instances | Instances | Whole front exact, before → after | Fastest point certified, "
+            "before → after | Gaps certified, before → after |", "|---|--:|--:|--:|--:|"]
+    fams = e15["by"]["family"]
+    groups = [(f"`{f}`", fams[f]) for f in sorted(fams)]
+    groups += [("both families", e15["all"]), ("both, two planes or more", e15["two_planes_or_more"])]
+    by_r = e15["by"]["r = t - p"]
+    groups += [(f"both, $t - p = {r}$", by_r[r]) for r in sorted(by_r, key=int)]
+    for name, fr in groups:
+        rows.append(f"| {name} | {fr['before']['exact']['of']:,} | {arrow(fr, 'exact')} | "
+                    f"{arrow(fr, 'fastest_certified')} | {arrow(fr, 'gaps_certified')} |")
+
+    rows += ["", "| E18's instances | Instances | Whole front exact, before → after |", "|---|--:|--:|"]
+    for f in sorted(k for k in e18["fronts"] if k != "both"):
+        fr = e18["fronts"][f]
+        rows.append(f"| `{f}` | {fr['before']['exact']['of']:,} | {arrow(fr, 'exact')} |")
+    fr = e18["fronts"]["both"]
+    rows.append(f"| both | {fr['before']['exact']['of']:,} | {arrow(fr, 'exact')} |")
+
+    certs = [e15["certificates"], e18["certificates"]]
+    total = sum(c["certificates"] for c in certs)
+    both = sum(min(c["cpp"].get("accepted", 0), c["lean"].get("accepted", 0)) for c in certs)
+    accepted = f"all {total:,}" if both == total else f"{both:,} of {total:,}"
+    b2 = e18["by_class"]["b2"]
+    mutants = m["mutants"]
+    unfinished = sum(x.get("cpp_unfinished", 0) + x.get("lean_unfinished", 0)
+                     for x in mutants["by_mutation"].values())
+    if mutants["unsound_acceptances"] or mutants["checkers_disagree"] or unfinished:
+        raise SystemExit("pages: E20 has mutants accepted, undecided or judged differently; the page says none")
+    rows += ["", f"*Before* is `{z['arms']['before']}`; *after* is {z['arms']['after']}. E15's instances: "
+             f"{z['e15']['draws_per_cell']} draws in each of its {z['e15']['cells_per_family']} cells, on its two "
+             f"crossed families. Of E18's class b2, the items whose prices exist only on the instance's own "
+             f"central table, {b2['count']:,} of {b2['of']:,} are certified after. Both checkers accept "
+             f"{accepted} certificates that the after arm writes; of {mutants['generated']:,} mutated certificates, "
+             f"both reject the {mutants['must_reject']:,} that must be rejected.", ""]
+    (SITE / "_results-price-central.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -702,6 +751,7 @@ def main() -> None:
     one_plane_experiment()
     run_configs_experiment()
     price_program_experiment()
+    price_central_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()

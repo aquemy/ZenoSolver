@@ -70,8 +70,10 @@ It searched the prices by supergradient ascent; `zeno` now solves a linear progr
 
 ## Coverage over n, p and t {#coverage}
 
-For two planes or more, no theorem gives the front of a crossed instance whose central flights
-violate (A1-NS) ([what is proved](problem.qmd#proved)). `zeno` then certifies a point or a gap only
+For $2 \le p < t$, the front of a crossed instance whose central flights violate (A1-NS) is
+characterised only under the triangle inequality (AΔ), with flights of at least 1: it is the front
+of the thread configurations ({{< node "Corollary 5.25" >}}), which `zeno` does not enumerate
+beyond $t = p + 1$ ([what is proved](problem.qmd#proved)). `zeno` certifies a point or a gap only
 with the bounds that hold for these flights: the relaxation, the work bound
 ({{< node "Proposition 3.7" >}}) and the price bound ({{< node "Proposition 3.8" >}}). The coverage
 experiment E15 measures how often that is enough: the share of instances whose whole front `zeno`
@@ -125,9 +127,11 @@ give each family by $n$ and by $p$.
 {{< include _results-run-configs.md >}}
 
 The flow model is solved only on E15's smallest cells with $t = p + 1$: $n \le 4$ and
-$(p, t) = (2, 3)$ or $(3, 4)$. Its rows hold for those cells only. That these plans give the whole
-front for $t = p + 1$ under the triangle inequality is a theorem of the working note with a written
-proof, not a Lean proof; nothing `zeno` reports rests on it.
+$(p, t) = (2, 3)$ or $(3, 4)$. Its rows hold for those cells only. The run configurations are the
+thread configurations with one return route, so under the triangle inequality (AΔ), with every
+flight between two different locations lasting at least 1, the front for $t = p + 1$ is theirs
+({{< node "Corollary 5.25" >}}, proved in Lean). Nothing `zeno` reports rests on it: a front is
+exact only when its bounds close it, and a certificate carries only those bounds.
 
 ### Prices by linear program {#price-program}
 
@@ -153,8 +157,31 @@ Within the time limit, the program changes which gaps are certified, not the poi
 reaches the time limit (`--refine-seconds`) stops refining and searching prices by the wall clock;
 such instances are counted apart. The shares hold for E15's grid and its two crossed families. On
 E18's instances, every item still uncertified is in another of E18's classes: a better plan exists;
-the prices would need the instance's own central table, which a certificate does not hold; no bound
+the prices would need the instance's own central table, which a certificate of the kind `price`
+does not hold ([next](#price-central)); no bound
 of the fractional flow model closes it; or E18 could not decide.
+
+### Prices on the instance's central flights {#price-central}
+
+The kind `price` verifies prices on the least central table that the hub triangles (T) allow, so it
+holds for every table within (T). E18's class b2 needs the instance's own table. `zeno` now solves
+the program of the prices on that table for what the kind `price` leaves open (switch
+`price-central`, on by default), and writes the kind `price-central`: the certificate lists the
+central flights the bound relies on, and the checkers verify the prices on the table that gives
+those flights their listed durations and every other pair the least duration (T) allows. An accepted
+certificate gives the front for every central table that agrees with the listed flights and
+satisfies the listed assumptions ({{< node "Theorem 8.13" >}},
+[format](solver/certificates.qmd#specification)). E20 solves E15's crossed instances and E18's
+again, without this stage and with it. Source:
+`experiments/results/E20_price_central/summary.json`;
+[its tables](https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E20_price_central/tables.md)
+give each family by $n$, $p$ and $t - p$.
+
+{{< include _results-price-central.md >}}
+
+The gain is largest for $t = p + 1$, where `zeno` also builds plans through central flights
+([above](#run-configs)). The shares hold for E15's grid and its two crossed
+families; the fronts still uncertified are mostly those with $t \ge p + 2$.
 
 ## The test and timing suites
 

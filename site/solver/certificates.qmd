@@ -195,10 +195,19 @@ accepted: the 2 points are the Pareto front of all feasible plans (version 2 wit
 ```
 
 The statement is for fewer tables than without the block: those that satisfy (T) and give the
-flight between cities 1 and 2 the duration 2. The bounds are the same as without the block, and do
-not read it. The Lean theorem is [Theorem 8.12](../proofs.qmd#node-theorem-8-12). Here, under `T`,
+flight between cities 1 and 2 the duration 2. The bounds of this certificate are the same as
+without the block, and do not read it. The Lean theorem is [Theorem 8.12](../proofs.qmd#node-theorem-8-12). Here, under `T`,
 the checkers reject an entry for cities 1 and 2 with a duration below
 $\max(|d_1 - d_2|, |\bar d_1 - \bar d_2|) = 2$.
+
+The block can also carry a bound. Some gaps close only with prices that hold on the instance's own
+central flights. The kind `price-central` has the payload of `price`, and the checkers verify its
+prices on the table that gives the listed pairs their listed durations and every other pair the
+least duration that (T) allows. The certificate lists `T` or `T+AL`, and the flights the bound
+relies on. An accepted certificate gives the front for every central table that agrees with the
+listed flights and satisfies the listed assumptions, as above
+([Theorem 8.13](../proofs.qmd#node-theorem-8-13)). `zeno` writes this kind only where `price` fails
+(switch `price-central`, [command line](cli.qmd); [results](../results.qmd#price-central)).
 
 ## The specification {#specification}
 
