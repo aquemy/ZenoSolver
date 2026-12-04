@@ -5,8 +5,9 @@ subtitle: "The project, what is proved and how, and how this site is built"
 
 ## The project
 
-ZenoSolver computes the exact Pareto fronts of MultiZenoTravel instances, cost against makespan,
-and proves them. It consists of the solver `zeno`, the theory note
+ZenoBench is a benchmark of MultiZenoTravel instances, each with its exact Pareto front, cost
+against makespan, or, in one open family, proved bounds. The fronts are computed and proved with
+ZenoSolver: the solver `zeno`, the theory note
 [`doc/theory/exact-front.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md),
 the Lean 4 formalization in `lean/`, the certificate format and its two checkers, the benchmarks
 and the experiments, in the repository
@@ -35,7 +36,7 @@ The compiled tools also rely on the Lean compiler and on an unverified parser
 Built with [Quarto](https://quarto.org) from `site/` into `docs/`
 ([how](solver/install.qmd#this-website)). Generated, never typed by hand:
 
-- the explorer data and the version table of the [benchmark suite](suite/index.qmd), from the
+- the explorer data and the version table of [ZenoBench](suite/index.qmd), from the
   suite's release (`site/gen_suite.py`);
 - the blueprint, from `site/blueprint.toml`, the theory note and the Lean sources
   (`site/gen_blueprint.py`);

@@ -20,7 +20,7 @@ A perfect run returns $|F|$ plans, one for each point of $F$.
 The domain is `pddl/multi-zeno-travel.pddl`: PDDL 2.1 level 3, with durative actions and numeric
 fluents ([PDDL](pddl.qmd)). `zeno pddl` writes an instance as a problem for this domain.
 
-Each instance of the [benchmark suite](../suite/v1/index.qmd) has a sheet in the explorer. The sheet
+Each instance of [ZenoBench v1](../suite/v1/index.qmd) has a sheet in the explorer. The sheet
 offers the instance file (`.dat`), the exact front as `cost makespan` lines (`.front`), and the
 commands below with the instance's options filled in.
 
