@@ -578,9 +578,9 @@ are summarised here.
 
 ## 10. Lean plan
 
-Done: Corollary 5.5 and Lemma 5.1 (`lean/ZenoFront/TwoPlanes.lean`, the note's Corollary 5.19; Lemma
+Done: Corollary 5.5 and Lemma 5.1 (`lean/ZenoFront/Aligned/TwoPlanes.lean`, the note's Corollary 5.19; Lemma
 5.1 by a case split on the sign of $\varepsilon_{x_j}$ instead of convexity), and Example 6.1 for
-scheduled configurations (`lean/ZenoFront/TriWaiting.lean`, the note's Example 5.20): (A1-NS), (AΔ),
+scheduled configurations (`lean/ZenoFront/Examples/TriWaiting.lean`, the note's Example 5.20): (A1-NS), (AΔ),
 alignment and (Φ) of its table; the role configuration of cost 5; every role configuration with loads at
 most 14 costs at least 5; every valid scheduled configuration of cost at most 5 has $M_{\rm tmpl} > 14$;
 and $F(14) = 6$ for every table under (A1-NS) or (T). The search of a `search` gap would visit

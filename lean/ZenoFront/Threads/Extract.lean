@@ -7,7 +7,7 @@ module
 public import ZenoFront.Threads.Normal
 public import ZenoFront.Threads.Shortest
 public import ZenoFront.Threads.OfPlan
-public import ZenoFront.Guarantees
+public import ZenoFront.Bounds.Guarantees
 
 /-!
 # The thread configuration of a normal thread system

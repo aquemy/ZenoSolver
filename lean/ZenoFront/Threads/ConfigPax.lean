@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ZenoFront.Threads.ConfigPlan
-public import ZenoFront.PartialInj
-public import ZenoFront.Template
+public import ZenoFront.Mathlib.PartialInj
+public import ZenoFront.Scheduled.Template
 
 /-!
 # The passengers of a thread configuration (Theorem 3.2(a) of the thread paper)

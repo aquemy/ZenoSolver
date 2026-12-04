@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.Graph
-public import ZenoFront.DominationAll
+public import ZenoFront.Extensions.Graph
+public import ZenoFront.Scheduled.DominationAll
 public import ZenoFront.Examples.Prop65.Roles
 public import ZenoFront.Examples.Prop65.SearchOpts
 public import ZenoFront.Examples.Prop65.Search0

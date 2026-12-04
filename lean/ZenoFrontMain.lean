@@ -1,6 +1,6 @@
-import ZenoFront.Solver
-import ZenoFront.NoHandover
-import ZenoFront.Parse
+import ZenoFront.Solver.Solver
+import ZenoFront.NoHandover.NoHandover
+import ZenoFront.Checker.Parse
 
 /-!
 # `zeno-front`: the verified symmetric solver

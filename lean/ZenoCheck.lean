@@ -1,6 +1,6 @@
-import ZenoFront.Parse
-import ZenoFront.CheckerOnePlane
-import ZenoFront.CheckerCentralPrice
+import ZenoFront.Checker.Parse
+import ZenoFront.Checker.CheckerOnePlane
+import ZenoFront.Checker.CheckerCentralPrice
 
 /-!
 # `zeno-check`: the Lean checker for front certificates

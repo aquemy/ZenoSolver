@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.Graph
-public import ZenoFront.Solver
+public import ZenoFront.Extensions.Graph
+public import ZenoFront.Solver.Solver
 
 /-!
 # Example 4.7: the triangles through a hub cannot be dropped

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ZenoFront.Threads.Config
-public import ZenoFront.Achievability
+public import ZenoFront.Symmetric.Achievability
 
 /-!
 # The planes of a thread configuration

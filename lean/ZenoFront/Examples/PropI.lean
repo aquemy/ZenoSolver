@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.Checker
+public import ZenoFront.Checker.Checker
 
 /-!
 # Example 4.6: Proposition I holds only in the front sense

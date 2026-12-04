@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ZenoFront.Threads.Config
-public import ZenoFront.LegSystem
+public import ZenoFront.Aligned.LegSystem
 
 /-!
 # Thread systems on legs (Definition 1.1 of the thread paper, on legs)

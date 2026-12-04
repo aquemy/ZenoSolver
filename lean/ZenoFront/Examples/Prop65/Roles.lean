@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.RoleBound
+public import ZenoFront.Bounds.RoleBound
 public import ZenoFront.Examples.Prop65.Search
 
 /-!

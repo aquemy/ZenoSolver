@@ -6,7 +6,7 @@ module
 
 public import ZenoFront.Threads.Front
 public import ZenoFront.Threads.Shortest
-public import ZenoFront.Graph
+public import ZenoFront.Extensions.Graph
 
 /-!
 # Two thread configurations checked by the kernel

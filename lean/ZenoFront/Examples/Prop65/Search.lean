@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.SearchGap
+public import ZenoFront.Scheduled.SearchGap
 public import Mathlib.Algebra.Order.Ring.WithTop
 
 /-!

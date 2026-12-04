@@ -6,7 +6,7 @@ module
 
 public import ZenoFront.Threads.ConfigPax
 public import ZenoFront.Threads.Extract
-public import ZenoFront.NSFront
+public import ZenoFront.Scheduled.NSFront
 
 /-!
 # The front for `t = p + r` is that of the thread configurations

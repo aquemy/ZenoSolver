@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.Examples
+public import ZenoFront.Examples.Examples
 
 /-!
 # Proposition 4.8: the per-PPP greedy of both papers is not exact
