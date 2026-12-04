@@ -242,6 +242,19 @@ class Plans(unittest.TestCase):
         self.assertEqual(status, 2)
         self.assertIn("citythreat", err)
 
+    def test_problem_option_gives_the_costs_of_plans(self):
+        # A non-symmetric problem carries no front: the front comes as lines, the costs from --problem.
+        with tempfile.TemporaryDirectory() as d:
+            front = write(d, "f.front", "\n".join(f"{c} {m}" for c, m in FRONT) + "\n")
+            status, out, _ = run_main(front, PLAN, "--problem", EXAMPLE, "--json", "--floor-makespan")
+        row = json.loads(out)
+        self.assertEqual((status, row["points"], row["found"]), (0, 1, 1))
+
+    def test_problem_option_needs_a_front_of_lines(self):
+        status, _, err = run_main(EXAMPLE, PLAN, "--problem", EXAMPLE)
+        self.assertEqual(status, 2)
+        self.assertIn("--problem is for a FRONT of `cost makespan` lines", err)
+
     def test_malformed_points_are_an_error(self):
         with tempfile.TemporaryDirectory() as d:
             run = write(d, "run.txt", "4 20 1\n")

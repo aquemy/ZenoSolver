@@ -324,18 +324,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../instances/index.html"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -346,11 +334,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../instances/index.html"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../solver/install.html" aria-current="page"> 
 <span class="menu-text">Solver</span></a>
@@ -476,9 +476,10 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#symmetric-fronts-zenosolve.hpp" id="toc-symmetric-fronts-zenosolve.hpp" class="nav-link" data-scroll-target="#symmetric-fronts-zenosolve.hpp">Symmetric fronts: <code>zeno/solve.hpp</code></a></li>
   <li><a href="#non-symmetric-brackets-zenons.hpp" id="toc-non-symmetric-brackets-zenons.hpp" class="nav-link" data-scroll-target="#non-symmetric-brackets-zenons.hpp">Non-symmetric brackets: <code>zeno/ns.hpp</code></a></li>
+  <li><a href="#plans-without-hand-over-zenono_handover.hpp" id="toc-plans-without-hand-over-zenono_handover.hpp" class="nav-link" data-scroll-target="#plans-without-hand-over-zenono_handover.hpp">Plans without hand-over: <code>zeno/no_handover.hpp</code></a></li>
   <li><a href="#central-flights-zenoflights.hpp" id="toc-central-flights-zenoflights.hpp" class="nav-link" data-scroll-target="#central-flights-zenoflights.hpp">Central flights: <code>zeno/flights.hpp</code></a></li>
   <li><a href="#certificates-zenocertificate.hpp" id="toc-certificates-zenocertificate.hpp" class="nav-link" data-scroll-target="#certificates-zenocertificate.hpp">Certificates: <code>zeno/certificate.hpp</code></a></li>
-  <li><a href="#instances-and-files-zenolegacy_input.hpp-zenoio.hpp" id="toc-instances-and-files-zenolegacy_input.hpp-zenoio.hpp" class="nav-link" data-scroll-target="#instances-and-files-zenolegacy_input.hpp-zenoio.hpp">Instances and files: <code>zeno/legacy_input.hpp</code>, <code>zeno/io.hpp</code></a></li>
+  <li><a href="#instances-and-files-zenolegacy_input.hpp-zenometric.hpp-zenoio.hpp" id="toc-instances-and-files-zenolegacy_input.hpp-zenometric.hpp-zenoio.hpp" class="nav-link" data-scroll-target="#instances-and-files-zenolegacy_input.hpp-zenometric.hpp-zenoio.hpp">Instances and files: <code>zeno/legacy_input.hpp</code>, <code>zeno/metric.hpp</code>, <code>zeno/io.hpp</code></a></li>
   </ul></li>
   <li><a href="#internals" id="toc-internals" class="nav-link" data-scroll-target="#internals">Internals</a></li>
   </ul>
@@ -508,10 +509,10 @@ window.Quarto = {
 </header>
 
 
-<p>Everything <code>zeno</code> does is in the static library <code>zeno_core</code> (CMake alias <code>zeno::core</code>), whose public headers are in <code>include/zeno/</code>. The command line (<code>src/zeno/main.cpp</code>) is a thin wrapper around it. There are no install rules: use the library from a CMake project with <code>add_subdirectory</code> (or <code>FetchContent</code>), then</p>
+<p>Everything <code>zeno</code> does is in the static library <code>zeno_core</code> (CMake alias <code>zeno::core</code>). Its public headers are in <code>include/zeno/</code>. The command line (<code>src/zeno/main.cpp</code>) is a thin wrapper around it. There are no install rules: add the repository to a CMake project with <code>add_subdirectory</code> (or <code>FetchContent</code>), then link the library:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode cmake code-with-copy"><code class="sourceCode cmake"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">add_subdirectory</span>(ZenoSolver)     <span class="co"># set ZS_BUILD_TESTS=OFF to skip the tests</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">target_link_libraries</span>(<span class="bn">my_target</span> <span class="ot">PRIVATE</span> <span class="bn">zeno::core</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The library needs C++23. Namespace <code>zeno</code>; errors are reported by exceptions (<code>std::invalid_argument</code> for invalid input, <code>std::runtime_error</code> for I/O and parse errors).</p>
+<p>The library needs C++23. Its namespace is <code>zeno</code>. Errors are exceptions: <code>std::invalid_argument</code> for invalid input, <code>std::runtime_error</code> for I/O and parse errors.</p>
 <section id="example" class="level2">
 <h2 class="anchored" data-anchor-id="example">Example</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;zeno/certificate.hpp&gt;</span></span>
@@ -574,18 +575,18 @@ accepted
 <h2 class="anchored" data-anchor-id="types">Types</h2>
 <section id="zenotypes.hpp" class="level3">
 <h3 class="anchored" data-anchor-id="zenotypes.hpp"><code>zeno/types.hpp</code></h3>
-<p><code>Cost</code> and <code>Time</code> are <code>std::int64_t</code>. Durations are in the instance’s time unit; the solver works with half makespans <span class="math inline">\(T\)</span>, so a symmetric plan at level <span class="math inline">\(T\)</span> has makespan <span class="math inline">\(2T\)</span> (times the gcd of the durations). <code>kInfCost</code> (a quarter of the largest <code>int64</code>) stands for “no solution”, <code>isInf(x)</code> tests for it, and <code>addCost(a, b)</code> is saturating addition.</p>
+<p><code>Cost</code> and <code>Time</code> are <code>std::int64_t</code>. Durations are in the instance’s time unit. The solver works with half makespans <span class="math inline">\(T\)</span>: a symmetric plan at level <span class="math inline">\(T\)</span> has makespan <span class="math inline">\(2T\)</span> (times the gcd of the durations). <code>kInfCost</code> (a quarter of the largest <code>int64</code>) stands for “no solution”, <code>isInf(x)</code> tests for it, and <code>addCost(a, b)</code> is saturating addition.</p>
 </section>
 <section id="zenoinstance.hpp" class="level3">
 <h3 class="anchored" data-anchor-id="zenoinstance.hpp"><code>zeno/instance.hpp</code></h3>
 <dl>
 <dt><code>Instance</code></dt>
 <dd>
-<code>d</code> (durations <span class="math inline">\(C_I \leftrightarrow i\)</span>), <code>dbar</code> (durations <span class="math inline">\(C_G \leftrightarrow i\)</span>, equal to <code>d</code> when symmetric), <code>c</code> (landing costs), <code>t</code>, <code>p</code>. <code>n()</code> is the number of cities, <code>landings()</code> is <span class="math inline">\(s = 2t - p\)</span>, <code>symmetric()</code> tests <code>d == dbar</code>, and <code>validate()</code> throws unless <span class="math inline">\(1 \le p \le t\)</span>, <span class="math inline">\(n \ge 1\)</span>, the vectors have length <span class="math inline">\(n\)</span> and every value is non-negative. Central-to-central flights are not part of an instance: they are assumed no faster than through a hub (A1).
+<code>d</code> (durations <span class="math inline">\(C_I \leftrightarrow i\)</span>), <code>dbar</code> (durations <span class="math inline">\(C_G \leftrightarrow i\)</span>, equal to <code>d</code> when symmetric), <code>c</code> (landing costs), <code>t</code>, <code>p</code>, and <code>central</code>, the table of central flights (<code>FlightTable</code>, symmetric with a zero diagonal), or <code>std::nullopt</code> for the default table <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>, which satisfies (A1) and (A1-NS). <code>centralFlight(i, j)</code> is the duration of a central flight. <code>n()</code> is the number of cities, <code>landings()</code> is <span class="math inline">\(s = 2t - p\)</span>, <code>symmetric()</code> tests <code>d == dbar</code>. <code>validate()</code> throws unless <span class="math inline">\(1 \le p \le t\)</span>, <span class="math inline">\(n \ge 1\)</span>, the vectors have length <span class="math inline">\(n\)</span>, every value is non-negative, and a central table, if any, is <span class="math inline">\(n \times n\)</span>, symmetric, with a zero diagonal.
 </dd>
 <dt><code>FrontPoint</code>, <code>Front</code></dt>
 <dd>
-A point <code>{cost, makespan}</code>, ordered by <code>&lt;=&gt;</code>; a front is a <code>std::vector&lt;FrontPoint&gt;</code> sorted by increasing makespan, hence strictly decreasing cost.
+A point <code>{cost, makespan}</code>, ordered by <code>&lt;=&gt;</code>. A front is a <code>std::vector&lt;FrontPoint&gt;</code> sorted by increasing makespan, hence strictly decreasing cost.
 </dd>
 <dt><code>paretoFilter(points)</code></dt>
 <dd>
@@ -600,17 +601,21 @@ Keeps the points that no other point weakly dominates (one per distinct objectiv
 <dd>
 A leg is <code>{from, to, depart, arrive, passenger}</code>. Locations are 0 for <span class="math inline">\(C_I\)</span>, 1…<span class="math inline">\(n\)</span> for the central cities (city <span class="math inline">\(i\)</span> of the instance is location <span class="math inline">\(i+1\)</span>) and <span class="math inline">\(n+1\)</span> for <span class="math inline">\(C_G\)</span>; <code>passenger</code> is <span class="math inline">\(-1\)</span> when the plane flies empty. A plan is the legs of every plane, in order.
 </dd>
-<dt><code>checkPlan(instance, plan) -&gt; PlanCheck</code></dt>
+<dt><code>checkPlan(instance, plan, central = CentralLegs::Reject) -&gt; PlanCheck</code></dt>
 <dd>
-Simulates a plan against the model of the theory note, sharing no code with the plan builder: every plane starts in <span class="math inline">\(C_I\)</span> at time <span class="math inline">\(\ge 0\)</span>, chains its legs with exact durations and ends in <span class="math inline">\(C_G\)</span>; there is no <span class="math inline">\(C_I\)</span>–<span class="math inline">\(C_G\)</span> flight and central-to-central legs are rejected; every passenger rides a time-ordered chain of legs from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span>; a leg carries at most one passenger. Returns <code>ok</code>, the first violated rule in <code>error</code>, the <code>cost</code> and the <code>makespan</code>.
+Simulates a plan against the model of the theory note, sharing no code with the plan builder. Every plane starts in <span class="math inline">\(C_I\)</span> at time <span class="math inline">\(\ge 0\)</span>, chains its legs with exact durations and ends in <span class="math inline">\(C_G\)</span>; there is no <span class="math inline">\(C_I\)</span>–<span class="math inline">\(C_G\)</span> flight; every passenger rides a time-ordered chain of legs from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span>; a leg carries at most one passenger. Central-to-central legs are rejected, or, with <code>CentralLegs::Allow</code>, must last <code>instance.centralFlight(i, j)</code>. Returns <code>ok</code>, the first violated rule in <code>error</code>, the <code>cost</code> and the <code>makespan</code>.
+</dd>
+<dt><code>checkPlan(instance, plan, listed)</code>, <code>CentralEntry</code>, <code>centralFlightsOf(instance, plans)</code>, <code>fliesCentral(plan, n)</code></dt>
+<dd>
+The simulation of a certificate that lists central flights (<code>CentralEntry</code>: cities <code>i &lt; j</code> and a <code>duration</code>): a central leg must be listed and last the listed duration. <code>centralFlightsOf</code> gives the central flights that plans fly, with the instance’s durations; <code>fliesCentral</code> tests whether a plan flies one.
 </dd>
 <dt><code>buildPlan(instance, reduced, forest)</code></dt>
 <dd>
-The plan of <a href="../proofs.html#node-theorem-4-1">Theorem 4.1</a> for a link forest: every plane drops one passenger per child edge, flies its filler as alternating crossings, then picks up the passenger its parent dropped, waiting if needed.
+The plan of <a href="../proofs.html#node-theorem-4-1">Theorem 4.1</a> for a link forest. Every plane drops one passenger per child edge, flies its filler as alternating crossings, then picks up the passenger its parent dropped, waiting if needed.
 </dd>
 <dt><code>mirrored(instance)</code>, <code>mirrorPlan(plan, n)</code></dt>
 <dd>
-The instance with <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span> exchanged, and the time reversal of a plan, which turns plans where every plane picks up at most once into plans where every plane drops off at most once.
+The instance with <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span> exchanged, and the time reversal of a plan. Reversal turns plans where every plane picks up at most once into plans where every plane drops off at most once.
 </dd>
 </dl>
 </section>
@@ -622,16 +627,11 @@ The instance with <span class="math inline">\(C_I\)</span> and <span class="math
 <dl>
 <dt><code>solveFront(instance, options = {}) -&gt; SolveResult</code></dt>
 <dd>
-The exact Pareto front of a symmetric instance. Throws <code>std::invalid_argument</code> for an invalid or non-symmetric instance. <code>SolveResult</code> holds <code>front</code>, <code>plans</code> (with <code>options.plans</code>, <code>plans[i]</code> realises <code>front[i]</code> and was checked by <code>checkPlan</code>) and <code>stats</code>.
+The Pareto front of a symmetric instance. It is exact when the central flights satisfy (A1), as the default table does, or (AΔ), as metric tables do (Theorems 4.4 and 4.5). Otherwise its points are achieved, and the gaps that <span class="math inline">\(L\)</span> does not certify may hide cheaper plans (<a href="../proofs.html#node-example-4-7" title="Theory note, §4">Example 4.7</a> <span class="badge ok">machine-checked</span>). Throws <code>std::invalid_argument</code> for an invalid or non-symmetric instance. <code>SolveResult</code> holds <code>front</code>, <code>plans</code> (with <code>options.plans</code>, <code>plans[i]</code> realises <code>front[i]</code> and was checked by <code>checkPlan</code>) and <code>stats</code>.
 </dd>
 </dl>
 <p><code>SolveOptions</code> is shared by both entry points:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Field</th>
@@ -661,24 +661,14 @@ The exact Pareto front of a symmetric instance. Throws <code>std::invalid_argume
 <td>Layout of the one-plane table: dense or staircase, chosen by size.</td>
 </tr>
 <tr class="odd">
-<td><code>roleStates</code></td>
-<td>2,000,000</td>
-<td>Non-symmetric: states of the balanced role program per level.</td>
+<td><code>roleStates</code>, <code>roleWork</code>, <code>refineSeconds</code>, <code>searchWork</code>, <code>runWork</code>, <code>priceProgramWork</code></td>
+<td>see <a href="../solver/cli.html#limits">limits</a></td>
+<td>Limits of the non-symmetric bracket.</td>
 </tr>
 <tr class="even">
-<td><code>roleWork</code></td>
-<td>50,000,000</td>
-<td>Non-symmetric: transitions of the balanced role program per level.</td>
-</tr>
-<tr class="odd">
-<td><code>refineSeconds</code></td>
-<td>30</td>
-<td>Non-symmetric: time after which the refinement of open gaps stops.</td>
-</tr>
-<tr class="even">
-<td><code>searchWork</code></td>
-<td>20,000,000</td>
-<td>Non-symmetric: work limit of the exact gap search, per gap.</td>
+<td><code>switches</code></td>
+<td>all on but <code>thread-pool</code></td>
+<td>The algorithmic optimisations (<code>Switches</code>, <code>zeno/switches.hpp</code>), as <code>zeno --switches</code> sets them with <code>applySwitches</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -694,11 +684,24 @@ The level range (<code>lowestLevel</code>, <code>highestLevel</code>, <code>scal
 <dl>
 <dt><code>solveBracket(instance, options = {}) -&gt; BracketResult</code></dt>
 <dd>
-A certified bracket of the front of any valid instance (for symmetric ones prefer <code>solveFront</code>). <code>upper</code> lists points achieved by simulated plans, and <code>plans</code> the plans with <code>options.plans</code>. For the gap between <code>upper[i]</code> and <code>upper[i + 1]</code>, <code>gapLower[i]</code> bounds the cost of every plan with makespan below <code>upper[i + 1].makespan</code>, and <code>gapProof[i]</code> says how; <code>fastestLower</code> and <code>fastestProof</code> rule out faster plans. <code>exact()</code> is true when the fastest makespan is certified and every gap closed; <code>assumptions()</code> lists <code>"A1-NS"</code> when a closed gap needs a bound other than <code>Relaxed</code>. The bracket does not read the central flights: <code>checkFlights(instance).schedDominated()</code> (<code>zeno/flights.hpp</code>) tells whether those bounds hold for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, <code>openReason[i]</code> is <code>Incomplete</code> (a limit was reached) or <code>Unscheduled</code> (a cheaper balanced configuration exists, but no schedule found fits the gap). <code>gapBounds[i]</code> records every bound computed for the gap: <code>relaxed</code> and <code>roles</code> always, the Lagrangian bound, the balanced program and the search when they ran.
+A certified bracket of the front of any valid instance; for symmetric ones prefer <code>solveFront</code>. With one plane and central flights that satisfy (H), it returns the exact front of <code>solveOnePlane</code> (<a href="../proofs.html#node-corollary-5-18" title="Theory note, §5">Corollary 5.18</a> <span class="badge ok">machine-checked</span>; switch <code>one-plane</code>).
+</dd>
+<dt><code>BracketResult</code></dt>
+<dd>
+<code>upper</code> lists points achieved by simulated plans, and <code>plans</code> the plans with <code>options.plans</code>. For the gap between <code>upper[i]</code> and <code>upper[i + 1]</code>, <code>gapLower[i]</code> bounds the cost of every plan with makespan below <code>upper[i + 1].makespan</code>, and <code>gapProof[i]</code> says how; <code>gapPrice[i]</code> holds prices that close the gap when the other bounds do not. <code>fastestLower</code> and <code>fastestProof</code>, <code>work</code> (the work bound of <a href="../proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>, which needs no assumption) and <code>fastestPrice</code> rule out faster plans. <code>exact()</code> is true when the fastest makespan is certified and every gap closed. <code>assumptions()</code> lists <code>"H"</code> for a one-plane result, and otherwise <code>"A1-NS"</code> when a bound other than <code>Relaxed</code> is used. The bracket’s bounds do not read the central flights: <code>checkFlights(instance).schedDominated()</code> (<code>zeno/flights.hpp</code>) tells whether they hold for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, <code>openReason[i]</code> is <code>Incomplete</code> (a limit was reached) or <code>Unscheduled</code> (a cheaper balanced configuration exists, but no schedule found fits the gap). <code>gapBounds[i]</code> records every bound computed for the gap: <code>relaxed</code> and <code>roles</code> always, the Lagrangian bound, the balanced program and the search when they ran. <code>run</code>, <code>runPoint</code> and <code>centralFlights</code> describe the run configurations of <span class="math inline">\(t = p + 1\)</span> (<a href="../solver/cli.html#run-configurations">command line</a>).
 </dd>
 <dt><code>GapProof</code></dt>
 <dd>
-<code>Relaxed</code> (lemma R with role weight <span class="math inline">\(\min(2d, 2\bar d)\)</span>: no assumption on central flights), <code>Roles</code> (role relaxation), <code>Lagrangian</code> (Lagrangian relaxation of the per-city balance), <code>Balanced</code> (the cheapest balanced role configuration), <code>Search</code> (exhaustive search over role configurations with exact schedules). All but <code>Relaxed</code> need (A1-NS), or the hub triangles (T) with aligned durations: <code>Roles</code>, <code>Lagrangian</code> and <code>Balanced</code> through <a href="../proofs.html#node-corollary-5-4">Corollary 5.4</a>, <code>Search</code> through <a href="../proofs.html#node-theorem-5-3">Theorem 5.3</a>, which covers every plan, and all four through <a href="../proofs.html#node-theorem-5-12">Theorem 5.12</a> in the aligned case. <code>Open</code> marks a gap that no bound closes.
+<code>Relaxed</code> (lemma R with role weight <span class="math inline">\(\min(2d, 2\bar d)\)</span>: no assumption on central flights), <code>Roles</code> (role relaxation), <code>Lagrangian</code> (Lagrangian relaxation of the per-city balance), <code>Balanced</code> (the cheapest balanced role configuration), <code>Search</code> (exhaustive search over role configurations with exact schedules), <code>Odd</code> (one plane: the cheapest odd multiset of <span class="math inline">\(2t - 1\)</span> landings, under (H)). <code>Roles</code>, <code>Lagrangian</code>, <code>Balanced</code> and <code>Search</code> need (A1-NS), or the hub triangles (T) with aligned durations: the first three through <a href="../proofs.html#node-corollary-5-4">Corollary 5.4</a>, <code>Search</code> through <a href="../proofs.html#node-theorem-5-3">Theorem 5.3</a>, which covers every plan, and all four through <a href="../proofs.html#node-theorem-5-12">Theorem 5.12</a> in the aligned case. <code>Open</code> marks a gap that no bound closes.
+</dd>
+</dl>
+</section>
+<section id="plans-without-hand-over-zenono_handover.hpp" class="level3">
+<h3 class="anchored" data-anchor-id="plans-without-hand-over-zenono_handover.hpp">Plans without hand-over: <code>zeno/no_handover.hpp</code></h3>
+<dl>
+<dt><code>solveNoHandover(instance, threads = 0, plans = false) -&gt; NoHandoverResult</code></dt>
+<dd>
+The front of the plans in which no passenger changes plane, for any durations (<a href="../proofs.html#node-theorem-5-17">Theorem 5.17</a>): <code>front</code>, by increasing makespan, and with <code>plans</code> the odd partition (<code>groups</code>) and the crossing plan of every point, checked by <code>checkPlan</code>. <code>zeno --no-handover</code> prints it. <code>hubTrianglesCI(instance)</code> tests (H).
 </dd>
 </dl>
 </section>
@@ -713,6 +716,10 @@ Which assumptions the central flights satisfy, in exact integer arithmetic: <cod
 <dd>
 Whether the durations are aligned, in <span class="math inline">\(O(n \log n)\)</span>: <code>aligned</code>, the number <code>crossedPairs</code> of pairs of cities with <span class="math inline">\(d_x &lt; d_y\)</span> and <span class="math inline">\(\bar d_y &lt; \bar d_x\)</span>, and one such pair <code>x</code>, <code>y</code>.
 </dd>
+<dt><code>workBound(instance) -&gt; WorkBound</code>, <code>evaluatePrice(instance, proof, costs) -&gt; PriceEvaluation</code></dt>
+<dd>
+The work bound of <a href="../proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span> (<span class="math inline">\(\Phi\)</span>, <span class="math inline">\(W\)</span> and their one-city values), and the evaluation of one use of the price bound of <a href="../proofs.html#node-proposition-3-8" title="Theory note, §3">Proposition 3.8</a> <span class="badge ok">machine-checked</span> on the least central table that (T) allows, as both checkers run it. <code>searchPrices</code> and <code>solvePriceProgram</code> look for the prices.
+</dd>
 </dl>
 </section>
 <section id="certificates-zenocertificate.hpp" class="level3">
@@ -720,11 +727,11 @@ Whether the durations are aligned, in <span class="math inline">\(O(n \log n)\)<
 <dl>
 <dt><code>Certificate</code></dt>
 <dd>
-<code>version</code> (1 or 2), the <code>instance</code>, <code>assumptions</code> (<code>"S"</code>, <code>"A1"</code>, <code>"A1-NS"</code>, <code>"T+AL"</code>), the <code>front</code> by increasing makespan, one plan per point, one <code>GapBound</code> per gap, Lagrangian <code>multipliers</code> (v2), and the <code>fastest</code> bound (v2). <a href="../solver/certificates.html">Format</a>.
+<code>version</code> (1 or 2), the <code>instance</code>, <code>assumptions</code> (<code>"S"</code>, <code>"A1"</code> or <code>"A1|AD"</code>, <code>"A1-NS"</code>, <code>"T+AL"</code>, <code>"T"</code>, <code>"H"</code>), the <code>front</code> by increasing makespan, one plan per point, one <code>GapBound</code> per gap, Lagrangian <code>multipliers</code> (v2), the <code>fastest</code> bound (v2), the prices of <code>price</code> bounds (<code>gapPrices</code>, <code>fastestPrice</code>) and the listed <code>central</code> flights. <a href="../solver/certificates.html">Format</a>.
 </dd>
 <dt><code>makeCertificate(instance, result)</code></dt>
 <dd>
-The version 1 certificate of a solved front (requires <code>SolveOptions::plans</code>). A gap gets <code>relaxed</code> when <span class="math inline">\(L\)</span> reaches the cost, <code>forest</code> otherwise.
+The version 1 certificate of a solved front (requires <code>SolveOptions::plans</code>). A gap gets <code>relaxed</code> when <span class="math inline">\(L\)</span> reaches the cost, <code>forest</code> otherwise. With a <code>forest</code> gap it lists <code>"A1"</code> if the central flights satisfy (A1) or (AΔ), and throws <code>std::invalid_argument</code> if they satisfy neither.
 </dd>
 <dt><code>symmetricGapStats(instance, front)</code></dt>
 <dd>
@@ -736,7 +743,7 @@ The statistics of <code>zeno --stats-json</code> for a <code>SolveResult</code> 
 </dd>
 <dt><code>makeBracketCertificate(instance, bracket)</code></dt>
 <dd>
-The version 2 certificate of an exact bracket (requires <code>exact()</code> and <code>SolveOptions::plans</code>); throws <code>std::invalid_argument</code> otherwise. When a bound other than <code>Relaxed</code> is used it lists <code>"A1-NS"</code> if the central flights satisfy (A1-NS), <code>"T+AL"</code> (<code>kAlignedRoute</code>) if they violate it but satisfy (T) and the durations are aligned, and throws if neither holds.
+The version 2 certificate of an exact bracket (requires <code>exact()</code> and <code>SolveOptions::plans</code>); throws <code>std::invalid_argument</code> otherwise. When <code>roles</code>, <code>lagrangian</code>, <code>balanced</code> or <code>search</code> is used, it lists <code>"A1-NS"</code> if the central flights satisfy (A1-NS), <code>"T+AL"</code> (<code>kAlignedRoute</code>) if they violate it but satisfy (T) and the durations are aligned, and throws if neither holds. It lists <code>"T"</code> (unless it lists <code>"T+AL"</code>) for <code>fastest work</code> and <code>price</code> bounds, and throws when the fastest point needs the work bound and the central flights violate (T). A one-plane result gets the kind <code>odd</code> throughout and <code>"H"</code>. The central flights the plans fly are listed. <code>noCertificateReason(instance, bracket)</code> says why an exact bracket has no certificate.
 </dd>
 <dt><code>writeCertificate(out, certificate)</code>, <code>readCertificate(in)</code></dt>
 <dd>
@@ -744,16 +751,20 @@ Text I/O. The reader throws <code>std::runtime_error</code> with the line number
 </dd>
 <dt><code>checkCertificate(certificate) -&gt; CertificateCheck</code></dt>
 <dd>
-The reference checker: <code>ok</code>, every failed obligation in <code>errors</code>, and in <code>relied</code> the assumptions the accepted obligations needed. It tests what a certificate lets it test: <code>"S"</code> listed for non-symmetric durations and <code>"T+AL"</code> listed for durations that are not aligned are rejected. It uses the library’s own dynamic programs for the gap bounds, so it is a consistency check, not an independent proof; the Lean checker is the independent one (<a href="../solver/lean.html">Lean tools</a>).
+The reference checker: <code>ok</code>, every failed obligation in <code>errors</code>, the assumptions the accepted obligations needed in <code>relied</code>, the flags <code>reliedWork</code>, <code>reliedPrice</code>, <code>reliedOdd</code>, and the number of listed <code>centralFlights</code>. It tests what a certificate lets it test: it rejects <code>"S"</code> listed for non-symmetric durations, <code>"T+AL"</code> listed for durations that are not aligned, and <code>odd</code> bounds without one plane. It uses the library’s own dynamic programs for the gap bounds, so it is a consistency check, not an independent proof; the Lean checker is the independent one (<a href="../solver/lean.html">Lean tools</a>).
 </dd>
 </dl>
 </section>
-<section id="instances-and-files-zenolegacy_input.hpp-zenoio.hpp" class="level3">
-<h3 class="anchored" data-anchor-id="instances-and-files-zenolegacy_input.hpp-zenoio.hpp">Instances and files: <code>zeno/legacy_input.hpp</code>, <code>zeno/io.hpp</code></h3>
+<section id="instances-and-files-zenolegacy_input.hpp-zenometric.hpp-zenoio.hpp" class="level3">
+<h3 class="anchored" data-anchor-id="instances-and-files-zenolegacy_input.hpp-zenometric.hpp-zenoio.hpp">Instances and files: <code>zeno/legacy_input.hpp</code>, <code>zeno/metric.hpp</code>, <code>zeno/io.hpp</code></h3>
 <dl>
 <dt><code>legacy::Options</code>, <code>legacy::buildInstance(options)</code></dt>
 <dd>
-The instance options and their generating functions: values multiplied by <code>adjust</code> (<code>-r</code>) and truncated toward zero. Each option means what it says (<code>costFunction</code> the costs, <code>durationFunction</code> the durations, <code>eastFunction</code> and <code>westFunction</code> the <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span> sides), and data files are read as written. Formulas on the <a href="../instances/generator.html">generator page</a>.
+The instance options and their generating functions: values, data files included, multiplied by <code>adjust</code> (<code>-r</code>) and truncated toward zero. Each option means what it says (<code>costFunction</code> the costs, <code>durationFunction</code> the durations, <code>eastFunction</code> and <code>westFunction</code> the <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span> sides), and data files are read as written. Formulas on the <a href="../instances/generator.html">generator page</a>.
+</dd>
+<dt><code>metric::Options</code>, <code>metric::buildInstance(base, metric)</code></dt>
+<dd>
+The instance of <code>zeno --metric</code>: durations from random or given points, in the plane or on a sphere, rounded and closed under shortest paths so that the table satisfies (AΔ) exactly.
 </dd>
 <dt><code>writePddlProblem(out, instance, front = nullptr)</code>, <code>defaultPddlName(instance)</code></dt>
 <dd>
@@ -761,11 +772,11 @@ The PDDL problem for <code>pddl/multi-zeno-travel.pddl</code>, with the front ap
 </dd>
 <dt><code>writeDataFile(out, instance)</code></dt>
 <dd>
-The data file read by <code>-d</code>: 2 lines if symmetric, 3 otherwise.
+The data file read by <code>-d</code>: 2 lines if symmetric, 3 otherwise, then the <code>central</code> block if the instance has a central table.
 </dd>
-<dt><code>cli::parseInstanceArguments(args)</code>, <code>cli::instanceOptionsHelp()</code>, <code>cli::integerValue(flag, value)</code></dt>
+<dt><code>cli::parseInstanceArguments(args) -&gt; InstanceArguments</code>, <code>cli::buildInstance(arguments)</code>, <code>cli::instanceOptionsHelp()</code>, <code>cli::integerValue(flag, value)</code></dt>
 <dd>
-The command-line parser for the instance options (it consumes <code>-n -t -p -d -C -D -E -W -r -j -k   -l -m -x -y</code> and drops <code>-F</code>, leaving the other tokens in <code>rest</code>), its help text, and integer parsing with an error naming the flag.
+The command-line parser for the instance options. It consumes <code>-n -t -p -d -C -D -E -W -r -j -k   -l -m -x -y</code> and <code>--metric --seed --hubs --coords --random-costs</code>, drops <code>-F</code>, and leaves the other tokens in <code>rest</code>. Then the instance the options describe, their help text, and integer parsing with an error naming the flag.
 </dd>
 </dl>
 </section>
@@ -794,18 +805,30 @@ The command-line parser for the instance options (it consumes <code>-n -t -p -d 
 <td><code>relaxedCost</code> (the relaxation <span class="math inline">\(L\)</span>, lemma R), <code>ForestProgram</code> / <code>forestCost</code> (link forests with trees of at most <code>maxTreePlanes</code> planes: 2 gives <span class="math inline">\(U\)</span>, 3 gives <span class="math inline">\(U_3\)</span>, <code>maxTree()</code> gives <span class="math inline">\(E\)</span> exactly, <a href="../proofs.html#node-theorem-6-7">Theorem 6.7</a>), <code>LinkForest</code> and <code>ForestPlane</code>, <code>LevelStats</code>.</td>
 </tr>
 <tr class="even">
+<td><code>zeno/step_function.hpp</code></td>
+<td><code>StepFunction</code>; <span class="math inline">\(L\)</span> and <span class="math inline">\(U\)</span> at every level at once (<code>relaxedFunction</code>, <code>forestFunction</code>), for the switch <code>step-functions</code>.</td>
+</tr>
+<tr class="odd">
 <td><code>zeno/breakpoints.hpp</code></td>
 <td><code>breakpoints(lo, flo, hi, fhi, f, threads)</code>: the breakpoints of a non-increasing function by parallel interval splitting, <span class="math inline">\(O(r \log(hi - lo))\)</span> evaluations for <span class="math inline">\(r\)</span> breakpoints.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>zeno/roles.hpp</code></td>
 <td>Role configurations (<code>RoleConfig</code>), the exact balanced program <code>BalancedRoles</code> (DP over planes on the imbalance vector, <a href="../proofs.html#node-proposition-8-5">Proposition 8.5</a>; gives up beyond its state and work limits), <code>RoleRelaxation</code>, <code>lagrangianRoles</code> / <code>lagrangianValue</code>, <code>scheduleRoles</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>zeno/ns_search.hpp</code></td>
 <td>Template schedules (<a href="../proofs.html#node-lemma-5-5">Lemma 5.5</a>): <code>templateMakespan</code>, <code>templatePlan</code>; <code>exactSchedule</code> (every drop-off order and matching of one configuration); <code>searchGap</code> (the exhaustive gap search of <a href="../proofs.html#node-corollary-5-6">Corollary 5.6</a>).</td>
 </tr>
+<tr class="even">
+<td><code>zeno/run_configs.hpp</code></td>
+<td><code>runConfigurationsApply</code>, <code>runConfigurations</code>: the plans through central flights of <span class="math inline">\(t = p + 1\)</span>, each checked by <code>checkPlan</code> with <code>CentralLegs::Allow</code>.</td>
+</tr>
 <tr class="odd">
+<td><code>zeno/switches.hpp</code></td>
+<td><code>Switches</code>, <code>switchNames()</code>, <code>applySwitches</code>, <code>describeSwitches</code>.</td>
+</tr>
+<tr class="even">
 <td><code>zeno/parallel.hpp</code></td>
 <td><code>workerCount(requested)</code> and <code>parallelFor(count, threads, body)</code>, dynamic scheduling, first exception rethrown.</td>
 </tr>

@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, IGD+, impossible points.">
 
-<title>Evaluate a planner – ZenoSolver</title>
+<title>Plans and scoring – ZenoSolver</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -66,8 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../instances/model.html" rel="next">
-<link href="../instances/index.html" rel="prev">
+<link href="../suite/index.html" rel="next">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -325,18 +323,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -347,11 +333,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../instances/index.html"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -402,7 +400,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../instances/evaluate.html">Evaluate a planner</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../instances/evaluate.html">Plans and scoring</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -416,50 +414,14 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../instances/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Instances</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Evaluate a planner</span></a>
+ <span class="menu-text">Plans and scoring</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../instances/model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Model and data files</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/generator.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Generator</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/pddl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PDDL</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/suites.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Test and timing suites</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/known-fronts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Instances with known fronts</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/sizing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Size guidance</span></a>
+  <a href="../suite/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benchmark suite</span></a>
   </div>
 </li>
     </ul>
@@ -472,9 +434,11 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#problems" id="toc-problems" class="nav-link active" data-scroll-target="#problems">1. Write the problems</a></li>
-  <li><a href="#run" id="toc-run" class="nav-link" data-scroll-target="#run">2. Run the planner</a></li>
-  <li><a href="#score" id="toc-score" class="nav-link" data-scroll-target="#score">3. Score the runs</a></li>
+  <li><a href="#problems" id="toc-problems" class="nav-link active" data-scroll-target="#problems">1. The problem</a></li>
+  <li><a href="#plans" id="toc-plans" class="nav-link" data-scroll-target="#plans">2. The plans</a></li>
+  <li><a href="#run" id="toc-run" class="nav-link" data-scroll-target="#run">3. Single-objective planners</a></li>
+  <li><a href="#check" id="toc-check" class="nav-link" data-scroll-target="#check">4. Checking the plans</a></li>
+  <li><a href="#score" id="toc-score" class="nav-link" data-scroll-target="#score">5. Scoring a run</a></li>
   <li><a href="#indicators" id="toc-indicators" class="nav-link" data-scroll-target="#indicators">The indicators</a></li>
   <li><a href="#makespan" id="toc-makespan" class="nav-link" data-scroll-target="#makespan">Makespans of PDDL plans</a></li>
   <li><a href="#guarantee" id="toc-guarantee" class="nav-link" data-scroll-target="#guarantee">What the fronts guarantee</a></li>
@@ -488,15 +452,10 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Evaluate a planner</h1>
-<p class="subtitle lead">Score a multi-objective planner against the exact Pareto fronts</p>
+<h1 class="title">Plans and scoring</h1>
+<p class="subtitle lead">What a planner is given, what it returns, how its plans are checked and how a run is scored</p>
 </div>
 
-<div>
-  <div class="description">
-    Write MultiZenoTravel problems with their exact fronts, run a multi-objective planner on them, and score its runs: points found, hypervolume, epsilon indicator, IGD+, impossible points.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -515,40 +474,70 @@ window.Quarto = {
      homepage example) and three runs: runs/a = tests/score/plan-20-14.ipc plus the points
      "4 20" and "36 8"; runs/b.txt = "6 20, 20 14, 24 12, 40 8"; runs/c.txt = "3 20, 36 8".
      Rerun it when the script's output changes. The hypervolumes quoted for --ref 1.5 come from the
-     same runs; tests/score checks that runs/a and runs/b swap places. -->
-<p>MultiZenoTravel was designed as a benchmark for multi-objective temporal planners [<a href="#ref-KSV13-eval">KSV+13</a>]. Here its fronts are known exactly, so a planner’s output can be scored against the true front rather than the best front any planner found. Three steps: write the problems, run the planner, score its runs with <code>bench/tools/score_front.py</code>.</p>
+     same runs; tests/score checks that runs/a and runs/b swap places. The reference plan is
+     zeno -n 3 -t 3 -p 2 -d site/problem/example.dat --plans. -->
+<p>MultiZenoTravel was introduced as a benchmark for multi-objective temporal planners [<a href="#ref-KSV13-eval">KSV+13</a>]. A planner is given one instance as a PDDL problem. It returns plans. Each valid plan is one point (cost, makespan). The points of a run are compared with the exact Pareto front <span class="math inline">\(F\)</span> of the instance. A perfect run returns <span class="math inline">\(|F|\)</span> plans, one for each point of <span class="math inline">\(F\)</span>.</p>
 <section id="problems" class="level2">
-<h2 class="anchored" data-anchor-id="problems">1. Write the problems</h2>
-<p><code>zeno pddl</code> writes an instance as a PDDL 2.1 problem for the domain <code>pddl/multi-zeno-travel.pddl</code>, and for a symmetric instance it lists the exact front in the problem’s trailing comments (<a href="../instances/pddl.html">PDDL</a>).</p>
-<p>Start with the 27 golden instances, as a smoke test: they are tiny (<span class="math inline">\(t \le 5\)</span>), all symmetric, and their fronts are also confirmed by a brute-force oracle. The other instance files in the repository are the solver’s <a href="../instances/suites.html">test and timing suites</a>, built to test and time exact solvers; they are not a designed benchmark. <code>zeno pddl</code> writes any instance the same way, from its options.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># From the repository root, after building zeno (Solver &gt; Install).</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> problems</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">'^#'</span> tests/golden/instances.txt <span class="kw">|</span> <span class="cf">while</span> <span class="va">IFS</span><span class="op">=</span><span class="st">'|'</span> <span class="bu">read</span> <span class="at">-r</span> <span class="va">name</span> <span class="va">args</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">[</span> <span class="ot">-n</span> <span class="st">"</span><span class="va">$name</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="cf">continue</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">build/release/zeno</span> pddl <span class="va">${args</span><span class="op">//</span><span class="ss">@DATA@</span><span class="op">/</span>tests/golden/data<span class="va">}</span> <span class="at">-O</span> <span class="st">"problems/golden-</span><span class="va">$name</span><span class="st">.pddl"</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>That writes the 27 problems in well under a second. The loop is bash; under zsh, run it with <code>bash</code>.</p>
+<h2 class="anchored" data-anchor-id="problems">1. The problem</h2>
+<p>The domain is <code>pddl/multi-zeno-travel.pddl</code>: PDDL 2.1 level 3, with durative actions and numeric fluents (<a href="../instances/pddl.html">PDDL</a>). <code>zeno pddl</code> writes an instance as a problem for this domain.</p>
+<p>Each instance of the <a href="../suite/v1/index.html">benchmark suite</a> has a sheet in the explorer. The sheet offers the instance file (<code>.dat</code>), the exact front as <code>cost makespan</code> lines (<code>.front</code>), and the commands below with the instance’s options filled in.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 7 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-d</span> ID.dat <span class="at">--no-front</span> <span class="at">-O</span> ID.pddl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>--no-front</code> skips the front comments. For a symmetric instance <code>zeno pddl</code> can write them, but it solves the instance to do so; the <code>.front</code> file already holds the front.</p>
+</section>
+<section id="plans" class="level2">
+<h2 class="anchored" data-anchor-id="plans">2. The plans</h2>
+<p>A plan is a file in the IPC format: one action per line, with its start time, and its duration for <code>fly</code>.</p>
+<pre class="text"><code>0.000: (board person1 plane1 city0)
+0.001: (fly plane1 city0 city1) [2.000]
+2.002: (debark person1 plane1 city1)</code></pre>
+<p><code>city0</code> is the start hub <span class="math inline">\(C_I\)</span>, <code>city1</code> to <code>cityN</code> are the central cities, <code>city(N+1)</code> is the goal hub <span class="math inline">\(C_G\)</span>. Every person and every plane must end in <span class="math inline">\(C_G\)</span>.</p>
+<p>The two objectives of a plan are:</p>
+<dl>
+<dt>cost</dt>
+<dd>
+the sum of <code>(citythreat ?to)</code> over its <code>fly</code> actions: each landing pays the landing cost of its city, and the hubs cost 0. This is the value of <code>total-cost</code> at the end of the plan.
+</dd>
+<dt>makespan</dt>
+<dd>
+the end of its last action. Durations are integers and <code>board</code> and <code>debark</code> take no time, so the makespan of a plan of the model is an integer (<a href="#makespan">below</a>).
+</dd>
+</dl>
+<p>Write one plan per file, and put all the plans of one run in one directory.</p>
+<p><strong>Reference plans.</strong> <code>zeno --plans</code> prints, after the front, one plan for every front point, checked by simulation. On the instance of the homepage (3 central cities, 3 passengers, 2 planes), the plan for the point (20, 14) is:</p>
+<pre class="text"><code># cost 20, makespan 14
+plane 1: CI-&gt;c1[0,2]p1 c1-&gt;CI[2,4] CI-&gt;c3[4,9]p2 c3-&gt;CG[9,14]p2
+plane 2: CI-&gt;c3[0,5]p3 c3-&gt;CG[5,10]p3 CG-&gt;c1[10,12] c1-&gt;CG[12,14]p1</code></pre>
+<p>Each leg is <code>from-&gt;to[depart,arrive]</code>, followed by the passenger it carries. Passenger 1 changes plane at central city 1: plane 1 leaves them there at time 2, plane 2 picks them up at time 12. The same plan in the IPC format, as a PDDL 2.1 planner prints it, is <a href="https://github.com/aquemy/ZenoSolver/blob/master/tests/score/plan-20-14.ipc"><code>tests/score/plan-20-14.ipc</code></a>.</p>
 </section>
 <section id="run" class="level2">
-<h2 class="anchored" data-anchor-id="run">2. Run the planner</h2>
-<p>The domain is PDDL 2.1 level 3, with durative actions and numeric fluents. The problem’s metric, <code>(:metric (and (minimize (total-time)) (minimize (total-cost))))</code>, names both objectives, but PDDL 2.1 allows a single metric expression, so a single-objective planner needs it replaced:</p>
+<h2 class="anchored" data-anchor-id="run">3. Single-objective planners</h2>
+<p>The problem’s metric is <code>(:metric (and (minimize (total-time)) (minimize (total-cost))))</code>. PDDL 2.1 allows a single metric expression, so a single-objective planner needs one of two replacements:</p>
 <ul>
-<li>by a weighted sum, <code>(:metric minimize (+ (* 2 (total-time)) (total-cost)))</code>, one planner call per weight. Even an optimal planner then reaches only the front points on its convex hull;</li>
-<li>or by a bound on one objective, adding <code>(&lt;= (total-cost) 20)</code> to the goal and minimizing <code>(total-time)</code>, one planner call per bound. This can reach every point of the front, if the planner supports numeric goals.</li>
+<li>a weighted sum, <code>(:metric minimize (+ (* 2 (total-time)) (total-cost)))</code>, one call per weight. An optimal planner then reaches only the front points on the convex hull of the front. The explorer marks the other points as unsupported.</li>
+<li>a bound on one objective: add <code>(&lt;= (total-cost) 20)</code> to the goal and minimise <code>(total-time)</code>, one call per bound. This reaches every front point, if the planner supports numeric goals.</li>
 </ul>
-<p>Keep the output of each run apart: a directory per run holding its plans in the IPC format (<code>0.001: (fly plane1 city0 city1) [2.000]</code>), or a file of <code>cost makespan</code> lines. The plans of all the weights or bounds of one run go in the same directory, which the scorer reads as one front.</p>
-<p>Validate the plans with <a href="https://github.com/KCL-Planning/VAL">VAL</a>, with <code>-t</code> set to the separation the planner leaves between dependent actions (<a href="#makespan">below</a>). The scorer reads the cost and the makespan of a plan; it does not check that the plan is valid. On a problem that keeps the two-objective metric, the “Final value” VAL prints is neither the cost nor the makespan (it prints 16 for the sample plan of cost 20 and makespan 14), so read both from the scorer.</p>
+<p>The plans of all the weights or bounds of one run go in the same directory.</p>
+</section>
+<section id="check" class="level2">
+<h2 class="anchored" data-anchor-id="check">4. Checking the plans</h2>
+<p>Validate every plan with <a href="https://github.com/KCL-Planning/VAL">VAL</a> before scoring it. The scorer reads the cost and the makespan of a plan. It does not check that the plan is valid.</p>
+<ul>
+<li>Set <code>-t</code> to the separation the planner leaves between dependent actions.</li>
+<li>Some planners print times in single precision. Above 8,192 time units their printed starts can precede the end of the flight they depend on, and VAL rejects the plan. <code>bench/tools/retime_plan.py PROBLEM PLAN</code> orders the actions by their integer instants and raises every start that lacks a separation of 0.001, in exact arithmetic. It never lowers a start. Validate its output with <code>-t 0.001</code>.</li>
+<li>With the two-objective metric, the “Final value” VAL prints is neither the cost nor the makespan. For the sample plan above it prints 16. Read both from the scorer.</li>
+</ul>
+<p>The front is exact, so a point that no point of <span class="math inline">\(F\)</span> weakly dominates comes from no valid plan. The scorer reports such points as <code>impossible</code>: either the plan is invalid, or its cost or makespan was measured another way.</p>
 </section>
 <section id="score" class="level2">
-<h2 class="anchored" data-anchor-id="score">3. Score the runs</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bench/tools/score_front.py</span> problems/n5t5p2.pddl runs/n5t5p2/<span class="pp">*</span> <span class="at">--floor-makespan</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The first argument holds the exact front: a problem file, or <code>cost makespan</code> lines such as the output of <code>zeno front</code>. Each further argument is one run, scored on its own:</p>
+<h2 class="anchored" data-anchor-id="score">5. Scoring a run</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bench/tools/score_front.py</span> ID.front runs/ID <span class="at">--problem</span> ID.pddl <span class="at">--floor-makespan</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The first argument is the exact front: <code>cost makespan</code> lines, or a problem written by <code>zeno pddl</code> with its front comments. <code>--problem</code> gives the problem the plans solve, to read the landing costs from. Each further argument is one run, scored on its own:</p>
 <ul>
-<li>a file of <code>cost makespan</code> lines;</li>
-<li>an IPC plan, which counts as one point: its cost is the sum of the landing costs (<code>citythreat</code>) of its <code>fly</code> actions, read from the problem, and its makespan is the end of its last action;</li>
-<li>a directory, whose files are pooled into one run.</li>
+<li>a directory, whose files are pooled into one run;</li>
+<li>an IPC plan, which counts as one point;</li>
+<li>a file of <code>cost makespan</code> lines.</li>
 </ul>
-<p>On the homepage example (3 central cities, 3 passengers, 2 planes; front (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36, 8)), three runs written by hand to illustrate the indicators, not produced by a planner, score as follows:</p>
+<p>Three runs on the homepage instance (front (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36, 8)). They were written by hand to show the indicators; no planner produced them.</p>
 <pre class="text"><code>$ bench/tools/score_front.py example.pddl runs/a runs/b.txt runs/c.txt --floor-makespan
 score_front: runs/c.txt: no plan achieves cost 3, makespan 20: check the plan with VAL, and how its makespan was measured
 run         points  found     hv     eps    igd+  impossible
@@ -556,64 +545,63 @@ runs/a           3    3/6  0.8154  0.1875  0.0903           0
 runs/b.txt       4    2/6  0.8252  0.1875  0.0903           0
 runs/c.txt       2    1/6  0.2836  1.0000  0.4583           1</code></pre>
 <ul>
-<li><code>runs/a</code> is a plan for (20, 14) and the two ends of the front: three exact points.</li>
-<li><code>runs/b.txt</code> finds two exact points, (20, 14) and (24, 12), and two dominated ones, (6, 20) and (40, 8). By <code>eps</code> and <code>igd+</code>, which need no reference point, it ties with <code>runs/a</code>. The hypervolume ranks it first with the default reference point, and second with <code>--ref 1.5</code>, which gives the ends of the front more weight: 0.8994 against 0.9057. Report all the indicators, and the reference point with the hypervolume.</li>
-<li><code>runs/c.txt</code> claims (3, 20), which is cheaper than the cheapest plan. No plan achieves it, so either the plan is invalid or its cost or makespan was counted another way. The point is left out of <code>hv</code>, <code>eps</code> and <code>igd+</code>, and the exit status is 1.</li>
+<li><code>runs/a</code> holds the plan above and the two ends of the front: three exact points.</li>
+<li><code>runs/b.txt</code> has two exact points, (20, 14) and (24, 12), and two dominated ones, (6, 20) and (40, 8). By <code>eps</code> and <code>igd+</code> it ties with <code>runs/a</code>. The hypervolume ranks it first with the default reference point, and second with <code>--ref 1.5</code>, which weighs the ends of the front more: 0.8994 against 0.9057.</li>
+<li><code>runs/c.txt</code> claims (3, 20), cheaper than the cheapest plan. The point is left out of <code>hv</code>, <code>eps</code> and <code>igd+</code>, and the exit status is 1.</li>
 </ul>
-<p><code>--json</code> prints one JSON object per run, to collect scores over a suite:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> problems/<span class="pp">*</span>.pddl<span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">name</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$p</span><span class="st">"</span> .pddl<span class="va">)</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">bench/tools/score_front.py</span> <span class="st">"</span><span class="va">$p</span><span class="st">"</span> runs/<span class="st">"</span><span class="va">$name</span><span class="st">"</span>/<span class="pp">*</span> <span class="at">--floor-makespan</span> <span class="at">--json</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&gt;</span> scores.jsonl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Summarise a suite with medians as well as means: one instance far from its front can dominate a mean. Instances whose front has a single point are scored relative to that point (below); the JSON field <code>scale</code> says so.</p>
+<p>Report every indicator, and the reference point with the hypervolume. <code>--json</code> prints one JSON object per run, for collecting scores over the suite:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> fronts/<span class="pp">*</span>.front<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">id</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> .front<span class="va">)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">bench/tools/score_front.py</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> runs/<span class="st">"</span><span class="va">$id</span><span class="st">"</span> <span class="at">--problem</span> problems/<span class="st">"</span><span class="va">$id</span><span class="st">"</span>.pddl <span class="at">--floor-makespan</span> <span class="at">--json</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&gt;</span> scores.jsonl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Summarise with medians as well as means: one instance far from its front can dominate a mean. Instances without a certified front have no <code>.front</code> file and are not scored.</p>
 </section>
 <section id="indicators" class="level2">
 <h2 class="anchored" data-anchor-id="indicators">The indicators</h2>
-<p>Let <span class="math inline">\(F\)</span> be the exact front and <span class="math inline">\(A\)</span> the points of a run, both as (cost, makespan) pairs.</p>
+<p><span class="math inline">\(F\)</span> is the exact front and <span class="math inline">\(A\)</span> the points of a run, both as (cost, makespan) pairs.</p>
 <dl>
 <dt>found</dt>
 <dd>
-The number of points of <span class="math inline">\(F\)</span> that the run reaches: <span class="math inline">\(|A \cap F|\)</span>, out of <span class="math inline">\(|F|\)</span>.
+<span class="math inline">\(|A \cap F|\)</span>, out of <span class="math inline">\(|F|\)</span>.
 </dd>
 <dt>impossible</dt>
 <dd>
-The points of <span class="math inline">\(A\)</span> that no point of <span class="math inline">\(F\)</span> weakly dominates. Since <span class="math inline">\(F\)</span> is exact, no plan achieves them. Hypervolume, <span class="math inline">\(\varepsilon\)</span> and IGD<sup>+</sup> are computed without them.
+The points of <span class="math inline">\(A\)</span> that no point of <span class="math inline">\(F\)</span> weakly dominates. They are left out of the three indicators below.
 </dd>
 </dl>
-<p>The other three indicators work on normalized objectives. Cost and makespan are mapped to <span class="math inline">\([0, 1]\)</span> by the ideal and nadir points of <span class="math inline">\(F\)</span>: <span class="math display">\[
+<p>The other indicators use normalised objectives. Cost and makespan are mapped to <span class="math inline">\([0, 1]\)</span> by the ideal and nadir points of <span class="math inline">\(F\)</span>: <span class="math display">\[
 \hat c = \frac{c - c_{\min}(F)}{c_{\max}(F) - c_{\min}(F)},
 \qquad
-\hat M = \frac{M - M_{\min}(F)}{M_{\max}(F) - M_{\min}(F)},
-\]</span> A front of one point <span class="math inline">\((c^*, M^*)\)</span> has no range: each objective is then measured relative to the optimum, <span class="math inline">\(\hat c = (c - c^*)/c^*\)</span> and <span class="math inline">\(\hat M = (M - M^*)/M^*\)</span> (with a divisor of 1 when the optimum is 0), so that <span class="math inline">\(\varepsilon = 0.25\)</span> means 25% above it. The table says so, and the JSON field <code>scale</code> is <code>relative</code> instead of <code>range</code>.</p>
+\hat M = \frac{M - M_{\min}(F)}{M_{\max}(F) - M_{\min}(F)}.
+\]</span> A front of one point <span class="math inline">\((c^*, M^*)\)</span> has no range. Each objective is then measured relative to the optimum, <span class="math inline">\(\hat c = (c - c^*)/c^*\)</span> and <span class="math inline">\(\hat M = (M - M^*)/M^*\)</span> (with a divisor of 1 when the optimum is 0), so that <span class="math inline">\(\varepsilon = 0.25\)</span> means 25% above it. The JSON field <code>scale</code> is then <code>relative</code> instead of <code>range</code>.</p>
 <dl>
 <dt>hv</dt>
 <dd>
-The hypervolume of <span class="math inline">\(A\)</span> over that of <span class="math inline">\(F\)</span>, with the reference point <span class="math inline">\((\rho, \rho)\)</span>: <span class="math inline">\(\mathrm{HV}(A) / \mathrm{HV}(F)\)</span>, where <span class="math inline">\(\rho = 1 + 1/(|F| - 1)\)</span>, and <span class="math inline">\(\rho = 1\)</span>, twice the optimum, when <span class="math inline">\(|F| = 1\)</span>. It is 1 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>. Points beyond the reference point add no volume.
+<span class="math inline">\(\mathrm{HV}(A) / \mathrm{HV}(F)\)</span>, the hypervolumes with the reference point <span class="math inline">\((\rho, \rho)\)</span>, where <span class="math inline">\(\rho = 1 + 1/(|F| - 1)\)</span>, and <span class="math inline">\(\rho = 1\)</span> when <span class="math inline">\(|F| = 1\)</span>. It is 1 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>. Points beyond the reference point add no volume.
 </dd>
 <dt>eps</dt>
 <dd>
-The additive <span class="math inline">\(\varepsilon\)</span> indicator: the smallest shift <span class="math inline">\(\varepsilon\)</span> such that every point of <span class="math inline">\(F\)</span> is weakly dominated by a point of <span class="math inline">\(A\)</span> moved by <span class="math inline">\(\varepsilon\)</span> in both objectives, <span class="math display">\[
+The additive <span class="math inline">\(\varepsilon\)</span> indicator, <span class="math display">\[
   I_{\varepsilon+}(A, F) = \max_{f \in F} \min_{a \in A} \max\bigl(\hat a_c - \hat f_c,\ \hat a_M - \hat f_M\bigr).
   \]</span> It is 0 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>, and infinite for an empty run.
 </dd>
 <dt>igd+</dt>
 <dd>
-IGD<sup>+</sup> [<a href="#ref-IMTN15-eval">IMTN15</a>]: the mean distance from a point of <span class="math inline">\(F\)</span> to the nearest point of <span class="math inline">\(A\)</span>, counting in each objective only how much worse the point of <span class="math inline">\(A\)</span> is, <span class="math display">\[
+IGD<sup>+</sup> [<a href="#ref-IMTN15-eval">IMTN15</a>], the mean distance from a point of <span class="math inline">\(F\)</span> to the nearest point of <span class="math inline">\(A\)</span>, counting only how much worse the point of <span class="math inline">\(A\)</span> is in each objective: <span class="math display">\[
   \mathrm{IGD}^+(A, F) = \frac{1}{|F|} \sum_{f \in F} \min_{a \in A}
   \sqrt{\max(\hat a_c - \hat f_c, 0)^2 + \max(\hat a_M - \hat f_M, 0)^2}.
-  \]</span> Counting only the shortfalls makes it weakly Pareto compliant: if every point of a run <span class="math inline">\(B\)</span> is weakly dominated by a point of a run <span class="math inline">\(A\)</span>, then <span class="math inline">\(\mathrm{IGD}^+(A, F) \le \mathrm{IGD}^+(B, F)\)</span>. The plain IGD, with the Euclidean distance, lacks this property. It is 0 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>, and infinite for an empty run.
+  \]</span> It is weakly Pareto compliant: if every point of a run <span class="math inline">\(B\)</span> is weakly dominated by a point of a run <span class="math inline">\(A\)</span>, then <span class="math inline">\(\mathrm{IGD}^+(A, F) \le \mathrm{IGD}^+(B, F)\)</span>. The plain IGD is not. It is 0 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>, and infinite for an empty run.
 </dd>
 </dl>
-<p>The reference point adapts Ishibuchi et al.&nbsp;[<a href="#ref-IISN18-eval">IISN18</a>], who set <span class="math inline">\(\rho = 1 + 1/(n - 1)\)</span> for sets of <span class="math inline">\(n\)</span> solutions; here <span class="math inline">\(n = |F|\)</span>, the number of points a perfect run returns. For <span class="math inline">\(|F|\)</span> points evenly spread on a line, the volume that only an end of the front dominates then equals the volume that only a point between them dominates. The fronts of MultiZenoTravel are not evenly spread, and on them the points weigh differently. A reference point at the nadir itself would give the two ends no volume of their own.</p>
-<p>The reference point never changes which run is best: <code>hv</code> is 1 exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>, whatever <span class="math inline">\(\rho\)</span>. It changes how partial runs rank, as <code>runs/a</code> and <code>runs/b.txt</code> show above. <code>--ref</code> sets another <span class="math inline">\(\rho\)</span>; state it with the results, since hypervolumes computed with different reference points cannot be compared. <code>eps</code> and <code>igd+</code> need no reference point.</p>
+<p>The reference point follows Ishibuchi et al.&nbsp;[<a href="#ref-IISN18-eval">IISN18</a>], who set <span class="math inline">\(\rho = 1 + 1/(n - 1)\)</span> for sets of <span class="math inline">\(n\)</span> solutions; here <span class="math inline">\(n = |F|\)</span>. With <span class="math inline">\(|F|\)</span> points evenly spread on a line, an end of the front and an inner point then dominate the same volume of their own. A reference point at the nadir would give the two ends none. The choice of <span class="math inline">\(\rho\)</span> does not change which run is perfect, but it changes how partial runs rank, as <code>runs/a</code> and <code>runs/b.txt</code> show. Hypervolumes computed with different reference points cannot be compared. <code>eps</code> and <code>igd+</code> need no reference point.</p>
 </section>
 <section id="makespan" class="level2">
 <h2 class="anchored" data-anchor-id="makespan">Makespans of PDDL plans</h2>
-<p>Durations are integers, and boarding and debarking take no time in the model, so a plan’s makespan is an integer. PDDL 2.1 planners separate dependent actions by a small <span class="math inline">\(\varepsilon\)</span>, so a plan with <span class="math inline">\(k\)</span> actions on its critical path reports <span class="math inline">\(M + k\varepsilon\)</span>. <code>--floor-makespan</code> rounds makespans down, which recovers <span class="math inline">\(M\)</span> while <span class="math inline">\(k\varepsilon &lt; 1\)</span>. Without it, such a plan never reaches a point of the front exactly. The separation depends on the planner and its settings, so check <span class="math inline">\(k\varepsilon &lt; 1\)</span> on the longest plans before flooring: with <span class="math inline">\(\varepsilon = 0.01\)</span>, a critical path of 100 actions already adds 1 to the makespan. The <a href="../instances/pddl.html#semantics">PDDL page</a> gives the semantics in more detail.</p>
+<p>PDDL 2.1 planners separate dependent actions by a small <span class="math inline">\(\varepsilon\)</span>, so a plan with <span class="math inline">\(k\)</span> actions on its critical path reports <span class="math inline">\(M + k\varepsilon\)</span> instead of the model’s makespan <span class="math inline">\(M\)</span>. <code>--floor-makespan</code> rounds makespans down, which recovers <span class="math inline">\(M\)</span> while <span class="math inline">\(k\varepsilon &lt; 1\)</span>. Without it, a PDDL plan never reaches a front point exactly. Check <span class="math inline">\(k\varepsilon &lt; 1\)</span> on the longest plans first: with <span class="math inline">\(\varepsilon = 0.01\)</span>, a critical path of 100 actions adds 1. The <a href="../instances/pddl.html#semantics">PDDL page</a> states how the model relates to the domain.</p>
 </section>
 <section id="guarantee" class="level2">
 <h2 class="anchored" data-anchor-id="guarantee">What the fronts guarantee</h2>
-<p>The fronts are exact, not the best known ones. For each of the 66 instances of the benchmark suites, <code>zeno-check</code>, a certificate checker proved sound in Lean 4, accepts the certificate of its front (<a href="../results.html">results</a>, <a href="../solver/certificates.html">certificates</a>). For each of the 27 golden instances, <code>zeno check</code> accepts the certificate, and a brute-force oracle recomputes the front. A run with <code>hv = 1</code> has found the whole Pareto front of the instance.</p>
+<p>The fronts are exact, not the best found so far. For every suite instance with a certified front, the solver wrote a certificate of its front, and the checker proved sound in Lean 4 accepted it (<a href="../proofs.html#node-theorem-8-2">Theorem 8.2</a>, <a href="../proofs.html#node-theorem-8-8">Theorem 8.8</a>). A run with <code>found</code> equal to <span class="math inline">\(|F|\)</span> has found the whole Pareto front of the instance.</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
@@ -1041,13 +1029,10 @@ IGD<sup>+</sup> [<a href="#ref-IMTN15-eval">IMTN15</a>]: the mean distance from 
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../instances/index.html" class="pagination-link" aria-label="Instances">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Instances</span>
-      </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../instances/model.html" class="pagination-link" aria-label="Model and data files">
-        <span class="nav-page-text">Model and data files</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../suite/index.html" class="pagination-link" aria-label="Benchmark suite">
+        <span class="nav-page-text">Benchmark suite</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

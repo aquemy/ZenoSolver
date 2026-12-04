@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Score a planner's runs against the exact Pareto front of a MultiZenoTravel instance.
 
-    score_front.py FRONT RUN [RUN ...] [--floor-makespan] [--ref R] [--json]
+    score_front.py FRONT RUN [RUN ...] [--problem PROBLEM] [--floor-makespan] [--ref R] [--json]
 
 FRONT is the exact front: a problem file written by `zeno pddl` (its trailing comments list the
 front, as `makespan cost` lines), or a text file of `cost makespan` lines (the output of
 `zeno front`, or tests/golden/fronts/*.front).
+
+PROBLEM is the problem file the plans solve, as `zeno pddl` writes it, when FRONT is a file of
+`cost makespan` lines: the landing costs and flight durations of IPC plans are read from it.
+`zeno pddl` writes the front into the problem for symmetric instances only, so for a
+non-symmetric instance give its front as FRONT and its problem as PROBLEM.
 
 Each RUN is one run of the planner, scored on its own:
   - a file of `cost makespan` lines (blank lines and lines starting with # are skipped);
@@ -95,7 +100,7 @@ def read_pairs(lines, path):
 class Problem:
     """The exact front, and for a problem file the landing costs and the flight durations."""
 
-    def __init__(self, path):
+    def __init__(self, path, costs_from=None):
         with open(path, encoding="utf-8") as f:
             lines = f.read().splitlines()
         self.path = path
@@ -103,14 +108,26 @@ class Problem:
         self.duration = {}
         text = "\n".join(lines)
         if "(define" in text:
-            self.threat = {c.lower(): number(v) for c, v in CITYTHREAT.findall(text)}
-            self.duration = {(a.lower(), b.lower()): number(v) for a, b, v in TIMETERRE.findall(text)}
+            if costs_from is not None:
+                raise InputError(f"{path}: FRONT is a problem file; --problem is for a FRONT of `cost makespan` lines")
+            self._read_costs(text)
             self.front = self._front_from_comments(lines)
         else:
             self.front = read_pairs(lines, path)
+            if costs_from is not None:
+                with open(costs_from, encoding="utf-8") as f:
+                    problem = f.read()
+                if "(define" not in problem:
+                    raise InputError(f"{costs_from}: not a PDDL problem file")
+                self.path = costs_from
+                self._read_costs(problem)
         if not self.front:
             raise InputError(f"{path}: no front points")
         self.front = sorted(set(self.front))
+
+    def _read_costs(self, text):
+        self.threat = {c.lower(): number(v) for c, v in CITYTHREAT.findall(text)}
+        self.duration = {(a.lower(), b.lower()): number(v) for a, b, v in TIMETERRE.findall(text)}
 
     def _front_from_comments(self, lines):
         for i, line in enumerate(lines):
@@ -132,7 +149,7 @@ class Problem:
         if not actions:
             return None
         if not self.threat:
-            raise InputError(f"{path}: a plan needs FRONT to be a problem file (for citythreat)")
+            raise InputError(f"{path}: a plan needs FRONT to be a problem file, or --problem (for citythreat)")
         cost, end = 0, 0
         for m in actions:
             start = float(m.group(1))
@@ -239,6 +256,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("front", help="the exact front: a `zeno pddl` problem file, or `cost makespan` lines")
     parser.add_argument("runs", nargs="+", help="a run: a file of `cost makespan` lines, an IPC plan, or a directory of either")
+    parser.add_argument("--problem", help="the `zeno pddl` problem file the plans solve, when FRONT is `cost makespan` lines")
     parser.add_argument("--floor-makespan", action="store_true", help="round makespans down (removes PDDL epsilon separations)")
     parser.add_argument("--ref", type=float, help="hypervolume reference coordinate in normalized units (default 1 + 1/(|F|-1))")
     parser.add_argument("--json", action="store_true", help="print one JSON object per run")
@@ -247,7 +265,7 @@ def main(argv=None):
         parser.error("--ref must be above 1, the nadir of the front")
 
     try:
-        problem = Problem(args.front)
+        problem = Problem(args.front, args.problem)
         results = []
         for run in args.runs:
             points = read_run(run, problem)

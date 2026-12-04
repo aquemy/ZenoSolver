@@ -324,18 +324,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -346,11 +334,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -417,12 +417,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../instances/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Instances</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluate a planner</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -515,7 +509,7 @@ window.Quarto = {
 
 <section id="bench" class="level2">
 <h2 class="anchored" data-anchor-id="bench">Test and timing suites</h2>
-<p><code>bench/instances/*.txt</code> hold the instances that every solver is tested and timed on. They were built to test and time exact solvers, not designed as a benchmark for planners: the benchmark is the <a href="../suite/index.html">benchmark suite</a>. For a planner, start with the <a href="#golden">golden instances</a> (<a href="../instances/evaluate.html">Evaluate a planner</a>).</p>
+<p><code>bench/instances/*.txt</code> hold the instances on which the solvers are tested and timed. They are not a benchmark for planners: to evaluate a planner, use the <a href="../suite/v1/index.html">benchmark suite</a> and <a href="../instances/evaluate.html">Plans and scoring</a>.</p>
 <p>One instance per line, <code>name|arguments</code>, where the arguments are <code>zeno</code> instance options and <code>@DATA@</code> stands for <code>bench/instances/data/</code> (data files in the <a href="../instances/model.html#data-files">2-line format</a>). Lines starting with <code>#</code> are comments.</p>
 <table class="caption-top table">
 <thead>
@@ -583,7 +577,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The tables below list every instance with the size of its front, from <code>zeno</code>’s baseline (<code>bench/baselines/zeno/apple-m4-max/zeno.json</code>). The timings of every solver on them are on the <a href="../results.html">results page</a>, and their fronts are plotted on the <a href="../instances/index.html">instances page</a>.</p>
+<p>The tables below list every instance with the size of its front, from <code>zeno</code>’s baseline (<code>bench/baselines/zeno/apple-m4-max/zeno.json</code>). The timings of every solver are on the <a href="../results.html">results page</a>, and the fronts are plotted on the <a href="../instances/index.html">instances page</a>.</p>
 <section id="suite-quick" class="level3">
 <h3 class="anchored" data-anchor-id="suite-quick"><code>quick</code></h3>
 <table class="caption-top table">
@@ -1072,7 +1066,8 @@ window.Quarto = {
 </section>
 <section id="golden" class="level2">
 <h2 class="anchored" data-anchor-id="golden">Golden instances</h2>
-<p><code>tests/golden/instances.txt</code> lists 27 tiny symmetric instances (<code>name|arguments</code>, <code>@DATA@</code> for <code>tests/golden/data/</code>). Their fronts, in <code>tests/golden/fronts/&lt;name&gt;.front</code> as <code>cost makespan</code> lines by increasing cost, were computed by the brute-force oracle <code>zenoOracle</code> (<code>tests/oracle/bruteForce.hpp</code>). The oracle enumerates every PPP, every beta set, and every assignment and order of flights to planes, and simulates the waiting exactly. It is exponential (<span class="math inline">\(t \le 5\)</span>; <code>n = 6 t = 6 p = 2</code> already takes minutes).</p>
+<p><code>tests/golden/instances.txt</code> lists 27 tiny symmetric instances (<code>name|arguments</code>, <code>@DATA@</code> for <code>tests/golden/data/</code>). They are regression tests for the solver. For a planner they are only a smoke test of the format and the scorer, not a benchmark.</p>
+<p>Their fronts, in <code>tests/golden/fronts/&lt;name&gt;.front</code> as <code>cost makespan</code> lines by increasing cost, were computed by the brute-force oracle <code>zenoOracle</code> (<code>tests/oracle/bruteForce.hpp</code>), which shares no code with the solvers. For every choice of landings, it enumerates the drop-off and pick-up pairs, every assignment and order of the flights on the planes, and every matching of drop-offs to pick-ups, and simulates the waiting exactly. It is exponential (<span class="math inline">\(t \le 5\)</span>; <code>n = 6 t = 6 p = 2</code> already takes minutes).</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1228,7 +1223,7 @@ window.Quarto = {
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tests/golden/regenerate.sh</span> build/release/zenoOracle</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Instances of note:</p>
 <ul>
-<li><code>lpt-counterexample</code>: <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>. The point (260, 60) is Pareto-optimal, but scheduling its landings longest-first onto the least-loaded plane gives makespan 68. Its front is also proved in Lean by the kernel alone (<code>Examples.lptCounterexample_front</code>, <a href="../proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>).</li>
+<li><code>lpt-counterexample</code>: <span class="math inline">\(d = (6, 10)\)</span>, <span class="math inline">\(c = (40, 20)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 2\)</span>. The point (260, 60) is Pareto-optimal, but scheduling its landings longest-first onto the least-loaded plane ends at 64 (<a href="../problem.html#hard">why</a>). Its front is also proved in Lean by the kernel alone (<code>Examples.lptCounterexample_front</code>, <a href="../proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>).</li>
 <li><code>p3-first-counterexample</code>: <span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(c = (9, 5)\)</span>, <span class="math inline">\(t = 4\)</span>, <span class="math inline">\(p = 2\)</span>. The point (42, 12) needs the plane making the drop-off to also take the long crossing.</li>
 <li><code>nodup-best-plan</code> and <code>trailing-newline</code>: <span class="math inline">\(d = (1, 9)\)</span>, <span class="math inline">\(c = (4, 1)\)</span>, <span class="math inline">\(t = 5\)</span>, <span class="math inline">\(p = 3\)</span>, read from a file without and with a trailing blank line, which must not change the instance.</li>
 <li>The first sixteen use the default generator, including the <span class="math inline">\(n = t\)</span>, <span class="math inline">\(p = 2\)</span> instances (front sizes 5, 10, 17, <a href="../instances/known-fronts.html#table1">known fronts</a>); the next seven use other families and scales. Golden names encode generator flags; the arguments column is what <code>zeno</code> runs.</li>
@@ -1239,7 +1234,7 @@ window.Quarto = {
 <ul>
 <li><code>lean/test/certificates/accepted/</code> and <code>rejected/</code>: certificates written by <code>zeno</code>, and corrupted copies with a comment saying what was broken (a wrong cost or duration, a broken route, non-monotone points, a missing point, a <code>forest</code> gap relabelled <code>relaxed</code>, a missing assumption, a truncated file, and version 2 cases such as the Proposition 5.7 instance without its point (14, 74)). <code>bash lean/test/run.sh</code> checks each against its expected verdict.</li>
 <li><code>lean/test/instances/</code>: random instances for the end-to-end run (<code>lean/test/e2e.sh</code>), five of them with a <code>forest</code> gap.</li>
-<li><code>lean/test/front-regimes.list</code>: the three suite regimes on which <code>zeno-front</code> is compared with <code>zeno front</code> in CI.</li>
+<li><code>lean/test/front-regimes.list</code>: the five instances of the <code>regimes</code> suite, on which CI compares <code>zeno-front</code> with <code>zeno front</code>.</li>
 </ul>
 
 

@@ -324,18 +324,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../instances/index.html"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -346,11 +334,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../instances/index.html"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../solver/install.html" aria-current="page"> 
 <span class="menu-text">Solver</span></a>
@@ -496,20 +496,19 @@ window.Quarto = {
 </header>
 
 
-<p>The Lean 4 project in <code>lean/</code> (library <code>ZenoFront</code>) formalizes the theory note and ships two executables. Both are compiled Lean programs whose central function carries a kernel-checked theorem. <a href="../solver/install.html#the-lean-project">Installation</a> explains how to build them; the <a href="../proofs.html">blueprint</a> maps every statement of the note to its Lean declarations.</p>
+<p>The Lean 4 project in <code>lean/</code> (library <code>ZenoFront</code>) formalizes the theory note and ships two executables. Each is a compiled Lean program whose central function carries a kernel-checked theorem. <a href="../solver/install.html#the-lean-project">Installation</a> says how to build them. The <a href="../proofs.html">blueprint</a> maps every statement of the note to its Lean declarations.</p>
 <section id="zeno-check" class="level2">
 <h2 class="anchored" data-anchor-id="zeno-check"><code>zeno-check</code>: the verified checker</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> exe zeno-check FILE     <span class="co"># or lean/.lake/build/bin/zeno-check FILE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>It reads a certificate of either <a href="../solver/certificates.html">version</a> and prints one of two verdicts:</p>
+<p>It reads a certificate of either <a href="../solver/certificates.html">version</a> and prints one of two verdicts (exit code 64 for a usage error):</p>
 <ul>
-<li><p><code>accepted: …</code> (exit code 0): the checking function returned <code>true</code>. The message names the theorem that backs it and the scope of the claim, for example</p>
+<li><p><code>accepted: …</code> (exit code 0): the checking function returned <code>true</code>. The message names the theorem that backs it and the scope of the claim, for example:</p>
 <pre class="text"><code>accepted: the 6 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound)
 accepted: the 9 points are the Pareto front of all feasible plans (version 2, fastest relaxed, 0 roles, 0 lagrangian, 6 balanced and 2 search gap(s), the others relaxed: for every central flight table satisfying A1-NS; ZenoFront.Cert2.check_sound)</code></pre>
 <p>(the second is the instance of <a href="../proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span>);</p></li>
 <li><p><code>rejected: &lt;reason&gt;</code> (exit code 1): the file is malformed or an obligation fails.</p></li>
 </ul>
-<p>Only <code>accepted</code> is backed by the theorem. The reasons are diagnostics, recomputed outside the verified function.</p>
-<p>What it verifies:</p>
+<p>Only <code>accepted</code> is backed by the theorem. The reasons are diagnostics, recomputed outside the verified function. What it verifies:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -524,7 +523,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <td>1 (symmetric)</td>
 <td><code>relaxed</code>, <code>forest</code></td>
 <td>closed form <span class="math inline">\(2 d_{\min} \lceil s/p \rceil\)</span></td>
-<td><a href="../proofs.html#node-theorem-8-2"><code>Cert.check_sound</code></a>: if <code>check</code> accepts, the listed points are exactly the Pareto front of every feasible plan, for every table of central flights satisfying (A1), or every table if all gaps are <code>relaxed</code>. <code>Cert.check_sound_rat</code> extends it to plans with rational times, <code>Cert.check_sound_anywhere</code> to planes ending anywhere (PDDL without plane goals).</td>
+<td><a href="../proofs.html#node-theorem-8-2"><code>Cert.check_sound</code></a>: if <code>check</code> accepts, the listed points are exactly the Pareto front of every feasible plan, for every table of central flights satisfying (A1), or every table if all gaps are <code>relaxed</code>; <code>Cert.check_sound_ATri</code> gives the same under (AΔ). <code>Cert.check_sound_rat</code> extends it to plans with rational times, <code>Cert.check_sound_anywhere</code> to planes ending anywhere (PDDL without plane goals).</td>
 </tr>
 <tr class="even">
 <td>2 (non-symmetric)</td>
@@ -534,25 +533,25 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 </tr>
 </tbody>
 </table>
-<p>For <code>forest</code> gaps the Lean checker computes <span class="math inline">\(E\)</span> with the σ-DP over the non-dominated cities, or with the tree DP when it estimates that cheaper (<code>useTreeDP</code>); it proves only the lower-bound direction, which is all soundness needs. The C++ checker uses the link-forest DP. Both are exact and agree on every sample.</p>
+<p>For <code>forest</code> gaps the Lean checker computes <span class="math inline">\(E\)</span> with the σ-DP over the non-dominated cities, or with the tree DP when it estimates that one cheaper (<code>useTreeDP</code>). It proves only the lower-bound direction, which is all soundness needs. The C++ checker uses the link-forest DP. Both are exact and agree on every sample.</p>
 </section>
 <section id="zeno-front" class="level2">
 <h2 class="anchored" data-anchor-id="zeno-front"><code>zeno-front</code>: the verified solver</h2>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> exe zeno-front FILE     <span class="co"># or lean/.lake/build/bin/zeno-front FILE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>It reads an instance from the header of <code>FILE</code>, that is the lines <code>instance n t p</code>, <code>d …</code>, <code>dbar …</code> and <code>c …</code> of a certificate (an optional <code>zeno-certificate</code> line first, and anything after <code>c</code> ignored). It prints the Pareto front as <code>cost makespan</code> lines by increasing cost, as <code>zeno front</code> does. It needs symmetric durations and <span class="math inline">\(1 \le p \le t\)</span>, and otherwise stops with an error (exit code 1). Any certificate written by <code>zeno</code> is a valid input:</p>
+<p>It reads an instance from the header of <code>FILE</code>: the lines <code>instance n t p</code>, <code>d …</code>, <code>dbar …</code> and <code>c …</code> of a certificate, after an optional <code>zeno-certificate</code> line; anything after <code>c</code> is ignored. It prints the Pareto front as <code>cost makespan</code> lines by increasing cost, as <code>zeno front</code> does. It needs symmetric durations and <span class="math inline">\(1 \le p \le t\)</span>, and otherwise stops with an error (exit code 1). Any certificate written by <code>zeno</code> is a valid input:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">--certificate</span> inst.cert <span class="op">&gt;</span> /dev/null</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> exe zeno-front inst.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>The front is <code>ZenoFront.solveFront d c t p</code>. By <a href="../proofs.html#node-theorem-6-9"><code>solveFront_isParetoFront_hub</code></a>, under (S) and the hub triangles (H), so under (A1) and under (AΔ), with <span class="math inline">\(1 \le p \le t\)</span>, it is exactly the Pareto front of the feasible plans. The solver finds the levels where <span class="math inline">\(E\)</span> drops by splitting intervals between <span class="math inline">\(d_{\min}\lceil s/p\rceil\)</span> and <span class="math inline">\((2t-p)\,d_{\max}\)</span>. At each level it takes <span class="math inline">\(L(T)\)</span> when the bracket <span class="math inline">\(L(T) \le E(T) \le U_2(T)\)</span> closes, and otherwise runs the link-forest DP or the σ-DP, whichever is estimated cheaper. Both are proved equal to <span class="math inline">\(E(T)\)</span> (<a href="../proofs.html#node-theorem-6-7">Theorem 6.7</a>, <a href="../proofs.html#node-theorem-6-8">Theorem 6.8</a>).</p>
 <p>With <code>--no-handover</code>, <code>lake exe zeno-front --no-handover FILE</code> prints instead the front of the plans without hand-over, <code>ZenoFront.solveFrontNH (d + d̄) c t p</code>, for any durations, symmetric or not. By <a href="../proofs.html#node-theorem-6-11"><code>solveFrontNH_isParetoFront_hub</code></a>, with <span class="math inline">\(p \le t\)</span> it is exactly the Pareto front of the feasible plans in which no passenger changes plane, for every central table satisfying the hub triangles through <span class="math inline">\(C_I\)</span> (H), whatever <span class="math inline">\(\bar d\)</span>; by <code>solveFrontNH_isParetoFront_A1NS</code>, under (A1-NS); and it is the same list for planes ending anywhere. With one plane it is the whole front (<code>solveFrontNH_isParetoFront_one_hub</code>). It is the set of breakpoints of <span class="math inline">\(E_{\rm odd}\)</span>, computed by a dynamic program over groups of odd sizes on the one-plane table for the weights <span class="math inline">\(d + \bar d\)</span> (<a href="../proofs.html#node-proposition-6-10">Proposition 6.10</a>). CI requires it to print the front of <code>zeno front --no-handover</code> on the golden, quick and regime instances and on 200 random ones (<code>lean/test/front-nh.sh</code>).</p>
-<p>It is slower than <code>zeno</code>, but it needs no certificate and no trust in the C++ code. On the 66 suite instances it finishes every one within 60 s with the same front as <code>zeno front</code> (<a href="../results.html">results</a>).</p>
+<p>It is slower than <code>zeno</code>, but it needs neither a certificate nor trust in the C++ code. On the 66 instances of the <a href="../instances/suites.html#bench">test and timing suites</a> it finishes every one within 60 s with the same front as <code>zeno front</code> (<a href="../results.html">results</a>).</p>
 </section>
 <section id="trust" class="level2">
 <h2 class="anchored" data-anchor-id="trust">Trust base</h2>
 <p>What a verdict of <code>zeno-check</code>, or a front of <code>zeno-front</code>, relies on:</p>
 <ol type="1">
 <li><strong>The Lean kernel and three axioms.</strong> Every theorem of <code>ZenoFront</code> is checked by the kernel and depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The axiom audit (<code>lake env lean scripts/CheckAxioms.lean</code>) enforces this over every declaration of the library, and rejects <code>sorryAx</code> and <code>Lean.ofReduceBool</code> (<code>native_decide</code>). CI runs it on every change. The blueprint badges come from the same check (<code>collectAxioms</code>) on the listed declarations.</li>
-<li><strong>The definitions.</strong> A theorem is only as good as the match between its definitions and the intended mathematics. For the checker these are <code>Feasible</code>, <code>planCost</code>, <code>planMakespan</code>, <code>achievable</code> and <code>IsParetoFront</code> (<a href="../proofs.html#node-definition-1-2">§1.2</a>, <a href="../proofs.html#node-definition-1-6">§1.5</a>). Plans may fly central-to-central legs of any duration <code>dc</code>, wait anywhere and hand passengers over anywhere; planes must end in <span class="math inline">\(C_G\)</span> in <code>Cert.check_sound</code> (<code>Cert.check_sound_anywhere</code> lifts this for version 1); <code>forest</code> gaps assume (A1) on <code>dc</code>, and the version 2 kinds other than <code>relaxed</code> assume (A1-NS), or the hub triangles (T) when the certificate lists <code>T+AL</code>. Alignment is not assumed: <code>Cert2.check</code> tests it on the durations (<code>Cert2.aligned</code>, <code>Cert2.aligned_iff</code>).</li>
-<li><strong>The parser.</strong> <code>parseAnyCert</code> and the <code>main</code> of <code>ZenoCheck.lean</code> / <code>ZenoFrontMain.lean</code> are outside the verified statement: the theorems are about the parsed values, so a parser bug could make the checker verify a different front than the file’s. The parser only translates numbers and 1-based indices; it mirrors <code>readCertificate</code> in <code>src/zeno/certificate.cpp</code>.</li>
+<li><strong>The definitions.</strong> A theorem is only as good as the match between its definitions and the intended mathematics. For the checker these are <code>Feasible</code>, <code>planCost</code>, <code>planMakespan</code>, <code>achievable</code> and <code>IsParetoFront</code> (<a href="../proofs.html#node-definition-1-2">§1.2</a>, <a href="../proofs.html#node-definition-1-6">§1.5</a>). Plans may fly central-to-central legs of any duration <code>dc</code>, wait anywhere and hand passengers over anywhere; planes must end in <span class="math inline">\(C_G\)</span> in <code>Cert.check_sound</code> (<code>Cert.check_sound_anywhere</code> lifts this for version 1); <code>forest</code> gaps assume (A1) or (AΔ) on <code>dc</code>, and the version 2 kinds other than <code>relaxed</code> assume (A1-NS), or the hub triangles (T) when the certificate lists <code>T+AL</code>. Alignment is not assumed: <code>Cert2.check</code> tests it on the durations (<code>Cert2.aligned</code>, <code>Cert2.aligned_iff</code>).</li>
+<li><strong>The parser.</strong> <code>parseAnyCert</code> and the <code>main</code> of <code>ZenoCheck.lean</code> / <code>ZenoFrontMain.lean</code> are outside the verified statement. The theorems are about the parsed values, so a parser bug could make the checker verify a different front than the file’s. The parser only translates numbers and 1-based indices; it mirrors <code>readCertificate</code> in <code>src/zeno/certificate.cpp</code>.</li>
 <li><strong>The compiler.</strong> <code>lake exe zeno-check</code> runs the checking function as compiled code, so its verdict also trusts the Lean compiler and runtime, not only the kernel. To avoid that, a certificate can be checked by the kernel with <code>decide +kernel</code>, as <code>lean/ZenoFront/Examples.lean</code> does for two small certificates (<a href="../proofs.html#node-proposition-4-8" title="Theory note, §4">Proposition 4.8</a> <span class="badge ok">machine-checked</span>). That is practical for small certificates only.</li>
 </ol>
 <p>The listed plans of a certificate are re-simulated by the checker, so a solver bug in building plans can only cause a rejection. <a href="../proofs.html#node-theorem-4-1">Theorem 4.1</a>, the achievability construction, is not needed for soundness. Its Lean form, <code>Admissible.exists_plan</code> (a plan of cost <span class="math inline">\(c(X)\)</span> and makespan <span class="math inline">\(\max_k \ell(X_k)\)</span>), is machine-checked anyway, and it is what makes <code>zeno-front</code>’s points achievable.</p>
@@ -630,7 +629,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 </tr>
 </tbody>
 </table>
-<p>On the certificates that <code>zeno</code> writes for the 66 suite instances, see the <a href="../results.html">results page</a>.</p>
+<p>For the certificates that <code>zeno</code> writes for the 66 instances of the test and timing suites, see the <a href="../results.html">results page</a>.</p>
 
 
 </section>

@@ -3,18 +3,18 @@ title: "C++ library"
 subtitle: "The zeno::core library: types, entry points and internals"
 ---
 
-Everything `zeno` does is in the static library `zeno_core` (CMake alias `zeno::core`), whose
-public headers are in `include/zeno/`. The command line (`src/zeno/main.cpp`) is a thin wrapper
-around it. There are no install rules: use the library from a CMake project with
-`add_subdirectory` (or `FetchContent`), then
+Everything `zeno` does is in the static library `zeno_core` (CMake alias `zeno::core`). Its public
+headers are in `include/zeno/`. The command line (`src/zeno/main.cpp`) is a thin wrapper around
+it. There are no install rules: add the repository to a CMake project with `add_subdirectory` (or
+`FetchContent`), then link the library:
 
 ```cmake
 add_subdirectory(ZenoSolver)     # set ZS_BUILD_TESTS=OFF to skip the tests
 target_link_libraries(my_target PRIVATE zeno::core)
 ```
 
-The library needs C++23. Namespace `zeno`; errors are reported by exceptions
-(`std::invalid_argument` for invalid input, `std::runtime_error` for I/O and parse errors).
+The library needs C++23. Its namespace is `zeno`. Errors are exceptions: `std::invalid_argument`
+for invalid input, `std::runtime_error` for I/O and parse errors.
 
 ## Example
 
@@ -85,8 +85,8 @@ accepted
 
 ### `zeno/types.hpp`
 
-`Cost` and `Time` are `std::int64_t`. Durations are in the instance's time unit; the solver works
-with half makespans $T$, so a symmetric plan at level $T$ has makespan $2T$ (times the gcd of the
+`Cost` and `Time` are `std::int64_t`. Durations are in the instance's time unit. The solver works
+with half makespans $T$: a symmetric plan at level $T$ has makespan $2T$ (times the gcd of the
 durations). `kInfCost` (a quarter of the largest `int64`) stands for "no solution", `isInf(x)` tests
 for it, and `addCost(a, b)` is saturating addition.
 
@@ -94,13 +94,16 @@ for it, and `addCost(a, b)` is saturating addition.
 
 `Instance`
 : `d` (durations $C_I \leftrightarrow i$), `dbar` (durations $C_G \leftrightarrow i$, equal to `d`
-  when symmetric), `c` (landing costs), `t`, `p`. `n()` is the number of cities, `landings()` is
-  $s = 2t - p$, `symmetric()` tests `d == dbar`, and `validate()` throws unless $1 \le p \le t$,
-  $n \ge 1$, the vectors have length $n$ and every value is non-negative. Central-to-central
-  flights are not part of an instance: they are assumed no faster than through a hub (A1).
+  when symmetric), `c` (landing costs), `t`, `p`, and `central`, the table of central flights
+  (`FlightTable`, symmetric with a zero diagonal), or `std::nullopt` for the default table
+  $\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100$, which satisfies (A1) and (A1-NS).
+  `centralFlight(i, j)` is the duration of a central flight. `n()` is the number of cities,
+  `landings()` is $s = 2t - p$, `symmetric()` tests `d == dbar`. `validate()` throws unless
+  $1 \le p \le t$, $n \ge 1$, the vectors have length $n$, every value is non-negative, and a
+  central table, if any, is $n \times n$, symmetric, with a zero diagonal.
 
 `FrontPoint`, `Front`
-: A point `{cost, makespan}`, ordered by `<=>`; a front is a `std::vector<FrontPoint>` sorted by
+: A point `{cost, makespan}`, ordered by `<=>`. A front is a `std::vector<FrontPoint>` sorted by
   increasing makespan, hence strictly decreasing cost.
 
 `paretoFilter(points)`
@@ -114,30 +117,41 @@ for it, and `addCost(a, b)` is saturating addition.
   central cities (city $i$ of the instance is location $i+1$) and $n+1$ for $C_G$; `passenger`
   is $-1$ when the plane flies empty. A plan is the legs of every plane, in order.
 
-`checkPlan(instance, plan) -> PlanCheck`
-: Simulates a plan against the model of the theory note, sharing no code with the plan builder:
-  every plane starts in $C_I$ at time $\ge 0$, chains its legs with exact durations and ends in
-  $C_G$; there is no $C_I$–$C_G$ flight and central-to-central legs are rejected; every passenger
-  rides a time-ordered chain of legs from $C_I$ to $C_G$; a leg carries at most one passenger.
-  Returns `ok`, the first violated rule in `error`, the `cost` and the `makespan`.
+`checkPlan(instance, plan, central = CentralLegs::Reject) -> PlanCheck`
+: Simulates a plan against the model of the theory note, sharing no code with the plan builder.
+  Every plane starts in $C_I$ at time $\ge 0$, chains its legs with exact durations and ends in
+  $C_G$; there is no $C_I$–$C_G$ flight; every passenger rides a time-ordered chain of legs from
+  $C_I$ to $C_G$; a leg carries at most one passenger. Central-to-central legs are rejected, or,
+  with `CentralLegs::Allow`, must last `instance.centralFlight(i, j)`. Returns `ok`, the first
+  violated rule in `error`, the `cost` and the `makespan`.
+
+`checkPlan(instance, plan, listed)`, `CentralEntry`, `centralFlightsOf(instance, plans)`, `fliesCentral(plan, n)`
+: The simulation of a certificate that lists central flights (`CentralEntry`: cities `i < j` and a
+  `duration`): a central leg must be listed and last the listed duration. `centralFlightsOf` gives
+  the central flights that plans fly, with the instance's durations; `fliesCentral` tests whether a
+  plan flies one.
 
 `buildPlan(instance, reduced, forest)`
-: The plan of [Theorem 4.1](../proofs.qmd#node-theorem-4-1) for a link forest: every plane drops
+: The plan of [Theorem 4.1](../proofs.qmd#node-theorem-4-1) for a link forest. Every plane drops
   one passenger per child edge, flies its filler as alternating crossings, then picks up the
   passenger its parent dropped, waiting if needed.
 
 `mirrored(instance)`, `mirrorPlan(plan, n)`
-: The instance with $C_I$ and $C_G$ exchanged, and the time reversal of a plan, which turns plans
-  where every plane picks up at most once into plans where every plane drops off at most once.
+: The instance with $C_I$ and $C_G$ exchanged, and the time reversal of a plan. Reversal turns
+  plans where every plane picks up at most once into plans where every plane drops off at most
+  once.
 
 ## Entry points
 
 ### Symmetric fronts: `zeno/solve.hpp`
 
 `solveFront(instance, options = {}) -> SolveResult`
-: The exact Pareto front of a symmetric instance. Throws `std::invalid_argument` for an invalid or
-  non-symmetric instance. `SolveResult` holds `front`, `plans` (with `options.plans`, `plans[i]`
-  realises `front[i]` and was checked by `checkPlan`) and `stats`.
+: The Pareto front of a symmetric instance. It is exact when the central flights satisfy (A1), as
+  the default table does, or (AΔ), as metric tables do (Theorems 4.4 and 4.5). Otherwise its points
+  are achieved, and the gaps that $L$ does not certify may hide cheaper plans
+  ({{< node "Example 4.7" >}}). Throws `std::invalid_argument` for an invalid or non-symmetric
+  instance. `SolveResult` holds `front`, `plans` (with `options.plans`, `plans[i]` realises
+  `front[i]` and was checked by `checkPlan`) and `stats`.
 
 `SolveOptions` is shared by both entry points:
 
@@ -147,10 +161,8 @@ for it, and `addCost(a, b)` is saturating addition.
 | `plans` | `false` | Also build and check a plan for every front point. |
 | `levels` | `Automatic` | `LevelStrategy::Sweep` (bracket every level, then the exact DP on the open ones), `Search` (bisect for the breakpoints of $E$), or `Automatic` (sweep up to $2^{12}$ levels, search beyond). |
 | `table` | `Automatic` | Layout of the one-plane table: dense or staircase, chosen by size. |
-| `roleStates` | 2,000,000 | Non-symmetric: states of the balanced role program per level. |
-| `roleWork` | 50,000,000 | Non-symmetric: transitions of the balanced role program per level. |
-| `refineSeconds` | 30 | Non-symmetric: time after which the refinement of open gaps stops. |
-| `searchWork` | 20,000,000 | Non-symmetric: work limit of the exact gap search, per gap. |
+| `roleStates`, `roleWork`, `refineSeconds`, `searchWork`, `runWork`, `priceProgramWork` | see [limits](cli.qmd#limits) | Limits of the non-symmetric bracket. |
+| `switches` | all on but `thread-pool` | The algorithmic optimisations (`Switches`, `zeno/switches.hpp`), as `zeno --switches` sets them with `applySwitches`. |
 
 `SolveStats`
 : The level range (`lowestLevel`, `highestLevel`, `scale`, `levels`), `reducedCities`,
@@ -161,29 +173,46 @@ for it, and `addCost(a, b)` is saturating addition.
 ### Non-symmetric brackets: `zeno/ns.hpp`
 
 `solveBracket(instance, options = {}) -> BracketResult`
-: A certified bracket of the front of any valid instance (for symmetric ones prefer
-  `solveFront`). `upper` lists points achieved by simulated plans, and `plans` the plans with
-  `options.plans`. For the gap between `upper[i]` and `upper[i + 1]`, `gapLower[i]` bounds the
-  cost of every plan with makespan below `upper[i + 1].makespan`, and `gapProof[i]` says how;
-  `fastestLower` and `fastestProof` rule out faster plans. `exact()` is true when the fastest
-  makespan is certified and every gap closed; `assumptions()` lists `"A1-NS"` when a closed gap
-  needs a bound other than `Relaxed`. The bracket does not read the central flights:
-  `checkFlights(instance).schedDominated()` (`zeno/flights.hpp`) tells whether those bounds hold
-  for them, under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap, `openReason[i]` is `Incomplete` (a limit was reached) or
-  `Unscheduled` (a cheaper balanced configuration exists, but no schedule found fits the gap).
-  `gapBounds[i]` records every bound computed for the gap: `relaxed` and `roles` always, the
-  Lagrangian bound, the balanced program and the search when they ran.
+: A certified bracket of the front of any valid instance; for symmetric ones prefer
+  `solveFront`. With one plane and central flights that satisfy (H), it returns the exact front of
+  `solveOnePlane` ({{< node "Corollary 5.18" >}}; switch `one-plane`).
+
+`BracketResult`
+: `upper` lists points achieved by simulated plans, and `plans` the plans with `options.plans`.
+  For the gap between `upper[i]` and `upper[i + 1]`, `gapLower[i]` bounds the cost of every plan
+  with makespan below `upper[i + 1].makespan`, and `gapProof[i]` says how; `gapPrice[i]` holds
+  prices that close the gap when the other bounds do not. `fastestLower` and `fastestProof`,
+  `work` (the work bound of {{< node "Proposition 3.7" >}}, which needs no assumption) and
+  `fastestPrice` rule out faster plans. `exact()` is true when the fastest makespan is certified
+  and every gap closed. `assumptions()` lists `"H"` for a one-plane result, and otherwise `"A1-NS"`
+  when a bound other than `Relaxed` is used. The bracket's bounds do not read the central flights:
+  `checkFlights(instance).schedDominated()` (`zeno/flights.hpp`) tells whether they hold for them,
+  under (A1-NS) or under the hub triangles (T) with aligned durations. For an open gap,
+  `openReason[i]` is `Incomplete` (a limit was reached) or `Unscheduled` (a cheaper balanced
+  configuration exists, but no schedule found fits the gap). `gapBounds[i]` records every bound
+  computed for the gap: `relaxed` and `roles` always, the Lagrangian bound, the balanced program and
+  the search when they ran. `run`, `runPoint` and `centralFlights` describe the run configurations
+  of $t = p + 1$ ([command line](cli.qmd#run-configurations)).
 
 `GapProof`
 : `Relaxed` (lemma R with role weight $\min(2d, 2\bar d)$: no assumption on central flights),
   `Roles` (role relaxation), `Lagrangian` (Lagrangian relaxation of the per-city balance),
   `Balanced` (the cheapest balanced role configuration), `Search` (exhaustive search over role
-  configurations with exact schedules). All but `Relaxed` need (A1-NS), or the hub triangles (T)
-  with aligned durations: `Roles`, `Lagrangian` and `Balanced` through
+  configurations with exact schedules), `Odd` (one plane: the cheapest odd multiset of $2t - 1$
+  landings, under (H)). `Roles`, `Lagrangian`, `Balanced` and `Search` need (A1-NS), or the hub
+  triangles (T) with aligned durations: the first three through
   [Corollary 5.4](../proofs.qmd#node-corollary-5-4), `Search` through
   [Theorem 5.3](../proofs.qmd#node-theorem-5-3), which covers every plan, and all four through
   [Theorem 5.12](../proofs.qmd#node-theorem-5-12) in the aligned case. `Open` marks a gap that no
   bound closes.
+
+### Plans without hand-over: `zeno/no_handover.hpp`
+
+`solveNoHandover(instance, threads = 0, plans = false) -> NoHandoverResult`
+: The front of the plans in which no passenger changes plane, for any durations
+  ([Theorem 5.17](../proofs.qmd#node-theorem-5-17)): `front`, by increasing makespan, and with
+  `plans` the odd partition (`groups`) and the crossing plan of every point, checked by
+  `checkPlan`. `zeno --no-handover` prints it. `hubTrianglesCI(instance)` tests (H).
 
 ### Central flights: `zeno/flights.hpp`
 
@@ -197,16 +226,25 @@ for it, and `addCost(a, b)` is saturating addition.
 : Whether the durations are aligned, in $O(n \log n)$: `aligned`, the number `crossedPairs` of
   pairs of cities with $d_x < d_y$ and $\bar d_y < \bar d_x$, and one such pair `x`, `y`.
 
+`workBound(instance) -> WorkBound`, `evaluatePrice(instance, proof, costs) -> PriceEvaluation`
+: The work bound of {{< node "Proposition 3.7" >}} ($\Phi$, $W$ and their one-city values), and
+  the evaluation of one use of the price bound of {{< node "Proposition 3.8" >}} on the least
+  central table that (T) allows, as both checkers run it. `searchPrices` and `solvePriceProgram`
+  look for the prices.
+
 ### Certificates: `zeno/certificate.hpp`
 
 `Certificate`
-: `version` (1 or 2), the `instance`, `assumptions` (`"S"`, `"A1"`, `"A1-NS"`, `"T+AL"`), the `front` by
-  increasing makespan, one plan per point, one `GapBound` per gap, Lagrangian `multipliers` (v2),
-  and the `fastest` bound (v2). [Format](certificates.qmd).
+: `version` (1 or 2), the `instance`, `assumptions` (`"S"`, `"A1"` or `"A1|AD"`, `"A1-NS"`,
+  `"T+AL"`, `"T"`, `"H"`), the `front` by increasing makespan, one plan per point, one `GapBound`
+  per gap, Lagrangian `multipliers` (v2), the `fastest` bound (v2), the prices of `price` bounds
+  (`gapPrices`, `fastestPrice`) and the listed `central` flights. [Format](certificates.qmd).
 
 `makeCertificate(instance, result)`
 : The version 1 certificate of a solved front (requires `SolveOptions::plans`). A gap gets
-  `relaxed` when $L$ reaches the cost, `forest` otherwise.
+  `relaxed` when $L$ reaches the cost, `forest` otherwise. With a `forest` gap it lists `"A1"` if
+  the central flights satisfy (A1) or (AΔ), and throws `std::invalid_argument` if they satisfy
+  neither.
 
 `symmetricGapStats(instance, front)`
 : Per gap of a symmetric front: its kind as above, $L$ at the level the certificate checks, the
@@ -218,30 +256,39 @@ for it, and `addCost(a, b)` is saturating addition.
 
 `makeBracketCertificate(instance, bracket)`
 : The version 2 certificate of an exact bracket (requires `exact()` and `SolveOptions::plans`);
-  throws `std::invalid_argument` otherwise. When a bound other than `Relaxed` is used it lists
-  `"A1-NS"` if the central flights satisfy (A1-NS), `"T+AL"` (`kAlignedRoute`) if they violate it
-  but satisfy (T) and the durations are aligned, and throws if neither holds.
+  throws `std::invalid_argument` otherwise. When `roles`, `lagrangian`, `balanced` or `search` is
+  used, it lists `"A1-NS"` if the central flights satisfy (A1-NS), `"T+AL"` (`kAlignedRoute`) if
+  they violate it but satisfy (T) and the durations are aligned, and throws if neither holds. It
+  lists `"T"` (unless it lists `"T+AL"`) for `fastest work` and `price` bounds, and throws when the
+  fastest point needs the work bound and the central flights violate (T). A one-plane result gets
+  the kind `odd` throughout and `"H"`. The central flights the plans fly are listed.
+  `noCertificateReason(instance, bracket)` says why an exact bracket has no certificate.
 
 `writeCertificate(out, certificate)`, `readCertificate(in)`
 : Text I/O. The reader throws `std::runtime_error` with the line number on a syntax error, and
   refuses values above $2^{36}$, $n$, $t$, $p$ above $10^5$ and more than $10^7$ legs.
 
 `checkCertificate(certificate) -> CertificateCheck`
-: The reference checker: `ok`, every failed obligation in `errors`, and in `relied` the
-  assumptions the accepted obligations needed. It tests what a certificate lets it test: `"S"`
-  listed for non-symmetric durations and `"T+AL"` listed for durations that are not aligned are
-  rejected. It uses the library's own dynamic programs for the
-  gap bounds, so it is a consistency check, not an independent proof; the Lean checker is the
-  independent one ([Lean tools](lean.qmd)).
+: The reference checker: `ok`, every failed obligation in `errors`, the assumptions the accepted
+  obligations needed in `relied`, the flags `reliedWork`, `reliedPrice`, `reliedOdd`, and the
+  number of listed `centralFlights`. It tests what a certificate lets it test: it rejects `"S"`
+  listed for non-symmetric durations, `"T+AL"` listed for durations that are not aligned, and
+  `odd` bounds without one plane. It uses the library's own dynamic programs for the gap bounds,
+  so it is a consistency check, not an independent proof; the Lean checker is the independent one
+  ([Lean tools](lean.qmd)).
 
-### Instances and files: `zeno/legacy_input.hpp`, `zeno/io.hpp`
+### Instances and files: `zeno/legacy_input.hpp`, `zeno/metric.hpp`, `zeno/io.hpp`
 
 `legacy::Options`, `legacy::buildInstance(options)`
-: The instance options and their generating functions: values multiplied by `adjust` (`-r`) and
-  truncated toward zero. Each option means what it says (`costFunction` the costs,
-  `durationFunction` the durations, `eastFunction` and `westFunction` the $C_I$ and $C_G$ sides),
-  and data files are read as written. Formulas on the
+: The instance options and their generating functions: values, data files included, multiplied by
+  `adjust` (`-r`) and truncated toward zero. Each option means what it says (`costFunction` the
+  costs, `durationFunction` the durations, `eastFunction` and `westFunction` the $C_I$ and $C_G$
+  sides), and data files are read as written. Formulas on the
   [generator page](../instances/generator.qmd).
+
+`metric::Options`, `metric::buildInstance(base, metric)`
+: The instance of `zeno --metric`: durations from random or given points, in the plane or on a
+  sphere, rounded and closed under shortest paths so that the table satisfies (AΔ) exactly.
 
 `writePddlProblem(out, instance, front = nullptr)`, `defaultPddlName(instance)`
 : The PDDL problem for `pddl/multi-zeno-travel.pddl`, with the front appended as comments when
@@ -249,11 +296,13 @@ for it, and `addCost(a, b)` is saturating addition.
   `zeno<n>n<t>t<p>pMulti.pddl`.
 
 `writeDataFile(out, instance)`
-: The data file read by `-d`: 2 lines if symmetric, 3 otherwise.
+: The data file read by `-d`: 2 lines if symmetric, 3 otherwise, then the `central` block if the
+  instance has a central table.
 
-`cli::parseInstanceArguments(args)`, `cli::instanceOptionsHelp()`, `cli::integerValue(flag, value)`
-: The command-line parser for the instance options (it consumes `-n -t -p -d -C -D -E -W -r -j -k
-  -l -m -x -y` and drops `-F`, leaving the other tokens in `rest`), its help text, and integer
+`cli::parseInstanceArguments(args) -> InstanceArguments`, `cli::buildInstance(arguments)`, `cli::instanceOptionsHelp()`, `cli::integerValue(flag, value)`
+: The command-line parser for the instance options. It consumes `-n -t -p -d -C -D -E -W -r -j -k
+  -l -m -x -y` and `--metric --seed --hubs --coords --random-costs`, drops `-F`, and leaves the
+  other tokens in `rest`. Then the instance the options describe, their help text, and integer
   parsing with an error naming the flag.
 
 ## Internals
@@ -265,9 +314,12 @@ These headers are public, for the tests and benchmarks; their interfaces may cha
 | `zeno/reduce.hpp` | `ReducedInstance` and `reduce(instance)`: dominated and equal cities merged ([Proposition 6.5](../proofs.qmd#node-proposition-6-5)), durations divided by their gcd, role weights (`fill`, `drop`, `pick`, `low`) for non-symmetric instances, `lowestLevel()` and `highestLevel()` ([Proposition 3.6](../proofs.qmd#node-proposition-3-6)), `maxTree()` $= \min(p, t-p+1)$. Kept cities of a symmetric instance form a staircase: $d$ strictly increasing, $c$ strictly decreasing. |
 | `zeno/one_plane.hpp` | `OnePlaneTable(d, c, maxLandings, maxLevel, layout)`: $G[m][T]$, the cheapest $m$ landings within $T$ ([Lemma 6.1](../proofs.qmd#node-lemma-6-1)), dense or as Pareto staircases (memory independent of the magnitude of the durations); `paretoPoints`, `witness`. |
 | `zeno/forest.hpp` | `relaxedCost` (the relaxation $L$, lemma R), `ForestProgram` / `forestCost` (link forests with trees of at most `maxTreePlanes` planes: 2 gives $U$, 3 gives $U_3$, `maxTree()` gives $E$ exactly, [Theorem 6.7](../proofs.qmd#node-theorem-6-7)), `LinkForest` and `ForestPlane`, `LevelStats`. |
+| `zeno/step_function.hpp` | `StepFunction`; $L$ and $U$ at every level at once (`relaxedFunction`, `forestFunction`), for the switch `step-functions`. |
 | `zeno/breakpoints.hpp` | `breakpoints(lo, flo, hi, fhi, f, threads)`: the breakpoints of a non-increasing function by parallel interval splitting, $O(r \log(hi - lo))$ evaluations for $r$ breakpoints. |
 | `zeno/roles.hpp` | Role configurations (`RoleConfig`), the exact balanced program `BalancedRoles` (DP over planes on the imbalance vector, [Proposition 8.5](../proofs.qmd#node-proposition-8-5); gives up beyond its state and work limits), `RoleRelaxation`, `lagrangianRoles` / `lagrangianValue`, `scheduleRoles`. |
 | `zeno/ns_search.hpp` | Template schedules ([Lemma 5.5](../proofs.qmd#node-lemma-5-5)): `templateMakespan`, `templatePlan`; `exactSchedule` (every drop-off order and matching of one configuration); `searchGap` (the exhaustive gap search of [Corollary 5.6](../proofs.qmd#node-corollary-5-6)). |
+| `zeno/run_configs.hpp` | `runConfigurationsApply`, `runConfigurations`: the plans through central flights of $t = p + 1$, each checked by `checkPlan` with `CentralLegs::Allow`. |
+| `zeno/switches.hpp` | `Switches`, `switchNames()`, `applySwitches`, `describeSwitches`. |
 | `zeno/parallel.hpp` | `workerCount(requested)` and `parallelFor(count, threads, body)`, dynamic scheduling, first exception rethrown. |
 
 Doxygen documentation of all headers is built by the `doc` target, with `-DZS_BUILD_DOC=ON`.

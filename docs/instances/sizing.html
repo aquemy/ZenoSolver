@@ -288,18 +288,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -310,11 +298,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -381,12 +381,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../instances/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Instances</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluate a planner</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -468,7 +462,7 @@ window.Quarto = {
 
 <section id="measured-times" class="level2">
 <h2 class="anchored" data-anchor-id="measured-times">Measured times</h2>
-<p><code>zeno</code> (all cores) on default-generator instances, Apple M4 Max, single runs. Every one of these instances belongs to the linear family, so its front size is <span class="math inline">\((n - 1)\kappa + 1\)</span> with <span class="math inline">\(\kappa = \lceil (2t-p)/p \rceil\)</span> (<a href="../instances/known-fronts.html#linear">known fronts</a>).</p>
+<p><code>zeno</code> (all cores) on default-generator instances, Apple M4 Max, single runs. These instances belong to the linear family, so the front has <span class="math inline">\((n - 1)\kappa + 1\)</span> points, with <span class="math inline">\(\kappa = \lceil (2t-p)/p \rceil\)</span> (<a href="../instances/known-fronts.html#linear">known fronts</a>).</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -517,16 +511,16 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Writing PDDL: <code>zeno pddl</code> with <span class="math inline">\(n = 1000\)</span> takes 0.46 s and writes 78 MB; the file is quadratic in <span class="math inline">\(n\)</span> (<a href="../instances/pddl.html#size">PDDL</a>).</p>
-<p>Every one of the 66 <a href="../instances/suites.html#bench">test and timing</a> instances is solved in at most 61 ms (<a href="../results.html">results</a>).</p>
+<p><code>zeno pddl</code> with <span class="math inline">\(n = 1000\)</span> takes 0.46 s and writes 78 MB; the file is quadratic in <span class="math inline">\(n\)</span> (<a href="../instances/pddl.html#size">PDDL</a>).</p>
+<p>Each of the 66 <a href="../instances/suites.html#bench">test and timing</a> instances is solved in at most 61 ms (<a href="../results.html">results</a>).</p>
 </section>
 <section id="what-drives-the-time" class="level2">
 <h2 class="anchored" data-anchor-id="what-drives-the-time">What drives the time</h2>
-<p>From the algorithm (<a href="../solver/algorithm.html">algorithm</a>) and the measurements:</p>
+<p>From the <a href="../solver/algorithm.html">algorithm</a> and the measurements:</p>
 <ul>
 <li><strong>The number of landings</strong> <span class="math inline">\(s = 2t - p\)</span> and the largest group <span class="math inline">\(\hat m = s - p + 1\)</span> set the size of the one-plane table and of the knapsacks of the bracket, <span class="math inline">\(O(p\,s^2 + n\,\hat m^2)\)</span> per level. This is the main cost on the large instances above: <span class="math inline">\(t\)</span> matters more than <span class="math inline">\(n\)</span>.</li>
 <li><strong>The level range</strong> <span class="math inline">\(T_{\rm hi} - T_{\rm lo} = (d_{\rm cheap} - d_{\min})\kappa\)</span> multiplies the per-level cost under <code>--levels sweep</code>. Under <code>search</code> (automatic beyond <span class="math inline">\(2^{12}\)</span> levels), the solver evaluates <span class="math inline">\(O(r \log(T_{\rm hi} - T_{\rm lo}))\)</span> levels for <span class="math inline">\(r\)</span> front points, so scaling the durations costs little: <span class="math inline">\(10^8\)</span> levels take about 4 ms (<code>BM_SolveLargeDurations</code>).</li>
-<li><strong>The number of front points</strong> <span class="math inline">\(r\)</span>: one plan per point with <code>--plans</code> or <code>--certificate</code>, and a certificate grows with the plans (<span class="math inline">\(3.9\)</span> MB and 240,000 legs for <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>).</li>
+<li><strong>The number of front points</strong> <span class="math inline">\(r\)</span>: <code>--plans</code> and <code>--certificate</code> build one plan per point, and a certificate grows with the plans (3.9 MB and 240,000 legs for <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>).</li>
 <li><strong>The cities after reduction.</strong> Dominated and equal cities are merged first, so many cities with few distinct (duration, cost) pairs cost little. The default family keeps every city.</li>
 <li><strong>Links.</strong> The exact link-forest DP runs only on levels the bracket leaves open, and only when link trees can have three planes or more, <span class="math inline">\(q_{\max} = \min(p, t - p + 1) \ge 3\)</span>. Its cost grows with <span class="math inline">\(q_{\max}^2\)</span>. On default-generator instances such as <code>-n 200 -t 100 -p 10</code>, <code>--stats</code> reports every level settled by the bracket (<span class="math inline">\(L = U\)</span>) and no exact DP call.</li>
 </ul>
@@ -534,13 +528,13 @@ window.Quarto = {
 </section>
 <section id="non-symmetric-instances" class="level2">
 <h2 class="anchored" data-anchor-id="non-symmetric-instances">Non-symmetric instances</h2>
-<p>The non-symmetric bracket is much more expensive. The exact balanced role program has a state space growing like <span class="math inline">\((2n)^{t-p}\)</span>, and the gap search enumerates role configurations with every order and matching. Both stop at limits (2,000,000 states and 50,000,000 transitions per level, 20,000,000 search steps per gap, 30 s of gap refinement; <a href="../solver/cli.html#limits"><code>SolveOptions</code></a>). Beyond them <code>zeno</code> reports the open gaps with their lower bounds instead of an exact front. The instance of <a href="../proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span> (<span class="math inline">\(n = 2\)</span>, <span class="math inline">\(t = 7\)</span>, <span class="math inline">\(p = 4\)</span>) closes in a few milliseconds. Keep <span class="math inline">\(t - p\)</span> small for exact non-symmetric fronts.</p>
+<p>The non-symmetric bracket costs much more. The exact balanced role program has a state space that grows like <span class="math inline">\((2n)^{t-p}\)</span>, and the gap search enumerates role configurations with every order and matching. Both stop at limits (2,000,000 states and 50,000,000 transitions per level, 20,000,000 search steps per gap, 30 s of gap refinement; <a href="../solver/cli.html#limits"><code>SolveOptions</code></a>). Beyond them <code>zeno</code> reports the open gaps with their lower bounds instead of an exact front. The instance of <a href="../proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span> (<span class="math inline">\(n = 2\)</span>, <span class="math inline">\(t = 7\)</span>, <span class="math inline">\(p = 4\)</span>) closes in a few milliseconds. Keep <span class="math inline">\(t - p\)</span> small for exact non-symmetric fronts.</p>
 </section>
 <section id="the-lean-tools" class="level2">
 <h2 class="anchored" data-anchor-id="the-lean-tools">The Lean tools</h2>
 <ul>
-<li><code>zeno-check</code> on the certificate of a suite instance takes 26 ms at the median and 2.1 s at most (3.9 MB, <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>). The σ-DP it uses for <code>forest</code> gaps is exponential in the number of cities that survive the dominance merge. When that is large it switches to the tree DP, and certificates of <code>-n 40 -t 20 -p 8 -C 2 -D 2 -r 100</code> take 12.5 s.</li>
-<li><code>zeno-front</code> is slower than <code>zeno</code>: 10 s for <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>, against 61 ms. It finishes all 66 suite instances within 60 s (<a href="../results.html">results</a>).</li>
+<li><code>zeno-check</code> on the certificate of a suite instance takes 26 ms at the median and 2.1 s at most (3.9 MB, <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>). The σ-DP it uses for <code>forest</code> gaps is exponential in the number of cities that survive the dominance merge. When that number is large it switches to the tree DP, and certificates of <code>-n 40 -t 20 -p 8 -C 2 -D 2 -r 100</code> take 12.5 s.</li>
+<li><code>zeno-front</code> is slower than <code>zeno</code>: 10 s for <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(t = 60\)</span>, <span class="math inline">\(p = 10\)</span>, against 61 ms. It solves all 66 suite instances within 60 s (<a href="../results.html">results</a>).</li>
 </ul>
 
 

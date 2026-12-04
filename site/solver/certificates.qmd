@@ -6,12 +6,13 @@ subtitle: "What a front certificate proves, its syntax, and versions 1 and 2"
 A certificate lists one plan per front point and one lower bound per gap between consecutive
 points. A checker that verifies its four obligations has proved that the list is the Pareto front,
 without trusting the solver ([Theorem 8.1](../proofs.qmd#node-theorem-8-1)). `zeno --certificate
-FILE` writes one, `zeno check FILE` verifies it ([command line](cli.qmd#check)), and so does the
+FILE` writes one. `zeno check FILE` verifies it ([command line](cli.qmd#check)), and so does the
 Lean checker `zeno-check`, whose acceptance is backed by a kernel-checked soundness theorem
 ([Lean tools](lean.qmd#zeno-check)).
 
-The rest of this page is `doc/certificate-format.md`, the specification both checkers follow,
-included as it stands in the repository.
+The four examples below are certificates that `zeno` writes. The last section is the
+[specification](#specification) that both checkers follow, `doc/certificate-format.md`, included
+as it stands in the repository.
 
 ## A small certificate
 
@@ -40,9 +41,9 @@ lower-bounds 5
 end
 ```
 
-The points are listed by increasing makespan. `assume S` only: every gap of this front is closed
-by the relaxation $L$, so the certificate holds for central flights of any duration. Both checkers
-accept it:
+The points are listed by increasing makespan. The certificate lists `assume S` only: the
+relaxation $L$ closes every gap, so the certificate holds for central flights of any duration.
+Both checkers accept it:
 
 ```text
 $ zeno check lpt.cert
@@ -53,7 +54,7 @@ accepted: the 6 points are the Pareto front (all gaps relaxed: for every central
 
 ## A certificate that rests on the work bound
 
-Format v2 certifies non-symmetric fronts. Its first point may rest on the work bound of
+Version 2 certifies non-symmetric fronts. Its first point may rest on the work bound of
 [Proposition 3.7](../proofs.qmd#node-proposition-3-7): every plan has makespan at least
 $W = \lceil (2t - p)\,\min_i (d_i + \bar d_i)/p\rceil$ when the central flights satisfy the hub
 triangles (T). A certificate does not hold the central flights, so it lists the assumption `T`, and
@@ -85,6 +86,7 @@ end
 ```text
 $ zeno check work-crossed.cert
 certificate accepted, assuming T
+…
 $ lake exe zeno-check work-crossed.cert
 accepted: the 3 points are the Pareto front of all feasible plans (version 2, fastest work, all gaps relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_work)
 ```
@@ -95,16 +97,13 @@ the first makespan is not $W$.
 
 ## A certificate that rests on the price bound
 
-The gaps and the first point of a v2 certificate may also rest on the price bound of
+The gaps and the first point of a version 2 certificate may also rest on the price bound of
 [Proposition 3.8](../proofs.qmd#node-proposition-3-8). The certificate gives a level $M$, a
-denominator $q$ and prices $\mu$ on some flights. Each plane pays $q$ times the landing costs of its
-walk minus the prices of its flights, and each passenger the prices of a route, which gives
-$\text{cost} \ge \lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil$ for every plan of makespan at most $M$.
-A certificate does not hold the central flights, so the checkers compute the walk bound $V$ and the
-route bound $\rho$ on the least table that the hub triangles (T) allow,
-$\max(|d_i - d_j|, |\bar d_i - \bar d_j|)$, by dynamic programming, then check every inequality of
-both, one flight and one time at a time. Under (T) every central flight lasts at least as long, so
-the bound holds for the instance's table, and the certificate lists `T` (or `T+AL`).
+denominator $q$ and prices $\mu$ on some flights. Every plan of makespan at most $M$ then costs at
+least $\lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil$, with $V$ the walk bound and $\rho$ the route
+bound. The checkers compute both on the least central table that (T) allows and check every
+inequality (the kind `price` of the [specification](#specification)); the certificate lists `T`
+(or `T+AL`).
 
 On the crossed instance $d = (2, 1, 4)$, $\bar d = (8, 6, 6)$, $c = (1, 6, 6)$, $t = 3$, $p = 2$,
 with central flights of 2, 2 and 3 (`tests/aligned/price-crossed.dat`), lemma R and the work bound
@@ -140,23 +139,21 @@ out with the weights $-\mu$ at level 18: no plan has makespan at most 18.
 ```text
 $ zeno check price-crossed.cert
 certificate accepted, assuming T
+…
 $ lake exe zeno-check price-crossed.cert
 accepted: the 4 points are the Pareto front of all feasible plans (version 2, fastest price, 3 price gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_price)
 ```
 
 The Lean theorem is [Theorem 8.10](../proofs.qmd#node-theorem-8-10). The dynamic programs are not
-proved: only the checks are, and they imply the hypotheses of Proposition 3.8. Both checkers reject
-the certificate without `T` (or `T+AL`), at a level other than $M_{i+1} - 1$, when a price breaks an
-inequality (a self-loop priced above $q\,c$ makes a cycle of duration 0 with negative weight), and
-when the bound falls below the cost of the point before the gap.
+proved: only the checks are, and they imply the hypotheses of Proposition 3.8.
 
 ## A certificate that lists central flights {#central}
 
 The plans of the certificates above fly between a hub and a central city only, so they are
 feasible whatever the central flights. For $t = p + 1$, `zeno` also builds plans that fly between
-central cities ([command line](cli.qmd#front)), and such a plan is feasible only for the tables
-that give its central flights their durations. Its certificate lists them in a block `central`,
-after the line `c`. On the instance of
+central cities ([command line](cli.qmd#run-configurations)). Such a plan is feasible only for the
+tables that give its central flights their durations, so its certificate lists them in a block
+`central`, after the line `c`. On the instance of
 [Example 5.10](../proofs.qmd#node-example-5-10) (`tests/aligned/example-5-10.dat`: $d = (1, 3)$,
 $\bar d = (3, 1)$, $c = (6, 1)$, $t = 3$, $p = 2$, a central flight of 2), the plan of the first point
 flies from city 2 to city 1 (the leg `2 1 3 5 0`):
@@ -198,13 +195,11 @@ accepted: the 2 points are the Pareto front of all feasible plans (version 2 wit
 ```
 
 The statement is for fewer tables than without the block: those that satisfy (T) and give the
-flight between cities 1 and 2 the duration 2. The bounds are the same as in a certificate without
-the block, and do not read it. The Lean theorem is
-[Theorem 8.12](../proofs.qmd#node-theorem-8-12). Both checkers reject a leg between central cities
-that is not listed or does not last the listed duration, a pair listed twice, and an entry that no
-table satisfying the listed assumptions can have (here, under `T`, a duration below
-$\max(|d_1 - d_2|, |\bar d_1 - \bar d_2|) = 2$).
+flight between cities 1 and 2 the duration 2. The bounds are the same as without the block, and do
+not read it. The Lean theorem is [Theorem 8.12](../proofs.qmd#node-theorem-8-12). Here, under `T`,
+the checkers reject an entry for cities 1 and 2 with a duration below
+$\max(|d_1 - d_2|, |\bar d_1 - \bar d_2|) = 2$.
 
-## The specification
+## The specification {#specification}
 
 {{< include _certificate-format.md >}}

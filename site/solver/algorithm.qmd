@@ -4,33 +4,29 @@ subtitle: "How zeno computes an exact Pareto front, step by step, on one small i
 css: ../styles/algorithm.css
 ---
 
-This page explains how `zeno` computes the Pareto front of a MultiZenoTravel instance, and why the
-front it prints is exact. It can be read on its own: every symbol is defined here, and every claim
-cites the result that proves it. A citation links to the entry of the [blueprint](../proofs.qmd)
-that states and proves the result; the badge after it says how much of it Lean checks
-(*machine-checked*, *parts in Lean*, *Lean definition*, or *informal* when the proof is on paper
-only). The proofs themselves are in the
-[theory note](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md). For
-context, see the [problem page](../problem.qmd), which introduces the same example, and the
-[paper section](../paper/index.qmd#sec-algorithm).
+This page explains how `zeno` computes the Pareto front of a MultiZenoTravel instance and why that
+front is exact. Every symbol is defined here. Each claim cites the result that proves it; the
+citation links to the [blueprint](../proofs.qmd), and its badge says how much of the result Lean
+checks (*machine-checked*, *parts in Lean*, *Lean definition*, or *informal*: a written proof
+only). The proofs are in the
+[theory note](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md).
 
-The page follows one instance from start to finish. Every number quoted for it, and every value
-in the figures, is recomputed from the definitions by `site/gen_algorithm.py` and checked against
-`zeno` ([how](#reproduce)).
+The page follows the instance of the [problem page](../problem.qmd) throughout.
+`site/gen_algorithm.py` recomputes every number quoted for it and every value in the figures from
+the definitions, and checks them against `zeno` ([how](#reproduce)).
 
 ## The setting {#setting}
 
-**Instances and plans.** An instance has two hubs, $C_I$, where every plane and passenger starts,
-and $C_G$, where they must all end, and $n$ central cities $1, \dots, n$
-{{< node "Definition 1.1" >}}. Durations and costs are natural numbers. A flight between $C_I$ and
-city $i$ lasts $d_i$ in either direction, a flight between city $i$ and $C_G$ lasts $\bar d_i$, and
-no flight joins the two hubs. Every ordered pair of central cities $(i, j)$ is also joined by a
-central flight, of duration $d_c(i, j)$. Landing in city $i$ costs $c_i$; landing in a hub is free.
-There are $p$ planes and $t \ge p$ passengers, and a plane carries at most one passenger at a
-time. A plan gives every plane a timed route from $C_I$ to $C_G$, and the flights that carry a
-passenger form a timed route of their own from $C_I$ to $C_G$. Its *cost* is the sum of its
-landing costs, and its *makespan* is the time at which the last plane reaches $C_G$
-{{< node "Definition 1.2" >}}.
+**Instances and plans** {{< node "Definition 1.1" >}}. An instance has two hubs, $C_I$, where every
+plane and passenger starts, and $C_G$, where they must all end, and $n$ central cities
+$1, \dots, n$. Durations and costs are natural numbers. A flight between $C_I$ and city $i$ lasts
+$d_i$ in either direction, a flight between city $i$ and $C_G$ lasts $\bar d_i$, and no flight
+joins the two hubs. A central flight joins every ordered pair of central cities $(i, j)$, with
+duration $d_c(i, j)$. Landing in city $i$ costs $c_i$; landing in a hub is free. There are $p$
+planes and $t \ge p$ passengers, and a plane carries at most one passenger at a time. A plan gives
+every plane a timed route from $C_I$ to $C_G$, and the flights that carry a passenger form a timed
+route from $C_I$ to $C_G$. Its *cost* is the sum of its landing costs; its *makespan* is the time
+at which the last plane reaches $C_G$ {{< node "Definition 1.2" >}}.
 
 **The front.** A point $(C, M)$ *weakly dominates* $(C', M')$ if $C \le C'$ and $M \le M'$. The
 Pareto front $\mathcal F$ is the set of (cost, makespan) points of feasible plans that no other
@@ -42,11 +38,10 @@ such point weakly dominates {{< node "Definition 1.6" >}}. `zeno` prints it as `
   lasts $d_i$;
 - and (H), the hub triangles: $d_j \le d_i + d_c(i, j)$ and $d_i \le d_c(i, j) + d_j$ for all
   central $i, j$, the triangle inequality on the triangles through a hub. It follows from (A1),
-  every central flight from $i$ to $j$ lasts at least $d_i + d_j$, so it is never faster than going
-  through a hub, and from (AΔ), the flight durations satisfy the triangle inequality
-  {{< node "Lemma 1.5" >}}.
+  every central flight from $i$ to $j$ lasts at least $d_i + d_j$, and from (AΔ), the flight
+  durations satisfy the triangle inequality {{< node "Lemma 1.5" >}}.
 
-Instances with $d \ne \bar d$ have their own pipeline, described [at the end](#nonsymmetric).
+Instances with $d \ne \bar d$ are treated [at the end](#nonsymmetric).
 
 ### Notation {#notation}
 
@@ -68,6 +63,7 @@ Instances with $d \ne \bar d$ have their own pipeline, described [at the end](#n
 | $G[m][\tau]$ | the least cost of $m$ landings whose durations sum to at most $\tau$ ([step 6](#one-plane)) |
 | $\hat m = s - p + 1$ | the largest group that can occur, every group being non-empty |
 | $w = \min(p - 1,\ t - p)$ | the most cities a parity matrix needs to touch ([step 9](#sigma-dp)) |
+| $q_{\max} = \min(p,\ t - p + 1)$ | the most planes in a link tree that `zeno` builds ([step 8](#forest-dp)) |
 | $T_{\rm lo}$, $T_{\rm hi}$ | the first level at which $E$ can be finite, and the level at which `zeno` stops ([step 4](#levels)) |
 
 :::
@@ -85,51 +81,48 @@ has $n = 3$ cities, $t = 3$ passengers and $p = 2$ planes:
 | duration $d_i = \bar d_i$ | 2 | 3 | 5 |
 | landing cost $c_i$ | 9 | 6 | 1 |
 
-City 1 is fast and expensive, city 3 slow and cheap. So $s = 2 \cdot 3 - 2 = 4$ landings,
-$\kappa = 2$ and $g = 1$. Its front, as `zeno -n 3 -t 3 -p 2 -d site/problem/example.dat` prints it,
-and as the verified solver `zeno-front` computes it, is the same for every table of central flights
+City 1 is fast and expensive, city 3 slow and cheap; $s = 2 \cdot 3 - 2 = 4$ landings, $\kappa = 2$
+and $g = 1$. Its front, printed by `zeno -n 3 -t 3 -p 2 -d site/problem/example.dat` and computed
+by the verified solver `zeno-front`, is the same for every table of central flights
 ([step 12](#certificates)):
 
 | makespan | 8 | 10 | 12 | 14 | 16 | 20 |
 |---|---:|---:|---:|---:|---:|---:|
 | cost | 36 | 30 | 24 | 20 | 14 | 4 |
 
-The rest of the page derives this list. Part one says what is computed; part two says how.
+The rest of the page derives this list: part one says what is computed, part two how.
 
 ## What is computed {#what}
 
 ### Step 1. From plans to landing multisets {#reduction}
 
-**Idea.** A plan is a timed object, with routes, journeys and waiting, but its point on the front
-depends on two numbers only. The first step replaces plans by a finite, untimed object: the
-multiset of central cities the planes land in, split among the planes. Under (S), a landing in
-city $i$ served by its own round trip from a hub ($C_I \to i \to C_G$, $C_G \to i \to C_I$,
-$C_I \to i \to C_I$ or $C_G \to i \to C_G$) takes exactly $2d_i$ {{< node "Lemma 3.4" >}}. If
-every landing is flown this way, plane $k$ flies for $\ell(X_k) = 2\delta(X_k)$, and the question
-becomes which landings to make and how to split them.
+**Idea.** The point of a plan on the front depends on two numbers only. Step 1 replaces plans,
+which are timed, by a finite untimed object: the multiset of central cities the planes land in,
+split among the planes. Under (S), a landing in city $i$ flown as its own round trip from a hub
+($C_I \to i \to C_G$, $C_G \to i \to C_I$, $C_I \to i \to C_I$ or $C_G \to i \to C_G$) takes
+exactly $2d_i$ {{< node "Lemma 3.4" >}}. If every landing is flown this way, plane $k$ flies for
+$\ell(X_k) = 2\delta(X_k)$.
 
 **Results.**
 
-1. *Counting.* Every feasible plan has at least $s = 2t - p$ segments
-   {{< node "Lemma 3.3" >}}, and costs at least $s\,c_{\min}$ {{< node "Proposition 3.6" >}}.
-   Every passenger needs a flight out of $C_I$ and a flight into $C_G$. Cut each route at its
-   visits to the hubs: each piece, a *segment*, lands in a central city, and along a route the
-   flights out of $C_I$ and into $C_G$ number one more than the segments. Counting them gives
+1. *Counting.* Every feasible plan has at least $s = 2t - p$ segments {{< node "Lemma 3.3" >}}, and
+   costs at least $s\,c_{\min}$ {{< node "Proposition 3.6" >}}. A *segment* is a piece of a route
+   between two visits to the hubs; it lands in a central city. Each passenger needs a flight out of
+   $C_I$ and one into $C_G$, and along a route these flights number one more than the segments, so
    $2t \le$ (segments) $+ p$.
-2. *Achievability.* For every table of central flights, every multiset $X$ with $|X| = s$ and
-   every *admissible* partition $X_1, \dots, X_p$ of it ([step 2](#admissible)), there is a
-   feasible plan whose planes land exactly at the groups, hence of cost $c(X)$, and whose makespan
-   is $\max_k \ell(X_k)$ {{< node "Theorem 4.1" >}}. [Step 11](#plans) shows the construction.
+2. *Achievability.* For every table of central flights, every multiset $X$ with $|X| = s$ and every
+   *admissible* partition $X_1, \dots, X_p$ of it ([step 2](#admissible)), there is a feasible plan
+   whose planes land exactly at the groups, of cost $c(X)$ and makespan $\max_k \ell(X_k)$
+   {{< node "Theorem 4.1" >}}. [Step 11](#plans) gives the construction.
 3. *Converse.* Under (S) and (H), every feasible plan with cost $C$ and makespan $M$ is matched by
-   an admissible partition of some $X$ with $|X| = s$, $c(X) \le C$ and $\ell(X_k) \le M$ for
-   every plane {{< node "Theorem 4.4" >}}.
+   an admissible partition of some $X$ with $|X| = s$, $c(X) \le C$ and $\ell(X_k) \le M$ for every
+   plane {{< node "Theorem 4.4" >}}.
 4. *Together.* Let $M(X)$ be the least $\max_k \ell(X_k)$ over the admissible partitions of $X$.
    Under (S) and (H),
    $$\mathcal F = \mathrm{Min}\,\mathcal X, \qquad \mathcal X = \{(c(X), M(X)) : |X| = s,\ X \text{ has an admissible partition}\},$$
    where $\mathrm{Min}$ keeps the points that no other point of the set weakly dominates
-   {{< node "Theorem 4.5" >}}; with Theorem 4.1, every front point is attained by a plan with
-   exactly $s$ central landings. Other plans may attain it with more landings
-   {{< node "Example 4.6" >}}.
+   {{< node "Theorem 4.5" >}}. With Theorem 4.1, every front point is attained by a plan with
+   exactly $s$ central landings; other plans may attain it with more {{< node "Example 4.6" >}}.
 
 Some condition on the central flights is needed: with fast central flights that violate (H), a
 plan can beat every admissible partition {{< node "Example 4.7" >}}.
@@ -141,25 +134,24 @@ $(36, 8)$. The four other points come from multisets in between.
 
 **In the code.** `solveFront`
 ([`src/zeno/solve.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/solve.cpp))
-takes symmetric instances and sends the others to `solveBracket` ([below](#nonsymmetric)).
+solves symmetric instances and passes the others to `solveBracket` ([below](#nonsymmetric)).
 `checkFlights`
 ([`include/zeno/flights.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/flights.hpp))
 decides (A1), (AΔ), (A1-NS), the hub triangles (T) and the alignment of the durations in exact
-integer arithmetic. With a central flight table that
-satisfies neither (A1) nor (AΔ), `zeno` still prints achieved points but warns that the front may
-not be exact.
+integer arithmetic. If the central table satisfies neither (A1) nor (AΔ), `zeno` still prints
+achieved points and warns that the front may not be exact.
 
 ### Step 2. Admissible partitions {#admissible}
 
 **Idea.** Not every split of $X$ among the planes can be flown with loads $\ell(X_k)$. In the plans
-of step 1, every landing is a round trip from a hub of one of four kinds: a *crossing*
+of step 1, each landing is a round trip from a hub of one of four kinds: a *crossing*
 $C_I \to i \to C_G$ carrying a passenger, or its empty return $C_G \to i \to C_I$; a *drop-off*
-$C_I \to i \to C_I$, which leaves a passenger in city $i$; and a *pick-up* $C_G \to i \to C_G$,
-which collects one there. A plane starts in $C_I$ and ends in $C_G$, so it flies an odd number of
+$C_I \to i \to C_I$, which leaves a passenger in city $i$; a *pick-up* $C_G \to i \to C_G$, which
+collects one there. A plane starts in $C_I$ and ends in $C_G$, so it flies an odd number of
 crossings, counting both directions {{< node "Lemma 3.1" >}}. Every drop-off in city $i$ is
-matched by a pick-up in city $i$ {{< node "Definition 5.1" >}}. So a plane with an even number of
-landings must take part in a hand-off, and hand-offs pair up city by city. The parity matrix
-records this bookkeeping modulo 2: $h_{k,i} = 1$ marks a plane that takes part in an odd number of
+matched by a pick-up in city $i$ {{< node "Definition 5.1" >}}. A plane with an even number of
+landings must therefore take part in a hand-off, and hand-offs pair up city by city. The parity
+matrix records this modulo 2: $h_{k,i} = 1$ marks a plane that takes part in an odd number of
 hand-offs in city $i$.
 
 **Definition** {{< node "Definition 2.1" >}}. A *parity matrix* for a partition
@@ -174,9 +166,9 @@ The partition is *admissible* if it has a parity matrix.
 
 **Equivalent forms.**
 
-- Counting with multiplicities changes nothing: integer entries $0 \le \tilde h_{k,i} \le X_k(i)$
-  with the same two parity conditions exist iff a parity matrix does {{< node "Lemma 2.2" >}}.
-  This is the form a link forest produces ([step 3](#link-forests)).
+- With multiplicities: integer entries $0 \le \tilde h_{k,i} \le X_k(i)$ with the same two parity
+  conditions exist iff a parity matrix does {{< node "Lemma 2.2" >}}. A link forest produces this
+  form ([step 3](#link-forests)).
 - *Disjoint groups.* If no city lies in two groups, the partition is admissible iff every group
   has odd size {{< node "Lemma 2.3" >}}. Odd groups are always admissible: the zero matrix is a
   parity matrix.
@@ -184,39 +176,36 @@ The partition is *admissible* if it has a parity matrix.
   landing outside the hand-offs, an admissible partition has no empty group, and $|X| \equiv p$
   modulo 2.
 
-**In the example** (@fig-admissible). The multiset $\{2, 2, 3, 3\}$ split as
-$\{2, 3\} \mid \{2, 3\}$: both planes are even, so each row needs an odd number of ones, and
-marking city 2 in both rows gives the column sums $0, 2, 0$. The split is admissible. It costs
-$14$, both planes have $\delta = 8$, and the makespan is $16$: the front point $(14, 16)$. The
-split $\{1, 3\} \mid \{2, 2\}$ of $\{1, 2, 2, 3\}$ is not: plane 2 is even and lands only in city
-2, so its row must mark city 2; plane 1 is even and lands in cities 1 and 3, so its row marks
-exactly one of them; column 2 then holds a single one. The two groups share no city and are even,
-which Lemma 2.3 excludes at a glance. This split is not a candidate in Theorem 4.5, whatever its
-cost (22) and loads.
+**In the example** (@fig-admissible). The split $\{2, 3\} \mid \{2, 3\}$ of $\{2, 2, 3, 3\}$ is
+admissible: both planes are even, so each row needs an odd number of ones, and marking city 2 in
+both rows gives the column sums $0, 2, 0$. It costs $14$, both planes have $\delta = 8$, and the
+makespan is $16$: the front point $(14, 16)$. The split $\{1, 3\} \mid \{2, 2\}$ of
+$\{1, 2, 2, 3\}$ is not: plane 2 is even and lands only in city 2, so its row must mark city 2;
+plane 1 is even and lands in cities 1 and 3, so its row marks exactly one of them; column 2 then
+holds a single one. Lemma 2.3 excludes it at a glance: the two groups are even and share no city.
+Whatever its cost (22) and loads, it is not a candidate in Theorem 4.5.
 
 ::: {#fig-admissible}
 ::: {.alg-ink}
 [![](../algorithm/fig-admissible.svg){fig-alt="Two splits of four landings between two planes. Left, groups {2, 3} and {2, 3}: the parity matrix marks city 2 in both rows, every column is even, and the graph H is connected with two even planes. Right, groups {1, 3} and {2, 2}: column 2 is forced to hold a single one, and in H plane 2 and city 2 form a component with one even plane."}](../algorithm/fig-admissible.svg)
 :::
 
-An admissible and a non-admissible split for the worked example, with the parity matrix of
+An admissible and a non-admissible split of the worked example, with the parity matrix of
 Definition 2.1 and the bipartite graph $H$ that joins plane $k$ to city $i$ when $X_k(i) \ge 1$.
-Cities keep their colours in every diagram of this page. Click to open the full-size drawing.
+Cities keep their colours in every diagram of this page. Click to enlarge.
 :::
 
-**In the code.** `zeno` never enumerates parity matrices. Its dynamic programs only build
+**In the code.** `zeno` never enumerates parity matrices: its dynamic programs build only
 partitions that carry a link forest ([step 3](#link-forests)), which are admissible by
-construction. Admissibility is still decidable by enumerating $h$ on the supports of the groups
-{{< node "Definition 2.1" >}}; `gen_algorithm.py` does so over every partition of the example to
-check the figures of this page.
+construction. `gen_algorithm.py` decides admissibility by enumerating $h$ on the supports of the
+groups {{< node "Definition 2.1" >}}, over every partition of the example, to check the figures.
 
 ### Step 3. Link forests {#link-forests}
 
-**Idea.** A parity matrix says which landings take part in hand-offs, not who hands off to whom. A
-link forest says it. Draw an edge between planes $u$ and $v$, labelled with city $i$, for each
-passenger that one of them drops off in city $i$ and the other picks up there. Each edge uses one
-landing in $i$ of both planes. The other landings of a plane are its *free landings*, flown as
-crossings.
+**Idea.** A parity matrix says which landings take part in hand-offs; a link forest says who hands
+off to whom. For each passenger that one plane drops off in city $i$ and another picks up there,
+draw an edge between the two planes, labelled $i$. Each edge uses one landing in $i$ of both
+planes. The other landings of a plane are its *free landings*, flown as crossings.
 
 **Definition** {{< node "Definition 2.5" >}}. A *link forest* for $X_1, \dots, X_p$ is a
 forest $\Lambda$ of rooted trees on the planes whose edges carry city labels. The group of a plane
@@ -227,42 +216,38 @@ the edge to its parent, so that
   at most $X_u(i)$ edges at $u$ are labelled $i$;
 - (F2) $r_u = |X_u| - \deg_\Lambda(u)$, the number of free landings of $u$, is odd.
 
-**Result.** A partition is admissible iff it has a link forest {{< node "Lemma 2.6" >}}. In one
-direction, counting the edges of each label at each plane gives the integer form of Lemma 2.2. In
-the other, the forest is built from a parity matrix with the fewest ones, which has no cycle, by
-removing a plane marked in at most one city and hanging it back.
-
-Forests matter for two reasons. They can be built tree by tree, from the leaves up, by dynamic
-programming ([step 8](#forest-dp)). And the plan built from a forest has makespan
+**Result.** A partition is admissible iff it has a link forest {{< node "Lemma 2.6" >}}. Counting
+the edges of each label at each plane gives the integer form of Lemma 2.2. Conversely, a parity
+matrix with the fewest ones has no cycle, and the forest is built from it by removing a plane
+marked in at most one city and hanging it back. Forests can be built tree by tree from the leaves
+up, by dynamic programming ([step 8](#forest-dp)), and the plan built from a forest has makespan
 $\max_k \ell(X_k)$ ([step 11](#plans)).
 
 **In the example** (@fig-link-tree). For the point $(14, 16)$, one edge labelled city 2 joins
-plane 1 to plane 2. Each plane keeps one free landing, in city 3:
-$r_u = 2 - 1 = 1$, which is odd. In the plan, plane 1 drops passenger 1 in city 2 and plane 2
-collects it.
+plane 1 to plane 2. Each plane keeps one free landing, in city 3: $r_u = 2 - 1 = 1$, odd. In the
+plan, plane 1 drops passenger 1 in city 2 and plane 2 collects the passenger there.
 
 ::: {#fig-link-tree}
 ::: {.alg-ink}
 [![](../algorithm/fig-link-tree.svg){fig-alt="Left: a tree with plane 1 as root and plane 2 as its child, joined by an edge labelled city 2; each plane holds a landing in city 2 for the link and a free landing in city 3. Right: the plan on a time axis from 0 to 16. Plane 1 drops passenger 1 in city 2 from 0 to 6, then crosses through city 3 with passenger 2 until 16. Plane 2 crosses through city 3 with passenger 3 from 0 to 10, then picks up passenger 1 in city 2 from 10 to 16. Passenger 1 waits in city 2 from time 3 to time 13."}](../algorithm/fig-link-tree.svg)
 :::
 
-The link forest of the point $(14, 16)$ and the plan built from it. Left: the tree; its edge uses
-one landing in city 2 of each plane (F1), and each plane keeps one free landing (F2). Right: the
-plan of Theorem 4.1 on a time axis, as `zeno --plans` prints it ([step 11](#plans)).
+Left: the link forest of the point $(14, 16)$; its edge uses one landing in city 2 of each plane
+(F1), and each plane keeps one free landing (F2). Right: the plan of Theorem 4.1 built from it, on
+a time axis, as `zeno --plans` prints it ([step 11](#plans)).
 :::
 
 **In the code.** `LinkForest` and `ForestPlane`
 ([`include/zeno/forest.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/forest.hpp))
 store, for each plane, its *filler* (the odd number of free landings), its parent, and the label of
-the edge to it. The group of a plane is its filler, plus its parent's label, plus one landing per
+the edge to its parent. The group of a plane is its filler, its parent's label, and one landing per
 child edge.
 
 ### Step 4. The level function $E(T)$ and its breakpoints {#levels}
 
-**Idea.** Theorem 4.5 still asks for the Pareto set of a search with two objectives. Turn it
-into a family of searches with one: fix a budget $T$ for every plane, and ask for the cheapest
-admissible way to fit in it. As the budget grows, the least cost can only drop, and each drop is a
-front point.
+**Idea.** Theorem 4.5 still asks for a Pareto set over two objectives. Fix a budget $T$ for every
+plane and ask for the cheapest admissible way to fit in it: one objective per budget. As the budget
+grows, the least cost can only drop, and each drop is a front point.
 
 **Definition.** For an integer level $T \ge 0$,
 $$E(T) = \min\{c(X) : |X| = s,\ X_1, \dots, X_p \text{ admissible},\ \delta(X_k) \le T \text{ for every } k\},$$
@@ -280,10 +265,11 @@ makespan $2gT$; in the example $g = 1$.
   every level at which $E$ drops is at most $(2t - p)\,d_{\max}$. Every plan has makespan at
   least $2d_{\min}\kappa$ and costs at least $s\,c_{\min}$, with $c_{\min}$ the smallest cost,
   whatever the central flights {{< node "Proposition 3.6" >}}.
-- `zeno` scans the levels from $T_{\rm lo}$ to $T_{\rm hi} = d_{\rm cheap}\kappa$, with
-  $d_{\rm cheap}$ the smallest duration among the cities of cost $c_{\min}$, where it expects the
-  cheapest cost $s\,c_{\min}$. The last obligation of its certificate, $C_r = s\,c_{\min}$, checks
-  that the cheapest point it prints is the cheapest of all ([step 12](#certificates)).
+- `zeno` scans the levels from $T_{\rm lo}$ to $T_{\rm hi} = d_{\rm cheap}\kappa$, where
+  $d_{\rm cheap}$ is the smallest duration among the cities of cost $c_{\min}$; at $T_{\rm hi}$ it
+  expects the cheapest cost $s\,c_{\min}$. The last obligation of its certificate,
+  $C_r = s\,c_{\min}$, checks that the cheapest point it prints is the cheapest of all
+  ([step 12](#certificates)).
 
 **In the example** (@fig-staircase). $T_{\rm lo} = 2 \cdot 2 = 4$ and
 $T_{\rm hi} = 5 \cdot 2 = 10$: seven levels. On $T = 4, \dots, 10$, $E$ takes the values 36, 30,
@@ -303,10 +289,10 @@ makespan 16. Six breakpoints, six front points.
 </div>
 ```
 
-$E(T)$ for the worked example. Each filled dot is a breakpoint, labelled with its front point;
-the hollow dot at $T = 9$ is a level where $E$ does not drop. Below $T_{\rm lo}$ no partition
-fits; at $T_{\rm hi}$, $E$ reaches the cheapest cost $s\,c_{\min} = 4$. Hover over a level, or
-focus it with the keyboard, for its cheapest admissible groups.
+$E(T)$ for the worked example. Filled dots are breakpoints, labelled with their front points; at
+the hollow dot, $T = 9$, $E$ does not drop. Below $T_{\rm lo}$ no partition fits; at $T_{\rm hi}$,
+$E$ reaches the cheapest cost $s\,c_{\min} = 4$. Hover over or focus a level for its cheapest
+admissible groups.
 :::
 
 <details>
@@ -324,9 +310,8 @@ rises.
 
 ## How zeno computes it {#how}
 
-@fig-pipeline is the map of the symmetric solver, `solveFront`. The left column runs once per
-instance. The panel on the right settles one level: it tries the cheap bounds first, and the exact
-program only when they disagree.
+@fig-pipeline maps the symmetric solver, `solveFront`. The left column runs once per instance. The
+right panel settles one level: cheap bounds first, the exact program only when they disagree.
 
 ::: {#fig-pipeline}
 ::: {.alg-ink}
@@ -335,26 +320,24 @@ program only when they disagree.
 
 The orchestration of `solveFront`
 ([`src/zeno/solve.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/solve.cpp)).
-The branch that settles a level is what `zeno --stats` counts: `bracket`, `pairs`, `chains`,
-`exact`, and `monotone` for the levels that bisection settles ([step 8](#forest-dp)). The
-branches `bracket`, `exact` and `monotone` rest on Proposition 6.4, Theorem 6.7 and Lemma 6.2;
-`pairs` and `chains`, where
-$q_{\max} = \min(p, t - p + 1)$ is the largest link tree `zeno` builds, are optimisations of the
-C++ solver that this page does not prove, and the certificate of the run checks the front they
-give.
+`zeno --stats` counts the branch that settles each level: `bracket`, `pairs`, `chains`, `exact`,
+and `monotone` for the levels that bisection settles ([step 8](#forest-dp)). The branches
+`bracket`, `exact` and `monotone` rest on Proposition 6.4, Theorem 6.7 and Lemma 6.2. `pairs` and
+`chains` are optimisations of the C++ solver that this page does not prove; the certificate of the
+run checks the front they give.
 :::
 
 ### Step 5. Reduce the instance {#reduce}
 
-**Idea.** A city that is no faster and no cheaper than another is never needed: replacing each of
-its landings by a landing in the other city keeps the partition admissible (merge the two columns
-of the parity matrix) and raises neither the cost nor a load.
+**Idea.** A city that is no faster and no cheaper than another is never needed: moving each of its
+landings to the other city keeps the partition admissible (merge the two columns of the parity
+matrix) and raises neither the cost nor a load.
 
 **Result** {{< node "Proposition 6.5" >}}. For every map $\mathrm{rep}$ from cities to cities with
 $d_{\mathrm{rep}(i)} \le d_i$ and $c_{\mathrm{rep}(i)} \le c_i$, replacing every landing of an
 admissible partition by its image gives an admissible partition with the same group sizes and no
 larger cost or loads. `zeno` keeps one city per class of equal $(d, c)$ and drops the dominated
-ones; the cities that remain form a *staircase*: durations strictly increasing, costs strictly
+ones. The remaining cities form a *staircase*: durations strictly increasing, costs strictly
 decreasing.
 
 **In the example.** $2 < 3 < 5$ and $9 > 6 > 1$: the cities already form a staircase, and $g = 1$.
@@ -367,10 +350,9 @@ range. `zeno --stats` prints the result, here `levels 4..10 (x1, 7 levels), citi
 
 ### Step 6. The one-plane table {#one-plane}
 
-**Idea.** Every bound and every exact method below keeps asking one question: what is the
-cheapest way for a single plane to make $m$ landings within a budget $\tau$? It is a knapsack with
-exactly $m$ items, in which each city can be used any number of times, and one table answers it
-for all $m$ and $\tau$ at once.
+**Idea.** Every bound and exact method below asks: what is the cheapest way for one plane to make
+$m$ landings within a budget $\tau$? This is a knapsack with exactly $m$ items, each city usable any
+number of times. One table answers it for all $m$ and $\tau$.
 
 **Result** {{< node "Lemma 6.1" >}}. Let $G[0][\tau] = 0$ and
 $$G[m][\tau] = \min_{i:\ d_i \le \tau} \big(c_i + G[m-1][\tau - d_i]\big),$$
@@ -378,8 +360,8 @@ $\infty$ over the empty set. Then $G[m][\tau]$ is the least cost of a multiset o
 durations sum to at most $\tau$, and it is $\infty$ iff there is none.
 
 **In the example** (@fig-table). $m$ runs up to $\hat m = 3$ and $\tau$ up to $T_{\rm hi} = 10$.
-For instance $G[2][8] = 7$: one landing in city 2 and one in city 3, of durations
-$3 + 5 = 8$. Replay the fill to see each cell computed from a cell of the row above.
+For instance $G[2][8] = 7$: one landing in city 2 and one in city 3, of durations $3 + 5 = 8$.
+Replay the fill to see each cell computed from a cell of the row above.
 
 ::: {#fig-table}
 ```{=html}
@@ -396,9 +378,9 @@ $3 + 5 = 8$. Replay the fill to see each cell computed from a cell of the row ab
 </div>
 ```
 
-The one-plane table $G[m][\tau]$ of the worked example: rows $m$, columns $\tau$. Hover over a
-cell, or focus it, to see the cell of row $m - 1$ it extends (orange outline) and a cheapest group.
-A dot marks the cells where $G[m][\cdot]$ drops, the only cells the staircase layout stores.
+The one-plane table $G[m][\tau]$ of the worked example: rows $m$, columns $\tau$. Hover over or
+focus a cell to see the cell of row $m - 1$ it extends (orange outline) and a cheapest group. Dots
+mark the cells where $G[m][\cdot]$ drops, the only cells the staircase layout stores.
 :::
 
 <details>
@@ -410,19 +392,18 @@ A dot marks the cells where $G[m][\cdot]$ drops, the only cells the staircase la
 
 **In the code.** `OnePlaneTable`
 ([`include/zeno/one_plane.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/one_plane.hpp))
-has two layouts. The dense one stores every cell; `zeno` uses it up to $2^{22}$ cells. Beyond, it stores for each $m$ only the Pareto points
-(load, cost) where $G[m][\cdot]$ drops, the dotted cells of the figure, so that memory does not
-depend on the magnitude of the durations; a lookup is then a binary search. Row $m$ of that layout
-comes from row $m - 1$ shifted by each city's $(d_i, c_i)$: these shifted staircases are already
-sorted by load, and a tournament of pairwise merges combines them (`table-merge`); with
-`--switches table-merge=off`, all the candidates are sorted together instead.
+has two layouts. The dense layout stores every cell; `zeno` uses it up to $2^{22}$ cells. Beyond
+that, the staircase layout stores for each $m$ only the Pareto points (load, cost) where
+$G[m][\cdot]$ drops, so that memory does not depend on the magnitude of the durations; a lookup is
+a binary search. Row $m$ comes from row $m - 1$ shifted by each city's $(d_i, c_i)$. The shifted
+staircases are already sorted by load, and a tournament of pairwise merges combines them
+(`table-merge`); with `--switches table-merge=off`, all the candidates are sorted together instead.
 
 ### Step 7. The bracket {#bracket}
 
-**Idea.** Before solving a level exactly, sandwich $E(T)$ between a cheap lower bound and a cheap
-upper bound, $L \le E \le U$. Both are knapsacks that combine small *gadgets* (a few planes with
-their groups) filled with $G$-optimal landings. Where the lower bound meets the upper bound, the
-level is settled.
+**Idea.** Before solving a level exactly, bound $E(T)$ cheaply from both sides, $L \le E \le U$.
+Both bounds are knapsacks over small *gadgets* (a few planes with their groups) filled with
+$G$-optimal landings. Where $L = U$, the level is settled.
 
 **The bounds.** A knapsack over planes and landings combines gadgets, with
 $\mathrm{For}[0][0] = 0$ and
@@ -441,17 +422,17 @@ over the gadgets of $q$ planes, $j$ landings and that cost; the bound is $\mathr
 {{< node "Proposition 6.4" >}}. Each gadget of $U$ is a link tree with one or two planes that
 satisfies (F1) and (F2), so its groups are admissible by Lemma 2.6.
 
-**In the example** (@fig-bracket). $L = U$ at every level: all seven levels are closed by the
-bracket, and `zeno --stats` reports `settled: bracket 7, pairs 0, chains 0, monotone 0, exact 0`.
+**In the example** (@fig-bracket). $L = U$ at every level: the bracket closes all seven, and
+`zeno --stats` reports `settled: bracket 7, pairs 0, chains 0, monotone 0, exact 0`.
 
-The *contrast instance* of the figure shows what an open level looks like: three cities with
-$d = (3, 5, 7)$ and $c = (10, 5, 1)$, $t = 4$ passengers and $p = 2$ planes
+The *contrast instance* of the figure has open levels: three cities with $d = (3, 5, 7)$ and
+$c = (10, 5, 1)$, $t = 4$ passengers and $p = 2$ planes
 ([`contrast.dat`](../algorithm/contrast.dat)), so $s = 6$ and the levels run from 9 to 21. At
 $T = 12$, the cheapest relaxed split is $\{2, 3\} \mid \{1, 1, 1, 1\}$, of cost 46: two even
-planes that share no city, so the split is not admissible (Lemma 2.3). The cheapest admissible
-split, $\{1, 1, 2\} \mid \{1, 1, 2\}$, costs $50 = U(12)$. Levels 12 and 14 stay open, and
-`zeno --stats` reports `settled: bracket 11, pairs 2`: `zeno` takes $U$ as exact there, since
-$p = 2$, and the certificate checks both levels with the exact program ([step 12](#certificates)).
+planes that share no city, so it is not admissible (Lemma 2.3). The cheapest admissible split,
+$\{1, 1, 2\} \mid \{1, 1, 2\}$, costs $50 = U(12)$. Levels 12 and 14 stay open, and
+`zeno --stats` reports `settled: bracket 11, pairs 2`: since $p = 2$, `zeno` takes $U$ as exact
+there, and the certificate checks both levels with the exact program ([step 12](#certificates)).
 
 ::: {#fig-bracket}
 ```{=html}
@@ -471,10 +452,10 @@ $p = 2$, and the certificate checks both levels with the exact program ([step 12
 </div>
 ```
 
-The bracket per level. For each level $T$, the aqua tick is $L(T)$, the orange tick $U(T)$ and
-the blue dot $E(T)$. On a closed level the three coincide; a shaded level is open. Switch between
-the worked example, where every level closes, and the contrast instance, where two levels stay
-open. Hover over a level for the groups behind each value.
+The bracket per level: the aqua tick is $L(T)$, the orange tick $U(T)$ and the blue dot $E(T)$. On
+a closed level the three coincide; a shaded level is open. Switch between the worked example, where
+every level closes, and the contrast instance, where two stay open. Hover over a level for the
+groups behind each value.
 :::
 
 <details>
@@ -484,26 +465,26 @@ open. Hover over a level for the groups behind each value.
 
 </details>
 
-**In the code.** `relaxedCost` computes $L$, and `forestCost(r, G, T, q)` runs the link-forest
-program of [step 8](#forest-dp) restricted to trees of at most $q$ planes
+**In the code.** `relaxedCost` computes $L$. `forestCost(r, G, T, q)` runs the link-forest program
+of [step 8](#forest-dp) on trees of at most $q$ planes
 ([`src/zeno/forest.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/forest.cpp)):
-with $q = 2$ it ranges over the same trees as the gadgets of $U$, and with $q = 3$ it gives a
-chains bound $U_3$ over trees of up to three planes. By default `relaxedFunction` and
-`forestFunction` compute $L$ and $U$ once for every level, as step functions of $T$
+$q = 2$ ranges over the same trees as the gadgets of $U$, and $q = 3$ gives a chains bound $U_3$
+over trees of up to three planes. By default `relaxedFunction` and `forestFunction` compute $L$ and
+$U$ once for all levels, as step functions of $T$
 ([`src/zeno/step_function.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/step_function.cpp));
 with `--switches step-functions=off`, `bracket()` computes them level by level, in parallel. In
-sweep mode, `bracket()` reads both on every level, and `chains()` adds $U_3$ on the levels left open when
-$q_{\max} = \min(p, t - p + 1)$, the largest tree `zeno` builds, is at least 3. Taking $U$ or $U_3$
-as exact for small $q_{\max}$ is an optimisation of the C++ solver, not a result of this page; the
-certificate of the run checks the front. Every value is checked to lie inside its bracket.
+sweep mode, `bracket()` reads both at every level, and `chains()` adds $U_3$ on the levels left open
+when $q_{\max} \ge 3$. Every value is checked to lie inside its bracket. Taking $U$ or $U_3$ as
+exact for small $q_{\max}$ is an optimisation of the C++ solver, not a result of this page
+(@fig-pipeline); the certificate of the run checks the front.
 
 ### Step 8. The link-forest DP {#forest-dp}
 
 **Idea.** When the bracket leaves a level open, `zeno` computes $E(T)$ exactly. By Lemma 2.6,
 $E(T)$ is the least cost of $p$ groups with $s$ landings in all, each within $T$, that carry a
-link forest. Root every tree at a plane. The group of a plane is then its free landings (an odd number $r$), plus one landing
-per child edge, plus one for the edge to its parent. The program builds such trees from the leaves
-up, attaching to each plane the subtrees that hang from it.
+link forest. Root every tree at a plane: the group of a plane is its free landings (an odd number
+$r$), one landing per child edge, and one for the edge to its parent. The program builds the trees
+from the leaves up, attaching to each plane the subtrees that hang from it.
 
 **Tables**, for one level $T$:
 
@@ -524,10 +505,9 @@ $$\mathrm{Ch}_q[\tau][j] = \min_{b,\ 1 \le q' \le q,\ j'} \big(\mathrm{Ch}_{q-q'
 with $\mathrm{Ch}_0[0][0] = 0$, and finally, with $\mathrm{For}[0][0] = 0$,
 $$\mathrm{For}[P][J] = \min_{1 \le q \le P,\ j} \big(\mathrm{For}[P - q][J - j] + \mathrm{Root}[q][j]\big).$$
 
-**Result** {{< node "Theorem 6.7" >}}. $\mathrm{For}[p][s] = E(T)$ when $1 \le p$. With a step
-counter, the program takes at most $30\,(n + 1)^2(p + 1)^2(t + 1)^2(T + 1)$ steps per level
-{{< node "Theorem 7.3" >}}. `zeno` caps the trees at $q_{\max}$ planes, an optimisation that the
-certificate of the run checks.
+**Result** {{< node "Theorem 6.7" >}}. $\mathrm{For}[p][s] = E(T)$ when $1 \le p$. Its number of
+steps is bounded [below](#complexity). `zeno` caps the trees at $q_{\max}$ planes, an optimisation
+that the certificate of the run checks.
 
 **In the example**, at $T = 8$. With $p = 2$, a tree is a single plane or a pair.
 
@@ -546,22 +526,22 @@ same groups and the same cost.
 
 **In the code.** `ForestProgram`
 ([`include/zeno/forest.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/forest.hpp),
-[`src/zeno/forest.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/forest.cpp)).
-Instead of dense arrays over $\tau$, it keeps the child items of a plane as Pareto staircases over
-$(\tau, \text{cost})$, so its work depends on the sizes of these staircases, not on the magnitude
-of $T$. `reconstruct()` returns an optimal `LinkForest`, which [step 11](#plans) turns into a plan.
-In sweep mode the exact program runs only where the bracket and monotonicity leave a level open.
-Since $E$ is non-increasing, a level between two settled levels $a < b$ has
-$E(b) \le E \le E(a)$, which tightens its bracket, and equal values at both ends settle every level
-between them (`monotone` in `--stats`). `bisect()` evaluates up to `threads` evenly spaced open
-levels exactly, and recurses on the pieces.
+[`src/zeno/forest.cpp`](https://github.com/aquemy/ZenoSolver/blob/master/src/zeno/forest.cpp))
+keeps the child items of a plane as Pareto staircases over $(\tau, \text{cost})$, not dense arrays
+over $\tau$, so its work depends on the sizes of these staircases, not on the magnitude of $T$.
+`reconstruct()` returns an optimal `LinkForest`, which [step 11](#plans) turns into a plan. In
+sweep mode the exact program runs only where the bracket and monotonicity leave a level open: since
+$E$ is non-increasing, a level between two settled levels $a < b$ has $E(b) \le E \le E(a)$, which
+tightens its bracket, and equal values at both ends settle every level between them (`monotone` in
+`--stats`). `bisect()` evaluates up to `threads` evenly spaced open levels exactly, and recurses on
+the pieces.
 
 ### Step 9. The σ-DP {#sigma-dp}
 
-**Idea.** A second exact method works with parity matrices directly. Process the planes one at a
-time, choosing for each its number of landings and its row of the parity matrix, and remember only
-the set $\sigma$ of cities whose column has an odd number of ones so far. At the end, $\sigma$ must
-be empty, which is (h3). Some parity matrix touches few cities, so $\sigma$ stays small.
+**Idea.** A second exact method works on parity matrices directly. It processes the planes one at a
+time, choosing for each its number of landings and its row of the parity matrix, and keeps only the
+set $\sigma$ of cities whose column has an odd number of ones so far. At the end $\sigma$ must be
+empty, which is (h3). Some parity matrix touches few cities, so $\sigma$ stays small.
 
 **Results.**
 
@@ -589,27 +569,26 @@ $E$ with it, or with the link-forest DP when `useTreeDP` estimates that cheaper
 
 ### Step 10. Finding the breakpoints {#breakpoints}
 
-**Idea.** Proposition 6.3 needs $E$ only where it drops. Since $E$ is non-increasing
-(Lemma 6.2), an interval of levels whose two ends have equal values is constant and holds no
-breakpoint, so a search can skip it whole. The verified solver searches the same way, and its proof
-shows that splitting intervals finds the same points as scanning every level
-{{< node "Theorem 6.9" >}}.
+**Idea.** Proposition 6.3 needs $E$ only where it drops. Since $E$ is non-increasing (Lemma 6.2), an
+interval of levels with equal values at both ends holds no breakpoint, and a search can skip it.
+The verified solver searches the same way; its proof shows that splitting intervals finds the same
+points as scanning every level {{< node "Theorem 6.9" >}}.
 
 **The search** `breakpoints`
-([`include/zeno/breakpoints.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/breakpoints.hpp)).
-It starts from $E(T_{\rm lo})$ and from $E(T_{\rm hi})$, which `zeno` takes to be $s\,c_{\min}$.
-Every open interval $(a, b)$ with $E(a) > E(b)$ is split at up to `threads` evenly spaced levels,
-evaluated in parallel; pieces with equal ends are dropped, and a piece $(a, a + 1)$ has its
-breakpoint at $a + 1$. Each level is evaluated by the cascade of @fig-pipeline: $L$ and $U$, then
-$U_3$, then the exact program, each only if the previous ones do not settle it.
+([`include/zeno/breakpoints.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/breakpoints.hpp))
+starts from $E(T_{\rm lo})$ and $E(T_{\rm hi})$, which `zeno` takes to be $s\,c_{\min}$. Every open
+interval $(a, b)$ with $E(a) > E(b)$ is split at up to `threads` evenly spaced levels, evaluated in
+parallel; pieces with equal ends are dropped, and a piece $(a, a + 1)$ has its breakpoint at
+$a + 1$. Each level is evaluated by the cascade of @fig-pipeline: $L$ and $U$, then $U_3$, then the
+exact program, each only if the previous ones do not settle it.
 
 `--levels sweep` brackets every level and runs the exact program only where needed
 ([step 8](#forest-dp)); `--levels search` runs the search above; the default, `auto`, sweeps up to
 $2^{12}$ levels and searches beyond.
 
-**In the example.** Seven levels: `auto` sweeps them. With `--levels search --threads 1`, `zeno`
+**In the example.** `auto` sweeps the seven levels. With `--levels search --threads 1`, `zeno`
 evaluates $T = 4$, then $7$, then $5$ and $8$, then $6$ and $9$; $T = 10$ is $T_{\rm hi}$. On so
-few levels the search saves nothing. It pays off on ranges of thousands of levels with few
+few levels the search saves nothing; it pays off on ranges of thousands of levels with few
 breakpoints.
 
 ### Step 11. Plans {#plans}
@@ -624,11 +603,10 @@ tree. Every plane flies, in this order:
 3. if it has a parent edge labelled $a$, its *pick-up* $C_G \to a \to C_G$, leaving city $a$ once
    the passenger its parent dropped there has arrived.
 
-No drop-off and no crossing ever waits. A plane picks up at most once, from its parent, whose
-drop-offs come first; the timing argument of the theorem shows that each pick-up ends by the
-larger load of the two planes. So every plane flies exactly $\ell(X_k)$ and the makespan is
-$\max_k \ell(X_k)$. A forest with $N$ edges hands off $N$ passengers, and the crossings carry the
-other $t - N$.
+No drop-off and no crossing waits. A plane picks up at most once, from its parent, whose drop-offs
+come first; the timing argument of the theorem shows that each pick-up ends by the larger load of
+the two planes. So every plane flies exactly $\ell(X_k)$ and the makespan is $\max_k \ell(X_k)$. A
+forest with $N$ edges hands off $N$ passengers; the crossings carry the other $t - N$.
 
 **In the example.** The plan of $(14, 16)$, as `zeno --plans` prints it; a leg reads
 `from->to[depart,arrive]`, followed by the passenger it carries:
@@ -703,16 +681,16 @@ The contrast instance needs `forest` exactly at its two open levels, $T^\star = 
 ## Non-symmetric instances {#nonsymmetric}
 
 When $d \ne \bar d$, the duration of a landing depends on how it is flown, and step 1 no longer
-gives the front. `zeno` then computes a *certified bracket* instead (`solveBracket`,
+gives the front. `zeno` then computes a *certified bracket* (`solveBracket`,
 [`include/zeno/ns.hpp`](https://github.com/aquemy/ZenoSolver/blob/master/include/zeno/ns.hpp)).
 
-**Roles.** A landing in city $i$ is flown as a *crossing* $C_I \to i \to C_G$ or back, which lasts
-$d_i + \bar d_i$; as a *drop-off* $C_I \to i \to C_I$, which lasts $2d_i$; or as a *pick-up*
-$C_G \to i \to C_G$, which lasts $2\bar d_i$. A *role configuration* gives every plane its
+**Roles.** A landing in city $i$ is flown as a *crossing* ($C_I \to i \to C_G$ or back, lasting
+$d_i + \bar d_i$), a *drop-off* ($C_I \to i \to C_I$, lasting $2d_i$) or a *pick-up*
+($C_G \to i \to C_G$, lasting $2\bar d_i$). A *role configuration* gives every plane its
 drop-offs, pick-ups and crossings, with an odd number of crossings per plane and, city by city, as
 many drop-offs as pick-ups. The *role load* $\lambda_k$ of plane $k$ sums the durations of its
-roles {{< node "Definition 5.1" >}}. A *scheduled configuration* also orders the drop-offs and the
-pick-ups of every plane and matches every pick-up to a drop-off in its city; its *template value*
+roles {{< node "Definition 5.1" >}}. A *scheduled configuration* also orders each plane's drop-offs
+and pick-ups and matches every pick-up to a drop-off in its city. Its *template value*
 $M_{\rm tmpl}$ is the larger of the largest role load and of the longest chain from a drop-off,
 through its passenger, to the end of the matched pick-up plane {{< node "Definition 5.2" >}}.
 
@@ -720,13 +698,13 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
 
 - Under (A1-NS), central flights at least as long as $\min(d_i + d_j,\ \bar d_i + \bar d_j)$,
   every plan with cost $C$ and makespan $M$ gives a role configuration with $2t - p$ landings,
-  cost at most $C$, and role loads at most $M$ {{< node "Corollary 5.4" >}}. So the least cost of
-  a role configuration within a load bound is a lower bound.
-- A configuration need not fly within its largest role load: a pick-up can reach a city before the
-  passenger it collects has been dropped there, and wait. That waiting can be harmful. On an
-  instance with two cities, the cheapest role configuration with loads at most 73 costs 14, while
-  no plan of makespan at most 73 costs less than 18 {{< node "Proposition 5.7" >}}. Role loads
-  alone do not give the front.
+  cost at most $C$ and role loads at most $M$ {{< node "Corollary 5.4" >}}. The least cost of a
+  role configuration within a load bound is therefore a lower bound.
+- A configuration need not fly within its largest role load: a pick-up can reach a city before its
+  passenger has been dropped there, and wait. This waiting can be harmful: on an instance with two
+  cities, the cheapest role configuration with loads at most 73 costs 14, while no plan of makespan
+  at most 73 costs less than 18 {{< node "Proposition 5.7" >}}. Role loads alone do not give the
+  front.
 - The *template* of a valid scheduled configuration (drop-offs first, then crossings, then
   pick-ups, each waiting for its passenger) is a feasible plan of makespan exactly $M_{\rm tmpl}$,
   whatever the central flights {{< node "Lemma 5.5" >}}.
@@ -737,25 +715,25 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
   $d_{ij} \ge |d_i - d_j|$ and $d_{ij} \ge |\bar d_i - \bar d_j|$, which the triangle inequality
   implies, and the instance is *aligned*: no two cities $x$, $y$ with $d_x < d_y$ and
   $\bar d_y < \bar d_x$ {{< node "Theorem 5.12" >}}, {{< node "Corollary 5.13" >}}. With a crossed
-  pair it can fail {{< node "Example 5.10" >}}. `checkFlights` tests both hypotheses, so the solver
-  counts the bounds below as proved under (A1-NS), or under (T) for an aligned instance, and under
-  neither reports the gaps they close as unproved.
+  pair it can fail {{< node "Example 5.10" >}}. `checkFlights` tests both hypotheses. The bounds
+  below count as proved under (A1-NS), or under (T) for an aligned instance; under neither, `zeno`
+  reports the gaps they close as unproved.
 
 **The bracket.**
 
 1. *Upper points.* Plans built from link forests in which every plane picks up at most once, or,
    by time reversal, drops off at most once, and from the cheapest balanced role configurations
    found inside gaps. All are scheduled and simulated with their waiting, so every printed point is
-   a real plan. With one passenger more than planes ($t = p + 1$), two planes or more and central
-   flights that violate (A1-NS), also the plans of the *run configurations* of
+   a real plan. For $t = p + 1$, two planes or more and central flights that violate (A1-NS), also
+   the plans of the *run configurations* of
    [`doc/theory/guarantees.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md)
    (Definition 7.5), which may fly between central cities: a return route
    $C_G \to y_1 \to \dots \to y_k \to C_I$ through distinct cities, flown empty in pieces by at
    most $p$ planes, with a city for every crossing from $C_I$ to $C_G$. The least makespan of each
    is a longest path over the flights of its route, and its plan is simulated with its central
-   flights. They add points and no bound; the enumeration stops at the `runWork` limit
-   ([command line](cli.qmd#limits)), and E17 measures what they add
-   ([results](../results.qmd#run-configs)).
+   flights. These plans add points and no bound. Their enumeration stops at the `runWork` limit
+   ([command line](cli.qmd#limits)); the [results page](../results.qmd#run-configs) measures what
+   they add.
 2. *Lower bounds per gap*, for every plan of makespan below the next point:
    - `relaxed`: the relaxation of {{< node "Lemma 3.5" text="Lemma 3.5" >}} with each landing
      weighted $\min(2d_i, 2\bar d_i)$, which needs no assumption on central flights;
@@ -773,52 +751,45 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
      `searchWork`, and is the kind that closes the gap of Proposition 5.7, opened by harmful
      waiting;
    - `price`: last, under the hub triangles (T), on the gaps that no bound holding for the table
-     certifies. Prices $\mu$ on the flights and a denominator $q$: each plane pays $q$ times the
-     landing costs of its walk minus the prices of its flights, within the makespan, and each
-     passenger the prices of a route, so every plan within the level costs at least
+     certifies. Given prices $\mu$ on the flights and a denominator $q$, each plane pays $q$ times
+     the landing costs of its walk minus the prices of its flights, within the makespan, and each
+     passenger pays the prices of a route; so every plan within the level costs at least
      $\lceil (p\,V + t\,\rho)/q\rceil$ {{< node "Proposition 3.8" >}}. `zeno` finds the prices on
      the least table that (T) allows by solving the linear program whose optimum is the best price
      bound at the level: planes over walks, passengers over routes, one row per flight, the prices
-     being the duals of the flights' rows. It solves it by column generation in floating point
-     (`solvePriceProgram`): a walk enters from the dynamic program over the times, a route from a
+     being the duals of the flights' rows. `solvePriceProgram` solves it by column generation in
+     floating point: a walk enters from the dynamic program over the times, a route from a
      shortest route. The programs of a front's gaps run one after the other, each from the basis of
      the one before, within a work limit that does not read the clock (`priceProgramWork`,
      [command line](cli.qmd#limits)). The prices of a basis are fractions, stated with the least
      denominator $q$ up to 1000 that makes them integers, or else rounded for the ascent's
-     denominators below. Where a program stops at its limit,
-     `zeno` searches the prices by supergradient ascent with Polyak steps towards the gap's cost
-     instead (at most 1000 iterations, on the times divided by the gcd of the durations), rounded
-     for $q \in \{1, 2, 3, 4, 6, 8, 12\}$. Every set of prices is evaluated on the least table
-     exactly as the checkers do, $V$ by dynamic programming over the times, $\rho$ by Bellman–Ford,
-     every inequality checked, and used only if that exact bound reaches the gap's cost: the
-     floating point decides only which prices are tried. A level whose dynamic program exceeds the
-     size caps is skipped. The price bound does not see harmful waiting: the route bound drops the
-     passengers' times. E19 measures the program against the ascent alone
-     ([results](../results.qmd#price-program)).
+     denominators below. Where a program stops at its limit, `zeno` instead searches the prices by
+     supergradient ascent with Polyak steps towards the gap's cost (at most 1000 iterations, on
+     the times divided by the gcd of the durations), rounded for $q \in \{1, 2, 3, 4, 6, 8, 12\}$.
+     Every set of prices is evaluated on the least table exactly as the checkers do ($V$ by
+     dynamic programming over the times, $\rho$ by Bellman–Ford, every inequality checked) and
+     used only if that exact bound reaches the gap's cost: floating point decides only which
+     prices are tried. A level whose dynamic program exceeds the size caps is skipped. The price
+     bound does not see harmful waiting: the route bound drops the passengers' times. The
+     [results page](../results.qmd#price-program) compares the program with the ascent alone.
 
    The fastest makespan has the same bounds, at the level just below the fastest point, and one
    more, the *work bound* {{< node "Proposition 3.7" >}}. Every passenger must be carried from
-   $C_I$ to $C_G$, at least $\Phi$ apart, $\Phi$ the shortest route between the two hubs in the
-   instance's central table; a plane that ends in $C_G$ climbs at most $\Phi$ more than it descends,
-   within the makespan $M$. So $pM \ge (2t - p)\Phi$, and no plan is faster than
+   $C_I$ to $C_G$, at least $\Phi$ apart, $\Phi$ being the shortest route between the hubs in the
+   instance's central table; a plane that ends in $C_G$ climbs at most $\Phi$ more than it
+   descends, within the makespan $M$. So $pM \ge (2t - p)\Phi$, and no plan is faster than
    $W = \lceil (2t - p)\Phi/p\rceil$, whatever the central flights. `zeno` reports $W$ and the
-   $\Phi$ it used, and counts the fastest point as certified when the fastest plan takes $W$. On
-   150 random instances with a crossed pair, within the triangle inequality, where only lemma R and
-   $W$ count, the fastest point is now certified on 101 instead of 7
-   ([E13](../results.qmd#work)). When neither certifies it, under (T), the price bound with the
-   weights $-\mu$ may prove that no plan is faster than the fastest point. On 150 random crossed
-   instances within (T), the price bound certifies 165 of the 211 gaps and 33 of the 42 fastest
-   points left uncertified, and 55 more fronts become exact; it never exceeds the least cost of all
-   plans, and adds under 2 ms per instance
-   ([E14](https://github.com/aquemy/ZenoSolver/tree/master/experiments/results/E14_price_bound),
-   with the supergradient ascent alone, before the linear program).
+   $\Phi$ it used, and counts the fastest point as certified when the fastest plan takes $W$. When
+   neither the other bounds nor $W$ certify it, under (T), the price bound with the weights $-\mu$
+   may prove that no plan is faster than the fastest point. The results page measures what
+   [the work bound](../results.qmd#work) and [the price bound](../results.qmd#price) add.
 
    If the Lean checker accepts a certificate of version 2, its points are the front for every table
    of central flights satisfying (A1-NS) when the certificate lists that assumption
    {{< node "Theorem 8.7" >}}, and for every table satisfying (T) when it lists `T+AL`, the checker
    having tested that the durations are aligned {{< node "Theorem 8.8" >}}. A certificate holds no
-   central table, so its kind `fastest work` uses $\Phi = \min_i (d_i + \bar d_i)$, which is the
-   shortest route under (T): it lists `T`, and is sound for every table that satisfies (T)
+   central table, so its kind `fastest work` uses $\Phi = \min_i (d_i + \bar d_i)$, the shortest
+   route under (T): it lists `T`, and is sound for every table that satisfies (T)
    {{< node "Theorem 8.9" >}}. Its kind `price`, for gaps and for the fastest point, carries the
    level, the denominator and the prices; the checkers recompute the walk and route bounds on the
    least table that (T) allows and check them, so it lists `T` (or `T+AL`) too
@@ -826,11 +797,11 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    those flights, and its points are the front for every table that agrees with them and satisfies
    the listed assumptions {{< node "Theorem 8.12" >}}.
 3. *Report.* The front is exact when the fastest makespan is certified, every gap is closed, and a
-   certificate can state the bounds: one that rests on the work bound of a central table that
-   violates (T) cannot, so `zeno` says that the bounds close the front but does not report it exact.
-   Otherwise `zeno` lists each open gap with its proved lower bound and the reason it stays open,
-   rather than print a front it cannot prove ([command line](cli.qmd#front)). The refinement of
-   open gaps stops after `refineSeconds`.
+   certificate can state the bounds. A certificate cannot state the work bound of a central table
+   that violates (T): then `zeno` says that the bounds close the front but does not report it
+   exact. Otherwise `zeno` lists each open gap with its proved lower bound and the reason it stays
+   open, rather than print a front it cannot prove ([command line](cli.qmd#front)). The refinement
+   of open gaps stops after `refineSeconds`.
 
 On 1,800 random tiny non-symmetric instances checked against a brute-force oracle, every bracket
 closes and equals the oracle's front
@@ -861,9 +832,9 @@ $(2t - p)\,d_{\max}$: pseudo-polynomial in the durations.
   these cited results, deciding $M(X) \le 2T$ is strongly NP-hard when $p$ is part of the input,
   and NP-hard for $p = 2$. So, unless P = NP, a method that fixes the multiset first and then
   schedules it in polynomial time, for instance greedily with the longest landing first onto the
-  least-loaded plane, cannot be exact in general. The greedies of both earlier papers do miss front
-  points {{< node "Proposition 4.8" >}}. The link-forest DP never fixes the multiset: it chooses
-  the landings and their split together.
+  least-loaded plane, cannot be exact in general. Two such greedy schedulers do miss front points
+  {{< node "Proposition 4.8" >}}. The link-forest DP never fixes the multiset: it chooses the
+  landings and their split together.
 
 Theorem 7.3 counts the steps of the Lean program with dense tables. The C++ solver uses staircase
 layouts and the breakpoint search; its measured scaling is on the [results](../results.qmd) and
@@ -877,15 +848,14 @@ With `build/release/zeno` built ([installation](install.qmd)), from the reposito
 python3 site/gen_algorithm.py
 ```
 
-The script needs nothing else. For the worked example and the contrast instance, it recomputes
-from their definitions the table $G$, and at every level $L$, $U$, $U_3$, and $E$ three ways: by
-the link-forest DP, by the σ-DP, and by brute force over every partition of every multiset of $s$
+The script needs nothing else. For the worked example and the contrast instance, it recomputes the
+table $G$ from the definitions and, at every level, $L$, $U$, $U_3$, and $E$ three ways: by the
+link-forest DP, by the σ-DP, and by brute force over every partition of every multiset of $s$
 landings, with the parity matrix of Definition 2.1 deciding admissibility. It checks that these
 agree with one another and with `zeno`: the breakpoints of $E$ are the front `zeno` prints, the
-levels the bracket closes are those `--stats` counts, the gap kinds are those of the certificate
-`zeno` writes, and every number this page quotes still holds. It then writes the data of the
-figures and the tables into `site/algorithm/`. The three drawings are hand-made SVG files in the
-same directory.
+levels the bracket closes are those `--stats` counts, the gap kinds are those of `zeno`'s
+certificate, and every number this page quotes holds. It then writes the data of the figures and
+the tables into `site/algorithm/`. The three drawings are hand-made SVG files in the same directory.
 
 ```{=html}
 <script src="../js/algorithm.js"></script>

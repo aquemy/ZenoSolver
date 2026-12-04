@@ -31,7 +31,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../instances/generator.html" rel="next">
-<link href="../instances/evaluate.html" rel="prev">
+<link href="../instances/index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -289,18 +289,6 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../problem.html"> 
-<span class="menu-text">Problem</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../paper/index.html"> 
-<span class="menu-text">Paper</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
-<span class="menu-text">Instances</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-benchmark" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Benchmark</span>
@@ -311,11 +299,23 @@ window.Quarto = {
  <span class="dropdown-text">Suite v1</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../instances/evaluate.html">
+ <span class="dropdown-text">Plans and scoring</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../suite/index.html">
  <span class="dropdown-text">All versions</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../problem.html"> 
+<span class="menu-text">Problem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../instances/index.html" aria-current="page"> 
+<span class="menu-text">Instances</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../solver/install.html"> 
 <span class="menu-text">Solver</span></a>
@@ -382,12 +382,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../instances/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Instances</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../instances/evaluate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluate a planner</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -467,23 +461,17 @@ window.Quarto = {
 
 <section id="the-model" class="level2">
 <h2 class="anchored" data-anchor-id="the-model">The model</h2>
-<p>A MultiZenoTravel instance (<a href="../proofs.html#node-definition-1-1">§1.1 of the note</a>) has</p>
-<ul>
-<li>two hubs, the initial city <span class="math inline">\(C_I\)</span> and the goal city <span class="math inline">\(C_G\)</span>, and <span class="math inline">\(n\)</span> central cities <span class="math inline">\(1, \dots, n\)</span>;</li>
-<li>flights between a hub and a central city: <span class="math inline">\(C_I\)</span>–<span class="math inline">\(i\)</span> lasts <span class="math inline">\(d_i\)</span>, <span class="math inline">\(i\)</span>–<span class="math inline">\(C_G\)</span> lasts <span class="math inline">\(\bar d_i\)</span>, in both directions. There is no flight <span class="math inline">\(C_I\)</span>–<span class="math inline">\(C_G\)</span>. Central-to-central flights may exist;</li>
-<li>a landing cost <span class="math inline">\(c_i\)</span> in central city <span class="math inline">\(i\)</span> (landing in a hub is free);</li>
-<li><span class="math inline">\(p\)</span> planes and <span class="math inline">\(t \ge p\)</span> passengers, all in <span class="math inline">\(C_I\)</span> at time 0. A plane carries at most one passenger, and boarding and debarking take no time.</li>
-</ul>
-<p>A plan flies every passenger to <span class="math inline">\(C_G\)</span> and ends every plane in <span class="math inline">\(C_G\)</span>. Its <strong>cost</strong> is the sum of its landing costs and its <strong>makespan</strong> the time the last plane reaches <span class="math inline">\(C_G\)</span>. The front is the set of Pareto-optimal (cost, makespan) pairs over all plans, which may wait anywhere, hand passengers over anywhere, and use central flights (<a href="../proofs.html#node-definition-1-2">§1.2</a>). Every plan lands at least <span class="math inline">\(s = 2t - p\)</span> times in central cities (<a href="../proofs.html#node-lemma-3-5">Lemmas 3.3 and 3.5</a>).</p>
-<p>What <code>zeno</code> stores is <code>d</code>, <code>dbar</code>, <code>c</code>, <code>t</code> and <code>p</code>; durations, costs and times are non-negative integers. The assumptions (<a href="../proofs.html#node-definition-1-4">§1.4</a>) are</p>
+<p>An instance has two hubs <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span>, <span class="math inline">\(n\)</span> central cities, durations <span class="math inline">\(d_i\)</span> (<span class="math inline">\(C_I\)</span>–<span class="math inline">\(i\)</span>) and <span class="math inline">\(\bar d_i\)</span> (<span class="math inline">\(i\)</span>–<span class="math inline">\(C_G\)</span>), landing costs <span class="math inline">\(c_i\)</span>, <span class="math inline">\(p\)</span> planes and <span class="math inline">\(t \ge p\)</span> passengers (<a href="../proofs.html#node-definition-1-1">Definition 1.1</a>). The <a href="../problem.html#model">problem page</a> describes the model and its plans. Plans may wait anywhere, hand passengers over anywhere, and fly between central cities (<a href="../proofs.html#node-definition-1-2">Definition 1.2</a>). Every plan lands at least <span class="math inline">\(s = 2t - p\)</span> times in central cities (<a href="../proofs.html#node-lemma-3-5">Lemmas 3.3 and 3.5</a>).</p>
+<p><code>zeno</code> stores <code>d</code>, <code>dbar</code>, <code>c</code>, <code>t</code>, <code>p</code>, and optionally a table of central flights <span class="math inline">\(d_{ij}\)</span>. Durations, costs and times are non-negative integers. The assumptions (<a href="../proofs.html#node-definition-1-4">Definition 1.4</a>, <a href="../proofs.html#node-definition-1-8">Definition 1.8</a>) are:</p>
 <ul>
 <li><strong>(S)</strong>, symmetry: <span class="math inline">\(d_i = \bar d_i\)</span> for every city. Every instance the generator builds without <code>-E</code>/<code>-W</code> is symmetric;</li>
-<li><strong>(A1)</strong>, under (S): central flights are no faster than through a hub, <span class="math inline">\(d_{ij} \ge d_i + d_j\)</span>. Every PDDL problem <code>zeno</code> writes satisfies it (central flights last <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>);</li>
+<li><strong>(A1)</strong>, under (S): central flights are no faster than through a hub, <span class="math inline">\(d_{ij} \ge d_i + d_j\)</span>. Without a central table, <code>zeno</code> makes a central flight last <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>, which satisfies (A1) and (A1-NS);</li>
 <li><strong>(A1-NS)</strong>, the non-symmetric version: <span class="math inline">\(d_{ij} \ge \min(d_i + d_j, \bar d_i + \bar d_j)\)</span>;</li>
-<li><strong>(T)</strong>, the hub triangles: <span class="math inline">\(d_{ij} \ge |d_i - d_j|\)</span> and <span class="math inline">\(d_{ij} \ge |\bar d_i - \bar d_j|\)</span>, the triangles of (AΔ) through <span class="math inline">\(C_I\)</span> and through <span class="math inline">\(C_G\)</span>. An instance is <strong>aligned</strong> when no two cities <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> have <span class="math inline">\(d_x &lt; d_y\)</span> and <span class="math inline">\(\bar d_y &lt; \bar d_x\)</span>;</li>
-<li><strong>(AΔ)</strong>, the triangle inequality on the flights that exist: <span class="math inline">\(\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)\)</span>.</li>
+<li><strong>(H)</strong>, the hub triangles through <span class="math inline">\(C_I\)</span>: <span class="math inline">\(d_{ij} \ge |d_i - d_j|\)</span>. (A1) and (AΔ) both imply it;</li>
+<li><strong>(T)</strong>, the hub triangles through both hubs: <span class="math inline">\(d_{ij} \ge |d_i - d_j|\)</span> and <span class="math inline">\(d_{ij} \ge |\bar d_i - \bar d_j|\)</span>. An instance is <strong>aligned</strong> when no two cities <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> have <span class="math inline">\(d_x &lt; d_y\)</span> and <span class="math inline">\(\bar d_y &lt; \bar d_x\)</span>;</li>
+<li><strong>(AΔ)</strong>, the triangle inequality on the flights that exist: <span class="math inline">\(\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)\)</span>. Metric instances satisfy it.</li>
 </ul>
-<p>The front <code>zeno</code> prints is exact for symmetric instances under (A1), and by the note’s <a href="../proofs.html#node-theorem-4-5">Theorem 4.5</a> under (AΔ) as well. For non-symmetric ones it is exact wherever the certified bracket closes, under (A1-NS) when a bound needs it, or under (T) for an aligned instance (the note’s <a href="../proofs.html#node-theorem-5-12">Theorem 5.12</a>); <a href="../solver/cli.html#front">command line</a>. Whatever the central flights, no plan is faster than the work bound <span class="math inline">\(\lceil (2t - p)\Phi/p\rceil\)</span>, <span class="math inline">\(\Phi\)</span> the shortest route from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span> (<a href="../proofs.html#node-proposition-3-7">Proposition 3.7</a>); under (T) the shortest route crosses a single city, so <span class="math inline">\(\Phi = \min_i (d_i + \bar d_i)\)</span>, which is what a certificate that lists the assumption <code>T</code> states (<a href="../proofs.html#node-theorem-8-9">Theorem 8.9</a>).</p>
+<p>Which assumptions make the front exact is on <a href="../problem.html#proved">What is proved</a>; what <code>zeno</code> reports in each case is on the <a href="../solver/cli.html#front">command line</a> page. Whatever the central flights, no plan is faster than the work bound <span class="math inline">\(\lceil (2t - p)\Phi/p\rceil\)</span>, where <span class="math inline">\(\Phi\)</span> is the shortest route from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span> (<a href="../proofs.html#node-proposition-3-7">Proposition 3.7</a>). Under (T) the shortest route crosses a single city, so <span class="math inline">\(\Phi = \min_i (d_i + \bar d_i)\)</span>, which is what a certificate that lists the assumption <code>T</code> states (<a href="../proofs.html#node-theorem-8-9">Theorem 8.9</a>).</p>
 </section>
 <section id="data-files" class="level2">
 <h2 class="anchored" data-anchor-id="data-files">Data files</h2>
@@ -497,14 +485,15 @@ window.Quarto = {
 3 11
 5 1</code></pre>
 <p>This is the instance of <a href="../proofs.html#node-proposition-5-7" title="Theory note, §5">Proposition 5.7</a> <span class="badge ok">machine-checked</span> (<code>zeno -n 2 -t 7 -p 4 -d prop65.dat</code>), on which waiting is harmful. A 3-line file with equal first and second lines is symmetric.</p>
+<p><strong>Central flights, optional:</strong> after either layout, a line <code>central</code> and <span class="math inline">\(n\)</span> lines of <span class="math inline">\(n\)</span> durations, the table <span class="math inline">\(d_{ij}\)</span>. It must be symmetric, with a zero diagonal. Without it, central flights take the default above. An example is the aligned instance on the <a href="../instances/known-fronts.html#checked">known fronts</a> page.</p>
 <p>Reading rules (<code>src/zeno/legacy_input.cpp</code>):</p>
 <ul>
-<li>tokens are separated by whitespace, and every non-blank line must have exactly <span class="math inline">\(n\)</span> of them; blank lines are skipped, so a trailing newline or blank line is harmless (the golden instance <code>trailing-newline</code> checks it);</li>
+<li>tokens are separated by whitespace. Every non-blank line other than <code>central</code> must have exactly <span class="math inline">\(n\)</span> of them. Blank lines are skipped, so a trailing newline or blank line is harmless (the golden instance <code>trailing-newline</code> checks it);</li>
 <li>each token is read as an integer (<code>std::stoi</code>): <code>3.7</code> reads as 3, and a token that does not start with a number is an error;</li>
-<li>the file must have 2 or 3 non-blank lines;</li>
-<li>every value is then multiplied by <code>-r</code> (default 1) and truncated toward zero, as for generated instances, and negative values are rejected.</li>
+<li>the file must have 2 or 3 non-blank lines before <code>central</code>, and <span class="math inline">\(n\)</span> after it;</li>
+<li>every value, central flights included, is then multiplied by <code>-r</code> (default 1) and truncated toward zero, as for generated instances. Negative values are rejected.</li>
 </ul>
-<p>A data file is read <strong>as written</strong>: the first line holds durations and the last line costs, in any order of the cities, and the order of the cities does not change the front. <code>zeno generate</code> writes an instance in this format (<a href="../solver/cli.html#generate">command line</a>), so its output reads back as the same instance.</p>
+<p>A data file is read <strong>as written</strong>: the first line holds durations and the cost line comes last before <code>central</code>, in any order of the cities. The order of the cities does not change the front. <code>zeno generate</code> writes an instance in this format, central table included (<a href="../solver/cli.html#generate">command line</a>), so its output reads back as the same instance.</p>
 
 
 </section>
@@ -924,8 +913,8 @@ window.Quarto = {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../instances/evaluate.html" class="pagination-link" aria-label="Evaluate a planner">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Evaluate a planner</span>
+      <a href="../instances/index.html" class="pagination-link" aria-label="Instances">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Instances</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

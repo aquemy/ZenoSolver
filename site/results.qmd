@@ -3,168 +3,158 @@ title: "Results"
 subtitle: "Correctness checks and timings, computed from the committed baselines"
 ---
 
-Every number on this page is computed when the site is built (`site/gen_pages.py`), from the JSON
-baselines committed under `bench/baselines/` and the experiment summaries under
-`experiments/results/`. None is typed by hand.
+The tables of this page are generated when the site is built (`site/gen_pages.py`), from the JSON
+baselines under `bench/baselines/` and the experiment summaries under `experiments/results/`. None
+is typed by hand. Several experiments compare `zeno` with the *flow model*: an independent model of
+all plans, central flights included, solved by CP-SAT, and also by HiGHS on the aligned instances.
 
 {{< include _results-meta.md >}}
 
 ## Correctness
 
-- **Golden fronts.** `zeno` reproduces all 27 fronts of the brute-force oracle
-  ([golden suite](instances/suites.qmd#golden)), including instances on which a greedy schedule of
-  the landings is not optimal ({{< node "Proposition 4.8" >}}).
-- **Every level.** `ut-zeno-core` compares the value of every level, the bracket order
-  $L \le E \le U_3 \le U$ and the front with an independent enumeration oracle on random instances.
+- **Golden fronts.** `zeno` reproduces the 27 fronts of the brute-force oracle
+  ([golden instances](instances/suites.qmd#golden)), including instances on which a greedy schedule
+  of the landings is not optimal ({{< node "Proposition 4.8" >}}).
+- **Every level.** On random instances, `ut-zeno-core` checks the value of every level, the bracket
+  order $L \le E \le U_3 \le U$ and the front against an independent enumeration oracle.
 - **Non-symmetric.** On 1,800 tiny random non-symmetric instances, every bracket closes and equals
   the oracle's front.
 - **Two solvers, one front.** The Lean solver `zeno-front`, whose output is proved to be the front,
-  gives the same front as `zeno front` on every suite instance (table below). CI compares the two on
-  the golden, quick and three regime instances.
-- **Certificates.** CI writes certificates for the golden and random instances with `zeno` and has
-  both checkers verify them. The Lean checker accepts the certificates of all 66 suite instances.
+  gives the same front as `zeno front` on all 66 test and timing instances (table below). CI
+  compares the two on the golden, quick and three regime instances.
+- **Certificates.** CI writes certificates for the golden and random instances with `zeno`, and both
+  checkers verify them. The Lean checker accepts the certificates of all 66 test and timing
+  instances.
 
 ## Aligned instances {#aligned}
 
 On an aligned instance whose central flights satisfy the hub triangles (T), central flights do not
-change the front ({{< node "Theorem 5.12" >}}, [what is proved](problem.qmd#proved)). Two
-experiments compare `zeno` and the theorem with an independent flow model of all plans, central
-flights included, solved by HiGHS and CP-SAT, on tiny random non-symmetric instances ($n \le 4$,
-$t \le 6$). Their numbers come from `experiments/results/E11_aligned_conjecture/summary.json` and
-`E12_aligned_fronts/summary.json`:
+change the front ({{< node "Theorem 5.12" >}}, [what is proved](problem.qmd#proved)). On tiny random
+non-symmetric instances ($n \le 4$, $t \le 6$), E11 compares the flow model's fronts with and
+without central flights, on aligned instances and on a crossed control; E12 compares the front
+`zeno` certifies under `T+AL` with the flow model's. Sources:
+`experiments/results/E11_aligned_conjecture/summary.json` and `E12_aligned_fronts/summary.json`.
 
 {{< include _results-aligned.md >}}
 
-On aligned instances, E11 checks the flow model against a theorem that Lean proves; it is not
-evidence for a conjecture. The crossed control is a measurement, and it shows that the test can see
-a difference: on these tiny instances, central flights change about one front in five. It is not a
-rate for larger instances. E12 checks the front `zeno` certifies under `T+AL` against the front of
-all plans, central flights included.
+Lean proves the theorem, so on aligned instances E11 checks the flow model, not a conjecture. The
+crossed control shows that the test detects a difference where one exists: on these tiny instances,
+central flights change about one front in five. This is not a rate for larger instances.
 
 ## The work bound {#work}
 
-{{< node "Proposition 3.7" >}} bounds the makespan of every plan from below, with no assumption on
-the central flights: no plan is faster than $W = \lceil (2t - p)\Phi / p \rceil$, where $\Phi$ is
-the shortest route from $C_I$ to $C_G$. Experiment E13 compares the $W$ that `zeno` reports with
-the fastest makespan of all plans, central flights included (the flow model, solved by CP-SAT), on
-tiny random non-symmetric instances within the triangle inequality ($n \le 4$, $t \le 5$), half
-of them aligned and half with a crossed pair. Its numbers come from
-`experiments/results/E13_work_bound/summary.json`:
+{{< node "Proposition 3.7" >}} bounds the makespan of every plan from below, whatever the central
+flights: no plan is faster than $W = \lceil (2t - p)\Phi / p \rceil$, where $\Phi$ is the shortest
+route from $C_I$ to $C_G$. The experiment compares the $W$ that `zeno` reports with the fastest
+makespan of the flow model, on tiny random non-symmetric instances within the triangle inequality
+($n \le 4$, $t \le 5$), half aligned and half with a crossed pair. Source:
+`experiments/results/E13_work_bound/summary.json`.
 
 {{< include _results-work.md >}}
 
-On aligned instances the other bounds already certify the fastest point. On crossed instances,
-where only the relaxation and $W$ hold, $W$ is what certifies it.
+On aligned instances the other bounds already certify the fastest point. On crossed instances only
+the relaxation and $W$ hold, and $W$ is what certifies it.
 
 ## The price bound {#price}
 
-{{< node "Proposition 3.8" >}} bounds from below the cost of every plan within a makespan, with
-prices on the flights. `zeno` verifies the prices on the least central table that the hub
-triangles (T) allow, so the bound holds for every central table under (T)
-({{< node "Theorem 8.10" >}} for certificates). It searches for such prices on the gaps and the
-fastest point that its other bounds leave open. Experiment E14 compares the result with the least
-cost of all plans, central flights included (the flow model, solved by CP-SAT), on tiny random
-non-symmetric instances whose central flights satisfy (T) ($n \le 4$, $t \le 5$), half aligned and
-half with a crossed pair. Its numbers come from `experiments/results/E14_price_bound/summary.json`:
+{{< node "Proposition 3.8" >}} bounds from below the cost of every plan within a makespan, using
+prices on the flights. `zeno` verifies the prices on the least central table that the hub triangles
+(T) allow, so the bound holds for every central table under (T) ({{< node "Theorem 8.10" >}} for
+certificates). It searches for prices on the gaps and the fastest point that its other bounds leave
+open. The experiment compares the result with the least cost of the flow model, on tiny random
+non-symmetric instances under (T) ($n \le 4$, $t \le 5$), half aligned and half with a crossed pair.
+It searched the prices by supergradient ascent; `zeno` now solves a linear program for them first
+([below](#price-program)). Source: `experiments/results/E14_price_bound/summary.json`.
 
 {{< include _results-price.md >}}
 
-E14 ran with the price search of the time, a supergradient ascent. `zeno` now solves a linear
-program for the prices first ([below](#price-program)).
-
 ## Coverage over n, p and t {#coverage}
 
-For two planes or more, no theorem gives the front of a crossed instance whose central flights violate
-(A1-NS) ([what is proved](problem.qmd#proved)). `zeno` then certifies a point or a gap only with
-the bounds that hold for these flights: the relaxation, the work bound
-({{< node "Proposition 3.7" >}}) and the price bound ({{< node "Proposition 3.8" >}}). Experiment
-E15 measures how often that is enough: the share of instances whose whole front `zeno` certifies,
-cell by cell over the number of central cities $n$, of planes $p$ and of passengers $t$. Two
-families of random instances are crossed. Four are controls whose fronts are exact by theorem:
-aligned ({{< node "Theorem 5.12" >}}) and symmetric ({{< node "Theorem 4.5" >}}). The numbers come from
-`experiments/results/E15_coverage/summary.json`. The
+For two planes or more, no theorem gives the front of a crossed instance whose central flights
+violate (A1-NS) ([what is proved](problem.qmd#proved)). `zeno` then certifies a point or a gap only
+with the bounds that hold for these flights: the relaxation, the work bound
+({{< node "Proposition 3.7" >}}) and the price bound ({{< node "Proposition 3.8" >}}). The coverage
+experiment E15 measures how often that is enough: the share of instances whose whole front `zeno`
+certifies, cell by cell over the number of central cities $n$, of planes $p$ and of passengers $t$.
+Two families of random instances are crossed; four are controls whose fronts are exact by theorem,
+aligned ({{< node "Theorem 5.12" >}}) and symmetric ({{< node "Theorem 4.5" >}}). Source:
+`experiments/results/E15_coverage/summary.json`; the
 [experiment's README](https://github.com/aquemy/ZenoSolver/blob/master/experiments/E15_coverage/README.md)
 gives the design and the tables cell by cell.
 
 {{< include _results-coverage.md >}}
 
-The shares hold for this grid and these families, not for crossed instances in general: E15 proves
-nothing about the instances it did not draw. The machine was shared, so the times, and the verdicts
-that depend on the time limit, are indicative.
+The shares hold for this grid and these families, not for crossed instances in general. The machine
+was shared, so the times, and the verdicts that depend on the time limit, are indicative.
 
 Coverage falls as the front grows, because every gap needs its own price bound. When $p$ does not
-divide $t$, the fastest point is often left open, and the sample counts how often a faster plan
-through central flights exists there. In E15, `zeno`'s plans flew no central flight, so it reported
-a bracket rather than a guess. For one passenger more than planes it now builds plans through
-central flights as well ([below](#run-configs)).
+divide $t$, the fastest point is often left open; the sample counts how often a faster plan through
+central flights exists there. E15's solver built no plan through central flights, so it reported a
+bracket there. For $t = p + 1$ `zeno` now builds such plans ([below](#run-configs)).
 
-E15 measured the solver of the time. Three experiments solve some of its instances again, before and
-after a change: the one-plane bound (E16), the plans through central flights (E17) and the linear program
-of the prices (E19). E19, the last, runs the solver with all three.
+E15 measured an earlier solver. Three experiments solve some of its instances again, before and
+after a change: the one-plane bound (E16), the plans through central flights (E17), and the linear
+program for the prices, which runs the solver with all three changes.
 
 ### One plane {#one-plane}
 
 With one plane, {{< node "Corollary 5.18" >}} gives the front of all plans under the hub triangles
-(H), crossed or not. E15 ran before `zeno` used it. The table above compares `zeno`'s points with
-that front on every instance with one plane, but E15 counts a one-plane front as exact only where
-the bounds of the time closed it, so its shares are those of the solver before the change. `zeno` now
-certifies these fronts with the `odd` bound under the assumption `H`
-({{< node "Theorem 8.11" >}}, [CLI](solver/cli.qmd)). Experiment E16 solves E15's one-plane
-instances again, before and after that change. Its numbers come from
-`experiments/results/E16_one_plane/summary.json`:
+(H), crossed or not. E15 ran before `zeno` used it: the table above checks `zeno`'s points against
+that front, but counts a one-plane front as exact only where the bounds of that solver closed it.
+`zeno` now certifies these fronts with the `odd` bound under the assumption `H`
+({{< node "Theorem 8.11" >}}, [command line](solver/cli.qmd)). E16 solves E15's one-plane instances
+again, before and after this change. Source: `experiments/results/E16_one_plane/summary.json`.
 
 {{< include _results-one-plane.md >}}
 
 ### One passenger more than planes {#run-configs}
 
-For $t = p + 1$, two planes or more and central flights that violate (A1-NS), `zeno` now also
-builds plans that fly between central cities, the *run configurations* of the working note
+For $t = p + 1$, two planes or more and central flights that violate (A1-NS), `zeno` also builds
+plans that fly between central cities, the *run configurations* of the working note
 [`doc/theory/guarantees.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md)
 (Definition 7.5), and checks each by simulation ([command line](solver/cli.qmd#front)). They add
-achieved points and no bound, so a front is still exact only when the bounds close it. When the
-plans of an exact front fly between central cities, its certificate lists those flights, and the
-checkers accept it for every central table that agrees with them and satisfies the listed
-assumptions ({{< node "Theorem 8.12" >}}). Experiment E17 solves E15's instances with $t = p + 1$
-and $p \ge 2$ again, without and with these plans. Its numbers come from
-`experiments/results/E17_run_configs/summary.json`, and
+achieved points and no bound: a front is still exact only when the bounds close it. When the plans
+of an exact front fly between central cities, its certificate lists those flights, and the checkers
+accept it for every central table that agrees with them and satisfies the listed assumptions
+({{< node "Theorem 8.12" >}}). E17 solves E15's instances with $t = p + 1$ and $p \ge 2$ again,
+without and with these plans; both arms searched the prices by supergradient ascent. Source:
+`experiments/results/E17_run_configs/summary.json`;
 [its tables](https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E17_run_configs/tables.md)
-give each family by $n$ and by $p$:
+give each family by $n$ and by $p$.
 
 {{< include _results-run-configs.md >}}
 
 The flow model is solved only on E15's smallest cells with $t = p + 1$: $n \le 4$ and
-$(p, t) = (2, 3)$ or $(3, 4)$. Its rows hold for those cells, not for larger ones. That these plans
-give the whole front for $t = p + 1$ under the triangle inequality is a theorem of the working note
-proved on paper, not in Lean, and nothing `zeno` reports rests on it. E17 ran before the linear
-program of the prices: both its arms searched the prices by supergradient ascent.
+$(p, t) = (2, 3)$ or $(3, 4)$. Its rows hold for those cells only. That these plans give the whole
+front for $t = p + 1$ under the triangle inequality is a theorem of the working note with a written
+proof, not a Lean proof; nothing `zeno` reports rests on it.
 
 ### Prices by linear program {#price-program}
 
 On a crossed instance, `zeno` certifies a gap or the fastest point with the price bound
-({{< node "Proposition 3.8" >}}) only when it finds prices that reach the gap's cost. Experiment
+({{< node "Proposition 3.8" >}}) only when it finds prices that reach the gap's cost. The diagnosis
 E18 ([README](https://github.com/aquemy/ZenoSolver/blob/master/experiments/E18_gap_diagnosis/README.md))
 took every fastest point and gap that `zeno` left uncertified on the first draws of E15's smaller
-cells, and asked what was missing: a plan, which the flow model of all plans finds; prices, when a linear program on
-the least central table that (T) allows proves the bound, so prices that both checkers accept
-exist; or a bound of another kind. Where prices existed, the supergradient ascent had missed them.
-`zeno` now solves that linear program itself, and runs the ascent only where the program stops at
-its work limit ([how](solver/algorithm.qmd#nonsymmetric)). The program decides only which prices
-are tried: each set goes through the checkers' exact evaluation before it is used. Experiment E19
+cells, and classified what was missing: a plan, which the flow model finds; prices, when a linear
+program on the least central table that (T) allows proves the bound, so that prices both checkers
+accept exist; or a bound of another kind. Where prices existed, the supergradient ascent had missed
+them. `zeno` now solves that linear program itself, and runs the ascent only where the program stops
+at its work limit ([how](solver/algorithm.qmd#nonsymmetric)). The program only chooses which prices
+are tried: each set goes through the checkers' exact evaluation before it is used. The experiment
 solves E15's crossed instances and E18's again, without the program
-(`--switches price-program=off`) and with it. Its numbers come from
-`experiments/results/E19_price_program/summary.json`, and
+(`--switches price-program=off`) and with it. Source:
+`experiments/results/E19_price_program/summary.json`;
 [its tables](https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E19_price_program/tables.md)
-give each family by $n$, $p$ and $t - p$:
+give each family by $n$, $p$ and $t - p$.
 
 {{< include _results-price-program.md >}}
 
 Within the time limit, the program changes which gaps are certified, not the points. A run that
-reaches the time limit (`--refine-seconds`) stops refining and searching prices by the wall clock,
-so the instances where a run did are counted apart. The shares hold for E15's grid and its two
-crossed families. On E18's instances, every item still
-uncertified is in another of E18's classes: a better plan exists, the prices would need the
-instance's own central table, which a certificate does not hold, no bound of the fractional flow
-model closes it, or E18 could not decide.
+reaches the time limit (`--refine-seconds`) stops refining and searching prices by the wall clock;
+such instances are counted apart. The shares hold for E15's grid and its two crossed families. On
+E18's instances, every item still uncertified is in another of E18's classes: a better plan exists;
+the prices would need the instance's own central table, which a certificate does not hold; no bound
+of the fractional flow model closes it; or E18 could not decide.
 
 ## The test and timing suites
 
@@ -172,8 +162,8 @@ The 66 instances of [`bench/instances`](instances/suites.qmd#bench), with a time
 
 {{< include _results-summary.md >}}
 
-Process start-up, about 3 ms, is the floor of every `zeno` timing. The fronts themselves are
-plotted on the [instances page](instances/index.qmd).
+Process start-up, about 3 ms, is the floor of every `zeno` timing. The fronts are plotted on the
+[instances page](instances/index.qmd).
 
 ### Per instance
 
@@ -185,27 +175,27 @@ certificate `zeno` writes, and that certificate's size.
 
 ## Time against the level range
 
-The `sqrt` family on $n = 10$, $t = 8$, $p = 3$ with durations scaled by `-r`
-(`BM_SolveLargeDurations`, median of 3 runs). The number of levels grows linearly with `-r`. The
+The `sqrt` family on $n = 10$, $t = 8$, $p = 3$, with durations scaled by `-r`
+(`BM_SolveLargeDurations`, median of 3 runs). The number of levels grows linearly with `-r`; the
 number of levels the breakpoint search evaluates, and the time, grow only with its logarithm:
 
 {{< include _results-largedurations.md >}}
 
 ## Optimisations {#ablation}
 
-`zeno` has switches for its algorithmic optimisations (`--switches`,
+`zeno` has a switch for each algorithmic optimisation (`--switches`,
 [command line](solver/cli.qmd#front)). Each is exact: it changes the time, never the front.
-`bench/tools/ablation.py` timed each switch of the symmetric solver alone against every switch
-off, on the sweeps `bench/instances/sweep-sym-{t,p,n}.txt`, and checked every run: every variant
-gave the same front, and `zeno check` accepted every certificate. The speed-ups are geometric means
-over the instances that take at least 0.5 s with every switch off:
+`bench/tools/ablation.py` timed each switch of the symmetric solver alone against every switch off,
+on the sweeps `bench/instances/sweep-sym-{t,p,n}.txt`. Every variant gave the same front, and
+`zeno check` accepted every certificate. The speed-ups are geometric means over the instances that
+take at least 0.5 s with every switch off:
 
 {{< include _results-ablation.md >}}
 
-The machine was shared with other jobs during these runs, and they have not been repeated on an
-idle machine: a single value can be off by about 30%, and the direction of each effect is what to
-read. `thread-pool` made the wall time worse, so it is off by default. The non-symmetric switches
-are measured by the share of a bracket's gaps they close within a time limit;
+The machine was shared with other jobs, and the runs have not been repeated on an idle machine: a
+single value can be off by about 30%, so read the direction of each effect. `thread-pool` made the
+wall time worse, so it is off by default. The non-symmetric switches are measured by the share of a
+bracket's gaps they close within a time limit;
 [`bench/ablation/README.md`](https://github.com/aquemy/ZenoSolver/blob/master/bench/ablation/README.md)
 gives those runs and the commands to repeat them.
 
@@ -213,26 +203,27 @@ gives those runs and the commands to repeat them.
 
 {{< include _results-checker.md >}}
 
-Each set is timed when its baseline is recorded. The Lean checker became faster after 24 November
-(#118, #120 and #123, on the balanced bound), so the rows recorded that day overstate its time on
-certificates with balanced gaps. The last two rows time one large non-symmetric certificate,
-written by `zeno -n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100 --certificate`, on a machine shared with
-other jobs; those timings have not been repeated on an idle machine.
+Each set is timed when its baseline is recorded. The rows recorded on 2026-11-24 predate a speed-up
+of the Lean checker on the balanced bound, so they overstate its time on certificates with balanced
+gaps. The last two rows time one large non-symmetric certificate, written by
+`zeno -n 5 -t 10 -p 3 -C 2 -E 1 -W 3 -r 100 --certificate`, on a machine shared with other jobs;
+they have not been repeated on an idle machine.
 
-The `rejected/` certificates of the test set are corrupted on purpose, so their rejection is the
-expected verdict. Outside the test set, a rejection means the checker could not verify a bound that
+The `rejected/` certificates of the test set are corrupted on purpose: their rejection is the
+expected verdict. Outside the test set, a rejection means that the checker could not verify a bound
 `zeno` used when the baseline was recorded; the notes under the table name any such certificate.
 
 ## Component benchmarks and CI {#ci}
 
 Each algorithm component has a Google Benchmark executable (`bm-core`, `bm-plan`, `bm-ns`), with
 counters that explain its time (peak RSS, states, gap levels, certificate bytes) and complexity fits
-to compare with the bounds of the note. Their baselines are in `bench/baselines/zeno/<machine>/`,
-recorded while other builds ran, so differences below 20% are noise.
+to compare with the bounds of the theory note. Their baselines are in
+`bench/baselines/zeno/<machine>/`, recorded while other builds ran, so differences below 20% are
+noise.
 
-`.github/workflows/bench.yml` runs every component benchmark and the `quick` suite on pull requests
-and writes the comparison with `bench/baselines/*/ci-ubuntu-24.04/` to the job summary, without
-blocking. A nightly run on the runner named by `ZS_BENCH_RUNNER` fails on a regression above
-`ZS_BENCH_THRESHOLD` (default 25%, with a 5 ms noise floor). See
-[`bench/README.md`](https://github.com/aquemy/ZenoSolver/blob/master/bench/README.md) for the tools
-and the baseline layout.
+On pull requests, `.github/workflows/bench.yml` runs every component benchmark and the `quick`
+suite, and writes the comparison with `bench/baselines/*/ci-ubuntu-24.04/` to the job summary,
+without blocking. A nightly run on the runner named by `ZS_BENCH_RUNNER` fails on a regression above
+`ZS_BENCH_THRESHOLD` (default 25%, with a 5 ms noise floor).
+[`bench/README.md`](https://github.com/aquemy/ZenoSolver/blob/master/bench/README.md) describes the
+tools and the baseline layout.
