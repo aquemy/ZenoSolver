@@ -19,7 +19,9 @@ public import ZenoFront.Graph
   on two planes that both fly flights of both routes; its point is `(15, 22)`.
 
 In both, validity, the timetable, the cost and the latest arrival are decided by the kernel, and
-Theorem 3.2(a) gives a feasible plan with that point. Cities are numbered from `0`.
+Theorem 3.2(a) gives a feasible plan with that point. Both networks satisfy (AΔ) and have
+flights of duration at least `1` between different locations, so Corollary 3.3 applies to them.
+Cities are numbered from `0`.
 -/
 
 @[expose] public section
@@ -85,6 +87,12 @@ theorem mem_achievable : (15, 8) ∈ achievable net c (2 + 1) 2 :=
   threadPoints_subset_achievable net c
     ⟨config, config_valid, dep, dep_isTimetable, by rw [cost_eq, arrival_eq]⟩
 
+/-- Corollary 3.3 applies to the instance of Example 5.10: its front for two planes and three
+passengers is that of the thread configurations with one route. -/
+theorem minimal_achievable_iff (x : ℕ × ℕ) :
+    Minimal (· ∈ achievable net c (2 + 1) 2) x ↔ Minimal (· ∈ threadPoints net c 2 1) x :=
+  minimal_achievable_iff_threadPoints net_aTri net_positive c x
+
 end Shuttle
 
 namespace TwoThreads
@@ -127,6 +135,12 @@ hence of a feasible plan with two planes and four passengers. -/
 theorem mem_achievable : (15, 22) ∈ achievable net c (2 + 2) 2 :=
   threadPoints_subset_achievable net c
     ⟨config, config_valid, dep, dep_isTimetable, by rw [cost_eq, arrival_eq]⟩
+
+/-- Corollary 3.3 applies to the instance of Example 2.2: its front for two planes and four
+passengers is that of the thread configurations with two routes. -/
+theorem minimal_achievable_iff (x : ℕ × ℕ) :
+    Minimal (· ∈ achievable net c (2 + 2) 2) x ↔ Minimal (· ∈ threadPoints net c 2 2) x :=
+  minimal_achievable_iff_threadPoints net_aTri net_positive c x
 
 end TwoThreads
 

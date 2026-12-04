@@ -5,17 +5,24 @@ Corollary 3.3 of `doc/theory/thread-configurations.md` ("the paper"): under (AΔ
 passengers, the front is the Pareto set of the thread configurations. The case $r = 1$ is Theorem 7.7 of
 `doc/theory/guarantees.md`.
 
-**Machine-checked so far: Theorem 3.2(a)** (Stage 1, nodes D1, D2, A1 to A3, T-a, E1 of §5; Stage 2, the library
-for (b), nodes S1, S2, P1 and X1, proves no statement of the paper; Stage 3, nodes P0, T1, M1 to M4, T2: the
-counterparts on legs of Lemma 1.2(b), `Feasible.exists_threadSys`, and of Lemma 3.1, `ThreadSys.OK.exists_normal`
-and `ThreadSys.OK.flown_spec`):
-`ThreadConfig.exists_plan` and `threadPoints_subset_achievable`, for every central table, and the two examples
-`ThreadExamples.Shuttle.mem_achievable` (Example 5.10 of the note, the point $(15, 8)$) and
-`ThreadExamples.TwoThreads.mem_achievable` (Example 2.2 of the paper, the point $(15, 22)$). **Theorem 3.2(b) and
-Corollary 3.3 are not machine-checked.** This document chooses the route, gives the statements that the Lean
+**Machine-checked: Theorem 3.2(a), Theorem 3.2(b) and Corollary 3.3**, on the plans of the note, for every $p$
+and $r$ (Stages 1 to 4, every node of §5 but N, L1):
+
+* `ThreadConfig.exists_plan`, `threadPoints_subset_achievable` (3.2(a), for every central table);
+* `Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` (3.2(b), under `Network.ATri` and
+  `Network.Positive`);
+* `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`,
+  `minimal_achievable_iff_threadMakespanPoints`, `achievable_le_iff_threadPoints` (Corollary 3.3);
+* on the way, the counterparts on legs of Lemma 1.2(b), `Feasible.exists_threadSys`, and of Lemma 3.1,
+  `ThreadSys.OK.exists_normal` and `ThreadSys.OK.flown_spec`;
+* the examples `ThreadExamples.Shuttle` (Example 5.10 of the note, the point $(15, 8)$) and
+  `ThreadExamples.TwoThreads` (Example 2.2 of the paper, the point $(15, 22)$), decided by the kernel.
+
+**Not machine-checked:** the flow lemmas of the paper as they are written, the longest-path formula for the
+makespan (node L1), the counts of Corollary 3.3 (§4). This document chooses the route, gives the statements that the Lean
 files will prove and their order, and says what the kernel will and will not have checked at the end. Lean files
 with `sorry` are not allowed in the repository, so the statements to come live here. §3 is a proof on paper: it was
-written for this plan and has not been reviewed; §3.6 is now checked by the kernel.
+written for this plan and was not reviewed; the Lean files now check it.
 
 ## 0. Summary
 
