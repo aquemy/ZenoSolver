@@ -6,7 +6,8 @@ passengers, the front is the Pareto set of the thread configurations. The case $
 `doc/theory/guarantees.md`.
 
 **Machine-checked: Theorem 3.2(a), Theorem 3.2(b) and Corollary 3.3**, on the plans of the note, for every $p$
-and $r$ (Stages 1 to 4, every node of §5 but N, L1):
+and $r$ (Stages 1 to 4, every node of §5 but L1). In the note they are Definition 5.23, Theorem 5.24 and
+Corollary 5.25:
 
 * `ThreadConfig.exists_plan`, `threadPoints_subset_achievable` (3.2(a), for every central table);
 * `Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` (3.2(b), under `Network.ATri` and
@@ -17,6 +18,9 @@ and $r$ (Stages 1 to 4, every node of §5 but N, L1):
   `ThreadSys.OK.exists_normal` and `ThreadSys.OK.flown_spec`;
 * the examples `ThreadExamples.Shuttle` (Example 5.10 of the note, the point $(15, 8)$) and
   `ThreadExamples.TwoThreads` (Example 2.2 of the paper, the point $(15, 22)$), decided by the kernel.
+* a check that the theorem is not vacuous (`Threads/NonVacuity.lean`): on the instance of Example 5.10, whose
+  cities are crossed and whose plan flies a central flight, `Shuttle.exists_threadConfig`,
+  `Shuttle.minimal_threadPoints` and `Shuttle.threadConfig_makespan`.
 
 **Not machine-checked:** the flow lemmas of the paper as they are written, the longest-path formula for the
 makespan (node L1), the counts of Corollary 3.3 (§4). This document chooses the route, gives the statements that the Lean
