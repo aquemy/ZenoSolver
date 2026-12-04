@@ -438,6 +438,7 @@ window.Quarto = {
   <li><a href="#one-plane" id="toc-one-plane" class="nav-link" data-scroll-target="#one-plane">One plane</a></li>
   <li><a href="#run-configs" id="toc-run-configs" class="nav-link" data-scroll-target="#run-configs">One passenger more than planes</a></li>
   <li><a href="#price-program" id="toc-price-program" class="nav-link" data-scroll-target="#price-program">Prices by linear program</a></li>
+  <li><a href="#price-central" id="toc-price-central" class="nav-link" data-scroll-target="#price-central">Prices on the instance’s central flights</a></li>
   </ul></li>
   <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
@@ -633,7 +634,7 @@ window.Quarto = {
 </section>
 <section id="coverage" class="level2">
 <h2 class="anchored" data-anchor-id="coverage">Coverage over n, p and t</h2>
-<p>For two planes or more, no theorem gives the front of a crossed instance whose central flights violate (A1-NS) (<a href="./problem.html#proved">what is proved</a>). <code>zeno</code> then certifies a point or a gap only with the bounds that hold for these flights: the relaxation, the work bound (<a href="./proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>) and the price bound (<a href="./proofs.html#node-proposition-3-8" title="Theory note, §3">Proposition 3.8</a> <span class="badge ok">machine-checked</span>). The coverage experiment E15 measures how often that is enough: the share of instances whose whole front <code>zeno</code> certifies, cell by cell over the number of central cities <span class="math inline">\(n\)</span>, of planes <span class="math inline">\(p\)</span> and of passengers <span class="math inline">\(t\)</span>. Two families of random instances are crossed; four are controls whose fronts are exact by theorem, aligned (<a href="./proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>) and symmetric (<a href="./proofs.html#node-theorem-4-5" title="Theory note, §4">Theorem 4.5</a> <span class="badge ok">machine-checked</span>). Source: <code>experiments/results/E15_coverage/summary.json</code>; the <a href="https://github.com/aquemy/ZenoSolver/blob/master/experiments/E15_coverage/README.md">experiment’s README</a> gives the design and the tables cell by cell.</p>
+<p>For <span class="math inline">\(2 \le p &lt; t\)</span>, the front of a crossed instance whose central flights violate (A1-NS) is characterised only under the triangle inequality (AΔ), with flights of at least 1: it is the front of the thread configurations (<a href="./proofs.html#node-corollary-5-25" title="Theory note, §5">Corollary 5.25</a> <span class="badge ok">machine-checked</span>), which <code>zeno</code> does not enumerate beyond <span class="math inline">\(t = p + 1\)</span> (<a href="./problem.html#proved">what is proved</a>). <code>zeno</code> certifies a point or a gap only with the bounds that hold for these flights: the relaxation, the work bound (<a href="./proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>) and the price bound (<a href="./proofs.html#node-proposition-3-8" title="Theory note, §3">Proposition 3.8</a> <span class="badge ok">machine-checked</span>). The coverage experiment E15 measures how often that is enough: the share of instances whose whole front <code>zeno</code> certifies, cell by cell over the number of central cities <span class="math inline">\(n\)</span>, of planes <span class="math inline">\(p\)</span> and of passengers <span class="math inline">\(t\)</span>. Two families of random instances are crossed; four are controls whose fronts are exact by theorem, aligned (<a href="./proofs.html#node-theorem-5-12" title="Theory note, §5">Theorem 5.12</a> <span class="badge ok">machine-checked</span>) and symmetric (<a href="./proofs.html#node-theorem-4-5" title="Theory note, §4">Theorem 4.5</a> <span class="badge ok">machine-checked</span>). Source: <code>experiments/results/E15_coverage/summary.json</code>; the <a href="https://github.com/aquemy/ZenoSolver/blob/master/experiments/E15_coverage/README.md">experiment’s README</a> gives the design and the tables cell by cell.</p>
 <p>62,720 random instances in 1,344 cells, 100 per cell for the crossed families and 20 for the controls; grid: n in [2, 3, 4, 5, 6, 8, 12], p in [1, 2, 3, 4, 6], t = p + r for r in [0, 1, 2, 3, 4, 6] and t in 2p, 3p: 224 cells. One thread and 10 s of refinement per instance; every certificate goes through both checkers, the Lean one with 120 s per certificate.</p>
 <p>A share reads: percent [95% Wilson interval].</p>
 <table class="caption-top table">
@@ -1069,7 +1070,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The flow model is solved only on E15’s smallest cells with <span class="math inline">\(t = p + 1\)</span>: <span class="math inline">\(n \le 4\)</span> and <span class="math inline">\((p, t) = (2, 3)\)</span> or <span class="math inline">\((3, 4)\)</span>. Its rows hold for those cells only. That these plans give the whole front for <span class="math inline">\(t = p + 1\)</span> under the triangle inequality is a theorem of the working note with a written proof, not a Lean proof; nothing <code>zeno</code> reports rests on it.</p>
+<p>The flow model is solved only on E15’s smallest cells with <span class="math inline">\(t = p + 1\)</span>: <span class="math inline">\(n \le 4\)</span> and <span class="math inline">\((p, t) = (2, 3)\)</span> or <span class="math inline">\((3, 4)\)</span>. Its rows hold for those cells only. The run configurations are the thread configurations with one return route, so under the triangle inequality (AΔ), with every flight between two different locations lasting at least 1, the front for <span class="math inline">\(t = p + 1\)</span> is theirs (<a href="./proofs.html#node-corollary-5-25" title="Theory note, §5">Corollary 5.25</a> <span class="badge ok">machine-checked</span>, proved in Lean). Nothing <code>zeno</code> reports rests on it: a front is exact only when its bounds close it, and a certificate carries only those bounds.</p>
 </section>
 <section id="price-program" class="level3">
 <h3 class="anchored" data-anchor-id="price-program">Prices by linear program</h3>
@@ -1290,7 +1291,143 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Within the time limit, the program changes which gaps are certified, not the points. A run that reaches the time limit (<code>--refine-seconds</code>) stops refining and searching prices by the wall clock; such instances are counted apart. The shares hold for E15’s grid and its two crossed families. On E18’s instances, every item still uncertified is in another of E18’s classes: a better plan exists; the prices would need the instance’s own central table, which a certificate does not hold; no bound of the fractional flow model closes it; or E18 could not decide.</p>
+<p>Within the time limit, the program changes which gaps are certified, not the points. A run that reaches the time limit (<code>--refine-seconds</code>) stops refining and searching prices by the wall clock; such instances are counted apart. The shares hold for E15’s grid and its two crossed families. On E18’s instances, every item still uncertified is in another of E18’s classes: a better plan exists; the prices would need the instance’s own central table, which a certificate of the kind <code>price</code> does not hold (<a href="#price-central">next</a>); no bound of the fractional flow model closes it; or E18 could not decide.</p>
+</section>
+<section id="price-central" class="level3">
+<h3 class="anchored" data-anchor-id="price-central">Prices on the instance’s central flights</h3>
+<p>The kind <code>price</code> verifies prices on the least central table that the hub triangles (T) allow, so it holds for every table within (T). E18’s class b2 needs the instance’s own table. <code>zeno</code> now solves the program of the prices on that table for what the kind <code>price</code> leaves open (switch <code>price-central</code>, on by default), and writes the kind <code>price-central</code>: the certificate lists the central flights the bound relies on, and the checkers verify the prices on the table that gives those flights their listed durations and every other pair the least duration (T) allows. An accepted certificate gives the front for every central table that agrees with the listed flights and satisfies the listed assumptions (<a href="./proofs.html#node-theorem-8-13" title="Theory note, §8">Theorem 8.13</a> <span class="badge ok">machine-checked</span>, <a href="./solver/certificates.html#specification">format</a>). E20 solves E15’s crossed instances and E18’s again, without this stage and with it. Source: <code>experiments/results/E20_price_central/summary.json</code>; <a href="https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E20_price_central/tables.md">its tables</a> give each family by <span class="math inline">\(n\)</span>, <span class="math inline">\(p\)</span> and <span class="math inline">\(t - p\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>E15’s crossed instances</th>
+<th style="text-align: right;">Instances</th>
+<th style="text-align: right;">Whole front exact, before → after</th>
+<th style="text-align: right;">Fastest point certified, before → after</th>
+<th style="text-align: right;">Gaps certified, before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>asymmetric-between-hubs</code></td>
+<td style="text-align: right;">22,400</td>
+<td style="text-align: right;">72.3% → 80.2%</td>
+<td style="text-align: right;">86.2% → 91.5%</td>
+<td style="text-align: right;">76.6% → 82.6%</td>
+</tr>
+<tr class="even">
+<td><code>ns-crossed</code></td>
+<td style="text-align: right;">22,400</td>
+<td style="text-align: right;">79.7% → 82.6%</td>
+<td style="text-align: right;">94.9% → 96.9%</td>
+<td style="text-align: right;">82.1% → 82.7%</td>
+</tr>
+<tr class="odd">
+<td>both families</td>
+<td style="text-align: right;">44,800</td>
+<td style="text-align: right;">76.0% → 81.4%</td>
+<td style="text-align: right;">90.5% → 94.2%</td>
+<td style="text-align: right;">79.4% → 82.7%</td>
+</tr>
+<tr class="even">
+<td>both, two planes or more</td>
+<td style="text-align: right;">36,400</td>
+<td style="text-align: right;">70.4% → 77.1%</td>
+<td style="text-align: right;">88.3% → 92.9%</td>
+<td style="text-align: right;">71.4% → 75.9%</td>
+</tr>
+<tr class="odd">
+<td>both, <span class="math inline">\(t - p = 0\)</span></td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">100.0% → 100.0%</td>
+<td style="text-align: right;">100.0% → 100.0%</td>
+<td style="text-align: right;">100.0% → 100.0%</td>
+</tr>
+<tr class="even">
+<td>both, <span class="math inline">\(t - p = 1\)</span></td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">69.0% → 93.6%</td>
+<td style="text-align: right;">83.4% → 99.8%</td>
+<td style="text-align: right;">85.6% → 97.7%</td>
+</tr>
+<tr class="odd">
+<td>both, <span class="math inline">\(t - p = 2\)</span></td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">67.3% → 70.5%</td>
+<td style="text-align: right;">77.8% → 80.1%</td>
+<td style="text-align: right;">87.7% → 90.4%</td>
+</tr>
+<tr class="even">
+<td>both, <span class="math inline">\(t - p = 3\)</span></td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">69.6% → 72.7%</td>
+<td style="text-align: right;">89.0% → 91.6%</td>
+<td style="text-align: right;">83.6% → 87.1%</td>
+</tr>
+<tr class="odd">
+<td>both, <span class="math inline">\(t - p = 4\)</span></td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">75.3% → 77.9%</td>
+<td style="text-align: right;">92.3% → 94.1%</td>
+<td style="text-align: right;">85.7% → 89.1%</td>
+</tr>
+<tr class="even">
+<td>both, <span class="math inline">\(t - p = 6\)</span></td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">77.9% → 78.7%</td>
+<td style="text-align: right;">96.9% → 97.3%</td>
+<td style="text-align: right;">78.2% → 79.2%</td>
+</tr>
+<tr class="odd">
+<td>both, <span class="math inline">\(t - p = 8\)</span></td>
+<td style="text-align: right;">1,400</td>
+<td style="text-align: right;">69.7% → 69.9%</td>
+<td style="text-align: right;">100.0% → 100.0%</td>
+<td style="text-align: right;">46.4% → 47.0%</td>
+</tr>
+<tr class="even">
+<td>both, <span class="math inline">\(t - p = 12\)</span></td>
+<td style="text-align: right;">1,400</td>
+<td style="text-align: right;">66.3% → 66.5%</td>
+<td style="text-align: right;">100.0% → 100.0%</td>
+<td style="text-align: right;">29.1% → 29.3%</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>E18’s instances</th>
+<th style="text-align: right;">Instances</th>
+<th style="text-align: right;">Whole front exact, before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>asymmetric-between-hubs</code></td>
+<td style="text-align: right;">1,680</td>
+<td style="text-align: right;">76.4% → 90.5%</td>
+</tr>
+<tr class="even">
+<td><code>ns-crossed</code></td>
+<td style="text-align: right;">3,000</td>
+<td style="text-align: right;">73.9% → 78.5%</td>
+</tr>
+<tr class="odd">
+<td>both</td>
+<td style="text-align: right;">4,680</td>
+<td style="text-align: right;">74.8% → 82.8%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Before</em> is <code>--switches price-central=off</code>; <em>after</em> is the default command. E15’s instances: 100 draws in each of its 224 cells, on its two crossed families. Of E18’s class b2, the items whose prices exist only on the instance’s own central table, 539 of 539 are certified after. Both checkers accept all 40,331 certificates that the after arm writes; of 3,958 mutated certificates, both reject the 3,470 that must be rejected.</p>
+<p>The gain is largest for <span class="math inline">\(t = p + 1\)</span>, where <code>zeno</code> also builds plans through central flights (<a href="#run-configs">above</a>). The shares hold for E15’s grid and its two crossed families; the fronts still uncertified are mostly those with <span class="math inline">\(t \ge p + 2\)</span>.</p>
 </section>
 </section>
 <section id="the-test-and-timing-suites" class="level2">
