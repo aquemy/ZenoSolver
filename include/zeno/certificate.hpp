@@ -29,6 +29,10 @@ enum class GapBound
     Price,      ///< v2, gaps and fastest point: the price bound of Proposition 3.8 at the
                 ///< listed level, denominator and prices, verified on the least central table
                 ///< that (T) allows (evaluatePrice; needs T or T+AL)
+    PriceCentral, ///< v2, gaps and fastest point, with a `central` block only: the price bound
+                ///< verified on the listed central flights (the listed duration for a listed
+                ///< pair of cities, the least duration that (T) allows for the others;
+                ///< evaluatePrice with the entries; needs T or T+AL; Theorem 8.13)
     Odd,        ///< v2, gaps and fastest point, one plane only: the cheapest multiset of 2t - 1
                 ///< landings of crossing weight d + dbar within the level (Corollary 5.18;
                 ///< needs H, the hub triangles through C_I, and p = 1, which a checker tests)
@@ -49,14 +53,18 @@ struct Certificate
     std::vector<GapBound> gaps;           ///< gaps[i] for the gap between points i and i + 1
     std::vector<std::vector<Cost>> multipliers; ///< v2: per gap, per original city, for Lagrangian gaps
     GapBound fastest = GapBound::Closed;  ///< v2: the bound below the fastest point
-    std::vector<PriceProof> gapPrices;    ///< v2: per gap, the level, q and prices of a `price` gap (empty otherwise)
-    PriceProof fastestPrice;              ///< v2: the level, q and prices of `fastest price`
-    /// v2: the central flights that the plans fly (the block `central`), each
-    /// pair of cities once, i < j. Empty for a certificate whose plans fly
-    /// hub flights only, which is then written and checked as before. With
-    /// entries, an accepted certificate states the front for every central
-    /// table that satisfies the listed assumptions and agrees with them
-    /// (in Lean, CentralCert.check_sound_listed, Theorem 8.12).
+    std::vector<PriceProof> gapPrices;    ///< v2: per gap, the level, q and prices of a `price` or `price-central` gap (empty otherwise)
+    PriceProof fastestPrice;              ///< v2: the level, q and prices of `fastest price` or `fastest price-central`
+    /// v2: the central flights that the plans fly and those that the bounds
+    /// of the kind `price-central` rely on (the block `central`), each pair of
+    /// cities once, i < j. Empty for a certificate whose plans fly hub flights
+    /// only and whose price bounds are verified on the least table, which is
+    /// then written and checked as before. With entries, an accepted
+    /// certificate states the front for every central table that satisfies
+    /// the listed assumptions and agrees with them (in Lean,
+    /// CentralCert.check_sound_listed, Theorem 8.12, and
+    /// CentralCert.checkPrice_sound_listed, Theorem 8.13, when a bound has
+    /// the kind `price-central`).
     std::vector<CentralEntry> central;
 };
 
@@ -152,6 +160,12 @@ struct BracketResult;
 /// When the plan of a point flies between two central cities (a run
 /// configuration, BracketResult::fliesCentral), the certificate lists those
 /// flights with the durations of the instance's table (Certificate::central).
+///
+/// A gap or a fastest point whose prices are verified on listed central
+/// flights (BracketResult::gapPriceCentral, fastestPriceCentral) has the kind
+/// `price-central`, and the certificate lists BracketResult::priceCentral as
+/// well: the front is then stated for the tables that agree with these
+/// flights (Theorem 8.13).
 [[nodiscard]] Certificate makeBracketCertificate(const Instance& instance, const BracketResult& result);
 
 /// Why makeBracketCertificate cannot state a bracket whose gaps and fastest
@@ -174,6 +188,7 @@ struct CertificateCheck
     std::vector<std::string> relied; ///< assumptions the accepted obligations needed
     bool reliedWork = false;         ///< `fastest work` relied on T or T+AL
     bool reliedPrice = false;        ///< a `price` bound relied on T or T+AL
+    std::size_t priceCentral = 0;    ///< bounds of the kind `price-central` of an accepted certificate, verified on the listed central flights
     bool reliedOdd = false;          ///< an `odd` bound relied on H (one plane, tested)
     std::size_t centralFlights = 0;  ///< listed central flights of an accepted certificate: the front is for the tables that agree with them
 };
@@ -188,7 +203,9 @@ struct CertificateCheck
 /// relies on "T" when it is listed, and on "T+AL" otherwise. The kind `price`
 /// (gaps and fastest point) needs "T" or "T+AL" and the level M_{i+1} - 1 (M_1 - 1
 /// for the fastest point); the bound is evaluatePrice's, at least C_i for a gap,
-/// and an infeasibility proof for the fastest point. The kind `odd` (gaps and
+/// and an infeasibility proof for the fastest point. The kind `price-central`
+/// is the same, evaluated on the listed central flights; it needs a `central`
+/// block. The kind `odd` (gaps and
 /// fastest point) needs "H" and one plane, which is tested: the bound at the
 /// level M_{i+1} - 1 is the cheapest multiset of 2t - 1 landings of crossing
 /// weight d + dbar at most that level (Corollary 5.18). It uses the

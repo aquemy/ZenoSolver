@@ -57,6 +57,11 @@ bool BracketResult::exact() const
     return true;
 }
 
+bool BracketResult::usesPriceCentral() const
+{
+    return fastestPriceCentral || std::ranges::any_of(gapPriceCentral, [](char c) { return c != 0; });
+}
+
 bool BracketResult::fliesCentral() const
 {
     return std::ranges::any_of(centralFlights, [](char c) { return c != 0; });
@@ -107,6 +112,7 @@ BracketResult solveOnePlane(const Instance& instance, const SolveOptions& option
     result.gapMultipliers.assign(gaps, {});
     result.openReason.assign(gaps, BracketResult::OpenReason::None);
     result.gapPrice.assign(gaps, std::nullopt);
+    result.gapPriceCentral.assign(gaps, 0);
     result.runPoint.assign(result.upper.size(), 0);
     result.centralFlights.assign(result.upper.size(), 0);
     // For the statistics, as solveBracket records them: lemma R and the role
@@ -529,6 +535,7 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
     // prices are verified on the least table that (T) allows, as a checker
     // verifies them, so they read the central flights only through (T).
     result.gapPrice.assign(result.gapProof.size(), std::nullopt);
+    result.gapPriceCentral.assign(result.gapProof.size(), 0);
     if(options.switches.priceBound && !instance.symmetric())
     {
         const FlightAssumptions flights = checkFlights(instance);
@@ -625,6 +632,156 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 result.gapPrice[i] = std::move(f.proof);
             }
             ps.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - priceStart).count();
+
+            // 5. The same bound on the instance's own central table, for what is still
+            // uncertified (switch price-central). A walk bound of the table that lists some
+            // central flights with their durations, and gives the others the least duration
+            // that (T) allows, is a walk bound of every table under (T) that agrees with the
+            // listed flights (Theorem 8.13): a certificate lists them, and its front is exact
+            // for those tables. The programs run as above, on one thread and within a second
+            // allotment of the work limit, and read no clock but the time limit.
+            const std::vector<CentralEntry> table = centralTable(instance);
+            const std::vector<PriceFlight> least = triLowerFlights(instance);
+            // Nothing to gain when the instance's table is the least one.
+            bool longer = false;
+            {
+                const std::vector<PriceFlight> own = listedFlights(instance, table);
+                for(std::size_t k = 0; k < own.size(); ++k)
+                    longer = longer || own[k].duration != least[k].duration;
+            }
+            std::vector<std::size_t> left;
+            for(std::size_t k = 0; k < targets.size(); ++k)
+                if(!late[k] && !found[k].proof && !found[k].skipped)
+                    left.push_back(k);
+            if(options.switches.priceCentral && options.switches.priceProgram && longer && !left.empty())
+            {
+                const auto centralStart = std::chrono::steady_clock::now();
+                ps.centralSearched = true;
+                ps.centralPairs = static_cast<int>(table.size());
+                PricePrograms programs(instance, PriceSearchOptions{}, table);
+                std::uint64_t remaining = options.priceProgramWork;
+                struct Central
+                {
+                    std::size_t target;
+                    PriceProof proof;
+                };
+                std::vector<Central> proofs;
+                for(std::size_t k : left)
+                {
+                    if(std::chrono::steady_clock::now() >= refineUntil)
+                        break;
+                    const std::size_t i = targets[k];
+                    PriceProgram program = programs.solve(levelOf(i), targetOf(i), remaining / 2);
+                    remaining -= std::min(remaining, program.work);
+                    ps.centralPivots += static_cast<std::uint64_t>(program.pivots);
+                    ps.centralEvaluations += static_cast<std::uint64_t>(program.evaluations);
+                    if(i == fastest)
+                        ps.centralFastestTried = program.ran;
+                    else
+                        ps.centralGapsTried += program.ran;
+                    if(program.proof)
+                        proofs.push_back({i, std::move(*program.proof)});
+                }
+                // Prices found on the instance's table may verify on the least table as well (the
+                // program of the least table had stopped at its work limit): such a bound assumes
+                // nothing of the central flights, and is stated as the others (the kind `price`).
+                {
+                    std::vector<Central> onListed;
+                    for(Central& c : proofs)
+                    {
+                        const bool costs = c.target != fastest;
+                        ++ps.centralListEvaluations;
+                        const PriceEvaluation e = evaluatePrice(instance, c.proof, costs);
+                        if(!(e.verified && (costs ? e.bound >= *targetOf(c.target) : e.infeasible)))
+                        {
+                            onListed.push_back(std::move(c));
+                            continue;
+                        }
+                        if(c.target == fastest)
+                        {
+                            ps.fastestCertified = true;
+                            result.fastestPrice = std::move(c.proof);
+                        }
+                        else
+                        {
+                            ++ps.gapsCertified;
+                            result.gapPrice[c.target] = std::move(c.proof);
+                        }
+                    }
+                    proofs = std::move(onListed);
+                }
+                if(!proofs.empty())
+                {
+                    // The flights to list. Those the plans fly are listed whatever the bounds
+                    // need. Of the others, a pair is dropped when every bound still verifies
+                    // without it, pair after pair in their order, so that the certificate
+                    // assumes no more of the table than its bounds use. An evaluation is exact
+                    // and reads no clock; the search stops at its work limit and keeps the
+                    // pairs it has not tried.
+                    std::vector<Plan> flown;
+                    for(const FrontPoint& point : result.upper)
+                        for(const auto& c : candidates)
+                            if(c.first == point)
+                            {
+                                flown.push_back(c.second);
+                                break;
+                            }
+                    const std::vector<CentralEntry> byPlans = centralFlightsOf(instance, flown);
+                    const auto verified = [&](const std::vector<CentralEntry>& listed) {
+                        for(const Central& c : proofs)
+                        {
+                            ++ps.centralListEvaluations;
+                            const bool costs = c.target != fastest;
+                            const PriceEvaluation e = evaluatePrice(instance, c.proof, costs, listed);
+                            if(!e.verified || !(costs ? e.bound >= *targetOf(c.target) : e.infeasible))
+                                return false;
+                        }
+                        return true;
+                    };
+                    std::uint64_t perPass = 0;
+                    for(const Central& c : proofs)
+                        perPass += (static_cast<std::uint64_t>(c.proof.level) + 1) * least.size();
+                    constexpr std::uint64_t kListWork = 400'000'000;
+                    std::uint64_t listWork = 0;
+                    std::vector<CentralEntry> listed = table;
+                    for(const CentralEntry& e : table)
+                    {
+                        if(std::ranges::find(byPlans, e) != byPlans.end())
+                            continue;
+                        if(listWork + perPass > kListWork)
+                            break;
+                        listWork += perPass;
+                        std::vector<CentralEntry> without;
+                        for(const CentralEntry& other : listed)
+                            if(other != e)
+                                without.push_back(other);
+                        if(verified(without))
+                            listed = std::move(without);
+                    }
+                    // The bounds as the certificate will state them, on the flights it lists.
+                    if(!verified(listed))
+                        throw std::logic_error("solveBracket: a price bound of the instance's central table does not verify on the flights it lists");
+                    if(listed.empty())
+                        throw std::logic_error("solveBracket: a price bound that verifies on no listed flight was kept for the instance's table");
+                    result.priceCentral = listed;
+                    for(const CentralEntry& e : listed)
+                        ps.centralListed += std::ranges::find(byPlans, e) == byPlans.end();
+                    for(Central& c : proofs)
+                        if(c.target == fastest)
+                        {
+                            ps.centralFastestCertified = true;
+                            result.fastestPriceCentral = true;
+                            result.fastestPrice = std::move(c.proof);
+                        }
+                        else
+                        {
+                            ++ps.centralGapsCertified;
+                            result.gapPriceCentral[c.target] = 1;
+                            result.gapPrice[c.target] = std::move(c.proof);
+                        }
+                }
+                ps.centralSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - centralStart).count();
+            }
         }
     }
 

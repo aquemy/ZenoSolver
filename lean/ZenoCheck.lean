@@ -1,12 +1,15 @@
 import ZenoFront.Parse
 import ZenoFront.CheckerOnePlane
+import ZenoFront.CheckerCentralPrice
 
 /-!
 # `zeno-check`: the Lean checker for front certificates
 
 `lake exe zeno-check FILE` parses a certificate (format v1 or v2), runs the verified checker
-(`ZenoFront.Cert.check`, `ZenoFront.Cert2.check`, or `ZenoFront.Cert2.checkOdd` for the one-plane
-certificates, whose bounds have the kind `odd`), and prints
+(`ZenoFront.Cert.check`, `ZenoFront.Cert2.check`, `ZenoFront.Cert2.checkOdd` for the one-plane
+certificates, whose bounds have the kind `odd`, `ZenoFront.CentralCert.check` for the
+certificates that list central flights, or `ZenoFront.CentralCert.checkPrice` for those of them
+that use the kind `price-central`), and prints
 
 * `accepted: …` (exit code 0) when the checker returns `true`. By
   `ZenoFront.Cert.check_sound_hub`, the listed points of a v1 certificate are then the exact
@@ -22,7 +25,11 @@ certificates, whose bounds have the kind `odd`), and prints
   (`ZenoFront.Cert2.check_sound_work`, `ZenoFront.Cert2.check_sound_price`). Those of a one-plane
   certificate are the exact front of every feasible plan for every table satisfying the hub
   triangles through `C_I` (H), the assumption `H` it lists; the checker has tested that there is
-  one plane (`ZenoFront.Cert2.checkOdd_sound`);
+  one plane (`ZenoFront.Cert2.checkOdd_sound`). Those of a certificate that lists central flights
+  are the exact front for every table that agrees with the listed flights and satisfies the
+  listed assumptions (`ZenoFront.CentralCert.check_sound_listed`, and
+  `ZenoFront.CentralCert.checkPrice_sound_listed` when a bound has the kind `price-central`, which
+  is verified on the listed flights);
 * `rejected: <reason>` (exit code 1) when the certificate is malformed or an obligation fails.
 
 Only the `accepted` verdict is backed by the theorem; the reasons are diagnostics recomputed
@@ -100,9 +107,11 @@ def crossedPair (C : Cert2) : Option (Fin C.n × Fin C.n) :=
     ((List.finRange C.n).find? fun y => C.d x < C.d y && C.dbar y < C.dbar x).map fun y => (x, y)
 
 /-- The failed obligations of a v2 certificate, with `why` for the plans (the reason a plan is not
-accepted with its point, if any). -/
-def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → Option String) :
-    Array String := Id.run do
+accepted with its point, if any) and `pcNet` the network of the `price-central` bounds (the
+table of a certificate that lists central flights; `none` for a certificate without the block,
+which cannot use the kind). -/
+def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → Option String)
+    (pcNet : Option (Network C.n) := none) : Array String := Id.run do
   let mut errs : Array String := #[]
   if C.assumptions.contains "T+AL" && !C.aligned then
     errs := errs.push (match crossedPair C with
@@ -137,7 +146,14 @@ def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → 
       (C.searchWith (fun i => dArr.getD i 0) (fun i => dbArr.getD i 0))
     let sched := C.schedAssumed
     let needs := "needs assumption A1-NS or T+AL"
-    if !C.fastestOK bound then
+    let fastOK := match C.fastest, pcNet with
+      | .priceCentral level q prices, some N =>
+        let first := (C.front.head?.map (·.2)).getD 0
+        first == 0 || (C.triAssumed && level + 1 == first &&
+          priceFastOK N C.t C.p q level (C.priceMu prices))
+      | .priceCentral .., none => false
+      | _, _ => C.fastestOK bound
+    if !fastOK then
       errs := errs.push (match C.fastest with
         | .closed => "fastest point: the closed form needs symmetric durations and makespan \
             2 * d_min * ceil(s / p)"
@@ -159,6 +175,21 @@ def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → 
           else if !(priceRun C.priceNet (fun _ => 0) q level (C.priceMu prices)).ok then
             "fastest point: the price bound does not verify (a walk or route inequality fails)"
           else "fastest point: the price bound does not rule out faster plans"
+        | .priceCentral level q prices =>
+          let first := (C.front.head?.map (·.2)).getD 0
+          match pcNet with
+          | none => "fastest point: the price-central bound needs a central block"
+          | some N =>
+            if !C.triAssumed then
+              "fastest point: the price-central bound needs assumption T or T+AL"
+            else if level + 1 != first then
+              s!"fastest point: the price-central bound is at level {level}, not M_1 - 1 = \
+                {first - 1}"
+            else if q = 0 then "fastest point: the price-central bound needs a denominator q ≥ 1"
+            else if !(priceRun N (fun _ => 0) q level (C.priceMu prices)).ok then
+              "fastest point: the price-central bound does not verify on the listed central \
+                flights (a walk or route inequality fails)"
+            else "fastest point: the price-central bound does not rule out faster plans"
         | k => s!"fastest point: the {k.name} bound is not verified by the Lean checker")
     for (((x, y), g), i) in ((C.front.zip C.front.tail).zip C.gaps).zipIdx do
       match g with
@@ -190,6 +221,26 @@ def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → 
           let b := bound g y.2
           if !decide ((x.1 : WithTop ℕ) ≤ b) then
             errs := errs.push s!"gap {i + 1}: the price bound {showBound b} is below the cost {x.1}"
+      | .priceCentral level q prices =>
+        match pcNet with
+        | none =>
+          errs := errs.push s!"gap {i + 1}: the price-central bound needs a central block"
+        | some N =>
+          if !C.triAssumed then
+            errs := errs.push s!"gap {i + 1}: the price-central bound needs assumption T or T+AL"
+          else if level + 1 != y.2 then
+            errs := errs.push s!"gap {i + 1}: the price-central bound is at level {level}, not \
+              M_(i+1) - 1 = {y.2 - 1}"
+          else if q = 0 then
+            errs := errs.push s!"gap {i + 1}: the price-central bound needs a denominator q ≥ 1"
+          else if !(priceRun N C.c q level (C.priceMu prices)).ok then
+            errs := errs.push s!"gap {i + 1}: the price-central bound does not verify on the \
+              listed central flights (a walk or route inequality fails)"
+          else
+            let b := priceCostBound N C.c C.t C.p q level (C.priceMu prices)
+            if !decide ((x.1 : WithTop ℕ) ≤ b) then
+              errs := errs.push s!"gap {i + 1}: the price-central bound {showBound b} is below \
+                the cost {x.1}"
       | k => errs := errs.push s!"gap {i + 1}: the {k.name} bound is not verified by the Lean \
           checker"
   return errs
@@ -213,8 +264,9 @@ def planReasonC {n t p : ℕ} (d dbar c : Fin n → ℕ) (entries : List (Fin n 
           not {x.1} and {x.2}"
       else none
 
-/-- The failed obligations of a certificate that lists central flights. -/
-def reasonsC (K : CentralCert) : Array String := Id.run do
+/-- The failed obligations of a certificate that lists central flights; with `price`, the kind
+`price-central` is verified on the table of the certificate, as `CentralCert.checkPrice` does. -/
+def reasonsC (K : CentralCert) (price : Bool := false) : Array String := Id.run do
   let mut errs : Array String := #[]
   let C := K.base
   for e in K.central do
@@ -236,6 +288,7 @@ def reasonsC (K : CentralCert) : Array String := Id.run do
     errs := errs.push "a certificate that lists central flights cannot use the odd bound"
   if !errs.isEmpty then return errs
   return reasons2With C (planReasonC C.d C.dbar C.c K.central)
+    (if price then some K.priceNet else none)
 
 /-- Whether a v2 certificate uses the kind `odd`, the bound of the one-plane certificates. -/
 def usesOdd (C : Cert2) : Bool := C.fastest == .odd || C.gaps.any (· == .odd)
@@ -338,6 +391,23 @@ def main (args : List String) : IO UInt32 := do
     IO.println s!"rejected: {(reasons2 C).getD 0 "an obligation fails"}"
     return 1
   | .ok (.v2c K) =>
+    if K.usesPriceCentral then
+      -- The kind `price-central`: verified on the listed central flights (`checkPrice`).
+      if K.checkPrice then
+        let C := K.base
+        let a1ns := C.assumptions.contains "A1-NS"
+        let tables := if a1ns then "satisfying the hub triangles (T) and A1-NS"
+          else "satisfying the hub triangles (T)"
+        let pc := (C.gaps.filter Kind2.isPriceCentral).length +
+          (if C.fastest.isPriceCentral then 1 else 0)
+        IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
+          plans (version 2 with {K.central.length} central flight(s), fastest {C.fastest.name}, \
+          {pc} price-central bound(s) verified on the listed central flights: for every central \
+          flight table {tables} that agrees with the listed central flights; \
+          ZenoFront.CentralCert.checkPrice_sound_listed)"
+        return 0
+      IO.println s!"rejected: {(reasonsC K true).getD 0 "an obligation fails"}"
+      return 1
     if K.check then
       let C := K.base
       let a1ns := C.assumptions.contains "A1-NS"

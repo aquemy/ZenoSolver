@@ -294,12 +294,15 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     };
     // A gap the bracket certified by prices (Proposition 3.8, under (T)).
     const auto byPrice = [&](std::size_t i) { return i < result.gapPrice.size() && result.gapPrice[i].has_value(); };
-    const auto priceRecord = [&](const PriceProof& proof, bool costs) {
-        const PriceEvaluation e = evaluatePrice(instance, proof, costs);
+    // Prices verified on the listed central flights (switch price-central).
+    const auto onListed = [&](std::size_t i) { return i < result.gapPriceCentral.size() && result.gapPriceCentral[i] != 0; };
+    const auto priceRecord = [&](const PriceProof& proof, bool costs, bool listed) {
+        const PriceEvaluation e = evaluatePrice(instance, proof, costs, listed ? result.priceCentral : std::vector<CentralEntry>{});
         return Json::Object{{"level", proof.level},
                             {"denominator", proof.q},
                             {"prices", proof.prices.size()},
-                            {"bound", costs ? cost(e.bound) : Json()}};
+                            {"bound", costs ? cost(e.bound) : Json()},
+                            {"central", listed}};
     };
     // The fastest point, as zeno's stderr report decides it (runBracket): by
     // the bracket's bound when it reaches the fastest plan and holds for these
@@ -353,7 +356,7 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
         records.push_back(Json::Object{{"makespan_interval", Json::Array{result.upper[i].makespan, result.upper[i + 1].makespan}},
                                        {"cost_to_beat", cost(below)},
                                        {"level", (result.upper[i + 1].makespan - 1) / result.stats.scale},
-                                       {"kind", byPrice(i) ? "price" : proofName(result.gapProof[i])},
+                                       {"kind", byPrice(i) ? (onListed(i) ? "price-central" : "price") : proofName(result.gapProof[i])},
                                        {"certified", certified},
                                        {"lower_bound", cost(result.gapLower[i])},
                                        {"bounds", Json::Object{{"relaxed", cost(g.relaxed)},
@@ -362,7 +365,7 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                                {"balanced", std::move(balanced)},
                                                                {"search", std::move(search)}}},
                                        {"balanced_below_front", balancedBelow(g, below)},
-                                       {"price", byPrice(i) ? Json(priceRecord(*result.gapPrice[i], true)) : Json()},
+                                       {"price", byPrice(i) ? Json(priceRecord(*result.gapPrice[i], true, onListed(i))) : Json()},
                                        {"open_reason", std::move(reason)}});
     }
     // The verdict of standard error: exact when the bounds close and a
@@ -375,7 +378,7 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                            {"lower_bound", fastestBound},
                                            {"kind", fastestByBounds  ? std::string(proofName(result.fastestProof))
                                                     : fastestByWork  ? std::string("work")
-                                                    : fastestByPrice ? std::string("price")
+                                                    : fastestByPrice ? std::string(result.fastestPriceCentral ? "price-central" : "price")
                                                                      : std::string("open")},
                                            {"certified", fastest},
                                            {"bracket_bound", bracketBound},
@@ -386,7 +389,7 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                                        {"hub_bound", result.work.hubBound},
                                                                        {"certifies", fastestByWork},
                                                                        {"needed", fastestByWork && !fastestByBounds}}},
-                                           {"price", fastestByPrice ? Json(priceRecord(*result.fastestPrice, false)) : Json()}});
+                                           {"price", fastestByPrice ? Json(priceRecord(*result.fastestPrice, false, result.fastestPriceCentral)) : Json()}});
     const auto& ps = result.price;
     o.emplace_back("price_search", Json::Object{{"searched", ps.searched},
                                                 {"gaps_tried", ps.gapsTried},
@@ -404,6 +407,21 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                 {"program_unfinished", ps.programUnfinished},
                                                 {"pivots", ps.pivots},
                                                 {"seconds", ps.seconds}});
+    Json::Array listedFlights;
+    for(const CentralEntry& e : result.priceCentral)
+        listedFlights.push_back(Json::Array{e.i + 1, e.j + 1, e.duration});
+    o.emplace_back("price_central", Json::Object{{"searched", ps.centralSearched},
+                                                 {"gaps_tried", ps.centralGapsTried},
+                                                 {"gaps_certified", ps.centralGapsCertified},
+                                                 {"fastest_tried", ps.centralFastestTried},
+                                                 {"fastest_certified", ps.centralFastestCertified},
+                                                 {"pivots", ps.centralPivots},
+                                                 {"evaluations", ps.centralEvaluations},
+                                                 {"list_evaluations", ps.centralListEvaluations},
+                                                 {"pairs", ps.centralPairs},
+                                                 {"listed_for_bounds", ps.centralListed},
+                                                 {"flights", std::move(listedFlights)},
+                                                 {"seconds", ps.centralSeconds}});
     Json::Array runPoints, centralPoints;
     for(std::size_t i = 0; i < result.runPoint.size(); ++i)
         if(result.runPoint[i])

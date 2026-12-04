@@ -1,0 +1,68 @@
+# d = (6, 8), dbar = (8, 1), c = (7, 9), a central flight of 8, t = 3, p = 2 (lean/test/instances/v2pc-fast.dat): the cities
+# are crossed and the flight satisfies (T) (the least duration that (T) allows is 7) and violates (A1-NS). zeno's certificate:
+# the fastest point rests on the price bound verified on the listed central flight (`fastest price-central`, Theorem 8.13);
+# no prices rule out makespan 23 on the least table. The first plan flies the listed flight.
+zeno-certificate 2
+instance 2 3 2
+d 6 8
+dbar 8 1
+c 7 9
+central 1
+1 2 8
+assume T
+front 4
+41 24
+32 25
+30 26
+28 30
+fastest price-central 23 1 3 0 2 1 1 2 1 1 3 1
+plan 1 2
+plane 1 6
+0 1 0 6 1
+1 0 6 12 0
+0 2 12 20 2
+2 3 20 21 2
+3 2 21 22 0
+2 3 22 23 3
+plane 2 3
+0 2 0 8 3
+2 1 8 16 0
+1 3 16 24 1
+plan 2 2
+plane 1 4
+0 1 0 6 1
+1 0 6 12 0
+0 2 12 20 2
+2 3 20 21 2
+plane 2 4
+0 2 0 8 3
+2 3 8 9 3
+3 1 9 17 0
+1 3 17 25 1
+plan 3 2
+plane 1 4
+0 1 0 6 1
+1 0 6 12 0
+0 1 12 18 2
+1 3 18 26 2
+plane 2 4
+0 2 0 8 3
+2 3 8 9 3
+3 1 9 17 0
+1 3 17 25 1
+plan 4 2
+plane 1 4
+0 1 0 6 1
+1 0 6 12 0
+0 1 12 18 2
+1 3 18 26 2
+plane 2 4
+0 1 0 6 3
+1 3 6 14 3
+3 1 14 22 0
+1 3 22 30 1
+lower-bounds 3
+1 price 24 1 5 0 1 9 0 2 18 1 2 9 1 3 18 2 3 9
+2 price 25 1 4 0 1 9 0 2 9 1 3 9 2 3 9
+3 price 29 1 4 0 1 7 0 2 7 1 3 9 2 3 9
+end

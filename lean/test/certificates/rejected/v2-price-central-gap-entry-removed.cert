@@ -1,0 +1,97 @@
+# d = (6, 1, 2), dbar = (3, 8, 4), c = (2, 2, 9), central flights 7, 6, 4, t = 4, p = 3 (lean/test/instances/v2pc-gaps.dat).
+# zeno's certificate: gaps 1 and 4 rest on the price bound verified on the listed central flights (`price-central`, Theorem
+# 8.13), the fastest point and gaps 2 and 3 on the least table. A plan flies between cities 1 and 3; the entry `1 2 7` is
+# listed for the bounds alone.
+# corrupted: the entry `1 2 7`, which no plan flies, is removed: the flight then lasts 5, the least duration that (T) allows, and a price bound falls below its cost.
+zeno-certificate 2
+instance 3 4 3
+d 6 1 2
+dbar 3 8 4
+c 2 2 9
+central 1
+1 3 6
+assume T
+front 5
+31 14
+26 16
+24 17
+17 18
+10 21
+fastest price 13 1 5 0 1 1 2 1 1 2 4 1 3 1 1 3 4 1
+plan 1 3
+plane 1 2
+0 2 0 1 1
+2 4 1 9 1
+plane 2 4
+0 3 0 2 2
+3 0 2 4 0
+0 2 4 5 3
+2 4 5 13 3
+plane 3 4
+0 3 0 2 4
+3 4 2 6 4
+4 3 6 10 0
+3 4 10 14 2
+plan 2 3
+plane 1 4
+0 1 0 6 1
+1 4 6 9 1
+4 1 9 12 0
+1 4 12 15 2
+plane 2 3
+0 1 0 6 2
+1 3 6 12 0
+3 4 12 16 3
+plane 3 4
+0 3 0 2 3
+3 0 2 4 0
+0 1 4 10 4
+1 4 10 13 4
+plan 3 3
+plane 1 2
+0 2 0 1 1
+2 4 1 9 1
+plane 2 4
+0 3 0 2 2
+3 0 2 4 0
+0 2 4 5 3
+2 4 5 13 3
+plane 3 4
+0 2 0 1 4
+2 4 1 9 4
+4 3 9 13 0
+3 4 13 17 2
+plan 4 3
+plane 1 2
+0 2 0 1 1
+2 4 1 9 1
+plane 2 4
+0 1 0 6 2
+1 0 6 12 0
+0 3 12 14 3
+3 4 14 18 3
+plane 3 4
+0 2 0 1 4
+2 4 1 9 4
+4 1 9 12 0
+1 4 12 15 2
+plan 5 3
+plane 1 2
+0 2 0 1 1
+2 4 1 9 1
+plane 2 4
+0 1 0 6 2
+1 0 6 12 0
+0 2 12 13 3
+2 4 13 21 3
+plane 3 4
+0 2 0 1 4
+2 4 1 9 4
+4 1 9 12 0
+1 4 12 15 2
+lower-bounds 4
+1 price-central 15 1 9 0 1 23 0 2 2 0 3 9 1 4 2 2 1 21 2 3 7 2 4 23 3 1 14 3 4 16
+2 price 16 1 9 0 1 18 0 2 2 0 3 9 1 4 2 2 1 16 2 3 7 2 4 18 3 1 9 3 4 11
+3 price 17 1 9 0 1 16 0 2 2 0 3 9 1 4 2 2 1 14 2 3 7 2 4 16 3 1 7 3 4 9
+4 price-central 20 1 8 0 1 9 0 2 2 0 3 2 1 4 2 2 1 7 2 4 9 3 1 7 3 4 9
+end

@@ -112,6 +112,16 @@ struct GapBounds
 /// price-program; PricePrograms in zeno/flights.hpp), one after the other on
 /// one thread, within SolveOptions::priceProgramWork; the supergradient ascent
 /// then runs on the gaps that the programs left without a verdict.
+///
+/// What is still uncertified then goes to the linear program of the prices
+/// on the instance's own central table (switch price-central): the same
+/// bound, with the real durations of the central flights in place of the
+/// least ones that (T) allows. Prices found there are verified by
+/// evaluatePrice on the central flights that the bound relies on
+/// (`priceCentral`: found by dropping, pair after pair, every flight without
+/// which all those bounds still verify), and a certificate lists these
+/// flights: the front is then exact for the central tables that agree with
+/// them and satisfy (T) (Theorem 8.13), not for every table under (T).
 struct BracketResult
 {
     Front upper;
@@ -136,6 +146,20 @@ struct BracketResult
     std::vector<std::optional<PriceProof>> gapPrice;
     /// Prices that prove that no plan is faster than the fastest point, when it needed them.
     std::optional<PriceProof> fastestPrice;
+    /// Per gap: the prices of gapPrice[i] are verified on the listed central
+    /// flights `priceCentral` (the certificate kind `price-central`), not on
+    /// the least table that (T) allows. Empty or 0 otherwise.
+    std::vector<char> gapPriceCentral;
+    /// The same for fastestPrice.
+    bool fastestPriceCentral = false;
+    /// The central flights on which those prices are verified, with the
+    /// durations of the instance's table, sorted, each pair once (i < j): the
+    /// flights that the plans of the achieved points fly, and those the bounds
+    /// rely on. Empty when no price is verified on listed flights. A
+    /// certificate lists exactly these (makeBracketCertificate).
+    std::vector<CentralEntry> priceCentral;
+    /// Some price bound is verified on the listed central flights.
+    [[nodiscard]] bool usesPriceCentral() const;
     /// What the price search did, for --stats.
     struct PriceStats
     {
@@ -159,6 +183,26 @@ struct BracketResult
         int programUnfinished = 0;
         std::uint64_t pivots = 0;
         double seconds = 0;
+        /// A gap or a fastest point whose prices come from the program on the
+        /// instance's table and verify on the least table as well is counted in
+        /// gapsCertified or fastestCertified above, and has the kind `price`.
+        /// The programs on the instance's central table (switch price-central):
+        /// whether they were tried (some target was left, and the table is not
+        /// the least one), the targets given to them and those they certified,
+        /// their pivots and evaluations, the evaluations of the search for the
+        /// flights to list, the pairs of central cities, those listed for the
+        /// bounds alone, and the time (not counted in `seconds`).
+        bool centralSearched = false;
+        int centralGapsTried = 0;
+        int centralGapsCertified = 0;
+        bool centralFastestTried = false;
+        bool centralFastestCertified = false;
+        std::uint64_t centralPivots = 0;
+        std::uint64_t centralEvaluations = 0;
+        std::uint64_t centralListEvaluations = 0;
+        int centralPairs = 0;
+        int centralListed = 0;
+        double centralSeconds = 0;
     } price;
     std::vector<GapBounds> gapBounds; ///< per gap: every bound computed
     /// The run configurations (zeno/run_configs.hpp; switch run-configs): for
