@@ -100,12 +100,12 @@ fallbacks. Saved-record audits cannot reconstruct historical elapsed time.
 
 The [periodic-support proof](factoring-periodic-cover-gate.md) distinguishes
 an easily acquired projected band from the actual triangle or hyperbola
-support. For a primitive normal (a,b), K consecutive projected levels allow
+support. For a primitive normal (a,b) with b>0, K consecutive projected levels allow
 all integer first coordinates once K>=b. Below that threshold they select
 exactly K residues modulo b.
 
-Every full-radius, nonterminal high-region CF panel has real width W>J/13.
-Consequently its entire integer band has K>=b for J>=256, and K>=3b for
+For J>=256, every full-radius, nonterminal high-region CF panel has real
+width W>J/13. Consequently its entire integer band has K>=b for J>=256, and K>=3b for
 J>=4096. The band-only periodic filter is therefore saturated in this regime.
 This says nothing equivalent about exact triangle support or the clipped
 last panel, and it is not a lower bound for factoring.
