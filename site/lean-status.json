@@ -444,6 +444,126 @@
     ]
    }
   },
+  "ZenoFront.CentralCert.boundP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.boundP",
+   "range": {
+    "end": [
+     252,
+     63
+    ],
+    "name": [
+     252,
+     4
+    ],
+    "start": [
+     251,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.boundWithP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.boundWithP",
+   "range": {
+    "end": [
+     217,
+     15
+    ],
+    "name": [
+     215,
+     4
+    ],
+    "start": [
+     213,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.boundWithP_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.boundWithP_eq",
+   "range": {
+    "end": [
+     293,
+     75
+    ],
+    "name": [
+     291,
+     8
+    ],
+    "start": [
+     291,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.boundsCheckP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.boundsCheckP",
+   "range": {
+    "end": [
+     249,
+     64
+    ],
+    "name": [
+     236,
+     4
+    ],
+    "start": [
+     235,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.boundsCheckP_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.boundsCheckP_eq",
+   "range": {
+    "end": [
+     271,
+     5
+    ],
+    "name": [
+     254,
+     8
+    ],
+    "start": [
+     254,
+     0
+    ]
+   }
+  },
   "ZenoFront.CentralCert.check": {
    "axioms": [
     "propext",
@@ -464,6 +584,150 @@
     ],
     "start": [
      170,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.checkPrice": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.checkPrice",
+   "range": {
+    "end": [
+     278,
+     33
+    ],
+    "name": [
+     276,
+     4
+    ],
+    "start": [
+     273,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.checkPrice_eq_check": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.checkPrice_eq_check",
+   "range": {
+    "end": [
+     302,
+     35
+    ],
+    "name": [
+     296,
+     8
+    ],
+    "start": [
+     295,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.checkPrice_sound_listed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.checkPrice_sound_listed",
+   "range": {
+    "end": [
+     412,
+     79
+    ],
+    "name": [
+     387,
+     8
+    ],
+    "start": [
+     381,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.checkPrice_sound_listed_minimal": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.checkPrice_sound_listed_minimal",
+   "range": {
+    "end": [
+     422,
+     65
+    ],
+    "name": [
+     415,
+     8
+    ],
+    "start": [
+     414,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.checkPrice_sound_of_workBounded": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.checkPrice_sound_of_workBounded",
+   "range": {
+    "end": [
+     379,
+     64
+    ],
+    "name": [
+     328,
+     8
+    ],
+    "start": [
+     322,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.checkPrice_sound_tri": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.checkPrice_sound_tri",
+   "range": {
+    "end": [
+     431,
+     65
+    ],
+    "name": [
+     427,
+     8
+    ],
+    "start": [
+     424,
      0
     ]
    }
@@ -588,6 +852,30 @@
     ]
    }
   },
+  "ZenoFront.CentralCert.entriesOK_of_checkPrice": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.entriesOK_of_checkPrice",
+   "range": {
+    "end": [
+     437,
+     11
+    ],
+    "name": [
+     435,
+     8
+    ],
+    "start": [
+     435,
+     0
+    ]
+   }
+  },
   "ZenoFront.CentralCert.exists_table": {
    "axioms": [
     "propext",
@@ -599,15 +887,159 @@
    "name": "ZenoFront.CentralCert.exists_table",
    "range": {
     "end": [
-     332,
-     56
+     348,
+     75
     ],
     "name": [
-     304,
+     345,
      8
     ],
     "start": [
-     300,
+     341,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.exists_table_of_checkPrice": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.exists_table_of_checkPrice",
+   "range": {
+    "end": [
+     478,
+     54
+    ],
+    "name": [
+     474,
+     8
+    ],
+    "start": [
+     471,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.fastCentralOK": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.fastCentralOK",
+   "range": {
+    "end": [
+     226,
+     79
+    ],
+    "name": [
+     222,
+     4
+    ],
+    "start": [
+     219,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.fastestOKP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.fastestOKP",
+   "range": {
+    "end": [
+     233,
+     30
+    ],
+    "name": [
+     230,
+     4
+    ],
+    "start": [
+     228,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.fastestOKP_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.fastestOKP_eq",
+   "range": {
+    "end": [
+     289,
+     7
+    ],
+    "name": [
+     282,
+     8
+    ],
+    "start": [
+     282,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.fastest_priceCentral_of_checkPrice": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.fastest_priceCentral_of_checkPrice",
+   "range": {
+    "end": [
+     469,
+     23
+    ],
+    "name": [
+     456,
+     8
+    ],
+    "start": [
+     453,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.lookup_of_entriesOK": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.lookup_of_entriesOK",
+   "range": {
+    "end": [
+     293,
+     55
+    ],
+    "name": [
+     259,
+     8
+    ],
+    "start": [
+     257,
      0
     ]
    }
@@ -623,15 +1055,131 @@
    "name": "ZenoFront.CentralCert.lookup_of_mem",
    "range": {
     "end": [
-     293,
-     55
+     300,
+     51
     ],
     "name": [
-     258,
+     296,
      8
     ],
     "start": [
-     257,
+     295,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.priceBoundedBy_of_agrees": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.priceBoundedBy_of_agrees",
+   "range": {
+    "end": [
+     197,
+     71
+    ],
+    "name": [
+     194,
+     8
+    ],
+    "start": [
+     192,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.priceCentralWith": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.priceCentralWith",
+   "range": {
+    "end": [
+     207,
+     8
+    ],
+    "name": [
+     204,
+     4
+    ],
+    "start": [
+     201,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.priceCentralWith_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.priceCentralWith_le",
+   "range": {
+    "end": [
+     320,
+     17
+    ],
+    "name": [
+     309,
+     8
+    ],
+    "start": [
+     306,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.priceCentral_of_checkPrice": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.priceCentral_of_checkPrice",
+   "range": {
+    "end": [
+     451,
+     56
+    ],
+    "name": [
+     442,
+     8
+    ],
+    "start": [
+     439,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.priceNet": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.priceNet",
+   "range": {
+    "end": [
+     173,
+     57
+    ],
+    "name": [
+     173,
+     4
+    ],
+    "start": [
+     170,
      0
     ]
    }
@@ -656,6 +1204,30 @@
     ]
    }
   },
+  "ZenoFront.CentralCert.table_aTriHub2": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.table_aTriHub2",
+   "range": {
+    "end": [
+     339,
+     56
+    ],
+    "name": [
+     314,
+     8
+    ],
+    "start": [
+     312,
+     0
+    ]
+   }
+  },
   "ZenoFront.CentralCert.table_agrees": {
    "axioms": [
     "propext",
@@ -667,15 +1239,84 @@
    "name": "ZenoFront.CentralCert.table_agrees",
    "range": {
     "end": [
-     298,
-     37
+     310,
+     54
     ],
     "name": [
-     296,
+     309,
      8
     ],
     "start": [
-     295,
+     308,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.table_agrees_of_entriesOK": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentral",
+   "name": "ZenoFront.CentralCert.table_agrees_of_entriesOK",
+   "range": {
+    "end": [
+     306,
+     39
+    ],
+    "name": [
+     303,
+     8
+    ],
+    "start": [
+     302,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.table_le_of_agrees": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.table_le_of_agrees",
+   "range": {
+    "end": [
+     190,
+     9
+    ],
+    "name": [
+     178,
+     8
+    ],
+    "start": [
+     175,
+     0
+    ]
+   }
+  },
+  "ZenoFront.CentralCert.usesPriceCentral": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.CentralCert.usesPriceCentral",
+   "range": {
+    "end": [
+     211,
+     71
+    ],
+    "name": [
+     210,
+     4
+    ],
+    "start": [
+     209,
      0
     ]
    }
@@ -995,15 +1636,15 @@
    "name": "ZenoFront.Cert2",
    "range": {
     "end": [
-     165,
+     170,
      19
     ],
     "name": [
-     154,
+     159,
      10
     ],
     "start": [
-     153,
+     158,
      0
     ]
    }
@@ -1015,15 +1656,15 @@
    "name": "ZenoFront.Cert2.aligned",
    "range": {
     "end": [
-     185,
+     190,
      73
     ],
     "name": [
-     185,
+     190,
      4
     ],
     "start": [
-     183,
+     188,
      0
     ]
    }
@@ -1037,15 +1678,15 @@
    "name": "ZenoFront.Cert2.aligned_iff",
    "range": {
     "end": [
-     191,
+     196,
      5
     ],
     "name": [
-     188,
+     193,
      8
     ],
     "start": [
-     187,
+     192,
      0
     ]
    }
@@ -1061,15 +1702,15 @@
    "name": "ZenoFront.Cert2.aligned_of_check",
    "range": {
     "end": [
-     610,
+     615,
      13
     ],
     "name": [
-     604,
+     609,
      8
     ],
     "start": [
-     602,
+     607,
      0
     ]
    }
@@ -1085,15 +1726,39 @@
    "name": "ZenoFront.Cert2.balWith_le",
    "range": {
     "end": [
-     553,
+     558,
      17
     ],
     "name": [
-     530,
+     535,
      8
     ],
     "start": [
-     529,
+     534,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.bound_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.bound_le",
+   "range": {
+    "end": [
+     722,
+     21
+    ],
+    "name": [
+     709,
+     8
+    ],
+    "start": [
+     704,
      0
     ]
    }
@@ -1109,15 +1774,15 @@
    "name": "ZenoFront.Cert2.check",
    "range": {
     "end": [
-     406,
+     411,
      82
     ],
     "name": [
-     405,
+     410,
      4
     ],
     "start": [
-     404,
+     409,
      0
     ]
    }
@@ -1325,15 +1990,15 @@
    "name": "ZenoFront.Cert2.check_eq_false_of_crossed",
    "range": {
     "end": [
-     619,
+     624,
      39
     ],
     "name": [
-     614,
+     619,
      8
     ],
     "start": [
-     612,
+     617,
      0
     ]
    }
@@ -1349,15 +2014,15 @@
    "name": "ZenoFront.Cert2.check_sound",
    "range": {
     "end": [
-     903,
+     951,
      89
     ],
     "name": [
-     897,
+     945,
      8
     ],
     "start": [
-     889,
+     937,
      0
     ]
    }
@@ -1373,15 +2038,15 @@
    "name": "ZenoFront.Cert2.check_sound_A1NS",
    "range": {
     "end": [
-     880,
+     928,
      73
     ],
     "name": [
-     876,
+     924,
      8
     ],
     "start": [
-     874,
+     922,
      0
     ]
    }
@@ -1469,15 +2134,15 @@
    "name": "ZenoFront.Cert2.check_sound_of_schedDominated",
    "range": {
     "end": [
-     872,
+     920,
      27
     ],
     "name": [
-     853,
+     901,
      8
     ],
     "start": [
-     840,
+     888,
      0
     ]
    }
@@ -1493,15 +2158,15 @@
    "name": "ZenoFront.Cert2.check_sound_of_workBounded",
    "range": {
     "end": [
-     838,
+     886,
      35
     ],
     "name": [
-     828,
+     876,
      8
     ],
     "start": [
-     814,
+     862,
      0
     ]
    }
@@ -1541,15 +2206,15 @@
    "name": "ZenoFront.Cert2.check_sound_work",
    "range": {
     "end": [
-     939,
+     987,
      72
     ],
     "name": [
-     932,
+     980,
      8
     ],
     "start": [
-     923,
+     971,
      0
     ]
    }
@@ -1565,15 +2230,15 @@
    "name": "ZenoFront.Cert2.check_sound_work_hub2",
    "range": {
     "end": [
-     947,
+     995,
      56
     ],
     "name": [
-     943,
+     991,
      8
     ],
     "start": [
-     941,
+     989,
      0
     ]
    }
@@ -1589,15 +2254,15 @@
    "name": "ZenoFront.Cert2.exists_repConfig",
    "range": {
     "end": [
-     490,
+     495,
      7
     ],
     "name": [
-     469,
+     474,
      8
     ],
     "start": [
-     467,
+     472,
      0
     ]
    }
@@ -1613,15 +2278,15 @@
    "name": "ZenoFront.Cert2.fastestOK",
    "range": {
     "end": [
-     365,
+     370,
      16
     ],
     "name": [
-     351,
+     356,
      4
     ],
     "start": [
-     345,
+     350,
      0
     ]
    }
@@ -1637,15 +2302,39 @@
    "name": "ZenoFront.Cert2.fastest_price_of_check",
    "range": {
     "end": [
-     697,
+     702,
      23
     ],
     "name": [
-     685,
+     690,
      8
     ],
     "start": [
-     682,
+     687,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.front_of_bounds": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.front_of_bounds",
+   "range": {
+    "end": [
+     833,
+     60
+    ],
+    "name": [
+     802,
+     8
+    ],
+    "start": [
+     797,
      0
     ]
    }
@@ -1709,15 +2398,39 @@
    "name": "ZenoFront.Cert2.lagWith_le",
    "range": {
     "end": [
-     527,
+     532,
      17
     ],
     "name": [
-     507,
+     512,
      8
     ],
     "start": [
-     505,
+     510,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Cert2.le_makespan_of_fastestOK": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerV2",
+   "name": "ZenoFront.Cert2.le_makespan_of_fastestOK",
+   "range": {
+    "end": [
+     795,
+     40
+    ],
+    "name": [
+     726,
+     8
+    ],
+    "start": [
+     724,
      0
     ]
    }
@@ -1877,15 +2590,15 @@
    "name": "ZenoFront.Cert2.pos_of_gapsOK",
    "range": {
     "end": [
-     668,
+     673,
      62
     ],
     "name": [
-     653,
+     658,
      8
     ],
     "start": [
-     650,
+     655,
      0
     ]
    }
@@ -1901,15 +2614,15 @@
    "name": "ZenoFront.Cert2.priceWith",
    "range": {
     "end": [
-     328,
+     333,
      8
     ],
     "name": [
-     325,
+     330,
      4
     ],
     "start": [
-     322,
+     327,
      0
     ]
    }
@@ -1925,15 +2638,15 @@
    "name": "ZenoFront.Cert2.priceWith_le",
    "range": {
     "end": [
-     648,
+     653,
      17
     ],
     "name": [
-     638,
+     643,
      8
     ],
     "start": [
-     635,
+     640,
      0
     ]
    }
@@ -1949,15 +2662,15 @@
    "name": "ZenoFront.Cert2.price_of_check",
    "range": {
     "end": [
-     680,
+     685,
      47
     ],
     "name": [
-     672,
+     677,
      8
     ],
     "start": [
-     670,
+     675,
      0
     ]
    }
@@ -1973,15 +2686,15 @@
    "name": "ZenoFront.Cert2.relaxedWith_le",
    "range": {
     "end": [
-     426,
+     431,
      7
     ],
     "name": [
-     416,
+     421,
      8
     ],
     "start": [
-     414,
+     419,
      0
     ]
    }
@@ -1997,15 +2710,15 @@
    "name": "ZenoFront.Cert2.rolesWith_le",
    "range": {
     "end": [
-     503,
+     508,
      17
     ],
     "name": [
-     494,
+     499,
      8
     ],
     "start": [
-     492,
+     497,
      0
     ]
    }
@@ -2021,15 +2734,15 @@
    "name": "ZenoFront.Cert2.schedAssumed",
    "range": {
     "end": [
-     197,
+     202,
      90
     ],
     "name": [
-     197,
+     202,
      4
     ],
     "start": [
-     193,
+     198,
      0
     ]
    }
@@ -2045,15 +2758,15 @@
    "name": "ZenoFront.Cert2.searchWith_le",
    "range": {
     "end": [
-     595,
+     600,
      17
     ],
     "name": [
-     561,
+     566,
      8
     ],
     "start": [
-     555,
+     560,
      0
     ]
    }
@@ -2069,15 +2782,15 @@
    "name": "ZenoFront.Cert2.sound_of_obligations",
    "range": {
     "end": [
-     812,
-     60
+     860,
+     56
     ],
     "name": [
-     705,
+     841,
      8
     ],
     "start": [
-     699,
+     835,
      0
     ]
    }
@@ -2093,15 +2806,15 @@
    "name": "ZenoFront.Cert2.triAssumed",
    "range": {
     "end": [
-     202,
+     207,
      84
     ],
     "name": [
-     202,
+     207,
      4
     ],
     "start": [
-     199,
+     204,
      0
     ]
    }
@@ -2115,15 +2828,15 @@
    "name": "ZenoFront.Cert2.usesPrice",
    "range": {
     "end": [
-     331,
+     336,
      69
     ],
     "name": [
-     331,
+     336,
      4
     ],
     "start": [
-     330,
+     335,
      0
     ]
    }
@@ -2159,15 +2872,15 @@
    "name": "ZenoFront.Cert2.work_of_check",
    "range": {
     "end": [
-     633,
+     638,
      13
     ],
     "name": [
-     623,
+     628,
      8
     ],
     "start": [
-     621,
+     626,
      0
     ]
    }
@@ -5041,6 +5754,28 @@
     ]
    }
   },
+  "ZenoFront.Kind2.isPriceCentral": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.Kind2.isPriceCentral",
+   "range": {
+    "end": [
+     149,
+     14
+    ],
+    "name": [
+     147,
+     4
+    ],
+    "start": [
+     146,
+     0
+    ]
+   }
+  },
   "ZenoFront.LKids": {
    "axioms": [],
    "kind": "inductive",
@@ -6190,6 +6925,54 @@
     ]
    }
   },
+  "ZenoFront.Network.PriceBoundedBy": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.Network.PriceBoundedBy",
+   "range": {
+    "end": [
+     58,
+     94
+    ],
+    "name": [
+     54,
+     4
+    ],
+    "start": [
+     51,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Network.PriceBoundedBy.of_dc_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.Network.PriceBoundedBy.of_dc_le",
+   "range": {
+    "end": [
+     69,
+     57
+    ],
+    "name": [
+     65,
+     8
+    ],
+    "start": [
+     63,
+     0
+    ]
+   }
+  },
   "ZenoFront.Network.aTriHub2_iff_triLower_le": {
    "axioms": [
     "propext",
@@ -6340,6 +7123,30 @@
     ],
     "start": [
      195,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Network.priceBounded_iff": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.Network.priceBounded_iff",
+   "range": {
+    "end": [
+     61,
+     67
+    ],
+    "name": [
+     60,
+     8
+    ],
+    "start": [
+     60,
      0
     ]
    }
@@ -8543,6 +9350,30 @@
     ],
     "start": [
      68,
+     0
+    ]
+   }
+  },
+  "ZenoFront.SchedDominated.priceBoundedBy": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.SchedDominated.priceBoundedBy",
+   "range": {
+    "end": [
+     88,
+     37
+    ],
+    "name": [
+     75,
+     8
+    ],
+    "start": [
+     71,
      0
     ]
    }
@@ -12440,6 +13271,30 @@
     ]
    }
   },
+  "ZenoFront.gapsOK_congr": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.gapsOK_congr",
+   "range": {
+    "end": [
+     162,
+     82
+    ],
+    "name": [
+     152,
+     8
+    ],
+    "start": [
+     151,
+     0
+    ]
+   }
+  },
   "ZenoFront.groupOption": {
    "axioms": [
     "propext",
@@ -13259,6 +14114,30 @@
     ],
     "start": [
      310,
+     0
+    ]
+   }
+  },
+  "ZenoFront.lt_makespan_of_priceFastOK_of_boundedBy": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.lt_makespan_of_priceFastOK_of_boundedBy",
+   "range": {
+    "end": [
+     144,
+     9
+    ],
+    "name": [
+     117,
+     8
+    ],
+    "start": [
+     115,
      0
     ]
    }
@@ -15652,6 +16531,30 @@
     ]
    }
   },
+  "ZenoFront.priceCostBound_le_of_boundedBy": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.CheckerCentralPrice",
+   "name": "ZenoFront.priceCostBound_le_of_boundedBy",
+   "range": {
+    "end": [
+     113,
+     17
+    ],
+    "name": [
+     93,
+     8
+    ],
+    "start": [
+     90,
+     0
+    ]
+   }
+  },
   "ZenoFront.priceFastOK": {
    "axioms": [
     "propext",
@@ -17959,10 +18862,10 @@
   }
  },
  "library": {
-  "declarations": 6271,
-  "modules": 68,
+  "declarations": 6352,
+  "modules": 69,
   "nonstandard": [],
-  "theorems": 3839
+  "theorems": 3898
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",

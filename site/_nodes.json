@@ -579,5 +579,12 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Theorem 8.13": {
+"anchor": "node-theorem-8-13",
+"title": "Theorem 8.13 (v2 checker, the price bound on listed central flights, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }

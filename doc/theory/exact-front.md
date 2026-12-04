@@ -55,7 +55,11 @@ per plane, $2\lceil t\,\Phi_0/p\rceil - \Phi_0$, which is the bound $W$ of Propo
 more. Theorem 8.11, at the end of §8, states what the v2 checker accepts for one plane by
 Corollary 5.18: the kind `odd`, for the fastest point and for every gap, under the new assumption `H`,
 the hub triangles through $C_I$, for any durations to $C_G$; the checker tests that there is one plane.
-No result is renumbered.
+Theorem 8.12, at the end of §8, states what the v2 checker accepts for a certificate that lists central
+flights, whose plans may fly them: the front, for the central tables that agree with the listed flights.
+Theorem 8.13, after it, states what the checker accepts when such a certificate verifies the price bound
+on the listed flights: the kind `price-central`, with the statement of Theorem 8.12. No result is
+renumbered.
 
 ## 0. Status
 
@@ -74,6 +78,7 @@ No result is renumbered.
 | Work bound rounded per plane | Proposition 3.9 | (H) for the durations to $C_I$ or to $C_G$; $p \ge 1$ for the comparison with $W$ | `Feasible.workBoundPlus_le_makespan`, `workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ` |
 | H3 for one plane | Theorem 8.11 | (H) when `H` is listed (v2), any $\bar d$; the checker tests $p = 1$ | `Cert2.checkOdd_sound`, `Cert2.one_of_checkOdd` |
 | H3 for plans with central flights | Theorem 8.12 | the listed assumptions, for the central tables that agree with the central flights the certificate lists (v2) | `CentralCert.check_sound_listed`, `CentralCert.exists_table` |
+| H3 with the price bound on listed central flights | Theorem 8.13 | the listed assumptions, for the central tables that agree with the central flights the certificate lists (v2); a certificate that uses `price-central` lists `T` or `T+AL` | `CentralCert.checkPrice_sound_listed`, `CentralCert.priceCentral_of_checkPrice` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 | Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
@@ -673,8 +678,9 @@ does not see a passenger that waits for its plane. Lemma 3.5 keeps one landing p
 and does not use the central table; at level 9 on the instance of Example 5.10, it gives $L_e(4) = 4$:
 at least $s\,c_{\min} = 4$, and two landings in city 2 per plane have $2e(Y_k) = 4 \le 9$ and cost 2.
 The prices of (d) are the duals of a linear relaxation; `doc/theory/checks/price_bound.py` computes
-such prices and checks the bound against the least cost of a plan. The solver searches prices by
-supergradient ascent, and a certificate states them in the kind `price` (Theorem 8.10).
+such prices and checks the bound against the least cost of a plan. The solver finds prices by a linear
+program, whose optimum is the best bound of (a) at the level, and by supergradient ascent where the
+program stops at its work limit; a certificate states them in the kind `price` (Theorem 8.10).
 
 **Proposition 3.9 (the work bound rounded per plane).** Let $\Phi_0 = \min_i (d_i + \bar d_i)$ and
 $$W^+ = 2\Big\lceil \frac{t\,\Phi_0}{p} \Big\rceil - \Phi_0 .$$
@@ -2812,6 +2818,99 @@ accepted only because no table satisfies its hypotheses. The entries are part of
 central table, as the tokens are: a certificate with entries says less than one without, and is needed
 exactly when a plan of the front flies between central cities.
 
+*The price bound on listed central flights.* The kind `price` is verified on the least table that (T)
+allows, so its bound holds for every table under (T): it is the bound of a network in which every
+central flight is as short as (T) permits, and it can fall short of the cost of every plan of an
+instance whose central flights last longer. A certificate that lists central flights states its front
+for the tables that agree with its entries only, so a bound of such a certificate may read them. The
+*table of the certificate* $d_L$ gives a listed pair of cities its listed duration $\delta$, and every
+other pair $\max(|d_i - d_j|, |\bar d_i - \bar d_j|)$, the least duration that (T) allows ($0$ from a city
+to itself). A gap, or the fastest point, may name `price-central` $M$ $q$ with prices on flights: the
+claim, the dynamic programs and the checks are those of `price`, on the network with the hub durations of
+the certificate and the table $d_L$ in place of the least table. The function `CentralCert.checkPrice`
+accepts a certificate that lists central flights when the obligations of `CentralCert.check` pass with
+one more kind of bound: `price-central` has the bound computed on $d_L$ if `T` or `T+AL` is listed and the
+level is $M_{i+1} - 1$, and no bound otherwise; as the `fastest` kind it asks that $M_1 = 0$, or that `T`
+or `T+AL` is listed, the level is $M_1 - 1$ and the infeasibility check passes on $d_L$. The other kinds
+keep the bounds of `Cert2.check`: `price` is still verified on the least table. `Cert2.check` and
+`CentralCert.check` give the kind `price-central` no bound, so the statements of Theorems 8.7 to 8.12 are
+unchanged; the Lean program runs `CentralCert.checkPrice` on a certificate that has the block and uses
+the kind, and the functions above on the others, as before. On a certificate that does not use the kind,
+`CentralCert.checkPrice` is `CentralCert.check`. `zeno` uses the kind for the gaps and the fastest point
+that the price bound of the least table leaves open: it solves the linear program of the prices on the
+instance's own table, and the certificate then lists, with the durations of that table, the central
+flights that its plans fly and those without which some bound of the kind no longer verifies; `zeno
+check` reads the kind as `CentralCert.checkPrice` does.
+
+**Theorem 8.13 (v2 checker, the price bound on listed central flights, H3).** Let `CentralCert.checkPrice`
+accept a certificate of format v2 that lists central flights.
+
+* (a) If a gap of the certificate has the kind `price-central`, the certificate lists `T` or `T+AL`. If
+  its `fastest` kind is `price-central` and its first makespan $M_1$ is not $0$, the certificate lists `T`
+  or `T+AL`, and the level is $M_1 - 1$.
+* (b) Let a central table $d_c$ agree with the listed entries. If $d_c$ satisfies (T), then $d_L \le d_c$,
+  and every walk bound up to $M$ and every route bound of the network with the table $d_L$ bound every
+  feasible plan of makespan at most $M$ of the network with $d_c$ as in Proposition 3.8(a), for every cost
+  function, denominator, level and prices. The same holds for every table $d_c$ under which the
+  conclusion of Theorem 5.3 holds for the instance. When it holds, the bound that the checker computes
+  for a `price-central` gap below a point of makespan $M_{i+1}$ is at most the cost of every feasible plan
+  of makespan below $M_{i+1}$, and an accepted `fastest price-central` at the level $M_1 - 1$ shows that
+  every feasible plan has makespan at least $M_1$.
+* (c) Its points are the Pareto front of the feasible plans of its instance for every central table that
+  agrees with the listed entries and satisfies the assumptions the certificate lists: (A1-NS) for
+  `A1-NS`, the hub triangles (T) for `T+AL` and for `T`. This is the statement of Theorem 8.12(b), and
+  every plan the checker accepts is feasible for these tables, as in Theorem 8.12(a).
+* (d) If it lists `T` or `T+AL`, the table $d_L$ agrees with the entries and satisfies (T): the statement
+  (c) is not empty, and it covers the table on which the bounds of the kind were verified.
+
+*Lean:* `Network.PriceBoundedBy`, `Network.priceBounded_iff`, `Network.PriceBoundedBy.of_dc_le`,
+`SchedDominated.priceBoundedBy`, `priceCostBound_le_of_boundedBy`,
+`lt_makespan_of_priceFastOK_of_boundedBy`, `Kind2.isPriceCentral`, `gapsOK_congr`, `CentralCert.priceNet`,
+`CentralCert.table_le_of_agrees`, `CentralCert.priceBoundedBy_of_agrees`, `CentralCert.priceCentralWith`,
+`CentralCert.usesPriceCentral`, `CentralCert.boundWithP`, `CentralCert.fastCentralOK`,
+`CentralCert.fastestOKP`, `CentralCert.boundsCheckP`, `CentralCert.boundP`, `CentralCert.boundsCheckP_eq`,
+`CentralCert.checkPrice`, `CentralCert.fastestOKP_eq`, `CentralCert.boundWithP_eq`,
+`CentralCert.checkPrice_eq_check`, `CentralCert.priceCentralWith_le`,
+`CentralCert.checkPrice_sound_of_workBounded`, `CentralCert.checkPrice_sound_listed`,
+`CentralCert.checkPrice_sound_listed_minimal`, `CentralCert.checkPrice_sound_tri`,
+`CentralCert.entriesOK_of_checkPrice`, `CentralCert.priceCentral_of_checkPrice`,
+`CentralCert.fastest_priceCentral_of_checkPrice`, `CentralCert.exists_table_of_checkPrice`
+(CheckerCentralPrice.lean); `CentralCert.lookup_of_entriesOK`, `CentralCert.table_agrees_of_entriesOK`,
+`CentralCert.table_aTriHub2` (CheckerCentral.lean); `Cert2.bound_le`, `Cert2.le_makespan_of_fastestOK`,
+`Cert2.front_of_bounds` (CheckerV2.lean).
+
+*Proof.* (a) As Theorem 8.10(a). The bound of a `price-central` gap is 0 unless `T` or `T+AL` is listed;
+obligation (3) needs it to be at least $C_i$, which is positive along the strictly decreasing costs.
+Obligation (2) for the kind is the test stated above. (b) On a listed pair, $d_c(i, j)$ is the listed
+duration, which is $d_L(i, j)$: the entry that gives $d_L(i, j)$ names the pair, in one order or the
+other, and $d_c$ agrees with it in both directions. On every other pair $d_L(i, j)$ is the least duration
+that (T) allows, at most $d_c(i, j)$ under (T), by Proposition 3.8(b). The two networks have the same hub
+durations, so by Proposition 3.8(b) a walk bound of the network with $d_L$ is a walk bound of the network
+with $d_c$, and the route bounds are the same; Proposition 3.8(a) on the network with $d_c$ gives the
+inequality. Under the conclusion of Theorem 5.3, a feasible plan gives a valid scheduled configuration
+with $2t - p$ landings, cost at most the plan's and $M_{\rm tmpl}$ at most its makespan; its template
+plan (Lemma 5.5) flies hub flights only, so it is a feasible plan of the network with $d_L$, and
+Proposition 3.8(a) on that network bounds its cost, hence the plan's, as in Theorem 8.10(b). The checks of
+a walk bound and of a route bound imply the hypotheses of Proposition 3.8 for the tables the dynamic
+programs return, on the network with $d_L$, and the two conclusions follow as in Theorem 8.10(b), with
+$p \ge 1$ by the header test. (c) Obligation (1) is Theorem 8.12(a): the plans are simulated as by
+`CentralCert.check`. Obligation (4) is Lemma 3.2. For the kinds other than `price-central`, obligations
+(2) and (3) are those of `Cert2.check`, which hold for every table under the listed assumptions by the
+proofs of Theorems 8.7 to 8.10; they do not depend on the plans of the certificate. For `price-central`
+they are (b): by (a) the certificate lists `T` or `T+AL`, so the table satisfies (T), and it agrees with
+the entries. Theorem 8.1 concludes. (d) As Theorem 8.12(c): no pair is listed twice and each entry names
+$i < j$, so $d_L$ agrees with the entries; it satisfies (T) on the listed pairs by the checker's test, and
+on the others by its definition. $\square$
+
+A walk bound of a network is a walk bound of every network with the same hub durations and a longer
+central table (Proposition 3.8(b)), so the best bound that prices can give grows with the durations of the
+table: on $d_L$ it is at least that of the least table, and at most that of a table that agrees with the
+entries and satisfies (T). The entries are assumptions on the central table, as in Theorem 8.12: a
+certificate that lists fewer of them states its front for more tables, and one that uses `price` alone,
+with no entry, for every table under (T). With this kind a certificate lists entries in a second case,
+beside the plans that fly between central cities: when the bound of the least table falls short of a
+gap, or of the fastest point, that the bound of the instance's table closes.
+
 ## Changes from revision 2
 
 *Model.* §1 now describes the model that Lean encodes: natural-number durations, times and costs, with
@@ -2888,6 +2987,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Corollary 5.19 (two planes) and Example 5.20 (harmful waiting under (AΔ)), added to revision 3 |
 | — | Theorem 5.21 (as many planes as passengers) and Theorem 5.22 (the fastest point when $p$ divides $t$), added to revision 3 |
 | — | Proposition 3.9 (the work bound rounded per plane), added to revision 3 |
+| — | Theorem 8.13 (v2 checker, the price bound on listed central flights), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

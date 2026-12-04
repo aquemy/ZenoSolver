@@ -83,3 +83,4 @@
 | [Theorem 8.10 (v2 checker, the price bound, H3)](#node-theorem-8-10) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-price` |
 | [Theorem 8.11 (v2 checker, one-plane certificates, H3)](#node-theorem-8-11) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-one-plane` |
 | [Theorem 8.12 (v2 checker, certificates that list central flights, H3)](#node-theorem-8-12) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-central` |
+| [Theorem 8.13 (v2 checker, the price bound on listed central flights, H3)](#node-theorem-8-13) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-price-central` |
