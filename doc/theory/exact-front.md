@@ -78,6 +78,7 @@ No result is renumbered.
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 | Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
 | Fastest point when $p$ divides $t$ | Theorem 5.22 | (T), every hub duration at least 1, $t = qp$; for the makespan alone, (H) for the durations to $C_I$ or to $C_G$ | `fastest_point_of_dvd`, `fastest_makespan_of_dvd` |
+| Front for $t = p + r$, crossed pairs included | Theorem 5.24, Corollary 5.25 | (AΔ), every flight between two different locations lasts at least 1; (a) of the theorem: any durations and central table | `ThreadConfig.exists_plan`, `Feasible.exists_threadConfig`, `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints` |
 
 Every result of this note is meant to be machine-checked: Lean proves every assertion of its
 statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
@@ -99,7 +100,7 @@ statement, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and
   scheduled configuration for a family of objectives; aligned instances; the front of the plans without
   hand-over; no harmful waiting with two planes, and harmful waiting within the triangle inequality;
   guarantees for every instance: the front with as many planes as passengers, and the fastest point
-  when $p$ divides $t$.
+  when $p$ divides $t$; thread configurations: the front for $t = p + r$ under (AΔ).
 * §6 Algorithm: the function $E$, the front as its breakpoints, the bracket, dominance, two exact
   dynamic programs, the verified solver (H2); the function $E_{\rm odd}$ and a verified solver for the
   front without hand-over.
@@ -2023,6 +2024,184 @@ The hub durations at least 1 are used in (b) only, where a leg of duration 0 wou
 potential; the working paper reports an argument without this hypothesis, which is not formalised.
 When $p$ does not divide $t$ the theorem says nothing: it gives neither the least makespan nor the
 cost at that makespan.
+
+### Thread configurations: the front for $t = p + r$ under (AΔ)
+
+The results below describe the front of all plans under (AΔ) for an instance with crossed pairs of
+cities, by a family of plans indexed by $r = t - p$. They come from the working paper
+`doc/theory/thread-configurations.md` (its Definition 2.1, Theorem 3.2 and Corollary 3.3; the case $r
+= 1$ is Theorem 7.7 of `doc/theory/guarantees.md`). The working paper proves them on integral flows
+in a time-expanded network; that model and its lemmas (its Lemmas 1.2 and 3.1) are not
+machine-checked. Lean proves the statements below directly on the plans of Definition 1.2, by another
+route, described in the proofs: the legs of a plan keep their identity, and no flow is used.
+
+**Definition 5.23 (thread configurations).** Let $p, r \ge 0$. A *thread configuration* for $p$ planes
+and $r$ *return routes* consists of
+
+* for every route $k < r$, a list of cities $y^k_1, \dots, y^k_{m_k - 1}$: the route is $C_G = y^k_0
+  \to y^k_1 \to \dots \to y^k_{m_k - 1} \to y^k_{m_k} = C_I$, and its *flights* are $e^k_i = (y^k_{i-1}
+  \to y^k_i)$, $1 \le i \le m_k$, of durations $\ell^k_i$;
+* for every plane, its *block*: a list of flights, those it flies, in order;
+* for every plane and every $j \ge 0$, a city $z$, used when the way of the plane to its $(j +
+  1)$-th flight (to $C_G$, after its last one) goes from $C_I$ to $C_G$ (a *connection*).
+
+It is *valid* if every route has at least one city, the cities of a route are distinct, and every
+flight of every route is in exactly one block, once. The *way* from $a$ to $b$ through $z$ lasts $h_z(a,
+b)$: $0$ if $a = b$, the duration of the flight $a \to b$ if there is one, and $w_z = d_z + \bar d_z$
+otherwise (from $C_I$ to $C_G$, through $z$). A *timetable* gives every flight $f$ a departure
+$\mathrm{dep}(f)$ such that, for every block $(f_1, \dots, f_j)$, with $o(f)$ and $v(f)$ the origin and
+the destination of $f$ and $z_i$ the city of the plane for its $i$-th way,
+$$h_{z_1}(C_I, o(f_1)) \le \mathrm{dep}(f_1),\qquad \mathrm{dep}(f_i) + \ell(f_i) + h_{z_{i+1}}(v(f_i),
+o(f_{i+1})) \le \mathrm{dep}(f_{i+1}),$$
+and, for every route, $\mathrm{dep}(e^k_{i+1}) \le \mathrm{dep}(e^k_i) + \ell^k_i$ for $1 \le i <
+m_k$. The plane of the block arrives in $C_G$ at $\mathrm{dep}(f_j) + \ell(f_j) + h_{z_{j+1}}(v(f_j),
+C_G)$, and a plane with an empty block at $w_{z_1}$. The *latest arrival* of a timetable is the latest
+of these; the *makespan* of the configuration is the least latest arrival over its timetables ($\infty$
+if it has none), and it is attained when finite. The *landings* of the configuration are the cities
+$y^k_i$, $1 \le i < m_k$, of its routes, the city $b$ of every way from $a \ne b$ to a city $b$, and
+the city $z$ of every way from $C_I$ to $C_G$; its *cost* is their cost. $\mathcal T$ is the set of
+the points (cost, latest arrival) of the valid thread configurations with a timetable.
+
+*Lean:* `ThreadConfig`, `ThreadConfig.orig`, `ThreadConfig.dest`, `ThreadConfig.flights`,
+`ThreadConfig.Valid`, `Network.hop`, `hopLandings`, `ThreadConfig.len`, `ThreadConfig.BlockOK`,
+`ThreadConfig.blockArr`, `ThreadConfig.IsTimetable`, `ThreadConfig.arrival`, `ThreadConfig.makespan`,
+`ThreadConfig.blockLandings`, `ThreadConfig.landings`, `ThreadConfig.cost`, `threadPoints`,
+`ThreadConfig.IsTimetable.makespan_le`, `ThreadConfig.exists_isTimetable_of_makespan_eq`,
+`ThreadConfig.IsTimetable.min` (Threads/Config.lean).
+
+A flight of a route never starts in $C_I$ and never ends in $C_G$, so a way goes from $C_I$ or a city
+to a city or $C_G$, and the only pair without flight is $(C_I, C_G)$. A route may occur several times,
+two routes may share cities, and the flights of two routes are different flights even with the same
+origin and destination. The flight-by-flight minimum of two timetables is a timetable
+(`ThreadConfig.IsTimetable.min`). The working paper describes the makespan as the largest weight of a
+path of a precedence graph; that formula is not formalised.
+
+**Theorem 5.24 (thread configurations and plans).** Let $p, r \ge 0$ and $t = p + r$.
+
+(a) For all durations and every central table, a valid thread configuration with a timetable is flown
+by a feasible plan with $p$ planes and $t$ passengers whose central landings are the landings of the
+configuration, so that its cost is that of the configuration, and whose makespan is the latest arrival
+of the timetable. So $\mathcal T \subseteq \mathcal A$.
+
+(b) Assume (AΔ), and that every flight between two different locations lasts at least 1. Every
+feasible plan with $p$ planes and $t$ passengers, of makespan $M$, has a valid thread configuration
+with a timetable of latest arrival at most $M$ whose landings form a sub-multiset of the central
+landings of the plan. So every point of $\mathcal A$ is weakly dominated by a point of $\mathcal T$.
+
+*Lean:* `hopLegs`, `ThreadConfig.blockLegs`, `ThreadConfig.plan`,
+`ThreadConfig.Valid.planeFeasible_plan`, `ThreadConfig.Valid.planLandings_plan`,
+`ThreadConfig.planMakespan_plan` (Threads/ConfigPlan.lean); `ThreadConfig.Valid.next`,
+`ThreadConfig.Valid.paxOf`, `ThreadConfig.Valid.pax_plan`, `ThreadConfig.exists_plan`
+(Threads/ConfigPax.lean); `Network.Positive`, `Network.ATri.hop_add_le_endTime`,
+`hopLandings_le_routeLandings` (Threads/Shortest.lean); `ThreadSys`, `ThreadSys.Step`,
+`ThreadSys.Base`, `ThreadSys.OK`, `ThreadSys.OK.onTrack`, `ThreadSys.OK.isRoute_track`
+(Threads/System.lean); `dropLoops`, `Feasible.dropLoops`, `threadNext`, `exists_threads_of_chains`,
+`Feasible.exists_threadSys` (Threads/OfPlan.lean); `ThreadSys.OK.shortcut`, `ThreadSys.contract`,
+`ThreadSys.Base.contract`, `ThreadSys.Base.contract_loop`, `ThreadSys.OK.loop`, `ThreadSys.OK.delay`
+(Threads/Moves.lean); `ThreadSys.Normal`, `ThreadSys.OK.exists_normal`, `ThreadSys.flown`,
+`ThreadSys.Flown`, `ThreadSys.OK.flown_spec` (Threads/Normal.lean); `exists_via_of_isRoute`,
+`ThreadSys.OK.exists_threadConfig` (Threads/Extract.lean); `threadPoints_subset_achievable`,
+`Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` (Threads/Front.lean).
+
+*Proof.* (a) The plane of a block flies its ways and its flights at the times of the timetable, each
+way as soon as it can; a way is no leg, one direct flight, or $C_I \to z \to C_G$. The block
+inequalities make this a route from $C_I$ at time 0 to $C_G$, of flights, which ends at the arrival of
+the plane and lands as the configuration says. The flights of the routes are flown empty. The ways of
+a plane are numbered along its block. The passenger who rides the way that ends at the origin of
+$e^k_{i+1}$ gets off there and goes on with the way that begins at the destination of $e^k_i$, on the
+plane that lands with $e^k_i$, which is the same location; $\mathrm{dep}(e^k_{i+1}) \le
+\mathrm{dep}(e^k_i) + \ell^k_i$ says that the first way is over before the second begins. Every flight
+is at one place of one block, so this is a partial injection on the ways. A way without previous way
+is the first way of a plane or the way after the last flight of a route: $p + r$ ways, all starting in
+$C_I$. A way without next way ends in $C_G$. So the ways on the track of each of these $p + r$ ways,
+in order, are a route from $C_I$ to $C_G$ for one passenger; the tracks do not meet, and a way on no
+track is flown empty.
+
+(b) *Legs.* A leg from a location to itself can be removed from a plan: the plan stays feasible, ends
+no later and loses a landing. So every leg lasts at least 1. Take the legs of the plan with their
+plane and position, and call *next leg* of a leg the next one of its plane. A *stop* is a leg $x$ with
+a next leg $o$. A *step* from a stop $x$ to a stop $y$ is a *flight*, $y = o$, or a *wait back*: $y$
+arrives where $o$ leaves, no later than $o$ leaves. A *thread* is a list of stops, each followed by a
+step, the first arriving in $C_G$ and the next leg of the last leaving $C_I$. A *thread system* is
+$r$ threads in which no stop occurs twice.
+
+*The threads of the plan.* Every passenger has a chain: legs that carry it, from $C_I$, each leaving
+the central city where the previous one arrives, no earlier, the last arriving in $C_G$ (Lemma 3.2);
+the chains do not meet. For a leg $x$ with next leg $o$ let $\psi(x) = o$ if $o$ is in no chain, and
+the leg before $o$ in its chain if there is one; $\psi(x)$ is undefined if $o$ is the first leg of a
+chain or if $x$ has no next leg. $\psi$ is a partial injection, and $\psi(x) = y$ is a step from $x$ to
+$y$. The last leg of a chain has no preimage. Follow $\psi$ from the last leg of each of the $p + r$
+chains: the tracks do not meet, each ends at a leg where $\psi$ is undefined, at most $p$ of them at
+the last leg of a plane, and the others at a stop whose next leg leaves $C_I$. So $r$ of them are
+threads.
+
+*Three moves.* Each keeps a thread system on legs that are flights of at least 1 and arrive by $M$,
+whose planes fly routes from $C_I$ to $C_G$, and adds no landing. (i) If a thread passes $x$ (next
+leg $o$), then other stops, then a stop $y$ that arrives where $o$ leaves with $\mathrm{arr}(y) \le
+\mathrm{dep}(o)$: delete the stops between them. (ii) If a thread passes $x$ and later $y$ (next leg
+$o'$), which arrives where $x$ does, with $\mathrm{arr}(x) \le \mathrm{dep}(o')$: contract the steps
+from $x$ to $y$ one after the other. The contraction of a step $x \to y$ makes the next leg of $y$ the
+next leg of $x$; if the step is a flight, the leg $y$ is removed, and if it is a wait back the old
+next leg of $x$ becomes the next leg of $y$, which leaves where $y$ arrives, no earlier. After the
+last contraction the next leg of $x$ is $o'$, which leaves where $x$ arrives, no earlier. No stop of
+another thread is touched. (iii) If a thread flies the leg $b$ and then the leg $c$ of one plane, and
+$b$ arrives before $c$ leaves: fly $b$ later, so as to arrive when $c$ leaves. The triple (number of
+legs, number of stops of the threads, sum over the legs of $M$ minus the departure) decreases in the
+lexicographic order, so after finitely many moves none applies.
+
+*The normal form.* Let $x$ and $y$ be two stops of a thread that arrive at one location, $x$ first,
+with next legs $o$, $o'$. As (ii) does not apply, $\mathrm{dep}(o') < \mathrm{arr}(x)$. If a stop lay
+between them, (i) would give $\mathrm{arr}(y) > \mathrm{dep}(o) \ge \mathrm{arr}(x) > \mathrm{dep}(o')
+\ge \mathrm{arr}(y)$; and if the step from $x$ to $y$ were a flight, $\mathrm{arr}(x) \le
+\mathrm{dep}(y) < \mathrm{arr}(y) \le \mathrm{dep}(o')$. So $y$ follows $x$ by a wait back. Hence the
+legs that a thread flies arrive at different locations, none at $C_G$; they form a walk from $C_G$ to
+$C_I$; and of two consecutive ones $f$, $g$, either $g$ is the next leg of $f$ and $\mathrm{dep}(g) =
+\mathrm{arr}(f)$ by (iii), or one wait back separates them and $\mathrm{dep}(g) < \mathrm{arr}(f)$.
+
+*The configuration.* The routes are the walks of the flown legs: their inner locations are distinct
+cities, at least one since no flight joins the hubs. The block of a plane lists the flown legs of its
+route in order, and the departure of a flight is that of its leg, which gives the inequalities of the
+routes. Between two flown legs of a plane, before the first and after the last, the plane flies a
+route $S$ from $a$ to $b$, where $a \ne C_G$ and $b \ne C_I$. Under (AΔ) $S$ lasts at least $h_z(a,
+b)$: along a flight the duration of the flight to a city $b$ decreases by at most the duration of the
+flight, and the duration of the flight from a city $a$ increases by at most it; and from $C_I$ to
+$C_G$ the first leg of $S$ lands in a city $z$, the city of the connection, and the rest lasts at
+least $\bar d_z$. So the departures are a timetable and every plane is in $C_G$ by $M$. The landings
+of the configuration are those of the flown legs, of the last leg of every $S$ that ends in a city
+other than its origin, and of the first leg of every $S$ from $C_I$ to $C_G$: different legs of the
+plan. $\square$
+
+**Corollary 5.25 (the front for $t = p + r$).** Assume (AΔ), and that every flight between two
+different locations lasts at least 1. For $p$ planes and $t = p + r$ passengers,
+$$\mathcal F = \mathrm{Min}\,\mathcal T,$$
+a list of points is the Pareto front of $\mathcal A$ iff it is the Pareto front of $\mathcal T$, and
+$\mathcal F$ is also the set of the minimal points (cost, makespan) of the valid thread configurations
+with a finite makespan. For every $C$ and $M$, some feasible plan has cost at most $C$ and makespan
+at most $M$ iff some valid thread configuration has cost at most $C$ and a timetable of latest arrival
+at most $M$.
+
+*Lean:* `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`,
+`threadMakespanPoints`, `minimal_achievable_iff_threadMakespanPoints`,
+`achievable_le_iff_threadPoints` (Threads/Front.lean); `Shuttle.net_positive`,
+`Shuttle.exists_threadConfig`, `Shuttle.minimal_threadPoints`, `Shuttle.threadConfig`,
+`Shuttle.threadConfig_makespan` (Threads/NonVacuity.lean); `ThreadExamples.TwoThreads.mem_achievable`
+(Threads/Examples.lean).
+
+*Proof.* Theorem 5.24 and Lemma 1.7(a). A point of $\mathcal T$ is weakly dominated by the point of
+its configuration with its makespan, which is attained. $\square$
+
+What is and is not covered. The hypotheses are (AΔ) and durations at least 1 between different
+locations; flights of duration 0 between two different locations are not covered, and neither is (T)
+alone, where a direct flight need not be a shortest route. The flights from a city to itself are not
+constrained. The statements hold for every $p$ and $r$: with $r = 0$ the configurations are $p$ planes
+that each cross one city (Theorem 5.21), and with $r = 1$ they are the run configurations of the
+guarantees paper. On the instance of Example 5.10, which satisfies the hypotheses and has a crossed
+pair, the plan of that example gives by (b) a configuration with one route, the point $(15, 8)$ of the
+front is a minimal point of $\mathcal T$, and the configuration with the route $C_G \to 2 \to 1 \to
+C_I$, the blocks $(e_3, e_1)$ and $(e_2)$ and the connection through city 2 has makespan 8 and cost
+15, as the kernel decides. The corollary describes the front by a finite family for given $n$, $p$
+and $r$ only up to the choice of the timetable; the counts of the working paper and its formula for
+the makespan are not formalised, and no algorithm is derived here.
 
 ## 6. Algorithm
 

@@ -182,6 +182,7 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 | `ZenoFront/Solver.lean` | `E(T)`, the exactness of the σ-DP, the front from the breakpoints of `E` (Proposition 6.3), the verified solver | `minCost`, `sigmaBoundAt_eq_minCost`, `minimal_achievable_iff_minCost_hub`, `solveFront`, `solveFront_isParetoFront_hub` |
 | `ZenoFront/NoHandover.lean` | Plans without hand-over (§5, Definition 5.14 to Corollary 5.18; §6, Proposition 6.10 and Theorem 6.11): the crossing bound and the returns (Lemma 5.15), the converse to odd partitions under (H) or (A1-NS), for the variant too, achievability by crossings, the front, one plane, `E_odd` and its DP over odd groups, the verified solver `solveFrontNH` | `NoHandover`, `Network.wcross`, `oddPoints`, `exists_cross_landing`, `exists_returns`, `FeasibleAnywhere.exists_oddPartition_hub`, `exists_noHandover_plan`, `minimal_achievableNH_iff_oddPoints_hub`, `minCostOdd`, `oddCost_eq_minCostOdd`, `solveFrontNH`, `solveFrontNH_isParetoFront_hub` |
 | `ZenoFront/Guarantees.lean` | Guarantees for every central table under the hub triangles, crossed pairs of cities included (§5, Theorems 5.21 and 5.22; §3, Proposition 3.9): with as many planes as passengers, under (H), the front is that of the points `(t · c x, w x)` of the cities; when `p` divides `t`, under (T) and with hub durations at least 1, the fastest point of the front, by the case of equality of the work bound; the work bound rounded per plane | `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`, `minimal_achievable_iff_crossPoints_of_eq`, `fastest_makespan_of_dvd`, `Feasible.fastest_cost_of_dvd`, `fastest_point_of_dvd`, `workBoundPlus`, `Feasible.workBoundPlus_le_makespan` |
+| `ZenoFront/Threads/` | Thread configurations (§5, Definition 5.23, Theorem 5.24, Corollary 5.25): the front for `p` planes and `p + r` passengers under (AΔ) with flights of at least 1 between different locations. `Config` (the definition), `ConfigPlan`, `ConfigPax` (a configuration is flown by a plan), `Shortest` (a way is a shortest route under (AΔ)), `System`, `OfPlan`, `Moves`, `Normal` (thread systems on legs, the threads of a plan, their normal form), `Extract`, `Front` (the configuration of a plan, the front), `Examples`, `NonVacuity` (kernel-checked instances) | `ThreadConfig`, `ThreadConfig.Valid`, `ThreadConfig.IsTimetable`, `threadPoints`, `ThreadConfig.exists_plan`, `Network.Positive`, `ThreadSys`, `Feasible.exists_threadSys`, `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`, `Feasible.exists_threadConfig`, `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, `Shuttle.minimal_threadPoints` |
 | `ZenoFront/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -614,6 +615,38 @@ cites (`_ATri` for (AΔ)).
   either hub, every feasible plan has makespan at least `workBoundPlus` (from
   `Feasible.work_bound_div`). `workBound_le_workBoundPlus`, `workBoundPlus_le_workBound_succ`
   (**Proposition 3.9(b)**): for `p ≥ 1`, `workBound ≤ workBoundPlus ≤ workBound + 1`.
+
+**Thread configurations (`Threads/`)**
+
+* `ThreadConfig`, `ThreadConfig.Valid`, `ThreadConfig.IsTimetable`, `ThreadConfig.arrival`,
+  `ThreadConfig.makespan`, `ThreadConfig.landings`, `threadPoints` (**Definition 5.23**): `r` return
+  routes `C_G → y₁ → … → C_I` through distinct cities, the block of every plane (the flights of the
+  routes that it flies, in order), a city for every connection; a timetable; the latest arrival; the
+  makespan, least over the timetables and attained (`exists_isTimetable_of_makespan_eq`).
+* `ThreadConfig.exists_plan`, `threadPoints_subset_achievable` (**Theorem 5.24(a)**): a valid
+  configuration with a timetable is flown by a feasible plan with `p` planes and `p + r`
+  passengers, its landings and the latest arrival as makespan, for every network. The passengers
+  are the tracks of a partial injection on the ways of the planes (`ThreadConfig.Valid.next`).
+* `Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` (**Theorem 5.24(b)**): under
+  `Network.ATri` and `Network.Positive` (at least 1 between two different locations), every
+  feasible plan gives a valid configuration with a timetable, no later, with landings among the
+  plan's. The proof is on legs: `Feasible.dropLoops` (no leg from a location to itself),
+  `Feasible.exists_threadSys` (the threads of a plan, a `ThreadSys` on its legs),
+  `ThreadSys.OK.shortcut`, `ThreadSys.OK.loop`, `ThreadSys.OK.delay` (three moves),
+  `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec` (the normal form),
+  `Network.ATri.hop_add_le_endTime` (a way is a shortest route) and
+  `ThreadSys.OK.exists_threadConfig` (the configuration).
+* `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`,
+  `minimal_achievable_iff_threadMakespanPoints`, `achievable_le_iff_threadPoints`
+  (**Corollary 5.25**): the front is that of the thread configurations.
+* `Shuttle.exists_threadConfig`, `Shuttle.minimal_threadPoints`, `Shuttle.threadConfig_makespan`
+  (`Threads/NonVacuity.lean`): on Example 5.10, whose two cities are crossed and whose plan flies a
+  central flight, the theorem gives a configuration, `(15, 8)` is a minimal point of the thread
+  configurations, and the configuration of the plan has makespan `8`.
+  `ThreadExamples.TwoThreads.mem_achievable`: Example 2.2 of the working paper, two routes.
+* Not formalised: the flow lemmas of the working paper as written, its longest-path formula for
+  the makespan, its counts. The plan of the formalisation is
+  `doc/theory/thread-configurations-lean.md`.
 
 **Forest bound (`AdmissibleBound.lean`)**
 
