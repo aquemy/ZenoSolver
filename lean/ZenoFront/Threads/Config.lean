@@ -49,6 +49,22 @@ namespace ZenoFront
 
 variable {n p r : ℕ}
 
+/-- An element of a family of lists that are without repetition and do not meet is at one place
+of one list. -/
+theorem getElem?_inj_of_nodup_flatMap {α : Type*} {m : ℕ} {F : Fin m → List α}
+    (hnd : ((List.finRange m).flatMap F).Nodup) {k k' : Fin m} {j j' : ℕ} {a : α}
+    (h : (F k)[j]? = some a) (h' : (F k')[j']? = some a) : k = k' ∧ j = j' := by
+  obtain ⟨hnd, hdisj⟩ := List.nodup_flatMap.mp hnd
+  have hk : k = k' := by
+    by_contra hne
+    have : Std.Symm (Function.onFun List.Disjoint F) := ⟨fun _ _ h => h.symm⟩
+    exact List.disjoint_left.mp
+      (hdisj.forall (List.mem_finRange k) (List.mem_finRange k') hne)
+      (List.mem_of_getElem? h) (List.mem_of_getElem? h')
+  subst hk
+  obtain ⟨hj, -⟩ := List.getElem?_eq_some_iff.mp h
+  exact ⟨rfl, ((hnd k (List.mem_finRange k)).getElem?_inj hj).mp (h.trans h'.symm)⟩
+
 /-- The duration of the way of a plane from `a` to `b`: nothing if it is there, the direct
 flight if there is one, and `C_I → z → C_G` otherwise (the only pair of different locations
 without flight that a configuration uses is `C_I`, `C_G`). -/
@@ -247,17 +263,8 @@ theorem Valid.exists_getElem? (hK : K.Valid) {f : Fin r × ℕ} (h : f ∈ K.fli
 
 /-- A flight is at one place of one block. -/
 theorem Valid.getElem?_inj (hK : K.Valid) {k k' : Fin p} {j j' : ℕ} {f : Fin r × ℕ}
-    (h : (K.block k)[j]? = some f) (h' : (K.block k')[j']? = some f) : k = k' ∧ j = j' := by
-  obtain ⟨hnd, hdisj⟩ := List.nodup_flatMap.mp hK.nodup_blocks
-  have hk : k = k' := by
-    by_contra hne
-    have : Std.Symm (Function.onFun List.Disjoint K.block) := ⟨fun _ _ h => h.symm⟩
-    exact List.disjoint_left.mp
-      (hdisj.forall (List.mem_finRange k) (List.mem_finRange k') hne)
-      (List.mem_of_getElem? h) (List.mem_of_getElem? h')
-  subst hk
-  obtain ⟨hj, -⟩ := List.getElem?_eq_some_iff.mp h
-  exact ⟨rfl, ((hnd k (List.mem_finRange k)).getElem?_inj hj).mp (h.trans h'.symm)⟩
+    (h : (K.block k)[j]? = some f) (h' : (K.block k')[j']? = some f) : k = k' ∧ j = j' :=
+  getElem?_inj_of_nodup_flatMap hK.nodup_blocks h h'
 
 /-! ### Decidability
 
