@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.Graph
-public import ZenoFront.CheckerV2
+public import ZenoFront.Extensions.Graph
+public import ZenoFront.Checker.CheckerV2
 
 /-!
 # Example 5.9: the reduction of arXiv §2.4 misses the front

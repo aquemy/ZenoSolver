@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.Graph
-public import ZenoFront.WorkBound
-public import ZenoFront.PriceBound
-public import ZenoFront.AlignedDomination
+public import ZenoFront.Extensions.Graph
+public import ZenoFront.Bounds.WorkBound
+public import ZenoFront.Bounds.PriceBound
+public import ZenoFront.Aligned.AlignedDomination
 
 /-!
 # Example 5.10: the shuttle construction of arXiv §3.3 misses the front

@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ZenoFront.Graph
-public import ZenoFront.SearchGap
-public import ZenoFront.DominationAll
-public import ZenoFront.RoleBound
+public import ZenoFront.Extensions.Graph
+public import ZenoFront.Scheduled.SearchGap
+public import ZenoFront.Scheduled.DominationAll
+public import ZenoFront.Bounds.RoleBound
 
 /-!
 # Proposition 5.7: harmful waiting
