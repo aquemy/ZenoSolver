@@ -327,6 +327,12 @@ jobs:
           python3 -O doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls-optimized.json
           cmp doc/theory/checks/factoring_form_controls_results.json /tmp/factoring-form-controls.json
           cmp /tmp/factoring-form-controls.json /tmp/factoring-form-controls-optimized.json
+      - name: Reproduce joint-projection identities and the exact-line gate
+        run: |
+          python3 doc/theory/checks/factoring_joint_projection_controls.py --output /tmp/factoring-joint-projection-controls.json
+          python3 -O doc/theory/checks/factoring_joint_projection_controls.py --output /tmp/factoring-joint-projection-controls-optimized.json
+          cmp doc/theory/checks/factoring_joint_projection_controls_results.json /tmp/factoring-joint-projection-controls.json
+          cmp /tmp/factoring-joint-projection-controls.json /tmp/factoring-joint-projection-controls-optimized.json
       - name: Audit frozen physical-form comparison without retiming
         run: |
           python3 doc/theory/checks/factoring_form_comparison.py --audit --replay > /tmp/factoring-form-audit.json

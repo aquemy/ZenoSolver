@@ -1,7 +1,7 @@
-# Signed-orbit limits and the complete cost of shared forms
+# Three structural routes toward useful factorization
 
-The two directions were pursued in order. Neither establishes a new competitive
-factorization algorithm. The second produces a useful internal improvement:
+The three directions were pursued in order: signed orbits, exact form merging,
+and coupled projections. None establishes a new competitive factorization algorithm. The second produces a useful internal improvement:
 exact form merging makes the fine-cover method 1.856 times faster on the frozen
 development workload, but it remains 35.579 times slower than the existing
 screened coarse method. This is not a comparison against FLINT.
@@ -118,7 +118,45 @@ attribution. Direct generation of shared forms would address the first cost,
 but would still need to beat the second; this experiment does not show that
 avoiding duplicate preparation alone would make the method competitive.
 
-## 5. Verification and decision
+## 5. Coupled projections: a sound product with a stronger existing comparator
+
+The [joint-projection gate](factoring-joint-projection-gate.md) examines two forms
+of the same factor pair, `u=Ax+By` and `v=Cx+Dy`, with nonzero determinant delta.
+Their exact conic relation is
+
+    (Du-Bv)(Av-Cu) = delta^2 N.
+
+There is a valid way to avoid enumerating a U-by-V grid: form the product of
+`Du-Bv` over the grid by a univariate product tree and multipoint evaluation.
+Its arithmetic size is roughly U+V, with coefficient GCDs, exact whole-modulus
+matches, separation and localization handled explicitly. If delta is a unit
+modulo N, a represented proper divisor x gives `gcd(N,Du-Bv)=x`. A negative unit
+product therefore excludes the block. Auxiliary factors need not belong to it.
+
+But the narrower projection already gives an unconditional exact algorithm:
+enumerate its levels, solve `Ax^2-u*x+BN=0` (or the corresponding second-form
+quadratic), and check both roots against divisibility and the other projection.
+The linear degeneracies are easy; the zero polynomial is impossible because
+the projection matrix is nonsingular. This costs only `min(U,V)` exact root
+recoveries, with input bit costs charged. The proposed independent-block
+product bound does not improve this existing bound. It does not warrant a new
+solver or another timing cycle.
+
+Reducing the conic modulo a divisor of N also turns it into two lines. A modular
+norm equation alone therefore loses the exact integer hyperbola constraint.
+This is a limitation of that specific relaxation, not an impossibility result
+for coupled algebra. A useful new primitive would have to share work across
+many distinct blocks, or obtain stronger cheap exclusions than either marginal
+projection. No such bound is established here.
+
+[Independent joint-projection controls](checks/factoring_joint_projection_controls_results.json)
+check 27,916 exact-line cases, 11,376 joint blocks, 94,800 literal projection
+pairs, 800 product identities and 800 safe residue-deduplication cases. Both
+quadratic roots and zero-coefficient cases are covered. Normal and optimized
+Python agree. These are bounded identity and oracle checks, not a new joint
+solver or performance experiment.
+
+## 6. Verification and decision
 
 [Form controls](checks/factoring_form_controls_results.json) include 3,040 literal
 unions, 1,216 masks, 21,280 fixed-budget inequalities, 370 complete searches,
@@ -142,8 +180,10 @@ The next structural obligation is an affordable construction of a complete cover
 with fewer distinct forms or progression groups, with generation and independent
 checking charged. It must improve a full bound such as acquisition cost plus
 `H + sum ceil(K_i/H)`, rather than only deduplicate a cover already constructed.
-Any direct-generation proposal needs a new prospective experiment. The overall
-goal of a novel useful pseudo-polynomial factorization algorithm remains open.
+Any direct-generation proposal needs a new prospective experiment. The coupled-projection test supplies no escape through independent local
+resultants. Sharing arithmetic across distinct blocks is still an unproved
+research target. The overall goal of a novel useful pseudo-polynomial
+factorization algorithm remains open.
 
 ## Reproduction
 
@@ -155,6 +195,8 @@ cmp doc/theory/checks/factoring_orbit_controls_results.json /tmp/orbit.json
 python3 doc/theory/checks/factoring_form_controls.py --output /tmp/forms.json
 cmp doc/theory/checks/factoring_form_controls_results.json /tmp/forms.json
 python3 doc/theory/checks/factoring_form_comparison.py --audit --replay
+python3 doc/theory/checks/factoring_joint_projection_controls.py --output /tmp/joint.json
+cmp doc/theory/checks/factoring_joint_projection_controls_results.json /tmp/joint.json
 ```
 
 The comparison driver refuses to overwrite the frozen timings. Earlier frozen

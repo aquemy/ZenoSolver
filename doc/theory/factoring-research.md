@@ -15,8 +15,8 @@ not Lean formalizations, and literature novelty is not established.
 
 ## Latest results: orbit limits and exact form merging
 
-The [two-direction result](factoring-orbit-form-results.md) pursues signed CRT
-orbits first, then exact union of repeated physical forms. The orbit identities
+The [three-direction result](factoring-orbit-form-results.md) pursues signed CRT
+orbits, exact union of repeated physical forms, then coupled projections. The orbit identities
 and carry-safe partial kernel are proved and independently checked, but the
 proposed shared collision bound remains unproved. The available unbalanced
 meet-in-the-middle saving is inactive in the usual long-index parameter regime.
@@ -29,9 +29,11 @@ medians. It still costs 35.579 times more than unchanged coarse search and loses
 all 24 comparisons against it. All 72 distinct results reproduce in untimed
 replay. These are complete Python costs, not a new comparison against FLINT.
 
-The next structural obligation is to acquire a complete cover with fewer
-physical forms and progression groups without first preparing thousands of
-panels. Post-preparation union saves arithmetic but retains that acquisition
+A coupled-projection product also fails its local cost gate: its U+V arithmetic
+size does not improve the existing min(U,V) exact quadratic checks. The next
+structural obligation is to acquire and jointly process a complete cover with
+fewer physical forms and progression groups without first preparing thousands
+of panels. Post-preparation union saves arithmetic but retains that acquisition
 cost. The goal of a novel useful competitive factorer remains open.
 
 ## Previous cycle: exact native search and the remaining gap

@@ -1,0 +1,166 @@
+{
+  "counts": {
+    "all_proper_divisor_collisions": 2478,
+    "joint_block_cases": 11376,
+    "joint_block_witnesses": 2790,
+    "line_cases": 27916,
+    "literal_projection_pairs": 94800,
+    "polynomial_product_cases": 800,
+    "rejected_invalid_line_inputs": 5,
+    "residue_deduplication_checks": 800,
+    "two_root_line_cases": 552,
+    "unit_determinant_blocks": 10416,
+    "zero_coefficient_line_cases": 9192
+  },
+  "evidence_sha256": "a8ec5d9786c9a46097d0c635dae19661fefb623e836f8c52e2ac39d4b348d9e8",
+  "examples": {
+    "cross_product_gcd_classes": {
+      "proper_factors": 3320,
+      "unit_exclusions": 6144,
+      "unresolved_whole_modulus": 952
+    },
+    "missing_integrality": {
+      "first": [
+        3
+      ],
+      "matrix": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "n": 15,
+      "rational_pair": [
+        "3/2",
+        "10"
+      ],
+      "second": [
+        10
+      ]
+    },
+    "nonunit_determinant": {
+      "delta": 15,
+      "difference": 45,
+      "difference_mod_n": 0,
+      "first": [
+        45
+      ],
+      "matrix": [
+        15,
+        0,
+        0,
+        1
+      ],
+      "n": 15,
+      "represented_pair": [
+        3,
+        5
+      ],
+      "second": [
+        5
+      ]
+    },
+    "same_prime_modular_marginals": {
+      "alpha": 2,
+      "first": [
+        8
+      ],
+      "gcds": [
+        5,
+        5
+      ],
+      "matrix": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "n": 35,
+      "reconstructed_pair": [
+        7,
+        1
+      ],
+      "second": [
+        6
+      ]
+    },
+    "second_root_needed": {
+      "first": [
+        8
+      ],
+      "joint_roots": [
+        5
+      ],
+      "line_roots": [
+        3,
+        5
+      ],
+      "matrix": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "n": 15,
+      "second": [
+        2
+      ]
+    },
+    "unrelated_exact_marginals": {
+      "first": [
+        38
+      ],
+      "first_roots": [
+        3,
+        35
+      ],
+      "matrix": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "n": 105,
+      "reconstructed_pair": [
+        11,
+        27
+      ],
+      "reconstructed_product": 297,
+      "second": [
+        -16
+      ],
+      "second_roots": [
+        5
+      ]
+    },
+    "unsafe_whole_query_deletion": {
+      "differences": [
+        0,
+        3
+      ],
+      "first": [
+        8,
+        11
+      ],
+      "left_derivative_gcd": 3,
+      "matrix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "n": 15,
+      "represented_pair": [
+        3,
+        5
+      ],
+      "second": [
+        8
+      ]
+    }
+  },
+  "schema_version": 1,
+  "scope": "bounded independent arithmetic controls, not a joint search kernel; exclusion covers all proper divisors; auxiliary factors need not be represented by the block; no timing, novelty, or competitive factoring claim",
+  "source_sha256": "34ff821e041e947875173ab898780b3ca7c0b0504b374c2abe6c76c595742c90",
+  "status": "passed"
+}
