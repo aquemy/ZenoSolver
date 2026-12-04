@@ -56,6 +56,16 @@ target_link_libraries(ut-run-configs PRIVATE zeno::core zeno_build_settings)
 add_test(NAME ut-run-configs COMMAND ut-run-configs ${CMAKE_CURRENT_SOURCE_DIR}/run-configs/flow-fronts.list)
 set_tests_properties(ut-run-configs PROPERTIES TIMEOUT 600)
 
+# The thread configurations (t = p + r; doc/theory/exact-front.md, Definition 5.23):
+# threadConfigurations against an enumeration and against runConfigurations (r = 1), solveBracket
+# against fronts of the flow model for t = p + 2 and t = p + 3 (thread-configs/flow-fronts.list,
+# written by thread-configs/make_fixtures.py), and the certificates of fronts whose plans are
+# thread configurations, with their mutants.
+add_executable(ut-thread-configs ut-thread-configs.cpp)
+target_link_libraries(ut-thread-configs PRIVATE zeno::core zeno_build_settings)
+add_test(NAME ut-thread-configs COMMAND ut-thread-configs ${CMAKE_CURRENT_SOURCE_DIR}/thread-configs/flow-fronts.list)
+set_tests_properties(ut-thread-configs PROPERTIES TIMEOUT 900)
+
 # The statistics of zeno --stats-json: L per gap against the enumeration oracle,
 # and the bounds recorded per gap of non-symmetric brackets.
 add_executable(ut-stats ut-stats.cpp)
@@ -221,6 +231,37 @@ add_test(NAME aligned/crossed-no-run-configs
 add_test(NAME aligned/crossed-stats
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_ALIGNED_DIR}/example-5-10.dat|--stats" -DCODE=0
             "-DEXPECT=the front is exact, assuming T@run configurations: applied yes, timetables 24, complete yes, routes through at most 2 cities, points 1, with central flights 1, rejected 0"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+
+# t = p + 2 (Example 4.4 of doc/theory/guarantees.md: five cities, t = 4, p = 2, within the triangle
+# inequality): the point (15, 22) of the front of all plans is a thread configuration that flies
+# between central cities; the work bound and prices certify the seven points, and the certificate
+# lists the central flight.
+set(ZS_THREAD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/thread-configs)
+add_test(NAME thread/example-4-4
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|5|-t|4|-p|2|-d|${ZS_THREAD_DIR}/example-4-4.dat|--stats" -DCODE=0
+            "-DEXPECT=non-symmetric instance: 7 achieved points; fastest makespan certified; 6 of 6 gaps certified; the front is exact, assuming T@thread configurations (t >= p + 2; doc/theory/exact-front.md, Definition 5.23): 1 of the 7 achieved points is the plan of a thread configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing@gap between makespans 22 and 24 certified by the price bound (Proposition 3.8): a plan with makespan < 24 costs at least 15@thread configurations: applied yes, searched yes, fastest point searched no, gaps searched 1, sets of routes @, complete yes, sets of routes through at most 10 cities, sets left unfinished 0, stopped at the work limit no, points 1, rejected 0, seconds"
+            "-DREJECT=the front is a bracket@no certificate@run configurations (t = p + 1"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME thread/example-4-4-certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|5|-t|4|-p|2|-d|${ZS_THREAD_DIR}/example-4-4.dat"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/example-4-4.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(thread/example-4-4-certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[\r\n]+central: the plans fly 1 listed central flight")
+# The same with the switch thread-configs off: the points of the plans without central flight; the
+# gap between 20 and 24 stays open, and the front is a bracket.
+add_test(NAME thread/example-4-4-no-thread-configs
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|5|-t|4|-p|2|-d|${ZS_THREAD_DIR}/example-4-4.dat|--stats|--switches|thread-configs=off|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/example-4-4-off.cert" -DCODE=1
+            "-DEXPECT=non-symmetric instance: 6 achieved points; fastest makespan certified; 4 of 5 gaps certified; the front is a bracket@unproved gap between makespans 20 and 24@no certificate: "
+            "-DREJECT=the front is exact@thread configurations (t >= p + 2"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+# A front that the bounds certify is not searched (Example 5.10 with one passenger more).
+add_test(NAME thread/not-searched
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|4|-p|2|-d|${ZS_ALIGNED_DIR}/example-5-10.dat|--stats" -DCODE=0
+            "-DEXPECT=the front is exact@thread configurations (t >= p + 2; doc/theory/exact-front.md, Definition 5.23): not searched, the fastest point and every gap are certified@thread configurations: applied yes, searched no, fastest point searched no, gaps searched 0, sets of routes 0, timetables 0, work 0, complete yes"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 
 # Aligned durations, but a central flight shorter than (T) allows: the flight is named.

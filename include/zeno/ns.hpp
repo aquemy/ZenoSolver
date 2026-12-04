@@ -82,9 +82,10 @@ struct GapBounds
 ///
 /// `upper` lists points achieved by simulated plans: link forests whose
 /// planes pick up at most once (or, by time reversal, drop off at most once),
-/// the configurations the refinement schedules, and, for t = p + 1 with a
-/// central table that violates (A1-NS), run configurations (`run` below), so
-/// every point is a real plan and the true front weakly dominates it.
+/// the configurations the refinement schedules, and, with a central table
+/// that violates (A1-NS), run configurations for t = p + 1 (`run` below) and
+/// thread configurations for t >= p + 2 (`thread` below), so every point is a
+/// real plan and the true front weakly dominates it.
 /// For the gap between upper[i] and upper[i + 1], gapLower[i] is a lower
 /// bound on the cost of every plan with makespan < upper[i + 1].makespan; the
 /// gap is closed when it reaches upper[i].cost. The front is exact when the
@@ -221,6 +222,32 @@ struct BracketResult
         std::uint64_t rejected = 0;   ///< plans dropped because the simulation did not confirm their point (expected 0)
     } run;
     std::vector<char> runPoint;       ///< per point of `upper`: its plan is that of a run configuration
+    /// The thread configurations (zeno/thread_configs.hpp; switch
+    /// thread-configs): for t >= p + 2 and a central table that violates
+    /// (A1-NS), plans that may fly between central cities are searched where a
+    /// better plan can still be: below the fastest point if no bound certifies
+    /// it, and in the gaps that no bound holding for these central flights
+    /// certifies. The search comes after every bound; when it adds points, the
+    /// bounds are computed again on the new gaps. Each plan is simulated
+    /// (checkPlan with CentralLegs::Allow). They add points and no bound: a
+    /// search that finds nothing certifies nothing.
+    struct ThreadStats
+    {
+        bool applied = false;         ///< the instance qualifies and the switch is on
+        bool searched = false;        ///< something was uncertified: the search ran
+        bool fastestTarget = false;   ///< the fastest point was uncertified: faster plans were looked for
+        int gapTargets = 0;           ///< uncertified gaps in which plans were looked for
+        std::uint64_t routeSets = 0;  ///< sets of return routes whose blocks were searched
+        std::uint64_t timetables = 0; ///< timetables solved, relaxed and exact
+        std::uint64_t work = 0;       ///< units of SolveOptions::threadWork used
+        bool complete = true;         ///< the search finished within its limits
+        int routeCities = 0;          ///< every set of return routes through at most this many cities in total was searched to its end
+        std::uint64_t setsCut = 0;    ///< sets of routes left unfinished at SolveOptions::threadSetWork
+        bool workCut = false;         ///< the search stopped at SolveOptions::threadWork
+        std::uint64_t rejected = 0;   ///< plans dropped because the simulation did not confirm their point (expected 0)
+        double seconds = 0;           ///< the search and the bounds computed again after it
+    } thread;
+    std::vector<char> threadPoint;    ///< per point of `upper`: its plan is that of a thread configuration
     std::vector<char> centralFlights; ///< per point of `upper`: its plan flies between two central cities
     /// Some point's plan flies between central cities. A certificate holds no
     /// central flights, so it cannot state such a plan (makeBracketCertificate

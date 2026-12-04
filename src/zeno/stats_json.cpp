@@ -437,6 +437,25 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                       {"rejected", rs.rejected},
                                                       {"points", std::move(runPoints)},
                                                       {"central_points", std::move(centralPoints)}});
+    Json::Array threadPoints;
+    for(std::size_t i = 0; i < result.threadPoint.size(); ++i)
+        if(result.threadPoint[i])
+            threadPoints.push_back(i);
+    const auto& ts = result.thread;
+    o.emplace_back("thread_configurations", Json::Object{{"applied", ts.applied},
+                                                         {"searched", ts.searched},
+                                                         {"fastest_searched", ts.fastestTarget},
+                                                         {"gaps_searched", ts.gapTargets},
+                                                         {"route_sets", ts.routeSets},
+                                                         {"timetables", ts.timetables},
+                                                         {"work", ts.work},
+                                                         {"complete", ts.complete},
+                                                         {"route_cities", ts.routeCities},
+                                                         {"sets_cut", ts.setsCut},
+                                                         {"work_cut", ts.workCut},
+                                                         {"rejected", ts.rejected},
+                                                         {"points", std::move(threadPoints)},
+                                                         {"seconds", ts.seconds}});
     o.emplace_back("gaps", std::move(records));
     Json(std::move(o)).write(out);
     out << "\n";

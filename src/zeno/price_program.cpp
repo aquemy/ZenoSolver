@@ -639,6 +639,8 @@ PriceProgram PricePrograms::State::solve(Time level, std::optional<Cost> target,
                 // The optimum: these prices have the best value. If it reached the goal and no
                 // denominator gave a proof, the ascent may still find other prices.
                 out.finished = !out.proof && value <= goal + kReduced;
+                if(costs)
+                    out.optimum = value;
                 return out;
             }
             if(kind == Basis::Kind::Walk)

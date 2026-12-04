@@ -9,10 +9,12 @@
 #include <zeno/ns_search.hpp>
 #include <zeno/roles.hpp>
 #include <zeno/run_configs.hpp>
+#include <zeno/thread_configs.hpp>
 
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cmath>
 #include <iterator>
 #include <limits>
 #include <map>
@@ -534,8 +536,25 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
     // for the fastest point if neither those bounds nor the work bound do. The
     // prices are verified on the least table that (T) allows, as a checker
     // verifies them, so they read the central flights only through (T).
+    // Per gap: the optimum of the linear program of the prices at the gap's level, where
+    // one was solved to its end without closing the gap (the fractional optimum; floating
+    // point). It only directs the search of the thread configurations below.
+    std::vector<double> gapFraction;
+    const auto prices = [&] {
+    gapFraction.assign(result.gapProof.size(), 0.0);
     result.gapPrice.assign(result.gapProof.size(), std::nullopt);
     result.gapPriceCentral.assign(result.gapProof.size(), 0);
+    result.fastestPrice.reset();
+    result.fastestPriceCentral = false;
+    result.priceCentral.clear();
+    {
+        // A second pass (after the thread configurations added points) states the
+        // searches of the final gaps; the times of the passes add up.
+        const double seconds = result.price.seconds, centralSeconds = result.price.centralSeconds;
+        result.price = {};
+        result.price.seconds = seconds;
+        result.price.centralSeconds = centralSeconds;
+    }
     if(options.switches.priceBound && !instance.symmetric())
     {
         const FlightAssumptions flights = checkFlights(instance);
@@ -582,6 +601,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                     f.programFinished = program.finished;
                     f.byProgram = program.proof.has_value();
                     f.proof = std::move(program.proof);
+                    if(program.optimum && targets[k] != fastest)
+                        gapFraction[targets[k]] = std::max(gapFraction[targets[k]], *program.optimum);
                 }
             }
             // Then the supergradient ascent, on the targets that the programs left without a verdict.
@@ -631,7 +652,7 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 ps.gapsCertified += f.proof.has_value();
                 result.gapPrice[i] = std::move(f.proof);
             }
-            ps.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - priceStart).count();
+            ps.seconds += std::chrono::duration<double>(std::chrono::steady_clock::now() - priceStart).count();
 
             // 5. The same bound on the instance's own central table, for what is still
             // uncertified (switch price-central). A walk bound of the table that lists some
@@ -673,6 +694,8 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                     const std::size_t i = targets[k];
                     PriceProgram program = programs.solve(levelOf(i), targetOf(i), remaining / 2);
                     remaining -= std::min(remaining, program.work);
+                    if(program.optimum && i != fastest)
+                        gapFraction[i] = std::max(gapFraction[i], *program.optimum);
                     ps.centralPivots += static_cast<std::uint64_t>(program.pivots);
                     ps.centralEvaluations += static_cast<std::uint64_t>(program.evaluations);
                     if(i == fastest)
@@ -780,9 +803,86 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                             result.gapPrice[c.target] = std::move(c.proof);
                         }
                 }
-                ps.centralSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - centralStart).count();
+                ps.centralSeconds += std::chrono::duration<double>(std::chrono::steady_clock::now() - centralStart).count();
             }
         }
+    }
+    };
+    prices();
+
+    // 6. Thread configurations (doc/theory/exact-front.md, Definition 5.23), for
+    // t >= p + 2 and a central table that violates (A1-NS): plans that may fly
+    // between central cities, searched where a better plan can still be (the
+    // fastest point if no bound certifies it, and the gaps that no bound holding
+    // for these central flights certifies), each built and simulated
+    // (threadConfigurations). They come after every bound, so the bracket is
+    // what it was whenever they add nothing; in particular a front that was
+    // exact is unchanged. They add points only: if any is added, the bounds
+    // above are computed again on the new gaps, and nothing else certifies.
+    std::set<FrontPoint> threadPoints;
+    if(options.switches.threadConfigs && threadConfigurationsApply(instance))
+    {
+        const auto threadStart = std::chrono::steady_clock::now();
+        auto& ts = result.thread;
+        ts.applied = true;
+        const bool dominated = checkFlights(instance).schedDominated();
+        const auto proved = [&](GapProof proof) { return proof == GapProof::Relaxed || (dominated && proof != GapProof::Open); };
+        const Time first = result.upper.front().makespan;
+        const bool fastestKnown = (result.fastestLower == first && proved(result.fastestProof)) || result.fastestByWork() || result.fastestPrice;
+        ThreadConfigOptions search;
+        search.work = options.threadWork;
+        search.setWork = options.threadSetWork;
+        // No plan is faster than these bounds: nothing is looked for below them.
+        search.makespanFloor = std::max(result.work.bound, result.fastestRelaxed);
+        if(proved(result.fastestProof))
+            search.makespanFloor = std::max(search.makespanFloor, result.fastestLower);
+        if(fastestKnown)
+            search.makespanFloor = first;
+        std::vector<ThreadTarget> targets;
+        if(!fastestKnown && first > 0)
+        {
+            targets.push_back({first - 1, kInfCost, 0});
+            ts.fastestTarget = true;
+        }
+        for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+            if(!proved(result.gapProof[i]) && !result.gapPrice[i])
+            {
+                // No plan of the gap is cheaper than lemma R's bound (than the bracket's, under
+                // schedulable domination), nor than the fractional optimum of the prices.
+                const Cost fraction = static_cast<Cost>(std::ceil(gapFraction[i] - 1e-6));
+                targets.push_back({result.upper[i + 1].makespan - 1, result.upper[i].cost - 1,
+                                   std::max(dominated ? result.gapLower[i] : gapRelaxed[i], fraction)});
+                ++ts.gapTargets;
+            }
+        if(!targets.empty())
+        {
+            ts.searched = true;
+            ThreadConfigResult found = threadConfigurations(instance, targets, search);
+            ts.routeSets = found.routeSets;
+            ts.timetables = found.timetables;
+            ts.work = found.work;
+            ts.complete = found.complete;
+            ts.routeCities = found.routeCities;
+            ts.setsCut = found.setsCut;
+            ts.workCut = found.workCut;
+            ts.rejected = found.rejected;
+            for(ThreadPoint& point : found.points)
+            {
+                threadPoints.insert(point.point);
+                if(point.central)
+                    centralPoints.insert(point.point);
+                candidates.emplace_back(point.point, std::move(point.plan));
+            }
+            if(!found.points.empty())
+            {
+                rebuildUpper();
+                boundGaps();
+                reapply();
+                refine();
+                prices();
+            }
+        }
+        ts.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - threadStart).count();
     }
 
     result.openReason.assign(result.gapProof.size(), BracketResult::OpenReason::None);
@@ -816,6 +916,7 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
     for(const FrontPoint& point : result.upper)
     {
         result.runPoint.push_back(runPoints.contains(point));
+        result.threadPoint.push_back(threadPoints.contains(point));
         result.centralFlights.push_back(centralPoints.contains(point));
     }
     if(options.plans)

@@ -108,10 +108,11 @@ Solver (front):
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
                        benchmarks: name=on|off,... (all=off: every one off).
-                       Each is exact: the front does not change. One switch
-                       is not an optimisation: run-configs=off drops the plans
-                       that fly between central cities (t = p + 1) from the
-                       achieved points of a bracket. And price-central=off
+                       Each is exact: the front does not change. Two switches
+                       are not optimisations: run-configs=off (t = p + 1) and
+                       thread-configs=off (t >= p + 2) drop the plans that fly
+                       between central cities from the achieved points of a
+                       bracket. And price-central=off
                        keeps the price bound on the least central table that
                        the hub triangles (T) allow: fewer fronts are certified,
                        and a certified front holds for every table under (T)
@@ -454,6 +455,30 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                       << (result.run.routeCities == 1 ? " city)" : " cities)");
         std::cerr << "\n";
     }
+    // The thread configurations (t >= p + 2): achieved points only.
+    if(result.thread.applied)
+    {
+        const auto& ts = result.thread;
+        const auto threads = count(result.threadPoint);
+        std::int64_t central = 0;
+        for(std::size_t i = 0; i < result.threadPoint.size(); ++i)
+            central += result.threadPoint[i] && result.centralFlights[i];
+        std::cerr << "  thread configurations (t >= p + 2; doc/theory/exact-front.md, Definition 5.23): ";
+        if(!ts.searched)
+            std::cerr << "not searched, the fastest point and every gap are certified";
+        else if(threads == 0)
+            std::cerr << "none improves the achieved points";
+        else
+            std::cerr << threads << " of the " << result.upper.size() << " achieved points "
+                      << (threads == 1 ? "is the plan of a thread configuration, " : "are plans of thread configurations, ") << central
+                      << " with flights between central cities; each is checked by simulation and certifies nothing";
+        if(ts.searched && ts.workCut)
+            std::cerr << " (the search stopped at its work limit, after every set of return routes through at most " << ts.routeCities
+                      << (ts.routeCities == 1 ? " city in total" : " cities in total") << (ts.setsCut > 0 ? " but those it left unfinished)" : ")");
+        else if(ts.searched && ts.setsCut > 0)
+            std::cerr << " (the search left " << ts.setsCut << (ts.setsCut == 1 ? " set" : " sets") << " of return routes unfinished at the work limit of a set)";
+        std::cerr << "\n";
+    }
     // A price bound verified on the listed central flights (switch price-central).
     const auto onListed = [&](std::size_t i) { return i < result.gapPriceCentral.size() && result.gapPriceCentral[i] != 0; };
     const auto describe = [&](const zeno::PriceProof& proof, bool listed) {
@@ -542,6 +567,12 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         std::cerr << "run configurations: applied " << yesNo(rs.applied) << ", timetables " << rs.timetables << ", complete " << yesNo(rs.complete)
                   << ", routes through at most " << rs.routeCities << " cities, points " << count(result.runPoint) << ", with central flights "
                   << count(result.centralFlights) << ", rejected " << rs.rejected << "\n";
+        const auto& ts = result.thread;
+        std::cerr << "thread configurations: applied " << yesNo(ts.applied) << ", searched " << yesNo(ts.searched) << ", fastest point searched "
+                  << yesNo(ts.fastestTarget) << ", gaps searched " << ts.gapTargets << ", sets of routes " << ts.routeSets << ", timetables "
+                  << ts.timetables << ", work " << ts.work << ", complete " << yesNo(ts.complete) << ", sets of routes through at most "
+                  << ts.routeCities << " cities, sets left unfinished " << ts.setsCut << ", stopped at the work limit " << yesNo(ts.workCut)
+                  << ", points " << count(result.threadPoint) << ", rejected " << ts.rejected << ", seconds " << ts.seconds << "\n";
         const auto& ps = result.price;
         std::cerr << "price bound: searched " << yesNo(ps.searched) << ", gaps tried " << ps.gapsTried << ", certified " << ps.gapsCertified
                   << ", beyond the size caps " << ps.gapsSkipped << ", fastest tried " << yesNo(ps.fastestTried) << ", certified "

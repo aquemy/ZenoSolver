@@ -18,9 +18,11 @@ using FlightTable = std::vector<std::vector<Time>>;
 /// dbar[i], and every landing in it costs c[i]. Every pair of central cities is
 /// joined by a flight, of duration centralFlight(i, j).
 ///
-/// The solver flies a central flight in one case only: the run configurations
-/// of a non-symmetric instance with t = p + 1 (zeno/run_configs.hpp), which
-/// add achieved points to a bracket. Which theorem makes the front exact
+/// The solver flies a central flight in two cases only, on a non-symmetric
+/// instance whose table violates (A1-NS): the run configurations for
+/// t = p + 1 (zeno/run_configs.hpp) and the thread configurations for
+/// t >= p + 2 (zeno/thread_configs.hpp), which add achieved points to a
+/// bracket. Which theorem makes the front exact
 /// depends on the central flights (zeno/flights.hpp): (A1), no faster than
 /// through a hub, which the default table satisfies, or (AΔ), the triangle
 /// inequality (Theorems 4.4 and 4.5 of doc/theory/exact-front.md).
