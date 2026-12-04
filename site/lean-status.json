@@ -6753,19 +6753,19 @@
     "Quot.sound"
    ],
    "kind": "def",
-   "module": "ZenoFront.Examples.Prop65",
+   "module": "ZenoFront.Examples.Prop65.Roles",
    "name": "ZenoFront.Prop65.cfg14",
    "range": {
     "end": [
-     66,
+     32,
      35
     ],
     "name": [
-     61,
+     27,
      4
     ],
     "start": [
-     58,
+     24,
      0
     ]
    }
@@ -6777,19 +6777,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Examples.Prop65",
+   "module": "ZenoFront.Examples.Prop65.Roles",
    "name": "ZenoFront.Prop65.cfg14_load",
    "range": {
     "end": [
-     74,
+     40,
      9
     ],
     "name": [
-     72,
+     38,
      8
     ],
     "start": [
-     72,
+     38,
      0
     ]
    }
@@ -6801,19 +6801,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Examples.Prop65",
+   "module": "ZenoFront.Examples.Prop65.Roles",
    "name": "ZenoFront.Prop65.cheapest_roleConfig",
    "range": {
     "end": [
-     93,
+     59,
      18
     ],
     "name": [
-     84,
+     50,
      8
     ],
     "start": [
-     82,
+     48,
      0
     ]
    }
@@ -6829,15 +6829,15 @@
    "name": "ZenoFront.Prop65.cost_ge_of_makespan_le",
    "range": {
     "end": [
-     219,
+     82,
      7
     ],
     "name": [
-     211,
+     74,
      8
     ],
     "start": [
-     208,
+     71,
      0
     ]
    }
@@ -6853,15 +6853,15 @@
    "name": "ZenoFront.Prop65.harmful_waiting",
    "range": {
     "end": [
-     254,
+     117,
      74
     ],
     "name": [
-     246,
+     109,
      8
     ],
     "start": [
-     241,
+     104,
      0
     ]
    }
@@ -6877,15 +6877,15 @@
    "name": "ZenoFront.Prop65.prop65",
    "range": {
     "end": [
-     239,
+     102,
      82
     ],
     "name": [
-     232,
+     95,
      8
     ],
     "start": [
-     228,
+     91,
      0
     ]
    }
@@ -6897,19 +6897,19 @@
     "Quot.sound"
    ],
    "kind": "theorem",
-   "module": "ZenoFront.Examples.Prop65",
+   "module": "ZenoFront.Examples.Prop65.Roles",
    "name": "ZenoFront.Prop65.rolesBound_73",
    "range": {
     "end": [
-     80,
+     46,
      16
     ],
     "name": [
-     78,
+     44,
      8
     ],
     "start": [
-     77,
+     43,
      0
     ]
    }
@@ -6919,19 +6919,19 @@
     "propext"
    ],
    "kind": "def",
-   "module": "ZenoFront.Examples.Prop65",
+   "module": "ZenoFront.Examples.Prop65.Search",
    "name": "ZenoFront.Prop65.search73",
    "range": {
     "end": [
-     99,
+     40,
      76
     ],
     "name": [
-     99,
+     40,
      4
     ],
     "start": [
-     97,
+     38,
      0
     ]
    }
@@ -6947,15 +6947,15 @@
    "name": "ZenoFront.Prop65.search73_closed",
    "range": {
     "end": [
-     199,
+     62,
      53
     ],
     "name": [
-     194,
+     57,
      8
     ],
     "start": [
-     192,
+     55,
      0
     ]
    }
@@ -6971,15 +6971,15 @@
    "name": "ZenoFront.Prop65.tmpl_gt_of_cost_lt",
    "range": {
     "end": [
-     206,
+     69,
      88
     ],
     "name": [
-     203,
+     66,
      8
     ],
     "start": [
-     201,
+     64,
      0
     ]
    }
@@ -17959,10 +17959,10 @@
   }
  },
  "library": {
-  "declarations": 6295,
-  "modules": 76,
+  "declarations": 6296,
+  "modules": 82,
   "nonstandard": [],
-  "theorems": 3858
+  "theorems": 3859
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
