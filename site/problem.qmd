@@ -145,10 +145,16 @@ Even for a fixed multiset of landings, the best split is a scheduling problem, a
 in the $d = 10$ city and five in the $d = 6$ city split as
 $\{10, 10, 10\} \mid \{6, 6, 6, 6, 6\}$: both planes fly 60, which gives the front point (260, 60).
 Longest first ends at 64, a makespan the cheaper point (240, 64) already reaches
-({{< node "Proposition 4.8" >}}). Deciding whether a multiset can be flown within a given makespan
-is strongly NP-hard: {{< node "Theorem 7.1" >}}, proved in Lean, reduces 3-Partition to it, and
-3-Partition is strongly NP-complete (Garey and Johnson, a cited result). No polynomial rule of this
-kind is exact unless P = NP.
+({{< node "Proposition 4.8" >}}). Finding the best admissible split is strongly NP-hard. Write
+$M(X)$ for the least $2\max_k \delta(X_k)$ over the admissible splits of the landings $X$ among the
+planes, where $\delta(X_k)$ is the sum of the durations $d_i$ in group $k$.
+{{< node "Theorem 7.1" >}}, proved in Lean, reduces 3-Partition to deciding $M(X) \le 2B$: in the
+symmetric instance with one city of duration $a_i$ for each number, $m$ planes and $2m$ passengers,
+the landings that visit every city once have $M(X) \le 2B$ iff the numbers split into $m$ triples of
+sum $B$. 3-Partition is strongly NP-complete (Garey and Johnson, a cited result), so no polynomial
+rule for the split is exact unless P = NP. The theorem is about admissible splits, not plans. The
+front of the plans is proved to be that of the admissible splits in symmetric instances under the
+hub triangles (H) [below](#proved), with $p \le t$ ({{< node "Theorem 4.5" >}}).
 
 ### Waiting can cost time
 
