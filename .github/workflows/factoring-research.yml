@@ -308,6 +308,32 @@ jobs:
           python3 -O doc/theory/checks/factoring_discovery_audit.py --output /tmp/factoring-discovery-audit-optimized.json
           cmp doc/theory/checks/factoring_discovery_audit_results.json /tmp/factoring-discovery-audit-optimized.json
           python3 doc/theory/checks/factoring_discovery_audit.py --replay-native --output /tmp/factoring-discovery-audit-native.json
+      - name: Reproduce modular products and complete-cover identities
+        run: |
+          python3 doc/theory/checks/factoring_modular_product_controls.py --output /tmp/factoring-modular-product.json
+          python3 -O doc/theory/checks/factoring_modular_product_controls.py --output /tmp/factoring-modular-product-opt.json
+          cmp doc/theory/checks/factoring_modular_product_results.json /tmp/factoring-modular-product.json
+          cmp /tmp/factoring-modular-product.json /tmp/factoring-modular-product-opt.json
+          python3 doc/theory/checks/factoring_modular_product_controls.py --backend flint --output /tmp/factoring-modular-product-flint.json
+          python3 -O doc/theory/checks/factoring_modular_product_controls.py --backend flint --output /tmp/factoring-modular-product-flint-opt.json
+          cmp doc/theory/checks/factoring_modular_product_flint_results.json /tmp/factoring-modular-product-flint.json
+          cmp /tmp/factoring-modular-product-flint.json /tmp/factoring-modular-product-flint-opt.json
+          python3 doc/theory/checks/factoring_modular_product_cover_controls.py --output /tmp/factoring-modular-product-cover.json
+          python3 -O doc/theory/checks/factoring_modular_product_cover_controls.py --output /tmp/factoring-modular-product-cover-opt.json
+          cmp doc/theory/checks/factoring_modular_product_cover_results.json /tmp/factoring-modular-product-cover.json
+          cmp /tmp/factoring-modular-product-cover.json /tmp/factoring-modular-product-cover-opt.json
+      - name: Replay resident controls and audit saved timing without retiming
+        run: |
+          python3 doc/theory/checks/factoring_resident_experiment.py --build /tmp/libfactoring-resident.so
+          python3 doc/theory/checks/factoring_resident_experiment.py --library /tmp/libfactoring-resident.so --controls --output /tmp/factoring-resident-controls.json
+          python3 -O doc/theory/checks/factoring_resident_experiment.py --library /tmp/libfactoring-resident.so --controls --output /tmp/factoring-resident-controls-opt.json
+          cmp doc/theory/checks/factoring_resident_controls_results.json /tmp/factoring-resident-controls.json
+          cmp /tmp/factoring-resident-controls.json /tmp/factoring-resident-controls-opt.json
+          python3 doc/theory/checks/factoring_resident_audit.py --output /tmp/factoring-resident-audit.json
+          python3 -O doc/theory/checks/factoring_resident_audit.py --output /tmp/factoring-resident-audit-opt.json
+          cmp doc/theory/checks/factoring_resident_audit_results.json /tmp/factoring-resident-audit.json
+          cmp /tmp/factoring-resident-audit.json /tmp/factoring-resident-audit-opt.json
+          python3 doc/theory/checks/factoring_resident_audit.py --verify-git --output /tmp/factoring-resident-audit-provenance.json
       - name: Audit frozen native comparison without retiming
         run: |
           python3 doc/theory/checks/factoring_native_audit.py --self-test --output /tmp/factoring-native-audit.json
