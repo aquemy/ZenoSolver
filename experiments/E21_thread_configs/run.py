@@ -729,7 +729,9 @@ def main() -> int:
 
 
 def pct(s: dict) -> str:
-    return "—" if not s or not s["of"] else f"{s['count']:,} of {s['of']:,} ({100 * s['share']:.1f}%)"
+    """A share with its counts. The share is computed from the counts: `share` in summary.json is rounded to 4 digits, and rounding it
+    again moves a share such as 76.552% to 76.5%."""
+    return "—" if not s or not s["of"] else f"{s['count']:,} of {s['of']:,} ({100 * s['count'] / s['of']:.1f}%)"
 
 
 def sec(x) -> str:
