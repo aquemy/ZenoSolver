@@ -6,8 +6,9 @@ between the hubs. For it, Theorem 5.24 and Corollary 5.25 of the note, which are
 all plans under the triangle inequality (AΔ) when every flight between two different locations lasts at least 1: it
 is the front of the *thread configurations* ($r = t - p$ return routes through distinct cities, their flights dealt
 to the planes in ordered blocks). (Theorems 5.27 and 5.28 of the note compute the makespan of a configuration and
-list the family, and Theorem 5.30 allows flights of duration 0 that form no closed walk; they were added to the
-note while this paper was written, and §4 and §7 say what they change here.) The question of this paper is the
+list the family, Theorem 5.30 allows flights of duration 0 that form no closed walk, and Theorem 5.32 replaces
+(AΔ) by what the proof uses of it; they were added to the note while this paper was written, and §4 and §7 say
+what they change here.) The question of this paper is the
 owner's:
 
 > We have the proof for the clique instance in general; could we somehow prove the general instance for an
@@ -343,8 +344,16 @@ of the plan. $\square$
 
 **Where the triangle inequality went.** The last step of the proof of Theorem 5.24(b) reads: "under (AΔ) $S$ lasts
 at least $h_z(a, b)$", the duration of the direct flight, or of $C_I \to z \to C_G$. It is the only use of (AΔ),
-and of the symmetry of the hub flights, in that proof. On a graph there is no direct flight to compare with; the
-plane keeps its own walk, and "a walk contains a simple path that is no longer" needs nothing.
+and of the symmetry of the hub flights, in that proof; Theorem 5.32 of the note names it (W), "every way is a
+shortest route", and proves the theorem of the clique under (W). On a graph there is no direct flight to compare
+with; the plane keeps its own walk, and "a walk contains a simple path that is no longer" needs nothing.
+
+**Remark 4.7 (a network without triangle inequality).** A network is a flight graph, so Theorem 4.2 applies to it
+under (P) alone: under (T) only, or under no triangle hypothesis at all, the front of a network for $t = p + r$ is
+the front of the thread configurations of Definition 4.1, whose ways are simple paths. This is the "wider family,
+in which a way is any route without repeated location" that the note mentions after Theorem 5.32 as not
+formalised. It does not say whether the smaller family of Definition 5.23 gives the front under (T) alone, which
+the note leaves open.
 
 **Corollary 4.3 (the front of a flight graph for $t = p + r$).** Let $U$ satisfy (P), $c \ge 0$, $p, r \ge 0$ and
 $t = p + r$. Then $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$, and for every $C$ and $M$ some feasible plan has
@@ -704,7 +713,7 @@ flights); the simulator `planOKDur` with `gFeasible_of_planOKDur`, which proves 
 their duration and their landing cost) and the reduction $f$. `Ex611` (`Counterexamples.lean`) has the path of
 Example 5.9, its plan of makespan 8 and the front of $f(U)$.
 
-**What `Threads/` has, and what a flight graph needs** (17 files, 5,240 lines, at the commit of master that this
+**What `Threads/` has, and what a flight graph needs** (18 files, 5,516 lines, at the commit of master that this
 branch contains).
 
 | File (lines) | Content | For Theorem 4.2 |
@@ -714,12 +723,12 @@ branch contains).
 | `OfPlan.lean` (395) | `dropLoops`, the threads of a plan (`Feasible.exists_threadSys`) | restated for `GFeasible`. Needs the chain of a passenger on a flight graph: `Feasible.exists_chain_idx` and its helper `exists_chain_sublist` (`Aligned/LegSystem.lean`) are stated for a network and take "every leg is a flight of `N`" as a hypothesis. They start from the passenger's route (`hP.pax`), which `GFeasible` has too; the helper has to be restated for `GFlies U`, with one more case when `U` has the flight $C_I \to C_G$ (the chain is then that single leg) |
 | `Config.lean` (340) | `ThreadConfig`, `Network.hop`, timetables, `makespan` | new `GThreadConfig`: the ways are lists of locations; `IsTimetable` and `arrival` with the duration of a list (`pathDur`); `IsTimetable.min` and "the makespan is attained" as now |
 | `ConfigPlan.lean` (205), `ConfigPax.lean` (439) | Theorem 5.24(a): the legs of a block, the passengers | redone. A way is a list of legs of any length where `hopLegs` has at most two; the passengers (a partial injection on the ways and its tracks) are the same argument |
-| `Shortest.lean` (215) | the two potentials under (AΔ); `Network.Positive`, `Network.ZeroAcyclic` | the potentials are not needed; the two hypotheses are restated for a `FlightGraph` |
-| `Extract.lean` (381) | the configuration of a normal system (`exists_via_of_isRoute`, `ThreadSys.OK.exists_threadConfig`) | redone. In place of "the route of the plane lasts at least `hop`": *a route of flights contains a route of flights with the same ends, through distinct locations, that ends no later, whose legs are among its own* (new; a recursion on the list) |
-| `Front.lean` (192) | Corollary 5.25, and its forms under `ZeroAcyclic` | restated with `gAchievable` |
+| `Shortest.lean` (348), `WayShortest.lean` (82) | the potentials under (AΔ) and the hypothesis (W) of Theorem 5.32; `Network.Positive`, `Network.ZeroAcyclic` | the potentials and (W) are not needed; the two hypotheses on the durations are restated for a `FlightGraph` |
+| `Extract.lean` (382) | the configuration of a normal system (`exists_via_of_isRoute`, `ThreadSys.OK.exists_threadConfig`, under (W)) | redone. In place of "the route of the plane lasts at least `hop`": *a route of flights contains a route of flights with the same ends, through distinct locations, that ends no later, whose legs are among its own* (new; a recursion on the list) |
+| `Front.lean` (242) | Corollary 5.25, and its forms under `ZeroAcyclic` and (W) | restated with `gAchievable` |
 | `LongestPath.lean` (433) | the makespan as a longest walk, for any list of arcs (Theorem 5.27) | reused as it is: it does not mention the network |
 | `Precedence.lean` (366) | the arcs of a `ThreadConfig`, `makespanLP` | redone for `GThreadConfig`: the same arcs, with `pathDur` of a way in place of `hop` |
-| `Finite.lean` (505) | the list of the configurations and the front computed from it (Theorem 5.28) | redone: the routes and the ways are taken from `simplePaths`, which `Graph.lean` has as computable lists |
+| `Finite.lean` (515) | the list of the configurations and the front computed from it (Theorem 5.28) | redone: the routes and the ways are taken from `simplePaths`, which `Graph.lean` has as computable lists |
 | `Examples.lean`, `NonVacuity.lean`, `FiniteExamples.lean`, `ZeroDuration.lean` | the instances | the path of Example 5.9: its plan gives a configuration on $U$, and $(8, 8)$ is its front |
 
 **The statements.**
@@ -774,7 +783,7 @@ of the plan" (the stronger form of (b)) can be stated with a multiset of pairs o
 
 G0 to G6 are 1,900 to 2,350 new lines for Theorem 4.2 and Corollary 4.3, in three pull requests (G0 and G1; G2
 and G3; G4 to G6); G7 and G8, 650 to 900 lines more, make the front of a flight graph a list that the kernel
-computes, as Theorems 5.27 and 5.28 do for the clique. Together this is a little more than half of `Threads/`. The
+computes, as Theorems 5.27 and 5.28 do for the clique. Together this is about half of `Threads/`. The
 order of risk is that of the thread development: G3 (indices of flights against positions in lists, now with ways
 of unbounded length), G5, G1. The moves and the normal form, 1,100 lines that were the hardest part of the thread
 development, and the longest walks, 430 lines, carry over without a new proof.
@@ -840,9 +849,9 @@ flight; the new last step needs nonnegative durations only. It read `Moves.lean`
 they name the network only as a parameter of `Base` and `OK`, `Flies` is opened once, in `OK.delay`, to keep the
 duration of the shifted leg, and positivity enters as $\mathrm{dep} < \mathrm{arr}$; `exists_chain_sublist` does
 take `Flies N` and needs the restatement of §7. This is a reading of the source, not a compilation with `GFlies`.
-(The reviewer read the Lean files before Theorems 5.27, 5.28 and 5.30 were merged; positivity is now `Base.pos` in
-the form of Theorem 5.30. Remark 4.6, the sentence on Theorem 5.27 under Definition 4.1 and the rows of §7 on the
-new files were written after the review and were not reviewed.)
+(The reviewer read the Lean files before Theorems 5.27, 5.28, 5.30 and 5.32 were merged; positivity is now
+`Base.pos` in the form of Theorem 5.30. Remarks 4.6 and 4.7, the sentence on Theorem 5.27 under Definition 4.1 and
+the rows of §7 on the new files were written after the review and were not reviewed.)
 
 *Its own code* (no flow model and no solver: a dynamic programme over the joint states of the planes and the
 passengers, in unit time; Definition 4.1 evaluated from the text, with every list of routes, every dealing and
