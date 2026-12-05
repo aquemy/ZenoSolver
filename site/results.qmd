@@ -71,9 +71,11 @@ It searched the prices by supergradient ascent; `zeno` now solves a linear progr
 ## Coverage over n, p and t {#coverage}
 
 For $2 \le p < t$, the front of a crossed instance whose central flights violate (A1-NS) is
-characterised only under the triangle inequality (AΔ), with flights of at least 1: it is the front
-of the thread configurations ({{< node "Corollary 5.25" >}}), which `zeno` searches only within a
-work limit, for their plans ([what is proved](problem.qmd#proved)). `zeno` certifies a point or a gap only
+characterised, not computed. With flights of at least 1, it is the front of the thread
+configurations under the triangle inequality (AΔ) ({{< node "Corollary 5.25" >}}), which `zeno`
+searches only within a work limit, for their plans, and without it the front of the thread
+configurations on the flight graph ({{< node "Corollary 5.37" >}}), which `zeno` does not search
+([what is proved](problem.qmd#proved)). `zeno` certifies a point or a gap only
 with the bounds that hold for these flights: the relaxation, the work bound
 ({{< node "Proposition 3.7" >}}) and the price bound ({{< node "Proposition 3.8" >}}). The coverage
 experiment E15 measures how often that is enough: the share of instances whose whole front `zeno`

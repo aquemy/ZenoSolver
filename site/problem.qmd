@@ -194,7 +194,8 @@ cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}},
 | any, when $p$ divides $t$ | (T), every hub flight lasting at least 1 | the fastest point: makespan $(2t/p - 1)\min_x (d_x + \bar d_x)$, and its least cost | {{< node "Theorem 5.22" >}} |
 | any, $p \le t$ | the triangle inequality (AΔ), every flight between two different locations lasting at least 1 | the front of the thread configurations, crossed pairs included; a characterisation: zeno searches them within a work limit, and the plans it finds certify nothing | {{< node "Theorem 5.24" >}}, {{< node "Corollary 5.25" >}} |
 | any, $p \le t$ | not symmetric: (AΔ), or the weaker (W) of Theorem 5.32, and the flights of duration 0 between two different locations form no closed walk | the front of the thread configurations, as above | {{< node "Theorem 5.30" >}}, {{< node "Theorem 5.32" >}} |
-| non-symmetric, with a crossed pair, $2 \le p < t$ | (A1-NS) fails, and (W) fails or the flights of duration 0 form a closed walk; on a symmetric central table, (AΔ) fails or some flight between two different locations lasts 0 | open: zeno prints a bracket, which closes on some instances | {{< node "Example 5.10" >}} |
+| any, $p \le t$ | any, with no triangle inequality, and any flight graph (flights may be missing or one-way); the flights of duration 0 between two different locations form no closed walk | the front of the thread configurations on the flight graph, a wider family whose ways are simple paths with all their landings paid; a characterisation, which zeno does not use | {{< node "Theorem 5.36" >}}, {{< node "Corollary 5.37" >}} |
+| non-symmetric, with a crossed pair, $2 \le p < t$ | the flights of duration 0 between two different locations form a closed walk; on a symmetric central table, some flight between two different locations lasts 0 | open: zeno prints a bracket, which closes on some instances | — |
 
 With crossed cities, a short flight between two of them can save time that no plan through the hubs
 saves. In {{< node "Example 5.10" >}} ($d = (1, 3)$, $\bar d = (3, 1)$, $c = (6, 1)$, $t = 3$,
@@ -217,11 +218,16 @@ price bound ({{< node "Proposition 3.8" >}}) that no plan faster than 10 costs l
 certificate lists the central flight, and the checkers accept it for every central table that gives
 that flight the same duration and satisfies (T) ({{< node "Theorem 8.12" >}}).
 
-On a symmetric central table, as zeno requires, no theorem gives the front of a crossed instance with
-$2 \le p < t$ without (AΔ), under (T) alone, or with a flight of duration 0 between two different
-locations. Theorems 5.30 and 5.32 extend Corollary 5.25 only to central tables that are not
+On a symmetric central table, as zeno requires, the front of a crossed instance with $2 \le p < t$
+is characterised whenever every flight between two different locations lasts at least 1: under
+(AΔ) by the thread configurations ({{< node "Corollary 5.25" >}}), and without any triangle
+inequality by the thread configurations on the flight graph ({{< node "Corollary 5.37" >}}), whose
+ways may pass through several cities. Under (T) alone, whether the smaller family suffices is neither
+proved nor refuted. Theorems 5.30 and 5.32 extend Corollary 5.25 only to central tables that are not
 symmetric: on a symmetric table a flight of duration 0 and its return form a closed walk, and (W) is
-(AΔ) ({{< node "Example 5.31" >}}, {{< node "Example 5.33" >}}). On crossed instances the same bounds certify
+(AΔ) ({{< node "Example 5.31" >}}, {{< node "Example 5.33" >}}). On a symmetric table with a flight
+of duration 0 between two different locations, no theorem gives the front. A characterisation is not an algorithm: zeno
+does not use these corollaries to certify anything. On crossed instances the same bounds certify
 the fastest point and close gaps, and the bracket can close into an exact front
 ([work bound](results.qmd#work), [price bound](results.qmd#price)). The results page measures how
 often the whole front is certified over $n$, $p$ and $t$ ([coverage](results.qmd#coverage)), and
