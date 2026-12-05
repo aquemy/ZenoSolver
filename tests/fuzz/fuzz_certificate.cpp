@@ -48,6 +48,19 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size
     for(std::size_t g = 0; g < cert.gaps.size() && g < cert.gapPrices.size(); ++g)
         if(cert.gaps[g] == zeno::GapBound::Price)
             add(cert.gapPrices[g]);
+    // A tree of case splits runs one such program per leaf.
+    const auto leaves = [](const auto& self, const zeno::SplitTree& node) -> std::uint64_t {
+        if(node.leaf)
+            return 1;
+        std::uint64_t count = 0;
+        for(const zeno::SplitTree& child : node.children)
+            count += self(self, child);
+        return count;
+    };
+    for(std::size_t g = 0; g < cert.gaps.size() && g < cert.gapSplits.size(); ++g)
+        if(cert.gaps[g] == zeno::GapBound::Split)
+            priceWork += (static_cast<std::uint64_t>(std::max<zeno::Time>(cert.gapSplits[g].level, 0)) + 1) * locations * locations *
+                         leaves(leaves, cert.gapSplits[g].tree);
     if(priceWork > 20'000'000)
         return 0;
     try

@@ -649,5 +649,19 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Proposition 8.14": {
+"anchor": "node-proposition-8-14",
+"title": "Proposition 8.14 (price bound with charges on the landings)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
+},
+"Theorem 8.15": {
+"anchor": "node-theorem-8-15",
+"title": "Theorem 8.15 (v2 checker, case splits on the landings, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }

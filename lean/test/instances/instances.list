@@ -42,3 +42,6 @@ v2c-n4|-n 4 -t 4 -p 3 -d @DATA@/v2c-n4.dat
 v2pc-fast|-n 2 -t 3 -p 2 -d @DATA@/v2pc-fast.dat
 v2pc-gaps|-n 3 -t 4 -p 3 -d @DATA@/v2pc-gaps.dat
 v2pc-n4|-n 4 -t 4 -p 3 -d @DATA@/v2pc-n4.dat
+# Version 2 with the kind `split` (Theorem 8.15): a gap that no price closes (the price bound holds for fractional
+# plans), closed by a tree of case splits on the landings of a city, read from the file of --splits.
+v2split|-n 2 -t 3 -p 2 -d @DATA@/v2split.dat --splits @DATA@/v2split.splits

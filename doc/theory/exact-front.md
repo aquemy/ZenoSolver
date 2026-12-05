@@ -58,8 +58,10 @@ the hub triangles through $C_I$, for any durations to $C_G$; the checker tests t
 Theorem 8.12, at the end of §8, states what the v2 checker accepts for a certificate that lists central
 flights, whose plans may fly them: the front, for the central tables that agree with the listed flights.
 Theorem 8.13, after it, states what the checker accepts when such a certificate verifies the price bound
-on the listed flights: the kind `price-central`, with the statement of Theorem 8.12. No result is
-renumbered.
+on the listed flights: the kind `price-central`, with the statement of Theorem 8.12. Proposition 8.14
+and Theorem 8.15, at the end of §8, are the price bound with charges on the numbers of landings in the
+cities, and what the checker accepts for a gap closed by a tree of case splits on those numbers, the kind
+`split`. No result is renumbered.
 
 ## 0. Status
 
@@ -79,6 +81,8 @@ renumbered.
 | H3 for one plane | Theorem 8.11 | (H) when `H` is listed (v2), any $\bar d$; the checker tests $p = 1$ | `Cert2.checkOdd_sound`, `Cert2.one_of_checkOdd` |
 | H3 for plans with central flights | Theorem 8.12 | the listed assumptions, for the central tables that agree with the central flights the certificate lists (v2) | `CentralCert.check_sound_listed`, `CentralCert.exists_table` |
 | H3 with the price bound on listed central flights | Theorem 8.13 | the listed assumptions, for the central tables that agree with the central flights the certificate lists (v2); a certificate that uses `price-central` lists `T` or `T+AL` | `CentralCert.checkPrice_sound_listed`, `CentralCert.priceCentral_of_checkPrice` |
+| Price bound with charges on the landings | Proposition 8.14 | a walk bound for the charged weights and a route bound, for every central table; a box of numbers of landings for (b) | `Feasible.price_bound_landings`, `Feasible.price_bound_landings_of_mem` |
+| H3 with case splits on the landings | Theorem 8.15 | the listed assumptions, for the central tables that agree with the central flights the certificate lists, if any (v2); a certificate that uses `split` lists `T` or `T+AL` | `CentralCert.checkSplit_sound_listed`, `treeBound_le`, `CentralCert.split_of_checkSplit` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 | Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
@@ -3694,6 +3698,145 @@ with no entry, for every table under (T). With this kind a certificate lists ent
 beside the plans that fly between central cities: when the bound of the least table falls short of a
 gap, or of the fastest point, that the bound of the instance's table closes.
 
+*Case splits on the landings.* The price bound holds for fractional plans (`doc/theory/general-crossed.md`,
+§11 and §15), so on some instances it stays below the cost of every plan whatever the prices, on the least
+table and on the instance's own (experiment E18, class c). The number of landings of a plan in a city is a
+natural number, and a fractional plan need not have one. For a plan $P$ and a city $x$ let $L_x(P)$ be the
+number of legs of $P$ that land in $x$, over all its planes; the cost of $P$ is $\sum_x c(x)\,L_x(P)$.
+
+**Proposition 8.14 (price bound with charges on the landings).** Fix a level $M$, prices $\mu(a, b) \in
+\mathbb N$ on the flights, a denominator $q \in \mathbb N$ and a *charge* $\lambda_x \in \mathbb Z$ for
+every city $x$. The *charged weight* of a flight $a \to b$ is $w_\lambda(a, b) = q\,c(b) - \mu(a, b) +
+\lambda_b$, with $c(b) = \lambda_b = 0$ at a hub. Walk bounds and route bounds are those of Proposition 3.8.
+Nothing is assumed on central flights, and flights may last 0.
+
+(a) Let $V$ be a walk bound up to $M$ for the weights $w_\lambda$, $\rho$ a route bound for $\mu$, and
+$v$ an integer with $v \le V(M, C_G)$. Every feasible plan $P$ with cost $C$ and makespan at most $M$
+satisfies
+$$p\,v + t\,\rho(C_G) \le q\,C + \sum_x \lambda_x\,L_x(P).$$
+
+(b) A *box* gives every city $x$ a range: a natural number $lo_x$ and, possibly, a natural number $hi_x$;
+a plan is *in the box* if $lo_x \le L_x(P)$ for every $x$, and $L_x(P) \le hi_x$ for every $x$ that has a
+$hi_x$. Let every city with $\lambda_x > 0$ have a $hi_x$, and let $k_x = hi_x$ if $\lambda_x > 0$, $k_x =
+lo_x$ if $\lambda_x < 0$ (and any value if $\lambda_x = 0$). Under the hypotheses of (a), every feasible
+plan in the box with cost $C$ and makespan at most $M$ satisfies
+$$p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x \le q\,C,$$
+and so, if $q \ge 1$, $C \ge \lceil (p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x)/q\rceil$. If $p \ge 1$ and
+$V(M, C_G) = +\infty$, no feasible plan has makespan at most $M$.
+
+(c) If a network $N'$ has the hub durations of a network $N$ and a central table $d'_c \le d_c$, (a) and (b)
+hold for the feasible plans of $N$ with a walk bound and a route bound of $N'$; in particular, under (T),
+with those of the least table that (T) allows.
+
+*Lean:* `legLands`, `landCount`, `sum_legLands_eq_count`, `landCount_eq_count`, `locCharge`, `landWeight`,
+`locCharge_dst`, `sum_legWeight_landWeight`,
+`Feasible.price_bound_landings`, `LandBox`, `LandBox.all`, `InBox`, `inBox_all`, `boxEnd`, `chargeSideOK`,
+`charge_mul_le`, `Feasible.price_bound_landings_of_mem`, `Feasible.price_bound_landings_tri`
+(LandingBound.lean).
+
+*Proof.* (a) The walk accounting of Proposition 3.8(a) does not read the weights: for every walk bound $V$
+up to $M$ for weights $w$, the legs of plane $k$, a route from $C_I$ at time 0 that ends in $C_G$ by $M$,
+satisfy $v \le V(M, C_G) \le \sum w$, the sum over its legs (`Network.IsWalkBound.le_planeSum`). With $w =
+w_\lambda$ the sum over the legs of a plane is $q$ times its landing cost, minus the prices of its legs,
+plus $\lambda_x$ for each of its legs that lands in a city $x$. Summing over the planes, $p\,v \le q\,C -
+\Pi + \sum_x \lambda_x\,L_x(P)$, where $\Pi$ is the sum of the prices of all the legs of the plan. The route
+accounting reads the prices only and is unchanged: $\Pi \ge t\,\rho(C_G)$, as in Proposition 3.8(a). (b)
+For a plan in the box, $\lambda_x\,L_x(P) \le \lambda_x\,k_x$ for every city: if $\lambda_x > 0$ because
+$L_x(P) \le hi_x$, if $\lambda_x < 0$ because $L_x(P) \ge lo_x$, and both sides are 0 if $\lambda_x = 0$.
+Summing, and with (a), $p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x \le q\,C$. The last claim is
+Proposition 3.8(c): it does not read the weights. (c) A walk bound of $N'$ is a walk bound of $N$, for any
+weights, and the route bounds are the same (Proposition 3.8(b)); under (T) the least table is below the
+table of the instance. $\square$
+
+The restriction is not in the network and not in the walks: (a) is an inequality for every plan, with one
+more term, and the restriction to a box is used once, to bound that term. No plane-by-plane restriction
+would be sound: the landings in $x$ are counted over all the planes, and a plan in the box may give all of
+them to one plane. The inequality (a) is the Lagrangian bound of Proposition 3.8 with one more multiplier
+per city, on the row that counts its landings: for a box, the best bound of (b) over the prices and the
+charges is the optimum of the linear program of Proposition 3.8 with the rows $lo_x \le L_x \le hi_x$. On
+the least table, and on every table of the model, a city has a flight to itself that lasts 0 (Definition
+1.1), which lands in it once more at its cost and at no time: so a charge below $-q\,c(x) + \mu(x, x)$
+makes that flight negative, no walk bound exists, and a lower end $lo_x$ never raises the bound by more
+than $c(x)$ per landing. With all charges 0 and the box of all plans, (b) is Proposition 3.8(a). $L_x(P)$ is the multiplicity
+of $x$ in the central landings of $P$, the multiset of Theorems 4.4 and 5.24 (`landCount_eq_count`).
+
+*Trees of case splits.* A *tree of case splits* is a *leaf*, which states a
+denominator $q$, charges and prices, or a *branch*, which states a city $x$, a natural number $k$ and two
+trees, the *low* one and the *high* one. The *bound of a tree in a box* $B$, at a level $M$ on a network
+$N'$, is: for a leaf, the bound of Proposition 8.14(b) for $B$, with the walk bound and the route bound that
+the dynamic programs of Theorem 8.10 return for the charged weights on $N'$, $+\infty$ if $V(M, C_G) =
++\infty$, and 0 if $q = 0$, if one of the inequalities of a walk bound or of a route bound fails, or if a
+city with a positive charge has no $hi_x$ in $B$; for a branch, the smaller of the bound of the low tree in
+the box $B$ with $hi_x$ replaced by $\min(hi_x, k)$ ($k$ if $x$ had none), and of the bound of the high tree
+in the box $B$ with $lo_x$ replaced by $\max(lo_x, k + 1)$. The kind `split` of a certificate of format v2,
+for a gap, states a level and a tree; its bound below a point of makespan $M_{i+1}$ is the bound of the tree
+in the box of all plans ($lo_x = 0$, no $hi_x$) at the level, on the network $N_L$ with the hub durations of
+the certificate and the table $d_L$ of Theorem 8.13 (the least table that (T) allows, when the certificate
+lists no central flight), if the certificate lists `T` or `T+AL` and the level is $M_{i+1} - 1$, and 0
+otherwise. The function `CentralCert.checkSplit` accepts a certificate when `CentralCert.checkPrice` would,
+with this bound for the gaps of the kind `split`; a certificate without a block `central` is read with no
+entry. `Cert2.check`, `CentralCert.check` and `CentralCert.checkPrice` give the kind no bound, so the
+statements of Theorems 8.7 to 8.13 are unchanged. `split` is not a kind of the fastest point.
+
+**Theorem 8.15 (v2 checker, case splits on the landings, H3).** Let `CentralCert.checkSplit` accept a
+certificate of format v2.
+
+* (a) Let a network $N$ have the hub durations of $N'$ and a central table nowhere below that of $N'$, and
+  $p \ge 1$. For every tree, every box $B$ and every level $M$, the bound of the tree in $B$ at $M$ on $N'$
+  is at most the cost of every feasible plan of $N$ of makespan at most $M$ that is in $B$. In particular
+  the bound of the tree in the box of all plans is at most the cost of every feasible plan of $N$ of
+  makespan at most $M$.
+* (b) If a gap of the certificate has the kind `split`, the certificate lists `T` or `T+AL`.
+* (c) Its points are the Pareto front of the feasible plans of its instance for every central table that
+  agrees with the listed entries and satisfies the assumptions the certificate lists: (A1-NS) for `A1-NS`,
+  the hub triangles (T) for `T+AL` and for `T`. This is the statement of Theorems 8.12(b) and 8.13(c); with
+  no entry, it is for every table under the listed assumptions.
+* (d) If it lists `T` or `T+AL`, the table $d_L$ agrees with the entries and satisfies (T), as in Theorem
+  8.13(d). On a certificate that does not use the kind, `CentralCert.checkSplit` is
+  `CentralCert.checkPrice`.
+
+*Lean:* `SplitTree`, `Kind2.split` (CheckerV2.lean); `LandBox.atMost`, `LandBox.atLeast`, `InBox.atMost`,
+`InBox.atLeast`, `chargeFn`, `leafBound`, `leafBound_le`, `treeBound`, `treeBound_le`, `Kind2.isSplit`,
+`CentralCert.splitWith`, `CentralCert.usesSplit`, `CentralCert.boundWithS`, `CentralCert.boundsCheckS`,
+`CentralCert.boundS`, `CentralCert.boundsCheckS_eq`, `CentralCert.checkSplit`, `CentralCert.boundWithS_eq`,
+`CentralCert.checkSplit_eq_checkPrice`, `CentralCert.splitWith_le`, `CentralCert.checkSplit_sound_listed`,
+`CentralCert.checkSplit_sound_listed_minimal`, `CentralCert.checkSplit_sound_tri`, `CentralCert.centralAgrees_nil`,
+`CentralCert.checkSplit_sound_noEntries`, `CentralCert.entriesOK_of_checkSplit`, `CentralCert.split_of_checkSplit`,
+`CentralCert.exists_table_of_checkSplit` (CheckerSplit.lean).
+
+*Proof.* (a) By induction on the tree. For a leaf whose bound is not 0, the checks give a walk bound of
+$N'$ for the charged weights and a route bound, $q \ge 1$, and a $hi_x$ for every city with a positive
+charge; Proposition 8.14(b) and (c) give the bound for the plans of $N$ in $B$, and if $V(M, C_G) = +\infty$
+there is no such plan, as $p \ge 1$. For a branch on the city $x$ at $k$, let $P$ be a feasible plan of
+$N$ in $B$ of makespan at most $M$. $L_x(P)$ is a natural number, so $L_x(P) \le k$ or $L_x(P) \ge k + 1$.
+In the first case $P$ is in the box of the low tree, whose bound is at most the cost of $P$ by induction,
+and the bound of the branch is at most it; in the second case, the same with the high tree. Every plan is
+in the box of all plans. (b) As Theorem 8.13(a): without `T` and `T+AL` the bound of the gap is 0, and
+obligation (3) needs it to be at least $C_i > 0$. (c) Obligations (1), (2) and (4), and obligation (3) for
+the kinds other than `split`, are those of `CentralCert.checkPrice` and hold for these tables by the proof
+of Theorem 8.13(c). For a gap of the kind `split`, by (b) the certificate lists `T` or `T+AL`, so the table
+satisfies (T); it agrees with the entries, so $d_L \le d_c$ (Theorem 8.13(b)), and (a) with $N' = N_L$, with
+$p \ge 1$ by the header test, bounds the cost of every feasible plan of makespan at most $M_{i+1} - 1$.
+Theorem 8.1 concludes. (d) As Theorem 8.13(d); the bound of a kind other than `split` is that of
+`CentralCert.checkPrice`. $\square$
+
+That the cases cover every plan is a property of the shape of a tree: the checker tests nothing for it, and
+no tree is rejected for its shape. A branch may repeat a city, and a case may be empty (a box with $lo_x >
+hi_x$): its leaf must still verify, which costs nothing sound. Under `T+AL` the bounds of `price` and
+`price-central` hold as well when the conclusion of Theorem 5.3 holds without (T) (Theorems 8.10(b) and
+8.13(b)); the bound of `split` is not claimed there: the template plan of a dominating scheduled
+configuration does not have the landings of the plan, so it need not be in its box. Theorem 5.24 gives
+another way to close a gap under (AΔ), an exhaustive search over the thread configurations, as the kind
+`search` does over the scheduled configurations (Proposition 8.6), and Theorem 5.28 lists the family, with
+the makespans of Theorem 5.27(c). No kind of certificate states such a search: the list has $\rho_n^r$
+lists of routes in every order and no rule that prunes it is proved, a certificate holds no central table
+on which a checker could test (AΔ), and the search of the solver stops at a work limit. A leaf of a tree
+could be closed by such a search instead of prices: by Theorem 5.24(b) the landings of the configuration of
+a plan are a sub-multiset of the plan's, so the configurations to list for a box are those with at most
+$hi_x$ landings in every city $x$. This is not done. The solver does not search for trees: `zeno --splits` reads
+trees found by a linear program outside it (experiment E22), verifies each as the checkers do, and writes
+the kind for the gaps that nothing else certifies.
+
 ## Changes from revision 2
 
 *Model.* §1 now describes the model that Lean encodes: natural-number durations, times and costs, with
@@ -3771,6 +3914,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 5.21 (as many planes as passengers) and Theorem 5.22 (the fastest point when $p$ divides $t$), added to revision 3 |
 | — | Proposition 3.9 (the work bound rounded per plane), added to revision 3 |
 | — | Theorem 8.13 (v2 checker, the price bound on listed central flights), added to revision 3 |
+| — | Proposition 8.14 (price bound with charges on the landings) and Theorem 8.15 (v2 checker, case splits on the landings), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.

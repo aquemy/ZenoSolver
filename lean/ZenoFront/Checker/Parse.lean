@@ -156,6 +156,74 @@ def priceKind (central : Bool) (n num : ℕ) (toks : List String) : ParseM Kind2
     return if central then .priceCentral level q prices else .price level q prices
   | _ => throw s!"certificate, line {num}: a price bound lists '<level> <q> <k>' and k prices"
 
+/-- The first `k` items of a list of tokens and the rest; an error if there are fewer. -/
+def takeToks (num k : ℕ) (toks : List String) : ParseM (List String × List String) :=
+  if toks.length < k then throw s!"certificate, line {num}: a split bound ends too early"
+  else pure (toks.take k, toks.drop k)
+
+/-- A tree of case splits from `toks`, and the tokens after it: `leaf <q> <m>`, `m` pairs
+`<city> <charge>` (cities `1..n`, each at most once), `<k>` and `k` triples `<from> <to> <price>`
+as for `price`; or `branch <city> <k>` and two trees, for the plans with at most `k` landings in
+the city and for those with at least `k + 1`. `fuel` bounds the depth of the recursion; the
+caller gives the number of tokens. As the C++ reader. -/
+def splitTree (n num : ℕ) : ℕ → List String → ParseM (SplitTree × List String)
+  | 0, _ => throw s!"certificate, line {num}: a split bound ends too early"
+  | fuel + 1, toks => do
+    match toks with
+    | "leaf" :: rest =>
+      let (hd, rest) ← takeToks num 2 rest
+      let q ← number num (hd.getD 0 "")
+      let m ← number num (hd.getD 1 "")
+      let (chToks, rest) ← takeToks num (2 * m) rest
+      let rec pairs : List String → ParseM (List (ℕ × ℤ))
+        | a :: b :: more => do
+          let x ← number num a
+          if x < 1 || x > n then
+            throw s!"certificate, line {num}: a charge names city {x}, not one of 1..{n}"
+          return (x - 1, ← signedNumber num b) :: (← pairs more)
+        | _ => pure []
+      let charges ← pairs chToks
+      if !(charges.map fun e => e.1).Nodup then
+        throw s!"certificate, line {num}: a city has two charges"
+      let (kTok, rest) ← takeToks num 1 rest
+      let k ← number num (kTok.getD 0 "")
+      let (prToks, rest) ← takeToks num (3 * k) rest
+      let vals ← prToks.mapM (number num)
+      let rec triples : List ℕ → List (ℕ × ℕ × ℕ)
+        | a :: b :: m :: more => (a, b, m) :: triples more
+        | _ => []
+      let prices := triples vals
+      for (a, b, _) in prices do
+        if a > n + 1 || b > n + 1 then
+          throw s!"certificate, line {num}: unknown location in a price"
+        if (a == 0 || a == n + 1) && (b == 0 || b == n + 1) then
+          throw s!"certificate, line {num}: a price names {a} {b}, which is not a flight"
+      if !(prices.map fun (a, b, _) => (a, b)).Nodup then
+        throw s!"certificate, line {num}: a flight has two prices"
+      return (.leaf q charges prices, rest)
+    | "branch" :: rest =>
+      let (hd, rest) ← takeToks num 2 rest
+      let x ← number num (hd.getD 0 "")
+      if x < 1 || x > n then
+        throw s!"certificate, line {num}: a branch names city {x}, not one of 1..{n}"
+      let k ← number num (hd.getD 1 "")
+      let (low, rest) ← splitTree n num fuel rest
+      let (high, rest) ← splitTree n num fuel rest
+      return (.branch (x - 1) k low high, rest)
+    | [] => throw s!"certificate, line {num}: a split bound ends too early"
+    | _ => throw s!"certificate, line {num}: a split bound is made of 'leaf' and 'branch'"
+
+/-- The kind `split` from `toks`: `<level>` and one tree. -/
+def splitKind (n num : ℕ) (toks : List String) : ParseM Kind2 := do
+  match toks with
+  | lvl :: rest =>
+    let level ← number num lvl
+    let (tree, after) ← splitTree n num (rest.length + 1) rest
+    if !after.isEmpty then
+      throw s!"certificate, line {num}: unexpected values after a split bound"
+    return .split level tree
+  | [] => throw s!"certificate, line {num}: a split bound lists '<level>' and a tree"
+
 /-- A v2 kind without multipliers. -/
 def kind2 (num : ℕ) : String → ParseM Kind2
   | "closed" => pure .closed
@@ -168,8 +236,8 @@ def kind2 (num : ℕ) : String → ParseM Kind2
   | "odd" => pure .odd
   | other => throw s!"certificate, line {num}: unknown bound '{other}'"
 
-/-- One v2 gap: `i <kind>`, `i lagrangian mu_1 … mu_n`, `i price <level> <q> <k> …`, or
-`i price-central <level> <q> <k> …`. -/
+/-- One v2 gap: `i <kind>`, `i lagrangian mu_1 … mu_n`, `i price <level> <q> <k> …`,
+`i price-central <level> <q> <k> …`, or `i split <level> <tree>`. -/
 def gap2 (n : ℕ) (i : ℕ) : ParseM Kind2 := do
   let (num, toks) ← nextLine "" none
   if toks.length < 2 then
@@ -183,6 +251,7 @@ def gap2 (n : ℕ) (i : ℕ) : ParseM Kind2 := do
     return .lagrangian (← (toks.drop 2).mapM (signedNumber num))
   | "price" => priceKind false n num (toks.drop 2)
   | "price-central" => priceKind true n num (toks.drop 2)
+  | "split" => splitKind n num (toks.drop 2)
   | name =>
     if toks.length != 2 then
       throw s!"certificate, line {num}: unexpected values after '{name}'"
