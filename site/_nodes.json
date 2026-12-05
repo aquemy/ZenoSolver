@@ -419,6 +419,34 @@
 "class": "ok",
 "where": "§5"
 },
+"Definition 5.26": {
+"anchor": "node-definition-5-26",
+"title": "Definition 5.26 (the precedence graph)",
+"lean": "Lean definition",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.27": {
+"anchor": "node-theorem-5-27",
+"title": "Theorem 5.27 (the makespan is a longest walk)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.28": {
+"anchor": "node-theorem-5-28",
+"title": "Theorem 5.28 (the thread configurations form a finite family)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Example 5.29": {
+"anchor": "node-example-5-29",
+"title": "Example 5.29 (a front computed from the family)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",

@@ -1,1 +1,1 @@
-**76 of 76 results are machine-checked, and all 12 definitions and the notation are stated in Lean.**
+**79 of 79 results are machine-checked, and all 13 definitions and the notation are stated in Lean.**

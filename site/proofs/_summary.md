@@ -60,6 +60,10 @@
 | [Definition 5.23 (thread configurations)](#node-definition-5-23) | [Lean definition]{.badge .ok} | §5 | `def-thread-config` |
 | [Theorem 5.24 (thread configurations and plans)](#node-theorem-5-24) | [machine-checked]{.badge .ok} | §5 | `thm-thread-config` |
 | [Corollary 5.25 (the front for $t = p + r$)](#node-corollary-5-25) | [machine-checked]{.badge .ok} | §5 | `cor-thread-front` |
+| [Definition 5.26 (the precedence graph)](#node-definition-5-26) | [Lean definition]{.badge .ok} | §5 | `def-precedence-graph` |
+| [Theorem 5.27 (the makespan is a longest walk)](#node-theorem-5-27) | [machine-checked]{.badge .ok} | §5 | `thm-thread-longest-walk` |
+| [Theorem 5.28 (the thread configurations form a finite family)](#node-theorem-5-28) | [machine-checked]{.badge .ok} | §5 | `thm-thread-finite` |
+| [Example 5.29 (a front computed from the family)](#node-example-5-29) | [machine-checked]{.badge .ok} | §5 | `ex-thread-front-computed` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |

@@ -7046,6 +7046,424 @@
     ]
    }
   },
+  "ZenoFront.LongestPath.Closed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.Closed",
+   "range": {
+    "end": [
+     219,
+     48
+    ],
+    "name": [
+     218,
+     4
+    ],
+    "start": [
+     217,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.Closed.feasible": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.Closed.feasible",
+   "range": {
+    "end": [
+     386,
+     31
+    ],
+    "name": [
+     375,
+     8
+    ],
+    "start": [
+     374,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.Feasible": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.Feasible",
+   "range": {
+    "end": [
+     59,
+     86
+    ],
+    "name": [
+     59,
+     4
+    ],
+    "start": [
+     58,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.Feasible.dist_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.Feasible.dist_le",
+   "range": {
+    "end": [
+     356,
+     23
+    ],
+    "name": [
+     353,
+     8
+    ],
+    "start": [
+     352,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.Feasible.noPosCycle": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.Feasible.noPosCycle",
+   "range": {
+    "end": [
+     134,
+     7
+    ],
+    "name": [
+     132,
+     8
+    ],
+    "start": [
+     131,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.Feasible.weight_le": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.Feasible.weight_le",
+   "range": {
+    "end": [
+     129,
+     9
+    ],
+    "name": [
+     118,
+     8
+    ],
+    "start": [
+     117,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.IsWalk": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.IsWalk",
+   "range": {
+    "end": [
+     64,
+     56
+    ],
+    "name": [
+     62,
+     4
+    ],
+    "start": [
+     61,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.IsWalk.weight_le_dist": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.IsWalk.weight_le_dist",
+   "range": {
+    "end": [
+     350,
+     53
+    ],
+    "name": [
+     332,
+     8
+    ],
+    "start": [
+     331,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.NoPosCycle": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.NoPosCycle",
+   "range": {
+    "end": [
+     70,
+     80
+    ],
+    "name": [
+     70,
+     4
+    ],
+    "start": [
+     69,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.NoPosCycle.exists_short": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.NoPosCycle.exists_short",
+   "range": {
+    "end": [
+     193,
+     9
+    ],
+    "name": [
+     167,
+     8
+    ],
+    "start": [
+     165,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.closed_dist_of_noPosCycle": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.closed_dist_of_noPosCycle",
+   "range": {
+    "end": [
+     371,
+     21
+    ],
+    "name": [
+     359,
+     8
+    ],
+    "start": [
+     358,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.dist": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.dist",
+   "range": {
+    "end": [
+     215,
+     33
+    ],
+    "name": [
+     213,
+     4
+    ],
+    "start": [
+     211,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.dist_eq_coe_iff_isGreatest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.dist_eq_coe_iff_isGreatest",
+   "range": {
+    "end": [
+     429,
+     32
+    ],
+    "name": [
+     407,
+     8
+    ],
+    "start": [
+     404,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.exists_isWalk_of_dist_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.exists_isWalk_of_dist_eq",
+   "range": {
+    "end": [
+     329,
+     25
+    ],
+    "name": [
+     305,
+     8
+    ],
+    "start": [
+     303,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.feasible_iff_closed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.feasible_iff_closed",
+   "range": {
+    "end": [
+     394,
+     40
+    ],
+    "name": [
+     390,
+     8
+    ],
+    "start": [
+     388,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.feasible_iff_noPosCycle": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.feasible_iff_noPosCycle",
+   "range": {
+    "end": [
+     402,
+     78
+    ],
+    "name": [
+     398,
+     8
+    ],
+    "start": [
+     396,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.relax": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.relax",
+   "range": {
+    "end": [
+     209,
+     93
+    ],
+    "name": [
+     208,
+     4
+    ],
+    "start": [
+     207,
+     0
+    ]
+   }
+  },
+  "ZenoFront.LongestPath.weight": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.LongestPath",
+   "name": "ZenoFront.LongestPath.weight",
+   "range": {
+    "end": [
+     67,
+     63
+    ],
+    "name": [
+     67,
+     4
+    ],
+    "start": [
+     66,
+     0
+    ]
+   }
+  },
   "ZenoFront.Network": {
    "axioms": [],
    "kind": "structure",
@@ -8205,6 +8623,26 @@
     ],
     "start": [
      436,
+     0
+    ]
+   }
+  },
+  "ZenoFront.PNode": {
+   "axioms": [],
+   "kind": "inductive",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.PNode",
+   "range": {
+    "end": [
+     53,
+     22
+    ],
+    "name": [
+     49,
+     10
+    ],
+    "start": [
+     47,
      0
     ]
    }
@@ -11389,6 +11827,121 @@
     ]
    }
   },
+  "ZenoFront.ThreadConfig.Agree": {
+   "axioms": [],
+   "kind": "structure",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.Agree",
+   "range": {
+    "end": [
+     219,
+     62
+    ],
+    "name": [
+     213,
+     10
+    ],
+    "start": [
+     210,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Agree.arrival_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.Agree.arrival_eq",
+   "range": {
+    "end": [
+     296,
+     48
+    ],
+    "name": [
+     291,
+     8
+    ],
+    "start": [
+     291,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Agree.isTimetable_iff": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.Agree.isTimetable_iff",
+   "range": {
+    "end": [
+     289,
+     21
+    ],
+    "name": [
+     275,
+     8
+    ],
+    "start": [
+     275,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Agree.landings_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.Agree.landings_eq",
+   "range": {
+    "end": [
+     303,
+     45
+    ],
+    "name": [
+     298,
+     8
+    ],
+    "start": [
+     298,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Agree.makespan_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.Agree.makespan_eq",
+   "range": {
+    "end": [
+     317,
+     32
+    ],
+    "name": [
+     308,
+     8
+    ],
+    "start": [
+     308,
+     0
+    ]
+   }
+  },
   "ZenoFront.ThreadConfig.BlockOK": {
    "axioms": [
     "propext"
@@ -11496,6 +12049,150 @@
     ],
     "start": [
      123,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_closed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_closed",
+   "range": {
+    "end": [
+     317,
+     82
+    ],
+    "name": [
+     314,
+     8
+    ],
+    "start": [
+     313,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle",
+   "range": {
+    "end": [
+     311,
+     18
+    ],
+    "name": [
+     306,
+     8
+    ],
+    "start": [
+     304,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Valid.exists_isTimetable_of_feasible": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.Valid.exists_isTimetable_of_feasible",
+   "range": {
+    "end": [
+     240,
+     7
+    ],
+    "name": [
+     224,
+     8
+    ],
+    "start": [
+     222,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Valid.exists_mem_enum": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.Valid.exists_mem_enum",
+   "range": {
+    "end": [
+     419,
+     50
+    ],
+    "name": [
+     409,
+     8
+    ],
+    "start": [
+     408,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Valid.isGreatest_weight_of_makespan_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.Valid.isGreatest_weight_of_makespan_eq",
+   "range": {
+    "end": [
+     362,
+     58
+    ],
+    "name": [
+     348,
+     8
+    ],
+    "start": [
+     346,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.Valid.makespan_eq_makespanLP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.Valid.makespan_eq_makespanLP",
+   "range": {
+    "end": [
+     344,
+     25
+    ],
+    "name": [
+     333,
+     8
+    ],
+    "start": [
+     330,
      0
     ]
    }
@@ -11620,6 +12317,28 @@
     ]
    }
   },
+  "ZenoFront.ThreadConfig.arcs": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.arcs",
+   "range": {
+    "end": [
+     73,
+     95
+    ],
+    "name": [
+     72,
+     4
+    ],
+    "start": [
+     71,
+     0
+    ]
+   }
+  },
   "ZenoFront.ThreadConfig.arrival": {
    "axioms": [
     "propext",
@@ -11640,6 +12359,28 @@
     ],
     "start": [
      158,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.blockArcs": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.blockArcs",
+   "range": {
+    "end": [
+     69,
+     59
+    ],
+    "name": [
+     66,
+     4
+    ],
+    "start": [
+     64,
      0
     ]
    }
@@ -11757,6 +12498,50 @@
     ]
    }
   },
+  "ZenoFront.ThreadConfig.enum": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.enum",
+   "range": {
+    "end": [
+     356,
+     33
+    ],
+    "name": [
+     353,
+     4
+    ],
+    "start": [
+     351,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.enumFrom": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.enumFrom",
+   "range": {
+    "end": [
+     349,
+     25
+    ],
+    "name": [
+     344,
+     4
+    ],
+    "start": [
+     342,
+     0
+    ]
+   }
+  },
   "ZenoFront.ThreadConfig.exists_isTimetable_of_makespan_eq": {
    "axioms": [
     "propext",
@@ -11801,6 +12586,29 @@
     ],
     "start": [
      427,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.feasible_pot_iff": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.feasible_pot_iff",
+   "range": {
+    "end": [
+     220,
+     9
+    ],
+    "name": [
+     202,
+     8
+    ],
+    "start": [
+     199,
      0
     ]
    }
@@ -11871,6 +12679,30 @@
     ]
    }
   },
+  "ZenoFront.ThreadConfig.lpTable": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.lpTable",
+   "range": {
+    "end": [
+     248,
+     75
+    ],
+    "name": [
+     248,
+     4
+    ],
+    "start": [
+     246,
+     0
+    ]
+   }
+  },
   "ZenoFront.ThreadConfig.makespan": {
    "axioms": [
     "propext",
@@ -11891,6 +12723,52 @@
     ],
     "start": [
      162,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.makespanLP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.makespanLP",
+   "range": {
+    "end": [
+     254,
+     98
+    ],
+    "name": [
+     253,
+     4
+    ],
+    "start": [
+     250,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.ofLists": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.ofLists",
+   "range": {
+    "end": [
+     329,
+     35
+    ],
+    "name": [
+     325,
+     4
+    ],
+    "start": [
+     323,
      0
     ]
    }
@@ -11959,6 +12837,238 @@
     ],
     "start": [
      199,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.pot": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.pot",
+   "range": {
+    "end": [
+     79,
+     18
+    ],
+    "name": [
+     76,
+     4
+    ],
+    "start": [
+     75,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.routeLists": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.routeLists",
+   "range": {
+    "end": [
+     333,
+     61
+    ],
+    "name": [
+     332,
+     4
+    ],
+    "start": [
+     331,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.threadArcs": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Precedence",
+   "name": "ZenoFront.ThreadConfig.threadArcs",
+   "range": {
+    "end": [
+     62,
+     55
+    ],
+    "name": [
+     60,
+     4
+    ],
+    "start": [
+     59,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.valid_of_mem_enum": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.ThreadConfig.valid_of_mem_enum",
+   "range": {
+    "end": [
+     377,
+     48
+    ],
+    "name": [
+     373,
+     8
+    ],
+    "start": [
+     372,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.Shuttle.config_makespan": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.FiniteExamples",
+   "name": "ZenoFront.ThreadExamples.Shuttle.config_makespan",
+   "range": {
+    "end": [
+     39,
+     61
+    ],
+    "name": [
+     38,
+     8
+    ],
+    "start": [
+     37,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.Shuttle.config_makespanLP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.FiniteExamples",
+   "name": "ZenoFront.ThreadExamples.Shuttle.config_makespanLP",
+   "range": {
+    "end": [
+     35,
+     80
+    ],
+    "name": [
+     35,
+     8
+    ],
+    "start": [
+     35,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.Shuttle.isParetoFront_one": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.FiniteExamples",
+   "name": "ZenoFront.ThreadExamples.Shuttle.isParetoFront_one",
+   "range": {
+    "end": [
+     49,
+     80
+    ],
+    "name": [
+     48,
+     8
+    ],
+    "start": [
+     46,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.Shuttle.threadFront_one": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.FiniteExamples",
+   "name": "ZenoFront.ThreadExamples.Shuttle.threadFront_one",
+   "range": {
+    "end": [
+     44,
+     80
+    ],
+    "name": [
+     44,
+     8
+    ],
+    "start": [
+     42,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.TwoThreads.config_makespan": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.FiniteExamples",
+   "name": "ZenoFront.ThreadExamples.TwoThreads.config_makespan",
+   "range": {
+    "end": [
+     59,
+     61
+    ],
+    "name": [
+     58,
+     8
+    ],
+    "start": [
+     57,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.TwoThreads.config_makespanLP": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.FiniteExamples",
+   "name": "ZenoFront.ThreadExamples.TwoThreads.config_makespanLP",
+   "range": {
+    "end": [
+     55,
+     81
+    ],
+    "name": [
+     55,
+     8
+    ],
+    "start": [
+     55,
      0
     ]
    }
@@ -15956,6 +17066,26 @@
     ]
    }
   },
+  "ZenoFront.insertMinimal": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.insertMinimal",
+   "range": {
+    "end": [
+     169,
+     85
+    ],
+    "name": [
+     168,
+     4
+    ],
+    "start": [
+     166,
+     0
+    ]
+   }
+  },
   "ZenoFront.int_ceil_div_le_of_le_mul": {
    "axioms": [
     "propext",
@@ -16124,6 +17254,30 @@
     ]
    }
   },
+  "ZenoFront.isParetoFront_achievable_threadFront": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.isParetoFront_achievable_threadFront",
+   "range": {
+    "end": [
+     494,
+     48
+    ],
+    "name": [
+     491,
+     8
+    ],
+    "start": [
+     488,
+     0
+    ]
+   }
+  },
   "ZenoFront.isParetoFront_iff_of_subset_of_dominated": {
    "axioms": [
     "propext",
@@ -16148,6 +17302,29 @@
     ]
    }
   },
+  "ZenoFront.isParetoFront_minimalList": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.isParetoFront_minimalList",
+   "range": {
+    "end": [
+     202,
+     44
+    ],
+    "name": [
+     175,
+     8
+    ],
+    "start": [
+     174,
+     0
+    ]
+   }
+  },
   "ZenoFront.isParetoFront_of_obligations": {
    "axioms": [
     "propext",
@@ -16168,6 +17345,54 @@
     ],
     "start": [
      183,
+     0
+    ]
+   }
+  },
+  "ZenoFront.isParetoFront_threadMakespanPoints_threadFront": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.isParetoFront_threadMakespanPoints_threadFront",
+   "range": {
+    "end": [
+     479,
+     35
+    ],
+    "name": [
+     474,
+     8
+    ],
+    "start": [
+     472,
+     0
+    ]
+   }
+  },
+  "ZenoFront.isParetoFront_threadPoints_threadFront": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.isParetoFront_threadPoints_threadFront",
+   "range": {
+    "end": [
+     486,
+     91
+    ],
+    "name": [
+     483,
+     8
+    ],
+    "start": [
+     481,
      0
     ]
    }
@@ -16572,6 +17797,26 @@
     ],
     "start": [
      185,
+     0
+    ]
+   }
+  },
+  "ZenoFront.listsOfLength": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.listsOfLength",
+   "range": {
+    "end": [
+     54,
+     64
+    ],
+    "name": [
+     52,
+     4
+    ],
+    "start": [
+     51,
      0
     ]
    }
@@ -16993,6 +18238,30 @@
     ]
    }
   },
+  "ZenoFront.mem_threadPointList": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.mem_threadPointList",
+   "range": {
+    "end": [
+     465,
+     52
+    ],
+    "name": [
+     447,
+     8
+    ],
+    "start": [
+     445,
+     0
+    ]
+   }
+  },
   "ZenoFront.minCost": {
    "axioms": [
     "propext",
@@ -17349,6 +18618,26 @@
     ],
     "start": [
      208,
+     0
+    ]
+   }
+  },
+  "ZenoFront.minimalList": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.minimalList",
+   "range": {
+    "end": [
+     172,
+     77
+    ],
+    "name": [
+     172,
+     4
+    ],
+    "start": [
+     171,
      0
     ]
    }
@@ -18249,6 +19538,28 @@
     ],
     "start": [
      830,
+     0
+    ]
+   }
+  },
+  "ZenoFront.nodupLists": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.nodupLists",
+   "range": {
+    "end": [
+     78,
+     91
+    ],
+    "name": [
+     76,
+     4
+    ],
+    "start": [
+     75,
      0
     ]
    }
@@ -19375,6 +20686,26 @@
     ],
     "start": [
      77,
+     0
+    ]
+   }
+  },
+  "ZenoFront.prodLists": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.prodLists",
+   "range": {
+    "end": [
+     134,
+     61
+    ],
+    "name": [
+     132,
+     4
+    ],
+    "start": [
+     131,
      0
     ]
    }
@@ -20692,6 +22023,26 @@
     ]
    }
   },
+  "ZenoFront.splits": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.splits",
+   "range": {
+    "end": [
+     107,
+     47
+    ],
+    "name": [
+     103,
+     4
+    ],
+    "start": [
+     102,
+     0
+    ]
+   }
+  },
   "ZenoFront.stepBound": {
    "axioms": [
     "propext"
@@ -20975,6 +22326,30 @@
     ]
    }
   },
+  "ZenoFront.threadFront": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.threadFront",
+   "range": {
+    "end": [
+     470,
+     39
+    ],
+    "name": [
+     469,
+     4
+    ],
+    "start": [
+     467,
+     0
+    ]
+   }
+  },
   "ZenoFront.threadMakespanPoints": {
    "axioms": [
     "propext",
@@ -21023,6 +22398,30 @@
     ]
    }
   },
+  "ZenoFront.threadPointList": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.threadPointList",
+   "range": {
+    "end": [
+     443,
+     86
+    ],
+    "name": [
+     441,
+     4
+    ],
+    "start": [
+     439,
+     0
+    ]
+   }
+  },
   "ZenoFront.threadPoints": {
    "axioms": [
     "propext",
@@ -21043,6 +22442,30 @@
     ],
     "start": [
      335,
+     0
+    ]
+   }
+  },
+  "ZenoFront.threadPoints_eq_enum": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.threadPoints_eq_enum",
+   "range": {
+    "end": [
+     437,
+     64
+    ],
+    "name": [
+     428,
+     8
+    ],
+    "start": [
+     427,
      0
     ]
    }
@@ -21786,10 +23209,10 @@
   }
  },
  "library": {
-  "declarations": 7255,
-  "modules": 97,
+  "declarations": 7613,
+  "modules": 101,
   "nonstandard": [],
-  "theorems": 4439
+  "theorems": 4670
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
