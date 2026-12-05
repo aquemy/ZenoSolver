@@ -295,6 +295,26 @@ add_test(NAME price-central/certificate
 set_tests_properties(price-central/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
     PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[\r\n]+central: the certificate lists 1 central flight; a plan flies between central cities only along a listed flight, with the listed duration \\(checked\\), 1 price bound \\(Proposition 3.8\\) is verified on the listed flights")
 
+# The kind `split` (Theorem 8.15). lean/test/instances/v2split.dat: d = (3, 8), dbar = (7, 4), c = (8, 3), a
+# central flight of 10, t = 3, p = 2 (E18's class c: the price bound stops at 26 below makespan 26 and every plan
+# costs 27). v2split.splits holds a tree found by experiments/E22_split: at most 2 landings in city 1, or at least 3.
+add_test(NAME split/report
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_LEAN_INSTANCES}/v2split.dat|--splits|${ZS_LEAN_INSTANCES}/v2split.splits|--threads|1" -DCODE=0
+            "-DEXPECT=non-symmetric instance: 3 achieved points; fastest makespan certified; 2 of 2 gaps certified; the front is exact, assuming T@case splits (--splits): 1 tree read, 1 gap certified by one (verified on the least central table that the hub triangles (T) allow)@gap between makespans 24 and 26 certified by case splits on the landings of the cities (Theorem 8.15): a plan with makespan < 26 costs at least 27 (achieved: 27; 2 cases, each closed by a price bound with charges on the landings (Proposition 8.14), verified on the least central table that the hub triangles (T) allow; the tree was read from --splits)"
+            "-DREJECT=the front is a bracket@unproved gap"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME split/without
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_LEAN_INSTANCES}/v2split.dat|--threads|1" -DCODE=0
+            "-DEXPECT=non-symmetric instance: 3 achieved points; fastest makespan certified; 1 of 2 gaps certified; the front is a bracket@unproved gap between makespans 24 and 26"
+            "-DREJECT=case splits"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+add_test(NAME split/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|2|-t|3|-p|2|-d|${ZS_LEAN_INSTANCES}/v2split.dat|--splits|${ZS_LEAN_INSTANCES}/v2split.splits|--threads|1"
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/split.cert
+            -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
+set_tests_properties(split/certificate PROPERTIES LABELS "certificate" TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "certificate accepted, assuming T[\r\n]+split: 1 gap is closed by case splits on the numbers of landings in the cities, 2 cases in all")
+
 # Two flights listed for the bound alone, of six pairs of cities; no plan flies between cities.
 add_test(NAME price-central/listed
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|4|-t|4|-p|3|-d|${ZS_LEAN_INSTANCES}/v2pc-n4.dat|--threads|1|--stats" -DCODE=0

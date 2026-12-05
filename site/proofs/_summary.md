@@ -91,3 +91,5 @@
 | [Theorem 8.11 (v2 checker, one-plane certificates, H3)](#node-theorem-8-11) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-one-plane` |
 | [Theorem 8.12 (v2 checker, certificates that list central flights, H3)](#node-theorem-8-12) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-central` |
 | [Theorem 8.13 (v2 checker, the price bound on listed central flights, H3)](#node-theorem-8-13) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-price-central` |
+| [Proposition 8.14 (price bound with charges on the landings)](#node-proposition-8-14) | [machine-checked]{.badge .ok} | §8 | `prop-price-bound-landings` |
+| [Theorem 8.15 (v2 checker, case splits on the landings, H3)](#node-theorem-8-15) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-split` |

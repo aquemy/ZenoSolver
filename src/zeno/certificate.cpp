@@ -111,6 +111,7 @@ const char* kindName(GapBound kind)
         case GapBound::Work: return "work";
         case GapBound::Price: return "price";
         case GapBound::PriceCentral: return "price-central";
+        case GapBound::Split: return "split";
         case GapBound::Odd: return "odd";
     }
     return "?";
@@ -119,7 +120,7 @@ const char* kindName(GapBound kind)
 std::optional<GapBound> kindFromName(const std::string& name)
 {
     for(GapBound k : {GapBound::Relaxed, GapBound::Forest, GapBound::Roles, GapBound::Lagrangian, GapBound::Balanced, GapBound::Search, GapBound::Closed,
-                      GapBound::Work, GapBound::Price, GapBound::PriceCentral, GapBound::Odd})
+                      GapBound::Work, GapBound::Price, GapBound::PriceCentral, GapBound::Split, GapBound::Odd})
         if(name == kindName(k))
             return k;
     return std::nullopt;
@@ -330,6 +331,7 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         cert.gaps.assign(result.gapProof.size(), GapBound::Odd);
         cert.multipliers.assign(result.gapProof.size(), {});
         cert.gapPrices.assign(result.gapProof.size(), {});
+        cert.gapSplits.assign(result.gapProof.size(), {});
         if(instance.symmetric())
             cert.assumptions.push_back("S");
         cert.assumptions.push_back(kHubTrianglesCI);
@@ -357,10 +359,18 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         // The bracket searched prices only for the gaps that its other bounds
         // do not certify for these central flights.
         PriceProof prices;
+        SplitProof split;
         if(i < result.gapPrice.size() && result.gapPrice[i])
         {
             cert.gaps.push_back(i < result.gapPriceCentral.size() && result.gapPriceCentral[i] ? GapBound::PriceCentral : GapBound::Price);
             prices = *result.gapPrice[i];
+            needsT = true;
+        }
+        else if(result.bySplit(i))
+        {
+            // A tree of case splits (applySplits): verified on the least table that (T) allows.
+            cert.gaps.push_back(GapBound::Split);
+            split = *result.gapSplit[i];
             needsT = true;
         }
         else
@@ -374,6 +384,7 @@ Certificate makeBracketCertificate(const Instance& instance, const BracketResult
         }
         cert.multipliers.push_back(std::move(mu));
         cert.gapPrices.push_back(std::move(prices));
+        cert.gapSplits.push_back(std::move(split));
     }
     // The fastest point keeps the bound the bracket found when that bound
     // reaches it and holds for these flights (lemma R always does, the others
@@ -446,6 +457,25 @@ std::optional<std::string> noCertificateReason(const Instance& instance, const B
     return std::nullopt;
 }
 
+/// A tree of case splits, as tokens: `leaf <q> <m>` and m pairs `<city> <charge>`, `<k>` and k
+/// triples `<from> <to> <price>`; or `branch <city> <k>` and the two cases. Cities 1..n.
+void writeSplitTree(std::ostream& out, const SplitTree& node)
+{
+    if(node.leaf)
+    {
+        out << " leaf " << node.q << " " << node.charges.size();
+        for(const auto& [city, charge] : node.charges)
+            out << " " << city + 1 << " " << charge;
+        out << " " << node.prices.size();
+        for(const FlightPrice& f : node.prices)
+            out << " " << f.from << " " << f.to << " " << f.price;
+        return;
+    }
+    out << " branch " << node.city + 1 << " " << node.k;
+    for(const SplitTree& child : node.children)
+        writeSplitTree(out, child);
+}
+
 void writeCertificate(std::ostream& out, const Certificate& cert)
 {
     const Instance& in = cert.instance;
@@ -502,9 +532,102 @@ void writeCertificate(std::ostream& out, const Certificate& cert)
                 out << " " << mu;
         if(cert.gaps[i] == GapBound::Price || cert.gaps[i] == GapBound::PriceCentral)
             prices(cert.gapPrices[i]);
+        if(cert.gaps[i] == GapBound::Split)
+        {
+            out << " " << cert.gapSplits.at(i).level;
+            writeSplitTree(out, cert.gapSplits.at(i).tree);
+        }
         out << "\n";
     }
     out << "end\n";
+}
+
+/// A tree of case splits from tokens[pos], as writeSplitTree writes it; `pos` ends after it.
+SplitTree readSplitTree(Lines& lines, const std::vector<std::string>& tokens, std::size_t& pos, std::int64_t n, int depth)
+{
+    const auto need = [&](std::size_t count) {
+        if(tokens.size() - pos < count)
+            lines.fail("a split bound ends too early");
+    };
+    if(depth > 4096)
+        lines.fail("a split bound is too deep");
+    need(1);
+    SplitTree node;
+    const std::string& head = tokens[pos++];
+    if(head == "branch")
+    {
+        need(2);
+        const auto city = lines.number(tokens[pos]);
+        if(city < 1 || city > n)
+            lines.fail("a branch names city " + std::to_string(city) + ", not one of 1.." + std::to_string(n));
+        node.leaf = false;
+        node.city = static_cast<int>(city - 1);
+        node.k = lines.number(tokens[pos + 1]);
+        pos += 2;
+        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1));
+        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1));
+        return node;
+    }
+    if(head != "leaf")
+        lines.fail("a split bound is made of 'leaf' and 'branch'");
+    need(2);
+    node.q = lines.number(tokens[pos]);
+    const auto m = lines.number(tokens[pos + 1]);
+    pos += 2;
+    if(static_cast<std::uint64_t>(m) > (tokens.size() - pos) / 2)
+        lines.fail("a split bound ends too early");
+    std::vector<std::int64_t> cities;
+    for(std::int64_t j = 0; j < m; ++j, pos += 2)
+    {
+        const auto city = lines.number(tokens[pos]);
+        if(city < 1 || city > n)
+            lines.fail("a charge names city " + std::to_string(city) + ", not one of 1.." + std::to_string(n));
+        cities.push_back(city);
+        node.charges.emplace_back(static_cast<int>(city - 1), lines.signedNumber(tokens[pos + 1]));
+    }
+    std::ranges::sort(cities);
+    if(std::ranges::adjacent_find(cities) != cities.end())
+        lines.fail("a city has two charges");
+    need(1);
+    const auto k = lines.number(tokens[pos++]);
+    if(static_cast<std::uint64_t>(k) > (tokens.size() - pos) / 3)
+        lines.fail("a split bound ends too early");
+    const auto goal = n + 1;
+    std::vector<std::pair<std::int64_t, std::int64_t>> seen;
+    for(std::int64_t j = 0; j < k; ++j, pos += 3)
+    {
+        const auto from = lines.number(tokens[pos]), to = lines.number(tokens[pos + 1]), price = lines.number(tokens[pos + 2]);
+        if(from > goal || to > goal)
+            lines.fail("unknown location in a price");
+        if((from == 0 || from == goal) && (to == 0 || to == goal))
+            lines.fail("a price names " + std::to_string(from) + " " + std::to_string(to) + ", which is not a flight");
+        seen.emplace_back(from, to);
+        node.prices.push_back({static_cast<int>(from), static_cast<int>(to), price});
+    }
+    std::ranges::sort(seen);
+    if(std::ranges::adjacent_find(seen) != seen.end())
+        lines.fail("a flight has two prices");
+    return node;
+}
+
+std::vector<SplitProof> readSplitProofs(std::istream& input, int n)
+{
+    Lines lines(input);
+    std::vector<SplitProof> out;
+    while(!lines.done())
+    {
+        const auto& tokens = lines.next("", Lines::kAny);
+        if(tokens.size() < 2)
+            lines.fail("a line of case splits lists '<level>' and a tree");
+        SplitProof proof;
+        proof.level = lines.number(tokens[0]);
+        std::size_t pos = 1;
+        proof.tree = readSplitTree(lines, tokens, pos, n, 0);
+        if(pos != tokens.size())
+            lines.fail("unexpected values after a tree of case splits");
+        out.push_back(std::move(proof));
+    }
+    return out;
 }
 
 Certificate readCertificate(std::istream& input)
@@ -598,7 +721,7 @@ Certificate readCertificate(std::istream& input)
         if(fastest.size() < 2)
             lines.fail("expected 2 tokens");
         const auto kind = kindFromName(fastest[1]);
-        if(!kind || *kind == GapBound::Forest || *kind == GapBound::Lagrangian)
+        if(!kind || *kind == GapBound::Forest || *kind == GapBound::Lagrangian || *kind == GapBound::Split)
             lines.fail("unknown fastest bound '" + fastest[1] + "'");
         if(*kind == GapBound::Price || *kind == GapBound::PriceCentral)
             cert.fastestPrice = readPrices(fastest, 2);
@@ -648,6 +771,7 @@ Certificate readCertificate(std::istream& input)
         cert.gaps.push_back(*kind);
         std::vector<Cost> mu;
         PriceProof prices;
+        SplitProof split;
         if(*kind == GapBound::Lagrangian)
         {
             if(gap.size() != at(static_cast<int>(n)) + 2)
@@ -657,10 +781,21 @@ Certificate readCertificate(std::istream& input)
         }
         else if(*kind == GapBound::Price || *kind == GapBound::PriceCentral)
             prices = readPrices(gap, 2);
+        else if(*kind == GapBound::Split)
+        {
+            if(gap.size() < 3)
+                lines.fail("a split bound lists '<level>' and a tree");
+            split.level = lines.number(gap[2]);
+            std::size_t pos = 3;
+            split.tree = readSplitTree(lines, gap, pos, n, 0);
+            if(pos != gap.size())
+                lines.fail("unexpected values after a split bound");
+        }
         else if(gap.size() != 2)
             lines.fail("unexpected values after '" + gap[1] + "'");
         cert.multipliers.push_back(std::move(mu));
         cert.gapPrices.push_back(std::move(prices));
+        cert.gapSplits.push_back(std::move(split));
     }
     lines.next("end", 1);
     if(!lines.done())
@@ -842,6 +977,8 @@ CertificateCheck checkCertificate(const Certificate& cert)
     const std::string needsTrianglesCentral = std::string("the price-central bound needs assumption ") + kHubTriangles + " or " + kAlignedRoute;
     const std::string needsBlock = "the price-central bound needs a central block";
     std::size_t usedPriceCentral = 0;
+    // The kind `split`: case splits on the landings, on the same table (Theorem 8.15).
+    std::size_t usedSplit = 0, splitCases = 0;
     // The bounds on role and scheduled configurations need every plan to be
     // weakly dominated by a scheduled configuration: Theorem 5.3 under A1-NS
     // (every plan, also with cities where d = dbar = 0), Theorem 5.12 under
@@ -895,6 +1032,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
             case GapBound::Work: break;  // fastest point only, handled below
             case GapBound::Price: break; // handled by the callers
             case GapBound::PriceCentral: break; // handled by the callers
+            case GapBound::Split: break;        // handled by the caller (gaps only)
             case GapBound::Odd: break;   // handled by the callers
         }
         why = "this bound does not apply here";
@@ -1051,6 +1189,27 @@ CertificateCheck checkCertificate(const Certificate& cert)
                 ++usedPriceCentral;
             continue;
         }
+        if(cert.gaps[i] == GapBound::Split)
+        {
+            const std::string gap = "gap " + std::to_string(i + 1) + ": ";
+            if(cert.gapSplits.size() != cert.gaps.size())
+                fail(gap + "one tree of case splits per split gap is required");
+            else if(!triangles)
+                fail(gap + "the split bound needs assumption " + kHubTriangles + " or " + kAlignedRoute);
+            else if(cert.gapSplits[i].level + 1 != f[i + 1].makespan)
+                fail(gap + "the split bound is at level " + std::to_string(cert.gapSplits[i].level) + ", not M_{i+1} - 1 = " +
+                     std::to_string(f[i + 1].makespan - 1));
+            else if(const SplitEvaluation e = evaluateSplit(in, cert.gapSplits[i], cert.central); !e.verified)
+                fail(gap + "the split bound does not verify: " + e.error);
+            else if(e.bound < f[i].cost)
+                fail(gap + "the split bound " + std::to_string(e.bound) + ", the least bound of its cases, is below the cost " + std::to_string(f[i].cost));
+            else
+            {
+                ++usedSplit;
+                splitCases += static_cast<std::size_t>(e.leaves);
+            }
+            continue;
+        }
         if(cert.gaps[i] == GapBound::Odd)
         {
             const auto bound = oddBelow(f[i + 1].makespan, why);
@@ -1086,7 +1245,7 @@ CertificateCheck checkCertificate(const Certificate& cert)
         report.relied.push_back(assumed("A1-NS") ? "A1-NS" : kAlignedRoute);
     // The work and price bounds rely on (T): "T" when it is listed, otherwise
     // "T+AL", once, whether or not the bounds above relied on it already.
-    if((usedTriangles || usedPrice || usedPriceCentral > 0) &&
+    if((usedTriangles || usedPrice || usedPriceCentral > 0 || usedSplit > 0) &&
        (assumed(kHubTriangles) || std::ranges::find(report.relied, std::string(kAlignedRoute)) == report.relied.end()))
         report.relied.push_back(assumed(kHubTriangles) ? kHubTriangles : kAlignedRoute);
     if(usedOdd)
@@ -1095,6 +1254,8 @@ CertificateCheck checkCertificate(const Certificate& cert)
     report.reliedWork = usedTriangles;
     report.reliedPrice = usedPrice;
     report.priceCentral = usedPriceCentral;
+    report.split = usedSplit;
+    report.splitCases = splitCases;
     report.centralFlights = cert.central.size();
     report.ok = report.errors.empty();
     return report;

@@ -1,0 +1,547 @@
+{
+  "claim": "exp-e22-split",
+  "criterion": "no instance fails; every tree that the search returns is accepted by zeno for its gap (the kind split, certified); zeno writes a certificate exactly when it reports the front exact, and both checkers accept every one; the two checkers give the same verdict on every mutant, and none accepts a mutant that must be rejected; the fixed case is certified with its trees and both checkers accept its certificate. The shares are measurements, not a criterion",
+  "experiment": "E22_split",
+  "explanation": "E18's class c: 2111 gaps on 583 fronts; today 0 are certified without a tree, 0 have other points, and 2111 are searched: a tree closes 1967 of them. Fronts exact with the trees: 462 of 583 (0 before). 462 certificates written, 462 accepted by both checkers; 4157 mutants, 3790 that must be rejected, 0 of them accepted, 0 on which the checkers disagree. Fixed case: 46 of 46 gaps certified with the trees (34 without). 0 problems, 0 failed instances. Timings on a shared machine: indicative only.",
+  "figures": [],
+  "hypothesis": "A tree of case splits on the numbers of landings in the cities, each case closed by a price bound with charges on the landings, closes most of the gaps of E18's class c, in certificates that both checkers accept.",
+  "metrics": {
+    "commit": "80c9a6b063dd99dfaa81e59b7bf39dd991243c71",
+    "failed": 0,
+    "failed_list": [],
+    "files": {
+      "items": "items.csv",
+      "tables": "tables.md"
+    },
+    "fixed_case": {
+      "cert_bytes": 41215,
+      "cpp": true,
+      "cpp_seconds": 0.01,
+      "cpp_verdict": "certificate accepted, assuming T",
+      "lean": true,
+      "lean_seconds": 0.16,
+      "lean_verdict": "accepted: the 47 points are the Pareto front of all feasible plans (version 2, fastest work, 12 split gap(s) closed by 31 case(s) on the landings of the cities: for every central flight table satisfying the hub triangles (T); ZenoFront.CentralCert.checkSplit_sound_listed)",
+      "name": "asymmetric-between-hubs.M.d2.c1k-0000",
+      "trees": 12,
+      "with": {
+        "cases": 31,
+        "certified_gaps": 46,
+        "deepest": 3,
+        "exact": true,
+        "exit": 0,
+        "gaps": 46,
+        "kinds": {
+          "price": 34,
+          "split": 12
+        },
+        "points": 47
+      },
+      "without": {
+        "cases": 0,
+        "certified_gaps": 34,
+        "deepest": 0,
+        "exact": false,
+        "exit": 0,
+        "gaps": 46,
+        "kinds": {
+          "balanced": 12,
+          "price": 34
+        },
+        "points": 47
+      },
+      "wrote": true
+    },
+    "fronts": {
+      "by_family": {
+        "asymmetric-between-hubs": {
+          "count": 37,
+          "of": 49,
+          "share": 0.7551,
+          "wilson95": [
+            0.6191,
+            0.854
+          ]
+        },
+        "ns-crossed": {
+          "count": 425,
+          "of": 534,
+          "share": 0.7959,
+          "wilson95": [
+            0.7596,
+            0.8279
+          ]
+        }
+      },
+      "certificates": {
+        "accepted_by_both": 462,
+        "bytes": {
+          "max": 38169,
+          "median": 4587,
+          "n": 462,
+          "p90": 11117
+        },
+        "with_the_kind": 462,
+        "with_the_kind_and_a_central_block": 39,
+        "written": 462
+      },
+      "exact_before": 0,
+      "exact_with_the_trees": {
+        "count": 462,
+        "of": 583,
+        "share": 0.7925,
+        "wilson95": [
+          0.7577,
+          0.8234
+        ]
+      },
+      "searched": 583
+    },
+    "fronts_exact_and_certificate_disagree": [],
+    "items": {
+      "against_e18": {
+        "e18_no_such_split": {
+          "count": 432,
+          "of": 571,
+          "share": 0.7566,
+          "wilson95": [
+            0.7197,
+            0.79
+          ]
+        },
+        "e18_none_of_its_four_kinds": {
+          "count": 371,
+          "of": 481,
+          "share": 0.7713,
+          "wilson95": [
+            0.7317,
+            0.8066
+          ]
+        },
+        "e18_one_split_on_landings_with_prices": {
+          "count": 1535,
+          "of": 1540,
+          "share": 0.9968,
+          "wilson95": [
+            0.9924,
+            0.9986
+          ]
+        },
+        "e18_some_split_with_prices_of_its_four_kinds": {
+          "count": 1596,
+          "of": 1630,
+          "share": 0.9791,
+          "wilson95": [
+            0.971,
+            0.985
+          ]
+        }
+      },
+      "by_family": {
+        "asymmetric-between-hubs": {
+          "count": 60,
+          "of": 72,
+          "share": 0.8333,
+          "wilson95": [
+            0.7309,
+            0.902
+          ]
+        },
+        "ns-crossed": {
+          "count": 1907,
+          "of": 2039,
+          "share": 0.9353,
+          "wilson95": [
+            0.9237,
+            0.9451
+          ]
+        }
+      },
+      "by_n": {
+        "n = 2": {
+          "count": 84,
+          "of": 87,
+          "share": 0.9655,
+          "wilson95": [
+            0.9035,
+            0.9882
+          ]
+        },
+        "n = 3": {
+          "count": 359,
+          "of": 378,
+          "share": 0.9497,
+          "wilson95": [
+            0.9228,
+            0.9676
+          ]
+        },
+        "n = 4": {
+          "count": 512,
+          "of": 543,
+          "share": 0.9429,
+          "wilson95": [
+            0.9201,
+            0.9595
+          ]
+        },
+        "n = 5": {
+          "count": 499,
+          "of": 542,
+          "share": 0.9207,
+          "wilson95": [
+            0.8948,
+            0.9406
+          ]
+        },
+        "n = 6": {
+          "count": 513,
+          "of": 561,
+          "share": 0.9144,
+          "wilson95": [
+            0.8884,
+            0.9349
+          ]
+        }
+      },
+      "by_p": {
+        "p = 2": {
+          "count": 1085,
+          "of": 1151,
+          "share": 0.9427,
+          "wilson95": [
+            0.9277,
+            0.9547
+          ]
+        },
+        "p = 3": {
+          "count": 646,
+          "of": 692,
+          "share": 0.9335,
+          "wilson95": [
+            0.9125,
+            0.9498
+          ]
+        },
+        "p = 4": {
+          "count": 236,
+          "of": 268,
+          "share": 0.8806,
+          "wilson95": [
+            0.8363,
+            0.9141
+          ]
+        }
+      },
+      "by_r": {
+        "r = 1": {
+          "count": 90,
+          "of": 106,
+          "share": 0.8491,
+          "wilson95": [
+            0.7688,
+            0.9049
+          ]
+        },
+        "r = 2": {
+          "count": 194,
+          "of": 226,
+          "share": 0.8584,
+          "wilson95": [
+            0.8069,
+            0.8979
+          ]
+        },
+        "r = 3": {
+          "count": 819,
+          "of": 883,
+          "share": 0.9275,
+          "wilson95": [
+            0.9085,
+            0.9428
+          ]
+        },
+        "r = 4": {
+          "count": 864,
+          "of": 896,
+          "share": 0.9643,
+          "wilson95": [
+            0.95,
+            0.9746
+          ]
+        }
+      },
+      "closed_by_a_tree": {
+        "count": 1967,
+        "of": 2111,
+        "share": 0.9318,
+        "wilson95": [
+          0.9202,
+          0.9418
+        ]
+      },
+      "e18_class_c_gaps": 2111,
+      "fronts": 583,
+      "fronts_run": 583,
+      "not_closed_why": {
+        "a fractional plan with whole numbers of landings in the cities of the splits": 125,
+        "a fractional plan with whole numbers of landings in the cities of the splits; limit on the programs": 19
+      },
+      "resolved_fronts": 583,
+      "searched": 2111,
+      "states": {
+        "no tree": 144,
+        "tree": 1967
+      }
+    },
+    "mutants": {
+      "bases": 300,
+      "by_mutation": {
+        "change-passenger": {
+          "cpp_rejected": 284,
+          "lean_rejected": 284,
+          "must_reject": 284,
+          "mutants": 284
+        },
+        "double-denominator": {
+          "cpp_rejected": 282,
+          "lean_rejected": 282,
+          "must_reject": 282,
+          "mutants": 300
+        },
+        "drop-T": {
+          "cpp_rejected": 300,
+          "lean_rejected": 300,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "drop-assumption": {},
+        "drop-charges": {
+          "cpp_rejected": 300,
+          "lean_rejected": 300,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "drop-point": {
+          "cpp_rejected": 300,
+          "lean_rejected": 300,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "halve-prices": {
+          "cpp_rejected": 258,
+          "lean_rejected": 258,
+          "must_reject": 258,
+          "mutants": 292
+        },
+        "lower-cost": {
+          "cpp_rejected": 297,
+          "lean_rejected": 297,
+          "must_reject": 297,
+          "mutants": 297
+        },
+        "lower-makespan": {
+          "cpp_rejected": 300,
+          "lean_rejected": 300,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "prune-case": {
+          "cpp_rejected": 294,
+          "lean_rejected": 294,
+          "must_reject": 294,
+          "mutants": 300
+        },
+        "shift-branch": {
+          "cpp_rejected": 296,
+          "lean_rejected": 296,
+          "must_reject": 296,
+          "mutants": 300
+        },
+        "shift-leg": {
+          "cpp_rejected": 279,
+          "lean_rejected": 279,
+          "must_reject": 279,
+          "mutants": 284
+        },
+        "shift-level": {
+          "cpp_rejected": 300,
+          "lean_rejected": 300,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "swap-cases": {
+          "cpp_rejected": 300,
+          "lean_rejected": 300,
+          "must_reject": 300,
+          "mutants": 300
+        },
+        "weaken-gap": {
+          "cpp_rejected": 300,
+          "lean_rejected": 300,
+          "must_reject": 0,
+          "mutants": 300
+        }
+      },
+      "certificates_with_the_kind": 462,
+      "checkers_disagree": [],
+      "generated": 4157,
+      "must_reject": 3790,
+      "unsound_acceptances": []
+    },
+    "problems": [],
+    "problems_count": 0,
+    "rejected_certificates": [],
+    "trees": {
+      "accepted_by_zeno": {
+        "count": 1967,
+        "of": 1967,
+        "share": 1.0,
+        "wilson95": [
+          0.9981,
+          1.0
+        ]
+      },
+      "cities_split": {
+        "1": 1219,
+        "2": 157,
+        "3": 324,
+        "4": 165,
+        "5": 80,
+        "6": 22
+      },
+      "count": 1967,
+      "denominator": {
+        "1": 690,
+        "2": 262,
+        "3": 285,
+        "4": 154,
+        "5": 238,
+        "6": 54,
+        "8": 47,
+        "10": 33,
+        "12": 29,
+        "15": 26,
+        "20": 25,
+        "24": 14,
+        "30": 21,
+        "60": 42,
+        "120": 36,
+        "360": 11
+      },
+      "depth": {
+        "1": 1219,
+        "2": 131,
+        "3": 186,
+        "4": 156,
+        "5": 111,
+        "6": 70,
+        "7": 39,
+        "8": 21,
+        "9": 24,
+        "10": 5,
+        "11": 3,
+        "12": 2
+      },
+      "found_on": {
+        "one city": 1219,
+        "several cities": 748
+      },
+      "leaves": {
+        "max": 30,
+        "median": 2,
+        "n": 1967,
+        "p90": 8
+      },
+      "programs_per_gap": {
+        "max": 70,
+        "median": 7,
+        "n": 2111,
+        "p90": 23
+      },
+      "seconds_per_gap": {
+        "max": 6.31,
+        "median": 0.04,
+        "n": 2111,
+        "p90": 0.28
+      },
+      "tokens": {
+        "max": 2950,
+        "median": 135,
+        "n": 1967,
+        "p90": 489
+      }
+    }
+  },
+  "passed": true,
+  "refutes": [],
+  "seed": 0,
+  "sizes": {
+    "fixed_case": {
+      "n": 4,
+      "name": "asymmetric-between-hubs.M.d2.c1k-0000",
+      "open_gaps": 12,
+      "p": 4,
+      "t": 12
+    },
+    "items": "the gaps of class c of E18's committed items.csv, on its two crossed families",
+    "limits": {
+      "checker_timeout_s": 120,
+      "processes": 3,
+      "zeno_timeout_s": 300
+    },
+    "mutants": {
+      "bases": 300,
+      "mutations": [
+        "drop-point",
+        "lower-cost",
+        "lower-makespan",
+        "shift-leg",
+        "change-passenger",
+        "weaken-gap",
+        "drop-assumption",
+        "drop-T",
+        "drop-charges",
+        "halve-prices",
+        "double-denominator",
+        "swap-cases",
+        "shift-branch",
+        "prune-case",
+        "shift-level"
+      ]
+    },
+    "overrides": {
+      "ZS_E22_FRONTS": null
+    },
+    "search": {
+      "denominators": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        15,
+        20,
+        24,
+        30,
+        60,
+        120,
+        360,
+        1000,
+        10000,
+        1000000
+      ],
+      "order": "one city at a time, then all cities",
+      "programs_per_gap_and_set_of_cities": 60,
+      "seconds_per_program": 120.0
+    },
+    "zeno": "--threads 1 --refine-seconds 10 --stats-json, as E15; then --splits and --certificate"
+  },
+  "tests": [
+    "thm-checker-v2-split",
+    "prop-price-bound-landings"
+  ]
+}
