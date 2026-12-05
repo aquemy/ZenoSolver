@@ -534,6 +534,14 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           checked by simulation; they add points and no bound, and the
           certificate of a front with such a plan lists the central
           flights the plans fly.
+          With two passengers or more beyond the planes (t &gt;= p + 2) and
+          central flights that violate (A1-NS), the achieved points include
+          plans that fly between central cities too (the thread
+          configurations of doc/theory/exact-front.md, Definition 5.23),
+          searched within a work limit where the bounds leave a gap or the
+          fastest point uncertified, each checked by simulation; they add
+          points and no bound, and the certificate of a front with such a
+          plan lists the central flights the plans fly.
           Under the hub triangles (T), a gap or a fastest point that the
           price bound (Proposition 3.8) leaves open on the least central
           table that (T) allows is tried on the instance's own central
@@ -786,7 +794,7 @@ With a central-flight table (<code>-d</code> with a <code>central</code> block, 
 </dd>
 <dt><code>work bound (Proposition 3.7): …</code></dt>
 <dd>
-Always: <span class="math inline">\(W = \lceil (2t - p)\Phi/p \rceil\)</span>, with <span class="math inline">\(\Phi\)</span> the shortest route from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span> in the instance’s central table, and whether <span class="math inline">\(W\)</span> certifies the fastest point. It needs no assumption.
+Always: <span class="math inline">\(W = \lceil (2t - p)\Phi/p \rceil\)</span>, with <span class="math inline">\(\Phi\)</span> the shortest route from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span> in the instance’s central table, and whether <span class="math inline">\(W\)</span> certifies the fastest point. It needs no assumption on the central flights beyond the symmetry zeno requires of every table.
 </dd>
 <dt><code>no certificate: …</code></dt>
 <dd>
@@ -835,7 +843,7 @@ non-symmetric instance: 6 achieved points; fastest makespan certified; 5 of 5 ga
 <pre class="text"><code>hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 &lt; 3, dbar 3 &gt; 1)
 warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R, the work bound (Proposition 3.7) and the price bound (Proposition 3.8) count below (under (AΔ) alone, short central flights can beat role configurations: Example 5.10). Theorem 5.12 does not apply either: the durations are not aligned
 non-symmetric instance: 2 achieved points; fastest makespan certified; 1 of 1 gaps certified; the front is exact, assuming T
-  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 8, so W certifies it
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights beyond the symmetry zeno requires of every table; the fastest plan found takes 8, so W certifies it
   run configurations (t = p + 1; doc/theory/guarantees.md, Definition 7.5): 1 of the 2 achieved points is the plan of a run configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing
   gap between makespans 8 and 10 certified by the price bound (Proposition 3.8): a plan with makespan &lt; 10 costs at least 15 (achieved: 15; prices on 5 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)</code></pre>
 <p>The plan of the point (15, 8), from standard output:</p>
@@ -846,7 +854,7 @@ plane 2: CI-&gt;c2[0,3]p3 c2-&gt;c1[3,5] c1-&gt;CG[5,8]p1</code></pre>
 <p><span id="thread-configurations"><strong>Two passengers or more beyond the planes.</strong></span> For <span class="math inline">\(t \ge p + 2\)</span>, on a non-symmetric instance whose central table violates (A1-NS), <code>zeno</code> searches the <em>thread configurations</em> (<a href="../proofs.html#node-definition-5-23" title="Theory note, §5">Definition 5.23</a> <span class="badge ok">Lean definition</span>): <span class="math inline">\(t - p\)</span> return routes from <span class="math inline">\(C_G\)</span> to <span class="math inline">\(C_I\)</span> through distinct cities, flown empty, whose flights are dealt to the planes in ordered blocks. The search runs after every bound, and only where a better plan can still be: below the fastest point if no bound certifies it, and in every gap that no bound holding for these central flights certifies. It stops at the work limits <code>threadWork</code> and <code>threadSetWork</code> (<a href="#limits">below</a>), which read no clock. Each plan is checked by simulation. The plans add points and no bound; when they add points, the bounds are computed again on the new gaps. The instance of Example 4.4 of <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md"><code>doc/theory/guarantees.md</code></a> (<code>tests/thread-configs/example-4-4.dat</code>: five cities, <span class="math inline">\(t = 4\)</span>, <span class="math inline">\(p = 2\)</span>, central flights within the triangle inequality):</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 5 <span class="at">-t</span> 4 <span class="at">-p</span> 2 <span class="at">-d</span> tests/thread-configs/example-4-4.dat <span class="at">--plans</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>non-symmetric instance: 7 achieved points; fastest makespan certified; 6 of 6 gaps certified; the front is exact, assuming T
-  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 12, so W certifies it
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights beyond the symmetry zeno requires of every table; the fastest plan found takes 12, so W certifies it
   thread configurations (t &gt;= p + 2; doc/theory/exact-front.md, Definition 5.23): 1 of the 7 achieved points is the plan of a thread configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing
   …
   gap between makespans 22 and 24 certified by the price bound (Proposition 3.8): a plan with makespan &lt; 24 costs at least 15 (achieved: 15; prices on 20 flights, denominator 11, verified on the least central table that the hub triangles (T) allow)</code></pre>
@@ -858,8 +866,9 @@ plane 2: CI-&gt;c2[0,3]p2 c2-&gt;CI[3,6] CI-&gt;c2[6,9]p3 c2-&gt;CI[9,12] CI-&gt
 <p><strong>Work bound without a certificate.</strong> The third verdict, on a table that violates (T). The end of the report:</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 3 <span class="at">-t</span> 6 <span class="at">-p</span> 3 <span class="at">-d</span> tests/aligned/work-no-t.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>non-symmetric instance: 1 achieved points; fastest makespan certified; 0 of 0 gaps certified; the bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact
-  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 12, so W certifies it
-  no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of this instance, which a certificate does not hold, and they violate the hub triangles (T), under which a checker could recompute it</code></pre>
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights beyond the symmetry zeno requires of every table; the fastest plan found takes 12, so W certifies it
+  no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of this instance, which a certificate does not hold, and they violate the hub triangles (T), under which a checker could recompute it
+  thread configurations (t &gt;= p + 2; doc/theory/exact-front.md, Definition 5.23): not searched, the fastest point and every gap are certified</code></pre>
 <p><strong>Price bound.</strong> On <code>--metric plane --hubs apart --seed 5 -n 6 -t 5 -p 2 --random-costs 1,20</code>, the price bound certifies the fastest point and 8 of the 42 gaps. The first two price lines:</p>
 <pre class="text"><code>  price bound (Proposition 3.8): no plan has makespan at most 309, so the fastest plan found (310) is the fastest; prices on 17 flights, denominator 7, verified on the least central table that the hub triangles (T) allow
   gap between makespans 310 and 326 certified by the price bound (Proposition 3.8): a plan with makespan &lt; 326 costs at least 96 (achieved: 96; prices on 17 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)</code></pre>

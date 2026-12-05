@@ -136,7 +136,8 @@ The other lines, in their order:
 
 `  work bound (Proposition 3.7): …`
 : Always: $W = \lceil (2t - p)\Phi/p \rceil$, with $\Phi$ the shortest route from $C_I$ to $C_G$ in
-  the instance's central table, and whether $W$ certifies the fastest point. It needs no assumption.
+  the instance's central table, and whether $W$ certifies the fastest point. It needs no assumption on the central flights beyond the
+  symmetry zeno requires of every table.
 
 `  no certificate: …`
 : With the third verdict, the reason.
@@ -207,7 +208,7 @@ zeno -n 2 -t 3 -p 2 -d tests/aligned/example-5-10.dat --plans
 hub durations are not aligned: 1 crossed pair of cities, for example c1 and c2 (d 1 < 3, dbar 3 > 1)
 warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R, the work bound (Proposition 3.7) and the price bound (Proposition 3.8) count below (under (AΔ) alone, short central flights can beat role configurations: Example 5.10). Theorem 5.12 does not apply either: the durations are not aligned
 non-symmetric instance: 2 achieved points; fastest makespan certified; 1 of 1 gaps certified; the front is exact, assuming T
-  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 8, so W certifies it
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 8, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights beyond the symmetry zeno requires of every table; the fastest plan found takes 8, so W certifies it
   run configurations (t = p + 1; doc/theory/guarantees.md, Definition 7.5): 1 of the 2 achieved points is the plan of a run configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing
   gap between makespans 8 and 10 certified by the price bound (Proposition 3.8): a plan with makespan < 10 costs at least 15 (achieved: 15; prices on 5 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)
 ```
@@ -246,7 +247,7 @@ zeno -n 5 -t 4 -p 2 -d tests/thread-configs/example-4-4.dat --plans
 ```
 ```text
 non-symmetric instance: 7 achieved points; fastest makespan certified; 6 of 6 gaps certified; the front is exact, assuming T
-  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 12, so W certifies it
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights beyond the symmetry zeno requires of every table; the fastest plan found takes 12, so W certifies it
   thread configurations (t >= p + 2; doc/theory/exact-front.md, Definition 5.23): 1 of the 7 achieved points is the plan of a thread configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing
   …
   gap between makespans 22 and 24 certified by the price bound (Proposition 3.8): a plan with makespan < 24 costs at least 15 (achieved: 15; prices on 20 flights, denominator 11, verified on the least central table that the hub triangles (T) allow)
@@ -280,8 +281,9 @@ zeno -n 3 -t 6 -p 3 -d tests/aligned/work-no-t.dat
 ```
 ```text
 non-symmetric instance: 1 achieved points; fastest makespan certified; 0 of 0 gaps certified; the bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact
-  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 12, so W certifies it
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights beyond the symmetry zeno requires of every table; the fastest plan found takes 12, so W certifies it
   no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of this instance, which a certificate does not hold, and they violate the hub triangles (T), under which a checker could recompute it
+  thread configurations (t >= p + 2; doc/theory/exact-front.md, Definition 5.23): not searched, the fastest point and every gap are certified
 ```
 
 **Price bound.** On `--metric plane --hubs apart --seed 5 -n 6 -t 5 -p 2 --random-costs 1,20`, the
