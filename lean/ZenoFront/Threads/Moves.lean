@@ -246,7 +246,7 @@ theorem Base.contract (h : S.Base N M) {κ : Fin r} {A B : List ι}
   rw [hT, List.isChain_append_cons_cons] at hch
   refine
     { flies := fun i hi => h.flies i (contract_live_subset hxy hi)
-      pos := fun i hi => h.pos i (contract_live_subset hxy hi)
+      pos := h.pos.imp fun _ hρ i hi => hρ i (contract_live_subset hxy hi)
       bound := fun i hi => h.bound i (contract_live_subset hxy hi)
       succ_live := ?_
       sink := ?_
@@ -544,15 +544,9 @@ theorem OK.delay (h : S.OK N M) (κ : Fin r) {A B : List ι} {a b c : ι}
     (S.delay b c).OK N M ∧ (S.delay b c).slack M < S.slack M := by
   have hbκ : b ∈ S.thread κ := by simp [hT]
   have hblive := h.live_of_mem_thread hbκ
-  have hposb := h.pos b hblive
-  have hcb : c ≠ b := fun e => by
-    have := h.arr_lt_arr hbc
-    rw [e] at this
-    exact lt_irrefl _ this
-  have hab' : a ≠ b := fun e => by
-    have := h.arr_lt_arr hab
-    rw [e] at this
-    exact lt_irrefl _ this
+  have hposb := h.toBase.dep_le_arr hblive
+  have hcb : c ≠ b := (h.succ_ne hbc).symm
+  have hab' : a ≠ b := h.succ_ne hab
   have hlab := h.linked a b hab
   have hdep : ∀ i, (S.leg i).dep ≤ ((S.delay b c).leg i).dep := fun i => by
     by_cases hi : i = b
@@ -602,20 +596,24 @@ theorem OK.delay (h : S.OK N M) (κ : Fin r) {A B : List ι} {a b c : ι}
         exact ⟨τ, hτ, by dsimp only [delayLeg]; omega⟩
       · rw [delay_leg_of_ne hib]
         exact h.flies i hi
-    · intro i hi
+    · obtain ⟨ρ, hρ⟩ := h.pos
+      refine ⟨ρ, fun i hi => ?_⟩
       by_cases hib : i = b
       · subst hib
         rw [delay_leg_self]
-        dsimp only [delayLeg]
-        omega
+        rcases hρ i hi with hlt | hlt
+        · left
+          dsimp only [delayLeg]
+          omega
+        · exact Or.inr hlt
       · rw [delay_leg_of_ne hib]
-        exact h.pos i hi
+        exact hρ i hi
     · intro i hi
       by_cases hib : i = b
       · subst hib
         rw [delay_leg_self]
         have hc := (h.succ_live _ _ hbc).2
-        have := h.pos c hc
+        have := h.toBase.dep_le_arr hc
         have := h.bound c hc
         dsimp only [delayLeg]
         omega
@@ -653,7 +651,9 @@ theorem OK.delay (h : S.OK N M) (κ : Fin r) {A B : List ι} {a b c : ι}
       exact (h.linked i j hij).2.trans (hdep j)
   · refine Finset.sum_lt_sum (fun i _ => Nat.sub_le_sub_left (hdep i) M)
       ⟨b, hblive, ?_⟩
-    have := h.bound b hblive
+    have hc := (h.succ_live _ _ hbc).2
+    have := h.bound c hc
+    have := h.toBase.dep_le_arr hc
     rw [delay_leg_self]
     dsimp only [delayLeg]
     omega

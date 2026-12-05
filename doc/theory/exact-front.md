@@ -2279,7 +2279,7 @@ them back at the end.
 
 *Lean:* `ThreadSys`, `ThreadSys.Step`, `ThreadSys.LinkedAt`, `ThreadSys.Base`, `ThreadSys.OK`,
 `ThreadSys.landings`, `ThreadSys.track`, `ThreadSys.Base.live_of_mem_thread`,
-`ThreadSys.Base.thread_nodup`, `ThreadSys.Base.thread_inj`, `ThreadSys.OK.arr_lt_arr`,
+`ThreadSys.Base.thread_nodup`, `ThreadSys.Base.thread_inj`, `ThreadSys.OK.exists_key`,
 `ThreadSys.OK.onTrack`, `ThreadSys.OK.onTrack_start`, `ThreadSys.OK.live_of_mem_track`,
 `ThreadSys.OK.exists_mem_track`, `ThreadSys.OK.track_inj`, `ThreadSys.OK.track_nodup`,
 `isRoute_map_of_isChain`, `ThreadSys.OK.isRoute_track`, `ThreadSys.OK.finalLoc_track`,
@@ -2578,9 +2578,9 @@ is at most the latest arrival of the timetable (`threadPoints_dominated`). Lemma
 $\mathrm{Min}\,\mathcal T' = \mathrm{Min}\,\mathcal T$. $\square$
 
 What is and is not covered. The hypotheses are (AΔ) and durations at least 1 between different
-locations; flights of duration 0 between two different locations are not covered, and neither is (T)
-alone, where a direct flight need not be a shortest route. The flights from a city to itself are not
-constrained. The statements hold for every $p$ and $r$: with $r = 0$ the configurations are $p$ planes
+locations; flights of duration 0 between two different locations are the subject of Theorem 5.30,
+and (T) alone is not covered, where a direct flight need not be a shortest route. The flights from a
+city to itself are not constrained. The statements hold for every $p$ and $r$: with $r = 0$ the configurations are $p$ planes
 that each cross one city (Theorem 5.21), and with $r = 1$ they are the run configurations of the
 guarantees paper. On the instance of Example 5.10, which satisfies the hypotheses and has a crossed
 pair, the plan of that example gives by (b) a configuration with one route, the point $(15, 8)$ of the
@@ -2733,6 +2733,82 @@ c 2 1`) returns $[(4, 10), (15, 8)]$. This is a computation, not machine-checked
 of that equality needs about 95 s and 21 GB of memory and is not in the library, so the front of
 Example 5.10 with two planes is not a theorem here. For two cities, one plane and two routes
 $\mathcal L$ has 433,152 configurations.
+
+**Theorem 5.30 (flights of duration 0).** Call *zero flight* a flight of duration 0 between two
+different locations. Assume (AΔ), and that the zero flights form no closed walk: some $\rho$ from the
+locations to $\mathbb N$ has $\rho(a) < \rho(b)$ for every zero flight $a \to b$. Then the conclusions
+of Theorem 5.24(b), of Corollary 5.25 and of Theorem 5.28(c) hold for $p$ planes and $t = p + r$
+passengers: every feasible plan of makespan $M$ has a valid thread configuration with a timetable of
+latest arrival at most $M$ whose landings form a sub-multiset of the central landings of the plan;
+$\mathcal F = \mathrm{Min}\,\mathcal T$, with the three other forms of Corollary 5.25; and $\mathcal
+F_{\mathcal L}$ is the Pareto front of $\mathcal A$.
+
+*Lean:* `Network.ZeroAcyclic`, `Network.Positive.zeroAcyclic` (Threads/Shortest.lean);
+`ThreadSys.Base.dep_le_arr`, `ThreadSys.OK.exists_key`, `ThreadSys.OK.succ_ne`,
+`ThreadSys.OK.onTrack` (Threads/System.lean); `Feasible.exists_threadSys` (Threads/OfPlan.lean);
+`Feasible.exists_threadConfig_of_zeroAcyclic`, `achievable_dominated_threadPoints_of_zeroAcyclic`,
+`minimal_achievable_iff_threadPoints_of_zeroAcyclic`,
+`isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic`,
+`achievable_le_iff_threadPoints_of_zeroAcyclic`,
+`minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic` (Threads/Front.lean);
+`isParetoFront_achievable_threadFront_of_zeroAcyclic` (Threads/Finite.lean).
+
+*Proof.* The proof of Theorem 5.24(b) is followed, with one change: in the definition of a sound
+system (step B1), (P1) is replaced by
+
+* (P1′) every live leg is a flight that arrives by $M$, and for some $\rho$ from the locations to
+  $\mathbb N$, every live leg $x$ has $\mathrm{dep}(x) < \mathrm{arr}(x)$ or $\rho(\mathrm{src}(x)) <
+  \rho(\mathrm{dst}(x))$.
+
+A flight has $\mathrm{dep} \le \mathrm{arr}$. *Step B2.* After step B0 a leg of the plan joins two
+different locations, so a leg of duration 0 is a zero flight and $\rho$ increases along it: the
+system of the plan satisfies (P1′) with the $\rho$ of the hypothesis. *Step B1.* Let $B$ be a bound
+of $\rho$ and $\kappa(x) = \mathrm{arr}(x) \cdot (B + 1) + \rho(\mathrm{dst}(x))$. If $o$ is the next
+leg of $x$, then $\mathrm{arr}(x) \le \mathrm{dep}(o) \le \mathrm{arr}(o)$ and $\mathrm{dst}(x) =
+\mathrm{src}(o)$ by (L); either $\mathrm{dep}(o) < \mathrm{arr}(o)$, or $\rho(\mathrm{dst}(x)) <
+\rho(\mathrm{dst}(o))$; in both cases $\kappa(x) < \kappa(o)$. So $\nu$ has no cycle of live legs,
+and by induction on $\kappa$ every live leg is on the track of a source. *Step B3.* A shortcut and a
+contraction keep the legs, so they keep (P1′) with the same $\rho$. The delay changes the times of
+one leg $b$ and keeps its origin, its destination and its duration, so it keeps (P1′); that $b$ is
+neither its previous leg nor its next leg is given by $\kappa$; and the new arrival of $b$ is
+$\mathrm{dep}(c) \le \mathrm{arr}(c) \le M$. *Step B5.* If the step from $x$ to $y$ were a flight
+step, $\mathrm{arr}(x) \le \mathrm{dep}(y) \le \mathrm{arr}(y) \le \mathrm{dep}(o') <
+\mathrm{arr}(x)$: the strict inequality is the one of (N2). The other steps do not use (P1). $\square$
+
+The Lean files state the systems with (P1′) (`ThreadSys.Base.pos`); the proof written under Theorem
+5.24 is the case where no leg lasts 0.
+With durations at least 1 there is no zero flight, so Theorem 5.24(b), Corollary 5.25 and Theorem
+5.28(c) are particular cases, and their statements are unchanged. The hub flights are symmetric, so
+the hypothesis implies $d_x \ge 1$ and $\bar d_x \ge 1$ for every city, and it allows a central
+flight $x \to y$ of duration 0 when no route of zero flights returns from $y$ to $x$.
+
+*Not covered: closed walks of zero flights* (for example $d_x = 0$, or $x \to y$ and $y \to x$ of
+duration 0). There the proof above fails at one step: a plane may fly a closed tour in no time, a
+passenger may ride a leg of the tour and then an earlier leg of it, and the contraction of the move
+(ii) at such a wait detaches the tour from the plane, so that the next legs no longer form $p$
+routes. Whether the theorem holds there is not decided. An exhaustive search of the plans of
+Definition 1.2 (`doc/theory/checks/zero_duration_search.py`; the flow model of the working paper is
+not a model of these plans) found no plan that the thread configurations do not weakly dominate, on
+600 instances that satisfy (AΔ) and have a zero flight, 557 of them with a closed walk of zero flights:
+two cities with one plane and two passengers (300 instances) and with two planes and three passengers
+(150), three cities with one plane and two passengers (150); durations at most 3, costs from 1 to 3;
+every plan cheaper than the fastest thread configuration was searched, and the plans up to one or two
+units of cost above it.
+This is a computation on a sample; it is not machine-checked and proves nothing.
+
+**Example 5.31 (an instance with a zero flight).** Let $n = 2$, $d = \bar d = (2, 2)$, $c = (1, 2)$,
+and let the central flight $1 \to 2$ last 0 and the flight $2 \to 1$ last 1. The instance satisfies
+(AΔ), it has a zero flight, and its zero flights form no closed walk ($\rho = 1$ at city 2 and 0
+elsewhere). For one plane and two passengers $\mathcal F_{\mathcal L} = [(3, 12)]$, which by Theorem
+5.30 is the Pareto front of all feasible plans.
+
+*Lean:* `ThreadExamples.zeroAcyclic_of_forall_mem`, `ThreadExamples.ZeroFlight.net_aTri`,
+`ThreadExamples.ZeroFlight.net_not_positive`, `ThreadExamples.ZeroFlight.net_zeroAcyclic`,
+`ThreadExamples.ZeroFlight.threadFront_one`, `ThreadExamples.ZeroFlight.isParetoFront_one`
+(Threads/ZeroDuration.lean).
+
+*Proof.* The kernel decides (AΔ) and the rank, and evaluates $\mathcal F_{\mathcal L}$ from the 224
+configurations. $\square$
 
 ## 6. Algorithm
 

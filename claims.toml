@@ -678,6 +678,26 @@ lean_partial = "ZenoFront.ThreadExamples.Shuttle.config_makespanLP, ZenoFront.Th
 paper        = "Example 5.29, doc/theory/exact-front.md §5"
 created      = "2026-12-05"
 
+[claims.thm-thread-zero-flights]
+label        = "Theorem 5.30"
+kind         = "theorem"
+statement    = "Theorem 5.30 (flights of duration 0): Call zero flight a flight of duration 0 between two different locations. Assume (AΔ), and that the zero flights form no closed walk: some ρ from the locations to ℕ has ρ(a) < ρ(b) for every zero flight a → b. Then the conclusions of Theorem 5.24(b), of Corollary 5.25 and of Theorem 5.28(c) hold for p planes and t = p + r passengers: every feasible plan of makespan M has a valid thread configuration with a timetable of latest arrival at most M whose landings form a sub-multiset of the central landings of the plan; 𝓕 = Min 𝒯, with the three other forms of Corollary 5.25; and 𝓕_𝓛 is the Pareto front of 𝒜. With durations at least 1 there is no zero flight, so those three statements are particular cases. Not covered: closed walks of zero flights (for example d_x = 0). Lean form: the hypotheses are Network.ATri and Network.ZeroAcyclic, which Network.Positive implies; the flights from a city to itself are not constrained."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Network.ZeroAcyclic, ZenoFront.Network.Positive.zeroAcyclic, ZenoFront.Feasible.exists_threadConfig_of_zeroAcyclic, ZenoFront.achievable_dominated_threadPoints_of_zeroAcyclic, ZenoFront.minimal_achievable_iff_threadPoints_of_zeroAcyclic, ZenoFront.isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic, ZenoFront.achievable_le_iff_threadPoints_of_zeroAcyclic, ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic, ZenoFront.isParetoFront_achievable_threadFront_of_zeroAcyclic"
+lean_partial = "ZenoFront.ThreadSys.Base.dep_le_arr, ZenoFront.ThreadSys.OK.exists_key, ZenoFront.ThreadSys.OK.succ_ne, ZenoFront.ThreadSys.OK.onTrack, ZenoFront.Feasible.exists_threadSys"
+paper        = "Theorem 5.30, doc/theory/exact-front.md §5; Theorem 3.2(b) of doc/theory/thread-configurations.md, whose hypothesis on the durations it weakens"
+created      = "2026-12-05"
+
+[claims.ex-thread-zero-flight]
+label        = "Example 5.31"
+kind         = "claim"
+statement    = "Example 5.31 (an instance with a zero flight): Let n = 2, d = d̄ = (2, 2), c = (1, 2), the central flight 1 → 2 of duration 0 and the flight 2 → 1 of duration 1. The instance satisfies (AΔ), has a flight of duration 0 between two different locations, and its zero flights form no closed walk (ρ = 1 at city 2 and 0 elsewhere). For one plane and two passengers 𝓕_𝓛 = [(3, 12)], which by Theorem 5.30 is the Pareto front of all feasible plans. The kernel decides (AΔ) and the rank and evaluates 𝓕_𝓛 from the 224 configurations."
+status       = "math.machine-checked"
+lean         = "ZenoFront.ThreadExamples.ZeroFlight.net_aTri, ZenoFront.ThreadExamples.ZeroFlight.net_not_positive, ZenoFront.ThreadExamples.ZeroFlight.net_zeroAcyclic, ZenoFront.ThreadExamples.ZeroFlight.isParetoFront_one"
+lean_partial = "ZenoFront.ThreadExamples.zeroAcyclic_of_forall_mem, ZenoFront.ThreadExamples.ZeroFlight.threadFront_one"
+paper        = "Example 5.31, doc/theory/exact-front.md §5"
+created      = "2026-12-05"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

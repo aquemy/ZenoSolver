@@ -493,4 +493,13 @@ theorem isParetoFront_achievable_threadFront {N : Network n} (hA : N.ATri) (hpos
   (isParetoFront_achievable_iff_threadPoints hA hpos c _).mpr
     (isParetoFront_threadPoints_threadFront N c)
 
+/-- **The front for `t = p + r`, computed, with flights of duration `0`.** Under (AΔ), if the
+flights of duration `0` between different locations form no closed walk, the Pareto front of
+the feasible plans with `p` planes and `p + r` passengers is the list `threadFront`. -/
+theorem isParetoFront_achievable_threadFront_of_zeroAcyclic {N : Network n} (hA : N.ATri)
+    (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) :
+    IsParetoFront (achievable N c (p + r) p) (threadFront N c p r) :=
+  (isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic hA hZ c _).mpr
+    (isParetoFront_threadPoints_threadFront N c)
+
 end ZenoFront

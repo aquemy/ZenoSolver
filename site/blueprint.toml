@@ -406,6 +406,16 @@ section = "nonsymmetric"
 label = "Example 5.29"
 lean = ["ZenoFront.ThreadExamples.Shuttle.config_makespan", "ZenoFront.ThreadExamples.TwoThreads.config_makespan", "ZenoFront.ThreadExamples.Shuttle.threadFront_one", "ZenoFront.ThreadExamples.Shuttle.isParetoFront_one", "ZenoFront.ThreadExamples.Shuttle.config_makespanLP", "ZenoFront.ThreadExamples.TwoThreads.config_makespanLP"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.30"
+lean = ["ZenoFront.Network.ZeroAcyclic", "ZenoFront.Network.Positive.zeroAcyclic", "ZenoFront.Feasible.exists_threadConfig_of_zeroAcyclic", "ZenoFront.achievable_dominated_threadPoints_of_zeroAcyclic", "ZenoFront.minimal_achievable_iff_threadPoints_of_zeroAcyclic", "ZenoFront.isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic", "ZenoFront.achievable_le_iff_threadPoints_of_zeroAcyclic", "ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic", "ZenoFront.isParetoFront_achievable_threadFront_of_zeroAcyclic", "ZenoFront.ThreadSys.Base.dep_le_arr", "ZenoFront.ThreadSys.OK.exists_key", "ZenoFront.ThreadSys.OK.succ_ne", "ZenoFront.ThreadSys.OK.onTrack", "ZenoFront.Feasible.exists_threadSys"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.31"
+lean = ["ZenoFront.ThreadExamples.ZeroFlight.net_aTri", "ZenoFront.ThreadExamples.ZeroFlight.net_not_positive", "ZenoFront.ThreadExamples.ZeroFlight.net_zeroAcyclic", "ZenoFront.ThreadExamples.ZeroFlight.isParetoFront_one", "ZenoFront.ThreadExamples.zeroAcyclic_of_forall_mem", "ZenoFront.ThreadExamples.ZeroFlight.threadFront_one"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"

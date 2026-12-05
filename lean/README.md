@@ -179,7 +179,7 @@ The files of `ZenoFront/` are grouped by directory. `ZenoFront.lean` imports all
 | `Solver/` | The verified solver; §7 |
 | `Checker/` | The plan simulator, the certificate checkers and their soundness, the parser |
 | `Extensions/` | General flight graphs, rational and real times |
-| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.29) |
+| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.31) |
 | `Examples/` | The kernel-checked examples and counterexamples |
 
 The grouping moves whole files. A directory imports only the directories above it in this table,
@@ -727,6 +727,18 @@ cites (`_ATri` for (AΔ)).
   front `[(3, 12)]` from the `224` listed configurations. With two planes the list has `1728`
   configurations; the kernel evaluates the front `[(4, 10), (15, 8)]` in about 95 s with 21 GB of
   memory, which is not in the library.
+* `Network.ZeroAcyclic`, `Feasible.exists_threadConfig_of_zeroAcyclic`,
+  `minimal_achievable_iff_threadPoints_of_zeroAcyclic`,
+  `isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic`,
+  `isParetoFront_achievable_threadFront_of_zeroAcyclic` (**Theorem 5.30**): Theorem 5.24(b),
+  Corollary 5.25 and Theorem 5.28(c) with `Network.Positive` weakened to "the flights of duration
+  `0` between different locations form no closed walk" (a rank of the locations increases along
+  them). The thread systems carry the rank (`ThreadSys.Base.pos`), and the key
+  `arr · (B + 1) + rank of the destination` increases along the next leg
+  (`ThreadSys.OK.exists_key`). The statements with `Network.Positive` are corollaries
+  (`Network.Positive.zeroAcyclic`). Closed walks of flights of duration `0` (for example `d x = 0`)
+  are not covered. `ThreadExamples.ZeroFlight.isParetoFront_one` (**Example 5.31**,
+  `Threads/ZeroDuration.lean`): an instance with a flight of duration `0`, its front by the kernel.
 * Not formalised: the flow lemmas of the working paper as written, and its counts. The plan of
   the formalisation is `doc/theory/thread-configurations-lean.md`.
 
