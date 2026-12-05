@@ -3,7 +3,8 @@
 // the checkers' dynamic programs and verification (zeno::evaluatePrice), the
 // solver's price search (zeno::searchPrices), its use in the non-symmetric
 // bracket, and the certificate kind `price` in the reference checker; the same
-// bound on listed central flights (zeno::listedFlights, the kind `price-central`).
+// bound on listed central flights (zeno::listedFlights, the kind `price-central`); and
+// case splits on the landings (zeno::evaluateSplit, the kind `split`).
 #include <zeno/certificate.hpp>
 #include <zeno/flights.hpp>
 #include <zeno/ns.hpp>
@@ -806,6 +807,130 @@ void testOpenGapsByPrices()
     const zeno::CertificateCheck verdict = zeno::checkCertificate(roundTrip(zeno::makeBracketCertificate(in, r)));
     check(verdict.ok, "its certificate is accepted" + (verdict.errors.empty() ? std::string() : ": " + verdict.errors[0]));
 }
+/// The small instance of the kind `split` (lean/test/instances/v2split.dat): d = (3, 8),
+/// dbar = (7, 4), c = (8, 3), t = 3, p = 2, a central flight of 10. The price bound stops at 26
+/// below makespan 26, whatever the prices; the cost to prove is 27.
+zeno::Instance splitInstance()
+{
+    zeno::Instance in = instance({3, 8}, {7, 4}, {8, 3}, 3, 2);
+    in.central = zeno::FlightTable{{0, 10}, {10, 0}};
+    return in;
+}
+
+zeno::SplitTree splitLeaf(std::int64_t q, std::vector<std::pair<int, std::int64_t>> charges, std::vector<zeno::FlightPrice> prices)
+{
+    zeno::SplitTree leaf;
+    leaf.q = q;
+    leaf.charges = std::move(charges);
+    leaf.prices = std::move(prices);
+    return leaf;
+}
+
+zeno::SplitTree splitBranch(int city, std::int64_t k, zeno::SplitTree low, zeno::SplitTree high)
+{
+    zeno::SplitTree node;
+    node.leaf = false;
+    node.city = city;
+    node.k = k;
+    node.children = {std::move(low), std::move(high)};
+    return node;
+}
+
+/// The kind `split` (Proposition 8.14, Theorem 8.15): zeno::evaluateSplit, the boxes of the
+/// branches, zeno::applySplits and the certificates of the Lean tests.
+void testSplit()
+{
+    const zeno::Instance in = splitInstance();
+    // At most 2 landings in city 1: a charge of 57 on it. At least 3: a charge of -2.
+    const zeno::SplitTree low = splitLeaf(1, {{0, 57}}, {{0, 1, 94}, {0, 2, 218}, {1, 2, 124}, {1, 3, 186}, {2, 3, 62}});
+    const zeno::SplitTree high = splitLeaf(1, {{0, -2}}, {{0, 1, 6}, {0, 2, 12}, {1, 2, 9}, {1, 3, 9}, {2, 3, 3}});
+    zeno::SplitProof proof;
+    proof.level = 25;
+    proof.tree = splitBranch(0, 2, low, high);
+    const zeno::SplitEvaluation e = zeno::evaluateSplit(in, proof);
+    check(e.verified && e.bound >= 27 && e.leaves == 2 && e.depth == 1, "the tree of the small instance closes its gap: bound " + std::to_string(e.bound));
+    // Without charges a leaf is the price bound: evaluatePrice gives the same number.
+    zeno::SplitProof plain;
+    plain.level = 25;
+    plain.tree = splitLeaf(1, {}, high.prices);
+    zeno::PriceProof prices;
+    prices.level = 25;
+    prices.q = 1;
+    prices.prices = high.prices;
+    const zeno::SplitEvaluation leaf = zeno::evaluateSplit(in, plain);
+    const zeno::PriceEvaluation price = zeno::evaluatePrice(in, prices, true);
+    check(leaf.verified && price.verified && leaf.bound == price.bound && leaf.bound < 27, "a leaf without charges is the price bound, below the cost");
+    // The high case alone, in the box of all plans, is below the cost; the low one has no upper end there.
+    zeno::SplitProof one = proof;
+    one.tree = high;
+    check(zeno::evaluateSplit(in, one).verified && zeno::evaluateSplit(in, one).bound < 27, "the high case alone does not close the gap");
+    one.tree = low;
+    check(!zeno::evaluateSplit(in, one).verified, "a positive charge needs an upper end");
+    // The cases swapped, a branch at another number, a charge that makes the self-loop negative: rejected or too low.
+    zeno::SplitProof bad = proof;
+    bad.tree = splitBranch(0, 2, high, low);
+    check(!zeno::evaluateSplit(in, bad).verified, "the cases swapped do not verify");
+    bad.tree = splitBranch(0, 3, low, high);
+    check(zeno::evaluateSplit(in, bad).bound < 27, "a branch at 3 does not close the gap");
+    bad.tree = splitBranch(0, 2, low, splitLeaf(1, {{0, -9}}, high.prices));
+    check(!zeno::evaluateSplit(in, bad).verified, "a charge below -q c(x) fails on the self-loop of the city");
+    bad.tree = splitBranch(2, 2, low, high);
+    check(!zeno::evaluateSplit(in, bad).verified, "a branch on a city out of range does not verify");
+    // A branch inside a case restricts the box again: at most 2, then at most 1 or at least 2.
+    zeno::SplitProof nested = proof;
+    nested.tree = splitBranch(0, 2, splitBranch(0, 1, low, low), high);
+    const zeno::SplitEvaluation n = zeno::evaluateSplit(in, nested);
+    check(n.verified && n.bound >= 27 && n.leaves == 3 && n.depth == 2, "a city may be split twice");
+
+    // The bracket: the gap is not certified without the tree, and is with it; the certificate is accepted.
+    zeno::SolveOptions options;
+    options.plans = true;
+    options.threads = 1;
+    zeno::BracketResult r = zeno::solveBracket(in, options);
+    check(r.upper.size() == 3 && zeno::noCertificateReason(in, r).has_value(), "three points, and no certificate can state the front");
+    bool threw = false;
+    try
+    {
+        (void)zeno::makeBracketCertificate(in, r);
+    }
+    catch(const std::invalid_argument&)
+    {
+        threw = true;
+    }
+    check(threw, "no certificate without the tree");
+    zeno::SplitProof wrongLevel = proof;
+    wrongLevel.level = 24;
+    check(zeno::applySplits(in, r, {wrongLevel, bad}) == 0 && !r.bySplit(0), "a tree at another level or that does not verify is ignored");
+    check(zeno::applySplits(in, r, {wrongLevel, proof}) == 1 && r.bySplit(0) && !r.bySplit(1), "the tree certifies the first gap only");
+    check(!zeno::noCertificateReason(in, r).has_value(), "with the tree a certificate can state the front");
+    const zeno::Certificate cert = roundTrip(zeno::makeBracketCertificate(in, r));
+    check(cert.gaps.at(0) == zeno::GapBound::Split && cert.gaps.at(1) == zeno::GapBound::Price, "the certificate has the kind split for the first gap");
+    const zeno::CertificateCheck verdict = zeno::checkCertificate(cert);
+    check(verdict.ok && verdict.split == 1 && verdict.splitCases == 2, "its certificate is accepted" + (verdict.errors.empty() ? std::string() : ": " + verdict.errors[0]));
+
+    // The certificates of the Lean tests with the kind.
+    int seen = 0;
+    for(const char* dir : {"accepted", "rejected"})
+        for(const auto& entry : std::filesystem::directory_iterator(std::filesystem::path(ZS_LEAN_CERTIFICATES) / dir))
+        {
+            const std::string name = entry.path().filename().string();
+            if(!name.starts_with("v2-split"))
+                continue;
+            ++seen;
+            std::ifstream file(entry.path());
+            bool ok = false;
+            try
+            {
+                ok = zeno::checkCertificate(zeno::readCertificate(file)).ok;
+            }
+            catch(const std::runtime_error&)
+            {
+                ok = false;
+            }
+            check(ok == (std::string(dir) == "accepted"), std::string(dir) + "/" + name + ": the reference checker disagrees");
+        }
+    check(seen >= 18, "the Lean test certificates with split are found: " + std::to_string(seen));
+}
 } // namespace
 
 int main()
@@ -824,6 +949,7 @@ int main()
         testProgramBracket();
         testCentral();
         testOpenGapsByPrices();
+        testSplit();
     }
     catch(const std::exception& e)
     {

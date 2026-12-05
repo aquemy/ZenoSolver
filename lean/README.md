@@ -232,6 +232,8 @@ with four exceptions: `Symmetric/Achievability` imports `Scheduled/NonSymmetric`
 | `ZenoFront/Checker/CheckerOnePlane.lean` | Format v2 one-plane certificates (Theorem 8.11): the kind `odd` under `H`, the hub triangles through `C_I`, for any `d̄`; the checker tests that there is one plane | `Cert2.checkOdd`, `Cert2.oddBound_le`, `Cert2.checkOdd_sound`, `Cert2.checkOdd_sound_A1NS`, `Cert2.one_of_checkOdd`, `Cert2.checkOdd_eq_false_of_two_planes` |
 | `ZenoFront/Checker/CheckerCentral.lean` | Format v2 certificates that list central flights (Theorem 8.12): the simulation with legs between central cities of the listed durations, the test of the entries against the listed assumptions, soundness for the tables that agree with the entries, and a table that does | `CentralCert`, `CentralAgrees`, `planOKC`, `planOKC_feasible`, `CentralCert.check`, `CentralCert.check_sound_listed`, `CentralCert.check_sound_tri`, `CentralCert.exists_table` |
 | `ZenoFront/Checker/CheckerCentralPrice.lean` | The price bound verified on the listed central flights (Theorem 8.13): where the walk and route bounds of another network hold, the table of a certificate against the tables that agree with its entries, the checker with the kind `price-central`, its soundness, and that it is `CentralCert.check` on a certificate without the kind | `Network.PriceBoundedBy`, `Network.PriceBoundedBy.of_dc_le`, `SchedDominated.priceBoundedBy`, `CentralCert.table_le_of_agrees`, `CentralCert.checkPrice`, `CentralCert.checkPrice_sound_listed`, `CentralCert.checkPrice_sound_tri`, `CentralCert.checkPrice_eq_check`, `CentralCert.exists_table_of_checkPrice` |
+| `ZenoFront/Bounds/LandingBound.lean` | The price bound with charges on the numbers of landings in the cities (Proposition 8.14): the count of landings of a plan in a city, the charged weights, the inequality for every plan, and its use on the plans whose landings are in a box | `landCount`, `landWeight`, `Feasible.price_bound_landings`, `LandBox`, `InBox`, `Feasible.price_bound_landings_of_mem`, `Feasible.price_bound_landings_tri` |
+| `ZenoFront/Checker/CheckerSplit.lean` | Case splits on the landings (Theorem 8.15): the bound of a leaf and of a tree in a box, proved to be lower bounds for the plans of the box, the checker with the kind `split`, its soundness for the tables that agree with the listed entries, if any, and satisfy the listed assumptions | `leafBound`, `treeBound`, `treeBound_le`, `CentralCert.checkSplit`, `CentralCert.checkSplit_sound_listed`, `CentralCert.split_of_checkSplit`, `CentralCert.checkSplit_eq_checkPrice` |
 | `ZenoFront/Checker/CheckerAligned.lean` | Format v2 certificates that list `T+AL` (Theorem 8.8): soundness under the hub triangles (T); every certificate, in particular one that uses `price`, under (T) (Theorem 8.10(c)) | `Cert2.check_sound_aligned`, `Cert2.check_sound_aligned_ATri`, `Cert2.check_sound_listed`, `Cert2.check_sound_price` |
 | `ZenoFront/Scheduled/NonSymmetric.lean` | (A1-NS), splitting central flights, role loads | `Network.A1NS`, `Feasible.split`, `RoleConfig.roleLoad` |
 | `ZenoFront/Bounds/RoleBound.lean` | The `roles` bound (role relaxation), memoised | `roleLayers`, `rolesBoundAt`, `rolesBoundAt_le_totalCost` |
@@ -935,6 +937,29 @@ The hardness of 3-Partition (Garey–Johnson) and of Partition is cited, not for
   `CentralCert.checkPrice_eq_check`: on a certificate that does not use the kind, `checkPrice` is
   `check`. `CentralCert.exists_table_of_checkPrice`: under `T` or `T+AL` the certificate's table
   agrees with the entries and satisfies (T).
+* `CentralCert.checkSplit_sound_listed` (**case splits on the landings**, Theorem 8.15,
+  `CheckerSplit.lean`): if `CentralCert.checkSplit` accepts a certificate, its points are the
+  Pareto front of the feasible plans for every central table that agrees with the listed entries
+  and satisfies the listed assumptions; a certificate without a block `central` is a
+  `CentralCert` with no entry, and the statement is then for every table under the assumptions
+  (`CentralCert.checkSplit_sound_tri` under (T)). `checkSplit` is `CentralCert.checkPrice` with
+  one more kind of bound for the gaps, `split` (`Kind2.split`): a tree of case splits
+  (`SplitTree`) on the numbers of landings of a plan in the cities (`landCount`). A branch names
+  a city and a number `k`, and restricts the box of its two subtrees (`LandBox.atMost`,
+  `LandBox.atLeast`); a leaf is a price bound with charges on the landings, computed by the
+  dynamic programs of `PriceCheck.lean` on the charged weights (`landWeight`) and checked by
+  `walkBoundOK` and `routeBoundOK` (`leafBound`). `Feasible.price_bound_landings` (Proposition
+  8.14(a), `LandingBound.lean`) is the inequality `p · v + t · ρ C_G ≤ q · cost + ∑ x, ch x ·
+  landCount x P` for every feasible plan of makespan at most the level, with no restriction in
+  the network or in the walks; `Feasible.price_bound_landings_of_mem` bounds the last term for
+  the plans of a box. `treeBound_le`: the bound of a tree in a box is at most the cost of every
+  feasible plan of makespan at most the level whose landings are in the box, by induction on the
+  tree: a plan has at most `k` landings in the city of a branch, or at least `k + 1`, so the
+  cover needs no test. A `split` gap needs `T` or `T+AL` (`CentralCert.split_of_checkSplit`);
+  under `T+AL` the bound is used with (T), which the token states, never through schedulable
+  domination alone, whose template plans do not keep the landings of a plan.
+  `CentralCert.checkSplit_eq_checkPrice`: on a certificate that does not use the kind,
+  `checkSplit` is `checkPrice`.
 * `Cert2.checkOdd_sound` (**soundness on one-plane certificates**, Theorem 8.11,
   `CheckerOnePlane.lean`): a one-plane certificate has the kind `odd` for its fastest point and
   every gap, and lists `H`. `Cert2.checkOdd` tests that there is one plane
@@ -1238,4 +1263,7 @@ needed for soundness: the plan of every listed point is checked by simulation.
       also for instances with a crossed pair of cities.
 - [x] `price-central`: the same bound checked on the central flights that the certificate lists,
       for the tables that agree with them (`CentralCert.checkPrice_sound_listed`, Theorem 8.13).
+- [x] `split`: a gap closed by a tree of case splits on the numbers of landings in the cities,
+      each case by a price bound with charges on the landings (`CentralCert.checkSplit_sound_listed`,
+      Theorem 8.15).
 - [ ] Simulation with waiting.

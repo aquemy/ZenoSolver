@@ -318,6 +318,11 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     const Time bracketBound = proved(result.fastestProof) ? result.fastestLower : result.fastestRelaxed;
     const Time fastestBound = std::max(bracketBound, result.work.bound);
 
+    // A tree of case splits given with --splits (Theorem 8.15): its level, its cases and its bound.
+    const auto splitRecord = [&](const SplitProof& proof) {
+        const SplitEvaluation e = evaluateSplit(instance, proof);
+        return Json::Object{{"level", proof.level}, {"cases", e.leaves}, {"depth", e.depth}, {"bound", cost(e.bound)}};
+    };
     Json::Object byProof;
     for(GapProof proof : {GapProof::Open, GapProof::Relaxed, GapProof::Roles, GapProof::Lagrangian, GapProof::Balanced, GapProof::Search, GapProof::Odd})
         byProof.emplace_back(proofName(proof), static_cast<std::size_t>(std::ranges::count(result.gapProof, proof)));
@@ -335,7 +340,7 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
     {
         const GapBounds& g = result.gapBounds[i];
         const Cost below = result.upper[i].cost;
-        const bool certified = proved(result.gapProof[i]) || byPrice(i);
+        const bool certified = proved(result.gapProof[i]) || byPrice(i) || result.bySplit(i);
         if(!certified)
             uncertified.push_back(i);
         Json lagrangian, balanced, search;
@@ -351,12 +356,12 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
         if(g.search)
             search = Json::Object{{"outcome", outcomeName(g.search->outcome)}, {"configurations", g.search->configurations}};
         Json reason;
-        if(result.gapProof[i] == GapProof::Open && !byPrice(i))
+        if(result.gapProof[i] == GapProof::Open && !byPrice(i) && !result.bySplit(i))
             reason = result.openReason[i] == BracketResult::OpenReason::Unscheduled ? "unscheduled" : "incomplete";
         records.push_back(Json::Object{{"makespan_interval", Json::Array{result.upper[i].makespan, result.upper[i + 1].makespan}},
                                        {"cost_to_beat", cost(below)},
                                        {"level", (result.upper[i + 1].makespan - 1) / result.stats.scale},
-                                       {"kind", byPrice(i) ? (onListed(i) ? "price-central" : "price") : proofName(result.gapProof[i])},
+                                       {"kind", byPrice(i) ? (onListed(i) ? "price-central" : "price") : result.bySplit(i) && !proved(result.gapProof[i]) ? "split" : proofName(result.gapProof[i])},
                                        {"certified", certified},
                                        {"lower_bound", cost(result.gapLower[i])},
                                        {"bounds", Json::Object{{"relaxed", cost(g.relaxed)},
@@ -366,6 +371,7 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                                {"search", std::move(search)}}},
                                        {"balanced_below_front", balancedBelow(g, below)},
                                        {"price", byPrice(i) ? Json(priceRecord(*result.gapPrice[i], true, onListed(i))) : Json()},
+                                       {"split", result.bySplit(i) ? Json(splitRecord(*result.gapSplit[i])) : Json()},
                                        {"open_reason", std::move(reason)}});
     }
     // The verdict of standard error: exact when the bounds close and a
