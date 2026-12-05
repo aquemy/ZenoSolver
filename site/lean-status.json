@@ -3952,15 +3952,39 @@
    "name": "ZenoFront.Feasible.exists_threadConfig",
    "range": {
     "end": [
-     75,
+     89,
      59
     ],
     "name": [
-     71,
+     85,
      8
     ],
     "start": [
-     66,
+     80,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Feasible.exists_threadConfig_of_wayShortest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Front",
+   "name": "ZenoFront.Feasible.exists_threadConfig_of_wayShortest",
+   "range": {
+    "end": [
+     67,
+     88
+    ],
+    "name": [
+     59,
+     8
+    ],
+    "start": [
+     53,
      0
     ]
    }
@@ -3976,15 +4000,15 @@
    "name": "ZenoFront.Feasible.exists_threadConfig_of_zeroAcyclic",
    "range": {
     "end": [
-     64,
-     88
+     78,
+     57
     ],
     "name": [
-     56,
+     74,
      8
     ],
     "start": [
-     51,
+     69,
      0
     ]
    }
@@ -6986,6 +7010,29 @@
     ]
    }
   },
+  "ZenoFront.Network.ATri.wayShortest": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.Network.ATri.wayShortest",
+   "range": {
+    "end": [
+     197,
+     86
+    ],
+    "name": [
+     196,
+     8
+    ],
+    "start": [
+     195,
+     0
+    ]
+   }
+  },
   "ZenoFront.Network.ATriHub": {
    "axioms": [],
    "kind": "def",
@@ -7600,6 +7647,97 @@
     ]
    }
   },
+  "ZenoFront.Network.WayShortest": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.Network.WayShortest",
+   "range": {
+    "end": [
+     193,
+     33
+    ],
+    "name": [
+     189,
+     4
+    ],
+    "start": [
+     185,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Network.WayShortest.aTri_of_symm": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.Network.WayShortest.aTri_of_symm",
+   "range": {
+    "end": [
+     259,
+     38
+    ],
+    "name": [
+     246,
+     8
+    ],
+    "start": [
+     244,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Network.WayShortest.hub_half": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.Network.WayShortest.hub_half",
+   "range": {
+    "end": [
+     237,
+     20
+    ],
+    "name": [
+     229,
+     8
+    ],
+    "start": [
+     226,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Network.WayShortest.le_add": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.Network.WayShortest.le_add",
+   "range": {
+    "end": [
+     224,
+     7
+    ],
+    "name": [
+     201,
+     8
+    ],
+    "start": [
+     199,
+     0
+    ]
+   }
+  },
   "ZenoFront.Network.ZeroAcyclic": {
    "axioms": [
     "propext"
@@ -7707,6 +7845,28 @@
     ],
     "start": [
      96,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Network.duration_comm": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.Network.duration_comm",
+   "range": {
+    "end": [
+     242,
+     85
+    ],
+    "name": [
+     240,
+     8
+    ],
+    "start": [
+     239,
      0
     ]
    }
@@ -7908,6 +8068,29 @@
     ],
     "start": [
      352,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Network.wayShortest_of_potential": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.Network.wayShortest_of_potential",
+   "range": {
+    "end": [
+     316,
+     25
+    ],
+    "name": [
+     281,
+     8
+    ],
+    "start": [
+     277,
      0
     ]
    }
@@ -12303,6 +12486,120 @@
     ]
    }
   },
+  "ZenoFront.ThreadExamples.AsymWays.isParetoFront_achievable": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.WayShortest",
+   "name": "ZenoFront.ThreadExamples.AsymWays.isParetoFront_achievable",
+   "range": {
+    "end": [
+     78,
+     96
+    ],
+    "name": [
+     76,
+     8
+    ],
+    "start": [
+     73,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.AsymWays.net_not_aTri": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.WayShortest",
+   "name": "ZenoFront.ThreadExamples.AsymWays.net_not_aTri",
+   "range": {
+    "end": [
+     68,
+     78
+    ],
+    "name": [
+     67,
+     8
+    ],
+    "start": [
+     65,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.AsymWays.net_not_aTriHub2": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.WayShortest",
+   "name": "ZenoFront.ThreadExamples.AsymWays.net_not_aTriHub2",
+   "range": {
+    "end": [
+     71,
+     83
+    ],
+    "name": [
+     71,
+     8
+    ],
+    "start": [
+     70,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.AsymWays.net_positive": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.WayShortest",
+   "name": "ZenoFront.ThreadExamples.AsymWays.net_positive",
+   "range": {
+    "end": [
+     63,
+     81
+    ],
+    "name": [
+     63,
+     8
+    ],
+    "start": [
+     63,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.AsymWays.net_wayShortest": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.WayShortest",
+   "name": "ZenoFront.ThreadExamples.AsymWays.net_wayShortest",
+   "range": {
+    "end": [
+     61,
+     92
+    ],
+    "name": [
+     60,
+     8
+    ],
+    "start": [
+     59,
+     0
+    ]
+   }
+  },
   "ZenoFront.ThreadExamples.Shuttle.config_makespan": {
    "axioms": [
     "propext",
@@ -12583,6 +12880,29 @@
     ],
     "start": [
      56,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadExamples.wayShortest_of_forall_mem": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.WayShortest",
+   "name": "ZenoFront.ThreadExamples.wayShortest_of_forall_mem",
+   "range": {
+    "end": [
+     38,
+     89
+    ],
+    "name": [
+     29,
+     8
+    ],
+    "start": [
+     28,
      0
     ]
    }
@@ -12883,11 +13203,11 @@
    "name": "ZenoFront.ThreadSys.OK.exists_threadConfig",
    "range": {
     "end": [
-     377,
+     378,
      64
     ],
     "name": [
-     238,
+     239,
      8
     ],
     "start": [
@@ -14466,15 +14786,39 @@
    "name": "ZenoFront.achievable_dominated_threadPoints",
    "range": {
     "end": [
-     93,
+     113,
      72
     ],
     "name": [
-     91,
+     111,
      8
     ],
     "start": [
-     88,
+     108,
+     0
+    ]
+   }
+  },
+  "ZenoFront.achievable_dominated_threadPoints_of_wayShortest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Front",
+   "name": "ZenoFront.achievable_dominated_threadPoints_of_wayShortest",
+   "range": {
+    "end": [
+     98,
+     72
+    ],
+    "name": [
+     92,
+     8
+    ],
+    "start": [
+     91,
      0
     ]
    }
@@ -14490,15 +14834,15 @@
    "name": "ZenoFront.achievable_dominated_threadPoints_of_zeroAcyclic",
    "range": {
     "end": [
-     86,
-     72
+     106,
+     70
     ],
     "name": [
-     80,
+     103,
      8
     ],
     "start": [
-     77,
+     100,
      0
     ]
    }
@@ -14514,15 +14858,39 @@
    "name": "ZenoFront.achievable_le_iff_threadPoints",
    "range": {
     "end": [
-     151,
+     194,
      71
     ],
     "name": [
-     148,
+     191,
      8
     ],
     "start": [
-     144,
+     187,
+     0
+    ]
+   }
+  },
+  "ZenoFront.achievable_le_iff_threadPoints_of_wayShortest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Front",
+   "name": "ZenoFront.achievable_le_iff_threadPoints_of_wayShortest",
+   "range": {
+    "end": [
+     175,
+     72
+    ],
+    "name": [
+     168,
+     8
+    ],
+    "start": [
+     167,
      0
     ]
    }
@@ -14538,15 +14906,38 @@
    "name": "ZenoFront.achievable_le_iff_threadPoints_of_zeroAcyclic",
    "range": {
     "end": [
-     142,
-     72
+     185,
+     69
     ],
     "name": [
-     135,
+     181,
      8
     ],
     "start": [
-     131,
+     177,
+     0
+    ]
+   }
+  },
+  "ZenoFront.add_le_endTime_of_potential": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Shortest",
+   "name": "ZenoFront.add_le_endTime_of_potential",
+   "range": {
+    "end": [
+     275,
+     9
+    ],
+    "name": [
+     263,
+     8
+    ],
+    "start": [
+     261,
      0
     ]
    }
@@ -16442,15 +16833,15 @@
    "name": "ZenoFront.hopLandings_le_routeLandings",
    "range": {
     "end": [
-     213,
+     346,
      10
     ],
     "name": [
-     198,
+     331,
      8
     ],
     "start": [
-     196,
+     329,
      0
     ]
    }
@@ -16766,15 +17157,39 @@
    "name": "ZenoFront.isParetoFront_achievable_iff_threadPoints",
    "range": {
     "end": [
-     129,
+     165,
      82
     ],
     "name": [
-     126,
+     162,
      8
     ],
     "start": [
-     123,
+     159,
+     0
+    ]
+   }
+  },
+  "ZenoFront.isParetoFront_achievable_iff_threadPoints_of_wayShortest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Front",
+   "name": "ZenoFront.isParetoFront_achievable_iff_threadPoints_of_wayShortest",
+   "range": {
+    "end": [
+     149,
+     70
+    ],
+    "name": [
+     144,
+     8
+    ],
+    "start": [
+     143,
      0
     ]
    }
@@ -16790,15 +17205,15 @@
    "name": "ZenoFront.isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic",
    "range": {
     "end": [
-     121,
-     70
+     157,
+     80
     ],
     "name": [
-     117,
+     154,
      8
     ],
     "start": [
-     114,
+     151,
      0
     ]
    }
@@ -16823,6 +17238,30 @@
     ],
     "start": [
      488,
+     0
+    ]
+   }
+  },
+  "ZenoFront.isParetoFront_achievable_threadFront_of_wayShortest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Finite",
+   "name": "ZenoFront.isParetoFront_achievable_threadFront_of_wayShortest",
+   "range": {
+    "end": [
+     513,
+     48
+    ],
+    "name": [
+     509,
+     8
+    ],
+    "start": [
+     505,
      0
     ]
    }
@@ -18666,15 +19105,39 @@
    "name": "ZenoFront.minimal_achievable_iff_threadMakespanPoints",
    "range": {
     "end": [
-     190,
+     240,
      84
     ],
     "name": [
-     187,
+     237,
      8
     ],
     "start": [
-     182,
+     232,
+     0
+    ]
+   }
+  },
+  "ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_wayShortest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Front",
+   "name": "ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_wayShortest",
+   "range": {
+    "end": [
+     222,
+     42
+    ],
+    "name": [
+     216,
+     8
+    ],
+    "start": [
+     215,
      0
     ]
    }
@@ -18690,15 +19153,15 @@
    "name": "ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic",
    "range": {
     "end": [
-     180,
-     42
+     230,
+     82
     ],
     "name": [
-     175,
+     227,
      8
     ],
     "start": [
-     172,
+     224,
      0
     ]
    }
@@ -18714,15 +19177,39 @@
    "name": "ZenoFront.minimal_achievable_iff_threadPoints",
    "range": {
     "end": [
-     112,
+     141,
      76
     ],
     "name": [
-     109,
+     138,
      8
     ],
     "start": [
-     105,
+     134,
+     0
+    ]
+   }
+  },
+  "ZenoFront.minimal_achievable_iff_threadPoints_of_wayShortest": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Front",
+   "name": "ZenoFront.minimal_achievable_iff_threadPoints_of_wayShortest",
+   "range": {
+    "end": [
+     123,
+     70
+    ],
+    "name": [
+     118,
+     8
+    ],
+    "start": [
+     115,
      0
     ]
    }
@@ -18738,15 +19225,15 @@
    "name": "ZenoFront.minimal_achievable_iff_threadPoints_of_zeroAcyclic",
    "range": {
     "end": [
-     103,
-     70
+     132,
+     74
     ],
     "name": [
-     98,
+     128,
      8
     ],
     "start": [
-     95,
+     125,
      0
     ]
    }
@@ -21750,15 +22237,15 @@
    "name": "ZenoFront.threadMakespanPoints",
    "range": {
     "end": [
-     155,
+     198,
      93
     ],
     "name": [
-     154,
+     197,
      4
     ],
     "start": [
-     153,
+     196,
      0
     ]
    }
@@ -21870,15 +22357,15 @@
    "name": "ZenoFront.threadPoints_subset_achievable",
    "range": {
     "end": [
-     49,
+     51,
      85
     ],
     "name": [
-     45,
+     47,
      8
     ],
     "start": [
-     42,
+     44,
      0
     ]
    }
@@ -22550,10 +23037,10 @@
   }
  },
  "library": {
-  "declarations": 7459,
-  "modules": 100,
+  "declarations": 7498,
+  "modules": 101,
   "nonstandard": [],
-  "theorems": 4612
+  "theorems": 4644
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
