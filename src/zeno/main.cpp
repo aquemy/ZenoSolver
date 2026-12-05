@@ -749,7 +749,7 @@ int runCheck(const std::vector<std::string>& args)
     if(reliedT && report.reliedWork)
         std::cout << zeno::kHubTriangles << ": the fastest makespan is the work bound ceil((2t - p) min(d + dbar) / p) (checked), which no plan beats "
                   << "when the central flights satisfy the hub triangles (T) (Proposition 3.7); the Lean checker is proved sound for such tables "
-                  << "(Cert2.check_sound_work)\n";
+                  << "(" << (report.split > 0 ? "CentralCert.checkSplit_sound_listed" : "Cert2.check_sound_work") << ")\n";
     if(report.reliedOdd)
         std::cout << zeno::kHubTrianglesCI << ": one plane (checked); the bounds on the odd multisets of 2t - 1 landings hold when the central flights "
                   << "satisfy the hub triangles through C_I (H), whatever the durations to C_G (Corollary 5.18); the Lean checker is proved sound for "
