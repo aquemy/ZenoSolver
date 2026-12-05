@@ -505,7 +505,7 @@ window.Quarto = {
 
 
 <pre class="text"><code>zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
-     [--stats-json FILE] [--refine-seconds S] [--switches LIST] [--no-handover]
+     [--stats-json FILE] [--refine-seconds S] [--switches LIST] [--splits FILE] [--no-handover]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]</code></pre>
@@ -566,7 +566,10 @@ check     verify a front certificate (doc/certificate-format.md) and print
           (a `central` block) states the front for the central tables that
           agree with them, CentralCert.check_sound_listed; its bounds of the
           kind price-central are verified on the listed flights,
-          CentralCert.checkPrice_sound_listed
+          CentralCert.checkPrice_sound_listed. A gap of the kind split is
+          closed by a tree of case splits on the numbers of landings in the
+          cities, each case by a price bound with charges on the landings
+          (Theorem 8.15), CentralCert.checkSplit_sound_listed
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno&lt;n&gt;n&lt;t&gt;t&lt;p&gt;pMulti.pddl)
@@ -642,6 +645,15 @@ Solver (front):
   --stats-json FILE    write the statistics, the front and one record per gap
                        (the bound that closes it and the bounds computed) to
                        FILE as one JSON object (doc/stats-json.md)
+  --splits FILE        non-symmetric instances under the hub triangles (T): read
+                       trees of case splits on the landings of the cities
+                       from FILE, one per line as '&lt;level&gt; &lt;tree&gt;' (the tree
+                       as in a `split` gap, doc/certificate-format.md). A gap
+                       that no bound and no price certifies is certified by
+                       a tree at its level whose bound, verified here,
+                       reaches the cost to prove (Theorem 8.15); a tree that
+                       does not is ignored. The solver does not search for
+                       trees (experiments/E22_split finds them)
   --refine-seconds S   non-symmetric instances: stop refining open gaps after
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
@@ -820,6 +832,14 @@ One line per gap that only prices certify.
 <dd>
 Some prices hold only on the instance’s own central flights. The line names the flights they rely on; the front, or these bounds, hold for the central tables that agree with those flights and satisfy (T), and a certificate lists them. The price lines of these bounds end <code>verified on the listed central flights</code>.
 </dd>
+<dt><code>case splits (--splits): N trees read, K gaps certified by one (…)</code></dt>
+<dd>
+With <code>--splits FILE</code> (<a href="#splits">below</a>): the trees read, and the gaps they certify.
+</dd>
+<dt><code>gap between makespans M1 and M2 certified by case splits on the landings of the cities (Theorem 8.15): …</code></dt>
+<dd>
+One line per gap that only a tree of <code>--splits</code> certifies: its bound, its number of cases, and the table it is verified on.
+</dd>
 <dt><code>unproved gap between makespans M1 and M2: closed by the KIND bound, which needs (A1-NS), or (T) and aligned durations</code></dt>
 <dd>
 One line per gap closed by a bound whose assumption the central flights violate.
@@ -873,6 +893,20 @@ plane 2: CI-&gt;c2[0,3]p2 c2-&gt;CI[3,6] CI-&gt;c2[6,9]p3 c2-&gt;CI[9,12] CI-&gt
 <pre class="text"><code>  price bound (Proposition 3.8): no plan has makespan at most 309, so the fastest plan found (310) is the fastest; prices on 17 flights, denominator 7, verified on the least central table that the hub triangles (T) allow
   gap between makespans 310 and 326 certified by the price bound (Proposition 3.8): a plan with makespan &lt; 326 costs at least 96 (achieved: 96; prices on 17 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)</code></pre>
 <p>The denominator is the least that states the prices of the linear program as integers, or one of the supergradient ascent’s where the program stopped at its work limit (<a href="../solver/algorithm.html#nonsymmetric">algorithm</a>).</p>
+<p><span id="splits"><strong>Case splits on the landings.</strong></span> The price bound (<a href="../proofs.html#node-proposition-3-8" title="Theory note, §3">Proposition 3.8</a> <span class="badge ok">machine-checked</span>) holds for fractional plans, so on some gaps no prices reach the cost to prove, while every plan does. A plan’s number of landings in a city, over all its planes, is a whole number. A <em>tree of case splits</em> uses this: a branch splits the plans by their number of landings in a city <span class="math inline">\(x\)</span>, at most <span class="math inline">\(k\)</span> or at least <span class="math inline">\(k + 1\)</span>, and a leaf closes its case by a price bound with charges on the landings (<a href="../proofs.html#node-proposition-8-14" title="Theory note, §8">Proposition 8.14</a> <span class="badge ok">machine-checked</span>). The two cases of a branch cover every plan, so a tree closes its gap when every leaf does (<a href="../proofs.html#node-theorem-8-15" title="Theory note, §8">Theorem 8.15</a> <span class="badge ok">machine-checked</span>). <code>zeno</code> does not search for trees. <code>--splits FILE</code> reads them, one per line as <code>&lt;level&gt; &lt;tree&gt;</code>, with the tree written as in a <code>split</code> gap of a certificate (<a href="../solver/certificates.html#specification">format</a>). <code>zeno</code> verifies each tree with the checkers’ evaluation on the least central table that (T) allows, and uses it for a gap that no bound and no price certifies; a tree that does not reach the gap’s cost is ignored. Nothing is done when the central flights violate (T), and the option is refused on symmetric instances. Experiment E22 finds trees by linear programs outside <code>zeno</code> (<a href="../results.html#split">results</a>). On <code>lean/test/instances/v2split.dat</code> (<span class="math inline">\(d = (3, 8)\)</span>, <span class="math inline">\(\bar d = (7, 4)\)</span>, <span class="math inline">\(c = (8, 3)\)</span>, a central flight of 10, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>), the gap between makespans 24 and 26 stays open without a tree:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-d</span> lean/test/instances/v2split.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre class="text"><code>non-symmetric instance: 3 achieved points; fastest makespan certified; 1 of 2 gaps certified; the front is a bracket
+  …
+  unproved gap between makespans 24 and 26: closed by the balanced bound, which needs (A1-NS), or (T) and aligned durations</code></pre>
+<p><code>lean/test/instances/v2split.splits</code> holds one tree at level 25: at most 2 landings in city 1, or at least 3, each case closed by a leaf.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-d</span> lean/test/instances/v2split.dat <span class="at">--splits</span> lean/test/instances/v2split.splits <span class="at">--certificate</span> split.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre class="text"><code>non-symmetric instance: 3 achieved points; fastest makespan certified; 2 of 2 gaps certified; the front is exact, assuming T
+  …
+  case splits (--splits): 1 tree read, 1 gap certified by one (verified on the least central table that the hub triangles (T) allow)
+  …
+  gap between makespans 24 and 26 certified by case splits on the landings of the cities (Theorem 8.15): a plan with makespan &lt; 26 costs at least 27 (achieved: 27; 2 cases, each closed by a price bound with charges on the landings (Proposition 8.14), verified on the least central table that the hub triangles (T) allow; the tree was read from --splits)
+  …</code></pre>
+<p>The certificate holds the tree in a gap of the kind <code>split</code>, and both checkers verify it (<a href="#check">below</a>).</p>
 </section>
 <section id="solver-options" class="level3">
 <h3 class="anchored" data-anchor-id="solver-options">Solver options</h3>
@@ -911,6 +945,10 @@ Print instead the front of the plans without hand-over, in which no passenger ch
 <dd>
 Write a certificate of the front to <code>FILE</code> (<a href="../solver/certificates.html">format</a>): version 1 for symmetric instances, version 2 for non-symmetric ones. Implies building the plans. When no certificate can state the front, <code>zeno</code> stops with an error <code>zeno: no certificate: …</code> that says why: a symmetric front with a gap that needs the forest bound and central flights that satisfy neither (A1) nor (AΔ); a bracket with open gaps or an uncertified fastest makespan; or a work bound that no certificate can state (<a href="#front">above</a>). A version 2 certificate lists the central flights its plans fly, if any.
 </dd>
+<dt><code>--splits FILE</code></dt>
+<dd>
+Non-symmetric instances under the hub triangles (T): read trees of case splits on the landings of the cities from <code>FILE</code>, one per line as <code>&lt;level&gt; &lt;tree&gt;</code>, and certify with them the gaps that no bound and no price certifies (<a href="#splits">above</a>). Each tree is verified first; one that does not reach its gap’s cost is ignored. <code>zeno</code> does not search for trees. Errors: <code>cannot open FILE</code>, <code>--splits is for non-symmetric instances</code>.
+</dd>
 <dt><code>--stats</code></dt>
 <dd>
 Print solver statistics on stderr:
@@ -941,7 +979,7 @@ seconds: table 4.084e-06, bracket 3.9708e-05, chains 0, exact 0, plans 6.6083e-0
 <dl>
 <dt><code>--stats-json FILE</code></dt>
 <dd>
-Write the same statistics to <code>FILE</code> as one JSON object, with the front, whether it is certified, and one record per gap: the bound that closes it and every bound computed for it. For symmetric instances each gap also gives the relaxation <span class="math inline">\(L\)</span> at its level and whether it lies below the front there (the gap then needs the forest bound); for non-symmetric ones, the relaxed, roles, Lagrangian and balanced bounds and the search, and the flights facts. The schema and what each field establishes are in <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/stats-json.md"><code>doc/stats-json.md</code></a>. Standard output carries the front, so <code>-</code> is refused. The option changes neither the output nor the certificate.
+Write the same statistics to <code>FILE</code> as one JSON object, with the front, whether it is certified, and one record per gap: the bound that closes it and every bound computed for it. For symmetric instances each gap also gives the relaxation <span class="math inline">\(L\)</span> at its level and whether it lies below the front there (the gap then needs the forest bound); for non-symmetric ones, the relaxed, roles, Lagrangian and balanced bounds and the search, the tree of a <code>split</code> gap, and the flights facts. The schema and what each field establishes are in <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/stats-json.md"><code>doc/stats-json.md</code></a>. Standard output carries the front, so <code>-</code> is refused. The option changes neither the output nor the certificate.
 </dd>
 <dt><code>--refine-seconds S</code></dt>
 <dd>
@@ -956,8 +994,8 @@ Turn algorithmic optimisations on or off, for ablation: <code>name=on|off,...</c
 </section>
 <section id="check" class="level2">
 <h2 class="anchored" data-anchor-id="check"><code>check</code>: verify a certificate</h2>
-<div class="sourceCode" id="cb22"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> tests/golden/data/lpt-counterexample.dat <span class="at">--certificate</span> lpt.cert</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> check lpt.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> tests/golden/data/lpt-counterexample.dat <span class="at">--certificate</span> lpt.cert</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> check lpt.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>certificate accepted, assuming S</code></pre>
 <p><code>zeno check</code> reads a certificate of either version and verifies the four obligations of the <a href="../solver/certificates.html">format</a>. On success it prints <code>certificate accepted, assuming</code> and the assumptions the accepted obligations needed. A line follows that explains each of <code>A1|AD</code>, <code>T+AL</code>, <code>T</code> and <code>H</code>, and one for a certificate that lists central flights:</p>
 <dl>
@@ -975,7 +1013,11 @@ The version 2 kinds <code>roles</code>, <code>lagrangian</code>, <code>balanced<
 </dd>
 <dt><code>T</code></dt>
 <dd>
-<code>fastest work</code>, the <code>price</code> bounds and the <code>price-central</code> bounds. The prices of <code>price</code> are verified on the least central table that the hub triangles (T) allow; those of <code>price-central</code> on the listed central flights, with the least durations that (T) allows for the other pairs.
+<code>fastest work</code>, the <code>price</code> bounds, the <code>price-central</code> bounds and the <code>split</code> bounds. The prices of <code>price</code> are verified on the least central table that the hub triangles (T) allow; those of <code>price-central</code> on the listed central flights, with the least durations that (T) allows for the other pairs. On a certificate with <code>split</code> bounds, the line cites <code>CentralCert.checkSplit_sound_listed</code> (<a href="../proofs.html#node-theorem-8-15" title="Theory note, §8">Theorem 8.15</a> <span class="badge ok">machine-checked</span>).
+</dd>
+<dt><code>split: …</code></dt>
+<dd>
+The certificate has gaps of the kind <code>split</code>: their number and their cases in all. The two cases of a split cover every plan, and each case is closed by a price bound with charges on the landings, verified on the same table as <code>price</code> (or <code>price-central</code>). The kind needs <code>T</code> or <code>T+AL</code>: without either, the certificate is rejected (<code>the split bound needs assumption T or   T+AL</code>), as it is when a tree is not at the level <span class="math inline">\(M_{i+1} - 1\)</span>, when a case does not verify, or when the least bound of its cases is below the cost to prove.
 </dd>
 <dt><code>H</code></dt>
 <dd>
@@ -991,13 +1033,13 @@ The certificate lists central flights. The plans fly them with the listed durati
 </section>
 <section id="pddl" class="level2">
 <h2 class="anchored" data-anchor-id="pddl"><code>pddl</code>: write a PDDL problem</h2>
-<div class="sourceCode" id="cb24"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3            <span class="co"># writes zeno10n8t3pMulti.pddl</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-O</span> p.pddl <span class="at">--no-front</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3            <span class="co"># writes zeno10n8t3pMulti.pddl</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-O</span> p.pddl <span class="at">--no-front</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Writes the instance as a PDDL 2.1 problem for the domain <code>pddl/multi-zeno-travel.pddl</code> (<a href="../instances/pddl.html">PDDL page</a>). The default file name is <code>zeno&lt;n&gt;n&lt;t&gt;t&lt;p&gt;pMulti.pddl</code>; <code>-O FILE</code> sets it. For a symmetric instance the front is solved and appended as comments, unless <code>--no-front</code>; it is left out, with a warning, when the central flights satisfy neither (A1) nor (AΔ) and a gap needs the forest bound. Non-symmetric problems are written without a front.</p>
 </section>
 <section id="generate" class="level2">
 <h2 class="anchored" data-anchor-id="generate"><code>generate</code>: write a data file</h2>
-<div class="sourceCode" id="cb25"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>20 17 14 10
 10 14 17 20</code></pre>
 <p>Writes the instance that the options describe as a data file for <code>-d</code>: durations then costs for a symmetric instance, or C<sub>I</sub>-side durations, C<sub>G</sub>-side durations, costs otherwise, then the <code>central</code> block if the instance has a central-flight table. Without <code>-O FILE</code> it writes to standard output. <code>-t</code> and <code>-p</code> are validated but not written. Reading the output back with <code>-d</code>, without <code>-r</code>, gives the same instance.</p>

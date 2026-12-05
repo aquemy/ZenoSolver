@@ -223,12 +223,13 @@ the fastest point and close gaps, and the bracket can close into an exact front
 often the whole front is certified over $n$, $p$ and $t$ ([coverage](results.qmd#coverage)), and
 what the plans through central flights add when $t = p + 1$
 ([one passenger more than planes](results.qmd#run-configs)) and when $t \ge p + 2$
-([two passengers or more beyond the planes](results.qmd#thread-configs)).
+([two passengers or more beyond the planes](results.qmd#thread-configs)), and how many gaps
+that no prices close a tree of case splits on the landings closes ([case splits](results.qmd#split)).
 
 Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
 Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}},
 {{< node "Theorem 8.10" >}}, {{< node "Theorem 8.11" >}}, {{< node "Theorem 8.12" >}},
-{{< node "Theorem 8.13" >}}). An aligned
+{{< node "Theorem 8.13" >}}, {{< node "Theorem 8.15" >}}). An aligned
 instance whose central flights violate (A1-NS) is on the
 [known fronts](instances/known-fronts.qmd#checked) page.
 
