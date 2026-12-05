@@ -21,7 +21,8 @@ by steps, from `C_G`; the `p + r` tracks do not meet, and at most `p` of them en
 of a plane. The others end where a plane leaves `C_I`: they are threads.
 
 The legs from a location to itself are removed first (`dropLoops`), so that every leg lasts at
-least `1` under `Network.Positive`: the thread paper ignores these flights.
+least `1` under `Network.Positive`, and every leg of duration `0` climbs for the rank of
+`Network.ZeroAcyclic`: the thread paper ignores these flights.
 
 ## Main definitions
 
@@ -290,11 +291,11 @@ theorem routeLandings_eq_sum_map : ∀ L : List (Leg n t),
     cases dst <;> simp [routeLandings, Loc.cities, ih]
 
 /-- **Lemma 1.2(b), on legs (the threads of a plan).** A feasible plan with `p` planes and
-`p + r` passengers, without leg from a location to itself, in a network whose flights between
-different locations last at least `1`, gives a sound thread system of size `r` on its legs: all
+`p + r` passengers, without leg from a location to itself, in a network whose flights of
+duration `0` between different locations form no closed walk, gives a sound thread system of size `r` on its legs: all
 of them are live, they arrive by the makespan of the plan, and their landings are those of the
 plan. -/
-theorem Feasible.exists_threadSys (hpos : N.Positive) {P : Plan n (p + r) p}
+theorem Feasible.exists_threadSys (hpos : N.ZeroAcyclic) {P : Plan n (p + r) p}
     (hP : Feasible N P) (hnl : ∀ k, ∀ ℓ ∈ P k, ℓ.src ≠ ℓ.dst) :
     ∃ S : ThreadSys n (p + r) p r (PlanIdx P), S.OK N (planMakespan P) ∧
       S.landings = planLandings P := by
@@ -328,7 +329,7 @@ theorem Feasible.exists_threadSys (hpos : N.Positive) {P : Plan n (p + r) p}
   refine ⟨⟨planLeg P, univ, planSucc P, fun k => ⟨k, ⟨0, hlen k⟩⟩, T⟩, ⟨?_, ?_⟩, ?_⟩
   · refine
       { flies := fun b _ => hfl b
-        pos := fun b _ => ?_
+        pos := ?_
         bound := fun b _ => ?_
         succ_live := fun _ _ _ => ⟨Finset.mem_univ _, Finset.mem_univ _⟩
         sink := ?_
@@ -341,10 +342,14 @@ theorem Feasible.exists_threadSys (hpos : N.Positive) {P : Plan n (p + r) p}
         head := hhead
         last := hlast
         nodup := hnodup }
-    · obtain ⟨τ, hτ, harr⟩ := hfl b
-      have := hpos _ _ (hnl b.1 _ (planLeg_mem b)) τ hτ
-      dsimp only
-      omega
+    · obtain ⟨ρ, hρ⟩ := hpos
+      refine ⟨ρ, fun b _ => ?_⟩
+      obtain ⟨τ, hτ, harr⟩ := hfl b
+      rcases Nat.eq_zero_or_pos τ with rfl | hpos'
+      · exact Or.inr (hρ _ _ (hnl b.1 _ (planLeg_mem b)) hτ)
+      · left
+        dsimp only
+        omega
     · exact (arr_le_endTime (P b.1) .ci 0 (hP.planes b.1).route (fun ℓ hℓ => by
         obtain ⟨τ, -, h⟩ := (hP.planes b.1).flies ℓ hℓ
         omega) _ (planLeg_mem b)).trans (endTime_le_planMakespan P b.1)

@@ -64,6 +64,8 @@
 | [Theorem 5.27 (the makespan is a longest walk)](#node-theorem-5-27) | [machine-checked]{.badge .ok} | §5 | `thm-thread-longest-walk` |
 | [Theorem 5.28 (the thread configurations form a finite family)](#node-theorem-5-28) | [machine-checked]{.badge .ok} | §5 | `thm-thread-finite` |
 | [Example 5.29 (a front computed from the family)](#node-example-5-29) | [machine-checked]{.badge .ok} | §5 | `ex-thread-front-computed` |
+| [Theorem 5.30 (flights of duration 0)](#node-theorem-5-30) | [machine-checked]{.badge .ok} | §5 | `thm-thread-zero-flights` |
+| [Example 5.31 (an instance with a zero flight)](#node-example-5-31) | [machine-checked]{.badge .ok} | §5 | `ex-thread-zero-flight` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |

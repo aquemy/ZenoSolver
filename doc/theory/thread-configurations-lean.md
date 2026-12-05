@@ -31,6 +31,14 @@ computable list of the configurations and the computed front (`ThreadConfig.enum
 evaluated by the kernel (`ThreadExamples.Shuttle.isParetoFront_one`). In the note: Definition 5.26, Theorems
 5.27 and 5.28, Example 5.29. The parts of this document written before say "later" or "not planned" for them.
 
+**Flights of duration 0 (2026-12-05).** `Network.Positive` is weakened to `Network.ZeroAcyclic`: the flights of
+duration 0 between two different locations form no closed walk (Theorem 5.30 of the note,
+`Feasible.exists_threadConfig_of_zeroAcyclic` and the forms of the corollary with the same suffix). The field
+`pos` of `ThreadSys.Base` now says that every live leg lasts at least 1 or climbs for a rank of the locations;
+`ThreadSys.OK.exists_key` replaces "the time increases along `succ`". With a closed walk of flights of duration
+0 the forward loop (S2) can detach a closed tour from a plane, and the statement is open there; an exhaustive
+search of plans (`doc/theory/checks/zero_duration_search.py`) found no counterexample.
+
 **Not machine-checked:** the flow lemmas of the paper as they are written, the counts of Corollary 3.3 (§4).
 This document chooses the route, gives the statements that the Lean
 files will prove and their order, and says what the kernel will and will not have checked at the end. Lean files

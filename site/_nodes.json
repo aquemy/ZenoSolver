@@ -447,6 +447,20 @@
 "class": "ok",
 "where": "§5"
 },
+"Theorem 5.30": {
+"anchor": "node-theorem-5-30",
+"title": "Theorem 5.30 (flights of duration 0)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Example 5.31": {
+"anchor": "node-example-5-31",
+"title": "Example 5.31 (an instance with a zero flight)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",
