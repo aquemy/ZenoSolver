@@ -265,6 +265,12 @@ struct PriceProgram
     /// the target: no prices do, up to the floating-point arithmetic of the
     /// program. It is a reason to stop searching, not a statement about the instance.
     bool finished = false;
+    /// With a target, when the program was solved to its optimum: that optimum,
+    /// the best price bound at the level in real prices, in floating point. Every
+    /// plan within the level costs at least this much, up to the arithmetic of
+    /// the program: it is a direction for a search (ThreadTarget::costFloor), not
+    /// a bound that anything states.
+    std::optional<double> optimum;
     int pivots = 0;                  ///< simplex pivots
     int evaluations = 0;             ///< verified evaluations (evaluatePrice) run
     /// Work done: per pivot, twice the square of the number of rows, and the
@@ -340,6 +346,7 @@ struct PriceSearch
     bool program = false;            ///< the linear program ran (PriceProgram::ran)
     bool byProgram = false;          ///< the proof is the program's
     bool programFinished = false;    ///< PriceProgram::finished: the ascent was not run
+    std::optional<double> optimum;   ///< PriceProgram::optimum
     int pivots = 0;                  ///< simplex pivots of the program
 };
 

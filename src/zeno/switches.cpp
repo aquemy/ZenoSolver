@@ -29,6 +29,7 @@ const std::vector<Entry>& registry()
         {"price-central", &Switches::priceCentral},
         {"one-plane", &Switches::onePlane},
         {"run-configs", &Switches::runConfigs},
+        {"thread-configs", &Switches::threadConfigs},
     };
     return entries;
 }

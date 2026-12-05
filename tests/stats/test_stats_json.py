@@ -26,6 +26,7 @@ ROOT = HERE.parent.parent
 ZENO = os.environ.get("ZENO")
 INSTANCES = ROOT / "lean" / "test" / "instances"
 ALIGNED = ROOT / "tests" / "aligned"
+THREADS = ROOT / "tests" / "thread-configs"
 GOLDEN = ROOT / "tests" / "golden"
 
 # Proposition 5.7 of the theory note: d = (3, 19), dbar = (3, 11), c = (5, 1), t = 7, p = 4.
@@ -295,6 +296,45 @@ class StatsJson(unittest.TestCase):
                       ["-n", "2", "-t", "2", "-p", "1", "-d", str(ALIGNED / "example-5-10.dat")]):
             data, _, _ = self.solve(other, certificate=False)
             self.assertFalse(data["run_configurations"]["applied"], other)
+
+    # (3c) t = p + 2 with a central table that violates (A1-NS): the thread configurations add points.
+    def test_thread_configurations(self):
+        # Example 4.4 of doc/theory/guarantees.md: the point (15, 22) needs a central flight.
+        args = ["-n", "5", "-t", "4", "-p", "2", "-d", str(THREADS / "example-4-4.dat")]
+        data, _, run = self.solve(args, certificate=False)
+        self.check_common(data, args)
+        self.assertEqual([(q["cost"], q["makespan"]) for q in data["front"]],
+                         [(54, 12), (45, 14), (36, 16), (27, 18), (18, 20), (15, 22), (0, 24)])
+        threads = data["thread_configurations"]
+        self.assertEqual(set(threads), {"applied", "searched", "fastest_searched", "gaps_searched", "route_sets", "timetables", "work",
+                                        "complete", "route_cities", "sets_cut", "work_cut", "rejected", "points", "seconds"})
+        self.assertTrue(threads["applied"] and threads["searched"] and threads["complete"])
+        self.assertEqual((threads["fastest_searched"], threads["gaps_searched"], threads["points"], threads["rejected"], threads["sets_cut"],
+                          threads["work_cut"], threads["route_cities"]), (False, 1, [5], 0, 0, False, 10))
+        self.assertEqual(data["run_configurations"]["central_points"], [5])
+        self.assertFalse(data["run_configurations"]["applied"])
+        # They add no bound: the work bound and prices certify, as they would any achieved point.
+        self.assertTrue(data["certified"])
+        self.assertEqual((data["fastest"]["kind"], {g["kind"] for g in data["gaps"]}), ("work", {"price"}))
+        self.assertIn("1 of the 7 achieved points is the plan of a thread configuration", run.stderr.decode())
+        # The certificate lists the central flight that the plan flies.
+        self.solve(args, certificate=True)
+        self.assertRegex((self.dir / "front.cert").read_text(), r"central 1\n\d \d \d\n")
+        # Two runs give the same search.
+        again, _, _ = self.solve(args, certificate=False)
+        self.assertEqual({k: v for k, v in again["thread_configurations"].items() if k != "seconds"},
+                         {k: v for k, v in threads.items() if k != "seconds"})
+        # The switch off: the plans without central flight, a bracket, nothing searched.
+        off, _, _ = self.solve(args, certificate=False, extra=["--switches", "thread-configs=off"])
+        self.assertEqual(len(off["front"]), 6)
+        self.assertFalse(off["certified"])
+        self.assertFalse(off["thread_configurations"]["applied"] or off["thread_configurations"]["searched"])
+        self.assertEqual(off["thread_configurations"]["points"], [])
+        # A front that the bounds certify is not searched; t = p + 1 is the run configurations'.
+        data, _, _ = self.solve(["-n", "2", "-t", "4", "-p", "2", "-d", str(ALIGNED / "example-5-10.dat")], certificate=False)
+        self.assertTrue(data["thread_configurations"]["applied"] and not data["thread_configurations"]["searched"])
+        data, _, _ = self.solve(["-n", "2", "-t", "3", "-p", "2", "-d", str(ALIGNED / "example-5-10.dat")], certificate=False)
+        self.assertFalse(data["thread_configurations"]["applied"])
 
     def test_open_gaps(self):
         # Without refinement, Proposition 5.7 keeps open gaps; stderr reports their lower bounds.

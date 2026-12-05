@@ -1,0 +1,29 @@
+{
+  "binaries": {
+    "build/experiments/bin/zeno-check": "8f6a629358f59b57b4c0a2accd8496901096b411b31a0ca2c3e08e4f8daba39c",
+    "build/experiments/bin/zeno-e21": "95b5e53e6191b258ad7306de24677df9e5b5081e87a3ccda8c25fc5f9daffda8"
+  },
+  "claim": "exp-e21-thread-configs",
+  "cpus": 16,
+  "created_at": "2026-12-05T04:33:53+00:00",
+  "experiment": "E21_thread_configs",
+  "figures": [
+    "E21_thread_configs/thread_configs.png",
+    "E21_thread_configs/thread_configs.svg"
+  ],
+  "git_dirty": false,
+  "git_sha": "f8d42ba7d506640f899a61f57fe61bd0dac9a080",
+  "host": "proofs-ws.local",
+  "passed": true,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "runtime_s": 10876.0,
+  "seed": 0,
+  "versions": {
+    "cxx": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "lean": "leanprover/lean4:v4.36.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "python": "3.13.11"
+  }
+}

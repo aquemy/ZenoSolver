@@ -35,6 +35,12 @@ struct SolveOptions
     /// RunConfigOptions::work in zeno/run_configs.hpp): timetables solved plus
     /// route extensions tried. It does not read the clock.
     std::uint64_t runWork = 2'000'000;
+    /// Work limits of the search of the thread configurations (t >= p + 2;
+    /// ThreadConfigOptions::work and setWork in zeno/thread_configs.hpp): route
+    /// extensions and sets of routes tried plus timetables solved, in all and
+    /// for the blocks of one set of routes. They do not read the clock.
+    std::uint64_t threadWork = 3'000'000;
+    std::uint64_t threadSetWork = 100'000;
     /// Work limit of the linear programs of the prices of one instance (switch
     /// price-program), in the units of PriceProgram::work (zeno/flights.hpp;
     /// measured at about 0.5 ns each on an Apple M-series, -O3, so about 1 s

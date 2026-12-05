@@ -94,6 +94,7 @@ add_library(zeno_core STATIC
     src/zeno/reduce.cpp
     src/zeno/roles.cpp
     src/zeno/run_configs.cpp
+    src/zeno/thread_configs.cpp
     src/zeno/solve.cpp
     src/zeno/stats_json.cpp
     src/zeno/step_function.cpp

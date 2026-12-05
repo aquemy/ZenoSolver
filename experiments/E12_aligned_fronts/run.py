@@ -158,8 +158,9 @@ def write_data(path: Path, job, with_central=True) -> list[str]:
 
 # The experiment measures zeno's bounds on the points of the plans without central flight, as the solver was
 # when it was run. Since then zeno also flies central flights when t = p + 1 (the run configurations, measured
-# in E17); the switch keeps them out, so that a rerun repeats the committed results.
-PLANS = ["--switches", "run-configs=off"]
+# in E17) and when t >= p + 2 (the thread configurations, measured in E21); the switches keep them out, so that
+# a rerun repeats the committed results.
+PLANS = ["--switches", "run-configs=off,thread-configs=off"]
 
 
 def run_zeno(job, tmp: Path, with_central=True):
