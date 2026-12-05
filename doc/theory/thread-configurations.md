@@ -26,10 +26,15 @@ simple return threads, whose makespan is the longest path of its precedence grap
 5. shows by the smallest examples met that none of the natural restrictions of the family holds (§4.5): threads
    without common city, without common flight, on different planes, with one flight per plane, or all equal.
 
-**Nothing here is machine-checked.** §3 is proved on paper from the flow model of the general paper and §7 of the
-guarantees paper, which are not machine-checked either. The computations of §4 and §6 check the statements on
-samples with at most four cities (five in one example); they are not proofs, and no statement of §3 rests on one.
-"The note" is `doc/theory/exact-front.md`.
+**The proof of §3 is the first, exploratory proof, and it is not machine-checked.** It is written on the flow
+model of the general paper and §7 of the guarantees paper, which are not machine-checked either. The statements
+of Theorem 3.2 and Corollary 3.3 are machine-checked, by another proof: Theorem 5.24 and Corollary 5.25 of the
+note, proved on the legs of a plan in `lean/ZenoFront/Threads/`. **The proof to read and to cite is the one of the
+note** (its steps A1 to A3 and B0 to B7, each with its Lean declarations; `doc/theory/thread-proof-for-paper.md`
+has it at two shorter lengths). The end of §3 says how the two proofs correspond and what the flow proof assumes
+that the proof on legs does not. The computations of §4 and §6 check the statements on samples with at most four
+cities (five in one example); they are not proofs, and no statement of §3 rests on one. "The note" is
+`doc/theory/exact-front.md`.
 
 ## 0. Summary
 
@@ -43,8 +48,8 @@ has cycles).
 | Lemma 1.2: a plane flow $Y$ has a plan with $p + r$ passengers iff it has a thread system of size $r$ | flights at least 1 | proved (Lemma 7.1 of the guarantees paper, restated) |
 | Definition 2.1: thread configurations; the makespan is a longest path | — | definition |
 | Lemma 3.1: a plan with $t = p + r$ gives one, with landings among its own, whose $r$ threads each visit every location once | flights at least 1 | proved on paper; the reduction ran on 31,234 plans (§4.2, §4.3) |
-| Theorem 3.2: (a) a thread configuration with a timetable is flown by a plan; (b) every plan with $t = p + r$ is weakly dominated by one, with landings among the plan's | flights at least 1, $c \ge 0$; (b): (AΔ) | proved on paper; checked on 1,674 least makespans and 683 fronts, 1,593 points (§4.1), and the reduction on 31,234 plans (§4.2, §4.3) |
-| Corollary 3.3: the front for $t = p + r$ is the Pareto set of a finite list of configurations | (AΔ), flights at least 1, $c \ge 0$ | proved on paper |
+| Theorem 3.2: (a) a thread configuration with a timetable is flown by a plan; (b) every plan with $t = p + r$ is weakly dominated by one, with landings among the plan's | flights at least 1, $c \ge 0$; (b): (AΔ) | proved on paper; checked on 1,674 least makespans and 683 fronts, 1,593 points (§4.1), and the reduction on 31,234 plans (§4.2, §4.3); the statement is machine-checked, by the proof on legs (§3.1) |
+| Corollary 3.3: the front for $t = p + r$ is the Pareto set of a finite list of configurations | (AΔ), flights at least 1, $c \ge 0$ | proved on paper; the statement is machine-checked, by the proof on legs (§3.1) |
 | Candidate (ii), exchange of ends at a common city, the planes kept | — | false (Example 4.3); not needed |
 | Restricted families (no common city, no common flight, no plane on two threads, one flight per plane, equal routes) | — | each loses a least makespan (Examples 4.4 to 4.7) |
 
@@ -310,6 +315,59 @@ which routes occur; it does not say that the $r$ routes are equal, or disjoint (
 alone part (b) is not proved, as for $r = 1$: a direct flight need not be a shortest route. With $r = 0$ the family
 is the $p$ planes without block, and Theorem 3.1 of the guarantees paper is the statement; with $p = 1$ there is one
 block, and Corollary 5.18 of the note gives the front without (AΔ).
+
+### 3.1 The flow proof and the proof on legs
+
+The proof above was the first one. The proof that is machine-checked is the proof of Theorem 5.24 of the note,
+on legs: steps A1 to A3 for (a) and B0 to B7 for (b). It proves Theorem 3.2 and Corollary 3.3 as stated on the
+plans of Definition 1.2 of the note, for every $p \ge 0$ and $r \ge 0$. It does not prove Lemma 1.2 and Lemma 3.1
+as they are written, which are statements about flows; it proves their counterparts on legs. The two proofs have
+the same plan, and correspond as follows.
+
+**Objects.**
+
+| Flow proof (this paper) | Proof on legs (the note) |
+|---|---|
+| a plan is a pair $(Y, C)$ of integral flows on $N_M$ | a plan is the lists of legs of Definition 1.2; each leg keeps its plane and its position, and "the next leg of the plane" is a partial injection (B1) |
+| a node $(a, \tau)$ at which a thread turns | a *stop*: a leg $x$ that has a next leg $o$; the plane is in $\mathrm{dst}(x)$ from $\mathrm{arr}(x)$ to $\mathrm{dep}(o)$ |
+| a thread: a path of $H(Y)$ from $(C_G, M)$ to $(C_I, 0)$ without repeated node | a thread: a list of stops without repetition, the first arriving in $C_G$, the next leg of the last leaving $C_I$ |
+| a flight arc used forward, with the forward waiting arcs before it | a *flight step* from $x$ to $o$: the thread flies the leg $o$, after the wait of the plane from $\mathrm{arr}(x)$ to $\mathrm{dep}(o)$ |
+| a sequence of reversed waiting arcs | a *wait back* from $x$ to a stop $y$ with $\mathrm{dst}(y) = \mathrm{src}(o)$ and $\mathrm{arr}(y) \le \mathrm{dep}(o)$ |
+| the packing condition: an arc is used forward by at most $Y(a)$ threads | no stop occurs twice in the $r$ lists. This is stronger (two planes on one arc are two legs), it is what a plan gives, and a list that loses elements keeps it |
+| a *simple* thread: its nodes at each location are consecutive | two stops of a thread that arrive at one location are consecutive and joined by a wait back (B5) |
+| a *run*: a maximal sub-path of flight arcs and forward waits | consecutive flight steps: consecutive legs of one plane |
+
+**Steps.**
+
+| Flow proof | Proof on legs | Difference |
+|---|---|---|
+| Lemma 1.2(b): $Y - C$ is $r$ paths and closed walks (Lemma 7.1 of the guarantees paper) | B2: the tracks of a partial injection $\psi$ on the legs, from the last leg of every passenger's chain; a count of the tracks that end at the last leg of a plane | no flow is decomposed; the closed walks are the parts of $\psi$ on no chosen track, and are never formed |
+| Lemma 1.2(a): $C = Y - \sum_k \chi_{P_k}$ is a passenger flow | not proved for a general thread system. Only the systems of configurations need passengers: A2, A3, a partial injection on the ways of the planes | — |
+| Lemma 3.1, case $\tau_2 \le \tau_1$: replace the part $Q$ of the thread by reversed waiting arcs | B3 (i), *shortcut back*: delete the stops between $x$ and $y$ | the condition is on the plane of $x$: $y$ arrives where its next leg leaves, no later |
+| Lemma 3.1, case $\tau_2 > \tau_1$: $Y'' = Y' - \chi_Q + \chi_W$, and the six arc cases of the packing condition | B3 (ii), *forward loop*: the steps from $x$ to $y$ are contracted one after the other; a contraction changes the next leg at two legs | the planes are re-routed explicitly; the packing condition needs no case |
+| Lemma 3.1, the minimal pair (flight arcs of $Y'$, then of the threads) | B4: induction on (live legs, stops, $\sum (M - \mathrm{dep})$) | the third number is for the delay, which Lemma 3.1 does not have |
+| Theorem 3.2(b), the properties of the runs | B5: the flown legs of a normal system | same statement, on legs |
+| Step 1: each run on one plane, by a decomposition of a flow with contracted runs | nothing: consecutive flight steps are consecutive legs of one plane by definition | — |
+| Step 2: every run is replaced by one direct flight, and every plane gets a new route; (AΔ) for the runs and for the ways | no run is replaced. B6, B7: (AΔ) for the ways of the planes between two flown legs only | the routes of the configuration obtained may have more flights than those of the flow proof; both are thread configurations |
+| Step 3: if a new thread waits forward between two flights, two runs have merged; iterate Steps 1 and 2 | B3 (iii), *delay*: if a plane waits between two legs that a thread flies, the first is flown later; (N3) is "no thread waits forward", the inequality of the routes | one induction (B4) instead of an iteration around Steps 1 and 2 |
+| Theorem 3.2(a): the paths $P_k$ of a configuration and Lemma 1.2(a) | A1 to A3 | — |
+
+**What the flow proof assumes and the proof on legs does not.**
+
+1. *The plan–flow correspondence*: that the feasible plans of makespan at most $M$ are the pairs $(Y, C)$ of
+   integral flows on $N_M$ with $C \le Y$ on the flight arcs, with the same landings and makespan. Both
+   directions are used (a plan gives flows in Lemma 1.2(b), flows give a plan in Lemma 1.2(a) and at the end of
+   Theorem 3.2(b)), and each hides a decomposition of flows into routes of planes and of passengers. It is taken
+   from the guarantees paper and is not machine-checked; §7 names it as the first place where an error could
+   hide. The proof on legs starts from Definition 1.2 of the note and ends on it.
+2. *Lemma 7.1 of the guarantees paper*, the decomposition of $Y - C$ into paths and closed walks.
+3. *No flight from a city to itself*: the flow proof ignores them, since $N_M$ must have no cycle. The proof on
+   legs allows them, with any duration, and deletes such legs first (B0).
+4. *$p \ge 1$ and $r \ge 1$.* The proof on legs has $p, r \ge 0$.
+
+Both proofs assume (AΔ) for (b), flights of at least 1 between different locations, and nonnegative costs. What
+the proof on legs does not give: Lemma 1.2(a) for a general thread system, the longest-path formula of §2 for
+the makespan, and the counts of Corollary 3.3.
 
 ## 4. What the data say
 
@@ -626,8 +684,9 @@ formal statement has to delete them first or carry them.
 
 **Open points.**
 
-1. Theorem 3.2(b) under (T) alone (no failure on a small sample, §4.6), and all of §3 in Lean, where there is no
-   flow model. The proof is on paper and was reviewed once.
+1. Theorem 3.2(b) under (T) alone (no failure on a small sample, §4.6). The statements of Theorem 3.2 and
+   Corollary 3.3 are now in Lean (Theorem 5.24 and Corollary 5.25 of the note), by the proof on legs of §3.1;
+   the flow proof of §3 is on paper and was reviewed once.
 2. A shorter list. None of the five restrictions of §4.5 holds. Bounds on the number of flights of a route or of a
    block, as functions of $n$, $p$, $r$, are not known; the samples show short routes.
 3. The family against the flow model for $r \ge 4$ and for more than four cities: only the reduction was run

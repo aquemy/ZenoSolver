@@ -23,6 +23,14 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           checked by simulation; they add points and no bound, and the
           certificate of a front with such a plan lists the central
           flights the plans fly.
+          With two passengers or more beyond the planes (t >= p + 2) and
+          central flights that violate (A1-NS), the achieved points include
+          plans that fly between central cities too (the thread
+          configurations of doc/theory/exact-front.md, Definition 5.23),
+          searched within a work limit where the bounds leave a gap or the
+          fastest point uncertified, each checked by simulation; they add
+          points and no bound, and the certificate of a front with such a
+          plan lists the central flights the plans fly.
           Under the hub triangles (T), a gap or a fastest point that the
           price bound (Proposition 3.8) leaves open on the least central
           table that (T) allows is tried on the instance's own central

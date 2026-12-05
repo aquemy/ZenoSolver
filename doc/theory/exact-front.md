@@ -2073,7 +2073,10 @@ cities, by a family of plans indexed by $r = t - p$. They come from the working 
 = 1$ is Theorem 7.7 of `doc/theory/guarantees.md`). The working paper proves them on integral flows
 in a time-expanded network; that model and its lemmas (its Lemmas 1.2 and 3.1) are not
 machine-checked. Lean proves the statements below directly on the plans of Definition 1.2, by another
-route, described in the proofs: the legs of a plan keep their identity, and no flow is used.
+route: the legs of a plan keep their identity, and no flow is used. The proof of Theorem 5.24 written
+below is the proof that Lean checks, step for step, with the declarations of every step; the working
+paper's proof on flows is an earlier proof of the same statements, and its §3 says how the two
+correspond.
 
 **Definition 5.23 (thread configurations).** Let $p, r \ge 0$. A *thread configuration* for $p$ planes
 and $r$ *return routes* consists of
@@ -2143,73 +2146,412 @@ landings of the plan. So every point of $\mathcal A$ is weakly dominated by a po
 `ThreadSys.OK.exists_threadConfig` (Threads/Extract.lean); `threadPoints_subset_achievable`,
 `Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` (Threads/Front.lean).
 
-*Proof.* (a) The plane of a block flies its ways and its flights at the times of the timetable, each
-way as soon as it can; a way is no leg, one direct flight, or $C_I \to z \to C_G$. The block
-inequalities make this a route from $C_I$ at time 0 to $C_G$, of flights, which ends at the arrival of
-the plane and lands as the configuration says. The flights of the routes are flown empty. The ways of
-a plane are numbered along its block. The passenger who rides the way that ends at the origin of
-$e^k_{i+1}$ gets off there and goes on with the way that begins at the destination of $e^k_i$, on the
-plane that lands with $e^k_i$, which is the same location; $\mathrm{dep}(e^k_{i+1}) \le
-\mathrm{dep}(e^k_i) + \ell^k_i$ says that the first way is over before the second begins. Every flight
-is at one place of one block, so this is a partial injection on the ways. A way without previous way
-is the first way of a plane or the way after the last flight of a route: $p + r$ ways, all starting in
-$C_I$. A way without next way ends in $C_G$. So the ways on the track of each of these $p + r$ ways,
-in order, are a route from $C_I$ to $C_G$ for one passenger; the tracks do not meet, and a way on no
-track is flown empty.
+*Proof.* The proof is the one that the Lean files of `lean/ZenoFront/Threads/` check: steps A1 to A3
+are part (a), steps B0 to B7 part (b). Each step names its declarations; the facts left to Lean without
+a written argument are listed after step B7. The proof works on the legs of a plan: no flow and no
+time-expanded network is used. (The working paper proves the same statements on flows; how the two
+proofs correspond is in its §3.)
 
-(b) *Legs.* A leg from a location to itself can be removed from a plan: the plan stays feasible, ends
-no later and loses a landing. So every leg lasts at least 1. Take the legs of the plan with their
-plane and position, and call *next leg* of a leg the next one of its plane. A *stop* is a leg $x$ with
-a next leg $o$. A *step* from a stop $x$ to a stop $y$ is a *flight*, $y = o$, or a *wait back*: $y$
-arrives where $o$ leaves, no later than $o$ leaves. A *thread* is a list of stops, each followed by a
-step, the first arriving in $C_G$ and the next leg of the last leaving $C_I$. A *thread system* is
-$r$ threads in which no stop occurs twice.
+*Conventions.* For a leg $x$, $\mathrm{src}(x)$, $\mathrm{dst}(x)$, $\mathrm{dep}(x)$ and
+$\mathrm{arr}(x)$ are its origin, its destination, its departure and its arrival. Routes are those of
+Definition 1.2; the *end* of a route from $a$ at $\tau$ is the destination and the arrival of its last
+leg, and $a$ and $\tau$ if it has no leg. A *partial injection* on a finite set is an injective map $f$
+defined on a part of the set. A *source* of $f$ is an element that is not a value of $f$, a *sink* an
+element where $f$ is not defined, and the *track* of a source $s$ is the list $s, f(s), f(f(s)),
+\dots$ It has no repetition and ends at a sink, and the tracks of two different sources have no
+common element.
 
-*The threads of the plan.* Every passenger has a chain: legs that carry it, from $C_I$, each leaving
-the central city where the previous one arrives, no earlier, the last arriving in $C_G$ (Lemma 3.2);
-the chains do not meet. For a leg $x$ with next leg $o$ let $\psi(x) = o$ if $o$ is in no chain, and
-the leg before $o$ in its chain if there is one; $\psi(x)$ is undefined if $o$ is the first leg of a
-chain or if $x$ has no next leg. $\psi$ is a partial injection, and $\psi(x) = y$ is a step from $x$ to
-$y$. The last leg of a chain has no preimage. Follow $\psi$ from the last leg of each of the $p + r$
-chains: the tracks do not meet, each ends at a leg where $\psi$ is undefined, at most $p$ of them at
-the last leg of a plane, and the others at a stop whose next leg leaves $C_I$. So $r$ of them are
-threads.
+*Lean:* `Leg`, `Flies`, `IsRoute`, `finalLoc`, `endTime` (Plan.lean); `walk`, `walk_isChain`,
+`walk_nodup`, `walk_getLast?`, `mem_walk`, `source_eq_of_mem_walk`, `OnTrack.exists_sink`
+(PartialInj.lean).
 
-*Three moves.* Each keeps a thread system on legs that are flights of at least 1 and arrive by $M$,
-whose planes fly routes from $C_I$ to $C_G$, and adds no landing. (i) If a thread passes $x$ (next
-leg $o$), then other stops, then a stop $y$ that arrives where $o$ leaves with $\mathrm{arr}(y) \le
-\mathrm{dep}(o)$: delete the stops between them. (ii) If a thread passes $x$ and later $y$ (next leg
-$o'$), which arrives where $x$ does, with $\mathrm{arr}(x) \le \mathrm{dep}(o')$: contract the steps
-from $x$ to $y$ one after the other. The contraction of a step $x \to y$ makes the next leg of $y$ the
-next leg of $x$; if the step is a flight, the leg $y$ is removed, and if it is a wait back the old
-next leg of $x$ becomes the next leg of $y$, which leaves where $y$ arrives, no earlier. After the
-last contraction the next leg of $x$ is $o'$, which leaves where $x$ arrives, no earlier. No stop of
-another thread is touched. (iii) If a thread flies the leg $b$ and then the leg $c$ of one plane, and
-$b$ arrives before $c$ leaves: fly $b$ later, so as to arrive when $c$ leaves. The triple (number of
-legs, number of stops of the threads, sum over the legs of $M$ minus the departure) decreases in the
-lexicographic order, so after finitely many moves none applies.
+*Part (a).* Let $K$ be a valid configuration and $\mathrm{dep}$ a timetable. No hypothesis is made on
+the durations.
 
-*The normal form.* Let $x$ and $y$ be two stops of a thread that arrive at one location, $x$ first,
-with next legs $o$, $o'$. As (ii) does not apply, $\mathrm{dep}(o') < \mathrm{arr}(x)$. If a stop lay
-between them, (i) would give $\mathrm{arr}(y) > \mathrm{dep}(o) \ge \mathrm{arr}(x) > \mathrm{dep}(o')
-\ge \mathrm{arr}(y)$; and if the step from $x$ to $y$ were a flight, $\mathrm{arr}(x) \le
-\mathrm{dep}(y) < \mathrm{arr}(y) \le \mathrm{dep}(o')$. So $y$ follows $x$ by a wait back. Hence the
-legs that a thread flies arrive at different locations, none at $C_G$; they form a walk from $C_G$ to
-$C_I$; and of two consecutive ones $f$, $g$, either $g$ is the next leg of $f$ and $\mathrm{dep}(g) =
-\mathrm{arr}(f)$ by (iii), or one wait back separates them and $\mathrm{dep}(g) < \mathrm{arr}(f)$.
+*Step A1 (the legs of a plane).* Let $(f_1, \dots, f_j)$ be the block of a plane, $j \ge 0$. The plane
+has $j + 1$ ways: way $i$ goes from $a_i$ to $b_i$ through $z_i$ and starts at $\sigma_i$, where $a_1 =
+C_I$, $\sigma_1 = 0$, $a_i = v(f_{i-1})$ and $\sigma_i = \mathrm{dep}(f_{i-1}) + \ell(f_{i-1})$ for $i
+\ge 2$, $b_i = o(f_i)$ for $i \le j$, and $b_{j+1} = C_G$. The legs of a way from $a$ to $b$ through
+$z$ that starts at $\sigma$ are: none if $a = b$; the leg $a \to b$ that leaves at $\sigma$, if this
+flight exists; and otherwise the legs $a \to z$, leaving at $\sigma$, and $z \to b$, leaving at $\sigma
++ d_z$ and arriving at $\sigma + d_z + \bar d_z$. In each case they are a route from $a$ at $\sigma$
+that ends in $b$ at $\sigma + h_z(a, b)$. The plane flies way 1, the leg of $f_1$ from
+$\mathrm{dep}(f_1)$ to $\mathrm{dep}(f_1) + \ell(f_1)$, way 2, and so on, and way $j + 1$ at the end.
+Validity is used here: a flight of a block is a flight $e^k_i$ of a route, so it does not leave $C_I$
+and does not arrive in $C_G$, and it is a flight of the instance, because the route has a city and
+therefore does not fly from $C_G$ to $C_I$. So every way goes from $a \ne C_G$ to $b \ne C_I$, and
+when it has no direct flight and $a \ne b$ it goes from $C_I$ to $C_G$: its two legs are the flights
+$C_I \to z$ and $z \to C_G$. Hence every leg of the plane is a flight. The block inequalities of
+Definition 5.23 say $\sigma_i + h_{z_i}(a_i, b_i) \le \mathrm{dep}(f_i)$ for $i \le j$: the legs of the
+plane are a route from $C_I$ at time 0, it ends in $C_G$ at $\sigma_{j+1} + h_{z_{j+1}}(a_{j+1}, C_G)$,
+the arrival of the plane in Definition 5.23, and it lands in the cities that the definition lists: the
+city $b$ of a way to a city $b \ne a$, the city $z$ of a way from $C_I$ to $C_G$, and the destination
+of every flight that arrives in a city.
 
-*The configuration.* The routes are the walks of the flown legs: their inner locations are distinct
-cities, at least one since no flight joins the hubs. The block of a plane lists the flown legs of its
-route in order, and the departure of a flight is that of its leg, which gives the inequalities of the
-routes. Between two flown legs of a plane, before the first and after the last, the plane flies a
-route $S$ from $a$ to $b$, where $a \ne C_G$ and $b \ne C_I$. Under (AΔ) $S$ lasts at least $h_z(a,
-b)$: along a flight the duration of the flight to a city $b$ decreases by at most the duration of the
-flight, and the duration of the flight from a city $a$ increases by at most it; and from $C_I$ to
-$C_G$ the first leg of $S$ lands in a city $z$, the city of the connection, and the rest lasts at
-least $\bar d_z$. So the departures are a timetable and every plane is in $C_G$ by $M$. The landings
-of the configuration are those of the flown legs, of the last leg of every $S$ that ends in a city
-other than its origin, and of the first leg of every $S$ from $C_I$ to $C_G$: different legs of the
-plan. $\square$
+*Lean:* `hopLegs`, `isRoute_hopLegs`, `finalLoc_hopLegs`, `endTime_hopLegs`, `flies_of_mem_hopLegs`,
+`routeLandings_hopLegs`, `ThreadConfig.blockLegs`, `ThreadConfig.plan`,
+`ThreadConfig.Valid.flies_of_mem_blockLegs`, `ThreadConfig.isRoute_blockLegs`,
+`ThreadConfig.finalLoc_blockLegs`, `ThreadConfig.endTime_blockLegs`,
+`ThreadConfig.Valid.routeLandings_blockLegs`, `ThreadConfig.Valid.planeFeasible_plan`,
+`ThreadConfig.Valid.planLandings_plan`, `ThreadConfig.planMakespan_plan` (ConfigPlan.lean);
+`ThreadConfig.orig_ne_ci`, `ThreadConfig.dest_ne_cg`, `ThreadConfig.Valid.duration_eq` (Config.lean).
+
+*Step A2 (the next way of a passenger).* The legs of the flights carry no passenger. Way $i$ of a plane
+is *due* at $\mathrm{dep}(f_i)$ if $i \le j$, and at its end if $i = j + 1$; by the block inequalities
+every way is over when it is due. Define a partial map $\nu$ on the ways of all the planes: if the
+flight that a plane flies after its way $W$ is $e^k_{i+1}$ with $i \ge 1$, then $\nu(W)$ is the way
+that follows the flight $e^k_i$ in the block that contains it. By validity every flight is at one place
+of one block, so $\nu$ is well defined and injective. If $\nu(W) = W'$, then $W$ ends at the origin of
+$e^k_{i+1}$, which is the destination of $e^k_i$, where $W'$ begins; and $W$ is due at
+$\mathrm{dep}(e^k_{i+1}) \le \mathrm{dep}(e^k_i) + \ell^k_i$, which is when $W'$ starts: this is the
+inequality of the routes in Definition 5.23, and its only use. A way where $\nu$ is not defined ends in
+$C_G$: it is the last way of a plane, or the flight after it is the first flight of a route, which
+leaves $C_G$ (if the flight after $W$ is $e^k_{i+1}$ with $i \ge 1$, the flight $e^k_i$ is in a block
+by validity, so $\nu(W)$ is defined). The first way of every plane and, for every route $k$, the way
+that follows its last flight $e^k_{m_k}$ are $p + r$ different ways (a first way follows no flight, and
+two ways that follow last flights follow different flights, each at one place of one block); each is a
+source of $\nu$ (no flight comes before a first way, and a route has no flight after its last one) and
+each begins in $C_I$.
+
+*Lean:* `ThreadConfig.Seg`, `ThreadConfig.wayFrom`, `ThreadConfig.wayStart`, `ThreadConfig.wayTo`,
+`ThreadConfig.wayDue`, `ThreadConfig.wayLegs`, `ThreadConfig.IsTimetable.blockOK_drop`,
+`ThreadConfig.IsTimetable.wayStart_add_hop_le`, `ThreadConfig.Valid.next`,
+`ThreadConfig.Valid.next_eq_some`, `ThreadConfig.Valid.wayTo_eq_of_next`,
+`ThreadConfig.Valid.wayTo_eq_cg_of_next_eq_none`, `ThreadConfig.Valid.lastSeg`,
+`ThreadConfig.Valid.lastSeg_spec`, `ThreadConfig.Valid.srcSeg`, `ThreadConfig.Valid.srcSeg_injective`,
+`ThreadConfig.Valid.next_symm_srcSeg`, `ThreadConfig.Valid.wayFrom_srcSeg` (ConfigPax.lean);
+`ThreadConfig.Valid.getElem?_inj`, `ThreadConfig.Valid.exists_getElem?` (Config.lean).
+
+*Step A3 (the passengers).* Number the $p + r$ sources of step A2 by the passengers. The legs of a
+way carry passenger $\pi$ if the way is on the track of the source of $\pi$, and nobody if the way is
+on none of these tracks; a way is on at most one of them. The legs that carry $\pi$ are then the legs
+of the ways of its track. In the order of the track they are a route from $C_I$ at time 0: each way
+is a route from its beginning that is over when it is due, and the next way of the track begins where
+it ends, no earlier than it is due (step A2). The track ends at a sink of $\nu$, so the route ends in
+$C_G$. With step A1 the plan is feasible, its central landings are the landings of $K$, and its
+makespan is the latest arrival of the timetable. So the point of $K$ and its timetable is in
+$\mathcal A$. The cities of a route need not be distinct for this.
+
+*Lean:* `ThreadConfig.Valid.paxOf`, `ThreadConfig.Valid.paxOf_eq_some`, `ThreadConfig.Valid.paxAt`,
+`ThreadConfig.Valid.segLegs`, `isRoute_flatMap_of_isChain`, `ThreadConfig.blockLegs_drop`,
+`ThreadConfig.filter_blockLegs_drop`, `ThreadConfig.Valid.pax_plan`, `ThreadConfig.exists_plan`
+(ConfigPax.lean); `threadPoints_subset_achievable` (Front.lean).
+
+*Part (b).* Assume (AΔ) and that every flight between two different locations lasts at least 1. Let
+$P$ be a feasible plan with $p$ planes and $p + r$ passengers.
+
+*Step B0 (no leg from a location to itself).* Delete from the list of every plane the legs $x$ with
+$\mathrm{src}(x) = \mathrm{dst}(x)$. A route stays a route with the same end location and an end time
+that is no later: the legs after a deleted leg leave from its origin, no earlier than it left. This
+holds for the planes and for the legs of every passenger, so the plan stays feasible; its makespan
+does not increase and its landings form a sub-multiset of the old ones. So it is enough to prove (b)
+for a plan without such a leg. From now on $P$ is one, $M$ is its makespan and $\Lambda$ the multiset
+of its central landings; every leg of $P$, being a flight between two different locations, has
+$\mathrm{dep} < \mathrm{arr}$. This is how the flights from a city to itself, whose durations are not
+constrained, leave the proof.
+
+*Lean:* `dropLoops`, `isRoute_filter_loops`, `routeLandings_filter_le`, `Feasible.dropLoops`
+(OfPlan.lean); `Network.Positive` (Shortest.lean).
+
+*Step B1 (thread systems on legs).* A *system* consists of a finite family of legs, some of them
+*live*; a partial injection $\nu$ on the family, *the next leg* (of the plane); $p$ legs $s_1, \dots,
+s_p$, the *first legs*; and $r$ lists of legs, the *threads*. A *stop* is a leg that has a next leg:
+a plane arrives by the leg and leaves by the next one. A *step* from a stop $x$, with next leg $o$, to
+a stop $y$ is a *flight step*, $y = o$, or a *wait back*, $\mathrm{dst}(y) = \mathrm{src}(o)$ and
+$\mathrm{arr}(y) \le \mathrm{dep}(o)$. The system is *sound for $M$* if
+
+* (P1) every live leg is a flight with $\mathrm{dep} < \mathrm{arr} \le M$;
+* (P2) $\nu$ is defined on live legs only and its values are live; a live leg without next leg
+  arrives in $C_G$; the live legs that are sources of $\nu$ are exactly $s_1, \dots, s_p$, which are
+  live, different from one another, and leave $C_I$;
+* (T) every element of a thread is a stop; two consecutive elements of a thread are joined by a step;
+  the first element of every thread arrives in $C_G$, and the next leg of its last element leaves
+  $C_I$; no leg occurs twice in the $r$ threads together;
+* (L) for every leg $x$ with next leg $o$: $\mathrm{dst}(x) = \mathrm{src}(o)$ and $\mathrm{arr}(x)
+  \le \mathrm{dep}(o)$.
+
+(P1), (P2) and (T) together are the conditions that every move below keeps at every leg; (L) is
+stated apart because a contraction breaks it at one leg for a while. In a sound system
+$\mathrm{arr}(x) \le \mathrm{dep}(o) < \mathrm{arr}(o)$ along $\nu$, so $\nu$ has no cycle of live
+legs: by induction on its arrival, every live leg is on the track of a source, hence of exactly one
+$s_k$. The track of $s_k$ is a route of flights from $C_I$ at time 0 that ends in $C_G$ by $M$: the
+*route of plane $k$*. The *landings* of the system are the destinations of its live legs that are
+central cities, a multiset; it is the sum of the landings of the routes of the planes. The *flown
+legs* of a thread are its elements that are the next leg of the element before them. A system does not
+say who rides which leg: once the threads are found, the passengers are forgotten, and step A3 gives
+them back at the end.
+
+*Lean:* `ThreadSys`, `ThreadSys.Step`, `ThreadSys.LinkedAt`, `ThreadSys.Base`, `ThreadSys.OK`,
+`ThreadSys.landings`, `ThreadSys.track`, `ThreadSys.Base.live_of_mem_thread`,
+`ThreadSys.Base.thread_nodup`, `ThreadSys.Base.thread_inj`, `ThreadSys.OK.arr_lt_arr`,
+`ThreadSys.OK.onTrack`, `ThreadSys.OK.onTrack_start`, `ThreadSys.OK.live_of_mem_track`,
+`ThreadSys.OK.exists_mem_track`, `ThreadSys.OK.track_inj`, `ThreadSys.OK.track_nodup`,
+`isRoute_map_of_isChain`, `ThreadSys.OK.isRoute_track`, `ThreadSys.OK.finalLoc_track`,
+`ThreadSys.OK.flies_of_mem_track` (System.lean); `ThreadSys.OK.landings_eq_sum_track` (Extract.lean);
+`ThreadSys.flown` (Normal.lean).
+
+*Step B2 (the threads of a plan).* Claim: the legs of $P$, taken with their plane and their position,
+all live, with $\nu(x)$ the leg after $x$ in the list of its plane and $s_k$ the first leg of plane
+$k$, carry $r$ threads that make a system sound for $M$, with landings $\Lambda$. Every plane has a
+leg, since it ends in $C_G$. (P1) is step B0, and an arrival is at most the end of its plane's route.
+(P2) and (L) say that the list of every plane is a route from $C_I$ that ends in $C_G$. For the
+threads, every passenger $\pi$ has a *chain* (Lemma 3.2(a)): a list without repetition of legs that
+carry $\pi$, the first leaving $C_I$, the last, $z_\pi$, arriving in $C_G$, and each other leg $y$
+followed by a leg $o$ with $\mathrm{dst}(y) = \mathrm{src}(o)$, a central city, and $\mathrm{arr}(y)
+\le \mathrm{dep}(o)$. A leg carries at most one passenger, so two chains have no common leg. Define
+$\psi$ on the legs: for a leg $x$ with next leg $o$, $\psi(x) = o$ if $o$ is in no chain; $\psi(x)$ is
+the leg before $o$ in its chain if $o$ is in a chain and is not its first leg; and $\psi(x)$ is not
+defined otherwise, nor when $x$ has no next leg.
+
+* $\psi$ is a partial injection. If $\psi(x) = y$, then the next leg $o$ of $x$ is $y$ itself when
+  $y$ is in no chain and the leg after $y$ in its chain otherwise, so $y$ determines $o$, and $o$
+  determines $x$.
+* If $\psi(x) = y$, there is a step from $x$ to $y$: a flight step if $y = o$, and a wait back
+  otherwise, by the property of the chains.
+* Every $z_\pi$ is a source of $\psi$: it is in a chain, and it arrives in $C_G$, while a leg that
+  is followed by another one in a chain arrives in a central city.
+* If $\psi$ is not defined at a leg $x$ that has a next leg $o$, then $o$ is the first leg of a chain,
+  so $o$ leaves $C_I$.
+
+The legs $z_\pi$ are $p + r$ different sources, so their tracks have no common element and end at
+$p + r$ different sinks of $\psi$. A sink of $\psi$ without next leg is the last leg of a plane: there
+are at most $p$ of them. So at least $r$ tracks end at a leg whose next leg leaves $C_I$; take $r$ of
+them as the threads. Their elements are stops (an element where $\psi$ is defined has a next leg, and
+so has the end), consecutive elements are joined by steps, the first one, $z_\pi$, arrives in $C_G$,
+and no leg occurs twice. This is the only place where the number of passengers is used.
+
+*Lean:* `Feasible.exists_chain_idx`, `Hop`, `chainNext`, `planSucc`, `planLeg` (LegSystem.lean);
+`threadNext`, `threadNext_eq_some`, `hop_of_chainNext`, `step_of_threadNext`,
+`src_of_threadNext_eq_none`, `threadNext_symm_last`, `exists_threads_of_chains`,
+`routeLandings_eq_sum_map`, `Feasible.exists_threadSys` (OfPlan.lean).
+
+*Step B3 (three moves).* Each move turns a system that is sound for $M$ into one that is sound for
+$M$, with $r$ threads, whose landings form a sub-multiset of the landings before. Write a thread as
+$A, x, Q, y, B$ when it passes the stop $x$, then the stops of the list $Q$, then the stop $y$; $A$,
+$Q$ and $B$ may be empty.
+
+(i) *Shortcut back.* Let a thread be $A, x, Q, y, B$, with $o$ the next leg of $x$, $\mathrm{dst}(y)
+= \mathrm{src}(o)$ and $\mathrm{arr}(y) \le \mathrm{dep}(o)$. Replace it by $A, x, y, B$. The new
+step from $x$ to $y$ is a wait back, the other steps are old ones, the first and the last element are
+the same, and a list that loses elements gets no repetition. The legs, the live legs and $\nu$ do not
+change, so neither do (P1), (P2), (L) and the landings.
+
+(ii) *Contraction and forward loop.* Let $x, y$ be consecutive in a thread $A, x, y, B$, with next legs
+$o$ and $o'$; $x \ne y$, as a thread has no repetition. The *contraction* of the step from $x$ to $y$
+makes $o'$ the next leg of $x$; if $y = o$ (a flight step), $y$ gets no next leg and is no longer live;
+if $y \ne o$ (the step is then a wait back), $o$ becomes the next leg of $y$. The other next legs stay,
+and $y$ is removed from its thread, which becomes $A, x, B$. Then (P1), (P2) and (T) hold again. (P1)
+is clear, as no leg changes and no leg becomes live. For (P2): the new map is a partial injection,
+since $x$ and $y$ exchange their next legs or $y$ gives its own to $x$; its live sources are the old
+ones, since the only leg that loses its previous leg is $y$ in the first case, where it is not live any
+more, and $y$ was then no first leg; $x$ has a next leg, and so has $y$ when it stays live. For (T):
+every remaining element of a thread is a stop, and whether there is a step from a stop $u$ to a stop
+$v$ depends on the next leg of $u$ and on the legs $v$ and that next leg, and not on the next leg of
+$v$. So the steps from the stops other than $x$ and $y$ are unchanged, in every thread, and the step
+from $x$ to the first element of $B$ is the old step from $y$, because the next leg of $x$ is now $o'$.
+If $y$ was the last element, $x$ is, and its next leg $o'$ leaves $C_I$. No other thread contains $x$
+or $y$. For (L): if (L) held at every leg other than $x$ before the contraction, it does after it; the
+only new case is the leg $y$ when $y \ne o$, whose next leg is now $o$, and the wait back says
+$\mathrm{dst}(y) = \mathrm{src}(o)$ and $\mathrm{arr}(y) \le \mathrm{dep}(o)$. (L) may fail at $x$.
+
+Now let a thread be $A, x, Q, y, B$, with $o'$ the next leg of $y$, and suppose (P1), (P2), (T), and
+(L) at every leg other than $x$. Contract the step from $x$ to the first element of $Q$, then the step
+from $x$ to the next one, and so on, and at last the step from $x$ to $y$. By induction on the length
+of $Q$, the result satisfies (P1), (P2), (T), and (L) at every leg other than $x$; the thread is $A,
+x, B$ and the other threads are the same; the next leg of $x$ is $o'$, because the contractions before
+the last one do not change the next leg of $y$; the legs are the same and the live legs are among the
+old ones. *Forward loop:* if moreover the system was sound, $\mathrm{dst}(y) = \mathrm{dst}(x)$ and
+$\mathrm{arr}(x) \le \mathrm{dep}(o')$, then (L) holds at $x$ too, as $\mathrm{src}(o') =
+\mathrm{dst}(y) = \mathrm{dst}(x)$: the new system is sound. Its landings are those of a part of the
+old live legs. The planes of the stops $x, \dots, y$ have exchanged the rest of their routes, and the
+legs that the thread flew between $x$ and $y$ are flown by no plane.
+
+(iii) *Delay.* Let a thread be $A, a, b, c, B$ with $b$ the next leg of $a$ and $c$ the next leg of $b$
+(the thread flies $b$ and then $c$, on one plane), and $\mathrm{arr}(b) < \mathrm{dep}(c)$. Replace the
+leg $b$ by the same flight arriving at $\mathrm{dep}(c)$. It is a flight of the same duration, it
+arrives before $c$ does, hence by $M$, and it leaves later than before, so (L) holds at $a$; (L) holds
+at $b$ with equality, the leg $c$ being another leg than $b$ and unchanged. A wait back from $u$, with
+next leg $o$, to $v$ asks $\mathrm{arr}(v) \le \mathrm{dep}(o)$: no departure has decreased, and the
+only arrival that has changed is that of $b$, which is entered by the flight step from $a$ and occurs
+nowhere else in the threads. Origins and destinations are the same, so the landings are.
+
+*Lean:* `ThreadSys.setThread`, `ThreadSys.Base.setThread`, `ThreadSys.OK.shortcut`,
+`ThreadSys.ContractRel`, `ThreadSys.contractSucc`, `ThreadSys.contract`,
+`ThreadSys.contract_succ_eq_some`, `ThreadSys.contract_succ_left`, `ThreadSys.contract_succ_right`,
+`ThreadSys.contract_succ_of_ne`, `ThreadSys.contract_live_subset`, `ThreadSys.mem_contract_live`,
+`ThreadSys.step_contract_of_ne`, `ThreadSys.step_contract_left`, `ThreadSys.Base.contract`,
+`ThreadSys.linkedAt_contract`, `ThreadSys.Base.ne_of_thread_eq`, `ThreadSys.Base.contract_thread`,
+`ThreadSys.Base.contract_thread_of_ne`, `ThreadSys.Base.contract_loop`, `ThreadSys.OK.loop`,
+`ThreadSys.delayLeg`, `ThreadSys.delay`, `ThreadSys.delay_leg_of_ne`, `ThreadSys.delay_leg_self`,
+`ThreadSys.delay_dst`, `ThreadSys.delay_src`, `ThreadSys.OK.delay` (Moves.lean);
+`ThreadSys.landings_le_of_subset`, `ThreadSys.landings_delay` (Normal.lean).
+
+*Step B4 (the moves stop).* Call a system *normal* if
+
+* (N1) whenever a thread is $A, x, Q, y, B$ with $Q$ not empty, $o$ the next leg of $x$ and
+  $\mathrm{dst}(y) = \mathrm{src}(o)$: $\mathrm{dep}(o) < \mathrm{arr}(y)$;
+* (N2) whenever a thread is $A, x, Q, y, B$, with $o'$ the next leg of $y$ and $\mathrm{dst}(y) =
+  \mathrm{dst}(x)$: $\mathrm{dep}(o') < \mathrm{arr}(x)$;
+* (N3) whenever a thread is $A, a, b, c, B$ with $b$ the next leg of $a$ and $c$ the next leg of $b$:
+  $\mathrm{dep}(c) \le \mathrm{arr}(b)$.
+
+Claim: every system that is sound for $M$ leads to a system that is normal and sound for $M$, with $r$
+threads and landings among its own. Take the triple (number of live legs, total number of elements of
+the threads, $\sum (M - \mathrm{dep}(x))$ over the live legs $x$), in the lexicographic order. If (N1)
+fails, move (i) applies with $Q$ not empty: the first number is the same and the second is smaller. If
+(N2) fails, the forward loop applies: the first number does not increase and the second is smaller,
+since the thread loses $y$. If (N3) fails, the delay applies: the first two are the same, and the third
+is smaller, since $\mathrm{dep}(b)$ increases and stays below $M$. The claim follows by induction on
+the triple.
+
+*Lean:* `ThreadSys.Normal`, `ThreadSys.size`, `ThreadSys.slack`, `ThreadSys.size_setThread_lt`,
+`ThreadSys.OK.exists_normal` (Normal.lean, System.lean).
+
+*Step B5 (the flown legs of a normal system).* Let the system be sound and normal.
+
+*Two stops at one location.* Let a thread be $A, x, Q, y, B$ with $\mathrm{dst}(y) = \mathrm{dst}(x)$,
+and let $o$, $o'$ be the next legs of $x$, $y$. Then $Q$ is empty, the step from $x$ to $y$ is a wait
+back, and $\mathrm{dep}(o') < \mathrm{arr}(x)$. Indeed (N2) gives $\mathrm{dep}(o') < \mathrm{arr}(x)$.
+If $Q$ were not empty, (N1) would apply, as $\mathrm{src}(o) = \mathrm{dst}(x) = \mathrm{dst}(y)$, and
+with (L) at $y$ and at $x$
+$$\mathrm{arr}(y) \le \mathrm{dep}(o') < \mathrm{arr}(x) \le \mathrm{dep}(o) < \mathrm{arr}(y).$$
+If the step were a flight step, $y = o$, then $\mathrm{arr}(x) \le \mathrm{dep}(y) < \mathrm{arr}(y)
+\le \mathrm{dep}(o') < \mathrm{arr}(x)$, by (L) at $x$, (P1) and (L) at $y$. So a flight step never
+joins two stops of a thread at one location.
+
+*The flown legs.* A wait back from $x$ to $y$ keeps the location: $\mathrm{dst}(y) = \mathrm{src}(o)
+= \mathrm{dst}(x)$, by (L). Let $f_1, \dots, f_q$ be the flown legs of a thread, in its order.
+
+* If $q \ge 1$, $f_1$ leaves $C_G$: the steps before it are waits back from the first element, which
+  arrives in   $C_G$, and $f_1$ leaves where the element before it arrives, by (L).
+* $q \ge 1$ and $f_q$ arrives in $C_I$: the last element $z$ arrives where its next leg leaves, in
+  $C_I$; the steps after $f_q$ are waits back, so $\mathrm{dst}(f_q) = \mathrm{dst}(z)$; and if the
+  thread had no flight step, $z$ would arrive in $C_G$ like the first element.
+* $\mathrm{dst}(f_i) = \mathrm{src}(f_{i+1})$ and $\mathrm{dep}(f_{i+1}) \le \mathrm{arr}(f_i)$.
+  The steps between $f_i$ and the element $u$ before $f_{i+1}$ are waits back, so the elements from
+  $f_i$ to $u$ arrive at one location; by the fact above there is at most one such step. If there is
+  none, $u = f_i$, the thread contains $a, f_i, f_{i+1}$ with $f_i$ the next leg of $a$ and $f_{i+1}$
+  the next leg of $f_i$, and (N3) and (L) give the two claims. If there is one, the fact above for
+  $f_i$ and $u$ gives $\mathrm{dep}(f_{i+1}) < \mathrm{arr}(f_i)$, and $\mathrm{src}(f_{i+1}) =
+  \mathrm{dst}(u) = \mathrm{dst}(f_i)$.
+* The locations $C_G, \mathrm{dst}(f_1), \dots, \mathrm{dst}(f_q)$ are different. If two elements
+  of the thread arrive at one location, the second follows the first by a wait back, by the fact
+  above; so the second is not a flown leg. This applies to two flown legs, and to the first element,
+  which arrives in $C_G$, and a flown leg.
+* The flown legs are live, and no leg is flown twice in the $r$ threads together, as they are
+  elements of the threads.
+
+*Lean:* `ThreadSys.OK.dst_eq_of_step`, `ThreadSys.OK.adjacent_of_dst_eq`,
+`ThreadSys.flown_cons_cons_of_eq`, `ThreadSys.flown_cons_cons_of_ne`, `ThreadSys.exists_of_mem_flown`,
+`ThreadSys.flown_sublist_tail`, `ThreadSys.flown_sublist`, `ThreadSys.OK.src_head_flown`,
+`ThreadSys.OK.dst_getLast_flown`, `ThreadSys.OK.isChain_cons_flown`, `ThreadSys.OK.isChain_flown`,
+`ThreadSys.OK.eq_of_mem_flown_of_dst_eq`, `ThreadSys.Flown`, `ThreadSys.OK.flown_spec` (Normal.lean).
+
+*Step B6 (a way is a shortest route).* This step is the only one that uses (AΔ). Let $G$ be a route
+of flights from $a$ at $\tau$ that ends in $b$ at $E$, with $a \ne C_G$ and $b \ne C_I$. If $a = C_I$
+and $b = C_G$, then $G$ has a leg and its first leg lands in a central city, since no flight joins the
+hubs; let $z$ be that city. In the other cases let $z$ be any city. Then
+$$\tau + h_z(a, b) \le E,$$
+and the landings of the way from $a$ to $b$ through $z$ (the city $b$ if $b \ne a$ is a city, the
+city $z$ if $a = C_I$ and $b = C_G$, none otherwise) are landings of legs of $G$. For a central city
+$y$ let $\theta_y(x) = \mathrm{dur}(x, y)$ for $x \ne y$ and $\theta_y(y) = 0$, and let
+$\theta'_y(x) = \mathrm{dur}(y, x)$ for $x \ne y$ and $\theta'_y(y) = 0$. Under (AΔ), for every flight
+$x \to x'$ of duration $\delta$,
+$$\theta_y(x) \le \delta + \theta_y(x'), \qquad \theta'_y(x') \le \theta'_y(x) + \delta:$$
+the first is clear if $x = y$ or $x' = y$, and is (AΔ) for $x \to x' \to y$ otherwise; the second is
+clear if $x' = y$ or $x = y$, and is (AΔ) for $y \to x \to x'$ otherwise. So along a route of flights,
+whose legs may wait, the time plus $\theta_y$ does not decrease, and the time minus $\theta'_y$ does
+not decrease. If $a = b$, the claim is $\tau \le E$. If $b$ is a city other than $a$, the first
+potential gives $\tau + \mathrm{dur}(a, b) = \tau + \theta_b(a) \le E + \theta_b(b) = E$, and a route
+that ends in $b$ and does not start there has a leg that lands in $b$. If $b = C_G$ and $a$ is a
+city, the second potential gives $\tau + \mathrm{dur}(a, C_G) \le E$. If $a = C_I$ and $b = C_G$, the
+first leg arrives in $z$ at $\tau' \ge \tau + d_z$, and the second potential on the rest of $G$ gives
+$\tau' + \bar d_z \le E$, so $\tau + w_z \le E$.
+
+*Lean:* `Network.toward`, `Network.away`, `Network.toward_eq_duration`, `Network.away_eq_duration`,
+`Network.ATri.toward_le`, `Network.ATri.away_le`, `Network.ATri.toward_add_le_endTime`,
+`Network.ATri.away_add_le_endTime`, `Network.ATri.hop_add_le_endTime`,
+`mem_routeLandings_of_finalLoc`, `hopLandings_le_routeLandings` (Shortest.lean); `firstCity`,
+`exists_cons_of_ci_cg` (Extract.lean).
+
+*Step B7 (the configuration).* Let a system be sound for $M$ and normal, with landings $\Lambda'$,
+and let $f^k_1, \dots, f^k_{q_k}$ be the flown legs of thread $k$. (Only the five properties of step
+B5 are used, not normality itself.)
+
+*Routes.* By step B5 the destinations of $f^k_1, \dots, f^k_{q_k}$ are different, none is $C_G$ and
+the last is $C_I$: they are distinct central cities $y^k_1, \dots, y^k_{q_k - 1}$ followed by $C_I$.
+This is route $k$, with $m_k = q_k$. It has a city: with $q_k = 1$ the leg $f^k_1$ would go from $C_G$
+to $C_I$, and it is a flight. By step B5 the leg $f^k_i$ goes from $y^k_{i-1}$ to $y^k_i$: it is the
+flight $e^k_i$, flown from $\mathrm{dep}(f^k_i)$ to $\mathrm{arr}(f^k_i) = \mathrm{dep}(f^k_i) +
+\ell^k_i$. Let $\mathrm{dep}(e^k_i) = \mathrm{dep}(f^k_i)$. No leg is flown twice, so the flights
+of the routes correspond one to one to the flown legs.
+
+*Blocks.* The block of plane $k$ lists the flights of the flown legs on the route of plane $k$, in
+the order of that route. A flown leg is live, so it is on the route of exactly one plane, once (step
+B1): every flight is in exactly one block, once. The configuration is valid.
+
+*Timetable.* The inequality of the routes is $\mathrm{dep}(f^k_{i+1}) \le \mathrm{arr}(f^k_i)$, from
+step B5. For a plane, let $g_1, \dots, g_j$ be the flown legs on its route. They cut the route into $j
++ 1$ routes of flights $G_1, \dots, G_{j+1}$, possibly empty: $G_i$ starts in $a_i$ at $\sigma_i$ and
+ends in $b_i$, with $a_i$, $\sigma_i$, $b_i$ as in step A1, no later than $\mathrm{dep}(g_i)$ if $i \le
+j$ and no later than $M$ if $i = j + 1$. The origin of a flown leg is $C_G$ or a city and its
+destination is a city or $C_I$, so $a_i \ne C_G$ and $b_i \ne C_I$. Let $z_i$ be the city where the
+first leg of $G_i$ lands, if $G_i$ has a leg and it lands in a city, and any city otherwise (there is a
+city: the first leg of the plane lands in one). Step B6 gives $\sigma_i + h_{z_i}(a_i, b_i) \le
+\mathrm{dep}(g_i)$ for $i \le j$, the block inequalities, and $\sigma_{j+1} + h_{z_{j+1}}(a_{j+1}, C_G)
+\le M$. So $\mathrm{dep}$ is a timetable and its latest arrival is at most $M$.
+
+*Landings.* The landings of plane $k$ in the configuration are those of its ways and the destinations
+of its flights that are cities. By step B6 the landings of way $i$ are landings of legs of $G_i$, at
+most one leg; the destination of the flight of $g_i$ is that of the leg $g_i$. These are different
+legs of the route of the plane. Summing over the planes, the landings of the configuration form a
+sub-multiset of $\Lambda'$ (step B1).
+
+*Lean:* `Loc.city?`, `map_city_filterMap`, `exists_route_of_nodup`, `routeLandings_cons`,
+`exists_via_of_isRoute`, `dest_eq_of_getElem?`, `ThreadSys.OK.exists_threadConfig` (Extract.lean);
+`getElem?_inj_of_nodup_flatMap`, `ThreadConfig.mem_flights`, `ThreadConfig.nodup_flights`
+(Config.lean).
+
+*End of (b).* By step B0 we may assume that $P$ has no leg from a location to itself. Step B2 gives a
+system that is sound for $M$ with landings $\Lambda$, step B4 a normal one that is sound for $M$ with
+landings among $\Lambda$, and steps B5 and B7 a valid configuration with a timetable of latest arrival
+at most $M$ and landings among $\Lambda$. Costs are nonnegative, so the cost of the configuration is
+at most that of the plan: every point of $\mathcal A$ is weakly dominated by a point of $\mathcal T$.
+
+*Lean:* `Feasible.exists_threadConfig`, `cost_le_planCost_of_le_planLandings`,
+`achievable_dominated_threadPoints` (Front.lean, Converse.lean).
+
+*Where the hypotheses are used.* The triangle inequality: in step B6 only, for the routes that the
+planes fly between two flown legs, before the first and after the last; never on a thread, and no part
+of a thread is replaced by a direct flight. Flights of at least 1 between different locations: through
+$\mathrm{dep} < \mathrm{arr}$ in (P1), set in step B2. The strict inequality is needed in step B1,
+where it gives that the live legs are the routes of $p$ planes. Steps B3 (iii) and B5 quote (P1) too,
+as Lean does, but $\mathrm{dep} \le \mathrm{arr}$ would be enough there. The number $p + r$ of
+passengers: in the count of step B2. The validity of the configuration: in steps A1 and A2. Why the
+landings only decrease: step B0 deletes legs, a shortcut and a delay keep the live legs and their
+destinations, a forward loop keeps the legs and makes some of them not live, and in step B7 every
+landing of the configuration is the landing of a live leg of its own.
+
+*Left to Lean.* The following are used above without a written argument; they are statements about
+lists, indices and finite sums, with no content on plans: the properties of the tracks of a partial
+injection quoted in the conventions; that the legs of a plane of step A1 are its ways and its flights
+in turn, and the count that turns "the ways of the track of $\pi$" into "the legs of the plan that
+carry $\pi$" (`ThreadConfig.blockLegs_drop`, `ThreadConfig.filter_blockLegs_drop`, `filter_hopLegs`,
+`coe_flatMap_eq_sum_map`, `ThreadConfig.Valid.paxAt_val`, `ThreadConfig.Seg.ext'`); the values of the
+new next-leg map of a contraction and of the delayed family of legs (the `contract_succ_*`,
+`mem_contract_live`, `delay_*` lemmas); the recursion that defines the flown legs
+(`flown_cons_cons_*`, `flown_sublist*`, `exists_of_mem_flown`); the passage between a list of
+locations and a list of cities, and between the flights $(k, i)$ and the positions of the flown legs
+(`map_city_filterMap`, `dest_eq_of_getElem?`, `getElem?_inj_of_nodup_flatMap`); and the equality of
+the two ways of summing landings (`routeLandings_eq_sum_map`, `routeLandings_cons`,
+`ThreadSys.OK.landings_eq_sum_track`); the elementary facts on the flights of a configuration and on
+the passenger of the legs of a way (`ThreadConfig.dest_eq_ci`, `ThreadConfig.dest_eq_city`,
+`ThreadConfig.Valid.nodup_blocks`, `ThreadConfig.Valid.mem_flights_of_getElem?`,
+`pax_of_mem_hopLegs`); and the decidability of validity and of the timetable conditions, which the
+examples use (`ThreadConfig.decidableBlockOK`), with the rewriting lemmas `ThreadConfig.orig_zero`,
+`ThreadConfig.orig_succ`, `ThreadConfig.Valid.srcSeg_castAdd`, `ThreadConfig.Valid.srcSeg_natAdd` and
+`ThreadConfig.BlockOK.min`, the step of `ThreadConfig.IsTimetable.min` (Definition 5.23); `Loc.cities`
+is the central city of a location, as a multiset, in the definitions of the landings. $\square$
 
 **Corollary 5.25 (the front for $t = p + r$).** Assume (AΔ), and that every flight between two
 different locations lasts at least 1. For $p$ planes and $t = p + r$ passengers,
@@ -2227,8 +2569,17 @@ at most $M$.
 `Shuttle.threadConfig_makespan` (Threads/NonVacuity.lean); `ThreadExamples.TwoThreads.mem_achievable`
 (Threads/Examples.lean).
 
-*Proof.* Theorem 5.24 and Lemma 1.7(a). A point of $\mathcal T$ is weakly dominated by the point of
-its configuration with its makespan, which is attained. $\square$
+*Proof.* By Theorem 5.24(a), $\mathcal T \subseteq \mathcal A$, and by Theorem 5.24(b) every point of
+$\mathcal A$ is weakly dominated by a point of $\mathcal T$. Lemma 1.7(a) gives $\mathrm{Min}\,\mathcal
+A = \mathrm{Min}\,\mathcal T$; the same two facts give the statement on Pareto fronts
+(`isParetoFront_iff_of_subset_of_dominated`) and the last statement, in which a point of $\mathcal T$
+below $(C, M)$ is a point of $\mathcal A$, and a point of $\mathcal A$ below $(C, M)$ is above a point
+of $\mathcal T$. For the makespans, let $\mathcal T'$ be the set of the points (cost, makespan) of the
+valid thread configurations with a finite makespan. The makespan is attained (Definition 5.23), so
+$\mathcal T' \subseteq \mathcal T$ (`threadMakespanPoints_subset`); and the point of a configuration
+with a timetable is weakly dominated by the point of the same configuration with its makespan, which
+is at most the latest arrival of the timetable (`threadPoints_dominated`). Lemma 1.7(a) gives
+$\mathrm{Min}\,\mathcal T' = \mathrm{Min}\,\mathcal T$. $\square$
 
 What is and is not covered. The hypotheses are (AΔ) and durations at least 1 between different
 locations; flights of duration 0 between two different locations are not covered, and neither is (T)

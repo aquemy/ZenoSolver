@@ -101,9 +101,10 @@ struct WorkBound
 [[nodiscard]] Time workBoundOf(Time phi, int t, int p);
 
 /// The work bound of a valid instance, in O(n^2). It needs no assumption on
-/// the instance: the hypotheses of Proposition 3.7 (in Lean,
-/// Network.IsPotential and Feasible.work_bound_ceil) are checked on the
-/// potential it returns, and it throws std::logic_error if one fails.
+/// the central flights beyond the symmetry zeno requires of every table: the
+/// hypotheses of Proposition 3.7 (in Lean, Network.IsPotential and
+/// Feasible.work_bound_ceil) are checked on the potential it returns, and it
+/// throws std::logic_error if one fails.
 [[nodiscard]] WorkBound workBound(const Instance& instance);
 
 // ---------------------------------------------------------------------------

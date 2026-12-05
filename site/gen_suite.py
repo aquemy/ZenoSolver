@@ -5,8 +5,8 @@
 
 SUITE is the suite's folder, with
 * `v1/`, the built release: index.tsv, descriptors.tsv, extra.tsv, describe/ID.json,
-  instances/STRATUM/ID.dat and .coords, nh/ID.front, limits.json, build.json, records.json (its
-  `relabelled_vX.Y`: the open instances a later revision certified), MANIFEST.sha256;
+  instances/STRATUM/ID.dat and .coords, nh/ID.front, limits.json, build.json and records.json (their
+  `second_pass`: the open part described again by a later solver before the release), MANIFEST.sha256;
 * `selection/`, the frozen list (frozen.tsv) and the selection report (selection.md);
 * `pool/`, the candidate pool: index.tsv and extra.tsv, read only for counts, and waiting/README.md,
   the record of the Lean check of the one pool instance where waiting matters.
@@ -22,9 +22,8 @@ revisions did to the open part) and site/suite/_versions.md (the table of versio
 It stops, writing nothing, unless
 * every file of v1/MANIFEST.sha256 has its sha256, and frozen.tsv the one in v1/build.json;
 * the release's revision is a v1.x (the page's address holds the major version only);
-* every open instance a revision relabels matches the release (verdict, points, open gaps), keeps
-  every point of the earlier revision, and, when certified, has its certificate accepted by both
-  checkers;
+* every open instance of the second pass matches the release (verdict, points, open gaps), keeps
+  every point of the first build, and, when certified, has its certificate accepted by both checkers;
 * every example checks out: the first three are instances of the suite, byte for byte (v1/index.tsv
   and their files), with the suite's maps, which give their flight times; the instance of the
   waiting example is Example 5.20 of the theory note; every plan is simulated (continuity, flight
@@ -121,8 +120,6 @@ def check_release(v1: Path, selection: Path) -> dict:
         fail(f"the release is {build['suite']!r}, not a v{MAJOR}.x")
     build["revision"] = f"{m[1]}.{m[2]}"
     build["files"] = len(manifest)
-    # a later revision records its own run under its name ("v1.1"); the top-level date is the first build's
-    build["built"] = (build.get(f"v{build['revision']}") or {}).get("date") or build["date"]
     return build
 
 
@@ -245,71 +242,60 @@ def suite_tables(v1: Path, fz: dict, partner: dict, rule: dict) -> tuple[dict, d
     return table, strata
 
 
-def relabelled(v1: Path, table: dict, strata: dict) -> list[dict]:
-    """The revisions that certified open instances (records.json, `relabelled_vX.Y`), each checked against the
-    release: the verdict, the number of points and the open gaps of every instance, both checkers' acceptance of
-    each new certificate, and every point of the earlier revision kept (its points plus the new ones)."""
-    rec = json.loads((v1 / "records.json").read_text(encoding="utf-8"))
+def second_pass(v1: Path, build: dict, table: dict, strata: dict) -> dict | None:
+    """The build's second pass over the open part (records.json and build.json, `second_pass`), checked against
+    the release: the verdict, the number of points and the open gaps of every instance, both checkers' acceptance
+    of each new certificate, and every point of the first build kept (its points plus the new ones)."""
+    rec = json.loads((v1 / "records.json").read_text(encoding="utf-8")).get("second_pass")
+    if rec is None:
+        return None
+    run = build.get("second_pass") or fail("records.json has a second pass, build.json does not")
     at = {iid: i for i, iid in enumerate(table["id"])}
-    out = []
-    for key in sorted(k for k in rec if re.fullmatch(r"relabelled_v\d+\.\d+", k)):
-        rev, certified, still, new = key.split("_v")[1], [], [], {}
-        before = set()
-        for iid, r in rec[key].items():
-            i = at[iid] if iid in at else fail(f"records.json {key}: {iid} is not in the suite")
-            revs = sorted(k[1:] for k in r if re.fullmatch(r"v\d+\.\d+", k))
-            if len(revs) != 2 or revs[1] != rev:
-                fail(f"records.json {key}: {iid} does not record one earlier verdict and that of {rev}")
-            prev = revs[0]
-            before.add(prev)
-            exact = r[f"v{rev}"] == "exact"
-            front = strata[table["stratum"][i]][iid]["front"]
-            pts = [front[j:j + 2] for j in range(0, len(front), 2)]
-            if "open" not in table["part"][i].split("+") or table["verdict"][i] != r[f"v{rev}"] \
-                    or table["certified"][i] != exact or table["k"][i] != r[f"points_v{rev}"] \
-                    or (r[f"open_gaps_v{rev}"] == 0) != exact:
-                fail(f"records.json {key}: {iid} does not match the release's describe and extra files")
-            if r[f"points_v{rev}"] != r[f"points_v{prev}"] + len(r["new_points"]) \
-                    or any(list(q) not in pts for q in r["new_points"]):
-                fail(f"records.json {key}: {iid} lost a point of {prev}, or a new point is not on its front")
-            if exact:
-                cert = json.loads((v1 / "describe" / f"{iid}.json").read_text(encoding="utf-8")).get("certificate") or {}
-                if (cert.get("cpp_check") or {}).get("verdict") != "accepted" \
-                        or (cert.get("lean_check") or {}).get("verdict") != "accepted":
-                    fail(f"{iid}: relabelled as certified, but a checker did not accept its certificate")
-                certified.append(iid)
-            else:
-                still.append({"id": iid, "open_gaps": r[f"open_gaps_v{rev}"], "open_gaps_before": r[f"open_gaps_v{prev}"]})
-            if r["new_points"]:
-                new[iid] = [list(q) for q in r["new_points"]]
-        if len(before) != 1:
-            fail(f"records.json {key}: the instances compare {rev} with different earlier revisions")
-        out.append({"revision": rev, "from": before.pop(), "certified": sorted(certified), "open": still,
-                    "new_points": new})
-    return out
+    certified, still, new = [], [], {}
+    for iid, r in rec.items():
+        i = at[iid] if iid in at else fail(f"records.json second_pass: {iid} is not in the suite")
+        exact = r["second_pass"] == "exact"
+        front = strata[table["stratum"][i]][iid]["front"]
+        pts = [front[j:j + 2] for j in range(0, len(front), 2)]
+        if "open" not in table["part"][i].split("+") or r["first_build"] != "bracket" \
+                or table["verdict"][i] != r["second_pass"] or table["certified"][i] != exact \
+                or table["k"][i] != r["points_second_pass"] or (r["open_gaps_second_pass"] == 0) != exact:
+            fail(f"records.json second_pass: {iid} does not match the release's describe and extra files")
+        if r["points_second_pass"] != r["points_first_build"] + len(r["new_points"]) \
+                or any(list(q) not in pts for q in r["new_points"]):
+            fail(f"records.json second_pass: {iid} lost a point of the first build, or a new point is not on its front")
+        if exact:
+            cert = json.loads((v1 / "describe" / f"{iid}.json").read_text(encoding="utf-8")).get("certificate") or {}
+            if (cert.get("cpp_check") or {}).get("verdict") != "accepted" \
+                    or (cert.get("lean_check") or {}).get("verdict") != "accepted":
+                fail(f"{iid}: certified by the second pass, but a checker did not accept its certificate")
+            certified.append(iid)
+        else:
+            still.append({"id": iid, "open_gaps": r["open_gaps_second_pass"],
+                          "open_gaps_before": r["open_gaps_first_build"]})
+        if r["new_points"]:
+            new[iid] = [list(q) for q in r["new_points"]]
+    return {"date": run["date"][:10], "certified": sorted(certified), "open": still, "new_points": new}
 
 
-def open_text(table: dict, relab: list[dict]) -> str:
+def open_text(table: dict, sp: dict | None) -> str:
     """The sentences of the suite's page on the open part, from the release (written to _open.md)."""
-    n = sum("open" in p.split("+") for p in table["part"])
-    if not relab:
+    if sp is None:
         return "These instances are published with the points achieved and the bounds proved so far, and they " \
                "count in no score."
-    r = relab[-1]
-    a, still, new = len(r["certified"]), r["open"], r["new_points"]
-    if [x for x in relab[:-1] if x["certified"]]:
-        fail("open text: more than one revision certified open instances; the page states one")
+    n = sum("open" in p.split("+") for p in table["part"])
+    a, still, new = len(sp["certified"]), sp["open"], sp["new_points"]
     count = lambda v, one, many: f"{v} {one if v == 1 else many}"
-    s = (f"Revision {r['from']} published these instances with the points achieved and the bounds proved so far. "
-         f"In revision {r['revision']}, a later version of zeno closed every gap of {a} of the {n}, and both "
-         f"certificate checkers accepted their certificates: they are scored from {r['revision']} on. Every point "
-         f"that {r['from']} published is on their fronts")
+    s = (f"The first build left them with the points achieved and the bounds proved so far. On {sp['date']}, before "
+         f"the suite's release, a second pass described them again with a later version of zeno, under the same "
+         f"limits: it closed every gap of {a} of the {n}, and both certificate checkers accepted their "
+         f"certificates, so they are scored like the rest. Every point the first build found is on their fronts")
     s += (f"; {count(len(new), 'of them gains', 'of them gain')} {count(sum(map(len, new.values())), 'point', 'points')} "
-          f"that {r['from']} had not found." if new else ".")
+          f"that the first build had not found." if new else ".")
     if still:
         g, g0 = sum(x["open_gaps"] for x in still), sum(x["open_gaps_before"] for x in still)
         s += (f" {'The other one keeps its' if len(still) == 1 else f'The other {len(still)} keep their'} bounds, "
-              f"with {count(g, 'gap', 'gaps')} still open ({g0} in {r['from']}), and "
+              f"with {count(g, 'gap', 'gaps')} still open ({g0} after the first build), and "
               f"{'counts' if len(still) == 1 else 'count'} in no score.")
     return s
 
@@ -551,12 +537,12 @@ def main() -> None:
     fz, by_pair, partner = frozen_list(sel / "frozen.tsv")
     cells, pairs, rule = selection_report(sel / "selection.md", by_pair)
     table, strata = suite_tables(v1, fz, partner, rule)
-    relab = relabelled(v1, table, strata)
+    sp = second_pass(v1, build, table, strata)
     examples = check_examples(json.loads(EXAMPLES.read_text(encoding="utf-8")), v1, args.zeno)
-    meta = {"revision": build["revision"], "built": build["built"][:10], "files": build["files"],
+    meta = {"revision": build["revision"], "built": build["date"][:10], "files": build["files"],
             "frozen_sha256": build["frozen_sha256"], "limits": limits, "rule": rule,
             "pool": pool_counts(pool), "waiting_record": waiting_record(pool / "waiting" / "README.md"),
-            "relabelled": relab}
+            "second_pass": sp}
 
     if OUT.exists():
         for f in sorted(OUT.rglob("*.json")):
@@ -570,14 +556,15 @@ def main() -> None:
     (OUT / "examples.json").write_text(dump(examples), encoding="utf-8")
     n, exact = len(table["id"]), sum(table["certified"])
     gen = "<!-- generated by site/gen_suite.py from the suite's release; do not edit -->\n"
+    built = meta["built"] + (f", second pass on {sp['date']}" if sp else "")
     (PAGE / "_revision.md").write_text(
-        gen + f"Revision **{meta['revision']}**, built on {meta['built']}: {n} instances, {exact} of them with a "
+        gen + f"Revision **{meta['revision']}**, built on {built}: {n} instances, {exact} of them with a "
         f"certified exact front. [All versions](../index.qmd).\n", encoding="utf-8")
-    (PAGE / "_open.md").write_text(gen + open_text(table, relab) + "\n", encoding="utf-8")
+    (PAGE / "_open.md").write_text(gen + open_text(table, sp) + "\n", encoding="utf-8")
     (SITE / "suite" / "_versions.md").write_text(
         gen + "| Version | Address | Latest revision | Built | Instances | Exact fronts |\n"
         "|---|---|---|---|---:|---:|\n"
-        f"| v{MAJOR} | [suite/v{MAJOR}/](v{MAJOR}/index.qmd) | {meta['revision']} | {meta['built']} | {n} | {exact} |\n",
+        f"| v{MAJOR} | [suite/v{MAJOR}/](v{MAJOR}/index.qmd) | {meta['revision']} | {built} | {n} | {exact} |\n",
         encoding="utf-8")
     size = sum(f.stat().st_size for f in OUT.rglob("*.json"))
     print(f"suite: v{meta['revision']}, {len(table['id'])} instances, {len(strata)} strata, "

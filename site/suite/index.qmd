@@ -17,11 +17,9 @@ Each major version has a fixed address: a result reported on v1 can always be ch
 
 {{< include _versions.md >}}
 
-Within a major version, the instances do not change, and neither does a certified front; errors
-are published as errata. A revision adds descriptors or files, or certifies instances of the open
-part, which are then scored: revision 1.1 certified 8 of the 9, so scores on 1.0 and 1.1 differ on
-those 8. A new major version changes the instances; it gets a new address, and the earlier versions
-stay online.
+Within a major version, a revision only adds descriptors or files. The instances and their fronts
+do not change, so results stay comparable across revisions. Errors are published as errata. A new
+major version changes the instances; it gets a new address, and the earlier versions stay online.
 
 ## Not to be confused with
 
