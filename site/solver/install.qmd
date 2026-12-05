@@ -71,7 +71,7 @@ Set with `-D<option>=<value>` at configure time (`CMakeLists.txt`):
 | `zeno` | The command-line solver ([command line](cli.qmd)). |
 | `zeno_core` (alias `zeno::core`) | The static library behind it ([C++ library](api.qmd)). |
 | `zenoOracle` | The brute-force oracle that produced the golden fronts (`tests/oracle`), with `ZS_BUILD_TESTS`. |
-| `ut-zeno-core`, `ut-aligned`, `ut-work`, `ut-price`, `ut-no-handover`, `ut-one-plane`, `ut-run-configs`, `ut-stats`, `ut-pddl`, `ut-oracle` | Unit and property tests, with `ZS_BUILD_TESTS`. |
+| `ut-zeno-core`, `ut-aligned`, `ut-work`, `ut-price`, `ut-no-handover`, `ut-one-plane`, `ut-run-configs`, `ut-thread-configs`, `ut-stats`, `ut-pddl`, `ut-oracle` | Unit and property tests, with `ZS_BUILD_TESTS`. |
 | `fuzz-certificate-replay`, `fuzz-certificate` | Replay of the fuzzing corpus (with the tests), and the libFuzzer target (with `ZS_BUILD_FUZZERS`). |
 | `bm-core`, `bm-plan`, `bm-ns` | Component benchmarks, with `ZS_BUILD_BENCHMARKS` ([results](../results.qmd)). |
 

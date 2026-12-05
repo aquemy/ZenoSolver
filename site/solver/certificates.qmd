@@ -151,7 +151,8 @@ proved: only the checks are, and they imply the hypotheses of Proposition 3.8.
 
 The plans of the certificates above fly between a hub and a central city only, so they are
 feasible whatever the central flights. For $t = p + 1$, `zeno` also builds plans that fly between
-central cities ([command line](cli.qmd#run-configurations)). Such a plan is feasible only for the
+central cities ([command line](cli.qmd#run-configurations)), and for $t \ge p + 2$ it searches them
+([command line](cli.qmd#thread-configurations)). Such a plan is feasible only for the
 tables that give its central flights their durations, so its certificate lists them in a block
 `central`, after the line `c`. On the instance of
 [Example 5.10](../proofs.qmd#node-example-5-10) (`tests/aligned/example-5-10.dat`: $d = (1, 3)$,

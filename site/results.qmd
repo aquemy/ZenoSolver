@@ -72,8 +72,8 @@ It searched the prices by supergradient ascent; `zeno` now solves a linear progr
 
 For $2 \le p < t$, the front of a crossed instance whose central flights violate (A1-NS) is
 characterised only under the triangle inequality (AΔ), with flights of at least 1: it is the front
-of the thread configurations ({{< node "Corollary 5.25" >}}), which `zeno` does not enumerate
-beyond $t = p + 1$ ([what is proved](problem.qmd#proved)). `zeno` certifies a point or a gap only
+of the thread configurations ({{< node "Corollary 5.25" >}}), which `zeno` searches only within a
+work limit, for their plans ([what is proved](problem.qmd#proved)). `zeno` certifies a point or a gap only
 with the bounds that hold for these flights: the relaxation, the work bound
 ({{< node "Proposition 3.7" >}}) and the price bound ({{< node "Proposition 3.8" >}}). The coverage
 experiment E15 measures how often that is enough: the share of instances whose whole front `zeno`
@@ -92,11 +92,13 @@ was shared, so the times, and the verdicts that depend on the time limit, are in
 Coverage falls as the front grows, because every gap needs its own price bound. When $p$ does not
 divide $t$, the fastest point is often left open; the sample counts how often a faster plan through
 central flights exists there. E15's solver built no plan through central flights, so it reported a
-bracket there. For $t = p + 1$ `zeno` now builds such plans ([below](#run-configs)).
+bracket there. `zeno` now builds such plans for $t = p + 1$ ([below](#run-configs)) and searches
+them for $t \ge p + 2$ ([below](#thread-configs)).
 
-E15 measured an earlier solver. Three experiments solve some of its instances again, before and
-after a change: the one-plane bound (E16), the plans through central flights (E17), and the linear
-program for the prices, which runs the solver with all three changes.
+E15 measured an earlier solver. Five experiments solve some of its instances again, each without and
+with one change: the one-plane bound (E16), the plans through central flights for $t = p + 1$ (E17),
+the linear program for the prices (E19), the prices on the instance's central flights (E20), and the
+plans through central flights for $t \ge p + 2$ (E21).
 
 ### One plane {#one-plane}
 
@@ -181,7 +183,30 @@ give each family by $n$, $p$ and $t - p$.
 
 The gain is largest for $t = p + 1$, where `zeno` also builds plans through central flights
 ([above](#run-configs)). The shares hold for E15's grid and its two crossed
-families; the fronts still uncertified are mostly those with $t \ge p + 2$.
+families; the fronts still uncertified are mostly those with $t \ge p + 2$ ([next](#thread-configs)).
+
+### Two passengers or more beyond the planes {#thread-configs}
+
+For $t \ge p + 2$ and central flights that violate (A1-NS), `zeno` also searches the thread
+configurations ({{< node "Definition 5.23" >}}) for plans that fly between central cities. It
+searches only where its bounds leave the front open: below the fastest point when no bound
+certifies it, and inside each uncertified gap. The configurations grow exponentially with $n$ and
+$t - p$, so the search stops at work limits that read no clock, and two runs give the same points
+([command line](solver/cli.qmd#thread-configurations)). Each plan found is checked by simulation.
+The plans add points and no bound: a front is exact only when the bounds close it, and its
+certificate lists the central flights its plans fly, as for $t = p + 1$
+({{< node "Theorem 8.12" >}}). `zeno` does not use {{< node "Corollary 5.25" >}}: a search that
+finds nothing certifies nothing. E21 solves E15's crossed instances with $t \ge p + 2$ again, and
+E18's items that lacked a plan, without the search (`--switches thread-configs=off`) and with it.
+Source: `experiments/results/E21_thread_configs/summary.json`;
+[its tables](https://github.com/aquemy/ZenoSolver/blob/master/experiments/results/E21_thread_configs/tables.md)
+give each family by $n$, $p$ and $t - p$.
+
+{{< include _results-thread-configs.md >}}
+
+The gain is largest for $t - p = 2$, where the search finishes on most of the instances it
+searches. From $t - p = 6$ up it never finishes within its limits, and few fronts change. The shares
+hold for E15's grid and its two crossed families.
 
 ## The test and timing suites
 

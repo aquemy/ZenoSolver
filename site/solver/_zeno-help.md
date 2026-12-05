@@ -127,10 +127,11 @@ Solver (front):
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
                        benchmarks: name=on|off,... (all=off: every one off).
-                       Each is exact: the front does not change. One switch
-                       is not an optimisation: run-configs=off drops the plans
-                       that fly between central cities (t = p + 1) from the
-                       achieved points of a bracket. And price-central=off
+                       Each is exact: the front does not change. Two switches
+                       are not optimisations: run-configs=off (t = p + 1) and
+                       thread-configs=off (t >= p + 2) drop the plans that fly
+                       between central cities from the achieved points of a
+                       bracket. And price-central=off
                        keeps the price bound on the least central table that
                        the hub triangles (T) allow: fewer fronts are certified,
                        and a certified front holds for every table under (T)

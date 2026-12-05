@@ -733,7 +733,13 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    is a longest path over the flights of its route, and its plan is simulated with its central
    flights. These plans add points and no bound. Their enumeration stops at the `runWork` limit
    ([command line](cli.qmd#limits)); the [results page](../results.qmd#run-configs) measures what
-   they add.
+   they add. For $t \ge p + 2$, the plans of the *thread configurations*
+   {{< node "Definition 5.23" >}}: $t - p$ such routes, whose flights are dealt to the planes in
+   ordered blocks. They are searched after every bound, below an uncertified fastest point and in
+   the uncertified gaps only, by sets of routes in increasing number of cities; a partial
+   placement is dropped when a relaxed timetable shows that no completion can improve the points.
+   The search stops at the `threadWork` and `threadSetWork` limits; the
+   [results page](../results.qmd#thread-configs) measures what it adds.
 2. *Lower bounds per gap*, for every plan of makespan below the next point:
    - `relaxed`: the relaxation of {{< node "Lemma 3.5" text="Lemma 3.5" >}} with each landing
      weighted $\min(2d_i, 2\bar d_i)$, which needs no assumption on central flights;

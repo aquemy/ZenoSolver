@@ -192,7 +192,8 @@ for it, and `addCost(a, b)` is saturating addition.
   configuration exists, but no schedule found fits the gap). `gapBounds[i]` records every bound
   computed for the gap: `relaxed` and `roles` always, the Lagrangian bound, the balanced program and
   the search when they ran. `run`, `runPoint` and `centralFlights` describe the run configurations
-  of $t = p + 1$ ([command line](cli.qmd#run-configurations)).
+  of $t = p + 1$ ([command line](cli.qmd#run-configurations)), `thread` and `threadPoint` the
+  search of the thread configurations of $t \ge p + 2$ ([command line](cli.qmd#thread-configurations)).
 
 `GapProof`
 : `Relaxed` (lemma R with role weight $\min(2d, 2\bar d)$: no assumption on central flights),
@@ -319,6 +320,7 @@ These headers are public, for the tests and benchmarks; their interfaces may cha
 | `zeno/roles.hpp` | Role configurations (`RoleConfig`), the exact balanced program `BalancedRoles` (DP over planes on the imbalance vector, [Proposition 8.5](../proofs.qmd#node-proposition-8-5); gives up beyond its state and work limits), `RoleRelaxation`, `lagrangianRoles` / `lagrangianValue`, `scheduleRoles`. |
 | `zeno/ns_search.hpp` | Template schedules ([Lemma 5.5](../proofs.qmd#node-lemma-5-5)): `templateMakespan`, `templatePlan`; `exactSchedule` (every drop-off order and matching of one configuration); `searchGap` (the exhaustive gap search of [Corollary 5.6](../proofs.qmd#node-corollary-5-6)). |
 | `zeno/run_configs.hpp` | `runConfigurationsApply`, `runConfigurations`: the plans through central flights of $t = p + 1$, each checked by `checkPlan` with `CentralLegs::Allow`. |
+| `zeno/thread_configs.hpp` | `threadConfigurationsApply`, `threadConfigurations`: the search of the thread configurations of $t \ge p + 2$ for points inside target regions (`ThreadTarget`), within work limits (`ThreadConfigOptions`), each plan checked by `checkPlan` with `CentralLegs::Allow`. |
 | `zeno/switches.hpp` | `Switches`, `switchNames()`, `applySwitches`, `describeSwitches`. |
 | `zeno/parallel.hpp` | `workerCount(requested)` and `parallelFor(count, threads, body)`, dynamic scheduling, first exception rethrown. |
 

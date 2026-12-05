@@ -712,6 +712,79 @@ def price_central_experiment() -> None:
     (SITE / "_results-price-central.md").write_text("\n".join(rows) + "\n")
 
 
+def thread_configs_experiment() -> None:
+    """E21, the thread configurations for t >= p + 2, from its summary.json (never typed by hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E21_thread_configs" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E21_thread_configs did not pass its criterion; the results page says it did")
+    m = s["metrics"]
+    A, B = m["A_e18_class_a"], m["B_e15_cells"]
+    ch, mu = B["checks"], m["mutants"]
+    if (m["problems"] or m["contradictions"] or m["instances_failed"] or m["finished_search_and_a_plan_missing"]
+            or mu["unsound_acceptances"] or mu["checker_disagreements"]
+            or ch["certificate_without_exact"] or ch["exact_without_certificate"]
+            or ch["cpp"].get("accepted", 0) != ch["certificates"]
+            or ch["lean"].get("accepted", 0) != ch["certificates"]):
+        raise SystemExit("pages: E21 has a problem, a contradiction, a failed instance, a mutant accepted or a "
+                         "certificate rejected; the page says none")
+
+    def arrow(F: dict, key: str) -> str:
+        return f"{percent(ratio(F['before'][key]))} → {percent(ratio(F['after'][key]))}"
+
+    rows = ["| E15's crossed instances, $t \\ge p + 2$ | Instances | Whole front exact, before → after | "
+            "Fastest point certified, before → after | Gaps certified, before → after | Fronts that change |",
+            "|---|--:|--:|--:|--:|--:|"]
+    groups = [(f"`{f}`", B["by_family"][f]) for f in sorted(B["by_family"])]
+    groups += [("both families", B["all"]), ("both, two planes or more", B["two_planes_or_more"])]
+    groups += [(f"both, $t - p = {r}$", B["by_r"][r]) for r in sorted(B["by_r"], key=int)]
+    for name, F in groups:
+        rows.append(f"| {name} | {F['instances']:,} | {arrow(F, 'exact')} | {arrow(F, 'fastest_certified')} | "
+                    f"{arrow(F, 'gaps_certified')} | {F['fronts_changed']['count']:,} |")
+
+    rows += ["", "| $t - p$ | Searched | Finished within the work limit | Stopped at the work limit | "
+             "With sets of routes left unfinished | Seconds of the search, median (indicative) |", "|--:|--:|--:|--:|--:|--:|"]
+    for r in sorted(B["by_r"], key=int):
+        S = B["by_r"][r]["search"]
+        rows.append(f"| {r} | {S['searched']['count']:,} | {S['finished']['count']:,} | "
+                    f"{S['stopped_at_the_work_limit']['count']:,} | {S['with_sets_left_unfinished']['count']:,} | "
+                    f"{seconds(1000 * S['seconds_when_searched']['median'])} |")
+
+    rows += ["", "| E18's items that lacked a plan | Items | Plan found | Of which certified |", "|---|--:|--:|--:|"]
+    items = [("all", A["all"])] + [(f"`{f}`", A["by_family"][f]) for f in sorted(A["by_family"])]
+    items += [(f"$t - p = {r}$", A["by_r"][r]) for r in sorted(A["by_r"], key=int)]
+    items += [(k, A["by_position"][k]) for k in ("fastest point", "first gap", "later gaps")]
+    for name, F in items:
+        rows.append(f"| {name} | {F['items']:,} | {F['recovered']['count']:,} | "
+                    f"{F['of_which_certified']['count']:,} of {F['of_which_certified']['of']:,} |")
+
+    fr, tl, lim = A["fronts"], m["time_limited"], s["sizes"]["limits"]
+    truth = "; ".join(f"`{f}` {m['truth'][f]['before']['true_front']['count']:,} → "
+                      f"{m['truth'][f]['after']['true_front']['count']:,} of {m['truth'][f]['after']['instances']:,}"
+                      for f in sorted(m["truth"]))
+    left = sum(A["all"]["not_recovered"].values())
+    if set(A["all"]["not_recovered"]) - {"10 times the limits"}:
+        raise SystemExit("pages: E21 has items that ten times the limits do not find; the page says they do")
+    rs = sorted((r for r in m["truth_by_r"] if any(v["after"]["of"] for v in m["truth_by_r"][r].values())), key=int)
+    small = ", ".join(rs[:-1]) + " and " + rs[-1] if len(rs) > 1 else rs[0]
+    sr = B["second_runs"]
+    rows += ["",
+             f"*Before* is `--switches thread-configs=off`; *after* is the default command, with the work limits "
+             f"`threadWork` {lim['thread_work']:,} and `threadSetWork` {lim['thread_set_work']:,}. E15's instances: "
+             f"its crossed cells with $t \\ge p + 2$, {B['all']['instances']:,} instances; with one plane nothing is "
+             f"searched. Of the {fr['with_an_item_of_class_a']:,} fronts of E18 that lacked a plan, "
+             f"{fr['every_plan_recovered']:,} have every plan after, and {fr['certified_after']:,} are certified "
+             f"({fr['certified_before']:,} before); the {left:,} items still missing are found with ten times both "
+             f"limits. Points that are the front of all plans (flow model, small instances with $t - p$ of {small}), "
+             f"before → after: {truth}; no contradiction. Both checkers accept all {ch['certificates']:,} "
+             f"certificates of the after arm, {ch['with_a_thread_configuration_that_flies_central']:,} of which list "
+             f"the central flights of a thread configuration; of {mu['generated']:,} mutated certificates, both "
+             f"reject the {mu['must_reject']:,} that must be rejected. {sr['plans_resimulated']:,} plans of "
+             f"{sr['instances']:,} second runs pass a simulator written in the experiment, and each second run "
+             f"repeats the first. {tl['instances']:,} instances reached `--refine-seconds`; the "
+             f"{tl['differences']:,} differences between the arms on them are counted apart.", ""]
+    (SITE / "_results-thread-configs.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -758,6 +831,7 @@ def main() -> None:
     run_configs_experiment()
     price_program_experiment()
     price_central_experiment()
+    thread_configs_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()

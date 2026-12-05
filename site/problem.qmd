@@ -192,7 +192,7 @@ cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}},
 | any, with one plane | (H) | exact, crossed or not; zeno computes it and certifies it | {{< node "Corollary 5.18" >}}, {{< node "Theorem 8.11" >}} |
 | any, with as many planes as passengers ($p = t$) | (H) | exact: the minimal points $(t\,c_x,\ d_x + \bar d_x)$ over the central cities | {{< node "Theorem 5.21" >}} |
 | any, when $p$ divides $t$ | (T), every hub flight lasting at least 1 | the fastest point: makespan $(2t/p - 1)\min_x (d_x + \bar d_x)$, and its least cost | {{< node "Theorem 5.22" >}} |
-| any, $p \le t$ | the triangle inequality (AΔ), every flight between two different locations lasting at least 1 | the front of the thread configurations, crossed pairs included; a characterisation: zeno does not enumerate them beyond $t = p + 1$ | {{< node "Theorem 5.24" >}}, {{< node "Corollary 5.25" >}} |
+| any, $p \le t$ | the triangle inequality (AΔ), every flight between two different locations lasting at least 1 | the front of the thread configurations, crossed pairs included; a characterisation: zeno searches them within a work limit, and the plans it finds certify nothing | {{< node "Theorem 5.24" >}}, {{< node "Corollary 5.25" >}} |
 | non-symmetric, with a crossed pair, $2 \le p < t$ | (A1-NS) fails, and (AΔ) fails or some flight between two different locations lasts 0 | open: zeno prints a bracket, which closes on some instances | {{< node "Example 5.10" >}} |
 
 With crossed cities, a short flight between two of them can save time that no plan through the hubs
@@ -205,7 +205,9 @@ cities, whose flights are dealt to the planes in ordered blocks. Under (AΔ), wi
 between two different locations lasting at least 1, the front is that of the thread
 configurations ({{< node "Corollary 5.25" >}}); the instance of Example 5.10 satisfies these
 hypotheses, and (15, 8) is a point of its front. The corollary characterises the front; it is not an
-algorithm, and zeno does not enumerate thread configurations beyond $t = p + 1$.
+algorithm. zeno searches thread configurations within a work limit and adds the plans it finds to its
+achieved points. It does not rely on the corollary: a point is certified by a bound, never by the
+search.
 
 zeno finds the plan of Example 5.10: for $t = p + 1$ it also builds plans
 that fly between central cities, and checks each by simulation. It then proves the front exact under
@@ -220,7 +222,8 @@ the fastest point and close gaps, and the bracket can close into an exact front
 ([work bound](results.qmd#work), [price bound](results.qmd#price)). The results page measures how
 often the whole front is certified over $n$, $p$ and $t$ ([coverage](results.qmd#coverage)), and
 what the plans through central flights add when $t = p + 1$
-([one passenger more than planes](results.qmd#run-configs)).
+([one passenger more than planes](results.qmd#run-configs)) and when $t \ge p + 2$
+([two passengers or more beyond the planes](results.qmd#thread-configs)).
 
 Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
 Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}},
