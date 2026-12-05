@@ -82,3 +82,7 @@ public import ZenoFront.Threads.Normal
 public import ZenoFront.Threads.OfPlan
 public import ZenoFront.Threads.Extract
 public import ZenoFront.Threads.NonVacuity
+public import ZenoFront.Threads.LongestPath
+public import ZenoFront.Threads.Precedence
+public import ZenoFront.Threads.Finite
+public import ZenoFront.Threads.FiniteExamples

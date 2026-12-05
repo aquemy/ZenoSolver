@@ -386,6 +386,26 @@ section = "nonsymmetric"
 label = "Corollary 5.25"
 lean = ["ZenoFront.minimal_achievable_iff_threadPoints", "ZenoFront.isParetoFront_achievable_iff_threadPoints", "ZenoFront.threadMakespanPoints", "ZenoFront.minimal_achievable_iff_threadMakespanPoints", "ZenoFront.achievable_le_iff_threadPoints", "ZenoFront.Shuttle.net_positive", "ZenoFront.Shuttle.exists_threadConfig", "ZenoFront.Shuttle.minimal_threadPoints", "ZenoFront.Shuttle.threadConfig", "ZenoFront.Shuttle.threadConfig_makespan", "ZenoFront.ThreadExamples.TwoThreads.mem_achievable"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Definition 5.26"
+lean = ["ZenoFront.LongestPath.Feasible", "ZenoFront.LongestPath.IsWalk", "ZenoFront.LongestPath.weight", "ZenoFront.LongestPath.NoPosCycle", "ZenoFront.LongestPath.dist", "ZenoFront.LongestPath.Closed", "ZenoFront.PNode", "ZenoFront.ThreadConfig.arcs", "ZenoFront.ThreadConfig.makespanLP", "ZenoFront.LongestPath.relax", "ZenoFront.ThreadConfig.threadArcs", "ZenoFront.ThreadConfig.blockArcs", "ZenoFront.ThreadConfig.pot", "ZenoFront.ThreadConfig.lpTable"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.27"
+lean = ["ZenoFront.ThreadConfig.feasible_pot_iff", "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle", "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_closed", "ZenoFront.ThreadConfig.Valid.makespan_eq_makespanLP", "ZenoFront.ThreadConfig.Valid.isGreatest_weight_of_makespan_eq", "ZenoFront.LongestPath.Feasible.weight_le", "ZenoFront.LongestPath.Feasible.noPosCycle", "ZenoFront.LongestPath.NoPosCycle.exists_short", "ZenoFront.LongestPath.exists_isWalk_of_dist_eq", "ZenoFront.LongestPath.IsWalk.weight_le_dist", "ZenoFront.LongestPath.Feasible.dist_le", "ZenoFront.LongestPath.closed_dist_of_noPosCycle", "ZenoFront.LongestPath.Closed.feasible", "ZenoFront.LongestPath.feasible_iff_closed", "ZenoFront.LongestPath.feasible_iff_noPosCycle", "ZenoFront.LongestPath.dist_eq_coe_iff_isGreatest", "ZenoFront.ThreadConfig.Valid.exists_isTimetable_of_feasible"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.28"
+lean = ["ZenoFront.ThreadConfig.enum", "ZenoFront.ThreadConfig.valid_of_mem_enum", "ZenoFront.ThreadConfig.Valid.exists_mem_enum", "ZenoFront.threadPoints_eq_enum", "ZenoFront.threadFront", "ZenoFront.isParetoFront_threadPoints_threadFront", "ZenoFront.isParetoFront_achievable_threadFront", "ZenoFront.listsOfLength", "ZenoFront.nodupLists", "ZenoFront.splits", "ZenoFront.prodLists", "ZenoFront.insertMinimal", "ZenoFront.minimalList", "ZenoFront.isParetoFront_minimalList", "ZenoFront.ThreadConfig.Agree", "ZenoFront.ThreadConfig.Agree.isTimetable_iff", "ZenoFront.ThreadConfig.Agree.arrival_eq", "ZenoFront.ThreadConfig.Agree.landings_eq", "ZenoFront.ThreadConfig.Agree.makespan_eq", "ZenoFront.ThreadConfig.ofLists", "ZenoFront.ThreadConfig.routeLists", "ZenoFront.ThreadConfig.enumFrom", "ZenoFront.threadPointList", "ZenoFront.mem_threadPointList", "ZenoFront.isParetoFront_threadMakespanPoints_threadFront"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.29"
+lean = ["ZenoFront.ThreadExamples.Shuttle.config_makespan", "ZenoFront.ThreadExamples.TwoThreads.config_makespan", "ZenoFront.ThreadExamples.Shuttle.threadFront_one", "ZenoFront.ThreadExamples.Shuttle.isParetoFront_one", "ZenoFront.ThreadExamples.Shuttle.config_makespanLP", "ZenoFront.ThreadExamples.TwoThreads.config_makespanLP"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"

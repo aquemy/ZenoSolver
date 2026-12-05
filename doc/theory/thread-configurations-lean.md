@@ -22,8 +22,17 @@ Corollary 5.25:
   cities are crossed and whose plan flies a central flight, `Shuttle.exists_threadConfig`,
   `Shuttle.minimal_threadPoints` and `Shuttle.threadConfig_makespan`.
 
-**Not machine-checked:** the flow lemmas of the paper as they are written, the longest-path formula for the
-makespan (node L1), the counts of Corollary 3.3 (§4). This document chooses the route, gives the statements that the Lean
+**Machine-checked since (2026-12-05), node L1 and the finiteness of the family:** the precedence graph and the
+longest-walk formula for the makespan (`ThreadConfig.arcs`, `ThreadConfig.feasible_pot_iff`,
+`ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`, `ThreadConfig.Valid.makespan_eq_makespanLP`,
+`ThreadConfig.Valid.isGreatest_weight_of_makespan_eq`, on the generic file `Threads/LongestPath.lean`), a
+computable list of the configurations and the computed front (`ThreadConfig.enum`,
+`ThreadConfig.Valid.exists_mem_enum`, `threadFront`, `isParetoFront_achievable_threadFront`), and a front
+evaluated by the kernel (`ThreadExamples.Shuttle.isParetoFront_one`). In the note: Definition 5.26, Theorems
+5.27 and 5.28, Example 5.29. The parts of this document written before say "later" or "not planned" for them.
+
+**Not machine-checked:** the flow lemmas of the paper as they are written, the counts of Corollary 3.3 (§4).
+This document chooses the route, gives the statements that the Lean
 files will prove and their order, and says what the kernel will and will not have checked at the end. Lean files
 with `sorry` are not allowed in the repository, so the statements to come live here. §3 is a proof on paper: it was
 written for this plan and was not reviewed; the Lean files now check it.
@@ -337,7 +346,8 @@ existing Lean file changes. Lines are estimates of Lean with docstrings.
 | **T-b** | `Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` | `Front.lean` | T1, T2, X3 | 60 |
 | **C** | `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, the forms with `makespan`, and $r = 1$ (Theorem 7.7) | `Front.lean` | T-a, T-b, D2 | 100 |
 | N | the statements at the end of §5 of the note, ledger and blueprint entries, `lean/README.md` | — | C | — |
-| L1 | later: the makespan is the largest weight of a path of the precedence graph | `LongestPath.lean` | D2 | 400 |
+| L1 | done: the makespan is the largest weight of a walk of the precedence graph, and is computable | `LongestPath.lean`, `Precedence.lean` | D2 | 760 |
+| F1 | done: a computable list of the configurations, and the computed front | `Finite.lean`, `FiniteExamples.lean` | L1, C | 500 |
 | P0 | a feasible plan without leg from a location to itself, no later and with landings among the plan's | `OfPlan.lean` | `Plan` | 200 |
 
 ```mermaid

@@ -179,7 +179,7 @@ The files of `ZenoFront/` are grouped by directory. `ZenoFront.lean` imports all
 | `Solver/` | The verified solver; §7 |
 | `Checker/` | The plan simulator, the certificate checkers and their soundness, the parser |
 | `Extensions/` | General flight graphs, rational and real times |
-| `Threads/` | §5: thread configurations (Definition 5.23 to Corollary 5.25) |
+| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.29) |
 | `Examples/` | The kernel-checked examples and counterexamples |
 
 The grouping moves whole files. A directory imports only the directories above it in this table,
@@ -216,6 +216,7 @@ with four exceptions: `Symmetric/Achievability` imports `Scheduled/NonSymmetric`
 | `ZenoFront/NoHandover/NoHandover.lean` | Plans without hand-over (§5, Definition 5.14 to Corollary 5.18; §6, Proposition 6.10 and Theorem 6.11): the crossing bound and the returns (Lemma 5.15), the converse to odd partitions under (H) or (A1-NS), for the variant too, achievability by crossings, the front, one plane, `E_odd` and its DP over odd groups, the verified solver `solveFrontNH` | `NoHandover`, `Network.wcross`, `oddPoints`, `exists_cross_landing`, `exists_returns`, `FeasibleAnywhere.exists_oddPartition_hub`, `exists_noHandover_plan`, `minimal_achievableNH_iff_oddPoints_hub`, `minCostOdd`, `oddCost_eq_minCostOdd`, `solveFrontNH`, `solveFrontNH_isParetoFront_hub` |
 | `ZenoFront/Bounds/Guarantees.lean` | Guarantees for every central table under the hub triangles, crossed pairs of cities included (§5, Theorems 5.21 and 5.22; §3, Proposition 3.9): with as many planes as passengers, under (H), the front is that of the points `(t · c x, w x)` of the cities; when `p` divides `t`, under (T) and with hub durations at least 1, the fastest point of the front, by the case of equality of the work bound; the work bound rounded per plane | `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`, `minimal_achievable_iff_crossPoints_of_eq`, `fastest_makespan_of_dvd`, `Feasible.fastest_cost_of_dvd`, `fastest_point_of_dvd`, `workBoundPlus`, `Feasible.workBoundPlus_le_makespan` |
 | `ZenoFront/Threads/` | Thread configurations (§5, Definition 5.23, Theorem 5.24, Corollary 5.25): the front for `p` planes and `p + r` passengers under (AΔ) with flights of at least 1 between different locations. `Config` (the definition), `ConfigPlan`, `ConfigPax` (a configuration is flown by a plan), `Shortest` (a way is a shortest route under (AΔ)), `System`, `OfPlan`, `Moves`, `Normal` (thread systems on legs, the threads of a plan, their normal form), `Extract`, `Front` (the configuration of a plan, the front), `Examples`, `NonVacuity` (kernel-checked instances) | `ThreadConfig`, `ThreadConfig.Valid`, `ThreadConfig.IsTimetable`, `threadPoints`, `ThreadConfig.exists_plan`, `Network.Positive`, `ThreadSys`, `Feasible.exists_threadSys`, `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`, `Feasible.exists_threadConfig`, `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, `Shuttle.minimal_threadPoints` |
+| `ZenoFront/Threads/LongestPath.lean`, `Precedence.lean`, `Finite.lean`, `FiniteExamples.lean` | The makespan of a thread configuration as a longest walk, and the finite family (§5, Definition 5.26 to Example 5.29): difference constraints given by a list of arcs and the Bellman–Ford table (a self-contained file); the precedence graph of a configuration, whose solutions are the timetables; the computable makespan; the list of the configurations for `n`, `p`, `r` and the computed front; a front evaluated by the kernel | `LongestPath.Feasible`, `LongestPath.dist`, `LongestPath.feasible_iff_noPosCycle`, `LongestPath.dist_eq_coe_iff_isGreatest`, `ThreadConfig.arcs`, `ThreadConfig.makespanLP`, `ThreadConfig.Valid.makespan_eq_makespanLP`, `ThreadConfig.enum`, `ThreadConfig.Valid.exists_mem_enum`, `threadFront`, `isParetoFront_achievable_threadFront`, `ThreadExamples.Shuttle.isParetoFront_one` |
 | `ZenoFront/Symmetric/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/Bounds/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/Symmetric/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -697,9 +698,37 @@ cites (`_ATri` for (AΔ)).
   central flight, the theorem gives a configuration, `(15, 8)` is a minimal point of the thread
   configurations, and the configuration of the plan has makespan `8`.
   `ThreadExamples.TwoThreads.mem_achievable`: Example 2.2 of the working paper, two routes.
-* Not formalised: the flow lemmas of the working paper as written, its longest-path formula for
-  the makespan, its counts. The plan of the formalisation is
-  `doc/theory/thread-configurations-lean.md`.
+* `LongestPath.Feasible`, `LongestPath.IsWalk`, `LongestPath.NoPosCycle`, `LongestPath.dist`,
+  `LongestPath.Closed` (`Threads/LongestPath.lean`, which uses nothing of the library): difference
+  constraints `x u + w ≤ x v` given by a list of arcs, and the Bellman–Ford table.
+  `LongestPath.Feasible.noPosCycle`, `LongestPath.closed_dist_of_noPosCycle`,
+  `LongestPath.Closed.feasible`, `LongestPath.feasible_iff_noPosCycle`,
+  `LongestPath.feasible_iff_closed`, `LongestPath.dist_eq_coe_iff_isGreatest`: a solution exists
+  iff no closed walk has a positive weight, iff the table after `|A|` rounds is closed (decidable),
+  and the table is then the largest weight of a walk from the origin.
+* `ThreadConfig.arcs`, `ThreadConfig.makespanLP` (**Definition 5.26**) and
+  `ThreadConfig.feasible_pot_iff`, `ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`,
+  `ThreadConfig.Valid.makespan_eq_makespanLP`,
+  `ThreadConfig.Valid.isGreatest_weight_of_makespan_eq` (**Theorem 5.27**,
+  `Threads/Precedence.lean`): the timetables are the solutions of the precedence graph, a valid
+  configuration has one iff no closed walk is positive, and its makespan is the computable
+  `makespanLP`, the largest weight of a walk from the source to the sink.
+* `ThreadConfig.enum`, `ThreadConfig.valid_of_mem_enum`, `ThreadConfig.Valid.exists_mem_enum`,
+  `threadPoints_eq_enum`, `threadFront`, `isParetoFront_threadPoints_threadFront`,
+  `isParetoFront_achievable_threadFront` (**Theorem 5.28**, `Threads/Finite.lean`): a computable
+  list that contains every valid configuration up to the cities that no way uses
+  (`ThreadConfig.Agree`), and the computable list `threadFront`, which is the Pareto front of the
+  thread configurations for every network, and of the feasible plans under the hypotheses of
+  Theorem 5.24(b).
+* `ThreadExamples.Shuttle.config_makespan`, `ThreadExamples.TwoThreads.config_makespan`,
+  `ThreadExamples.Shuttle.threadFront_one`, `ThreadExamples.Shuttle.isParetoFront_one`
+  (**Example 5.29**, `Threads/FiniteExamples.lean`): the kernel computes the makespans `8` and `22`
+  of the two example configurations and, on Example 5.10 with one plane and two passengers, the
+  front `[(3, 12)]` from the `224` listed configurations. With two planes the list has `1728`
+  configurations; the kernel evaluates the front `[(4, 10), (15, 8)]` in about 95 s with 21 GB of
+  memory, which is not in the library.
+* Not formalised: the flow lemmas of the working paper as written, and its counts. The plan of
+  the formalisation is `doc/theory/thread-configurations-lean.md`.
 
 **Forest bound (`AdmissibleBound.lean`)**
 

@@ -2110,7 +2110,7 @@ to a city or $C_G$, and the only pair without flight is $(C_I, C_G)$. A route ma
 two routes may share cities, and the flights of two routes are different flights even with the same
 origin and destination. The flight-by-flight minimum of two timetables is a timetable
 (`ThreadConfig.IsTimetable.min`). The working paper describes the makespan as the largest weight of a
-path of a precedence graph; that formula is not formalised.
+path of a precedence graph: Definition 5.26 and Theorem 5.27.
 
 **Theorem 5.24 (thread configurations and plans).** Let $p, r \ge 0$ and $t = p + r$.
 
@@ -2236,8 +2236,145 @@ pair, the plan of that example gives by (b) a configuration with one route, the 
 front is a minimal point of $\mathcal T$, and the configuration with the route $C_G \to 2 \to 1 \to
 C_I$, the blocks $(e_3, e_1)$ and $(e_2)$ and the connection through city 2 has makespan 8 and cost
 15, as the kernel decides. The corollary describes the front by a finite family for given $n$, $p$
-and $r$ only up to the choice of the timetable; the counts of the working paper and its formula for
-the makespan are not formalised, and no algorithm is derived here.
+and $r$ only up to the choice of the timetable; Theorems 5.27 and 5.28 below remove that choice and
+list the family. The counts of the working paper are not formalised, and no algorithm for the solver
+is derived here.
+
+**Definition 5.26 (the precedence graph).** Let a thread configuration and durations be given. Its
+*precedence graph* has a source $s$, a sink $s'$ and the flights as vertices, and the arcs
+
+* $e^k_{i+1} \to e^k_i$ of weight $-\ell^k_i$, for every route $k$ and $1 \le i < m_k$;
+* for every plane with the block $(f_1, \dots, f_j)$, $j \ge 1$: $s \to f_1$ of weight $h_{z_1}(C_I,
+  o(f_1))$, $f_i \to f_{i+1}$ of weight $\ell(f_i) + h_{z_{i+1}}(v(f_i), o(f_{i+1}))$, and $f_j \to s'$ of
+  weight $\ell(f_j) + h_{z_{j+1}}(v(f_j), C_G)$;
+* for every plane with an empty block: $s \to s'$ of weight $w_{z_1}$.
+
+Two arcs may join the same vertices. A *walk* from $u$ to $v$ is a list of arcs, each leaving the
+vertex where the previous one arrives, the first leaving $u$ and the last arriving at $v$ (the empty
+list if $u = v$); its *weight* is the sum of the weights of its arcs. For a list $A$ of arcs on any
+set of vertices and a vertex $s$, the *table* $D_k$ is defined by $D_0(s) = 0$, $D_0(v) = -\infty$ for
+$v \ne s$, and $D_{k+1}(v) = \max\bigl(D_k(v), \max\{D_k(u) + w : (u, v, w) \in A\}\bigr)$ (the
+Bellman–Ford iteration); a table $D$ is *closed* if $D(u) + w \le D(v)$ for every arc $(u, v, w)$.
+
+*Lean:* `LongestPath.Arc`, `LongestPath.Feasible`, `LongestPath.IsWalk`, `LongestPath.weight`,
+`LongestPath.NoPosCycle`, `LongestPath.relax`, `LongestPath.dist`, `LongestPath.Closed`
+(Threads/LongestPath.lean); `PNode`, `ThreadConfig.threadArcs`, `ThreadConfig.blockArcs`,
+`ThreadConfig.arcs`, `ThreadConfig.pot`, `ThreadConfig.lpTable`, `ThreadConfig.makespanLP`
+(Threads/Precedence.lean).
+
+**Theorem 5.27 (the makespan is a longest walk).** Let $A$ be the list of the arcs of the precedence
+graph of a thread configuration, for given durations, and $D = D_{|A|}$ its table from $s$ after
+$|A|$ rounds.
+
+(a) Departures $\mathrm{dep}$ are a timetable with every plane in $C_G$ by $M$ iff the values $x(s) =
+0$, $x(f) = \mathrm{dep}(f)$, $x(s') = M$ satisfy $x(u) + w \le x(v)$ for every arc $(u, v, w)$.
+
+Let the configuration be valid.
+
+(b) It has a timetable iff no closed walk of the graph has a positive weight, iff $D$ is closed.
+
+(c) Its makespan is $D(s')$ if $D$ is closed (0 if moreover $p = 0$, where $D(s') = -\infty$), and
+$\infty$ otherwise. So the makespan is computed by $|A|$ rounds of the iteration.
+
+(d) If it has a timetable and $p \ge 1$, its makespan is the largest weight of a walk from $s$ to
+$s'$.
+
+*Lean:* `LongestPath.Feasible.weight_le`, `LongestPath.Feasible.noPosCycle`,
+`LongestPath.NoPosCycle.exists_short`, `LongestPath.exists_isWalk_of_dist_eq`,
+`LongestPath.IsWalk.weight_le_dist`, `LongestPath.Feasible.dist_le`,
+`LongestPath.closed_dist_of_noPosCycle`, `LongestPath.Closed.feasible`,
+`LongestPath.feasible_iff_closed`, `LongestPath.feasible_iff_noPosCycle`,
+`LongestPath.dist_eq_coe_iff_isGreatest` (Threads/LongestPath.lean);
+`ThreadConfig.feasible_pot_iff`, `ThreadConfig.Valid.exists_isTimetable_of_feasible`,
+`ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`,
+`ThreadConfig.Valid.exists_isTimetable_iff_closed`, `ThreadConfig.Valid.makespan_eq_makespanLP`,
+`ThreadConfig.Valid.isGreatest_weight_of_makespan_eq` (Threads/Precedence.lean).
+
+*Proof.* (a) The arcs of a route are its inequalities, and along a block the arcs are the block
+inequalities, the last one saying that the plane is in $C_G$ by $x(s')$. *Difference constraints.*
+Let $A$ be any list of arcs and call $x$ a *solution* if $x(u) + w \le x(v)$ for every arc. Along a
+walk from $u$ to $v$ a solution rises by at least the weight, so a closed walk has weight at most 0.
+By induction on $k$, $D_k(v)$ is the weight of a walk from $s$ to $v$ with at most $k$ arcs when it is
+finite, and it is at least the weight of every such walk. Suppose that no closed walk is positive. A
+walk with more than $|A|$ arcs has two arcs that arrive at one vertex; the part between them is a
+closed walk, and removing it gives a shorter walk from the same vertex to the same vertex, of weight
+no smaller. So every walk from $s$ to $v$ has weight at most $D(v)$, which is then the largest weight
+of a walk from $s$ to $v$, and $D$ is closed: a walk to $u$ of weight $D(u)$ followed by an arc $(u,
+v, w)$ is a walk to $v$. A closed table that is finite at the origin of every arc is a solution.
+(b), (c), (d) A timetable is a solution by (a), so no closed walk is positive and $D$ is closed. No
+arc enters $s$, so $D(s) = 0$. If $D$ is closed it is finite along every block, from $s$ on, hence at
+every flight, as the configuration is valid, and at $s'$ if there is a plane; it is nonnegative at
+the flights, and by (a) it is a timetable with every plane in $C_G$ by $D(s')$. By (a) again, for
+every timetable the latest arrival $M$ gives a solution with $x(s) = 0$ and $x(s') = M$, and $D(s')
+\le M$. $\square$
+
+The walks of (d) may pass several times through a vertex; without closed walk of positive weight the
+largest weight is that of a walk with at most $|A|$ arcs. The working paper states (b) and (d) for
+cycles and paths.
+
+**Theorem 5.28 (the thread configurations form a finite family).** For $n$ cities, $p$ planes and
+$r$ routes let $\mathcal L$ be the list of the configurations obtained from: a list of $r$ lists of
+distinct cities, none empty; an order of all their flights; a cut of this order into $p$ consecutive
+blocks, in the order of the planes; and, for every plane with a block of $j$ flights, $j + 1$ cities
+for its ways (without city, the only configuration is the empty one, for $p = r = 0$).
+
+(a) Every configuration of $\mathcal L$ is valid, and every valid configuration has the routes, the
+blocks and, for every plane with a block of $j$ flights, the first $j + 1$ cities of a configuration
+of $\mathcal L$. Two such configurations have the same timetables, latest arrivals, makespan,
+landings and cost.
+
+(b) For all durations and every central table, $\mathcal T$ is the set of the points of the
+configurations of $\mathcal L$, and the list $\mathcal F_{\mathcal L}$ of the minimal points among the
+points (cost, makespan) of the configurations of $\mathcal L$ that have a timetable, the makespan
+being computed by Theorem 5.27(c), is the Pareto front of $\mathcal T$.
+
+(c) Under the hypotheses of Theorem 5.24(b), $\mathcal F_{\mathcal L}$ is the Pareto front of
+$\mathcal A$ for $p$ planes and $t = p + r$ passengers.
+
+*Lean:* `listsOfLength`, `nodupLists`, `splits`, `prodLists`, `insertMinimal`, `minimalList`,
+`isParetoFront_minimalList`, `ThreadConfig.Agree`, `ThreadConfig.Agree.isTimetable_iff`,
+`ThreadConfig.Agree.arrival_eq`, `ThreadConfig.Agree.landings_eq`, `ThreadConfig.Agree.makespan_eq`,
+`ThreadConfig.ofLists`, `ThreadConfig.routeLists`, `ThreadConfig.enumFrom`, `ThreadConfig.enum`,
+`ThreadConfig.valid_of_mem_enum`, `ThreadConfig.Valid.exists_mem_enum`, `threadPoints_eq_enum`,
+`threadPointList`, `mem_threadPointList`, `threadFront`,
+`isParetoFront_threadMakespanPoints_threadFront`, `isParetoFront_threadPoints_threadFront`,
+`isParetoFront_achievable_threadFront` (Threads/Finite.lean).
+
+*Proof.* (a) A list of distinct cities has at most $n$ of them. The blocks of a valid configuration,
+one after the other, are an order of all the flights, cut into $p$ pieces. The timetables, the
+arrivals and the landings of a plane read the city of its $i$-th way only for $i$ at most the length
+of its block plus one. (b) By (a), Theorem 5.27(c) and the fact that the makespan is attained
+(Definition 5.23); the minimal points of a finite list are obtained by adding its points one by one
+to a list of pairwise incomparable points. (c) Corollary 5.25. $\square$
+
+The numbers of the working paper (its Corollary 3.3: $\rho_n = \sum_{k=1}^{n} n!/(n-k)!$ routes, at
+most $\binom{\rho_n + r - 1}{r}$ lists of routes up to their order) are not formalised; $\mathcal L$
+has $\rho_n^r$ lists of routes, in every order.
+
+**Example 5.29 (a front computed from the family).** On the instance of Example 5.10 ($n = 2$, $d =
+(1, 3)$, $\bar d = (3, 1)$, $c = (6, 1)$, central flights of duration 2), whose two cities are
+crossed:
+
+(a) the configuration of the plan of Example 5.10 (the route $C_G \to 2 \to 1 \to C_I$, the blocks
+$(e_3, e_1)$ and $(e_2)$, the connection through city 2) has makespan 8, and the configuration of
+Example 2.2 of the working paper (two routes, two planes, five cities) has makespan 22, by Theorem
+5.27(c);
+
+(b) for one plane and two passengers, $\mathcal L$ has 224 configurations and $\mathcal F_{\mathcal
+L} = [(3, 12)]$, which by Theorem 5.28(c) is the Pareto front of all feasible plans.
+
+*Lean:* `ThreadExamples.Shuttle.config_makespanLP`, `ThreadExamples.Shuttle.config_makespan`,
+`ThreadExamples.TwoThreads.config_makespanLP`, `ThreadExamples.TwoThreads.config_makespan`,
+`ThreadExamples.Shuttle.threadFront_one`, `ThreadExamples.Shuttle.isParetoFront_one`
+(Threads/FiniteExamples.lean).
+
+*Proof.* The kernel evaluates the list, the tables and the minimal points (`decide +kernel`, no
+compiled evaluation). $\square$
+
+The lists grow fast. For two planes and three passengers, the case of Example 5.10, $\mathcal L$ has
+1,728 configurations and the compiled evaluation of $\mathcal F_{\mathcal L}$ returns $[(4, 10), (15,
+8)]$; the kernel confirms it in about 95 s with 21 GB of memory, so this is not a theorem of the
+library. For two cities, one plane and two routes $\mathcal L$ has 433,152 configurations.
 
 ## 6. Algorithm
 
