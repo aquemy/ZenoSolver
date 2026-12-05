@@ -1,6 +1,6 @@
 ---
 title: "ZenoBench v1"
-description: "The instances of ZenoBench v1, each with its exact Pareto front or its proved bounds: browse, filter and compare them."
+description: "The instances of ZenoBench v1, each with its exact Pareto front: browse, filter and compare them."
 page-layout: full
 toc: false
 css: explorer.css

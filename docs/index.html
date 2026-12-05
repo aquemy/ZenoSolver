@@ -358,7 +358,7 @@ ul.task-list li input[type="checkbox"] {
   <h1 class="home-title" id="home-title">ZenoBench: a multi-objective planning benchmark with exact Pareto fronts.</h1>
   <div class="home-copy">
     <p class="home-lede">The instances are of MultiZenoTravel: planes carry passengers from a start hub C<sub>I</sub> to a goal hub C<sub>G</sub> through central cities. A plan has two objectives: its <strong>cost</strong>, the sum of the landing prices, and its <strong>makespan</strong>, the time its last plane lands. The Pareto front is the set of points (cost, makespan) that no plan improves on both.</p>
-    <p class="home-lede">Each instance of <a href="suite/v1/index.html">ZenoBench v1</a> comes with its exact front, certified by a checker proved sound in Lean 4, or, in the open part of the suite where the solver could not close the front, with proved bounds. A planner returns plans; each valid plan is one point; the run is <a href="instances/evaluate.html">scored against the exact front</a>.</p>
+    <p class="home-lede">Each instance of <a href="suite/v1/index.html">ZenoBench v1</a> comes with its exact front, certified by a checker proved sound in Lean 4. A planner returns plans; each valid plan is one point; the run is <a href="instances/evaluate.html">scored against the exact front</a>.</p>
   </div>
 
   <div class="home-demo" id="home-demo" data-zs-plans="problem/plans.json" data-featured="20">
@@ -490,17 +490,17 @@ ul.task-list li input[type="checkbox"] {
   <div class="home-lean">
 <!-- Written by site/gen_blueprint.py from the claim ledger; do not edit. -->
 <div class="lean-count">
-  <svg class="waffle waffle-short" viewbox="0 0 130 75" role="img" aria-label="81 squares, one per machine-checked result">
+  <svg class="waffle waffle-short" viewbox="0 0 130 75" role="img" aria-label="83 squares, one per machine-checked result">
     <rect y="0" width="130" height="9" fill="url(#hw-on)"></rect>
     <rect y="11" width="130" height="9" fill="url(#hw-on)"></rect>
     <rect y="22" width="130" height="9" fill="url(#hw-on)"></rect>
     <rect y="33" width="130" height="9" fill="url(#hw-on)"></rect>
     <rect y="44" width="130" height="9" fill="url(#hw-on)"></rect>
     <rect y="55" width="130" height="9" fill="url(#hw-on)"></rect>
-    <rect y="66" width="97" height="9" fill="url(#hw-on)"></rect>
+    <rect y="66" width="119" height="9" fill="url(#hw-on)"></rect>
   </svg>
-  <p class="tally-figure tally-big">81</p>
-  <p class="tally-text">of the 81 results of the theory are <span class="nobr">machine-checked</span> in Lean 4 and 13 of its 13 definitions are stated in Lean.</p>
+  <p class="tally-figure tally-big">83</p>
+  <p class="tally-text">of the 83 results of the theory are <span class="nobr">machine-checked</span> in Lean 4 and 13 of its 13 definitions are stated in Lean.</p>
   <p class="lean-trust">No <code>sorry</code>, no <code>native_decide</code>, and no axiom beyond <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 </div>
     <ul class="home-ledger">
