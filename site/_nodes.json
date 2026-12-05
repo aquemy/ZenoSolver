@@ -475,6 +475,20 @@
 "class": "ok",
 "where": "§5"
 },
+"Definition 5.34": {
+"anchor": "node-definition-5-34",
+"title": "Definition 5.34 (thread configurations on a flight graph)",
+"lean": "Lean definition",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.35": {
+"anchor": "node-theorem-5-35",
+"title": "Theorem 5.35 (a thread configuration on a flight graph is flown by a plan)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",

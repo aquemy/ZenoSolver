@@ -5726,6 +5726,46 @@
     ]
    }
   },
+  "ZenoFront.FlightGraph.IsWalk": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.FlightGraph.IsWalk",
+   "range": {
+    "end": [
+     58,
+     50
+    ],
+    "name": [
+     56,
+     4
+    ],
+    "start": [
+     55,
+     0
+    ]
+   }
+  },
+  "ZenoFront.FlightGraph.IsWay": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.FlightGraph.IsWay",
+   "range": {
+    "end": [
+     69,
+     49
+    ],
+    "name": [
+     68,
+     4
+    ],
+    "start": [
+     65,
+     0
+    ]
+   }
+  },
   "ZenoFront.GFeasible": {
    "axioms": [],
    "kind": "structure",
@@ -5804,6 +5844,690 @@
     ],
     "start": [
      92,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig": {
+   "axioms": [],
+   "kind": "structure",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig",
+   "range": {
+    "end": [
+     105,
+     32
+    ],
+    "name": [
+     97,
+     10
+    ],
+    "start": [
+     94,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.BlockOK": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.BlockOK",
+   "range": {
+    "end": [
+     154,
+     63
+    ],
+    "name": [
+     150,
+     4
+    ],
+    "start": [
+     148,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.IsTimetable": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "structure",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.IsTimetable",
+   "range": {
+    "end": [
+     168,
+     87
+    ],
+    "name": [
+     164,
+     10
+    ],
+    "start": [
+     162,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.IsTimetable.makespan_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.IsTimetable.makespan_le",
+   "range": {
+    "end": [
+     283,
+     90
+    ],
+    "name": [
+     281,
+     8
+    ],
+    "start": [
+     280,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.IsTimetable.min": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.IsTimetable.min",
+   "range": {
+    "end": [
+     278,
+     9
+    ],
+    "name": [
+     272,
+     8
+    ],
+    "start": [
+     270,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.Valid": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "structure",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.Valid",
+   "range": {
+    "end": [
+     146,
+     44
+    ],
+    "name": [
+     138,
+     10
+    ],
+    "start": [
+     134,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.Valid.gPlaneFeasible_plan": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPlan",
+   "name": "ZenoFront.GThreadConfig.Valid.gPlaneFeasible_plan",
+   "range": {
+    "end": [
+     172,
+     58
+    ],
+    "name": [
+     167,
+     8
+    ],
+    "start": [
+     165,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.Valid.isWay_way": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPax",
+   "name": "ZenoFront.GThreadConfig.Valid.isWay_way",
+   "range": {
+    "end": [
+     180,
+     14
+    ],
+    "name": [
+     166,
+     8
+    ],
+    "start": [
+     164,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.Valid.next": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphPax",
+   "name": "ZenoFront.GThreadConfig.Valid.next",
+   "range": {
+    "end": [
+     213,
+     27
+    ],
+    "name": [
+     201,
+     18
+    ],
+    "start": [
+     199,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.Valid.paxOf": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphPax",
+   "name": "ZenoFront.GThreadConfig.Valid.paxOf",
+   "range": {
+    "end": [
+     305,
+     72
+    ],
+    "name": [
+     304,
+     18
+    ],
+    "start": [
+     303,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.Valid.pax_plan": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPax",
+   "name": "ZenoFront.GThreadConfig.Valid.pax_plan",
+   "range": {
+    "end": [
+     432,
+     25
+    ],
+    "name": [
+     379,
+     8
+    ],
+    "start": [
+     378,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.Valid.segLegs_spec": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPax",
+   "name": "ZenoFront.GThreadConfig.Valid.segLegs_spec",
+   "range": {
+    "end": [
+     346,
+     50
+    ],
+    "name": [
+     338,
+     8
+    ],
+    "start": [
+     336,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.WaysOK": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.WaysOK",
+   "range": {
+    "end": [
+     132,
+     88
+    ],
+    "name": [
+     130,
+     4
+    ],
+    "start": [
+     128,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.arrival": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.arrival",
+   "range": {
+    "end": [
+     172,
+     65
+    ],
+    "name": [
+     171,
+     4
+    ],
+    "start": [
+     170,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.blockArr": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.blockArr",
+   "range": {
+    "end": [
+     160,
+     82
+    ],
+    "name": [
+     157,
+     4
+    ],
+    "start": [
+     156,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.blockLandings": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.blockLandings",
+   "range": {
+    "end": [
+     182,
+     88
+    ],
+    "name": [
+     180,
+     4
+    ],
+    "start": [
+     179,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.blockLegs": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphPlan",
+   "name": "ZenoFront.GThreadConfig.blockLegs",
+   "range": {
+    "end": [
+     113,
+     71
+    ],
+    "name": [
+     108,
+     4
+    ],
+    "start": [
+     106,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.cost": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.cost",
+   "range": {
+    "end": [
+     189,
+     59
+    ],
+    "name": [
+     189,
+     4
+    ],
+    "start": [
+     188,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.dest": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.dest",
+   "range": {
+    "end": [
+     116,
+     52
+    ],
+    "name": [
+     116,
+     7
+    ],
+    "start": [
+     115,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.exists_isTimetable_of_makespan_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.exists_isTimetable_of_makespan_eq",
+   "range": {
+    "end": [
+     294,
+     37
+    ],
+    "name": [
+     286,
+     8
+    ],
+    "start": [
+     285,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.exists_plan": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPax",
+   "name": "ZenoFront.GThreadConfig.exists_plan",
+   "range": {
+    "end": [
+     446,
+     59
+    ],
+    "name": [
+     442,
+     8
+    ],
+    "start": [
+     436,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.flights": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.flights",
+   "range": {
+    "end": [
+     123,
+     51
+    ],
+    "name": [
+     123,
+     7
+    ],
+    "start": [
+     122,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.landings": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.landings",
+   "range": {
+    "end": [
+     186,
+     71
+    ],
+    "name": [
+     186,
+     4
+    ],
+    "start": [
+     184,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.len": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.len",
+   "range": {
+    "end": [
+     126,
+     87
+    ],
+    "name": [
+     126,
+     4
+    ],
+    "start": [
+     125,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.makespan": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.makespan",
+   "range": {
+    "end": [
+     177,
+     71
+    ],
+    "name": [
+     176,
+     18
+    ],
+    "start": [
+     174,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.orig": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.orig",
+   "range": {
+    "end": [
+     120,
+     52
+    ],
+    "name": [
+     120,
+     7
+    ],
+    "start": [
+     118,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.plan": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphPlan",
+   "name": "ZenoFront.GThreadConfig.plan",
+   "range": {
+    "end": [
+     118,
+     58
+    ],
+    "name": [
+     116,
+     4
+    ],
+    "start": [
+     115,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.planLandings_plan": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPlan",
+   "name": "ZenoFront.GThreadConfig.planLandings_plan",
+   "range": {
+    "end": [
+     176,
+     75
+    ],
+    "name": [
+     175,
+     8
+    ],
+    "start": [
+     174,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.planMakespan_plan": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPlan",
+   "name": "ZenoFront.GThreadConfig.planMakespan_plan",
+   "range": {
+    "end": [
+     180,
+     69
+    ],
+    "name": [
+     179,
+     8
+    ],
+    "start": [
+     178,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.skel": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.GThreadConfig.skel",
+   "range": {
+    "end": [
+     113,
+     78
+    ],
+    "name": [
+     113,
+     4
+    ],
+    "start": [
+     111,
      0
     ]
    }
@@ -12065,15 +12789,15 @@
    "name": "ZenoFront.ThreadConfig",
    "range": {
     "end": [
-     100,
+     105,
      25
     ],
     "name": [
-     93,
+     98,
      10
     ],
     "start": [
-     91,
+     96,
      0
     ]
    }
@@ -12202,15 +12926,15 @@
    "name": "ZenoFront.ThreadConfig.BlockOK",
    "range": {
     "end": [
-     142,
+     147,
      63
     ],
     "name": [
-     138,
+     143,
      4
     ],
     "start": [
-     136,
+     141,
      0
     ]
    }
@@ -12224,15 +12948,15 @@
    "name": "ZenoFront.ThreadConfig.IsTimetable",
    "range": {
     "end": [
-     156,
+     161,
      87
     ],
     "name": [
-     152,
+     157,
      10
     ],
     "start": [
-     150,
+     155,
      0
     ]
    }
@@ -12248,15 +12972,15 @@
    "name": "ZenoFront.ThreadConfig.IsTimetable.makespan_le",
    "range": {
     "end": [
-     320,
+     325,
      90
     ],
     "name": [
-     318,
+     323,
      8
     ],
     "start": [
-     317,
+     322,
      0
     ]
    }
@@ -12271,15 +12995,15 @@
    "name": "ZenoFront.ThreadConfig.IsTimetable.min",
    "range": {
     "end": [
-     314,
+     319,
      9
     ],
     "name": [
-     308,
+     313,
      8
     ],
     "start": [
-     306,
+     311,
      0
     ]
    }
@@ -12291,15 +13015,15 @@
    "name": "ZenoFront.ThreadConfig.Valid",
    "range": {
     "end": [
-     131,
+     136,
      61
     ],
     "name": [
-     125,
+     130,
      10
     ],
     "start": [
-     123,
+     128,
      0
     ]
    }
@@ -12601,15 +13325,15 @@
    "name": "ZenoFront.ThreadConfig.arrival",
    "range": {
     "end": [
-     160,
+     165,
      65
     ],
     "name": [
-     159,
+     164,
      4
     ],
     "start": [
-     158,
+     163,
      0
     ]
    }
@@ -12645,15 +13369,15 @@
    "name": "ZenoFront.ThreadConfig.blockArr",
    "range": {
     "end": [
-     148,
+     153,
      82
     ],
     "name": [
-     145,
+     150,
      4
     ],
     "start": [
-     144,
+     149,
      0
     ]
    }
@@ -12668,15 +13392,15 @@
    "name": "ZenoFront.ThreadConfig.blockLandings",
    "range": {
     "end": [
-     171,
+     176,
      43
     ],
     "name": [
-     168,
+     173,
      4
     ],
     "start": [
-     167,
+     172,
      0
     ]
    }
@@ -12714,15 +13438,15 @@
    "name": "ZenoFront.ThreadConfig.cost",
    "range": {
     "end": [
-     177,
+     182,
      59
     ],
     "name": [
-     177,
+     182,
      4
     ],
     "start": [
-     176,
+     181,
      0
     ]
    }
@@ -12736,15 +13460,15 @@
    "name": "ZenoFront.ThreadConfig.dest",
    "range": {
     "end": [
-     110,
+     115,
      15
     ],
     "name": [
-     107,
+     112,
      4
     ],
     "start": [
-     106,
+     111,
      0
     ]
    }
@@ -12804,15 +13528,15 @@
    "name": "ZenoFront.ThreadConfig.exists_isTimetable_of_makespan_eq",
    "range": {
     "end": [
-     331,
+     336,
      37
     ],
     "name": [
-     323,
+     328,
      8
     ],
     "start": [
-     322,
+     327,
      0
     ]
    }
@@ -12871,15 +13595,15 @@
    "name": "ZenoFront.ThreadConfig.flights",
    "range": {
     "end": [
-     121,
+     126,
      94
     ],
     "name": [
-     120,
+     125,
      4
     ],
     "start": [
-     119,
+     124,
      0
     ]
    }
@@ -12895,15 +13619,15 @@
    "name": "ZenoFront.ThreadConfig.landings",
    "range": {
     "end": [
-     174,
+     179,
      75
     ],
     "name": [
-     174,
+     179,
      4
     ],
     "start": [
-     173,
+     178,
      0
     ]
    }
@@ -12917,15 +13641,15 @@
    "name": "ZenoFront.ThreadConfig.len",
    "range": {
     "end": [
-     134,
+     139,
      88
     ],
     "name": [
-     134,
+     139,
      4
     ],
     "start": [
-     133,
+     138,
      0
     ]
    }
@@ -12965,15 +13689,15 @@
    "name": "ZenoFront.ThreadConfig.makespan",
    "range": {
     "end": [
-     165,
+     170,
      71
     ],
     "name": [
-     164,
+     169,
      18
     ],
     "start": [
-     162,
+     167,
      0
     ]
    }
@@ -13033,15 +13757,15 @@
    "name": "ZenoFront.ThreadConfig.orig",
    "range": {
     "end": [
-     117,
+     122,
      28
     ],
     "name": [
-     114,
+     119,
      4
     ],
     "start": [
-     112,
+     117,
      0
     ]
    }
@@ -13897,15 +14621,15 @@
    "name": "ZenoFront.ThreadSys.OK.exists_threadConfig",
    "range": {
     "end": [
-     385,
+     380,
      64
     ],
     "name": [
-     246,
+     241,
      8
     ],
     "start": [
-     240,
+     235,
      0
     ]
    }
@@ -17261,15 +17985,15 @@
    "name": "ZenoFront.exists_via_of_isRoute",
    "range": {
     "end": [
-     188,
+     183,
      50
     ],
     "name": [
-     103,
+     98,
      8
     ],
     "start": [
-     98,
+     93,
      0
     ]
    }
@@ -17478,6 +18202,54 @@
     ],
     "start": [
      194,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gThreadPoints": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.gThreadPoints",
+   "range": {
+    "end": [
+     302,
+     36
+    ],
+    "name": [
+     300,
+     4
+    ],
+    "start": [
+     298,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gThreadPoints_subset_gAchievable": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.GraphPax",
+   "name": "ZenoFront.gThreadPoints_subset_gAchievable",
+   "range": {
+    "end": [
+     457,
+     86
+    ],
+    "name": [
+     453,
+     8
+    ],
+    "start": [
+     450,
      0
     ]
    }
@@ -21181,6 +21953,26 @@
     ]
    }
   },
+  "ZenoFront.pathLegs": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphPlan",
+   "name": "ZenoFront.pathLegs",
+   "range": {
+    "end": [
+     47,
+     47
+    ],
+    "name": [
+     44,
+     4
+    ],
+    "start": [
+     42,
+     0
+    ]
+   }
+  },
   "ZenoFront.planCost": {
    "axioms": [
     "propext",
@@ -23343,15 +24135,15 @@
    "name": "ZenoFront.threadPoints",
    "range": {
     "end": [
-     338,
+     343,
      36
     ],
     "name": [
-     336,
+     341,
      4
     ],
     "start": [
-     335,
+     340,
      0
     ]
    }
@@ -23904,6 +24696,26 @@
     ]
    }
   },
+  "ZenoFront.walkEnd": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.walkEnd",
+   "range": {
+    "end": [
+     63,
+     28
+    ],
+    "name": [
+     61,
+     4
+    ],
+    "start": [
+     60,
+     0
+    ]
+   }
+  },
   "ZenoFront.walkTable": {
    "axioms": [
     "propext",
@@ -23923,6 +24735,29 @@
     ],
     "start": [
      176,
+     0
+    ]
+   }
+  },
+  "ZenoFront.wayCities": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.GraphConfig",
+   "name": "ZenoFront.wayCities",
+   "range": {
+    "end": [
+     72,
+     77
+    ],
+    "name": [
+     72,
+     4
+    ],
+    "start": [
+     71,
      0
     ]
    }
@@ -24119,10 +24954,10 @@
   }
  },
  "library": {
-  "declarations": 7691,
-  "modules": 103,
+  "declarations": 7958,
+  "modules": 106,
   "nonstandard": [],
-  "theorems": 4736
+  "theorems": 4858
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
