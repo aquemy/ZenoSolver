@@ -162,6 +162,34 @@ RELABEL = {"open": "between-hubs"}
 SECOND_PASS_PART = "between-hubs"
 
 
+# The suite page and the explorer say that the instances of this family satisfy the triangle inequality
+# (AΔ), with every flight between two different locations lasting at least 1, so that their front is that
+# of the thread configurations (Corollary 5.25). Checked on every instance file, not on the generator.
+TRIANGLE_FAMILY = "asymmetric-between-hubs"
+
+
+def triangle_and_positive(d: list, db: list | None, central: list) -> bool:
+    """(AΔ) and every flight between two different locations lasting at least 1, on the network of
+    Definition 1.1: C_I-i lasts d_i and i-C_G lasts dbar_i in both directions, the central table is
+    complete and directed (i -> i included), and no flight joins the hubs."""
+    db = db or d
+    n, I, G = len(d), "I", "G"
+    def dur(a, b):
+        if a in (I, G) and b in (I, G):
+            return None
+        if I in (a, b):
+            return d[b if a == I else a]
+        if G in (a, b):
+            return db[b if a == G else a]
+        return central[a][b]
+    locs = [I, G, *range(n)]
+    flights = [(a, b, dur(a, b)) for a in locs for b in locs if dur(a, b) is not None]
+    if any(a != b and w < 1 for a, b, w in flights):
+        return False
+    return all(w <= dur(a, x) + dur(x, b) for a, b, w in flights if a != b
+               for x in locs if dur(a, x) is not None and dur(x, b) is not None)
+
+
 def frozen_list(path: Path) -> tuple[dict, dict, dict]:
     """The frozen list's rows per instance, the trap pairs (label -> part -> id), and each partner."""
     fz: dict[str, list] = {}
@@ -237,6 +265,9 @@ def suite_tables(v1: Path, fz: dict, partner: dict, rule: dict) -> tuple[dict, d
         d, db, c, central = parse_dat(v1 / ix["path"])
         if dat_text(d, db, c, central) != (v1 / ix["path"]).read_text(encoding="utf-8"):
             fail(f"{iid}: the instance file is not rebuilt byte for byte from its numbers")
+        if fam == TRIANGLE_FAMILY and not triangle_and_positive(d, db, central):
+            fail(f"{iid}: violates (AΔ) or has a flight of duration 0 between two different locations, "
+                 f"which the suite page says no instance of {TRIANGLE_FAMILY} does")
         cls = "".join({"extreme": "E", "non_extreme": "N", "unsupported": "U"}.get(k, "?")
                       for k in (fr.get("classes") or []))
         strata.setdefault(stratum, {})[iid] = {
