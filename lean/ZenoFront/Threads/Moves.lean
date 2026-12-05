@@ -39,7 +39,7 @@ variable {n t p r : ℕ} {ι : Type}
 
 namespace ThreadSys
 
-variable (S : ThreadSys n t p r ι) {N : Network n} {M : ℕ}
+variable (S : ThreadSys n t p r ι) {U : FlightGraph n} {M : ℕ}
 
 /-! ### Replacing a thread by a part of it -/
 
@@ -51,10 +51,10 @@ variable {S}
 
 /-- Replacing a thread by a sublist with the same ends that is still joined by steps keeps
 every condition. -/
-theorem Base.setThread (h : S.Base N M) (κ : Fin r) {T : List ι}
+theorem Base.setThread (h : S.Base U M) (κ : Fin r) {T : List ι}
     (hsub : T.Sublist (S.thread κ)) (hchain : T.IsChain S.Step)
     (hhead : T.head? = (S.thread κ).head?) (hlast : T.getLast? = (S.thread κ).getLast?) :
-    (S.setThread κ T).Base N M where
+    (S.setThread κ T).Base U M where
   flies := h.flies
   pos := h.pos
   bound := h.bound
@@ -94,10 +94,10 @@ theorem Base.setThread (h : S.Base N M) (κ : Fin r) {T : List ι}
 
 /-- **Shortcut back.** If a thread passes `x`, then the stops `Q`, then a stop `y` that arrives
 where the next leg `o` of `x` leaves, no later than it leaves, the stops `Q` can be deleted. -/
-theorem OK.shortcut (h : S.OK N M) (κ : Fin r) {A Q B : List ι} {x y o : ι}
+theorem OK.shortcut (h : S.OK U M) (κ : Fin r) {A Q B : List ι} {x y o : ι}
     (hT : S.thread κ = A ++ x :: (Q ++ y :: B)) (ho : S.succ x = some o)
     (hloc : (S.leg y).dst = (S.leg o).src) (htime : (S.leg y).arr ≤ (S.leg o).dep) :
-    (S.setThread κ (A ++ x :: y :: B)).OK N M where
+    (S.setThread κ (A ++ x :: y :: B)).OK U M where
   toBase := by
     have hch := h.chain κ
     rw [hT] at hch
@@ -213,8 +213,8 @@ theorem step_contract_left {b : ι} (h : S.Step y b) : (S.contract x y hxy).Step
 
 /-- **The contraction of a step of a thread keeps every condition**, except that the next leg
 of `x` leaves where `x` arrives, no earlier. -/
-theorem Base.contract (h : S.Base N M) {κ : Fin r} {A B : List ι}
-    (hT : S.thread κ = A ++ x :: y :: B) : (S.contract x y hxy).Base N M := by
+theorem Base.contract (h : S.Base U M) {κ : Fin r} {A B : List ι}
+    (hT : S.thread κ = A ++ x :: y :: B) : (S.contract x y hxy).Base U M := by
   have hnd := h.thread_nodup κ
   rw [hT] at hnd
   have hxκ : x ∈ S.thread κ := by simp [hT]
@@ -405,7 +405,7 @@ theorem linkedAt_contract (hstep : S.Step x y) (hl : ∀ i, i ≠ x → S.Linked
     exact hl i hix j hij
 
 omit [DecidableEq ι] in
-theorem Base.ne_of_thread_eq (h : S.Base N M) {κ : Fin r} {A B : List ι}
+theorem Base.ne_of_thread_eq (h : S.Base U M) {κ : Fin r} {A B : List ι}
     (hT : S.thread κ = A ++ x :: y :: B) : x ≠ y := by
   have hnd := h.thread_nodup κ
   rw [hT] at hnd
@@ -413,7 +413,7 @@ theorem Base.ne_of_thread_eq (h : S.Base N M) {κ : Fin r} {A B : List ι}
   simp only [List.nodup_cons, List.mem_cons, not_or] at this
   exact this.1.1
 
-theorem Base.contract_thread (h : S.Base N M) {κ : Fin r} {A B : List ι}
+theorem Base.contract_thread (h : S.Base U M) {κ : Fin r} {A B : List ι}
     (hT : S.thread κ = A ++ x :: y :: B) : (S.contract x y hxy).thread κ = A ++ x :: B := by
   have hnd := h.thread_nodup κ
   rw [hT] at hnd
@@ -422,7 +422,7 @@ theorem Base.contract_thread (h : S.Base N M) {κ : Fin r} {A B : List ι}
   rw [hT, List.erase_append_right _ hyA, List.erase_cons_tail (by simpa using hxy),
     List.erase_cons_head]
 
-theorem Base.contract_thread_of_ne (h : S.Base N M) {κ κ' : Fin r} (hy : y ∈ S.thread κ)
+theorem Base.contract_thread_of_ne (h : S.Base U M) {κ κ' : Fin r} (hy : y ∈ S.thread κ)
     (hκ : κ' ≠ κ) : (S.contract x y hxy).thread κ' = S.thread κ' :=
   List.erase_of_not_mem fun hy' => hκ (h.thread_inj hy' hy)
 
@@ -431,9 +431,9 @@ theorem Base.contract_thread_of_ne (h : S.Base N M) {κ κ' : Fin r} (hy : y ∈
 `x` on as it went from `y` on, the next leg of `x` is the old next leg of `y`, the legs are the
 same and no leg is new. Soundness may fail at `x` only. -/
 theorem Base.contract_loop (κ : Fin r) (A B : List ι) (x y : ι) :
-    ∀ (Q : List ι) (S : ThreadSys n t p r ι), S.Base N M → (∀ i, i ≠ x → S.LinkedAt i) →
+    ∀ (Q : List ι) (S : ThreadSys n t p r ι), S.Base U M → (∀ i, i ≠ x → S.LinkedAt i) →
     S.thread κ = A ++ x :: (Q ++ y :: B) →
-    ∃ S' : ThreadSys n t p r ι, S'.Base N M ∧ (∀ i, i ≠ x → S'.LinkedAt i) ∧
+    ∃ S' : ThreadSys n t p r ι, S'.Base U M ∧ (∀ i, i ≠ x → S'.LinkedAt i) ∧
       S'.thread κ = A ++ x :: B ∧ S'.succ x = S.succ y ∧ S'.leg = S.leg ∧ S'.live ⊆ S.live ∧
       ∀ κ', κ' ≠ κ → S'.thread κ' = S.thread κ'
   | [], S, h, hl, hT => by
@@ -473,10 +473,10 @@ theorem Base.contract_loop (κ : Fin r) (A B : List ι) (x y : ι) :
 where `x` does, and `x` arrives no later than the next leg `o'` of `y` leaves, there is a sound
 system with the same legs, none new, fewer stops, and the thread going from `x` on as it went
 from `y` on. -/
-theorem OK.loop (h : S.OK N M) (κ : Fin r) {A Q B : List ι} {o' : ι}
+theorem OK.loop (h : S.OK U M) (κ : Fin r) {A Q B : List ι} {o' : ι}
     (hT : S.thread κ = A ++ x :: (Q ++ y :: B)) (ho' : S.succ y = some o')
     (hloc : (S.leg y).dst = (S.leg x).dst) (htime : (S.leg x).arr ≤ (S.leg o').dep) :
-    ∃ S' : ThreadSys n t p r ι, S'.OK N M ∧ S'.leg = S.leg ∧ S'.live ⊆ S.live ∧
+    ∃ S' : ThreadSys n t p r ι, S'.OK U M ∧ S'.leg = S.leg ∧ S'.live ⊆ S.live ∧
       S'.size < S.size := by
   obtain ⟨S', hS', hl', hT', hsucc, hleg, hlive, hother⟩ :=
     Base.contract_loop κ A B x y Q S h.toBase (fun i _ => h.linked i) hT
@@ -538,10 +538,10 @@ theorem delay_src (b c i : ι) : ((S.delay b c).leg i).src = (S.leg i).src := by
 /-- **Delay.** If a thread flies the leg `b` and then the leg `c` of one plane, and `b` arrives
 before `c` leaves, the system in which `b` arrives when `c` leaves is sound, with the same live
 legs, threads and landings, and a smaller slack. -/
-theorem OK.delay (h : S.OK N M) (κ : Fin r) {A B : List ι} {a b c : ι}
+theorem OK.delay (h : S.OK U M) (κ : Fin r) {A B : List ι} {a b c : ι}
     (hT : S.thread κ = A ++ a :: b :: c :: B) (hab : S.succ a = some b)
     (hbc : S.succ b = some c) (hlt : (S.leg b).arr < (S.leg c).dep) :
-    (S.delay b c).OK N M ∧ (S.delay b c).slack M < S.slack M := by
+    (S.delay b c).OK U M ∧ (S.delay b c).slack M < S.slack M := by
   have hbκ : b ∈ S.thread κ := by simp [hT]
   have hblive := h.live_of_mem_thread hbκ
   have hposb := h.toBase.dep_le_arr hblive

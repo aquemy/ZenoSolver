@@ -214,8 +214,15 @@ namespace ThreadSys
 
 variable {S : ThreadSys n t p r ι} {N : Network n} {M : ℕ} [Fintype ι] [DecidableEq ι]
 
+omit [Fintype ι] [DecidableEq ι] in
+/-- A live leg of a sound thread system on the flight graph of a network is a flight of the
+network. -/
+theorem OK.flies_network (h : S.OK N.toGraph M) {i : ι} (hi : i ∈ S.live) :
+    Flies N (S.leg i) :=
+  h.flies i hi
+
 /-- The landings of the live legs are those of the tracks of the planes. -/
-theorem OK.landings_eq_sum_track (h : S.OK N M) :
+theorem OK.landings_eq_sum_track {U : FlightGraph n} (h : S.OK U M) :
     S.landings = ∑ k, routeLandings ((S.track k).map S.leg) := by
   have hlive : S.live = univ.biUnion fun k => (S.track k).toFinset := by
     ext i
@@ -236,7 +243,7 @@ whose flown legs form, for every thread, a walk from `C_G` to `C_I` through dist
 each leg leaving no later than the previous one arrives, gives a valid thread configuration
 with a timetable, whose planes are in `C_G` by `M` and whose landings are among those of the
 live legs. -/
-theorem OK.exists_threadConfig (hA : N.WayShortest) (h : S.OK N M) {F : Fin r → List ι}
+theorem OK.exists_threadConfig (hA : N.WayShortest) (h : S.OK N.toGraph M) {F : Fin r → List ι}
     (hF : S.Flown F) :
     ∃ K : ThreadConfig n p r, K.Valid ∧ ∃ dep, K.IsTimetable N dep ∧
       K.arrival N dep ≤ M ∧ K.landings ≤ S.landings := by
@@ -303,7 +310,7 @@ theorem OK.exists_threadConfig (hA : N.WayShortest) (h : S.OK N M) {F : Fin r �
     have hdcg : (S.leg (F κ)[i]).dst ≠ .cg := by
       rw [← hdest i hi]
       exact ThreadConfig.dest_ne_cg _ _
-    obtain ⟨τ, hτ, harr⟩ := h.flies _ (hF.live κ _ (List.getElem_mem hi))
+    obtain ⟨τ, hτ, harr⟩ := h.flies_network (hF.live κ _ (List.getElem_mem hi))
     refine ⟨horig, hdest i hi, by simp [hdep_def, hget], ?_, hsci, hdcg⟩
     have hdep : dep (κ, i) = (S.leg (F κ)[i]).dep := by simp [hdep_def, hget]
     rw [hdep, ThreadConfig.len, horig, hdest i hi, hτ, harr]
@@ -316,7 +323,7 @@ theorem OK.exists_threadConfig (hA : N.WayShortest) (h : S.OK N M) {F : Fin r �
         routeLandings ((S.track k).map S.leg) := by
     intro k
     have hstart : S.start k ∈ S.track k := (mem_walk (h.onTrack_start k)).mpr .refl
-    obtain ⟨z₀, -⟩ := (h.flies _ (h.start_live k)).dst_city_of_src_isHub
+    obtain ⟨z₀, -⟩ := (h.flies_network (h.start_live k)).dst_city_of_src_isHub
       (by rw [h.start_ci k]; rfl)
     obtain ⟨w, hw⟩ := exists_via_of_isRoute hA R block k S.leg fid dep z₀ M hflight
       (S.track k) [] .ci 0 (by simp) (fun ℓ hℓ => h.flies_of_mem_track (by simpa using hℓ))
@@ -359,7 +366,7 @@ theorem OK.exists_threadConfig (hA : N.WayShortest) (h : S.OK N M) {F : Fin r �
     have h0 : 0 < (F κ).length := by have := hlen κ; omega
     obtain ⟨horig, hdest, -, -, -, -⟩ := hflight w _ (κ, 0)
       ((hfid _ (κ, 0)).mpr (List.getElem?_eq_getElem h0))
-    obtain ⟨τ, hτ, -⟩ := h.flies _ (hF.live κ _ (List.getElem_mem h0))
+    obtain ⟨τ, hτ, -⟩ := h.flies_network (hF.live κ _ (List.getElem_mem h0))
     have hnil' : R κ = [] := hnil
     rw [← horig, ← hdest] at hτ
     simp [ThreadConfig.dest, ThreadConfig.orig, hnil', Network.duration] at hτ

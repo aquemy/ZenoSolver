@@ -6,6 +6,7 @@ module
 
 public import ZenoFront.Threads.Config
 public import ZenoFront.Aligned.LegSystem
+public import ZenoFront.Extensions.Graph
 
 /-!
 # Thread systems on legs (Definition 1.1 of the thread paper, on legs)
@@ -98,9 +99,9 @@ that arrive by `M`, those of duration `0` form no closed walk, `succ` joins live
 legs without next leg arrive in `C_G`, those without previous leg are the first legs of the
 planes and leave `C_I`, and the threads are lists of stops joined by steps, from `C_G` to `C_I`,
 without common stop. -/
-structure Base (N : Network n) (M : ℕ) : Prop where
+structure Base (U : FlightGraph n) (M : ℕ) : Prop where
   /-- Every live leg is a flight. -/
-  flies : ∀ i ∈ S.live, Flies N (S.leg i)
+  flies : ∀ i ∈ S.live, GFlies U (S.leg i)
   /-- Every live leg lasts at least `1` or climbs for a rank of the locations: the live legs of
   duration `0` form no closed walk. -/
   pos : ∃ ρ : Loc n → ℕ, ∀ i ∈ S.live,
@@ -132,7 +133,7 @@ structure Base (N : Network n) (M : ℕ) : Prop where
 
 /-- **A sound thread system**: the conditions of `Base`, and every leg is followed by a leg that
 leaves where it arrives, no earlier. -/
-structure OK (N : Network n) (M : ℕ) : Prop extends S.Base N M where
+structure OK (U : FlightGraph n) (M : ℕ) : Prop extends S.Base U M where
   /-- The next leg of a plane leaves where the leg arrives, no earlier. -/
   linked : ∀ i, S.LinkedAt i
 
@@ -148,18 +149,18 @@ def slack (M : ℕ) : ℕ := ∑ i ∈ S.live, (M - (S.leg i).dep)
 /-- The legs of plane `k`, in order. -/
 noncomputable def track [Fintype ι] (k : Fin p) : List ι := walk S.succ (S.start k)
 
-variable {S} {N : Network n} {M : ℕ}
+variable {S} {U : FlightGraph n} {M : ℕ}
 
-theorem Base.live_of_mem_thread (h : S.Base N M) {κ : Fin r} {x : ι} (hx : x ∈ S.thread κ) :
+theorem Base.live_of_mem_thread (h : S.Base U M) {κ : Fin r} {x : ι} (hx : x ∈ S.thread κ) :
     x ∈ S.live := by
   obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp (h.stop κ x hx)
   exact (h.succ_live x o ho).1
 
-theorem Base.thread_nodup (h : S.Base N M) (κ : Fin r) : (S.thread κ).Nodup :=
+theorem Base.thread_nodup (h : S.Base U M) (κ : Fin r) : (S.thread κ).Nodup :=
   (List.nodup_flatMap.mp h.nodup).1 κ (List.mem_finRange κ)
 
 /-- A stop is in one thread. -/
-theorem Base.thread_inj (h : S.Base N M) {κ κ' : Fin r} {x : ι} (hx : x ∈ S.thread κ)
+theorem Base.thread_inj (h : S.Base U M) {κ κ' : Fin r} {x : ι} (hx : x ∈ S.thread κ)
     (hx' : x ∈ S.thread κ') : κ = κ' := by
   by_contra hne
   have : Std.Symm (Function.onFun List.Disjoint S.thread) := ⟨fun _ _ h => h.symm⟩
@@ -167,7 +168,7 @@ theorem Base.thread_inj (h : S.Base N M) {κ κ' : Fin r} {x : ι} (hx : x ∈ S
     (List.mem_finRange κ') hne) hx hx'
 
 /-- A live leg does not arrive before it leaves. -/
-theorem Base.dep_le_arr (h : S.Base N M) {i : ι} (hi : i ∈ S.live) :
+theorem Base.dep_le_arr (h : S.Base U M) {i : ι} (hi : i ∈ S.live) :
     (S.leg i).dep ≤ (S.leg i).arr := by
   obtain ⟨τ, -, harr⟩ := h.flies i hi
   omega
@@ -184,7 +185,7 @@ theorem rank_le_sum (ρ : Loc n → ℕ) (a : Loc n) :
 
 /-- **A key that increases along `succ`**: the arrival, then the rank of the destination. The
 time does not decrease along `succ`, and a leg of duration `0` climbs for the rank. -/
-theorem OK.exists_key (h : S.OK N M) :
+theorem OK.exists_key (h : S.OK U M) :
     ∃ key : ι → ℕ, ∀ i j, S.succ i = some j → key i < key j := by
   obtain ⟨ρ, hρ⟩ := h.pos
   obtain ⟨B, hB⟩ : ∃ B, ∀ a, ρ a ≤ B := ⟨_, rank_le_sum ρ⟩
@@ -205,14 +206,14 @@ theorem OK.exists_key (h : S.OK N M) :
     omega
 
 /-- A leg is not its own next leg. -/
-theorem OK.succ_ne (h : S.OK N M) {i j : ι} (hij : S.succ i = some j) : i ≠ j := by
+theorem OK.succ_ne (h : S.OK U M) {i j : ι} (hij : S.succ i = some j) : i ≠ j := by
   obtain ⟨key, hkey⟩ := h.exists_key
   rintro rfl
   exact lt_irrefl _ (hkey i i hij)
 
 /-- **Every live leg is a leg of a plane**: a key increases along `succ`, so no live leg lies on
 a closed part. -/
-theorem OK.onTrack (h : S.OK N M) (i : ι) : OnTrack S.succ i := by
+theorem OK.onTrack (h : S.OK U M) (i : ι) : OnTrack S.succ i := by
   obtain ⟨key, hkey⟩ := h.exists_key
   suffices H : ∀ (a : ℕ) (i : ι), key i = a → OnTrack S.succ i from H _ i rfl
   intro a
@@ -226,12 +227,12 @@ theorem OK.onTrack (h : S.OK N M) (i : ι) : OnTrack S.succ i := by
       have := hkey j i hji
       exact (ih (key j) (by omega) j rfl).step hji
 
-theorem OK.onTrack_start (h : S.OK N M) (k : Fin p) : OnTrack S.succ (S.start k) :=
+theorem OK.onTrack_start (h : S.OK U M) (k : Fin p) : OnTrack S.succ (S.start k) :=
   h.onTrack _
 
 variable [Fintype ι]
 
-theorem OK.live_of_mem_track (h : S.OK N M) {k : Fin p} {i : ι} (hi : i ∈ S.track k) :
+theorem OK.live_of_mem_track (h : S.OK U M) {k : Fin p} {i : ι} (hi : i ∈ S.track k) :
     i ∈ S.live := by
   have hr : Reach S.succ (S.start k) i := (mem_walk (h.onTrack_start k)).mp hi
   rcases Relation.ReflTransGen.cases_tail hr with heq | ⟨j, -, hji⟩
@@ -240,7 +241,7 @@ theorem OK.live_of_mem_track (h : S.OK N M) {k : Fin p} {i : ι} (hi : i ∈ S.t
   · exact (h.succ_live j i hji).2
 
 /-- Every live leg is on the track of a plane. -/
-theorem OK.exists_mem_track (h : S.OK N M) {i : ι} (hi : i ∈ S.live) : ∃ k, i ∈ S.track k := by
+theorem OK.exists_mem_track (h : S.OK U M) {i : ι} (hi : i ∈ S.live) : ∃ k, i ∈ S.track k := by
   obtain ⟨s, hs, hr⟩ := h.onTrack i
   have hslive : s ∈ S.live := by
     rcases Relation.ReflTransGen.cases_head hr with heq | ⟨j, hsj, -⟩
@@ -250,16 +251,16 @@ theorem OK.exists_mem_track (h : S.OK N M) {i : ι} (hi : i ∈ S.live) : ∃ k,
   exact ⟨k, (mem_walk (h.onTrack_start k)).mpr hr⟩
 
 /-- A leg is on the track of one plane. -/
-theorem OK.track_inj (h : S.OK N M) {k k' : Fin p} {i : ι} (hi : i ∈ S.track k)
+theorem OK.track_inj (h : S.OK U M) {k k' : Fin p} {i : ι} (hi : i ∈ S.track k)
     (hi' : i ∈ S.track k') : k = k' :=
   h.start_inj (source_eq_of_mem_walk ((h.source _ (h.start_live k)).mpr ⟨k, rfl⟩)
     ((h.source _ (h.start_live k')).mpr ⟨k', rfl⟩) hi hi')
 
-theorem OK.track_nodup (h : S.OK N M) (k : Fin p) : (S.track k).Nodup :=
+theorem OK.track_nodup (h : S.OK U M) (k : Fin p) : (S.track k).Nodup :=
   walk_nodup (h.onTrack_start k)
 
 /-- **The legs of a plane form a route from `C_I`.** -/
-theorem OK.isRoute_track (h : S.OK N M) (k : Fin p) :
+theorem OK.isRoute_track (h : S.OK U M) (k : Fin p) :
     IsRoute .ci 0 ((S.track k).map S.leg) := by
   have hon := h.onTrack_start k
   obtain ⟨a, L, hL⟩ := List.exists_cons_of_ne_nil (walk_ne_nil hon)
@@ -276,7 +277,7 @@ theorem OK.isRoute_track (h : S.OK N M) (k : Fin p) :
   rwa [hsrc] at this
 
 /-- **The legs of a plane end in `C_G`.** -/
-theorem OK.finalLoc_track (h : S.OK N M) (k : Fin p) :
+theorem OK.finalLoc_track (h : S.OK U M) (k : Fin p) :
     finalLoc .ci ((S.track k).map S.leg) = .cg := by
   have hon := h.onTrack_start k
   obtain ⟨z, hz, hnone⟩ := walk_getLast? hon
@@ -289,8 +290,8 @@ theorem OK.finalLoc_track (h : S.OK N M) (k : Fin p) :
   rw [this]
   exact h.sink z (h.live_of_mem_track hzmem) hnone
 
-theorem OK.flies_of_mem_track (h : S.OK N M) {k : Fin p} {ℓ : Leg n t}
-    (hℓ : ℓ ∈ (S.track k).map S.leg) : Flies N ℓ := by
+theorem OK.flies_of_mem_track (h : S.OK U M) {k : Fin p} {ℓ : Leg n t}
+    (hℓ : ℓ ∈ (S.track k).map S.leg) : GFlies U ℓ := by
   obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hℓ
   exact h.flies i (h.live_of_mem_track hi)
 

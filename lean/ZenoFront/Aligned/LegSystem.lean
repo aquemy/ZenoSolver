@@ -155,10 +155,11 @@ theorem chain_of_central (f : α → Leg n t) : ∀ (l : List α) (y : Fin n) (�
         by rwa [List.getLast?_cons_cons], hzd⟩
 
 /-- A route that departs from `C_I` somewhere and ends in `C_G` contains a chain from `C_I`: its
-last departure from `C_I` and the legs up to the next arrival in `C_G`. -/
-theorem exists_chain_sublist {N : Network n} (f : α → Leg n t) : ∀ (l : List α) (x : Loc n)
-    (τ : ℕ), IsRoute x τ (l.map f) → (∀ a ∈ l, Flies N (f a)) → finalLoc x (l.map f) = .cg →
-    (∃ a ∈ l, (f a).src = .ci) →
+last departure from `C_I` and the legs up to the next arrival in `C_G`. No leg goes from `C_I` to
+`C_I`; the chain is a single leg if it goes from `C_I` to `C_G`. -/
+theorem exists_chain_sublist (f : α → Leg n t) : ∀ (l : List α) (x : Loc n)
+    (τ : ℕ), IsRoute x τ (l.map f) → (∀ a ∈ l, (f a).src = .ci → (f a).dst ≠ .ci) →
+    finalLoc x (l.map f) = .cg → (∃ a ∈ l, (f a).src = .ci) →
     ∃ a c, (a :: c).Sublist l ∧ (f a).src = .ci ∧ (a :: c).IsChain (Hop f) ∧
       ∃ z, (a :: c).getLast? = some z ∧ (f z).dst = .cg
   | [], _, _, _, _, _, h => by simp at h
@@ -176,13 +177,16 @@ theorem exists_chain_sublist {N : Network n} (f : α → Leg n t) : ∀ (l : Lis
         rcases List.mem_cons.mp hm with rfl | hm
         · exact hms
         · exact absurd hms (h' m hm)
-      obtain ⟨y, hy⟩ := (hf a List.mem_cons_self).dst_city_of_src_isHub (by simp [ha])
-      rw [hy] at hrest hfin'
-      obtain ⟨a', c, hsub, hsrc', hdep', hch, z, hz, hzd⟩ :=
-        chain_of_central f rest y (f a).arr hrest hfin' h'
-      exact ⟨a, a' :: c, hsub.cons_cons a, ha,
-        List.isChain_cons_cons.mpr ⟨⟨y, hy, hsrc', hdep'⟩, hch⟩, z,
-        by rwa [List.getLast?_cons_cons], hzd⟩
+      cases hy : (f a).dst with
+      | ci => exact absurd hy (hf a List.mem_cons_self ha)
+      | cg => exact ⟨a, [], by simp, ha, List.isChain_singleton a, a, rfl, hy⟩
+      | city y =>
+        rw [hy] at hrest hfin'
+        obtain ⟨a', c, hsub, hsrc', hdep', hch, z, hz, hzd⟩ :=
+          chain_of_central f rest y (f a).arr hrest hfin' h'
+        exact ⟨a, a' :: c, hsub.cons_cons a, ha,
+          List.isChain_cons_cons.mpr ⟨⟨y, hy, hsrc', hdep'⟩, hch⟩, z,
+          by rwa [List.getLast?_cons_cons], hzd⟩
 
 /-- The next element in a family of lists without repetition that do not meet. -/
 noncomputable def chainNext {κ : Type*} (ch : κ → List α) (hnd : ∀ π, (ch π).Nodup)
@@ -291,13 +295,19 @@ theorem planSucc_symm_eq_none {b : PlanIdx P} : (planSucc P).symm b = none ↔ b
     dsimp only at h₂ h
     omega
 
-/-- **The chain of a passenger**, on the legs with plane and position: a list without repetition
-of legs that carry it, from `C_I`, meeting in central cities, the last arriving in `C_G`. -/
-theorem Feasible.exists_chain_idx {N : Network n} (hP : Feasible N P) (π : Fin t) :
+/-- **The chain of a passenger**, on the legs with plane and position, for a plan in which the
+legs that carry the passenger form a route from `C_I` to `C_G` and no leg goes from `C_I` to
+`C_I`: a list without repetition of legs that carry it, from `C_I`, meeting in central cities,
+the last arriving in `C_G`. The flights are not constrained: the plan may be that of a flight
+graph, and the chain is a single leg if it goes from `C_I` to `C_G`. -/
+theorem exists_chain_idx_of_route (P : Plan n t p) (π : Fin t)
+    (hpax : ∃ route : List (Leg n t), route.Perm (paxLegs P π) ∧ IsRoute .ci 0 route ∧
+      finalLoc .ci route = .cg)
+    (hnl : ∀ b : PlanIdx P, (planLeg P b).src = .ci → (planLeg P b).dst ≠ .ci) :
     ∃ a c, (a :: c).Nodup ∧ (∀ b ∈ a :: c, (planLeg P b).pax = some π) ∧
       (planLeg P a).src = .ci ∧ (a :: c).IsChain (Hop (planLeg P)) ∧
       ∃ z, (a :: c).getLast? = some z ∧ (planLeg P z).dst = .cg := by
-  obtain ⟨route, hperm, hroute, hfin⟩ := hP.pax π
+  obtain ⟨route, hperm, hroute, hfin⟩ := hpax
   -- The legs that carry `π`, with plane and position.
   set K := (planIdxs P).filter fun b => decide ((planLeg P b).pax = some π) with hK
   have hKmap : K.map (planLeg P) = paxLegs P π := by
@@ -322,9 +332,20 @@ theorem Feasible.exists_chain_idx {N : Network n} (hP : Feasible N P) (π : Fin 
     | cons b r =>
       simp only [List.map_cons, isRoute_cons] at hroute
       exact ⟨b, List.mem_cons_self, hroute.1⟩
-  obtain ⟨a, c, hsub, hsrc, hch, hz⟩ := exists_chain_sublist (N := N) (planLeg P) w .ci 0 hroute
-    (fun b _ => (hP.planes b.1).flies _ (planLeg_mem b)) hfin hci
+  obtain ⟨a, c, hsub, hsrc, hch, hz⟩ := exists_chain_sublist (planLeg P) w .ci 0 hroute
+    (fun b _ => hnl b) hfin hci
   exact ⟨a, c, hsub.nodup hwnd, fun b hb => hwpax b (hsub.subset hb), hsrc, hch, hz⟩
+
+/-- **The chain of a passenger**, on the legs with plane and position: a list without repetition
+of legs that carry it, from `C_I`, meeting in central cities, the last arriving in `C_G`. -/
+theorem Feasible.exists_chain_idx {N : Network n} (hP : Feasible N P) (π : Fin t) :
+    ∃ a c, (a :: c).Nodup ∧ (∀ b ∈ a :: c, (planLeg P b).pax = some π) ∧
+      (planLeg P a).src = .ci ∧ (a :: c).IsChain (Hop (planLeg P)) ∧
+      ∃ z, (a :: c).getLast? = some z ∧ (planLeg P z).dst = .cg :=
+  exists_chain_idx_of_route P π (hP.pax π) fun b hs => by
+    obtain ⟨y, hy⟩ := ((hP.planes b.1).flies _ (planLeg_mem b)).dst_city_of_src_isHub
+      (by simp [hs])
+    simp [hy]
 
 /-- **Lemma 1.2 (plans are leg systems).** A feasible plan gives a leg system on its legs, each
 taken with its plane and its position: the next leg of a plane is the next leg of its list, and
