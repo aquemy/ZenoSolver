@@ -30,6 +30,8 @@ property of the shape of the tree, and the checker has nothing to test for it.
 * `ZenoFront.CentralCert.checkSplit_sound_listed` (**Theorem 8.15**): if `checkSplit` accepts,
   the points are the Pareto front of the feasible plans for every table that agrees with the
   listed entries and satisfies the listed assumptions.
+* `ZenoFront.CentralCert.checkSplit_sound_noEntries`: without listed central flights, for every
+  table under (T).
 * `ZenoFront.CentralCert.split_of_checkSplit`: a certificate that uses the kind lists `T` or
   `T+AL`.
 * `ZenoFront.CentralCert.checkSplit_eq_checkPrice`: on a certificate without the kind,
@@ -375,6 +377,22 @@ theorem checkSplit_sound_tri (h : K.checkSplit = true) (dc : Fin K.base.n → Fi
     (hA : K.base.assumptions.contains "A1-NS" = true → (K.base.network dc).A1NS) :
     IsParetoFront (achievable (K.base.network dc) K.base.c K.base.t K.base.p) K.base.front :=
   K.checkSplit_sound_listed h dc hag hA (fun _ => hT) fun _ => hT
+
+/-- Every table agrees with an empty list of entries. -/
+theorem centralAgrees_nil {n : ℕ} (dc : Fin n → Fin n → ℕ) : CentralAgrees dc [] := by
+  intro e he
+  simp at he
+
+/-- **Theorem 8.15 for a certificate without listed central flights**: if `checkSplit` accepts a
+certificate with no entry, its points are the Pareto front of every feasible plan for every
+central table that satisfies the hub triangles (T), and (A1-NS) if the certificate lists `A1-NS`.
+This is the statement for the certificates that `zeno --splits` writes when no plan flies between
+central cities and no bound is verified on listed flights. -/
+theorem checkSplit_sound_noEntries (hK : K.central = []) (h : K.checkSplit = true)
+    (dc : Fin K.base.n → Fin K.base.n → ℕ) (hT : (K.base.network dc).ATriHub2)
+    (hA : K.base.assumptions.contains "A1-NS" = true → (K.base.network dc).A1NS) :
+    IsParetoFront (achievable (K.base.network dc) K.base.c K.base.t K.base.p) K.base.front :=
+  K.checkSplit_sound_tri h dc (hK ▸ centralAgrees_nil dc) hT hA
 
 /-! ### What an accepted certificate lists -/
 
