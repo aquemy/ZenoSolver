@@ -2855,13 +2855,17 @@ with $a = C_G$ or $b = C_I$, and the inequality for $a \to x \to b$ is the one f
 least $\psi_b(a)$; from $C_I$ to $C_G$ the first leg lands in $z$ and the rest lasts at least
 $\psi_{C_G}(z) \ge \bar d_z$. $\square$
 
-So Theorem 5.24(b) uses of (AΔ) the triangles whose long side neither enters $C_I$ nor leaves
+In plain words. Under (T) alone, Theorem 5.24(b) is neither proved nor refuted. (W) is stated
+because it is what the proof uses, not because it reaches (T). With a symmetric central table (W) is
+(AΔ), so for the instances of the solver, whose central tables are symmetric, nothing is gained.
+
+Theorem 5.24(b) uses of (AΔ) the triangles whose long side neither enters $C_I$ nor leaves
 $C_G$, through routes of any length. With a symmetric central table this is all of (AΔ), and
 nothing is gained. With a table that is not symmetric (W) is weaker (Example 5.33), and it is not
 between (T) and (AΔ): the instance of Example 5.33 satisfies (W) and violates (T), and with a
 symmetric table (T) does not imply (AΔ), hence not (W).
 
-*Under (T) alone Theorem 5.24(b) is not proved, and no counterexample is known.* The proof fails in
+*Under (T) alone Theorem 5.24(b) is not proved and not refuted: no counterexample is known.* The proof fails in
 step B6: under (T) a route of a plane between two flown legs may be shorter than the direct flight,
 between two cities, and from $C_I$ to a city through $C_G$. A wider family, in which a way is any
 route without repeated location, would not need step B6; it is not formalised. Computations on
