@@ -638,10 +638,11 @@ Solver (front):
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
                        benchmarks: name=on|off,... (all=off: every one off).
-                       Each is exact: the front does not change. One switch
-                       is not an optimisation: run-configs=off drops the plans
-                       that fly between central cities (t = p + 1) from the
-                       achieved points of a bracket. And price-central=off
+                       Each is exact: the front does not change. Two switches
+                       are not optimisations: run-configs=off (t = p + 1) and
+                       thread-configs=off (t &gt;= p + 2) drop the plans that fly
+                       between central cities from the achieved points of a
+                       bracket. And price-central=off
                        keeps the price bound on the least central table that
                        the hub triangles (T) allow: fewer fronts are certified,
                        and a certified front holds for every table under (T)
@@ -795,6 +796,10 @@ With the third verdict, the reason.
 <dd>
 Plans through central flights (<a href="#run-configurations">below</a>).
 </dd>
+<dt><code>thread configurations (t &gt;= p + 2; …): …</code></dt>
+<dd>
+Plans through central flights, searched where the bounds leave the front open (<a href="#thread-configurations">below</a>).
+</dd>
 <dt><code>price bound (Proposition 3.8): no plan has makespan at most M, …</code></dt>
 <dd>
 Prices certify the fastest point.
@@ -838,8 +843,20 @@ non-symmetric instance: 2 achieved points; fastest makespan certified; 1 of 1 ga
 plane 1: CI-&gt;c1[0,1]p1 c1-&gt;CI[1,2] CI-&gt;c2[2,5]p2 c2-&gt;CG[5,6]p2 CG-&gt;c2[6,7] c2-&gt;CG[7,8]p3
 plane 2: CI-&gt;c2[0,3]p3 c2-&gt;c1[3,5] c1-&gt;CG[5,8]p1</code></pre>
 <p>Plane 2 drops passenger 3 in city 2, flies the central flight to city 1, and carries passenger 1 from there. Plane 1 picks passenger 3 up on its last leg. The plan reaches the work bound through the central flight. The certificate of this front lists that flight (<a href="../solver/certificates.html#central">format</a>). When no run configuration improves the points, the line says <code>none improves the achieved points</code>. When the enumeration stops at its work limit (<code>runWork</code>, <a href="#limits">below</a>), it adds <code>(the enumeration stopped at its work limit, after every return route through at most R cities)</code>.</p>
+<p><span id="thread-configurations"><strong>Two passengers or more beyond the planes.</strong></span> For <span class="math inline">\(t \ge p + 2\)</span>, on a non-symmetric instance whose central table violates (A1-NS), <code>zeno</code> searches the <em>thread configurations</em> (<a href="../proofs.html#node-definition-5-23" title="Theory note, §5">Definition 5.23</a> <span class="badge ok">Lean definition</span>): <span class="math inline">\(t - p\)</span> return routes from <span class="math inline">\(C_G\)</span> to <span class="math inline">\(C_I\)</span> through distinct cities, flown empty, whose flights are dealt to the planes in ordered blocks. The search runs after every bound, and only where a better plan can still be: below the fastest point if no bound certifies it, and in every gap that no bound holding for these central flights certifies. It stops at the work limits <code>threadWork</code> and <code>threadSetWork</code> (<a href="#limits">below</a>), which read no clock. Each plan is checked by simulation. The plans add points and no bound; when they add points, the bounds are computed again on the new gaps. The instance of Example 4.4 of <a href="https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/guarantees.md"><code>doc/theory/guarantees.md</code></a> (<code>tests/thread-configs/example-4-4.dat</code>: five cities, <span class="math inline">\(t = 4\)</span>, <span class="math inline">\(p = 2\)</span>, central flights within the triangle inequality):</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 5 <span class="at">-t</span> 4 <span class="at">-p</span> 2 <span class="at">-d</span> tests/thread-configs/example-4-4.dat <span class="at">--plans</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre class="text"><code>non-symmetric instance: 7 achieved points; fastest makespan certified; 6 of 6 gaps certified; the front is exact, assuming T
+  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 12, so W certifies it
+  thread configurations (t &gt;= p + 2; doc/theory/exact-front.md, Definition 5.23): 1 of the 7 achieved points is the plan of a thread configuration, 1 with flights between central cities; each is checked by simulation and certifies nothing
+  …
+  gap between makespans 22 and 24 certified by the price bound (Proposition 3.8): a plan with makespan &lt; 24 costs at least 15 (achieved: 15; prices on 20 flights, denominator 11, verified on the least central table that the hub triangles (T) allow)</code></pre>
+<p>The lines before the report and five gap lines are left out. The plan of the point (15, 22), from standard output:</p>
+<pre class="text"><code># cost 15, makespan 22
+plane 1: CI-&gt;c5[0,5]p1 c5-&gt;c2[5,7] c2-&gt;CG[7,12]p2 CG-&gt;c2[12,17] c2-&gt;CG[17,22]p3
+plane 2: CI-&gt;c2[0,3]p2 c2-&gt;CI[3,6] CI-&gt;c2[6,9]p3 c2-&gt;CI[9,12] CI-&gt;c4[12,13]p4 c4-&gt;CG[13,16]p4 CG-&gt;c5[16,19] c5-&gt;CG[19,22]p1</code></pre>
+<p>Plane 1 drops passenger 1 in city 5 and flies the central flight to city 2, where plane 2 has left passenger 2. Plane 2 picks passenger 1 up in city 5 on its last leg. With <code>--switches thread-configs=off</code> the point (15, 22) is missing, the gap between 20 and 24 is not certified, and the front is a bracket. The certificate of the exact front lists the central flight (<a href="../solver/certificates.html#central">format</a>). When no point is left open, the line says <code>not searched, the fastest point and every gap are certified</code>; when the search finds nothing better, <code>none improves the achieved points</code>. When the search stops at <code>threadWork</code>, the line ends <code>(the search stopped at its work limit, after every set of return routes through at most X cities in total)</code>; when only sets of routes stopped at <code>threadSetWork</code>, <code>(the search left S sets of return routes unfinished at the work limit of a set)</code>.</p>
 <p><strong>Work bound without a certificate.</strong> The third verdict, on a table that violates (T). The end of the report:</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 3 <span class="at">-t</span> 6 <span class="at">-p</span> 3 <span class="at">-d</span> tests/aligned/work-no-t.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 3 <span class="at">-t</span> 6 <span class="at">-p</span> 3 <span class="at">-d</span> tests/aligned/work-no-t.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>non-symmetric instance: 1 achieved points; fastest makespan certified; 0 of 0 gaps certified; the bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact
   work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 12, where Phi = 4 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 12, so W certifies it
   no certificate: the fastest point is certified by the work bound (Proposition 3.7) for the central flights of this instance, which a certificate does not hold, and they violate the hub triangles (T), under which a checker could recompute it</code></pre>
@@ -901,12 +918,13 @@ seconds: table 4.084e-06, bracket 3.9708e-05, chains 0, exact 0, plans 6.6083e-0
 <li><code>work</code>: DP cells written and candidate transitions examined, summed;</li>
 <li><code>seconds</code>: time in the one-plane table, the bracket, the chains bound, the exact DP and the plans.</li>
 </ul>
-<p>On a non-symmetric instance, six lines follow:</p>
+<p>On a non-symmetric instance, eight lines follow:</p>
 <ul>
 <li><code>gap proofs</code>: how many gaps each kind of bound closed, and <code>open</code>;</li>
 <li><code>flights</code>: whether the central flights satisfy (A1-NS) and (T), whether the durations are aligned, the number of crossed pairs, and the route of the bounds (<code>A1-NS</code>, <code>T+AL</code> or <code>none</code>);</li>
 <li><code>work bound</code>: <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(W\)</span> of <a href="../proofs.html#node-proposition-3-7" title="Theory note, §3">Proposition 3.7</a> <span class="badge ok">machine-checked</span>, the one-city <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(W\)</span> that a certificate can state under (T), lemma R’s bound, the bracket’s bound, the larger of the bracket’s bound and <span class="math inline">\(W\)</span>, the fastest makespan achieved, whether <span class="math inline">\(W\)</span> certifies it, and whether <span class="math inline">\(W\)</span> was needed;</li>
 <li><code>run configurations</code>: whether the plans through central flights of <span class="math inline">\(t = p + 1\)</span> were built, how many timetables were solved, whether the enumeration finished within its work limit, the most cities its return routes went through, the points they gave and those with central flights, and the plans the simulation rejected;</li>
+<li><code>thread configurations</code>: whether the search of <span class="math inline">\(t \ge p + 2\)</span> applied and ran, whether it looked below the fastest point, in how many gaps, the sets of routes and timetables, the work used, whether it finished, the most cities in total of the sets of routes it searched to the end, the sets left unfinished, whether it stopped at its work limit, the points it gave, the plans the simulation rejected, and the seconds;</li>
 <li><code>price bound</code>: whether the price search ran, how many gaps it tried and certified, whether it tried and certified the fastest point, what its size caps and time budget skipped, the iterations of the ascent, the verified evaluations and the seconds;</li>
 <li><code>price program</code>: on how many searches the linear program of the prices ran, how many it certified, how many it solved to an optimum below the target (the ascent then does not run), how many it left without a verdict (its work limit, or prices that no denominator rounds to a proof; the ascent runs on these), and its simplex pivots;</li>
 <li><code>price central</code>: the same programs on the instance’s central table, for what the price bound left: whether they ran, the gaps and the fastest point they tried and certified, the pivots, the verified evaluations and those spent choosing the flights to list, the pairs of cities, the flights listed for the bounds, and the seconds.</li>
@@ -922,15 +940,15 @@ Non-symmetric instances: stop refining the open gaps of the bracket after <code>
 </dd>
 <dt><code>--switches LIST</code></dt>
 <dd>
-Turn algorithmic optimisations on or off, for ablation: <code>name=on|off,...</code>, applied left to right, where <code>all</code> sets every switch. Each optimisation is exact: the front does not change, only the time. The symmetric solver has <code>forest-prune</code>, <code>forest-merge</code>, <code>step-functions</code>, <code>table-merge</code> and <code>thread-pool</code>, the non-symmetric bracket <code>role-dp</code>, <code>schedule-search</code> and <code>gap-search</code> (<code>include/zeno/switches.hpp</code>). Five switches turn off a part of the non-symmetric solver rather than an optimisation: <code>price-bound</code> and <code>one-plane</code> drop bounds, so fewer gaps may be certified; <code>price-program</code> leaves the search for prices to the supergradient ascent alone, which may certify fewer gaps (<a href="../results.html#price-program">results</a>); <code>price-central</code> keeps the prices on the least central table that (T) allows, so fewer fronts are certified, but a certified front holds for every table under (T) (<a href="../results.html#price-central">results</a>); and <code>run-configs</code> drops the plans through central flights of <span class="math inline">\(t = p + 1\)</span> from the achieved points. All are on by default but <code>thread-pool</code>. The measured effect of the optimisations is on the <a href="../results.html#ablation">results page</a>.
+Turn algorithmic optimisations on or off, for ablation: <code>name=on|off,...</code>, applied left to right, where <code>all</code> sets every switch. Each optimisation is exact: the front does not change, only the time. The symmetric solver has <code>forest-prune</code>, <code>forest-merge</code>, <code>step-functions</code>, <code>table-merge</code> and <code>thread-pool</code>, the non-symmetric bracket <code>role-dp</code>, <code>schedule-search</code> and <code>gap-search</code> (<code>include/zeno/switches.hpp</code>). Six switches turn off a part of the non-symmetric solver rather than an optimisation: <code>price-bound</code> and <code>one-plane</code> drop bounds, so fewer gaps may be certified; <code>price-program</code> leaves the search for prices to the supergradient ascent alone, which may certify fewer gaps (<a href="../results.html#price-program">results</a>); <code>price-central</code> keeps the prices on the least central table that (T) allows, so fewer fronts are certified, but a certified front holds for every table under (T) (<a href="../results.html#price-central">results</a>); and <code>run-configs</code> and <code>thread-configs</code> drop the plans through central flights of <span class="math inline">\(t = p + 1\)</span> and of <span class="math inline">\(t \ge p + 2\)</span> from the achieved points (<a href="../results.html#thread-configs">results</a>). All are on by default but <code>thread-pool</code>. The measured effect of the optimisations is on the <a href="../results.html#ablation">results page</a>.
 </dd>
 </dl>
 </section>
 </section>
 <section id="check" class="level2">
 <h2 class="anchored" data-anchor-id="check"><code>check</code>: verify a certificate</h2>
-<div class="sourceCode" id="cb19"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> tests/golden/data/lpt-counterexample.dat <span class="at">--certificate</span> lpt.cert</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> check lpt.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> tests/golden/data/lpt-counterexample.dat <span class="at">--certificate</span> lpt.cert</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> check lpt.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>certificate accepted, assuming S</code></pre>
 <p><code>zeno check</code> reads a certificate of either version and verifies the four obligations of the <a href="../solver/certificates.html">format</a>. On success it prints <code>certificate accepted, assuming</code> and the assumptions the accepted obligations needed. A line follows that explains each of <code>A1|AD</code>, <code>T+AL</code>, <code>T</code> and <code>H</code>, and one for a certificate that lists central flights:</p>
 <dl>
@@ -964,13 +982,13 @@ The certificate lists central flights. The plans fly them with the listed durati
 </section>
 <section id="pddl" class="level2">
 <h2 class="anchored" data-anchor-id="pddl"><code>pddl</code>: write a PDDL problem</h2>
-<div class="sourceCode" id="cb21"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3            <span class="co"># writes zeno10n8t3pMulti.pddl</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-O</span> p.pddl <span class="at">--no-front</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3            <span class="co"># writes zeno10n8t3pMulti.pddl</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> pddl <span class="at">-n</span> 10 <span class="at">-t</span> 8 <span class="at">-p</span> 3 <span class="at">-O</span> p.pddl <span class="at">--no-front</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Writes the instance as a PDDL 2.1 problem for the domain <code>pddl/multi-zeno-travel.pddl</code> (<a href="../instances/pddl.html">PDDL page</a>). The default file name is <code>zeno&lt;n&gt;n&lt;t&gt;t&lt;p&gt;pMulti.pddl</code>; <code>-O FILE</code> sets it. For a symmetric instance the front is solved and appended as comments, unless <code>--no-front</code>; it is left out, with a warning, when the central flights satisfy neither (A1) nor (AΔ) and a gap needs the forest bound. Non-symmetric problems are written without a front.</p>
 </section>
 <section id="generate" class="level2">
 <h2 class="anchored" data-anchor-id="generate"><code>generate</code>: write a data file</h2>
-<div class="sourceCode" id="cb22"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>20 17 14 10
 10 14 17 20</code></pre>
 <p>Writes the instance that the options describe as a data file for <code>-d</code>: durations then costs for a symmetric instance, or C<sub>I</sub>-side durations, C<sub>G</sub>-side durations, costs otherwise, then the <code>central</code> block if the instance has a central-flight table. Without <code>-O FILE</code> it writes to standard output. <code>-t</code> and <code>-p</code> are validated but not written. Reading the output back with <code>-d</code>, without <code>-r</code>, gives the same instance.</p>
@@ -1016,6 +1034,16 @@ The certificate lists central flights. The plans fly them with the listed durati
 <td><code>runWork</code></td>
 <td>2,000,000</td>
 <td>Timetables solved and route extensions tried by the enumeration of the run configurations (<span class="math inline">\(t = p + 1\)</span>). It does not read the clock.</td>
+</tr>
+<tr class="even">
+<td><code>threadWork</code></td>
+<td>3,000,000</td>
+<td>Route extensions and sets of routes tried, and timetables solved, by the search of the thread configurations (<span class="math inline">\(t \ge p + 2\)</span>). It does not read the clock.</td>
+</tr>
+<tr class="odd">
+<td><code>threadSetWork</code></td>
+<td>100,000</td>
+<td>The same, for the blocks of one set of return routes; a set that needs more is left unfinished, and the search goes on with the next.</td>
 </tr>
 <tr class="even">
 <td><code>priceProgramWork</code></td>

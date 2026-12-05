@@ -559,7 +559,7 @@ accepted: the 4 points are the Pareto front of all feasible plans (version 2, fa
 </section>
 <section id="central" class="level2">
 <h2 class="anchored" data-anchor-id="central">A certificate that lists central flights</h2>
-<p>The plans of the certificates above fly between a hub and a central city only, so they are feasible whatever the central flights. For <span class="math inline">\(t = p + 1\)</span>, <code>zeno</code> also builds plans that fly between central cities (<a href="../solver/cli.html#run-configurations">command line</a>). Such a plan is feasible only for the tables that give its central flights their durations, so its certificate lists them in a block <code>central</code>, after the line <code>c</code>. On the instance of <a href="../proofs.html#node-example-5-10">Example 5.10</a> (<code>tests/aligned/example-5-10.dat</code>: <span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), the plan of the first point flies from city 2 to city 1 (the leg <code>2 1 3 5 0</code>):</p>
+<p>The plans of the certificates above fly between a hub and a central city only, so they are feasible whatever the central flights. For <span class="math inline">\(t = p + 1\)</span>, <code>zeno</code> also builds plans that fly between central cities (<a href="../solver/cli.html#run-configurations">command line</a>), and for <span class="math inline">\(t \ge p + 2\)</span> it searches them (<a href="../solver/cli.html#thread-configurations">command line</a>). Such a plan is feasible only for the tables that give its central flights their durations, so its certificate lists them in a block <code>central</code>, after the line <code>c</code>. On the instance of <a href="../proofs.html#node-example-5-10">Example 5.10</a> (<code>tests/aligned/example-5-10.dat</code>: <span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), the plan of the first point flies from city 2 to city 1 (the leg <code>2 1 3 5 0</code>):</p>
 <pre class="text"><code>zeno-certificate 2
 instance 2 3 2
 d 1 3
@@ -615,7 +615,7 @@ accepted: the 2 points are the Pareto front of all feasible plans (version 2 wit
 </section>
 <section id="syntax" class="level3">
 <h3 class="anchored" data-anchor-id="syntax">Syntax</h3>
-<p>A text file of lines. Blank lines and lines starting with <code>#</code> are ignored. Tokens are separated by spaces. All numbers are non-negative integers.</p>
+<p>A text file of lines. Blank lines and lines starting with <code>#</code> are ignored. Tokens are separated by spaces. All numbers are non-negative integers, written with decimal digits only: both readers reject a sign or a separator (<code>+2</code>, <code>0_4</code>); the multipliers of a <code>lagrangian</code> bound may start with <code>-</code>.</p>
 <pre><code>zeno-certificate 1
 instance &lt;n&gt; &lt;t&gt; &lt;p&gt;
 d &lt;d_1&gt; ... &lt;d_n&gt;
