@@ -173,7 +173,7 @@ theorem OK.adjacent_of_dst_eq (h : S.OK N M) (hN : S.Normal) {κ : Fin r} {A Q B
     omega
   · intro hfly
     obtain rfl := Option.some.inj (ho.symm.trans hfly)
-    have := h.pos o (h.live_of_mem_thread hyκ)
+    have := h.toBase.dep_le_arr (h.live_of_mem_thread hyκ)
     omega
 
 section Flown

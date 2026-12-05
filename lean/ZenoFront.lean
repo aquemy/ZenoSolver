@@ -88,3 +88,4 @@ public import ZenoFront.Threads.LongestPath
 public import ZenoFront.Threads.Precedence
 public import ZenoFront.Threads.Finite
 public import ZenoFront.Threads.FiniteExamples
+public import ZenoFront.Threads.ZeroDuration

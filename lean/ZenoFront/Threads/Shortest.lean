@@ -43,6 +43,17 @@ to itself, of duration `dc x x`, are not constrained.) -/
 def Network.Positive (N : Network n) : Prop :=
   ∀ a b : Loc n, a ≠ b → ∀ τ, N.duration a b = some τ → 0 < τ
 
+/-- **The flights of duration `0` between two different locations form no closed walk**: some
+rank of the locations increases along each of them. (The flights from a city to itself are not
+constrained.) -/
+def Network.ZeroAcyclic (N : Network n) : Prop :=
+  ∃ ρ : Loc n → ℕ, ∀ a b : Loc n, a ≠ b → N.duration a b = some 0 → ρ a < ρ b
+
+/-- A network whose flights between different locations last at least `1` has no flight of
+duration `0` between them. -/
+theorem Network.Positive.zeroAcyclic {N : Network n} (h : N.Positive) : N.ZeroAcyclic :=
+  ⟨fun _ => 0, fun a b hab h0 => absurd (h a b hab 0 h0) (lt_irrefl 0)⟩
+
 /-- The duration of the flight to the city `b` (`0` from `b` itself). -/
 def Network.toward (N : Network n) (b : Fin n) : Loc n → ℕ
   | .ci => N.d b
