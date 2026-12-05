@@ -58,7 +58,8 @@ the hub triangles through $C_I$, for any durations to $C_G$; the checker tests t
 Theorem 8.12, at the end of §8, states what the v2 checker accepts for a certificate that lists central
 flights, whose plans may fly them: the front, for the central tables that agree with the listed flights.
 Theorem 8.13, after it, states what the checker accepts when such a certificate verifies the price bound
-on the listed flights: the kind `price-central`, with the statement of Theorem 8.12. No result is
+on the listed flights: the kind `price-central`, with the statement of Theorem 8.12. Proposition 8.14,
+at the end of §8, is the price bound with charges on the numbers of landings in the cities. No result is
 renumbered.
 
 ## 0. Status
@@ -79,6 +80,7 @@ renumbered.
 | H3 for one plane | Theorem 8.11 | (H) when `H` is listed (v2), any $\bar d$; the checker tests $p = 1$ | `Cert2.checkOdd_sound`, `Cert2.one_of_checkOdd` |
 | H3 for plans with central flights | Theorem 8.12 | the listed assumptions, for the central tables that agree with the central flights the certificate lists (v2) | `CentralCert.check_sound_listed`, `CentralCert.exists_table` |
 | H3 with the price bound on listed central flights | Theorem 8.13 | the listed assumptions, for the central tables that agree with the central flights the certificate lists (v2); a certificate that uses `price-central` lists `T` or `T+AL` | `CentralCert.checkPrice_sound_listed`, `CentralCert.priceCentral_of_checkPrice` |
+| Price bound with charges on the landings | Proposition 8.14 | a walk bound for the charged weights and a route bound, for every central table; a box of numbers of landings for (b) | `Feasible.price_bound_landings`, `Feasible.price_bound_landings_of_mem` |
 | Front without hand-over | Theorem 5.17, Theorem 6.11 | (H) or (A1-NS), $p \le t$; any durations | `minimal_achievableNH_iff_oddPoints_hub`, `minimal_achievableNH_iff_oddPoints_A1NS`, `solveFrontNH_isParetoFront_hub` |
 | No harmful waiting with two planes | Corollary 5.19 | $p \le 2$, any instance; for the front, (A1-NS), or (T) and aligned, and $p \le t$ | `RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`, `minimal_achievable_iff_loadPoints`, `minimal_achievable_iff_loadPoints_aligned` |
 | Front with as many planes as passengers | Theorem 5.21 | (H), $t = p \ge 1$; any central table, crossed pairs included | `minimal_achievable_iff_crossPoints_of_eq`, `Feasible.exists_cross_city_mul_cost_le` |
@@ -3123,6 +3125,66 @@ with no entry, for every table under (T). With this kind a certificate lists ent
 beside the plans that fly between central cities: when the bound of the least table falls short of a
 gap, or of the fastest point, that the bound of the instance's table closes.
 
+*Case splits on the landings.* The price bound holds for fractional plans (`doc/theory/general-crossed.md`,
+§11 and §15), so on some instances it stays below the cost of every plan whatever the prices, on the least
+table and on the instance's own (experiment E18, class c). The number of landings of a plan in a city is a
+natural number, and a fractional plan need not have one. For a plan $P$ and a city $x$ let $L_x(P)$ be the
+number of legs of $P$ that land in $x$, over all its planes; the cost of $P$ is $\sum_x c(x)\,L_x(P)$.
+
+**Proposition 8.14 (price bound with charges on the landings).** Fix a level $M$, prices $\mu(a, b) \in
+\mathbb N$ on the flights, a denominator $q \in \mathbb N$ and a *charge* $\lambda_x \in \mathbb Z$ for
+every city $x$. The *charged weight* of a flight $a \to b$ is $w_\lambda(a, b) = q\,c(b) - \mu(a, b) +
+\lambda_b$, with $c(b) = \lambda_b = 0$ at a hub. Walk bounds and route bounds are those of Proposition 3.8.
+Nothing is assumed on central flights, and flights may last 0.
+
+(a) Let $V$ be a walk bound up to $M$ for the weights $w_\lambda$, $\rho$ a route bound for $\mu$, and
+$v$ an integer with $v \le V(M, C_G)$. Every feasible plan $P$ with cost $C$ and makespan at most $M$
+satisfies
+$$p\,v + t\,\rho(C_G) \le q\,C + \sum_x \lambda_x\,L_x(P).$$
+
+(b) A *box* gives every city $x$ a range: a natural number $lo_x$ and, possibly, a natural number $hi_x$;
+a plan is *in the box* if $lo_x \le L_x(P)$ for every $x$, and $L_x(P) \le hi_x$ for every $x$ that has a
+$hi_x$. Let every city with $\lambda_x > 0$ have a $hi_x$, and let $k_x = hi_x$ if $\lambda_x > 0$, $k_x =
+lo_x$ if $\lambda_x < 0$ (and any value if $\lambda_x = 0$). Under the hypotheses of (a), every feasible
+plan in the box with cost $C$ and makespan at most $M$ satisfies
+$$p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x \le q\,C,$$
+and so, if $q \ge 1$, $C \ge \lceil (p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x)/q\rceil$. If $p \ge 1$ and
+$V(M, C_G) = +\infty$, no feasible plan has makespan at most $M$.
+
+(c) If a network $N'$ has the hub durations of a network $N$ and a central table $d'_c \le d_c$, (a) and (b)
+hold for the feasible plans of $N$ with a walk bound and a route bound of $N'$; in particular, under (T),
+with those of the least table that (T) allows.
+
+*Lean:* `legLands`, `landCount`, `locCharge`, `landWeight`, `locCharge_dst`, `sum_legWeight_landWeight`,
+`Feasible.price_bound_landings`, `LandBox`, `LandBox.all`, `InBox`, `inBox_all`, `boxEnd`, `chargeSideOK`,
+`charge_mul_le`, `Feasible.price_bound_landings_of_mem`, `Feasible.price_bound_landings_tri`
+(LandingBound.lean).
+
+*Proof.* (a) The walk accounting of Proposition 3.8(a) does not read the weights: for every walk bound $V$
+up to $M$ for weights $w$, the legs of plane $k$, a route from $C_I$ at time 0 that ends in $C_G$ by $M$,
+satisfy $v \le V(M, C_G) \le \sum w$, the sum over its legs (`Network.IsWalkBound.le_planeSum`). With $w =
+w_\lambda$ the sum over the legs of a plane is $q$ times its landing cost, minus the prices of its legs,
+plus $\lambda_x$ for each of its legs that lands in a city $x$. Summing over the planes, $p\,v \le q\,C -
+\Pi + \sum_x \lambda_x\,L_x(P)$, where $\Pi$ is the sum of the prices of all the legs of the plan. The route
+accounting reads the prices only and is unchanged: $\Pi \ge t\,\rho(C_G)$, as in Proposition 3.8(a). (b)
+For a plan in the box, $\lambda_x\,L_x(P) \le \lambda_x\,k_x$ for every city: if $\lambda_x > 0$ because
+$L_x(P) \le hi_x$, if $\lambda_x < 0$ because $L_x(P) \ge lo_x$, and both sides are 0 if $\lambda_x = 0$.
+Summing, and with (a), $p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x \le q\,C$. The last claim is
+Proposition 3.8(c): it does not read the weights. (c) A walk bound of $N'$ is a walk bound of $N$, for any
+weights, and the route bounds are the same (Proposition 3.8(b)); under (T) the least table is below the
+table of the instance. $\square$
+
+The restriction is not in the network and not in the walks: (a) is an inequality for every plan, with one
+more term, and the restriction to a box is used once, to bound that term. No plane-by-plane restriction
+would be sound: the landings in $x$ are counted over all the planes, and a plan in the box may give all of
+them to one plane. The inequality (a) is the Lagrangian bound of Proposition 3.8 with one more multiplier
+per city, on the row that counts its landings: for a box, the best bound of (b) over the prices and the
+charges is the optimum of the linear program of Proposition 3.8 with the rows $lo_x \le L_x \le hi_x$. On
+the least table, and on every table of the model, a city has a flight to itself that lasts 0 (Definition
+1.1), which lands in it once more at its cost and at no time: so a charge below $-q\,c(x) + \mu(x, x)$
+makes that flight negative, no walk bound exists, and a lower end $lo_x$ never raises the bound by more
+than $c(x)$ per landing. With all charges 0 and the box of all plans, (b) is Proposition 3.8(a).
+
 ## Changes from revision 2
 
 *Model.* §1 now describes the model that Lean encodes: natural-number durations, times and costs, with
@@ -3200,6 +3262,7 @@ Lemma 1.5): one converse, Theorem 4.4, replaces the converses under (A1) and und
 | — | Theorem 5.21 (as many planes as passengers) and Theorem 5.22 (the fastest point when $p$ divides $t$), added to revision 3 |
 | — | Proposition 3.9 (the work bound rounded per plane), added to revision 3 |
 | — | Theorem 8.13 (v2 checker, the price bound on listed central flights), added to revision 3 |
+| — | Proposition 8.14 (price bound with charges on the landings), added to revision 3 |
 
 Sections: §4.1–§4.6 and §5 of revision 2 are §4; §4.2, §6.1, §6.2 and §6.6 are §5; §7 is §6; §8 is §7;
 §9 is §8.
