@@ -30,15 +30,13 @@ function withMeta() {
   HELP["Landings in a plan (2t − p)"] += ` Size band: ${bandText()}.`;
   WHY.lean_memory = `The Lean checker went over ${M.limits.memory_gib} GiB of memory before it could accept or reject the solver's certificate.`;
   WHY.lean_timeout = `The Lean checker went over ${M.limits.timeout_s} s before it could accept or reject the solver's certificate.`;
-  const R = M.relabelled || [], r = R[R.length - 1];
-  R.forEach(x => x.certified.forEach(id => { CERTREV[id] = x; }));
-  if (r) {
-    const open = D.part.filter(p => p.split("+").includes("open")).length, left = open - r.certified.length;
+  const sp = M.second_pass;
+  if (sp) {
+    const open = D.part.filter(p => p.split("+").includes("open")).length, left = open - sp.certified.length;
     const fam = REG["asymmetric-between-hubs"];
-    fam.cert = fam.cert.replace("Published as ranges, out of every score.", `Published as ranges in revision ${r.from}; since revision ${r.revision}, ${nf(r.certified.length)} of the ${nf(open)} have a certified front and are scored${left ? `, and ${left === 1 ? "the other one stays a range" : `the other ${nf(left)} stay ranges`}, out of every score` : ""}.`);
+    fam.cert = fam.cert.replace("Published as ranges, out of every score.", `The build's second pass (${sp.date}) certified ${nf(sp.certified.length)} of the ${nf(open)}, scored like the rest${left ? `; ${left === 1 ? "the other one is published as a range" : `the other ${nf(left)} are published as ranges`}, out of every score` : ""}.`);
   }
 }
-const CERTREV = {};
 const SHAPES = [
   ["single", "Single point", "One plan is both the cheapest and the fastest: the front has one point."],
   ["pair", "Two points", "Exactly two best trade-offs."],
@@ -52,7 +50,7 @@ const CELLSH = {degenerate: "sp"};
 const PARTS = [["core", "Core", "Three per cell of the grid (family × size band × front shape), spread out by maximin."],
   ["trap", "Trap instance", "The first instance in seed order with the difficulty that has a matching control."],
   ["control", "Control", "Drawn to match its trap instance (same family, cities, passengers, planes, cost pattern and scales, front size within 10%) with no difficulty at all."],
-  ["open", "Open", "Asymmetric between the hubs: selected without a certified front, published with proven bounds unless a revision certified it."]];
+  ["open", "Open", "Asymmetric between the hubs, selected before its fronts were certified: scored like the rest once certified, otherwise published with proven bounds, out of every score."]];
 const PARTN = Object.fromEntries(PARTS.map(([k, l]) => [k, l]));
 const partsOf = i => D.part[i].split("+");
 const SHORT = {ho: "Hand-over", parity: "Relaxation gap", greedy: "Greedy misses", wait: "Waiting"};
@@ -75,7 +73,7 @@ const HELP = {
   "Front": "Exact front: the solver proved the front and a checker proved correct in Lean accepted the proof. Bounds only: in the asymmetric between-the-hubs family, an instance whose gaps the solver could not all close is published with its bounds.",
   "Front shape": "The class of the exact front, from exact arithmetic on its points: single point, two points, linear, convex, concave or mixed. It is an axis of the suite's grid, with single point and two points merged.",
   "Gapped": "Yes when some jump between neighbouring front points, on the 0–1 scale, is more than twice what evenly spaced points would give.",
-  "Part": "Core: three per cell of the grid (family × size band × front shape), spread out by maximin. Trap instance and control: a pair at equal size that differs in one difficulty. Open: the asymmetric between-the-hubs family, selected without certified fronts; an open instance is scored once a revision certifies its front, and the others count in no score.",
+  "Part": "Core: three per cell of the grid (family × size band × front shape), spread out by maximin. Trap instance and control: a pair at equal size that differs in one difficulty. Open: the asymmetric between-the-hubs family, selected before its fronts were certified. An open instance with a certified front is scored like the rest; one with bounds only counts in no score.",
   "Pair": "A trap instance and its control share the family, the number of cities, passengers and planes, the cost pattern and scales, and a front size within 10%. The control has no difficulty at all, so the pair isolates what the difficulty does at equal size.",
   "Cell": "The grid cell the instance fills: family, size band and front shape. The rule takes the first candidate in seed order, then each next one as far as possible from those taken (maximin).",
   "Cost scale": "The range the landing costs were drawn from.",
@@ -191,7 +189,7 @@ function overview() {
   view().innerHTML = `
   <p class="lead">The ${nf(N)} instances of revision ${M.revision}, chosen by a fixed rule from a seeded pool of ${nf(M.pool.draws)} draws, before any method ran on them. Each one is a map: a start hub, a goal hub and cities at real positions, every flight lasting the distance between its ends. Every scored instance has a known exact Pareto front of cost against makespan, computed by the solver and checked by a separate checker proved correct in Lean. The list is reproduced exactly by re-running the selection.</p>
   <div class="figs"><div><b>${nf(N)}</b><span>instances${nBoth ? ` (${nf(nRows)} rows: ${nBoth === 1 ? "one instance is" : nf(nBoth) + " instances are"} both a core pick and a trap instance)` : ""}</span></div><div><b>${nf(nCore)}</b><span>core instances, three per cell of the grid</span></div>
-    <div><b>${nf(nPair)}</b><span>trap pairs (${nf(2 * nPair)} rows): a difficulty against a matched control</span></div><div><b>${nf(nOpen)}</b><span>open instances${nOpenCert ? `: ${nf(nOpenCert)} certified by a later revision, ${nf(nOpen - nOpenCert)} with bounds` : ", published with bounds"}</span></div></div>
+    <div><b>${nf(nPair)}</b><span>trap pairs (${nf(2 * nPair)} rows): a difficulty against a matched control</span></div><div><b>${nf(nOpen)}</b><span>open instances${nOpenCert ? `: ${nf(nOpenCert)} certified by the build's second pass, ${nf(nOpen - nOpenCert)} with bounds` : ", published with bounds"}</span></div></div>
   <section><h3>Five families of maps</h3><p class="muted small" style="margin-top:4px">What separates them is where the cities lie relative to the two hubs. The first four have exact fronts by a theorem and fill the grid; the fifth is the open part. Click one to browse it.</p>
   <div class="regs">${rows.map(x => `<a class="reg" href="#browse" data-r="${x.r}" style="--rc:var(${REG[x.r].col});color:inherit;text-decoration:none">
     <h4><span>${REG[x.r].name}</span><span class="n">${nf(x.n)}</span></h4>${sketch(x.r)}<p class="small">${REG[x.r].text}</p><p class="small muted">${REG[x.r].cert}</p></a>`).join("")}</div></section>
@@ -322,8 +320,8 @@ function roleText(i) {
     if (p === "core") o.push(`<b>Core instance</b> of the cell ${esc(REG[D.family[i]].name)}, ${esc(D.band[i])}, ${esc(D.cell[i] === "degenerate" ? "single or two points" : (SHN[D.cell[i]] || D.cell[i]).toLowerCase())}: pick ${nf(D.rank[i])} of 3${D.rank[i] === 1 ? " (the first candidate in seed order)" : " (the farthest from the picks before it)"}.${q("Cell")}`);
     if (p === "trap" || p === "control") { const j = idx(D.partner[i]);
       o.push(`<b>${p === "trap" ? "Trap instance" : "Control"}</b> of the pair “${esc(pairName(D.pair[i]))}”. ${p === "trap" ? "Its control" : "Its trap instance"}: <a href="${ih(j)}">${esc(sizeText(j))}, ${pl(D.k[j], "front point", "front points")}</a>. <button type="button" class="btn" id="cmppair" style="min-height:30px;padding:4px 10px">Compare the two</button>${q("Pair")}`); }
-    if (p === "open") { const r = CERTREV[D.id[i]], np = r && r.new_points[D.id[i]];
-      o.push(r ? `<b>Open instance</b>, pick ${nf(D.rank[i])} of 3 in its size band: published with its proven bounds in revision ${r.from}, certified in revision ${r.revision} and scored since. ${np ? `Its front has ${pl(np.length, "point", "points")} that revision ${r.from} had not found, ${np.map(([c, m]) => `(${c}, ${m})`).join(" and ")}; every point it published is on the front.` : `Revision ${r.from} had found every point of the front, without proving it.`}`
+    if (p === "open") { const sp = M.second_pass, c = sp && sp.certified.includes(D.id[i]), np = c && sp.new_points[D.id[i]];
+      o.push(c ? `<b>Open instance</b>, pick ${nf(D.rank[i])} of 3 in its size band: certified by the build's second pass (${sp.date}), and scored like the rest. ${np ? `Its front has ${pl(np.length, "point", "points")} that the first build had not found, ${np.map(([c, m]) => `(${c}, ${m})`).join(" and ")}; every point the first build found is on the front.` : `The first build had found every point of the front, without proving it.`}`
         : `<b>Open instance</b>, pick ${nf(D.rank[i])} of 3 in its size band: published with its proven bounds, out of every score.`); }
   }
   return o.map(t => `<p style="margin-top:6px">${t}</p>`).join("");
