@@ -328,7 +328,7 @@ def work_bound_experiment() -> None:
             f"| Crossed instances whose fastest point `zeno` certifies | {before_after['instances']:,} | "
             f"{before_after['before']['closed']:,} without W, {before_after['after']['closed']:,} with it |",
             f"| Crossed instances whose front becomes exact only with W | {exact['of']:,} | "
-            f"{exact['count']:,} ({percent(exact['share'])}, 95% interval {percent(lo)} to {percent(hi)}) |",
+            f"{exact['count']:,} ({percent(ratio(exact))}, 95% interval {percent(lo)} to {percent(hi)}) |",
             f"| Aligned instances whose fastest point `zeno` certifies | "
             f"{m['by_family']['aligned']['instances']:,} | "
             f"{m['by_family']['aligned']['certified_before']['count']:,} without W |",
@@ -369,10 +369,16 @@ def price_bound_experiment() -> None:
     (SITE / "_results-price.md").write_text("\n".join(rows) + "\n")
 
 
+def ratio(d: dict) -> float:
+    """The share of a {'count', 'of', 'share'} record, from its counts when it has them: the stored share
+    is rounded to four digits, and rounding it again to one decimal of a percent can be 0.1 off."""
+    return d["count"] / d["of"] if d.get("of") and "count" in d else d["share"]
+
+
 def share(d: dict) -> str:
     """{'share': 0.5508, 'wilson95': [0.5443, 0.5574]} -> '55.1% [54.4, 55.7]'."""
     lo, hi = (percent(x).rstrip("%") for x in d["wilson95"])
-    return f"{percent(d['share'])} [{lo}, {hi}]"
+    return f"{percent(ratio(d))} [{lo}, {hi}]"
 
 
 def coverage_experiment() -> None:
@@ -413,7 +419,7 @@ def coverage_experiment() -> None:
         cells = []
         for f in crossed:
             d = pick(m["margins"][f])
-            cells += [percent(d["exact"]["share"]), percent(d["fastest_certified"]["share"]),
+            cells += [percent(ratio(d["exact"])), percent(ratio(d["fastest_certified"])),
                       f"{d['instances']:,}"]
         return f"| {name} | " + " | ".join(cells) + " |"
 
@@ -580,7 +586,7 @@ def price_program_experiment() -> None:
     e15, e18 = m["e15"], m["e18"]
 
     def arrow(F: dict, key: str) -> str:
-        return f"{percent(F['before'][key]['share'])} → {percent(F['after'][key]['share'])}"
+        return f"{percent(ratio(F['before'][key]))} → {percent(ratio(F['after'][key]))}"
 
     def times(F: dict, q: str) -> str:
         return f"{seconds(1000 * F['before']['seconds'][q])} → {seconds(1000 * F['after']['seconds'][q])}"
@@ -667,7 +673,7 @@ def price_central_experiment() -> None:
     e15, e18 = m["e15"], m["e18"]
 
     def arrow(F: dict, key: str) -> str:
-        return f"{percent(F['before'][key]['share'])} → {percent(F['after'][key]['share'])}"
+        return f"{percent(ratio(F['before'][key]))} → {percent(ratio(F['after'][key]))}"
 
     rows = ["| E15's crossed instances | Instances | Whole front exact, before → after | Fastest point certified, "
             "before → after | Gaps certified, before → after |", "|---|--:|--:|--:|--:|"]

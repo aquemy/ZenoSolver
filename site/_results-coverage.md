@@ -23,7 +23,7 @@ The crossed families by t and p, then by the number of points of the front:
 | 3–4 points | 38.8% | 60.9% | 3,176 | 61.2% | 83.7% | 2,201 |
 | 5–8 points | 16.4% | 62.2% | 3,245 | 31.9% | 84.1% | 2,935 |
 | 9–16 points | 0.6% | 63.3% | 3,105 | 9.1% | 83.8% | 3,271 |
-| 17–32 points | 0.0% | 76.5% | 1,666 | 1.2% | 89.6% | 1,856 |
+| 17–32 points | 0.0% | 76.5% | 1,666 | 1.2% | 89.5% | 1,856 |
 | 33+ points | 0.0% | 100.0% | 506 | 0.1% | 96.7% | 765 |
 
 | Question | Instances | Result |

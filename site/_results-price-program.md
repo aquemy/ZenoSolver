@@ -2,8 +2,8 @@
 |---|--:|--:|--:|--:|--:|--:|
 | `asymmetric-between-hubs` | 22,400 | 54.1% → 72.3% | 74.6% → 86.2% | 45.7% → 76.7% | 4.0 ms → 3.1 ms | 535 ms → 825 ms |
 | `ns-crossed` | 22,400 | 65.4% → 79.7% | 88.7% → 94.9% | 59.5% → 82.0% | 3.2 ms → 2.9 ms | 282 ms → 235 ms |
-| both families | 44,800 | 59.8% → 76.0% | 81.6% → 90.5% | 52.8% → 79.5% | 3.4 ms → 3.0 ms | 451 ms → 486 ms |
-| both, two planes or more | 36,400 | 50.5% → 70.5% | 77.4% → 88.3% | 34.4% → 71.4% | 5.2 ms → 3.3 ms | 521 ms → 654 ms |
+| both families | 44,800 | 59.8% → 76.0% | 81.6% → 90.5% | 52.8% → 79.4% | 3.4 ms → 3.0 ms | 451 ms → 486 ms |
+| both, two planes or more | 36,400 | 50.5% → 70.4% | 77.4% → 88.3% | 34.4% → 71.4% | 5.2 ms → 3.3 ms | 521 ms → 654 ms |
 
 44,800 instances: E15's 100 draws in each of its 224 cells, on its two crossed families. *Before* is `--switches price-program=off`, the supergradient ascent alone: its whole fronts exact are E15's, plus those that the one-plane bound (E16) and the run configurations (E17) added; *after* is the default command. Both checkers accept all 37,544 certificates that the after arm writes, on these instances and on E18's. The times are one run per arm on a shared machine: indicative.
 
@@ -17,7 +17,7 @@
 | $n = 8$ | 6,400 | 51.1% → 70.2% |
 | $n = 12$ | 6,400 | 47.7% → 63.4% |
 | $p = 1$ | 8,400 | 100.0% → 100.0% |
-| $p = 2$ | 8,400 | 53.9% → 76.8% |
+| $p = 2$ | 8,400 | 53.8% → 76.8% |
 | $p = 3$ | 8,400 | 51.7% → 69.6% |
 | $p = 4$ | 9,800 | 47.5% → 69.7% |
 | $p = 6$ | 9,800 | 49.5% → 66.4% |
