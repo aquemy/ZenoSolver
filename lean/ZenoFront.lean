@@ -87,3 +87,4 @@ public import ZenoFront.Threads.Precedence
 public import ZenoFront.Threads.Finite
 public import ZenoFront.Threads.FiniteExamples
 public import ZenoFront.Threads.ZeroDuration
+public import ZenoFront.Threads.WayShortest

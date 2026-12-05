@@ -2579,7 +2579,8 @@ $\mathrm{Min}\,\mathcal T' = \mathrm{Min}\,\mathcal T$. $\square$
 
 What is and is not covered. The hypotheses are (AΔ) and durations at least 1 between different
 locations; flights of duration 0 between two different locations are the subject of Theorem 5.30,
-and (T) alone is not covered, where a direct flight need not be a shortest route. The flights from a
+and (T) alone is not covered, where a direct flight need not be a shortest route (Theorem 5.32 says
+what the proof uses). The flights from a
 city to itself are not constrained. The statements hold for every $p$ and $r$: with $r = 0$ the configurations are $p$ planes
 that each cross one city (Theorem 5.21), and with $r = 1$ they are the run configurations of the
 guarantees paper. On the instance of Example 5.10, which satisfies the hypotheses and has a crossed
@@ -2809,6 +2810,84 @@ elsewhere). For one plane and two passengers $\mathcal F_{\mathcal L} = [(3, 12)
 
 *Proof.* The kernel decides (AΔ) and the rank, and evaluates $\mathcal F_{\mathcal L}$ from the 224
 configurations. $\square$
+
+**Theorem 5.32 (what the proof uses of the triangle inequality).** Say that *every way is a shortest
+route*, (W), if every route of flights from a location $a \ne C_G$ to a location $b \ne C_I$ lasts at
+least $h_z(a, b)$, where $z$ is the city of its first landing: nothing if $a = b$, the duration of
+the flight $a \to b$ if there is one, and $w_z$ from $C_I$ to $C_G$.
+
+(a) Assume (W), and that the zero flights form no closed walk. Then the conclusions of Theorem
+5.24(b), of Corollary 5.25 and of Theorem 5.28(c) hold for $p$ planes and $t = p + r$ passengers.
+
+(b) (AΔ) implies (W).
+
+(c) (W) implies $\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)$ for all flights with
+$a \ne b$, $a \ne C_G$ and $b \ne C_I$; in particular $d_j \le d_i + \mathrm{dc}(i, j)$ and $\bar d_i
+\le \mathrm{dc}(i, j) + \bar d_j$ for all cities $i$, $j$. If the central table is symmetric, (W)
+implies (AΔ).
+
+(d) (W) holds if, for every location $b$, some $\psi_b$ from the locations to $\mathbb N$ has
+$\psi_b(b) = 0$, $\psi_b(x) \le \mathrm{dur}(x, y) + \psi_b(y)$ for every flight $x \to y$, and
+$\mathrm{dur}(a, b) \le \psi_b(a)$ for every flight $a \to b$ with $a \ne C_G$ and $b \ne C_I$.
+
+*Lean:* `Network.WayShortest`, `Network.ATri.wayShortest`, `Network.WayShortest.le_add`,
+`Network.WayShortest.hub_half`, `Network.duration_comm`, `Network.WayShortest.aTri_of_symm`,
+`add_le_endTime_of_potential`, `Network.wayShortest_of_potential` (Threads/Shortest.lean);
+`exists_via_of_isRoute`, `ThreadSys.OK.exists_threadConfig` (Threads/Extract.lean);
+`Feasible.exists_threadConfig_of_wayShortest`, `achievable_dominated_threadPoints_of_wayShortest`,
+`minimal_achievable_iff_threadPoints_of_wayShortest`,
+`isParetoFront_achievable_iff_threadPoints_of_wayShortest`,
+`achievable_le_iff_threadPoints_of_wayShortest`,
+`minimal_achievable_iff_threadMakespanPoints_of_wayShortest` (Threads/Front.lean);
+`isParetoFront_achievable_threadFront_of_wayShortest` (Threads/Finite.lean).
+
+*Proof.* (a) The proof of Theorem 5.24(b), with the change of Theorem 5.30, uses (AΔ) in step B6
+only, and step B6 is the statement (W) for the routes that the planes fly between two flown legs,
+before the first and after the last: these start in $C_I$ or in the destination of a flown leg, which
+is not $C_G$, and end in the origin of a flown leg, which is not $C_I$, or in $C_G$. (b) Step B6. (c)
+The route $a \to x \to b$ flown without waiting. With a symmetric table the triangles left are those
+with $a = C_G$ or $b = C_I$, and the inequality for $a \to x \to b$ is the one for $b \to x \to a$.
+(d) Along a route $\psi_b$ decreases by at most the duration, so a route from $a$ to $b$ lasts at
+least $\psi_b(a)$; from $C_I$ to $C_G$ the first leg lands in $z$ and the rest lasts at least
+$\psi_{C_G}(z) \ge \bar d_z$. $\square$
+
+So Theorem 5.24(b) uses of (AΔ) the triangles whose long side neither enters $C_I$ nor leaves
+$C_G$, through routes of any length. With a symmetric central table this is all of (AΔ), and
+nothing is gained. With a table that is not symmetric (W) is weaker (Example 5.33), and it is not
+between (T) and (AΔ): the instance of Example 5.33 satisfies (W) and violates (T), and with a
+symmetric table (T) does not imply (AΔ), hence not (W).
+
+*Under (T) alone Theorem 5.24(b) is not proved, and no counterexample is known.* The proof fails in
+step B6: under (T) a route of a plane between two flown legs may be shorter than the direct flight,
+between two cities, and from $C_I$ to a city through $C_G$. A wider family, in which a way is any
+route without repeated location, would not need step B6; it is not formalised. Computations on
+samples (the flow model of the working paper with CP-SAT against a search of the thread
+configurations, `doc/theory/checks/thread_checks.py` and `thread_wild.py`; not machine-checked,
+proving nothing): on tables with (T) only, three or four cities, hub durations at most 5, the excess
+of a central flight over the least value that (T) allows at most 5 (240 cases, 677 points) or 0 with
+probability 0.4 and up to 15 otherwise (520 cases, 879 points), with $r = 1, 2, 3$ and $p \le 3$: a
+thread configuration at the least makespan of the flow model in each of the 760 cases and none one
+below, and one within the level and the cost at each of the 1,556 points of the fronts. On 256 plans
+of the scaling test of the working paper (the fractional plan with the fewest planes per passenger,
+made exact and scaled, $r$ up to 5) the reduction of the working paper fails on two, where a run of a
+thread is shorter than its direct flight ($d = (1, 5, 2, 2)$, $\bar d = (5, 4, 5, 5)$, central
+durations $8, 1, 1, 3, 10, 7$ for the pairs $12, 13, 14, 23, 24, 34$, $t = 13$, $p = 9$, levels 14 and
+15); the search finds a thread configuration at level 14 there, the least makespan of the flow model.
+
+**Example 5.33 (every way is a shortest route, (AΔ) and (T) fail).** Let $n = 2$, $d = (3, 1)$,
+$\bar d = (2, 2)$, and let the central flight $1 \to 2$ last 1 and the flight $2 \to 1$ last 2. Every
+flight between different locations lasts at least 1. (AΔ) fails, and so does (T): the flight from
+city 1 to $C_I$ lasts 3 and the route $1 \to 2 \to C_I$ lasts 2. (W) holds. So for every $c$, $p$ and
+$r$, $\mathcal F_{\mathcal L}$ is the Pareto front of all feasible plans with $p$ planes and $p + r$
+passengers, by Theorem 5.32(a).
+
+*Lean:* `ThreadExamples.wayShortest_of_forall_mem`, `ThreadExamples.AsymWays.net_wayShortest`,
+`ThreadExamples.AsymWays.net_positive`, `ThreadExamples.AsymWays.net_not_aTri`,
+`ThreadExamples.AsymWays.net_not_aTriHub2`, `ThreadExamples.AsymWays.isParetoFront_achievable`
+(Threads/WayShortest.lean).
+
+*Proof.* Theorem 5.32(d) with the durations of the shortest routes for $\psi$, which the kernel
+checks. $\square$
 
 ## 6. Algorithm
 

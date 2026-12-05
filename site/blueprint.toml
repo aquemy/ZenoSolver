@@ -416,6 +416,16 @@ section = "nonsymmetric"
 label = "Example 5.31"
 lean = ["ZenoFront.ThreadExamples.ZeroFlight.net_aTri", "ZenoFront.ThreadExamples.ZeroFlight.net_not_positive", "ZenoFront.ThreadExamples.ZeroFlight.net_zeroAcyclic", "ZenoFront.ThreadExamples.ZeroFlight.isParetoFront_one", "ZenoFront.ThreadExamples.zeroAcyclic_of_forall_mem", "ZenoFront.ThreadExamples.ZeroFlight.threadFront_one"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.32"
+lean = ["ZenoFront.Network.WayShortest", "ZenoFront.Network.ATri.wayShortest", "ZenoFront.Network.WayShortest.le_add", "ZenoFront.Network.WayShortest.hub_half", "ZenoFront.Network.WayShortest.aTri_of_symm", "ZenoFront.Network.wayShortest_of_potential", "ZenoFront.Feasible.exists_threadConfig_of_wayShortest", "ZenoFront.minimal_achievable_iff_threadPoints_of_wayShortest", "ZenoFront.isParetoFront_achievable_iff_threadPoints_of_wayShortest", "ZenoFront.isParetoFront_achievable_threadFront_of_wayShortest", "ZenoFront.Network.duration_comm", "ZenoFront.add_le_endTime_of_potential", "ZenoFront.exists_via_of_isRoute", "ZenoFront.ThreadSys.OK.exists_threadConfig", "ZenoFront.achievable_dominated_threadPoints_of_wayShortest", "ZenoFront.achievable_le_iff_threadPoints_of_wayShortest", "ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_wayShortest"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.33"
+lean = ["ZenoFront.ThreadExamples.AsymWays.net_wayShortest", "ZenoFront.ThreadExamples.AsymWays.net_not_aTri", "ZenoFront.ThreadExamples.AsymWays.net_not_aTriHub2", "ZenoFront.ThreadExamples.AsymWays.isParetoFront_achievable", "ZenoFront.ThreadExamples.wayShortest_of_forall_mem", "ZenoFront.ThreadExamples.AsymWays.net_positive"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"

@@ -28,6 +28,8 @@ Theorem 3.2 and Corollary 3.3 of `doc/theory/thread-configurations.md`, for `p` 
   configurations, the least arrivals over their timetables.
 * `ZenoFront.achievable_le_iff_threadPoints`: `F(M)` is the least cost of a thread configuration
   with a timetable of latest arrival at most `M`.
+* The same results with the suffix `_of_wayShortest`: under the hypothesis that the proof of
+  Theorem 3.2(b) uses, `Network.WayShortest`, in place of (AΔ), which implies it.
 * The same results with the suffix `_of_zeroAcyclic`: flights of duration `0` between different
   locations are allowed if they form no closed walk (`Network.ZeroAcyclic`); the statements
   above are their corollaries.
@@ -48,6 +50,22 @@ theorem threadPoints_subset_achievable (N : Network n) (c : Fin n → ℕ) :
   obtain ⟨P, hP, hland, hmk⟩ := ThreadConfig.exists_plan hK hdep
   exact ⟨P, hP, by rw [planCost_eq_cost_planLandings, hland, hmk, ThreadConfig.cost]⟩
 
+/-- **Theorem 3.2(b) under the hypothesis that its proof uses.** If every way of a thread
+configuration is a shortest route (`Network.WayShortest`, which (AΔ) implies) and the flights of
+duration `0` between different locations form no closed walk, every feasible plan with `p`
+planes and `p + r` passengers gives a valid thread configuration with a timetable whose planes
+are in `C_G` by the makespan of the plan and whose central landings form a sub-multiset of those
+of the plan. -/
+theorem Feasible.exists_threadConfig_of_wayShortest {N : Network n} (hW : N.WayShortest)
+    (hZ : N.ZeroAcyclic) {P : Plan n (p + r) p} (hP : Feasible N P) :
+    ∃ K : ThreadConfig n p r, K.Valid ∧ ∃ dep, K.IsTimetable N dep ∧
+      K.arrival N dep ≤ planMakespan P ∧ K.landings ≤ planLandings P := by
+  obtain ⟨hP', hnl, hmk, hland⟩ := hP.dropLoops
+  obtain ⟨S, hS, hSland⟩ := hP'.exists_threadSys hZ hnl
+  obtain ⟨S', hS', hN, hland'⟩ := ThreadSys.OK.exists_normal _ _ _ S rfl rfl rfl hS
+  obtain ⟨K, hK, dep, hdep, harr, hKland⟩ := hS'.exists_threadConfig hW (hS'.flown_spec hN)
+  exact ⟨K, hK, dep, hdep, harr.trans hmk, hKland.trans (hland'.trans (hSland ▸ hland))⟩
+
 /-- **Theorem 3.2(b) with flights of duration `0`.** Under (AΔ), if the flights of duration `0`
 between different locations form no closed walk (`Network.ZeroAcyclic`), every feasible plan
 with `p` planes and `p + r` passengers gives a valid thread configuration with a timetable whose
@@ -56,12 +74,8 @@ of those of the plan. -/
 theorem Feasible.exists_threadConfig_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic) {P : Plan n (p + r) p} (hP : Feasible N P) :
     ∃ K : ThreadConfig n p r, K.Valid ∧ ∃ dep, K.IsTimetable N dep ∧
-      K.arrival N dep ≤ planMakespan P ∧ K.landings ≤ planLandings P := by
-  obtain ⟨hP', hnl, hmk, hland⟩ := hP.dropLoops
-  obtain ⟨S, hS, hSland⟩ := hP'.exists_threadSys hZ hnl
-  obtain ⟨S', hS', hN, hland'⟩ := ThreadSys.OK.exists_normal _ _ _ S rfl rfl rfl hS
-  obtain ⟨K, hK, dep, hdep, harr, hKland⟩ := hS'.exists_threadConfig hA (hS'.flown_spec hN)
-  exact ⟨K, hK, dep, hdep, harr.trans hmk, hKland.trans (hland'.trans (hSland ▸ hland))⟩
+      K.arrival N dep ≤ planMakespan P ∧ K.landings ≤ planLandings P :=
+  hP.exists_threadConfig_of_wayShortest hA.wayShortest hZ
 
 /-- **Theorem 3.2(b) (every plan is dominated by a thread configuration).** Under (AΔ), if
 every flight between two different locations lasts at least `1`, every feasible plan with `p`
@@ -74,16 +88,22 @@ theorem Feasible.exists_threadConfig {N : Network n} (hA : N.ATri) (hpos : N.Pos
       K.arrival N dep ≤ planMakespan P ∧ K.landings ≤ planLandings P :=
   hP.exists_threadConfig_of_zeroAcyclic hA hpos.zeroAcyclic
 
+/-- **Theorem 3.2(b) under `Network.WayShortest`, on points.** -/
+theorem achievable_dominated_threadPoints_of_wayShortest {N : Network n} (hW : N.WayShortest)
+    (hZ : N.ZeroAcyclic)
+    (c : Fin n → ℕ) : ∀ y ∈ achievable N c (p + r) p, ∃ x ∈ threadPoints N c p r, x ≤ y := by
+  rintro _ ⟨P, hP, rfl⟩
+  obtain ⟨K, hK, dep, hdep, harr, hland⟩ := hP.exists_threadConfig_of_wayShortest hW hZ
+  exact ⟨_, ⟨K, hK, dep, hdep, rfl⟩,
+    Prod.le_def.mpr ⟨cost_le_planCost_of_le_planLandings hland c, harr⟩⟩
+
 /-- **Theorem 3.2(b) with flights of duration `0`, on points.** Under (AΔ) and
 `Network.ZeroAcyclic`, the point of every feasible plan with `p` planes and `p + r` passengers
 is weakly dominated by the point of a thread configuration with a timetable. -/
 theorem achievable_dominated_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic)
-    (c : Fin n → ℕ) : ∀ y ∈ achievable N c (p + r) p, ∃ x ∈ threadPoints N c p r, x ≤ y := by
-  rintro _ ⟨P, hP, rfl⟩
-  obtain ⟨K, hK, dep, hdep, harr, hland⟩ := hP.exists_threadConfig_of_zeroAcyclic hA hZ
-  exact ⟨_, ⟨K, hK, dep, hdep, rfl⟩,
-    Prod.le_def.mpr ⟨cost_le_planCost_of_le_planLandings hland c, harr⟩⟩
+    (c : Fin n → ℕ) : ∀ y ∈ achievable N c (p + r) p, ∃ x ∈ threadPoints N c p r, x ≤ y :=
+  achievable_dominated_threadPoints_of_wayShortest hA.wayShortest hZ c
 
 /-- **Theorem 3.2(b), on points.** Under (AΔ), with flights between different locations that
 last at least `1`, the point of every feasible plan with `p` planes and `p + r` passengers is
@@ -92,6 +112,16 @@ theorem achievable_dominated_threadPoints {N : Network n} (hA : N.ATri) (hpos : 
     (c : Fin n → ℕ) : ∀ y ∈ achievable N c (p + r) p, ∃ x ∈ threadPoints N c p r, x ≤ y :=
   achievable_dominated_threadPoints_of_zeroAcyclic hA hpos.zeroAcyclic c
 
+/-- **Corollary 3.3 under `Network.WayShortest`**: the minimal (cost, makespan) points of the
+feasible plans with `p` planes and `p + r` passengers are the minimal points of the thread
+configurations with `r` routes. -/
+theorem minimal_achievable_iff_threadPoints_of_wayShortest {N : Network n} (hW : N.WayShortest)
+    (hZ : N.ZeroAcyclic)
+    (c : Fin n → ℕ) (x : ℕ × ℕ) :
+    Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadPoints N c p r) x :=
+  (minimal_iff_of_subset_of_dominated (threadPoints_subset_achievable N c)
+    (achievable_dominated_threadPoints_of_wayShortest hW hZ c) x).symm
+
 /-- **Corollary 3.3 with flights of duration `0`.** Under (AΔ) and `Network.ZeroAcyclic`, the
 minimal (cost, makespan) points of the feasible plans with `p` planes and `p + r` passengers
 are the minimal points of the thread configurations with `r` routes. -/
@@ -99,8 +129,7 @@ theorem minimal_achievable_iff_threadPoints_of_zeroAcyclic {N : Network n} (hA :
     (hZ : N.ZeroAcyclic)
     (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadPoints N c p r) x :=
-  (minimal_iff_of_subset_of_dominated (threadPoints_subset_achievable N c)
-    (achievable_dominated_threadPoints_of_zeroAcyclic hA hZ c) x).symm
+  minimal_achievable_iff_threadPoints_of_wayShortest hA.wayShortest hZ c x
 
 /-- **Corollary 3.3 (the front for `t = p + r`).** Under (AΔ), with flights between different
 locations that last at least `1`, the minimal (cost, makespan) points of the feasible plans
@@ -111,14 +140,21 @@ theorem minimal_achievable_iff_threadPoints {N : Network n} (hA : N.ATri) (hpos 
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadPoints N c p r) x :=
   minimal_achievable_iff_threadPoints_of_zeroAcyclic hA hpos.zeroAcyclic c x
 
+/-- **Corollary 3.3 under `Network.WayShortest`, Pareto-front form.** -/
+theorem isParetoFront_achievable_iff_threadPoints_of_wayShortest {N : Network n}
+    (hW : N.WayShortest)
+    (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) (F : List (ℕ × ℕ)) :
+    IsParetoFront (achievable N c (p + r) p) F ↔ IsParetoFront (threadPoints N c p r) F :=
+  (isParetoFront_iff_of_subset_of_dominated (threadPoints_subset_achievable N c)
+    (achievable_dominated_threadPoints_of_wayShortest hW hZ c) F).symm
+
 /-- **Corollary 3.3 with flights of duration `0`, Pareto-front form.** Under (AΔ) and
 `Network.ZeroAcyclic`, a list of points is the Pareto front of the feasible plans with `p`
 planes and `p + r` passengers iff it is the Pareto front of the thread configurations. -/
 theorem isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) (F : List (ℕ × ℕ)) :
     IsParetoFront (achievable N c (p + r) p) F ↔ IsParetoFront (threadPoints N c p r) F :=
-  (isParetoFront_iff_of_subset_of_dominated (threadPoints_subset_achievable N c)
-    (achievable_dominated_threadPoints_of_zeroAcyclic hA hZ c) F).symm
+  isParetoFront_achievable_iff_threadPoints_of_wayShortest hA.wayShortest hZ c F
 
 /-- **Corollary 3.3, Pareto-front form.** A list of points is the Pareto front of the feasible
 plans with `p` planes and `p + r` passengers iff it is the Pareto front of the thread
@@ -128,6 +164,16 @@ theorem isParetoFront_achievable_iff_threadPoints {N : Network n} (hA : N.ATri)
     IsParetoFront (achievable N c (p + r) p) F ↔ IsParetoFront (threadPoints N c p r) F :=
   isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic hA hpos.zeroAcyclic c F
 
+/-- **Corollary 3.3 under `Network.WayShortest`, as a function of the level.** -/
+theorem achievable_le_iff_threadPoints_of_wayShortest {N : Network n} (hW : N.WayShortest)
+    (hZ : N.ZeroAcyclic)
+    (c : Fin n → ℕ) (y : ℕ × ℕ) :
+    (∃ x ∈ achievable N c (p + r) p, x ≤ y) ↔ ∃ x ∈ threadPoints N c p r, x ≤ y :=
+  ⟨fun ⟨x, hx, hxy⟩ =>
+      let ⟨x', hx', hle⟩ := achievable_dominated_threadPoints_of_wayShortest hW hZ c x hx
+      ⟨x', hx', hle.trans hxy⟩,
+    fun ⟨x, hx, hxy⟩ => ⟨x, threadPoints_subset_achievable N c hx, hxy⟩⟩
+
 /-- **Corollary 3.3 with flights of duration `0`, as a function of the level.** Under (AΔ) and
 `Network.ZeroAcyclic`, some feasible plan has cost at most `C` and makespan at most `M` iff
 some thread configuration has cost at most `C` and a timetable of latest arrival at most
@@ -136,10 +182,7 @@ theorem achievable_le_iff_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.AT
     (hZ : N.ZeroAcyclic)
     (c : Fin n → ℕ) (y : ℕ × ℕ) :
     (∃ x ∈ achievable N c (p + r) p, x ≤ y) ↔ ∃ x ∈ threadPoints N c p r, x ≤ y :=
-  ⟨fun ⟨x, hx, hxy⟩ =>
-      let ⟨x', hx', hle⟩ := achievable_dominated_threadPoints_of_zeroAcyclic hA hZ c x hx
-      ⟨x', hx', hle.trans hxy⟩,
-    fun ⟨x, hx, hxy⟩ => ⟨x, threadPoints_subset_achievable N c hx, hxy⟩⟩
+  achievable_le_iff_threadPoints_of_wayShortest hA.wayShortest hZ c y
 
 /-- **Corollary 3.3, as a function of the level.** Some feasible plan has cost at most `C` and
 makespan at most `M` iff some thread configuration has cost at most `C` and a timetable of
@@ -169,15 +212,22 @@ theorem threadPoints_dominated (N : Network n) (c : Fin n → ℕ) :
   rw [← hM] at hle
   exact WithTop.coe_le_coe.mp hle
 
+/-- **Corollary 3.3 under `Network.WayShortest`, with the makespans of the configurations.** -/
+theorem minimal_achievable_iff_threadMakespanPoints_of_wayShortest {N : Network n}
+    (hW : N.WayShortest)
+    (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) (x : ℕ × ℕ) :
+    Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadMakespanPoints N c p r) x :=
+  (minimal_achievable_iff_threadPoints_of_wayShortest hW hZ c x).trans
+    (minimal_iff_of_subset_of_dominated (threadMakespanPoints_subset N c)
+      (threadPoints_dominated N c) x).symm
+
 /-- **Corollary 3.3 with flights of duration `0`, with the makespans of the configurations.**
 Under (AΔ) and `Network.ZeroAcyclic`, the front for `p` planes and `p + r` passengers is the set
 of the minimal points (cost, makespan) of the valid thread configurations. -/
 theorem minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadMakespanPoints N c p r) x :=
-  (minimal_achievable_iff_threadPoints_of_zeroAcyclic hA hZ c x).trans
-    (minimal_iff_of_subset_of_dominated (threadMakespanPoints_subset N c)
-      (threadPoints_dominated N c) x).symm
+  minimal_achievable_iff_threadMakespanPoints_of_wayShortest hA.wayShortest hZ c x
 
 /-- **Corollary 3.3, with the makespans of the configurations.** Under (AΔ), with flights
 between different locations that last at least `1`, the front for `p` planes and `p + r`
