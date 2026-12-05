@@ -436,6 +436,26 @@ section = "nonsymmetric"
 label = "Theorem 5.35"
 lean = ["ZenoFront.GThreadConfig.exists_plan", "ZenoFront.gThreadPoints_subset_gAchievable", "ZenoFront.pathLegs", "ZenoFront.GThreadConfig.blockLegs", "ZenoFront.GThreadConfig.plan", "ZenoFront.GThreadConfig.Valid.gPlaneFeasible_plan", "ZenoFront.GThreadConfig.planLandings_plan", "ZenoFront.GThreadConfig.planMakespan_plan", "ZenoFront.GThreadConfig.Valid.isWay_way", "ZenoFront.GThreadConfig.Valid.next", "ZenoFront.GThreadConfig.Valid.paxOf", "ZenoFront.GThreadConfig.Valid.segLegs_spec", "ZenoFront.GThreadConfig.Valid.pax_plan"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.36"
+lean = ["ZenoFront.FlightGraph.ZeroAcyclic", "ZenoFront.FlightGraph.Positive.zeroAcyclic", "ZenoFront.GFeasible.exists_gThreadConfig", "ZenoFront.GFeasible.exists_gThreadConfig_of_positive", "ZenoFront.gAchievable_dominated_gThreadPoints", "ZenoFront.FlightGraph.Positive", "ZenoFront.exists_chain_sublist", "ZenoFront.exists_chain_idx_of_route", "ZenoFront.GFeasible.dropLoops", "ZenoFront.GFeasible.exists_threadSys", "ZenoFront.ThreadSys.Base", "ZenoFront.ThreadSys.OK", "ZenoFront.ThreadSys.OK.exists_normal", "ZenoFront.ThreadSys.OK.flown_spec", "ZenoFront.FlightGraph.IsWalk.of_append", "ZenoFront.walkEnd_append", "ZenoFront.pathDur_le_append", "ZenoFront.wayCities_append", "ZenoFront.exists_isWay_of_isRoute", "ZenoFront.exists_ways_of_isRoute", "ZenoFront.ThreadSys.OK.exists_gThreadConfig"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.37"
+lean = ["ZenoFront.minimal_gAchievable_iff_gThreadPoints", "ZenoFront.isParetoFront_gAchievable_iff_gThreadPoints", "ZenoFront.gAchievable_le_iff_gThreadPoints", "ZenoFront.minimal_gAchievable_iff_gThreadMakespanPoints", "ZenoFront.minimal_achievable_iff_gThreadPoints", "ZenoFront.isParetoFront_achievable_iff_gThreadPoints", "ZenoFront.gThreadMakespanPoints", "ZenoFront.minimal_gAchievable_iff_gThreadPoints_of_positive", "ZenoFront.isParetoFront_gAchievable_iff_gThreadPoints_of_positive"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Corollary 5.38"
+lean = ["ZenoFront.GThreadConfig.exists_threadConfig", "ZenoFront.Feasible.exists_threadConfig_of_gThreadConfig", "ZenoFront.wayVia", "ZenoFront.exists_cons_of_isWalk_ci", "ZenoFront.Network.WayShortest.hop_le_pathDur", "ZenoFront.GThreadConfig.toClique", "ZenoFront.GThreadConfig.toClique_block", "ZenoFront.GThreadConfig.toClique_spec"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.39"
+lean = ["ZenoFront.GraphThreads.Path.mem_gThreadPoints", "ZenoFront.GraphThreads.Path.minimal_gAchievable_iff", "ZenoFront.GraphThreads.Path.exists_gThreadConfig", "ZenoFront.GraphThreads.HubFlight.mem_gThreadPoints", "ZenoFront.GraphThreads.HubFlight.minimal_gAchievable_iff", "ZenoFront.GraphThreads.positive_of_forall_mem", "ZenoFront.GraphThreads.Path.config", "ZenoFront.GraphThreads.Path.U_positive", "ZenoFront.GraphThreads.Path.config_valid", "ZenoFront.GraphThreads.Path.dep_isTimetable", "ZenoFront.GraphThreads.HubFlight.U", "ZenoFront.GraphThreads.HubFlight.config", "ZenoFront.GraphThreads.HubFlight.U_positive", "ZenoFront.GraphThreads.HubFlight.mem_gAchievable"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"

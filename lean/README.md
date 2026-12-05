@@ -179,7 +179,7 @@ The files of `ZenoFront/` are grouped by directory. `ZenoFront.lean` imports all
 | `Solver/` | The verified solver; §7 |
 | `Checker/` | The plan simulator, the certificate checkers and their soundness, the parser |
 | `Extensions/` | General flight graphs, rational and real times |
-| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.33), and on a flight graph (from Definition 5.34) |
+| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.33), and on a flight graph (Definition 5.34 to Corollary 5.38) |
 | `Examples/` | The kernel-checked examples and counterexamples |
 
 The grouping moves whole files. A directory imports only the directories above it in this table,
@@ -218,6 +218,7 @@ with four exceptions: `Symmetric/Achievability` imports `Scheduled/NonSymmetric`
 | `ZenoFront/Threads/` | Thread configurations (§5, Definition 5.23, Theorem 5.24, Corollary 5.25): the front for `p` planes and `p + r` passengers under (AΔ) with flights of at least 1 between different locations. `Config` (the definition), `ConfigPlan`, `ConfigPax` (a configuration is flown by a plan), `Shortest` (a way is a shortest route under (AΔ)), `System`, `OfPlan`, `Moves`, `Normal` (thread systems on legs, the threads of a plan, their normal form), `Extract`, `Front` (the configuration of a plan, the front), `Examples`, `NonVacuity` (kernel-checked instances) | `ThreadConfig`, `ThreadConfig.Valid`, `ThreadConfig.IsTimetable`, `threadPoints`, `ThreadConfig.exists_plan`, `Network.Positive`, `ThreadSys`, `Feasible.exists_threadSys`, `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`, `Feasible.exists_threadConfig`, `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, `Shuttle.minimal_threadPoints` |
 | `ZenoFront/Threads/LongestPath.lean`, `Precedence.lean`, `Finite.lean`, `FiniteExamples.lean` | The makespan of a thread configuration as a longest walk, and the finite family (§5, Definition 5.26 to Example 5.29): difference constraints given by a list of arcs and the Bellman–Ford table (a self-contained file); the precedence graph of a configuration, whose solutions are the timetables; the computable makespan; the list of the configurations for `n`, `p`, `r` and the computed front; a front evaluated by the kernel | `LongestPath.Feasible`, `LongestPath.dist`, `LongestPath.feasible_iff_noPosCycle`, `LongestPath.dist_eq_coe_iff_isGreatest`, `ThreadConfig.arcs`, `ThreadConfig.makespanLP`, `ThreadConfig.Valid.makespan_eq_makespanLP`, `ThreadConfig.enum`, `ThreadConfig.Valid.exists_mem_enum`, `threadFront`, `isParetoFront_achievable_threadFront`, `ThreadExamples.Shuttle.isParetoFront_one` |
 | `ZenoFront/Threads/GraphConfig.lean`, `GraphPlan.lean`, `GraphPax.lean` | Thread configurations on a flight graph (§5, Definition 5.34, Theorem 5.35; `doc/theory/general-graphs.md`, Definition 4.1 and Theorem 4.2(a)): the routes, the blocks and the ways, a way being a simple path of the graph given by its landings; the legs of a plane; the passengers, by the argument of `ConfigPax` with ways of any length. No hypothesis on the graph | `FlightGraph.IsWay`, `GThreadConfig`, `GThreadConfig.Valid`, `GThreadConfig.IsTimetable`, `gThreadPoints`, `pathLegs`, `GThreadConfig.plan`, `GThreadConfig.Valid.pax_plan`, `GThreadConfig.exists_plan`, `gThreadPoints_subset_gAchievable` |
+| `ZenoFront/Threads/GraphExtract.lean`, `GraphFront.lean`, `GraphClique.lean`, `ZenoFront/Examples/GraphThreads.lean` | The front of a flight graph for `p` planes and `p + r` passengers (§5, Theorem 5.36 to Example 5.39; `doc/theory/general-graphs.md`, Theorem 4.2(b), Corollaries 4.3 and 4.4): a route of flights contains a simple path with the same ends, no later; the configuration on the graph of a normal thread system; every plan is dominated by a thread configuration on the graph when the flights of duration 0 form no closed walk (`FlightGraph.ZeroAcyclic`), with no triangle inequality, on directed graphs, with missing flights and flights between the hubs; the front; a network without triangle inequality (the family with simple paths as ways, not that of Theorem 5.24); the clique theorem from the graph theorem under `Network.WayShortest`; two instances decided by the kernel | `exists_isWay_of_isRoute`, `ThreadSys.OK.exists_gThreadConfig`, `GFeasible.exists_gThreadConfig`, `minimal_gAchievable_iff_gThreadPoints`, `isParetoFront_gAchievable_iff_gThreadPoints`, `gAchievable_le_iff_gThreadPoints`, `minimal_achievable_iff_gThreadPoints`, `GThreadConfig.exists_threadConfig`, `Feasible.exists_threadConfig_of_gThreadConfig`, `GraphThreads.Path.mem_gThreadPoints`, `GraphThreads.HubFlight.mem_gThreadPoints` |
 | `ZenoFront/Symmetric/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/Bounds/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/Symmetric/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -711,6 +712,31 @@ cites (`_ATri` for (AΔ)).
   the latest arrival of the timetable as makespan; nothing is assumed on the graph. The planes
   fly `GThreadConfig.plan` (`pathLegs` for a way), and the passengers are the tracks of
   `GThreadConfig.Valid.next`.
+* `GFeasible.exists_gThreadConfig`, `gAchievable_dominated_gThreadPoints` (**Theorem 5.36**,
+  `Threads/GraphExtract.lean`, `Threads/GraphFront.lean`): on a flight graph whose flights of
+  duration 0 between different locations form no closed walk (`FlightGraph.ZeroAcyclic`; in
+  particular under `FlightGraph.Positive`), every feasible plan with `p` planes and `p + r`
+  passengers gives a valid configuration on the graph with a timetable, no later, with landings
+  among the plan's. The proof is that of Theorem 5.24(b) up to the normal form
+  (`GFeasible.exists_threadSys`, `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`); then
+  `exists_isWay_of_isRoute` (a route of flights contains a simple path with the same ends, no
+  later, landing among its landings) replaces the triangle inequality, and
+  `ThreadSys.OK.exists_gThreadConfig` reads the configuration.
+* `minimal_gAchievable_iff_gThreadPoints`, `isParetoFront_gAchievable_iff_gThreadPoints`,
+  `gAchievable_le_iff_gThreadPoints`, `minimal_gAchievable_iff_gThreadMakespanPoints`,
+  `minimal_achievable_iff_gThreadPoints`, `isParetoFront_achievable_iff_gThreadPoints`
+  (**Corollary 5.37**): the front of a flight graph is that of its thread configurations; for a
+  network, without triangle inequality, with the family whose ways are simple paths of the
+  complete network (this is not Theorem 5.24 without (AΔ)).
+* `GThreadConfig.exists_threadConfig`, `Feasible.exists_threadConfig_of_gThreadConfig`
+  (**Corollary 5.38**, `Threads/GraphClique.lean`): under `Network.WayShortest` a configuration
+  on the flight graph of a network gives a `ThreadConfig` with direct ways, no later, landing
+  among its landings; Theorem 5.24(b) follows from Theorem 5.36.
+* `GraphThreads.Path.mem_gThreadPoints`, `GraphThreads.Path.minimal_gAchievable_iff`,
+  `GraphThreads.Path.exists_gThreadConfig`, `GraphThreads.HubFlight.mem_gThreadPoints`,
+  `GraphThreads.HubFlight.minimal_gAchievable_iff` (**Example 5.39**,
+  `Examples/GraphThreads.lean`): the path of Example 5.9 and a graph with a flight between the
+  hubs, decided by the kernel.
 * `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`,
   `minimal_achievable_iff_threadMakespanPoints`, `achievable_le_iff_threadPoints`
   (**Corollary 5.25**): the front is that of the thread configurations.

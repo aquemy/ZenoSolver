@@ -93,3 +93,7 @@ public import ZenoFront.Threads.WayShortest
 public import ZenoFront.Threads.GraphConfig
 public import ZenoFront.Threads.GraphPlan
 public import ZenoFront.Threads.GraphPax
+public import ZenoFront.Threads.GraphExtract
+public import ZenoFront.Threads.GraphFront
+public import ZenoFront.Threads.GraphClique
+public import ZenoFront.Examples.GraphThreads
