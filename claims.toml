@@ -638,6 +638,46 @@ lean_partial = "ZenoFront.threadMakespanPoints, ZenoFront.Shuttle.net_positive, 
 paper        = "Corollary 5.25, doc/theory/exact-front.md §5; Corollary 3.3 of doc/theory/thread-configurations.md"
 created      = "2026-12-04"
 
+[claims.def-precedence-graph]
+label        = "Definition 5.26"
+kind         = "definition"
+statement    = "Definition 5.26 (the precedence graph): the precedence graph of a thread configuration, for given durations, has a source s, a sink s′ and the flights as vertices, and the arcs e_{i+1} → e_i of weight −ℓ_i along every route; for every plane with the block (f_1, …, f_j), j ≥ 1, the arcs s → f_1 of weight h(C_I, o(f_1)), f_i → f_{i+1} of weight ℓ(f_i) + h(v(f_i), o(f_{i+1})) and f_j → s′ of weight ℓ(f_j) + h(v(f_j), C_G); and for every plane with an empty block the arc s → s′ of weight w_z. A walk is a list of arcs each leaving the vertex where the previous one arrives, and its weight is the sum of the weights. For a list A of arcs and a vertex s the table D_k is D_0(s) = 0, D_0(v) = −∞ for v ≠ s, D_{k+1}(v) = max(D_k(v), max of D_k(u) + w over the arcs (u, v, w)) (Bellman–Ford); a table D is closed if D(u) + w ≤ D(v) for every arc. Lean form: an arc is a triple (u, v, w) with w an integer; tables take values in WithBot ℤ."
+status       = "math.machine-checked"
+lean         = "ZenoFront.LongestPath.Feasible, ZenoFront.LongestPath.IsWalk, ZenoFront.LongestPath.weight, ZenoFront.LongestPath.NoPosCycle, ZenoFront.LongestPath.dist, ZenoFront.LongestPath.Closed, ZenoFront.PNode, ZenoFront.ThreadConfig.arcs, ZenoFront.ThreadConfig.makespanLP"
+lean_partial = "ZenoFront.LongestPath.relax, ZenoFront.ThreadConfig.threadArcs, ZenoFront.ThreadConfig.blockArcs, ZenoFront.ThreadConfig.pot, ZenoFront.ThreadConfig.lpTable"
+paper        = "Definition 5.26, doc/theory/exact-front.md §5; §2 of doc/theory/thread-configurations.md (the makespan is a longest path)"
+created      = "2026-12-05"
+
+[claims.thm-thread-longest-walk]
+label        = "Theorem 5.27"
+kind         = "theorem"
+statement    = "Theorem 5.27 (the makespan is a longest walk): Let A be the list of the arcs of the precedence graph of a thread configuration and D its table from s after |A| rounds. (a) Departures dep are a timetable with every plane in C_G by M iff x(s) = 0, x(f) = dep(f), x(s′) = M satisfy x(u) + w ≤ x(v) for every arc (u, v, w). For a valid configuration: (b) it has a timetable iff no closed walk of the graph has a positive weight, iff D is closed; (c) its makespan is D(s′) if D is closed (0 if moreover p = 0) and ∞ otherwise, so it is computed by |A| rounds of the Bellman–Ford iteration; (d) if it has a timetable and p ≥ 1, its makespan is the largest weight of a walk from s to s′. The underlying facts hold for every list of difference constraints x(u) + w ≤ x(v): a solution rises along a walk by at least its weight; without closed walk of positive weight the table after |A| rounds is closed and gives the largest weight of a walk from s; a closed table that is finite at the origin of every arc is a solution. Lean form: the makespan of Definition 5.23 equals ThreadConfig.makespanLP, a computable function with values in WithTop ℕ."
+status       = "math.machine-checked"
+lean         = "ZenoFront.ThreadConfig.feasible_pot_iff, ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle, ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_closed, ZenoFront.ThreadConfig.Valid.makespan_eq_makespanLP, ZenoFront.ThreadConfig.Valid.isGreatest_weight_of_makespan_eq"
+lean_partial = "ZenoFront.LongestPath.Feasible.weight_le, ZenoFront.LongestPath.Feasible.noPosCycle, ZenoFront.LongestPath.NoPosCycle.exists_short, ZenoFront.LongestPath.exists_isWalk_of_dist_eq, ZenoFront.LongestPath.IsWalk.weight_le_dist, ZenoFront.LongestPath.Feasible.dist_le, ZenoFront.LongestPath.closed_dist_of_noPosCycle, ZenoFront.LongestPath.Closed.feasible, ZenoFront.LongestPath.feasible_iff_closed, ZenoFront.LongestPath.feasible_iff_noPosCycle, ZenoFront.LongestPath.dist_eq_coe_iff_isGreatest, ZenoFront.ThreadConfig.Valid.exists_isTimetable_of_feasible"
+paper        = "Theorem 5.27, doc/theory/exact-front.md §5; §2 of doc/theory/thread-configurations.md (the makespan is a longest path)"
+created      = "2026-12-05"
+
+[claims.thm-thread-finite]
+label        = "Theorem 5.28"
+kind         = "theorem"
+statement    = "Theorem 5.28 (the thread configurations form a finite family): For n cities, p planes and r routes let 𝓛 be the list of the configurations obtained from a list of r nonempty lists of distinct cities, an order of all their flights, a cut of this order into p consecutive blocks, and for every plane with a block of j flights, j + 1 cities for its ways (without city, the empty configuration for p = r = 0). (a) Every configuration of 𝓛 is valid, and every valid configuration has the routes, the blocks and, for every plane with a block of j flights, the first j + 1 cities of a configuration of 𝓛; two such configurations have the same timetables, latest arrivals, makespan, landings and cost. (b) For all durations and every central table, 𝒯 is the set of the points of the configurations of 𝓛, and the list 𝓕_𝓛 of the minimal points (cost, makespan) of the configurations of 𝓛 with a timetable, the makespan computed by Theorem 5.27(c), is the Pareto front of 𝒯. (c) Under the hypotheses of Theorem 5.24(b), 𝓕_𝓛 is the Pareto front of 𝒜 for p planes and t = p + r passengers. The counts of the working paper are not formalised. Lean form: ThreadConfig.enum n p r is a computable list and threadFront N c p r a computable list of points."
+status       = "math.machine-checked"
+lean         = "ZenoFront.ThreadConfig.enum, ZenoFront.ThreadConfig.valid_of_mem_enum, ZenoFront.ThreadConfig.Valid.exists_mem_enum, ZenoFront.threadPoints_eq_enum, ZenoFront.threadFront, ZenoFront.isParetoFront_threadPoints_threadFront, ZenoFront.isParetoFront_achievable_threadFront"
+lean_partial = "ZenoFront.listsOfLength, ZenoFront.nodupLists, ZenoFront.splits, ZenoFront.prodLists, ZenoFront.insertMinimal, ZenoFront.minimalList, ZenoFront.isParetoFront_minimalList, ZenoFront.ThreadConfig.Agree, ZenoFront.ThreadConfig.Agree.isTimetable_iff, ZenoFront.ThreadConfig.Agree.arrival_eq, ZenoFront.ThreadConfig.Agree.landings_eq, ZenoFront.ThreadConfig.Agree.makespan_eq, ZenoFront.ThreadConfig.ofLists, ZenoFront.ThreadConfig.routeLists, ZenoFront.ThreadConfig.enumFrom, ZenoFront.threadPointList, ZenoFront.mem_threadPointList, ZenoFront.isParetoFront_threadMakespanPoints_threadFront"
+paper        = "Theorem 5.28, doc/theory/exact-front.md §5; Corollary 3.3 of doc/theory/thread-configurations.md (the family is finite)"
+created      = "2026-12-05"
+
+[claims.ex-thread-front-computed]
+label        = "Example 5.29"
+kind         = "claim"
+statement    = "Example 5.29 (a front computed from the family): On the instance of Example 5.10 (n = 2, d = (1, 3), d̄ = (3, 1), c = (6, 1), central flights of duration 2, two crossed cities): (a) the configuration of the plan of Example 5.10 has makespan 8 and the configuration of Example 2.2 of the working paper (five cities, two routes, two planes) has makespan 22, by Theorem 5.27(c); (b) for one plane and two passengers, 𝓛 has 224 configurations and 𝓕_𝓛 = [(3, 12)], which is the Pareto front of all feasible plans by Theorem 5.28(c). All evaluated by the kernel (decide +kernel, no compiled evaluation). For two planes and three passengers 𝓛 has 1,728 configurations and the compiled evaluation returns [(4, 10), (15, 8)]; the kernel confirms it in about 95 s with 21 GB of memory, and this is not a theorem of the library."
+status       = "math.machine-checked"
+lean         = "ZenoFront.ThreadExamples.Shuttle.config_makespan, ZenoFront.ThreadExamples.TwoThreads.config_makespan, ZenoFront.ThreadExamples.Shuttle.threadFront_one, ZenoFront.ThreadExamples.Shuttle.isParetoFront_one"
+lean_partial = "ZenoFront.ThreadExamples.Shuttle.config_makespanLP, ZenoFront.ThreadExamples.TwoThreads.config_makespanLP"
+paper        = "Example 5.29, doc/theory/exact-front.md §5"
+created      = "2026-12-05"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================
