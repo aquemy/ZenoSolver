@@ -379,8 +379,7 @@ async function sheet(i) {
   const P = pairs(x.front);
   runFiles(i, x, P);
   document.getElementById("frontlist").textContent = "cost  makespan  type\n" + P.map((p, k) => `${p[0]}  ${p[1]}  ${({E: "extreme", N: "supported", U: "unsupported"})[x.cls[k]] || ""}`).join("\n");
-  const tr = M.second_pass && (M.second_pass.splits || {})[D.id[i]];
-  document.getElementById("tech").textContent = `zeno ${x.args}${tr ? `\n(the second pass also gave zeno, with --splits, the trees of case splits of ${pl(tr.gaps, "gap", "gaps")}; the certificate holds them)` : ""}\n\n${(x.report || []).join("\n")}\n\nseed ${D.seed[i]}${x.central ? "\n\ncentral flight table:\n" + x.central.map(r => r.join(" ")).join("\n") : x.has_central ? "\n\n(central flight table too large to show)" : ""}`;
+  document.getElementById("tech").textContent = `zeno ${x.args}\n\n${(x.report || []).join("\n")}\n\nseed ${D.seed[i]}${x.central ? "\n\ncentral flight table:\n" + x.central.map(r => r.join(" ")).join("\n") : x.has_central ? "\n\n(central flight table too large to show)" : ""}`;
   if (x.nh) document.getElementById("nhkey").innerHTML = `<span style="display:inline-block;width:20px;border-top:2px dashed var(--mz-ink2);vertical-align:middle;margin-right:6px"></span>best plans without hand-over`;
   plotFronts(document.getElementById("fp"), [{F: P, cls: x.cls, col: "--mz-acc"}], x.nh ? pairs(x.nh) : null, false);
 }

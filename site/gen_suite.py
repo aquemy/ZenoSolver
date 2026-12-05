@@ -288,10 +288,16 @@ def second_pass(v1: Path, build: dict, table: dict, strata: dict) -> dict | None
     kinds = {iid: dict((k, int(v)) for k, v in (e.split(":") for e in (x.get("kinds") or "").split(",") if e))
              for iid, x in tsv(v1 / "extra.tsv").items()}
     splits = {}
-    for iid in run.get("splits_sha256") or {}:
+    for iid, digest in (run.get("splits_sha256") or {}).items():
         n = kinds.get(iid, {}).get("split", 0)
         if iid not in certified or not n:
             fail(f"build.json second_pass: {iid} has split trees, but no certified gap of the kind split")
+        # the trees ship in v1/splits/, and the recorded command reads them
+        trees = v1 / "splits" / f"{iid}.splits"
+        args = json.loads((v1 / "describe" / f"{iid}.json").read_text(encoding="utf-8")).get("zeno_args") or []
+        if not trees.exists() or sha256(trees.read_bytes()) != digest \
+                or "--splits" not in args or args[args.index("--splits") + 1:][:1] != [f"splits/{iid}.splits"]:
+            fail(f"{iid}: v1/splits/{iid}.splits is missing, differs from splits_sha256, or zeno_args does not read it")
         splits[iid] = {"gaps": n, "of": table["k"][at[iid]] - 1}
     if any(k.get("split") for iid, k in kinds.items() if iid not in splits):
         fail("extra.tsv: an instance has gaps of the kind split, but build.json lists no split trees for it")
