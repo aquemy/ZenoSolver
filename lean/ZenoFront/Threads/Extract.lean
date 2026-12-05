@@ -96,11 +96,11 @@ theorem exists_cons_of_ci_cg {N : Network n} (z₀ : Fin n) {G : List (Leg n t)}
     exact ⟨ℓ, rest, rfl, by simp [firstCity, hy, Loc.city?]⟩
 
 /-- **The ways of one plane.** Let `L` be the rest of the legs of a plane and `G` the legs that
-it has flown since its last flown leg, from `a₀` at `τ₀`. Under (AΔ) there are cities for the
+it has flown since its last flown leg, from `a₀` at `τ₀`. If every way is a shortest route there are cities for the
 connections such that the plane can fly the flights of the flown legs of `L` at their
 departures, is in `C_G` by `M`, and lands, in the configuration, among the landings of `G` and
 `L`. The flight of a flown leg `f` is `fid f`. -/
-theorem exists_via_of_isRoute {N : Network n} (hA : N.ATri) (route : Fin r → List (Fin n))
+theorem exists_via_of_isRoute {N : Network n} (hA : N.WayShortest) (route : Fin r → List (Fin n))
     (block : Fin p → List (Fin r × ℕ)) (k : Fin p) (leg : ι → Leg n t)
     (fid : ι → Option (Fin r × ℕ)) (dep : Fin r × ℕ → ℕ) (z₀ : Fin n) (M : ℕ)
     (hfid : ∀ (v : Fin p → ℕ → Fin n) (f : ι) (id : Fin r × ℕ), fid f = some id →
@@ -129,7 +129,7 @@ theorem exists_via_of_isRoute {N : Network n} (hA : N.ATri) (route : Fin r → L
     refine ⟨trivial, ?_, ?_⟩
     · change τ₀ + N.hop (v k j) a₀ .cg ≤ M
       rw [hvj]
-      exact (hA.hop_add_le_endTime hfl hr hfin ha₀ (by simp) _ hz).trans hM
+      exact (hA _ _ _ _ _ _ hfl hr hfin ha₀ (by simp) hz).trans hM
     · change hopLandings (v k j) a₀ .cg ≤ routeLandings G
       rw [hvj]
       exact hopLandings_le_routeLandings hfin _ hz
@@ -171,7 +171,7 @@ theorem exists_via_of_isRoute {N : Network n} (hA : N.ATri) (route : Fin r → L
       · rw [horig, hdep]
         change τ₀ + N.hop (v k j) a₀ (leg f).src ≤ _
         rw [hvj]
-        exact (hA.hop_add_le_endTime hflG hrG hsrc.symm ha₀ hsci _ hz).trans htime
+        exact (hA _ _ _ _ _ _ hflG hrG hsrc.symm ha₀ hsci hz).trans htime
       · rw [hdest, harr]
         exact ih₁
       · change (⟨route, block, v⟩ : ThreadConfig n p r).blockArr N dep k
@@ -230,12 +230,13 @@ theorem OK.landings_eq_sum_track (h : S.OK N M) :
     intro i hi hi'
     exact hne (h.track_inj (List.mem_toFinset.mp hi) (List.mem_toFinset.mp hi'))
 
-/-- **The thread configuration of a normal thread system.** Under (AΔ), a sound thread system
+/-- **The thread configuration of a normal thread system.** If every way is a shortest route
+(`Network.WayShortest`, which (AΔ) implies), a sound thread system
 whose flown legs form, for every thread, a walk from `C_G` to `C_I` through distinct locations,
 each leg leaving no later than the previous one arrives, gives a valid thread configuration
 with a timetable, whose planes are in `C_G` by `M` and whose landings are among those of the
 live legs. -/
-theorem OK.exists_threadConfig (hA : N.ATri) (h : S.OK N M) {F : Fin r → List ι}
+theorem OK.exists_threadConfig (hA : N.WayShortest) (h : S.OK N M) {F : Fin r → List ι}
     (hF : S.Flown F) :
     ∃ K : ThreadConfig n p r, K.Valid ∧ ∃ dep, K.IsTimetable N dep ∧
       K.arrival N dep ≤ M ∧ K.landings ≤ S.landings := by

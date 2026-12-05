@@ -17,7 +17,7 @@ duration $a_i$ for each $i$, $p = m$ planes and $t = 2m$ passengers (so $s = 3m$
 lands once at every city has $M(X) \le 2B$ iff the $a_i$ split into $m$ triples of sum $B$.
 
 ::: {.node-lean}
-Lean: [`threePartition_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L219-L261)
+Lean: [`threePartition_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L219-L261)
 :::
 
 ```{=html}
@@ -63,10 +63,10 @@ theorem threePartition_iff {m B : ℕ} (a : Fin (3 * m) → ℕ) (hsum : ∑ i, 
       ∃ g : Fin (3 * m) → Fin m, ∀ k, #{i | g i = k} = 3 ∧ ∑ i with g i = k, a i = B := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 219–261](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L219-L261){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 219–261](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L219-L261){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`admissible_iff_odd_of_disjoint` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L73-L103), [`minMakespan` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Symmetric/Achievability.lean#L1067-L1070)
+Further declarations: [`admissible_iff_odd_of_disjoint` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L73-L103), [`minMakespan` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Achievability.lean#L1067-L1070)
 :::
 
 
@@ -90,7 +90,7 @@ that lands once at every city has $M(X) \le 2(B + rK)$ iff some sub-multiset of 
 All durations are positive.
 
 ::: {.node-lean}
-Lean: [`partition_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L323-L423)
+Lean: [`partition_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L323-L423)
 :::
 
 ```{=html}
@@ -134,10 +134,10 @@ theorem partition_iff {m r B : ℕ} (a : Fin m → ℕ) (hsum : ∑ i, a i = 2 *
       ∃ S : Finset (Fin m), ∑ i ∈ S, a i = B := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 323–423](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L323-L423){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 323–423](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L323-L423){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`partitionDur` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L276-L279), [`partitionDur_pos` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L281-L285)
+Further declarations: [`partitionDur` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L276-L279), [`partitionDur_pos` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L281-L285)
 :::
 
 
@@ -169,7 +169,7 @@ test, or one level of the scan; computing the $n$ link labels costs $n^2$ steps,
 more; constant-time work outside loops is free.
 
 ::: {.node-lean}
-Lean: [`treeBoundSteps_value` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L922-L929), [`treeBoundSteps_eq_minCost` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L931-L936), [`treeBoundSteps_le` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L988-L994), [`scanSteps_fst` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L1099-L1107), [`scanSteps_le` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L1109-L1148), [`scanSteps_isParetoFront` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L1150-L1156)
+Lean: [`treeBoundSteps_value` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L922-L929), [`treeBoundSteps_eq_minCost` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L931-L936), [`treeBoundSteps_le` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L988-L994), [`scanSteps_fst` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L1099-L1107), [`scanSteps_le` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L1109-L1148), [`scanSteps_isParetoFront` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L1150-L1156)
 :::
 
 ```{=html}
@@ -230,7 +230,7 @@ theorem treeBoundSteps_value (d c : Fin n → ℕ) (p s Tmax : ℕ) (table : Arr
     (T : ℕ) : (treeBoundSteps d c p s Tmax table T).1 = treeBoundAt d c p s Tmax table T := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 922–929](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L922-L929){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 922–929](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L922-L929){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.treeBoundSteps_eq_minCost` [machine-checked]{.badge .ok}
 
@@ -242,7 +242,7 @@ theorem treeBoundSteps_eq_minCost (d c : Fin n → ℕ) {p t Tmax T : ℕ} (hp :
       minCost d c t p T := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 931–936](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L931-L936){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 931–936](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L931-L936){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.treeBoundSteps_le` [machine-checked]{.badge .ok}
 
@@ -254,7 +254,7 @@ theorem treeBoundSteps_le (d c : Fin n → ℕ) (t p Tmax : ℕ) (table : Array 
     (T : ℕ) : (treeBoundSteps d c p (2 * t - p) Tmax table T).2 ≤ stepBound n t p T := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 988–994](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L988-L994){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 988–994](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L988-L994){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.scanSteps_fst` [machine-checked]{.badge .ok}
 
@@ -266,7 +266,7 @@ theorem scanSteps_fst (d c : Fin n → ℕ) {t p : ℕ} (hp : 1 ≤ p) (hpt : p 
     (scanSteps d c t p).1 = solveFront d c t p := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 1099–1107](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L1099-L1107){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 1099–1107](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L1099-L1107){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.scanSteps_le` [machine-checked]{.badge .ok}
 
@@ -278,7 +278,7 @@ theorem scanSteps_le (d c : Fin n → ℕ) (t p : ℕ) :
       ((2 * t - p) * maxDur d + 1) * stepBound n t p ((2 * t - p) * maxDur d) := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 1109–1148](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L1109-L1148){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 1109–1148](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L1109-L1148){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.scanSteps_isParetoFront` [machine-checked]{.badge .ok}
 
@@ -290,10 +290,10 @@ theorem scanSteps_isParetoFront {N : Network n} (hS : N.dbar = N.d) (hA1 : N.A1)
     IsParetoFront (achievable N c t p) (scanSteps N.d c t p).1 := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 1150–1156](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L1150-L1156){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 1150–1156](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L1150-L1156){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`treeBoundSteps` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L911-L920), [`treeBoundSteps_le_levelBound` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L945-L960), [`stepBound` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L962-L963), [`scanSteps` ↗](https://github.com/aquemy/ZenoSolver/blob/e5c1a43a5216aa647d19bfafbbab7aed2d248030/lean/ZenoFront/Solver/Complexity.lean#L1089-L1097)
+Further declarations: [`treeBoundSteps` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L911-L920), [`treeBoundSteps_le_levelBound` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L945-L960), [`stepBound` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L962-L963), [`scanSteps` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Solver/Complexity.lean#L1089-L1097)
 :::
 
 
