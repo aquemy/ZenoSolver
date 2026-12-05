@@ -88,6 +88,11 @@ def Loc.cities : Loc n → Multiset (Fin n)
   | .city x => {x}
   | _ => 0
 
+theorem routeLandings_cons {t : ℕ} (ℓ : Leg n t) (L : List (Leg n t)) :
+    routeLandings (ℓ :: L) = ℓ.dst.cities + routeLandings L := by
+  obtain ⟨src, dst, dep, arr, pax⟩ := ℓ
+  cases dst <;> simp [routeLandings, Loc.cities]
+
 /-- **A thread configuration** (Definition 2.1) for `p` planes and `r` return routes. The flight
 `(k, i)` is the `i`-th flight of route `k`, counted from `0`. -/
 structure ThreadConfig (n p r : ℕ) where

@@ -59,7 +59,7 @@ on the graph, and no configuration better than the flow model. They are evidence
 | Proposition 3.1, Example 3.2: with costs the closure is a relaxation, strict on the path with two cities, $t = p = 1$ | no hub flight | proved; computed |
 | Proposition 3.3: the closure is exact when every closure flight has a shortest route with free inner landings | no hub flight; $c \ge 0$ | proved on paper; checked on 60 cases |
 | Definition 4.1: thread configurations on a flight graph | — | definition |
-| Theorem 4.2(a): a configuration with a timetable is a plan | none | proved on paper; 1,000 random configurations simulated |
+| Theorem 4.2(a): a configuration with a timetable is a plan | none | **machine-checked** (Theorem 5.35 of the note, `GThreadConfig.exists_plan`; §10); 1,000 random configurations simulated |
 | Theorem 4.2(b): every plan with $t = p + r$ is weakly dominated by a configuration on $U$, whose flights are among the plan's legs | flights at least 1; $c \ge 0$ | proved on paper (the Lean proof of Theorem 5.24(b) with its last step changed); checked on 670 least makespans, 698 points of fronts, 4,629 reduced plans |
 | Corollary 4.3: the front of $U$ for $t = p + r$ is the Pareto set of a finite list | the same | proved on paper |
 | Corollary 4.4: Theorem 5.24(b) of the note is the case of a network under (AΔ) | — | proved on paper |
@@ -1010,7 +1010,26 @@ inequality of multisets of cities: the landings of the configuration are differe
 3. *Theorem 4.2(b), Corollary 4.3, Corollary 4.4*: the configuration of a normal thread system on a flight
    graph, the fronts, and the clique theorem read from the graph theorem.
 
-**Machine-checked so far:** the first pull request. With it the kernel has checked, for every flight graph whose
+**Machine-checked so far:** the first two pull requests. The kernel has checked, for every flight graph whose
 flights of duration 0 between different locations form no closed walk: the threads of a plan, the three moves
-and the normal form, that is, the proof of Theorem 4.2(b) up to its last step ("The configuration"). Theorem
-4.2 itself is not machine-checked yet.
+and the normal form, that is, the proof of Theorem 4.2(b) up to its last step ("The configuration"). And, for
+every flight graph, **Theorem 4.2(a)** (`GThreadConfig.exists_plan`, `gThreadPoints_subset_gAchievable`): it
+is Theorem 5.35 of the note, with Definition 4.1 as Definition 5.34. Theorem 4.2(b) and Corollary 4.3 are not
+machine-checked yet.
+
+*What part (a) reuses and what it repeats.* `Threads/GraphConfig.lean`, `GraphPlan.lean` and `GraphPax.lean`
+(about 660 lines) follow `Config.lean`, `ConfigPlan.lean` and `ConfigPax.lean`. The flights of the routes are
+read on a `ThreadConfig` without plane (`GThreadConfig.skel`), so their lemmas are those of `Config.lean`, and
+the lemmas on lists of legs (`isRoute_flatMap_of_isChain`, the tracks of a partial injection) are shared. The
+legs of a way (`pathLegs`, a walk of any length, in place of `hopLegs`, at most two flights) and the passengers
+(`GThreadConfig.Valid.next`, the same partial injection on the ways) are written again for the new structure:
+`ThreadConfig.Valid` asks a city in every route, which a route made of the hub flight has not, so the old
+lemmas do not apply to the new configurations. The other direction would remove the repetition: a configuration
+of Definition 5.23 is a configuration on the flight graph of the network (its ways have no flight, one, or
+two), so `ThreadConfig.exists_plan` follows from `GThreadConfig.exists_plan`, and `ConfigPlan.lean` and
+`ConfigPax.lean` could then be deleted. This is not done: their declarations are cited by the ledger for
+Theorem 5.24.
+
+*The reviewer's point (3)* (§9: several ways without flight in a row on the track of a passenger were checked
+by hand and by the script only) is settled by `GThreadConfig.Valid.pax_plan`: a way without flight has no leg,
+and the route of the passenger goes on with the next way of its track.

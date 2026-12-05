@@ -426,6 +426,16 @@ section = "nonsymmetric"
 label = "Example 5.33"
 lean = ["ZenoFront.ThreadExamples.AsymWays.net_wayShortest", "ZenoFront.ThreadExamples.AsymWays.net_not_aTri", "ZenoFront.ThreadExamples.AsymWays.net_not_aTriHub2", "ZenoFront.ThreadExamples.AsymWays.isParetoFront_achievable", "ZenoFront.ThreadExamples.wayShortest_of_forall_mem", "ZenoFront.ThreadExamples.AsymWays.net_positive"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Definition 5.34"
+lean = ["ZenoFront.FlightGraph.IsWalk", "ZenoFront.walkEnd", "ZenoFront.FlightGraph.IsWay", "ZenoFront.GThreadConfig", "ZenoFront.GThreadConfig.Valid", "ZenoFront.GThreadConfig.IsTimetable", "ZenoFront.GThreadConfig.arrival", "ZenoFront.GThreadConfig.makespan", "ZenoFront.GThreadConfig.landings", "ZenoFront.GThreadConfig.cost", "ZenoFront.gThreadPoints", "ZenoFront.wayCities", "ZenoFront.GThreadConfig.skel", "ZenoFront.GThreadConfig.orig", "ZenoFront.GThreadConfig.dest", "ZenoFront.GThreadConfig.flights", "ZenoFront.GThreadConfig.len", "ZenoFront.GThreadConfig.WaysOK", "ZenoFront.GThreadConfig.BlockOK", "ZenoFront.GThreadConfig.blockArr", "ZenoFront.GThreadConfig.blockLandings", "ZenoFront.GThreadConfig.IsTimetable.makespan_le", "ZenoFront.GThreadConfig.exists_isTimetable_of_makespan_eq", "ZenoFront.GThreadConfig.IsTimetable.min"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.35"
+lean = ["ZenoFront.GThreadConfig.exists_plan", "ZenoFront.gThreadPoints_subset_gAchievable", "ZenoFront.pathLegs", "ZenoFront.GThreadConfig.blockLegs", "ZenoFront.GThreadConfig.plan", "ZenoFront.GThreadConfig.Valid.gPlaneFeasible_plan", "ZenoFront.GThreadConfig.planLandings_plan", "ZenoFront.GThreadConfig.planMakespan_plan", "ZenoFront.GThreadConfig.Valid.isWay_way", "ZenoFront.GThreadConfig.Valid.next", "ZenoFront.GThreadConfig.Valid.paxOf", "ZenoFront.GThreadConfig.Valid.segLegs_spec", "ZenoFront.GThreadConfig.Valid.pax_plan"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"

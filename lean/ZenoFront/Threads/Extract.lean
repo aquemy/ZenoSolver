@@ -80,11 +80,6 @@ def firstCity (z₀ : Fin n) : List (Leg n t) → Fin n
   | [] => z₀
   | ℓ :: _ => ℓ.dst.city?.getD z₀
 
-theorem routeLandings_cons (ℓ : Leg n t) (L : List (Leg n t)) :
-    routeLandings (ℓ :: L) = ℓ.dst.cities + routeLandings L := by
-  obtain ⟨src, dst, dep, arr, pax⟩ := ℓ
-  cases dst <;> simp [routeLandings, Loc.cities]
-
 /-- A route from `C_I` to `C_G` first lands in a city, `firstCity` of the route. -/
 theorem exists_cons_of_ci_cg {N : Network n} (z₀ : Fin n) {G : List (Leg n t)} {τ₀ : ℕ}
     (hfl : ∀ ℓ ∈ G, Flies N ℓ) (hr : IsRoute .ci τ₀ G) (hfin : finalLoc .ci G = .cg) :

@@ -179,7 +179,7 @@ The files of `ZenoFront/` are grouped by directory. `ZenoFront.lean` imports all
 | `Solver/` | The verified solver; §7 |
 | `Checker/` | The plan simulator, the certificate checkers and their soundness, the parser |
 | `Extensions/` | General flight graphs, rational and real times |
-| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.33) |
+| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.33), and on a flight graph (from Definition 5.34) |
 | `Examples/` | The kernel-checked examples and counterexamples |
 
 The grouping moves whole files. A directory imports only the directories above it in this table,
@@ -217,6 +217,7 @@ with four exceptions: `Symmetric/Achievability` imports `Scheduled/NonSymmetric`
 | `ZenoFront/Bounds/Guarantees.lean` | Guarantees for every central table under the hub triangles, crossed pairs of cities included (§5, Theorems 5.21 and 5.22; §3, Proposition 3.9): with as many planes as passengers, under (H), the front is that of the points `(t · c x, w x)` of the cities; when `p` divides `t`, under (T) and with hub durations at least 1, the fastest point of the front, by the case of equality of the work bound; the work bound rounded per plane | `Feasible.exists_cross_city_mul_cost_le`, `crossPoints`, `minimal_achievable_iff_crossPoints_of_eq`, `fastest_makespan_of_dvd`, `Feasible.fastest_cost_of_dvd`, `fastest_point_of_dvd`, `workBoundPlus`, `Feasible.workBoundPlus_le_makespan` |
 | `ZenoFront/Threads/` | Thread configurations (§5, Definition 5.23, Theorem 5.24, Corollary 5.25): the front for `p` planes and `p + r` passengers under (AΔ) with flights of at least 1 between different locations. `Config` (the definition), `ConfigPlan`, `ConfigPax` (a configuration is flown by a plan), `Shortest` (a way is a shortest route under (AΔ)), `System`, `OfPlan`, `Moves`, `Normal` (thread systems on legs, the threads of a plan, their normal form), `Extract`, `Front` (the configuration of a plan, the front), `Examples`, `NonVacuity` (kernel-checked instances) | `ThreadConfig`, `ThreadConfig.Valid`, `ThreadConfig.IsTimetable`, `threadPoints`, `ThreadConfig.exists_plan`, `Network.Positive`, `ThreadSys`, `Feasible.exists_threadSys`, `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`, `Feasible.exists_threadConfig`, `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, `Shuttle.minimal_threadPoints` |
 | `ZenoFront/Threads/LongestPath.lean`, `Precedence.lean`, `Finite.lean`, `FiniteExamples.lean` | The makespan of a thread configuration as a longest walk, and the finite family (§5, Definition 5.26 to Example 5.29): difference constraints given by a list of arcs and the Bellman–Ford table (a self-contained file); the precedence graph of a configuration, whose solutions are the timetables; the computable makespan; the list of the configurations for `n`, `p`, `r` and the computed front; a front evaluated by the kernel | `LongestPath.Feasible`, `LongestPath.dist`, `LongestPath.feasible_iff_noPosCycle`, `LongestPath.dist_eq_coe_iff_isGreatest`, `ThreadConfig.arcs`, `ThreadConfig.makespanLP`, `ThreadConfig.Valid.makespan_eq_makespanLP`, `ThreadConfig.enum`, `ThreadConfig.Valid.exists_mem_enum`, `threadFront`, `isParetoFront_achievable_threadFront`, `ThreadExamples.Shuttle.isParetoFront_one` |
+| `ZenoFront/Threads/GraphConfig.lean`, `GraphPlan.lean`, `GraphPax.lean` | Thread configurations on a flight graph (§5, Definition 5.34, Theorem 5.35; `doc/theory/general-graphs.md`, Definition 4.1 and Theorem 4.2(a)): the routes, the blocks and the ways, a way being a simple path of the graph given by its landings; the legs of a plane; the passengers, by the argument of `ConfigPax` with ways of any length. No hypothesis on the graph | `FlightGraph.IsWay`, `GThreadConfig`, `GThreadConfig.Valid`, `GThreadConfig.IsTimetable`, `gThreadPoints`, `pathLegs`, `GThreadConfig.plan`, `GThreadConfig.Valid.pax_plan`, `GThreadConfig.exists_plan`, `gThreadPoints_subset_gAchievable` |
 | `ZenoFront/Symmetric/Achievability.lean` | Theorem 4.1 (achievability): the plan of an admissible partition, built on a rooted link forest; the fronts (Theorem 4.5, for planes ending in `C_G` and anywhere) | `Admissible.exists_plan`, `minimal_achievable_iff_anywhere_hub`, `minimal_achievable_iff_multisetPoints_hub` |
 | `ZenoFront/Bounds/AdmissibleBound.lean` | The σ-DP lower bound on admissible partitions, memoised, with dominance merging and states of size `≤ min(p − 1, t − p)` | `groupOption`, `sigmaDP`, `domRep`, `smallSubsetList`, `sigmaLayer`, `sigmaBoundAt` |
 | `ZenoFront/Symmetric/LinkForest.lean` | Rooted link trees, Lemma 2.6 ("only if") by leaf removal | `LTree`, `LKids`, `LTree.groups`, `LTree.WF`, `Admissible.exists_linkForest` |
@@ -699,6 +700,17 @@ cites (`_ATri` for (AΔ)).
   `GFeasible.dropLoops`, `GFeasible.exists_threadSys`: the threads of a plan of a flight graph,
   directed or not, with or without flights between the hubs (`doc/theory/general-graphs.md`,
   §10).
+* `GThreadConfig`, `GThreadConfig.Valid`, `GThreadConfig.IsTimetable`, `GThreadConfig.arrival`,
+  `GThreadConfig.makespan`, `GThreadConfig.landings`, `gThreadPoints` (**Definition 5.34**,
+  `Threads/GraphConfig.lean`): thread configurations on a flight graph. A way of a plane is a
+  simple path of the graph (`FlightGraph.IsWay`), given by the list of its landings; a route may
+  be the single flight `C_G → C_I`.
+* `GThreadConfig.exists_plan`, `gThreadPoints_subset_gAchievable` (**Theorem 5.35**,
+  `Threads/GraphPlan.lean`, `Threads/GraphPax.lean`): a valid configuration on a flight graph
+  with a timetable is flown by a feasible plan of the graph (`GFeasible`) with its landings and
+  the latest arrival of the timetable as makespan; nothing is assumed on the graph. The planes
+  fly `GThreadConfig.plan` (`pathLegs` for a way), and the passengers are the tracks of
+  `GThreadConfig.Valid.next`.
 * `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`,
   `minimal_achievable_iff_threadMakespanPoints`, `achievable_le_iff_threadPoints`
   (**Corollary 5.25**): the front is that of the thread configurations.
