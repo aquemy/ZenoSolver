@@ -4021,15 +4021,15 @@
    "name": "ZenoFront.Feasible.dropLoops",
    "range": {
     "end": [
-     119,
-     76
+     131,
+     49
     ],
     "name": [
-     94,
+     126,
      8
     ],
     "start": [
-     91,
+     123,
      0
     ]
    }
@@ -4188,15 +4188,15 @@
    "name": "ZenoFront.Feasible.exists_legSys",
    "range": {
     "end": [
-     418,
+     439,
      15
     ],
     "name": [
-     332,
+     353,
      8
     ],
     "start": [
-     329,
+     350,
      0
     ]
    }
@@ -4452,15 +4452,15 @@
    "name": "ZenoFront.Feasible.exists_threadSys",
    "range": {
     "end": [
-     393,
-     53
+     419,
+     81
     ],
     "name": [
-     298,
+     415,
      8
     ],
     "start": [
-     293,
+     410,
      0
     ]
    }
@@ -5713,15 +5713,15 @@
    "name": "ZenoFront.FlightGraph",
    "range": {
     "end": [
-     58,
+     60,
      32
     ],
     "name": [
-     56,
+     58,
      10
     ],
     "start": [
-     54,
+     56,
      0
     ]
    }
@@ -5733,15 +5733,15 @@
    "name": "ZenoFront.GFeasible",
    "range": {
     "end": [
-     91,
+     109,
      28
     ],
     "name": [
-     88,
+     106,
      10
     ],
     "start": [
-     85,
+     103,
      0
     ]
    }
@@ -5755,15 +5755,15 @@
    "name": "ZenoFront.GFeasible.feasible_of_clique",
    "range": {
     "end": [
-     147,
+     165,
      78
     ],
     "name": [
-     144,
+     162,
      8
     ],
     "start": [
-     142,
+     160,
      0
     ]
    }
@@ -5775,15 +5775,15 @@
    "name": "ZenoFront.GFeasible.mono",
    "range": {
     "end": [
-     117,
+     135,
      83
     ],
     "name": [
-     112,
+     130,
      8
     ],
     "start": [
-     110,
+     128,
      0
     ]
    }
@@ -5795,15 +5795,15 @@
    "name": "ZenoFront.GFlies",
    "range": {
     "end": [
-     76,
+     94,
      53
     ],
     "name": [
-     75,
+     93,
      4
     ],
     "start": [
-     74,
+     92,
      0
     ]
    }
@@ -8689,15 +8689,15 @@
    "name": "ZenoFront.Network.toGraph",
    "range": {
     "end": [
-     72,
+     90,
      67
     ],
     "name": [
-     72,
+     90,
      4
     ],
     "start": [
-     70,
+     88,
      0
     ]
    }
@@ -9558,15 +9558,15 @@
    "name": "ZenoFront.Reduced.c",
    "range": {
     "end": [
-     266,
+     284,
      51
     ],
     "name": [
-     265,
+     283,
      4
     ],
     "start": [
-     264,
+     282,
      0
     ]
    }
@@ -9580,15 +9580,15 @@
    "name": "ZenoFront.Reduced.graph",
    "range": {
     "end": [
-     269,
+     287,
      79
     ],
     "name": [
-     269,
+     287,
      4
     ],
     "start": [
-     268,
+     286,
      0
     ]
    }
@@ -13634,15 +13634,15 @@
    "name": "ZenoFront.ThreadSys",
    "range": {
     "end": [
-     80,
+     81,
      25
     ],
     "name": [
-     70,
+     71,
      10
     ],
     "start": [
-     68,
+     69,
      0
     ]
    }
@@ -13658,15 +13658,15 @@
    "name": "ZenoFront.ThreadSys.Base",
    "range": {
     "end": [
-     131,
+     132,
      52
     ],
     "name": [
-     101,
+     102,
      10
     ],
     "start": [
-     96,
+     97,
      0
     ]
    }
@@ -13730,15 +13730,15 @@
    "name": "ZenoFront.ThreadSys.Base.dep_le_arr",
    "range": {
     "end": [
-     173,
+     174,
      7
     ],
     "name": [
-     170,
+     171,
      8
     ],
     "start": [
-     169,
+     170,
      0
     ]
    }
@@ -13801,15 +13801,15 @@
    "name": "ZenoFront.ThreadSys.OK",
    "range": {
     "end": [
-     137,
+     138,
      28
     ],
     "name": [
-     135,
+     136,
      10
     ],
     "start": [
-     133,
+     134,
      0
     ]
    }
@@ -13849,15 +13849,15 @@
    "name": "ZenoFront.ThreadSys.OK.exists_key",
    "range": {
     "end": [
-     205,
+     206,
      9
     ],
     "name": [
-     187,
+     188,
      8
     ],
     "start": [
-     185,
+     186,
      0
     ]
    }
@@ -13897,15 +13897,15 @@
    "name": "ZenoFront.ThreadSys.OK.exists_threadConfig",
    "range": {
     "end": [
-     378,
+     385,
      64
     ],
     "name": [
-     239,
+     246,
      8
     ],
     "start": [
-     233,
+     240,
      0
     ]
    }
@@ -13945,15 +13945,15 @@
    "name": "ZenoFront.ThreadSys.OK.isRoute_track",
    "range": {
     "end": [
-     276,
+     277,
      20
     ],
     "name": [
-     262,
+     263,
      8
     ],
     "start": [
-     261,
+     262,
      0
     ]
    }
@@ -13993,15 +13993,15 @@
    "name": "ZenoFront.ThreadSys.OK.onTrack",
    "range": {
     "end": [
-     227,
+     228,
      50
     ],
     "name": [
-     215,
+     216,
      8
     ],
     "start": [
-     213,
+     214,
      0
     ]
    }
@@ -14041,15 +14041,15 @@
    "name": "ZenoFront.ThreadSys.OK.succ_ne",
    "range": {
     "end": [
-     211,
+     212,
      34
     ],
     "name": [
-     208,
+     209,
      8
     ],
     "start": [
-     207,
+     208,
      0
     ]
    }
@@ -14064,15 +14064,15 @@
    "name": "ZenoFront.ThreadSys.Step",
    "range": {
     "end": [
-     90,
+     91,
      90
     ],
     "name": [
-     88,
+     89,
      4
     ],
     "start": [
-     86,
+     87,
      0
     ]
    }
@@ -15240,15 +15240,15 @@
    "name": "ZenoFront.VCity",
    "range": {
     "end": [
-     240,
+     258,
      28
     ],
     "name": [
-     236,
+     254,
      10
     ],
     "start": [
-     234,
+     252,
      0
     ]
    }
@@ -16153,15 +16153,15 @@
    "name": "ZenoFront.cliqueGraph",
    "range": {
     "end": [
-     129,
+     147,
      19
     ],
     "name": [
-     123,
+     141,
      4
     ],
     "start": [
-     121,
+     139,
      0
     ]
    }
@@ -16555,15 +16555,15 @@
    "name": "ZenoFront.dropLoops",
    "range": {
     "end": [
-     50,
+     52,
      55
     ],
     "name": [
-     49,
+     51,
      4
     ],
     "start": [
-     48,
+     50,
      0
     ]
    }
@@ -17190,15 +17190,15 @@
    "name": "ZenoFront.exists_threads_of_chains",
    "range": {
     "end": [
-     280,
+     292,
      92
     ],
     "name": [
-     218,
+     230,
      8
     ],
     "start": [
-     214,
+     226,
      0
     ]
    }
@@ -17331,15 +17331,15 @@
    "name": "ZenoFront.feasible_iff_gFeasible",
    "range": {
     "end": [
-     101,
+     119,
      91
     ],
     "name": [
-     98,
+     116,
      8
     ],
     "start": [
-     97,
+     115,
      0
     ]
    }
@@ -17445,15 +17445,15 @@
    "name": "ZenoFront.gAchievable",
    "range": {
     "end": [
-     95,
+     113,
      76
     ],
     "name": [
-     94,
+     112,
      4
     ],
     "start": [
-     93,
+     111,
      0
     ]
    }
@@ -17469,15 +17469,15 @@
    "name": "ZenoFront.gFeasible_of_planOKDur",
    "range": {
     "end": [
-     186,
+     204,
      41
     ],
     "name": [
-     177,
+     195,
      8
     ],
     "start": [
-     176,
+     194,
      0
     ]
    }
@@ -18761,15 +18761,15 @@
    "name": "ZenoFront.locCost",
    "range": {
     "end": [
-     227,
+     245,
      10
     ],
     "name": [
-     225,
+     243,
      4
     ],
     "start": [
-     224,
+     242,
      0
     ]
    }
@@ -21146,15 +21146,15 @@
    "name": "ZenoFront.pathCost",
    "range": {
     "end": [
-     232,
+     250,
      43
     ],
     "name": [
-     230,
+     248,
      4
     ],
     "start": [
-     229,
+     247,
      0
     ]
    }
@@ -21168,15 +21168,15 @@
    "name": "ZenoFront.pathDur",
    "range": {
     "end": [
-     222,
+     240,
      10
     ],
     "name": [
-     220,
+     238,
      4
     ],
     "start": [
-     219,
+     237,
      0
     ]
    }
@@ -21376,15 +21376,15 @@
    "name": "ZenoFront.planOKDur",
    "range": {
     "end": [
-     174,
+     192,
      41
     ],
     "name": [
-     171,
+     189,
      4
     ],
     "start": [
-     169,
+     187,
      0
     ]
    }
@@ -22560,15 +22560,15 @@
    "name": "ZenoFront.simplePaths",
    "range": {
     "end": [
-     217,
+     235,
      34
     ],
     "name": [
-     216,
+     234,
      4
     ],
     "start": [
-     215,
+     233,
      0
     ]
    }
@@ -23295,15 +23295,15 @@
    "name": "ZenoFront.threadNext",
    "range": {
     "end": [
-     152,
+     164,
      30
     ],
     "name": [
-     130,
+     142,
      18
     ],
     "start": [
-     128,
+     140,
      0
     ]
    }
@@ -23845,15 +23845,15 @@
    "name": "ZenoFront.vcities",
    "range": {
     "end": [
-     248,
+     266,
      58
     ],
     "name": [
-     245,
+     263,
      4
     ],
     "start": [
-     242,
+     260,
      0
     ]
    }
@@ -24119,10 +24119,10 @@
   }
  },
  "library": {
-  "declarations": 7684,
+  "declarations": 7691,
   "modules": 103,
   "nonstandard": [],
-  "theorems": 4731
+  "theorems": 4736
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
