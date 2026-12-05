@@ -5,7 +5,10 @@ clique: two hubs, $n$ cities, a flight between every hub and every city and betw
 between the hubs. For it, Theorem 5.24 and Corollary 5.25 of the note, which are machine-checked, give the front of
 all plans under the triangle inequality (AΔ) when every flight between two different locations lasts at least 1: it
 is the front of the *thread configurations* ($r = t - p$ return routes through distinct cities, their flights dealt
-to the planes in ordered blocks). The question of this paper is the owner's:
+to the planes in ordered blocks). (Theorems 5.27 and 5.28 of the note compute the makespan of a configuration and
+list the family, and Theorem 5.30 allows flights of duration 0 that form no closed walk; they were added to the
+note while this paper was written, and §4 and §7 say what they change here.) The question of this paper is the
+owner's:
 
 > We have the proof for the clique instance in general; could we somehow prove the general instance for an
 > arbitrary graph, either by a reduction as attempted in the original 2023 paper or directly?
@@ -87,7 +90,7 @@ What the definition allows, and what this paper assumes:
 | direction | a flight $a \to b$ without the flight $b \to a$, or with another duration | allowed. *Undirected*: $\mathrm{dur}_U(a, b) = \mathrm{dur}_U(b, a)$ whenever one exists (`FlightGraph.Undirected`) |
 | flights between the hubs | allowed | allowed in §4. *No hub flight*: neither $C_I \to C_G$ nor $C_G \to C_I$ (`FlightGraph.NoHubFlight`), assumed in §§2, 3 |
 | flights $a \to a$ | allowed | ignored: a leg from a location to itself can be deleted from a plan, which ends no later and loses a landing |
-| durations | natural numbers, 0 included | **(P): every flight between two different locations lasts at least 1**, wherever a result says so. Zero durations are not covered and not tested |
+| durations | natural numbers, 0 included | **(P): every flight between two different locations lasts at least 1**, wherever a result says so. Zero durations are not tested; Remark 4.6 says what the proof gives for them |
 | landing costs | natural numbers, on cities | the same; nonnegative costs are what makes "landings among the plan's" a domination |
 | connectivity | none | none in §4. With $1 \le p \le t$, a plan exists iff $C_G$ can be reached from $C_I$ and, when $t > p$, $C_I$ from $C_G$ (Corollary 4.3). *Connected* (§2): every location can be reached from every other |
 
@@ -244,8 +247,9 @@ $\mathcal T_U$ is the set of the points (cost, latest arrival) of the thread con
 timetable.
 
 The timetables are the solutions of a system of difference constraints, so the makespan, when finite, is attained
-by the earliest timetable and is the largest weight of a path of the precedence graph of §2 of
-`doc/theory/thread-configurations.md` ("the thread paper"), with $|W_i|$ in place of $h$.
+by the earliest timetable and is the largest weight of a walk of the precedence graph of Definition 5.26 of the
+note, with $|W_i|$ in place of $h$. The part of Theorem 5.27 of the note that computes it is stated in Lean for any
+list of arcs (`Threads/LongestPath.lean`) and applies as it is.
 
 *Against Definition 5.23 of the note.* On a network, a thread configuration of the note is one of Definition 4.1
 whose ways are: no flight, one direct flight, or the two flights $C_I \to z \to C_G$. Three things are new. A way is
@@ -386,11 +390,21 @@ $F(M) = 12$ at every level: only the first point remains.
 | every flight exists | not needed |
 | the hub flights have one duration in both directions; the central table may be directed | not needed: any directed graph |
 | no flight between the hubs | not needed |
-| (P), flights of at least 1 between different locations | **needed by the proof** (the moves stop, the planes fly routes). Whether the statement holds with zero durations is open |
+| (P), flights of at least 1 between different locations | used by the proof (the moves stop, the planes fly routes); it can be weakened as on the clique (Remark 4.6) |
 | $c \ge 0$ | needed for "weakly dominated", not for "flights among the plan's legs" |
 
 Because the flights of the configuration are legs of the plan, with their origins and destinations, Theorem 4.2
 holds as it is for a nonnegative cost *per flight* in place of the landing costs.
+
+**Remark 4.6 (flights of duration 0).** Theorem 5.30 of the note weakens (P), on a network, to: the flights of
+duration 0 between different locations form no closed walk (some rank of the locations increases along each of
+them). Its proof changes the first four steps of the proof of Theorem 5.24(b) and nothing else: a leg lasts at
+least 1 *or climbs for the rank*, and the legs are ordered by their arrival and then by the rank of their
+destination. These steps use the network through the same two facts as before, and the fifth step above needs
+nonnegative durations only. So the same argument gives Theorem 4.2(b) and Corollary 4.3 for a flight graph whose
+flights of duration 0 form no closed walk. This extension was written after the review of §9, was not reviewed,
+and is not tested: the flow model of §5 needs (P). With a closed walk of flights of duration 0 the question is
+open, on a graph as on the clique (the note, after Theorem 5.30).
 
 ## 5. Data
 
@@ -690,19 +704,23 @@ flights); the simulator `planOKDur` with `gFeasible_of_planOKDur`, which proves 
 their duration and their landing cost) and the reduction $f$. `Ex611` (`Counterexamples.lean`) has the path of
 Example 5.9, its plan of makespan 8 and the front of $f(U)$.
 
-**What `Threads/` has, and what a flight graph needs.**
+**What `Threads/` has, and what a flight graph needs** (17 files, 5,240 lines, at the commit of master that this
+branch contains).
 
 | File (lines) | Content | For Theorem 4.2 |
 |---|---|---|
-| `System.lean` (257) | `ThreadSys`, `Step`, `Base`, `OK`, the tracks of the planes | reused. `Base.flies` asks `Flies N` of every live leg: state it with `GFlies U`. For a network, `Flies N ℓ` and `GFlies N.toGraph ℓ` are the same proposition (the proof of `feasible_iff_gFeasible` passes one for the other), so the present theorems follow from the general ones |
+| `System.lean` (299) | `ThreadSys`, `Step`, `Base`, `OK`, the tracks of the planes | reused. `Base.flies` asks `Flies N` of every live leg: state it with `GFlies U`. For a network, `Flies N ℓ` and `GFlies N.toGraph ℓ` are the same proposition (the proof of `feasible_iff_gFeasible` passes one for the other), so the present theorems follow from the general ones. `Base.pos` already has the form of Theorem 5.30 (a leg lasts at least 1 or climbs for a rank of the locations) and does not mention the network |
 | `Moves.lean` (663), `Normal.lean` (438) | the three moves, the normal form (`ThreadSys.OK.exists_normal`, `flown_spec`) | reused as they are, up to the type of that hypothesis: they never open `Flies`, except to keep it for a leg whose times are shifted |
-| `OfPlan.lean` (390) | `dropLoops`, the threads of a plan (`Feasible.exists_threadSys`) | restated for `GFeasible`. Needs the chain of a passenger on a flight graph: `Feasible.exists_chain_idx` and its helper `exists_chain_sublist` (`Aligned/LegSystem.lean`) are stated for a network and take "every leg is a flight of `N`" as a hypothesis. They start from the passenger's route (`hP.pax`), which `GFeasible` has too; the helper has to be restated for `GFlies U`, with one more case when `U` has the flight $C_I \to C_G$ (the chain is then that single leg) |
+| `OfPlan.lean` (395) | `dropLoops`, the threads of a plan (`Feasible.exists_threadSys`) | restated for `GFeasible`. Needs the chain of a passenger on a flight graph: `Feasible.exists_chain_idx` and its helper `exists_chain_sublist` (`Aligned/LegSystem.lean`) are stated for a network and take "every leg is a flight of `N`" as a hypothesis. They start from the passenger's route (`hP.pax`), which `GFeasible` has too; the helper has to be restated for `GFlies U`, with one more case when `U` has the flight $C_I \to C_G$ (the chain is then that single leg) |
 | `Config.lean` (340) | `ThreadConfig`, `Network.hop`, timetables, `makespan` | new `GThreadConfig`: the ways are lists of locations; `IsTimetable` and `arrival` with the duration of a list (`pathDur`); `IsTimetable.min` and "the makespan is attained" as now |
 | `ConfigPlan.lean` (205), `ConfigPax.lean` (439) | Theorem 5.24(a): the legs of a block, the passengers | redone. A way is a list of legs of any length where `hopLegs` has at most two; the passengers (a partial injection on the ways and its tracks) are the same argument |
-| `Shortest.lean` (204) | the two potentials under (AΔ) | not needed |
+| `Shortest.lean` (215) | the two potentials under (AΔ); `Network.Positive`, `Network.ZeroAcyclic` | the potentials are not needed; the two hypotheses are restated for a `FlightGraph` |
 | `Extract.lean` (381) | the configuration of a normal system (`exists_via_of_isRoute`, `ThreadSys.OK.exists_threadConfig`) | redone. In place of "the route of the plane lasts at least `hop`": *a route of flights contains a route of flights with the same ends, through distinct locations, that ends no later, whose legs are among its own* (new; a recursion on the list) |
-| `Front.lean` (135) | Corollary 5.25 | restated with `gAchievable` |
-| `Examples.lean`, `NonVacuity.lean` | the instances | the path of Example 5.9: its plan gives a configuration on $U$, and $(8, 8)$ is a minimal point |
+| `Front.lean` (192) | Corollary 5.25, and its forms under `ZeroAcyclic` | restated with `gAchievable` |
+| `LongestPath.lean` (433) | the makespan as a longest walk, for any list of arcs (Theorem 5.27) | reused as it is: it does not mention the network |
+| `Precedence.lean` (366) | the arcs of a `ThreadConfig`, `makespanLP` | redone for `GThreadConfig`: the same arcs, with `pathDur` of a way in place of `hop` |
+| `Finite.lean` (505) | the list of the configurations and the front computed from it (Theorem 5.28) | redone: the routes and the ways are taken from `simplePaths`, which `Graph.lean` has as computable lists |
+| `Examples.lean`, `NonVacuity.lean`, `FiniteExamples.lean`, `ZeroDuration.lean` | the instances | the path of Example 5.9: its plan gives a configuration on $U$, and $(8, 8)$ is its front |
 
 **The statements.**
 
@@ -721,19 +739,20 @@ theorem GThreadConfig.exists_plan {U : FlightGraph n} {K : GThreadConfig n p r} 
       planMakespan P = K.arrival U dep
 
 /-- Theorem 4.2(b). -/
-theorem GFeasible.exists_threadConfig {U : FlightGraph n} (hpos : U.Positive)
+theorem GFeasible.exists_threadConfig {U : FlightGraph n} (hpos : U.ZeroAcyclic)
     {P : Plan n (p + r) p} (hP : GFeasible U P) :
     ∃ K : GThreadConfig n p r, K.Valid U ∧ ∃ dep, K.IsTimetable U dep ∧
       K.arrival U dep ≤ planMakespan P ∧ K.landings ≤ planLandings P
 
 /-- Corollary 4.3. -/
-theorem minimal_gAchievable_iff_gThreadPoints {U : FlightGraph n} (hpos : U.Positive)
+theorem minimal_gAchievable_iff_gThreadPoints {U : FlightGraph n} (hpos : U.ZeroAcyclic)
     (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ gAchievable U c (p + r) p) x ↔ Minimal (· ∈ gThreadPoints U c p r) x
 ```
 
 `K.Valid U` says that every route and every way is a list of flights of `U` through distinct locations with the
-right ends, and that the blocks deal the flights. `U.Positive` is (P). "The flights of the configuration are legs
+right ends, and that the blocks deal the flights. `U.ZeroAcyclic` is the hypothesis of Remark 4.6, which (P)
+implies (`U.Positive`). "The flights of the configuration are legs
 of the plan" (the stronger form of (b)) can be stated with a multiset of pairs of locations in place of
 `planLandings`; the landings follow from it.
 
@@ -748,17 +767,21 @@ of the plan" (the stronger form of (b)) can be stated with a multiset of pairs o
 | G4 | a route contains a route through distinct locations with the same ends, no later, legs among its own | 150 to 250 |
 | G5 | Theorem 4.2(b): the configuration of a normal system, its timetable and its landings | 400 to 500 |
 | G6 | Corollary 4.3; Example 5.9's path by `decide` | 200 |
-| G7 (optional) | Corollary 4.4: `Feasible.exists_threadConfig` from G5 and `Shortest.lean` | 150 |
-| G8 (optional) | §2: $\delta$ as the least `pathDur` of `simplePaths`, the closure, Proposition 2.2, Corollary 2.3 | 500 to 700 |
+| G7 | the precedence graph of a `GThreadConfig` and its makespan by `LongestPath.lean` | 250 to 350 |
+| G8 | the list of the configurations from `simplePaths`, the front computed; Example 5.9's front by the kernel | 400 to 550 |
+| G9 (optional) | Corollary 4.4: `Feasible.exists_threadConfig` from G5 and `Shortest.lean` | 150 |
+| G10 (optional) | §2: $\delta$ as the least `pathDur` of `simplePaths`, the closure, Proposition 2.2, Corollary 2.3 | 500 to 700 |
 
-G0 to G6 are 1,900 to 2,350 new lines, a little more than half of `Threads/` (3,691 lines), in three pull requests
-(G0 and G1; G2, G3; G4 to G6). The order of risk is that of the thread development: G3 (indices of flights
-against positions in lists, now with ways of unbounded length), G5, G1. The moves and the normal form, 1,100 lines
-that were the hardest part of the thread development, carry over without a new proof.
+G0 to G6 are 1,900 to 2,350 new lines for Theorem 4.2 and Corollary 4.3, in three pull requests (G0 and G1; G2
+and G3; G4 to G6); G7 and G8, 650 to 900 lines more, make the front of a flight graph a list that the kernel
+computes, as Theorems 5.27 and 5.28 do for the clique. Together this is a little more than half of `Threads/`. The
+order of risk is that of the thread development: G3 (indices of flights against positions in lists, now with ways
+of unbounded length), G5, G1. The moves and the normal form, 1,100 lines that were the hardest part of the thread
+development, and the longest walks, 430 lines, carry over without a new proof.
 
 **What the kernel would then have checked.** Theorem 4.2 and Corollary 4.3 on `GFeasible`, for every flight graph
-with (P), every $p$ and $r$. Not: the finiteness and the counts of Corollary 4.3, the longest-path formula for the
-makespan (as for the clique), §2, §3 and §6 unless G8 is done.
+whose flights of duration 0 form no closed walk, every $p$ and $r$; with G7 and G8, the front as a computed list.
+Not: the counts of Corollary 4.3; §2, §3 and §6 unless G10 is done.
 
 ## 8. Numerical checks
 
@@ -817,6 +840,9 @@ flight; the new last step needs nonnegative durations only. It read `Moves.lean`
 they name the network only as a parameter of `Base` and `OK`, `Flies` is opened once, in `OK.delay`, to keep the
 duration of the shifted leg, and positivity enters as $\mathrm{dep} < \mathrm{arr}$; `exists_chain_sublist` does
 take `Flies N` and needs the restatement of §7. This is a reading of the source, not a compilation with `GFlies`.
+(The reviewer read the Lean files before Theorems 5.27, 5.28 and 5.30 were merged; positivity is now `Base.pos` in
+the form of Theorem 5.30. Remark 4.6, the sentence on Theorem 5.27 under Definition 4.1 and the rows of §7 on the
+new files were written after the review and were not reviewed.)
 
 *Its own code* (no flow model and no solver: a dynamic programme over the joint states of the planes and the
 passengers, in unit time; Definition 4.1 evaluated from the text, with every list of routes, every dealing and
@@ -869,7 +895,8 @@ passengers of Theorem 4.2(a) with several ways without flight in a row are check
 **Open points.**
 
 1. Theorem 4.2 in Lean (§7). Until then the direct theorem is a proof on paper, reviewed once.
-2. Zero durations: Theorem 4.2(b) is not proved, and not tested, without (P).
+2. Zero durations: Remark 4.6 is not reviewed and not tested; with a closed walk of flights of duration 0
+   Theorem 4.2(b) is open, as on the clique.
 3. $t < p$ is not covered (as for the clique).
 4. A shorter list of configurations: bounds on the number of flights of a route, of a block or of a way are not
    known, and the search is cut on the larger cases (§5.2, §5.3).
