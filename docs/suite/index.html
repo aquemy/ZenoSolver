@@ -399,7 +399,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>ZenoBench is a suite of bi-objective planning instances, cost against makespan, for comparing planners. Each instance is drawn on a map. It comes with its exact Pareto front or, in the open part of the suite, with proved bounds. It belongs to a grid of families, sizes and front shapes, or to a pair that isolates one difficulty. The instances were chosen by a fixed rule from a seeded pool, before any method ran on them. <a href="../instances/evaluate.html">Plans and scoring</a> says how to run a planner on them and score its plans.</p>
+<p>ZenoBench is a suite of bi-objective planning instances, cost against makespan, for comparing planners. Each instance is drawn on a map. It comes with its exact Pareto front or, in the open part of the suite where the solver could not close the front, with proved bounds. It belongs to a grid of families, sizes and front shapes, or to a pair that isolates one difficulty. The instances were chosen by a fixed rule from a seeded pool, before any method ran on them. <a href="../instances/evaluate.html">Plans and scoring</a> says how to run a planner on them and score its plans.</p>
 <section id="versions" class="level2">
 <h2 class="anchored" data-anchor-id="versions">Versions</h2>
 <p>Each major version has a fixed address: a result reported on v1 can always be checked against <a href="../suite/v1/index.html">suite/v1/</a>. The page of a version shows its latest revision.</p>
@@ -419,14 +419,14 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>v1</td>
 <td><a href="../suite/v1/index.html">suite/v1/</a></td>
-<td>1.0</td>
-<td>2026-12-03</td>
+<td>1.1</td>
+<td>2026-12-05</td>
 <td style="text-align: right;">204</td>
-<td style="text-align: right;">195</td>
+<td style="text-align: right;">203</td>
 </tr>
 </tbody>
 </table>
-<p>Within a major version, a revision only adds descriptors or files. The instances and their fronts do not change, so results stay comparable across revisions. Errors are published as errata. A new major version changes the instances; it gets a new address, and the earlier versions stay online.</p>
+<p>Within a major version, the instances do not change, and neither does a certified front; errors are published as errata. A revision adds descriptors or files, or certifies instances of the open part, which are then scored: revision 1.1 certified 8 of the 9, so scores on 1.0 and 1.1 differ on those 8. A new major version changes the instances; it gets a new address, and the earlier versions stay online.</p>
 </section>
 <section id="not-to-be-confused-with" class="level2">
 <h2 class="anchored" data-anchor-id="not-to-be-confused-with">Not to be confused with</h2>
