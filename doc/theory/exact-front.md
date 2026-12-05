@@ -3751,9 +3751,13 @@ hi_x$): its leaf must still verify, which costs nothing sound. Under `T+AL` the 
 8.13(b)); the bound of `split` is not claimed there: the template plan of a dominating scheduled
 configuration does not have the landings of the plan, so it need not be in its box. Theorem 5.24 gives
 another way to close a gap under (AΔ), an exhaustive search over the thread configurations, as the kind
-`search` does over the scheduled configurations (Proposition 8.6); no kind of certificate states it: the
-search of the solver over the thread configurations stops at a work limit, and no enumeration of them is
-proved complete in Lean. The solver does not search for trees: `zeno --splits` reads
+`search` does over the scheduled configurations (Proposition 8.6), and Theorem 5.28 lists the family, with
+the makespans of Theorem 5.27(c). No kind of certificate states such a search: the list has $\rho_n^r$
+lists of routes in every order and no rule that prunes it is proved, a certificate holds no central table
+on which a checker could test (AΔ), and the search of the solver stops at a work limit. A leaf of a tree
+could be closed by such a search instead of prices: by Theorem 5.24(b) the landings of the configuration of
+a plan are a sub-multiset of the plan's, so the configurations to list for a box are those with at most
+$hi_x$ landings in every city $x$. This is not done. The solver does not search for trees: `zeno --splits` reads
 trees found by a linear program outside it (experiment E22), verifies each as the checkers do, and writes
 the kind for the gaps that nothing else certifies.
 
