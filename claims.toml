@@ -738,6 +738,46 @@ lean_partial = "ZenoFront.pathLegs, ZenoFront.GThreadConfig.blockLegs, ZenoFront
 paper        = "Theorem 5.35, doc/theory/exact-front.md §5; Theorem 4.2(a) of doc/theory/general-graphs.md"
 created      = "2026-12-05"
 
+[claims.thm-graph-thread-domination]
+label        = "Theorem 5.36"
+kind         = "theorem"
+statement    = "Theorem 5.36 (every plan of a flight graph is dominated by a thread configuration on the graph): Let U be a flight graph whose flights of duration 0 between two different locations form no closed walk (some rank of the locations increases along each of them); in particular, let every flight between two different locations last at least 1. Let p, r ≥ 0 and t = p + r. Every feasible plan of U with p planes and t passengers, of makespan M, has a thread configuration that is valid on U with a timetable of latest arrival at most M, whose landings form a sub-multiset of the central landings of the plan. So every point of 𝒜_U is weakly dominated by a point of 𝒯_U. U may be directed, any flight may be missing, the hubs may be joined by a flight, and no triangle inequality is asked. Not in Lean: that the flights of the configuration are different legs of the plan; t < p."
+status       = "math.machine-checked"
+lean         = "ZenoFront.FlightGraph.ZeroAcyclic, ZenoFront.FlightGraph.Positive.zeroAcyclic, ZenoFront.GFeasible.exists_gThreadConfig, ZenoFront.GFeasible.exists_gThreadConfig_of_positive, ZenoFront.gAchievable_dominated_gThreadPoints"
+lean_partial = "ZenoFront.FlightGraph.Positive, ZenoFront.exists_chain_sublist, ZenoFront.exists_chain_idx_of_route, ZenoFront.GFeasible.dropLoops, ZenoFront.GFeasible.exists_threadSys, ZenoFront.ThreadSys.Base, ZenoFront.ThreadSys.OK, ZenoFront.ThreadSys.OK.exists_normal, ZenoFront.ThreadSys.OK.flown_spec, ZenoFront.FlightGraph.IsWalk.of_append, ZenoFront.walkEnd_append, ZenoFront.pathDur_le_append, ZenoFront.wayCities_append, ZenoFront.exists_isWay_of_isRoute, ZenoFront.exists_ways_of_isRoute, ZenoFront.ThreadSys.OK.exists_gThreadConfig"
+paper        = "Theorem 5.36, doc/theory/exact-front.md §5; Theorem 4.2(b) and Remark 4.6 of doc/theory/general-graphs.md"
+created      = "2026-12-05"
+
+[claims.cor-graph-thread-front]
+label        = "Corollary 5.37"
+kind         = "corollary"
+statement    = "Corollary 5.37 (the front of a flight graph for t = p + r): Let U be a flight graph whose flights of duration 0 between different locations form no closed walk, p, r ≥ 0 and t = p + r. Then 𝓕_U = Min 𝒯_U; a list of points is the Pareto front of 𝒜_U iff it is the Pareto front of 𝒯_U; for every C and M some feasible plan of U has cost at most C and makespan at most M iff some thread configuration valid on U has cost at most C and a timetable of latest arrival at most M; and 𝓕_U is the set of the minimal points (cost, makespan) of the valid thread configurations with a finite makespan. In particular, for a network N whose flights of duration 0 between different locations form no closed walk, without (AΔ) and without (T), 𝓕 is the set of the minimal points of the thread configurations on the flight graph of N."
+status       = "math.machine-checked"
+lean         = "ZenoFront.minimal_gAchievable_iff_gThreadPoints, ZenoFront.isParetoFront_gAchievable_iff_gThreadPoints, ZenoFront.gAchievable_le_iff_gThreadPoints, ZenoFront.minimal_gAchievable_iff_gThreadMakespanPoints, ZenoFront.minimal_achievable_iff_gThreadPoints, ZenoFront.isParetoFront_achievable_iff_gThreadPoints"
+lean_partial = "ZenoFront.gThreadMakespanPoints, ZenoFront.minimal_gAchievable_iff_gThreadPoints_of_positive, ZenoFront.isParetoFront_gAchievable_iff_gThreadPoints_of_positive"
+paper        = "Corollary 5.37, doc/theory/exact-front.md §5; Corollary 4.3 and Remark 4.7 of doc/theory/general-graphs.md"
+created      = "2026-12-05"
+
+[claims.cor-graph-clique]
+label        = "Corollary 5.38"
+kind         = "corollary"
+statement    = "Corollary 5.38 (the clique theorem from the graph theorem): Let N be a network in which every way is a shortest route ((W) of Theorem 5.32, which (AΔ) implies). A thread configuration that is valid on the flight graph of N, with a timetable, gives a valid thread configuration of Definition 5.23 with the same routes, blocks and departures, which is a timetable for it, with a latest arrival that is no later and landings among its own: every way W from a to b is replaced by the way of Definition 5.23 from a to b through the city of the first landing of W. So Theorem 5.24(b), in the form of Theorem 5.32(a), follows from Theorem 5.36."
+status       = "math.machine-checked"
+lean         = "ZenoFront.GThreadConfig.exists_threadConfig, ZenoFront.Feasible.exists_threadConfig_of_gThreadConfig"
+lean_partial = "ZenoFront.wayVia, ZenoFront.exists_cons_of_isWalk_ci, ZenoFront.Network.WayShortest.hop_le_pathDur, ZenoFront.GThreadConfig.toClique, ZenoFront.GThreadConfig.toClique_block, ZenoFront.GThreadConfig.toClique_spec"
+paper        = "Corollary 5.38, doc/theory/exact-front.md §5; Corollary 4.4 of doc/theory/general-graphs.md"
+created      = "2026-12-05"
+
+[claims.ex-graph-threads]
+label        = "Example 5.39"
+kind         = "claim"
+statement    = "Example 5.39 (two flight graphs): (a) On the path C_I–a–b–C_G of Example 5.9 (durations 1, 2, 1, c_a = c_b = 1) every flight lasts at least 1, so its front for two planes and three passengers is Min 𝒯_U with one return route; the point (8, 8) is the point of a thread configuration on U with the route C_G → b → a → C_I, and the plan of Example 5.9 gives by Theorem 5.36 a configuration of cost at most 8 that ends by 8. (b) On the graph with one city of cost 4, the flights C_I–1 and 1–C_G of duration 1 and the flight C_I–C_G of duration 3 in both directions, for one plane and two passengers (0, 9) is the point of the thread configuration whose return route is the flight C_G → C_I, without city, and whose two ways are the flight C_I → C_G; the front is Min 𝒯_U. The kernel decides validity, the timetables, the costs and the latest arrivals."
+status       = "math.machine-checked"
+lean         = "ZenoFront.GraphThreads.Path.mem_gThreadPoints, ZenoFront.GraphThreads.Path.minimal_gAchievable_iff, ZenoFront.GraphThreads.Path.exists_gThreadConfig, ZenoFront.GraphThreads.HubFlight.mem_gThreadPoints, ZenoFront.GraphThreads.HubFlight.minimal_gAchievable_iff"
+lean_partial = "ZenoFront.GraphThreads.positive_of_forall_mem, ZenoFront.GraphThreads.Path.config, ZenoFront.GraphThreads.Path.U_positive, ZenoFront.GraphThreads.Path.config_valid, ZenoFront.GraphThreads.Path.dep_isTimetable, ZenoFront.GraphThreads.HubFlight.U, ZenoFront.GraphThreads.HubFlight.config, ZenoFront.GraphThreads.HubFlight.U_positive, ZenoFront.GraphThreads.HubFlight.mem_gAchievable"
+paper        = "Example 5.39, doc/theory/exact-front.md §5; Examples 5.9 of the note and 4.5 of doc/theory/general-graphs.md"
+created      = "2026-12-05"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

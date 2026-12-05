@@ -8,7 +8,8 @@ is the front of the *thread configurations* ($r = t - p$ return routes through d
 to the planes in ordered blocks). (Theorems 5.27 and 5.28 of the note compute the makespan of a configuration and
 list the family, Theorem 5.30 allows flights of duration 0 that form no closed walk, and Theorem 5.32 replaces
 (AΔ) by what the proof uses of it; they were added to the note while this paper was written, and §4 and §7 say
-what they change here.) The question of this paper is the
+what they change here. Since then the direct theorem of §4 has been machine-checked: it is Definition 5.34 to
+Example 5.39 of the note, and §10 says exactly what the kernel has checked.) The question of this paper is the
 owner's:
 
 > We have the proof for the clique instance in general; could we somehow prove the general instance for an
@@ -28,8 +29,10 @@ that reduction.
   the symmetry of the hub flights and the absence of a flight between the hubs; $U$ may be directed. The proof is
   the proof of Theorem 5.24(b) up to its last step: where that proof replaces the way of a plane by one direct
   flight, which is the only place where it uses (AΔ), the way is kept and its closed parts are removed. The proof
-  is written here (§4) and **is not machine-checked**; the steps it shares with the Lean proof are machine-checked
-  for networks only. Theorem 5.24(b) is the case of a clique under (AΔ) (Corollary 4.4).
+  is written here (§4) and **is machine-checked** (§10; Theorems 5.35 and 5.36 and Corollary 5.37 of the note),
+  for $t = p + r$, under the weaker hypothesis of Remark 4.6; the count of the family and the sentence on the
+  existence of a plan in Corollary 4.3 are not. Theorem 5.24(b) is the case of a clique under (AΔ) (Corollary
+  4.4, machine-checked too).
 * **By reduction, for the makespan: yes.** With costs 0, the least makespan of $U$, and the set of its makespans,
   are those of its *metric closure*, the clique on the same locations whose flight $a \to b$ lasts the
   shortest-route distance of $U$ (Proposition 2.2). If $U$ is undirected, connected and without hub flight, the
@@ -45,8 +48,9 @@ that reduction.
   flights per pair with a cost per flight; the statement is then Theorem 4.2 in other words (Proposition 6.3),
   and the model of the note would change at its root.
 
-**What is and is not proved.** §§2 to 4 and §6 are proved on paper; nothing in this paper is machine-checked, and
-no statement rests on a computation. The computations of §5 check the statements on small graphs (2 to 6 cities):
+**What is and is not proved.** §§2, 3 and 6 are proved on paper and not machine-checked. §4 is machine-checked
+(Theorem 4.2, Corollary 4.3 without its count and its last sentence, Corollary 4.4, Remarks 4.6 and 4.7; §10).
+No statement rests on a computation. The computations of §5 check the statements on small graphs (2 to 6 cities):
 they found **no miss** — no least makespan and no point of a front of the flow model without a thread configuration
 on the graph, and no configuration better than the flow model. They are evidence, not proofs.
 
@@ -60,9 +64,9 @@ on the graph, and no configuration better than the flow model. They are evidence
 | Proposition 3.3: the closure is exact when every closure flight has a shortest route with free inner landings | no hub flight; $c \ge 0$ | proved on paper; checked on 60 cases |
 | Definition 4.1: thread configurations on a flight graph | — | definition |
 | Theorem 4.2(a): a configuration with a timetable is a plan | none | **machine-checked** (Theorem 5.35 of the note, `GThreadConfig.exists_plan`; §10); 1,000 random configurations simulated |
-| Theorem 4.2(b): every plan with $t = p + r$ is weakly dominated by a configuration on $U$, whose flights are among the plan's legs | flights at least 1; $c \ge 0$ | proved on paper (the Lean proof of Theorem 5.24(b) with its last step changed); checked on 670 least makespans, 698 points of fronts, 4,629 reduced plans |
-| Corollary 4.3: the front of $U$ for $t = p + r$ is the Pareto set of a finite list | the same | proved on paper |
-| Corollary 4.4: Theorem 5.24(b) of the note is the case of a network under (AΔ) | — | proved on paper |
+| Theorem 4.2(b): every plan with $t = p + r$ is weakly dominated by a configuration on $U$, whose flights are among the plan's legs | flights at least 1; $c \ge 0$ | **machine-checked** with "landings among the plan's landings" (Theorem 5.36 of the note, `GFeasible.exists_gThreadConfig`, under the weaker hypothesis of Remark 4.6); "flights among the plan's legs" is proved on paper only; checked on 670 least makespans, 698 points of fronts, 4,629 reduced plans |
+| Corollary 4.3: the front of $U$ for $t = p + r$ is the Pareto set of a finite list | the same | **machine-checked**: $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$ and its forms (Corollary 5.37 of the note); the count of the list and "a plan exists iff" are proved on paper only |
+| Corollary 4.4: Theorem 5.24(b) of the note is the case of a network under (AΔ) | — | **machine-checked** (Corollary 5.38 of the note, `GThreadConfig.exists_threadConfig`), under (W) of Theorem 5.32 |
 | The reduction $f$ of arXiv:2304.14659 §2.4 | — | false (Example 5.9 of the note); its front is above that of $U$ at 4 of 192 cases, never below |
 | A clique with one flight per pair and a cost per flight, exact and metric | — | impossible on Example 6.1 (by hand and by enumeration of the 256 cliques) |
 | Proposition 6.2: the clique of the cheapest paths is exact (and not metric) | no hub flight; $c \ge 0$ | proved on paper; checked on 129 cases |
@@ -351,9 +355,10 @@ with; the plane keeps its own walk, and "a walk contains a simple path that is n
 **Remark 4.7 (a network without triangle inequality).** A network is a flight graph, so Theorem 4.2 applies to it
 under (P) alone: under (T) only, or under no triangle hypothesis at all, the front of a network for $t = p + r$ is
 the front of the thread configurations of Definition 4.1, whose ways are simple paths. This is the "wider family,
-in which a way is any route without repeated location" that the note mentions after Theorem 5.32 as not
-formalised. It does not say whether the smaller family of Definition 5.23 gives the front under (T) alone, which
-the note leaves open.
+in which a way is any route without repeated location" that the note mentions after Theorem 5.32. *Machine-checked*
+(`minimal_achievable_iff_gThreadPoints`, `isParetoFront_achievable_iff_gThreadPoints`, in Corollary 5.37 of the
+note, under the hypothesis of Remark 4.6). *Still a remark, and open:* whether the smaller family of Definition
+5.23 gives the front under (T) alone; nothing here says so.
 
 **Corollary 4.3 (the front of a flight graph for $t = p + r$).** Let $U$ satisfy (P), $c \ge 0$, $p, r \ge 0$ and
 $t = p + r$. Then $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$, and for every $C$ and $M$ some feasible plan has
@@ -411,9 +416,12 @@ them). Its proof changes the first four steps of the proof of Theorem 5.24(b) an
 least 1 *or climbs for the rank*, and the legs are ordered by their arrival and then by the rank of their
 destination. These steps use the network through the same two facts as before, and the fifth step above needs
 nonnegative durations only. So the same argument gives Theorem 4.2(b) and Corollary 4.3 for a flight graph whose
-flights of duration 0 form no closed walk. This extension was written after the review of §9, was not reviewed,
-and is not tested: the flow model of §5 needs (P). With a closed walk of flights of duration 0 the question is
-open, on a graph as on the clique (the note, after Theorem 5.30).
+flights of duration 0 form no closed walk. This extension was written after the review of §9 and was not
+reviewed. *Machine-checked:* it is the form in which Lean proves the theorem (`FlightGraph.ZeroAcyclic`;
+Theorem 5.36 and Corollary 5.37 of the note), and (P) is its special case (`FlightGraph.Positive.zeroAcyclic`).
+*Not tested by data:* the flow model of §5 needs (P), so no computation of this paper has a flight of duration
+0. *Open:* with a closed walk of flights of duration 0, on a graph as on the clique (the note, after Theorem
+5.30).
 
 ## 5. Data
 
@@ -904,9 +912,11 @@ passengers of Theorem 4.2(a) with several ways without flight in a row are check
 
 **Open points.**
 
-1. Theorem 4.2 in Lean (§7). Until then the direct theorem is a proof on paper, reviewed once.
-2. Zero durations: Remark 4.6 is not reviewed and not tested; with a closed walk of flights of duration 0
-   Theorem 4.2(b) is open, as on the clique.
+1. Theorem 4.2 in Lean: done (§10). Left on paper: the flights of the configuration as legs of the plan (Lean
+   has the landings), the count of Corollary 4.3 and its sentence on the existence of a plan, and a list of the
+   family that the kernel could evaluate (G7 and G8 of §7).
+2. Zero durations: Remark 4.6 is machine-checked and not tested by data; with a closed walk of flights of
+   duration 0 Theorem 4.2(b) is open, as on the clique.
 3. $t < p$ is not covered (as for the clique).
 4. A shorter list of configurations: bounds on the number of flights of a route, of a block or of a way are not
    known, and the search is cut on the larger cases (§5.2, §5.3).
@@ -1008,14 +1018,51 @@ inequality of multisets of cities: the landings of the configuration are differe
    `FlightGraph.ZeroAcyclic`; `exists_chain_idx_of_route`; `GFeasible.dropLoops`, `GFeasible.exists_threadSys`.
 2. *Theorem 4.2(a)*: `GThreadConfig` and its plan.
 3. *Theorem 4.2(b), Corollary 4.3, Corollary 4.4*: the configuration of a normal thread system on a flight
-   graph, the fronts, and the clique theorem read from the graph theorem.
+   graph (`Threads/GraphExtract.lean`), the fronts (`Threads/GraphFront.lean`), the clique theorem read from
+   the graph theorem (`Threads/GraphClique.lean`), two instances (`Examples/GraphThreads.lean`).
 
-**Machine-checked so far:** the first two pull requests. The kernel has checked, for every flight graph whose
-flights of duration 0 between different locations form no closed walk: the threads of a plan, the three moves
-and the normal form, that is, the proof of Theorem 4.2(b) up to its last step ("The configuration"). And, for
-every flight graph, **Theorem 4.2(a)** (`GThreadConfig.exists_plan`, `gThreadPoints_subset_gAchievable`): it
-is Theorem 5.35 of the note, with Definition 4.1 as Definition 5.34. Theorem 4.2(b) and Corollary 4.3 are not
-machine-checked yet.
+**Machine-checked: the three pull requests.** No `sorry`, no `native_decide`, the three standard axioms.
+
+| Statement of this paper | Lean | In the note |
+|---|---|---|
+| Definition 4.1 | `GThreadConfig`, `GThreadConfig.Valid`, `GThreadConfig.IsTimetable`, `GThreadConfig.arrival`, `GThreadConfig.makespan`, `gThreadPoints` | Definition 5.34 |
+| Theorem 4.2(a), no hypothesis | `GThreadConfig.exists_plan`, `gThreadPoints_subset_gAchievable` | Theorem 5.35 |
+| Theorem 4.2(b), under `U.ZeroAcyclic` (Remark 4.6), hence under (P) | `GFeasible.exists_gThreadConfig`, `GFeasible.exists_gThreadConfig_of_positive`, `gAchievable_dominated_gThreadPoints` | Theorem 5.36 |
+| Corollary 4.3: $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$, the Pareto-front form, the level form, the makespans of the configurations | `minimal_gAchievable_iff_gThreadPoints`, `isParetoFront_gAchievable_iff_gThreadPoints`, `gAchievable_le_iff_gThreadPoints`, `minimal_gAchievable_iff_gThreadMakespanPoints` | Corollary 5.37 |
+| Remark 4.7: a network without triangle inequality | `minimal_achievable_iff_gThreadPoints`, `isParetoFront_achievable_iff_gThreadPoints` | Corollary 5.37 |
+| Corollary 4.4, under (W) of Theorem 5.32 (which (AΔ) implies) | `GThreadConfig.exists_threadConfig`, `Feasible.exists_threadConfig_of_gThreadConfig` | Corollary 5.38 |
+| Example 5.9's path and Example 4.5 (one point each, and the front as $\mathrm{Min}\,\mathcal T_U$) | `GraphThreads.Path.mem_gThreadPoints`, `GraphThreads.Path.minimal_gAchievable_iff`, `GraphThreads.HubFlight.mem_gThreadPoints` | Example 5.39 |
+
+**The proof of §4 went through as written.** No step had to be repaired and no statement was weakened. The
+last step ("Remove the closed parts of $S$") is `exists_isWay_of_isRoute`: by induction on the route, the way
+of the rest is kept after its visit of the starting location if it has one, and extended by the first flight
+otherwise. The extraction (`exists_ways_of_isRoute`, `ThreadSys.OK.exists_gThreadConfig`) follows
+`Extract.lean` and is shorter, having no case on the ends of a way.
+
+**What stays on paper.**
+
+* "The flights of the configuration are, with their origins and destinations, different legs of the plan"
+  (Theorem 4.2(b)), and with it the sentence on a cost per flight after Example 4.5. Lean proves the
+  consequence that the theorem uses: the landings of the configuration form a sub-multiset of the plan's.
+* The count of Corollary 4.3 and "for $p \ge 1$, $U$ has a plan iff …".
+* Finiteness as a computed list: no `enum` of the configurations on a graph and no front evaluated by the
+  kernel (G7 and G8 of §7). Example 5.39 decides single configurations, not a front.
+* §§2, 3 and 6 (the closure, the reductions).
+* $t < p$, and a closed walk of flights of duration 0: open, as for the clique.
+
+**Corollary 4.4 in Lean, and why Theorem 5.24(b) keeps its own proof.** `GThreadConfig.exists_threadConfig`
+makes the ways of a configuration on the flight graph of a network direct, under (W), and
+`Feasible.exists_threadConfig_of_gThreadConfig` is then the statement of
+`Feasible.exists_threadConfig_of_wayShortest` (Theorem 5.24(b) in the form of Theorem 5.32(a)) proved through
+the flight graph: nothing was lost. The proof of `Extract.lean` is kept: the note's proof of Theorem 5.24
+(steps B6 and B7) is written on it and the ledger cites its declarations. The two share steps B0 to B5, which
+are now one set of theorems on flight graphs.
+
+**Sizes.** New Lean: `GraphConfig` 304, `GraphPlan` 184, `GraphPax` 459, `GraphExtract` 345, `GraphFront` 171,
+`GraphClique` 194, `Examples/GraphThreads` 144 lines (1,801 in all), and about 100 changed lines in `System`, `Moves`,
+`Normal`, `OfPlan`, `Extract`, `LegSystem`, `Extensions/Graph`. Reused without a new proof: `Moves.lean` (663),
+`Normal.lean` (438), `System.lean` (299), the threads of a plan in `OfPlan.lean`, and the lemmas on routes,
+tracks and partial injections.
 
 *What part (a) reuses and what it repeats.* `Threads/GraphConfig.lean`, `GraphPlan.lean` and `GraphPax.lean`
 (about 660 lines) follow `Config.lean`, `ConfigPlan.lean` and `ConfigPax.lean`. The flights of the routes are

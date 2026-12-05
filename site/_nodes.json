@@ -489,6 +489,34 @@
 "class": "ok",
 "where": "§5"
 },
+"Theorem 5.36": {
+"anchor": "node-theorem-5-36",
+"title": "Theorem 5.36 (every plan of a flight graph is dominated by a thread configuration on the graph)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.37": {
+"anchor": "node-corollary-5-37",
+"title": "Corollary 5.37 (the front of a flight graph for $t = p + r$)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Corollary 5.38": {
+"anchor": "node-corollary-5-38",
+"title": "Corollary 5.38 (the clique theorem from the graph theorem)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Example 5.39": {
+"anchor": "node-example-5-39",
+"title": "Example 5.39 (two flight graphs)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",

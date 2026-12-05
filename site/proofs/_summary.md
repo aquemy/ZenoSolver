@@ -70,6 +70,10 @@
 | [Example 5.33 (every way is a shortest route, (AΔ) and (T) fail)](#node-example-5-33) | [machine-checked]{.badge .ok} | §5 | `ex-thread-asym-ways` |
 | [Definition 5.34 (thread configurations on a flight graph)](#node-definition-5-34) | [Lean definition]{.badge .ok} | §5 | `def-graph-thread-config` |
 | [Theorem 5.35 (a thread configuration on a flight graph is flown by a plan)](#node-theorem-5-35) | [machine-checked]{.badge .ok} | §5 | `thm-graph-config-plan` |
+| [Theorem 5.36 (every plan of a flight graph is dominated by a thread configuration on the graph)](#node-theorem-5-36) | [machine-checked]{.badge .ok} | §5 | `thm-graph-thread-domination` |
+| [Corollary 5.37 (the front of a flight graph for $t = p + r$)](#node-corollary-5-37) | [machine-checked]{.badge .ok} | §5 | `cor-graph-thread-front` |
+| [Corollary 5.38 (the clique theorem from the graph theorem)](#node-corollary-5-38) | [machine-checked]{.badge .ok} | §5 | `cor-graph-clique` |
+| [Example 5.39 (two flight graphs)](#node-example-5-39) | [machine-checked]{.badge .ok} | §5 | `ex-graph-threads` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |

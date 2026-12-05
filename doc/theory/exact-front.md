@@ -2507,10 +2507,10 @@ most one leg; the destination of the flight of $g_i$ is that of the leg $g_i$. T
 legs of the route of the plane. Summing over the planes, the landings of the configuration form a
 sub-multiset of $\Lambda'$ (step B1).
 
-*Lean:* `Loc.city?`, `map_city_filterMap`, `exists_route_of_nodup`, `routeLandings_cons`,
+*Lean:* `Loc.city?`, `map_city_filterMap`, `exists_route_of_nodup`,
 `exists_via_of_isRoute`, `dest_eq_of_getElem?`, `ThreadSys.OK.exists_threadConfig` (Extract.lean);
-`getElem?_inj_of_nodup_flatMap`, `ThreadConfig.mem_flights`, `ThreadConfig.nodup_flights`
-(Config.lean).
+`routeLandings_cons`, `getElem?_inj_of_nodup_flatMap`, `ThreadConfig.mem_flights`,
+`ThreadConfig.nodup_flights` (Config.lean).
 
 *End of (b).* By step B0 we may assume that $P$ has no leg from a location to itself. Step B2 gives a
 system that is sound for $M$ with landings $\Lambda$, step B4 a normal one that is sound for $M$ with
@@ -2868,7 +2868,8 @@ symmetric table (T) does not imply (AΔ), hence not (W).
 *Under (T) alone Theorem 5.24(b) is not proved and not refuted: no counterexample is known.* The proof fails in
 step B6: under (T) a route of a plane between two flown legs may be shorter than the direct flight,
 between two cities, and from $C_I$ to a city through $C_G$. A wider family, in which a way is any
-route without repeated location, would not need step B6; it is not formalised. Computations on
+route without repeated location, does not need step B6: it gives the front under no triangle
+hypothesis (Theorem 5.36 and Corollary 5.37, on flight graphs). Computations on
 samples (the flow model of the working paper with CP-SAT against a search of the thread
 configurations, `doc/theory/checks/thread_checks.py` and `thread_wild.py`; not machine-checked,
 proving nothing): on tables with (T) only, three or four cities, hub durations at most 5, the excess
@@ -3023,6 +3024,180 @@ of the timetable. $\square$
 `GThreadConfig.Valid.segLegs`, `GThreadConfig.Valid.segLegs_spec`, `GThreadConfig.blockLegs_drop`,
 `GThreadConfig.filter_blockLegs_drop`, `GThreadConfig.Valid.pax_plan`, `GThreadConfig.exists_plan`,
 `gThreadPoints_subset_gAchievable` (GraphPax.lean); `isRoute_flatMap_of_isChain` (ConfigPax.lean).
+
+**Theorem 5.36 (every plan of a flight graph is dominated by a thread configuration on the graph).**
+Let $U$ be a flight graph whose flights of duration 0 between two different locations form no closed
+walk (some rank of the locations increases along each of them); in particular, let every flight
+between two different locations last at least 1. Let $p, r \ge 0$ and $t = p + r$. Every feasible plan
+of $U$ with $p$ planes and $t$ passengers, of makespan $M$, has a thread configuration that is valid
+on $U$ (Definition 5.34) with a timetable of latest arrival at most $M$, whose landings form a
+sub-multiset of the central landings of the plan. So every point of $\mathcal A_U$ is weakly dominated
+by a point of $\mathcal T_U$. Nothing else is assumed: $U$ may be directed, any flight may be missing,
+the hubs may be joined by a flight, and no triangle inequality is asked.
+
+*Lean:* `FlightGraph.Positive`, `FlightGraph.ZeroAcyclic`, `FlightGraph.Positive.zeroAcyclic`
+(Extensions/Graph.lean); `exists_chain_sublist`, `exists_chain_idx_of_route` (Aligned/LegSystem.lean);
+`GFeasible.dropLoops`, `GFeasible.exists_threadSys` (Threads/OfPlan.lean); `ThreadSys.Base`,
+`ThreadSys.OK` (Threads/System.lean); `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`
+(Threads/Normal.lean); `FlightGraph.IsWalk.of_append`, `walkEnd_append`, `pathDur_le_append`,
+`wayCities_append`, `exists_isWay_of_isRoute`, `exists_ways_of_isRoute`,
+`ThreadSys.OK.exists_gThreadConfig` (Threads/GraphExtract.lean); `GFeasible.exists_gThreadConfig`,
+`GFeasible.exists_gThreadConfig_of_positive`, `gAchievable_dominated_gThreadPoints`
+(Threads/GraphFront.lean).
+
+*Proof.* The proof is part (b) of the proof of Theorem 5.24, with the change of Theorem 5.30, up to
+its step B5; steps B6 and B7 are replaced. The Lean files check it, and each step names its
+declarations.
+
+*Steps B0 to B5 on a flight graph.* A system of step B1 is *sound for $M$* on $U$ if its live legs are
+flights of $U$ and the other conditions of step B1 hold: in Lean the conditions `ThreadSys.Base` and
+`ThreadSys.OK` are stated for a flight graph, and a network is the case of its flight graph. Steps B1,
+B3, B4 and B5 use of the instance only that a live leg is a flight, which gives $\mathrm{dep} \le
+\mathrm{arr}$, and (P1) in the form of Theorem 5.30; they are the same Lean theorems for $U$ and for a
+network. Step B0 deletes the legs from a location to itself; it uses that a leg does not arrive before
+it leaves. In step B2 one argument changes. The chain of a passenger is read on its route: the last
+leg that leaves $C_I$ and the legs after it up to the first that arrives in $C_G$. On a network the
+first of these lands in a city because it is a flight. On $U$ it does not land in $C_I$, since step B0
+left no leg from $C_I$ to $C_I$; if it lands in $C_G$ the chain is that single leg (a flight $C_I \to
+C_G$, which $U$ may have); otherwise it lands in a city and the argument goes on as before. The rest
+of step B2 (the partial injection $\psi$, its tracks, the count that leaves at least $r$ threads) does
+not look at the flights. So a feasible plan of $U$ without leg from a location to itself has a system
+that is sound for $M$ on $U$ with the landings of the plan, hence a normal one with landings among
+them, and its flown legs have the five properties of step B5.
+
+*Lean:* `GFeasible.dropLoops`, `exists_chain_sublist`, `exists_chain_idx_of_route`,
+`GFeasible.exists_threadSys`, `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec`.
+
+*Step G6 (a route contains a simple path).* Let $G$ be a route of flights of $U$ from $a$ at $\tau$
+that ends in $b$ at $E$. Then there is a simple path $W$ of $U$ from $a$ that ends in $b$ with $\tau +
+|W| \le E$ whose landings in cities form a sub-multiset of the central landings of $G$. By induction
+on the number of legs of $G$. If $G$ has no leg, $W$ has no flight. Otherwise let $x$ be the first leg
+of $G$, from $a$ to $a'$, and $G'$ the rest, a route from $a'$ at $\mathrm{arr}(x)$; let $W'$ be a
+simple path for $G'$, from $a'$ to $b$, with $\mathrm{arr}(x) + |W'| \le E$. If $a$ is not a location
+of $W'$, let $W$ be the flight $a \to a'$ followed by $W'$: it is a simple path, $\tau + |W| \le
+\mathrm{dep}(x) + \mathrm{dur}(a, a') + |W'| = \mathrm{arr}(x) + |W'| \le E$, and its landings are $a'$,
+where $x$ lands, and those of $W'$. If $a$ is a location of $W'$, let $W$ be the part of $W'$ after
+$a$: a simple path from $a$ to $b$ that lasts at most $|W'|$, durations being nonnegative, so $\tau +
+|W| \le \mathrm{arr}(x) + |W'| \le E$, with landings among those of $W'$. No hypothesis on the
+durations is used; this step replaces step B6, the only use of the triangle inequality.
+
+*Lean:* `FlightGraph.IsWalk.of_append`, `walkEnd_append`, `pathDur_le_append`, `wayCities_append`,
+`exists_isWay_of_isRoute` (GraphExtract.lean).
+
+*Step G7 (the configuration).* As step B7. *Routes:* the destinations of the flown legs of thread $k$
+are different, none is $C_G$ and the last is $C_I$: distinct cities followed by $C_I$; there may be no
+city, when the thread flies one leg from $C_G$ to $C_I$. The flown legs are live, hence flights of
+$U$. *Blocks:* as in step B7. *Ways and timetable:* the flown legs $g_1, \dots, g_j$ on the route of a
+plane cut it into $j + 1$ routes of flights $G_1, \dots, G_{j+1}$; $G_i$ starts in $a_i$ at $\sigma_i$
+and ends in $b_i$, no later than $\mathrm{dep}(g_i)$ if $i \le j$ and no later than $M$ if $i = j +
+1$. Step G6 gives a simple path $W_i$ from $a_i$ to $b_i$ with $\sigma_i + |W_i| \le \mathrm{dep}(g_i)$
+($\le M$ for $i = j + 1$): the configuration is valid on $U$, $\mathrm{dep}$ is a timetable, and its
+latest arrival is at most $M$. *Landings:* those of $W_i$ are among the landings of the legs of $G_i$,
+and the destination of the flight of $g_i$ is that of the leg $g_i$; these are different legs of the
+route of the plane, so the landings of the configuration form a sub-multiset of those of the live
+legs. With steps B0 to B5 this is the theorem; costs are nonnegative, so the point of the plan is
+weakly dominated. $\square$
+
+*Lean:* `exists_ways_of_isRoute`, `ThreadSys.OK.exists_gThreadConfig` (GraphExtract.lean);
+`exists_route_of_nodup`, `dest_eq_of_getElem?`, `ThreadSys.OK.landings_eq_sum_track`
+(Extract.lean); `GFeasible.exists_gThreadConfig`, `gAchievable_dominated_gThreadPoints`
+(GraphFront.lean).
+
+Not in Lean: that the flights of the configuration are, with their origins and destinations, different
+legs of the plan (which the proof shows, and which gives the theorem for a cost per flight); Lean
+states the consequence for the landings. The case $t < p$ is not covered, as for Theorem 5.24. With a
+closed walk of flights of duration 0 the statement is open, as on a network (Theorem 5.30).
+
+**Corollary 5.37 (the front of a flight graph for $t = p + r$).** Let $U$ be a flight graph whose
+flights of duration 0 between different locations form no closed walk, $p, r \ge 0$ and $t = p + r$.
+Then $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$; a list of points is the Pareto front of $\mathcal
+A_U$ iff it is the Pareto front of $\mathcal T_U$; for every $C$ and $M$ some feasible plan of $U$ has
+cost at most $C$ and makespan at most $M$ iff some thread configuration valid on $U$ has cost at most
+$C$ and a timetable of latest arrival at most $M$; and $\mathcal F_U$ is the set of the minimal points
+(cost, makespan) of the valid thread configurations with a finite makespan. In particular, for a
+network $N$ whose flights of duration 0 between different locations form no closed walk, without
+(AΔ) and without (T), $\mathcal F$ is the set of the minimal points of the thread configurations on
+the flight graph of $N$.
+
+*Lean:* `minimal_gAchievable_iff_gThreadPoints`, `isParetoFront_gAchievable_iff_gThreadPoints`,
+`gAchievable_le_iff_gThreadPoints`, `gThreadMakespanPoints`,
+`minimal_gAchievable_iff_gThreadMakespanPoints`, `minimal_gAchievable_iff_gThreadPoints_of_positive`,
+`isParetoFront_gAchievable_iff_gThreadPoints_of_positive`, `minimal_achievable_iff_gThreadPoints`,
+`isParetoFront_achievable_iff_gThreadPoints` (Threads/GraphFront.lean).
+
+*Proof.* As Corollary 5.25, from Theorems 5.35 and 5.36 and Lemma 1.7(a); the makespan of a
+configuration is attained (Definition 5.34). A network is the flight graph of its flights, with the
+same plans (`achievable_eq_gAchievable`). $\square$
+
+*The hypothesis in Lean* is `FlightGraph.ZeroAcyclic U` in Theorem 5.36 and in every form of this
+corollary (`Network.ZeroAcyclic N`, the same condition, for a network); the forms with the suffix
+`_of_positive` take `FlightGraph.Positive U`, which implies it. Theorem 5.35 has no hypothesis.
+
+*What the statement on networks is about.* It is **not** Theorem 5.24 without (AΔ). The family is that
+of Definition 5.34 on the complete network: a way of a plane is any simple path of the network, through
+as many cities as it likes, and through a hub; all its landings are paid. The family of Definition
+5.23, in which a way is one direct flight (or $C_I \to z \to C_G$), is smaller, and Theorem 5.24(b)
+for it still needs (W). So, for the wider family, the question left after Theorem 5.32 is answered:
+under (T) alone, or with no triangle hypothesis, the front of a network for $t = p + r$ is that of the
+thread configurations whose ways are simple paths. Whether the smaller family of Definition 5.23 gives
+the front under (T) alone stays open. The family of Definition 5.34 is finite for given $U$, $p$ and $r$ (a simple path has at
+most $n + 1$ flights); no list of it and no count are formalised, so the front of a flight graph is
+not computed by the kernel as Theorem 5.28 does for a network.
+
+**Corollary 5.38 (the clique theorem from the graph theorem).** Let $N$ be a network in which every
+way is a shortest route ((W) of Theorem 5.32, which (AΔ) implies). A thread configuration that is
+valid on the flight graph of $N$, with a timetable, gives a valid thread configuration of Definition
+5.23 with the same routes, blocks and departures, which is a timetable for it, with a latest arrival
+that is no later and landings among its own: every way $W$ from $a$ to $b$ is replaced by the way of
+Definition 5.23 from $a$ to $b$ through the city of the first landing of $W$. So Theorem 5.24(b), in
+the form of Theorem 5.32(a), follows from Theorem 5.36.
+
+*Lean:* `wayVia`, `exists_cons_of_isWalk_ci`, `Network.WayShortest.hop_le_pathDur`,
+`GThreadConfig.toClique`, `GThreadConfig.toClique_block`, `GThreadConfig.toClique_spec`,
+`GThreadConfig.exists_threadConfig`, `Feasible.exists_threadConfig_of_gThreadConfig`
+(Threads/GraphClique.lean).
+
+*Proof.* A flight of a route does not leave $C_I$ and does not arrive in $C_G$, so a way goes from $a
+\ne C_G$ to $b \ne C_I$. The legs of $W$, flown one after the other from time 0, are a route of
+flights of $N$ from $a$ that ends in $b$ at $|W|$; if $a = C_I$ and $b = C_G$ its first leg lands in a
+city $z$, a network having no flight between the hubs. By (W), $h_z(a, b) \le |W|$, and by step B6 the
+landings of the way through $z$ are landings of $W$. So the block inequalities hold with the new ways,
+every plane arrives no later, and the landings are among the old ones. A route has a city, because $N$
+has no flight from $C_G$ to $C_I$; the cities of a route are distinct and the blocks are the same: the
+new configuration is valid. If $N$ has no city there is no plane, a first way from $C_I$ having
+nowhere to land. For the last sentence, a feasible plan of $N$ is a feasible plan of its flight graph;
+Theorem 5.36 gives a configuration on the flight graph, and the first part a configuration of
+Definition 5.23. $\square$
+
+The two proofs of Theorem 5.24(b) share steps B0 to B5. The proof of the note goes from the normal
+system to a configuration of Definition 5.23 in one step (B6 and B7); this one goes through a
+configuration on the flight graph (G6 and G7) and then makes its ways direct, which is where (W)
+enters.
+
+**Example 5.39 (two flight graphs).** (a) Let $U$ be the path $C_I$–$a$–$b$–$C_G$ of Example 5.9,
+with durations 1, 2, 1 and $c_a = c_b = 1$. Every flight lasts at least 1, so by Corollary 5.37 its
+front for two planes and three passengers is $\mathrm{Min}\,\mathcal T_U$ with one return route. The
+point $(8, 8)$ of Example 5.9, which the reduction of arXiv:2304.14659 misses, is the point of a
+thread configuration on $U$: the route $C_G \to b \to a \to C_I$; the first plane flies the way $C_I\,
+a\, b$, the flight $b \to a$ at 3 and the way $a\, b\, C_G$; the second flies the way $C_I\, a$, the
+flight $a \to C_I$ at 1, the way $C_I\, a\, b\, C_G$, the flight $C_G \to b$ at 6 and the way $b\,
+C_G$. The plan of Example 5.9 itself, whose second plane flies $C_G \to b \to C_G$, gives by Theorem
+5.36 a configuration on $U$ of cost at most 8 that ends by 8. (b) Let $U$ have one city, of cost 4,
+the flights $C_I$–1 and 1–$C_G$ of duration 1 and the flight $C_I$–$C_G$ of duration 3, in both
+directions. For one plane and two passengers $(0, 9)$ is the point of the thread configuration whose
+return route is the flight $C_G \to C_I$, without city, and whose two ways are the flight $C_I \to
+C_G$; the front is $\mathrm{Min}\,\mathcal T_U$ by Corollary 5.37. A network has no such route.
+
+*Lean:* `GraphThreads.positive_of_forall_mem`, `GraphThreads.Path.config`,
+`GraphThreads.Path.U_positive`, `GraphThreads.Path.config_valid`,
+`GraphThreads.Path.dep_isTimetable`, `GraphThreads.Path.mem_gThreadPoints`,
+`GraphThreads.Path.minimal_gAchievable_iff`, `GraphThreads.Path.exists_gThreadConfig`,
+`GraphThreads.HubFlight.U`, `GraphThreads.HubFlight.config`, `GraphThreads.HubFlight.U_positive`,
+`GraphThreads.HubFlight.mem_gThreadPoints`, `GraphThreads.HubFlight.mem_gAchievable`,
+`GraphThreads.HubFlight.minimal_gAchievable_iff` (Examples/GraphThreads.lean).
+
+*Proof.* The kernel decides that the configurations are valid, that the departures are timetables, and
+their costs and latest arrivals. $\square$
 
 ## 6. Algorithm
 
