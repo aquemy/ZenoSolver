@@ -3580,7 +3580,7 @@ certificate of format v2.
 `CentralCert.splitWith`, `CentralCert.usesSplit`, `CentralCert.boundWithS`, `CentralCert.boundsCheckS`,
 `CentralCert.boundS`, `CentralCert.boundsCheckS_eq`, `CentralCert.checkSplit`, `CentralCert.boundWithS_eq`,
 `CentralCert.checkSplit_eq_checkPrice`, `CentralCert.splitWith_le`, `CentralCert.checkSplit_sound_listed`,
-`CentralCert.checkSplit_sound_listed_minimal`, `CentralCert.checkSplit_sound_tri`, `centralAgrees_nil`,
+`CentralCert.checkSplit_sound_listed_minimal`, `CentralCert.checkSplit_sound_tri`, `CentralCert.centralAgrees_nil`,
 `CentralCert.checkSplit_sound_noEntries`, `CentralCert.entriesOK_of_checkSplit`, `CentralCert.split_of_checkSplit`,
 `CentralCert.exists_table_of_checkSplit` (CheckerSplit.lean).
 
