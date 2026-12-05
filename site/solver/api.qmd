@@ -182,7 +182,8 @@ for it, and `addCost(a, b)` is saturating addition.
   For the gap between `upper[i]` and `upper[i + 1]`, `gapLower[i]` bounds the cost of every plan
   with makespan below `upper[i + 1].makespan`, and `gapProof[i]` says how; `gapPrice[i]` holds
   prices that close the gap when the other bounds do not. `fastestLower` and `fastestProof`,
-  `work` (the work bound of {{< node "Proposition 3.7" >}}, which needs no assumption) and
+  `work` (the work bound of {{< node "Proposition 3.7" >}}, which needs no assumption beyond a
+  symmetric central table) and
   `fastestPrice` rule out faster plans. `exact()` is true when the fastest makespan is certified
   and every gap closed. `assumptions()` lists `"H"` for a one-plane result, and otherwise `"A1-NS"`
   when a bound other than `Relaxed` is used. The bracket's bounds do not read the central flights:
