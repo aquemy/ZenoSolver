@@ -179,7 +179,7 @@ The files of `ZenoFront/` are grouped by directory. `ZenoFront.lean` imports all
 | `Solver/` | The verified solver; §7 |
 | `Checker/` | The plan simulator, the certificate checkers and their soundness, the parser |
 | `Extensions/` | General flight graphs, rational and real times |
-| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.31) |
+| `Threads/` | §5: thread configurations (Definition 5.23 to Example 5.33) |
 | `Examples/` | The kernel-checked examples and counterexamples |
 
 The grouping moves whole files. A directory imports only the directories above it in this table,
@@ -741,6 +741,18 @@ cites (`_ATri` for (AΔ)).
   (`Network.Positive.zeroAcyclic`). Closed walks of flights of duration `0` (for example `d x = 0`)
   are not covered. `ThreadExamples.ZeroFlight.isParetoFront_one` (**Example 5.31**,
   `Threads/ZeroDuration.lean`): an instance with a flight of duration `0`, its front by the kernel.
+* `Network.WayShortest`, `Feasible.exists_threadConfig_of_wayShortest`,
+  `minimal_achievable_iff_threadPoints_of_wayShortest`,
+  `isParetoFront_achievable_iff_threadPoints_of_wayShortest`,
+  `isParetoFront_achievable_threadFront_of_wayShortest` (**Theorem 5.32**): the same results under
+  what the proof uses of (AΔ), "every route from `a ≠ C_G` to `b ≠ C_I` lasts at least the way of
+  a configuration". `Network.ATri.wayShortest`; `Network.WayShortest.le_add`,
+  `Network.WayShortest.hub_half` (the triangles it implies); `Network.WayShortest.aTri_of_symm`
+  (with a symmetric central table it is (AΔ)); `Network.wayShortest_of_potential` (a certificate).
+  `ThreadExamples.AsymWays.net_wayShortest`, `net_not_aTri`, `net_not_aTriHub2`,
+  `isParetoFront_achievable` (**Example 5.33**, `Threads/WayShortest.lean`): a network with a
+  central table that is not symmetric where it holds and (AΔ) and (T) fail. Under (T) alone
+  Theorem 5.24(b) is not proved; no counterexample is known.
 * Not formalised: the flow lemmas of the working paper as written, and its counts. The plan of
   the formalisation is `doc/theory/thread-configurations-lean.md`.
 

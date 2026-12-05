@@ -461,6 +461,20 @@
 "class": "ok",
 "where": "§5"
 },
+"Theorem 5.32": {
+"anchor": "node-theorem-5-32",
+"title": "Theorem 5.32 (what the proof uses of the triangle inequality)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Example 5.33": {
+"anchor": "node-example-5-33",
+"title": "Example 5.33 (every way is a shortest route, (AΔ) and (T) fail)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",

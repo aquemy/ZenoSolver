@@ -39,6 +39,14 @@ duration 0 between two different locations form no closed walk (Theorem 5.30 of 
 0 the forward loop (S2) can detach a closed tour from a plane, and the statement is open there; an exhaustive
 search of plans (`doc/theory/checks/zero_duration_search.py`) found no counterexample.
 
+**What the proof uses of (AΔ) (2026-12-05).** `Network.ATri` enters through one lemma,
+`Network.ATri.hop_add_le_endTime`. Its conclusion is now a hypothesis, `Network.WayShortest`: every route from
+`a ≠ C_G` to `b ≠ C_I` lasts at least the way of a configuration (Theorem 5.32 of the note, the theorems with
+the suffix `_of_wayShortest`). With a symmetric central table it is (AΔ) (`Network.WayShortest.aTri_of_symm`);
+with a table that is not symmetric it is weaker and does not imply (T) (`ThreadExamples.AsymWays`). (T) alone
+is not proved: step X1 would need that a route between two flown legs is no shorter than the direct flight. No
+counterexample was found (the note gives the samples).
+
 **Not machine-checked:** the flow lemmas of the paper as they are written, the counts of Corollary 3.3 (§4).
 This document chooses the route, gives the statements that the Lean
 files will prove and their order, and says what the kernel will and will not have checked at the end. Lean files
