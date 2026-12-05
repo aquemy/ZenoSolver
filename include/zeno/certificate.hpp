@@ -33,6 +33,10 @@ enum class GapBound
                 ///< verified on the listed central flights (the listed duration for a listed
                 ///< pair of cities, the least duration that (T) allows for the others;
                 ///< evaluatePrice with the entries; needs T or T+AL; Theorem 8.13)
+    Split,      ///< v2, gaps only: a tree of case splits on the numbers of landings in the
+                ///< cities, each leaf closed by a price bound with charges on the landings,
+                ///< verified on the listed central flights if any and on the least table that
+                ///< (T) allows otherwise (evaluateSplit; needs T or T+AL; Theorem 8.15)
     Odd,        ///< v2, gaps and fastest point, one plane only: the cheapest multiset of 2t - 1
                 ///< landings of crossing weight d + dbar within the level (Corollary 5.18;
                 ///< needs H, the hub triangles through C_I, and p = 1, which a checker tests)
@@ -55,6 +59,7 @@ struct Certificate
     GapBound fastest = GapBound::Closed;  ///< v2: the bound below the fastest point
     std::vector<PriceProof> gapPrices;    ///< v2: per gap, the level, q and prices of a `price` or `price-central` gap (empty otherwise)
     PriceProof fastestPrice;              ///< v2: the level, q and prices of `fastest price` or `fastest price-central`
+    std::vector<SplitProof> gapSplits;    ///< v2: per gap, the level and the tree of a `split` gap (empty otherwise; may be shorter than `gaps` when no gap has the kind)
     /// v2: the central flights that the plans fly and those that the bounds
     /// of the kind `price-central` rely on (the block `central`), each pair of
     /// cities once, i < j. Empty for a certificate whose plans fly hub flights
@@ -188,6 +193,8 @@ struct CertificateCheck
     std::vector<std::string> relied; ///< assumptions the accepted obligations needed
     bool reliedWork = false;         ///< `fastest work` relied on T or T+AL
     bool reliedPrice = false;        ///< a `price` bound relied on T or T+AL
+    std::size_t split = 0;           ///< bounds of the kind `split` of an accepted certificate
+    std::size_t splitCases = 0;      ///< their leaves, in all
     std::size_t priceCentral = 0;    ///< bounds of the kind `price-central` of an accepted certificate, verified on the listed central flights
     bool reliedOdd = false;          ///< an `odd` bound relied on H (one plane, tested)
     std::size_t centralFlights = 0;  ///< listed central flights of an accepted certificate: the front is for the tables that agree with them
@@ -212,4 +219,11 @@ struct CertificateCheck
 /// library's dynamic programs for the gap bounds, so it is a consistency check
 /// of the solver, not an independent proof; the Lean checker is.
 [[nodiscard]] CertificateCheck checkCertificate(const Certificate& certificate);
+
+/// Trees of case splits from a file (zeno --splits): one per line, as
+/// `<level> <tree>`, the tree written as in a `split` gap of a certificate
+/// (doc/certificate-format.md), for an instance with n cities. Comments and
+/// blank lines as in a certificate. Throws std::runtime_error on a malformed
+/// line.
+[[nodiscard]] std::vector<SplitProof> readSplitProofs(std::istream& input, int n);
 } // namespace zeno

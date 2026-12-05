@@ -62,7 +62,7 @@ the golden instances). The library entry points are `zeno::writeStatsJson` (`zen
 - symmetric: true unless the central flights satisfy neither (A1) nor (AΔ) and some gap is
   `forest`; those gaps are then the `uncertified_gaps` (the `unproved gap` lines of standard error).
 - non-symmetric: the fastest point is certified and every gap is, and a certificate can state the front (`closed_by_bounds`, above). A gap is certified when its kind
-  is `relaxed`, `price`, `price-central` or `odd`, or any other kind but `open` while `route` is not `"none"`. With
+  is `relaxed`, `price`, `price-central`, `split` or `odd`, or any other kind but `open` while `route` is not `"none"`. With
   one plane and central flights that satisfy the hub triangles through $C_I$, the fastest point and
   every gap have the kind `odd` and the front is certified (Corollary 5.18).
 
@@ -102,12 +102,13 @@ that needs flights that violate both (A1) and (AΔ) (Example 4.7).
 |---|---|
 | `makespan_interval`, `cost_to_beat` | As above. |
 | `level` | $(M_{k+1} - 1)/g$. |
-| `kind` | The bound that closed the gap: `relaxed`, `roles`, `lagrangian`, `balanced`, `search`, `price`, `price-central`, `odd`, or `open`. The certificate's kind when there is a certificate. `odd`: one plane, and the central flights satisfy the hub triangles through $C_I$ (H): the points are the front of the odd multisets of $2t - 1$ landings, exact by Corollary 5.18, whatever `route` is; no bracket ran, `bounds.relaxed` and `bounds.roles` are recorded for the statistics and the other bounds are `null`. `price`: no bound that holds for these flights closed the gap (the others need `route`) and prices of Proposition 3.8, verified on the least central table that (T) allows, reach `cost_to_beat`; `gap_proofs` still counts the bracket's own kind. `price-central`: the same, with prices that reach `cost_to_beat` on the listed central flights (`price_central.flights`) and not on the least table. |
+| `kind` | The bound that closed the gap: `relaxed`, `roles`, `lagrangian`, `balanced`, `search`, `price`, `price-central`, `split`, `odd`, or `open`. The certificate's kind when there is a certificate. `split`: no bound that holds for these central flights and no price certifies the gap, and a tree of case splits read from `--splits` does. `odd`: one plane, and the central flights satisfy the hub triangles through $C_I$ (H): the points are the front of the odd multisets of $2t - 1$ landings, exact by Corollary 5.18, whatever `route` is; no bracket ran, `bounds.relaxed` and `bounds.roles` are recorded for the statistics and the other bounds are `null`. `price`: no bound that holds for these flights closed the gap (the others need `route`) and prices of Proposition 3.8, verified on the least central table that (T) allows, reach `cost_to_beat`; `gap_proofs` still counts the bracket's own kind. `price-central`: the same, with prices that reach `cost_to_beat` on the listed central flights (`price_central.flights`) and not on the least table. |
 | `certified` | As above. |
 | `lower_bound` | The best lower bound the bracket kept (`BracketResult::gapLower`; the `costs at least` of an open gap on standard error). Beyond `bounds.relaxed`, it holds only under `route`. |
 | `bounds` | Every bound computed, below. |
 | `balanced_below_front` | `true`, `false` or `null`, below. |
 | `price` | `null` unless `kind` is `price` or `price-central`; then `{level, denominator, prices, bound, central}`: the level $M_{k+1} - 1$ in time units, the denominator $q$, the number of priced flights, the bound $\lceil (p V + t \rho)/q \rceil$ that the certificate's checkers recompute, and `central`, true exactly when `kind` is `price-central`: the bound is then evaluated on the listed central flights (`price_central.flights`), not on the least table. |
+| `split` | `null` unless a tree of case splits given with `--splits` certifies the gap (`kind` is then `split`); then `{level, cases, depth, bound}`: the level $M_{k+1} - 1$ in time units, the number of leaves of the tree, its longest chain of branches, and the least bound of its leaves, which the certificate's checkers recompute (Theorem 8.15). |
 | `open_reason` | `null` unless the gap is open (`kind` `open`). `"incomplete"`: the exact balanced program gave up or did not run (a limit, or the refinement time ran out). `"unscheduled"`: it finished below the cost, but no schedule found fits the gap. The reasons of standard error. |
 
 `bounds` (values at `level`):

@@ -54,9 +54,40 @@ bool BracketResult::exact() const
     if(upper.empty() || !(fastestLower == upper.front().makespan || fastestByWork() || fastestPrice))
         return false;
     for(std::size_t i = 0; i < gapProof.size(); ++i)
-        if(gapProof[i] == GapProof::Open && !(i < gapPrice.size() && gapPrice[i]))
+        if(gapProof[i] == GapProof::Open && !(i < gapPrice.size() && gapPrice[i]) && !bySplit(i))
             return false;
     return true;
+}
+
+std::size_t applySplits(const Instance& instance, BracketResult& result, const std::vector<SplitProof>& proofs)
+{
+    result.gapSplit.assign(result.gapProof.size(), std::nullopt);
+    if(proofs.empty() || result.onePlane())
+        return 0;
+    const FlightAssumptions flights = checkFlights(instance);
+    if(!flights.hubTriangles)
+        return 0;
+    const bool dominated = flights.schedDominated();
+    std::size_t certified = 0;
+    for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+    {
+        const bool proved = result.gapProof[i] == GapProof::Relaxed || (dominated && result.gapProof[i] != GapProof::Open);
+        if(proved || (i < result.gapPrice.size() && result.gapPrice[i]))
+            continue;
+        for(const SplitProof& proof : proofs)
+        {
+            if(proof.level != result.upper[i + 1].makespan - 1)
+                continue;
+            const SplitEvaluation e = evaluateSplit(instance, proof);
+            if(e.verified && e.bound >= result.upper[i].cost)
+            {
+                result.gapSplit[i] = proof;
+                ++certified;
+                break;
+            }
+        }
+    }
+    return certified;
 }
 
 bool BracketResult::usesPriceCentral() const

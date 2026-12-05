@@ -215,8 +215,71 @@ struct PriceEvaluation
 /// With `listed`, the evaluation is on listedFlights(instance, listed), the
 /// table of a certificate that lists these central flights (the kind
 /// `price-central`).
+///
+/// With `charge` (one integer per city), the weight of a flight that lands in
+/// the city x is q c(x) - mu(a, x) + charge[x]: the price bound with charges
+/// on the landings (Proposition 8.14; landWeight in Lean), which evaluateSplit
+/// uses for the leaves of a tree of case splits. `value` and `bound` are then
+/// those of the charged weights, before the correction of the leaf.
 [[nodiscard]] PriceEvaluation evaluatePrice(const Instance& instance, const PriceProof& proof, bool costs,
-                                            const std::vector<CentralEntry>& listed = {});
+                                            const std::vector<CentralEntry>& listed = {}, const std::vector<std::int64_t>* charge = nullptr);
+
+// ---------------------------------------------------------------------------
+// Case splits on the landings of the cities (Proposition 8.14, Theorem 8.15;
+// in Lean, SplitTree, treeBound and CentralCert.checkSplit_sound_listed).
+//
+// The price bound holds for fractional plans, so it can stay below the cost
+// of every plan. The number of landings of a plan in a city is a natural
+// number: a branch of a tree names a city x and a number k, and splits the
+// plans into those with at most k landings in x and those with at least
+// k + 1; the two cases cover every plan. A leaf closes its case, the plans
+// whose landings are in a box (a range lo..hi per city, hi possibly absent),
+// by a price bound whose weights carry a charge ch(x) on every flight that
+// lands in x: for every plan of makespan at most the level,
+//   p V(M, C_G) + t rho(C_G) <= q cost + sum_x ch(x) landings(x),
+// and for a plan of the box ch(x) landings(x) <= ch(x) k(x), with k(x) = hi(x)
+// if ch(x) >= 0 and lo(x) otherwise (a city with ch(x) > 0 needs an upper
+// end). The bound of a leaf is ceil((p V + t rho - sum_x ch(x) k(x)) / q), and
+// the bound of a tree is the least bound of its leaves.
+// ---------------------------------------------------------------------------
+
+/// A tree of case splits. A leaf: the denominator, the charges (city 0-based,
+/// charge), the prices. A branch: the city (0-based), k, and two children: the
+/// plans with at most k landings in the city, then those with at least k + 1.
+struct SplitTree
+{
+    bool leaf = true;
+    std::int64_t q = 1;
+    std::vector<std::pair<int, std::int64_t>> charges;
+    std::vector<FlightPrice> prices;
+    int city = 0;
+    std::int64_t k = 0;
+    std::vector<SplitTree> children;
+};
+
+/// One use of a tree of case splits, as a certificate states it (the kind `split`).
+struct SplitProof
+{
+    Time level = 0;
+    SplitTree tree;
+};
+
+/// The checker's evaluation of a tree of case splits.
+struct SplitEvaluation
+{
+    bool verified = false;  ///< every leaf verifies (evaluatePrice on the charged weights, q >= 1, a city with a positive charge has an upper end)
+    std::string error;      ///< why not, when not verified
+    Cost bound = 0;         ///< the least bound of the leaves (kInfCost if none is finite); 0 when not verified
+    int leaves = 0;         ///< number of leaves
+    int depth = 0;          ///< longest chain of branches
+};
+
+/// Evaluates a tree of case splits on listedFlights(instance, listed) (the
+/// least table that (T) allows without entries), as both checkers do
+/// (treeBound in Lean): the box of all plans at the root, restricted at each
+/// branch, and at each leaf evaluatePrice with the leaf's charges. Exact 64-bit
+/// arithmetic: an overflow makes the evaluation unverified.
+[[nodiscard]] SplitEvaluation evaluateSplit(const Instance& instance, const SplitProof& proof, const std::vector<CentralEntry>& listed = {});
 
 /// Limits of the price search of the solver (searchPrices).
 struct PriceSearchOptions
