@@ -718,6 +718,26 @@ lean_partial = "ZenoFront.ThreadExamples.wayShortest_of_forall_mem, ZenoFront.Th
 paper        = "Example 5.33, doc/theory/exact-front.md §5"
 created      = "2026-12-05"
 
+[claims.def-graph-thread-config]
+label        = "Definition 5.34"
+kind         = "definition"
+statement    = "Definition 5.34 (thread configurations on a flight graph): Let U be a flight graph and p, r ≥ 0. A walk of U from a with the landings x_1, …, x_m is made of the flights a → x_1 → … → x_m of U; it ends in x_m (in a if m = 0), lasts the sum of their durations, and is a simple path if a, x_1, …, x_m are distinct. A thread configuration on U for p planes and r return routes consists of, for every route, a list of cities y_1, …, y_{m−1}, m ≥ 1 (the route is C_G → y_1 → … → y_{m−1} → C_I and its flights are e_i = (y_{i−1} → y_i)); for every plane, its block, a list of flights; and for every plane and every j ≥ 0 the landings of its way to its (j + 1)-th flight (to C_G after its last one). It is valid on U if the cities of every route are distinct, every flight of every route is a flight of U and is in exactly one block, once, and every way is a simple path of U from C_I (from the destination of the previous flight of the block) that ends at the origin of the next flight (in C_G after the last one). A timetable gives every flight a departure with |W_1| ≤ dep(f_1) and dep(f_i) + ℓ(f_i) + |W_{i+1}| ≤ dep(f_{i+1}) along every block and dep(e_{i+1}) ≤ dep(e_i) + ℓ_i along every route; its latest arrival is the latest arrival of a plane in C_G; the makespan of the configuration is the least latest arrival over its timetables, attained when finite. The landings are the cities of the routes and the cities among the landings of the ways. 𝒯_U is the set of the points (cost, latest arrival) of the valid configurations with a timetable. Lean form: a way is the list of its landings; the flights of the routes are read on a thread configuration of Definition 5.23 without plane."
+status       = "math.machine-checked"
+lean         = "ZenoFront.FlightGraph.IsWalk, ZenoFront.walkEnd, ZenoFront.FlightGraph.IsWay, ZenoFront.GThreadConfig, ZenoFront.GThreadConfig.Valid, ZenoFront.GThreadConfig.IsTimetable, ZenoFront.GThreadConfig.arrival, ZenoFront.GThreadConfig.makespan, ZenoFront.GThreadConfig.landings, ZenoFront.GThreadConfig.cost, ZenoFront.gThreadPoints"
+lean_partial = "ZenoFront.wayCities, ZenoFront.GThreadConfig.skel, ZenoFront.GThreadConfig.orig, ZenoFront.GThreadConfig.dest, ZenoFront.GThreadConfig.flights, ZenoFront.GThreadConfig.len, ZenoFront.GThreadConfig.WaysOK, ZenoFront.GThreadConfig.BlockOK, ZenoFront.GThreadConfig.blockArr, ZenoFront.GThreadConfig.blockLandings, ZenoFront.GThreadConfig.IsTimetable.makespan_le, ZenoFront.GThreadConfig.exists_isTimetable_of_makespan_eq, ZenoFront.GThreadConfig.IsTimetable.min"
+paper        = "Definition 5.34, doc/theory/exact-front.md §5; Definition 4.1 of doc/theory/general-graphs.md"
+created      = "2026-12-05"
+
+[claims.thm-graph-config-plan]
+label        = "Theorem 5.35"
+kind         = "theorem"
+statement    = "Theorem 5.35 (a thread configuration on a flight graph is flown by a plan): Let U be a flight graph, p, r ≥ 0 and t = p + r. A thread configuration that is valid on U, with a timetable, is flown by a feasible plan of U with p planes and t passengers whose central landings are the landings of the configuration, so that its cost is that of the configuration, and whose makespan is the latest arrival of the timetable. So 𝒯_U ⊆ 𝒜_U. Nothing is assumed on U: it may be directed, lack any flight, have flights between the hubs and flights of duration 0."
+status       = "math.machine-checked"
+lean         = "ZenoFront.GThreadConfig.exists_plan, ZenoFront.gThreadPoints_subset_gAchievable"
+lean_partial = "ZenoFront.pathLegs, ZenoFront.GThreadConfig.blockLegs, ZenoFront.GThreadConfig.plan, ZenoFront.GThreadConfig.Valid.gPlaneFeasible_plan, ZenoFront.GThreadConfig.planLandings_plan, ZenoFront.GThreadConfig.planMakespan_plan, ZenoFront.GThreadConfig.Valid.isWay_way, ZenoFront.GThreadConfig.Valid.next, ZenoFront.GThreadConfig.Valid.paxOf, ZenoFront.GThreadConfig.Valid.segLegs_spec, ZenoFront.GThreadConfig.Valid.pax_plan"
+paper        = "Theorem 5.35, doc/theory/exact-front.md §5; Theorem 4.2(a) of doc/theory/general-graphs.md"
+created      = "2026-12-05"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

@@ -68,6 +68,8 @@
 | [Example 5.31 (an instance with a zero flight)](#node-example-5-31) | [machine-checked]{.badge .ok} | §5 | `ex-thread-zero-flight` |
 | [Theorem 5.32 (what the proof uses of the triangle inequality)](#node-theorem-5-32) | [machine-checked]{.badge .ok} | §5 | `thm-thread-way-shortest` |
 | [Example 5.33 (every way is a shortest route, (AΔ) and (T) fail)](#node-example-5-33) | [machine-checked]{.badge .ok} | §5 | `ex-thread-asym-ways` |
+| [Definition 5.34 (thread configurations on a flight graph)](#node-definition-5-34) | [Lean definition]{.badge .ok} | §5 | `def-graph-thread-config` |
+| [Theorem 5.35 (a thread configuration on a flight graph is flown by a plan)](#node-theorem-5-35) | [machine-checked]{.badge .ok} | §5 | `thm-graph-config-plan` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |

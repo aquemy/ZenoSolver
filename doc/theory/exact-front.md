@@ -2897,6 +2897,133 @@ passengers, by Theorem 5.32(a).
 *Proof.* Theorem 5.32(d) with the durations of the shortest routes for $\psi$, which the kernel
 checks. $\square$
 
+**Definition 5.34 (thread configurations on a flight graph).** Let $U$ be a flight graph (Definition
+5.8) and $p, r \ge 0$. A *walk* of $U$ from a location $a$ with the *landings* $x_1, \dots, x_m$, $m
+\ge 0$, is made of the flights $a \to x_1$, $x_1 \to x_2$, …, $x_{m-1} \to x_m$ of $U$; it *ends* in
+$x_m$ (in $a$ if $m = 0$), its duration $|W|$ is the sum of the durations of its flights, and it is a
+*simple path* if $a, x_1, \dots, x_m$ are distinct. A *thread configuration on $U$* for $p$ planes and
+$r$ *return routes* consists of
+
+* for every route $k < r$, a list of cities $y^k_1, \dots, y^k_{m_k - 1}$, $m_k \ge 1$: the route is
+  $C_G = y^k_0 \to y^k_1 \to \dots \to y^k_{m_k - 1} \to y^k_{m_k} = C_I$, and its *flights* are $e^k_i
+  = (y^k_{i-1} \to y^k_i)$, $1 \le i \le m_k$, of durations $\ell^k_i$;
+* for every plane, its *block*: a list of flights, those it flies, in order;
+* for every plane and every $j \ge 0$, a list of locations: the landings of the *way* of the plane to
+  its $(j + 1)$-th flight (to $C_G$, after its last one).
+
+It is *valid on $U$* if the cities of every route are distinct, every flight of every route is a flight
+of $U$, every flight of every route is in exactly one block, once, and, for every plane, with the block
+$(f_1, \dots, f_j)$, its way $W_i$, $1 \le i \le j + 1$, is a simple path of $U$ from $a_i$ that ends in
+$b_i$, where $a_1 = C_I$, $a_i = v(f_{i-1})$ for $i \ge 2$, $b_i = o(f_i)$ for $i \le j$ and $b_{j+1} =
+C_G$ ($o(f)$ and $v(f)$ are the origin and the destination of $f$). A *timetable* gives every flight
+$f$ a departure $\mathrm{dep}(f)$ such that, for every block,
+$$|W_1| \le \mathrm{dep}(f_1),\qquad \mathrm{dep}(f_i) + \ell(f_i) + |W_{i+1}| \le
+\mathrm{dep}(f_{i+1}) \quad (1 \le i < j),$$
+and, for every route, $\mathrm{dep}(e^k_{i+1}) \le \mathrm{dep}(e^k_i) + \ell^k_i$ for $1 \le i <
+m_k$. The plane of the block arrives in $C_G$ at $\mathrm{dep}(f_j) + \ell(f_j) + |W_{j+1}|$, and a
+plane with an empty block at $|W_1|$. The *latest arrival* of a timetable is the latest of these; the
+*makespan* of the configuration is the least latest arrival over its timetables ($\infty$ if it has
+none), and it is attained when finite. The *landings* of the configuration are the cities $y^k_i$, $1
+\le i < m_k$, of its routes and the cities among the landings of its ways; its *cost* is their cost.
+$\mathcal T_U$ is the set of the points (cost, latest arrival) of the thread configurations that are
+valid on $U$ and have a timetable.
+
+*Lean:* `FlightGraph.IsWalk`, `walkEnd`, `FlightGraph.IsWay`, `wayCities`, `GThreadConfig`,
+`GThreadConfig.skel`, `GThreadConfig.orig`, `GThreadConfig.dest`, `GThreadConfig.flights`,
+`GThreadConfig.len`, `GThreadConfig.WaysOK`, `GThreadConfig.Valid`, `GThreadConfig.BlockOK`,
+`GThreadConfig.blockArr`, `GThreadConfig.IsTimetable`, `GThreadConfig.arrival`,
+`GThreadConfig.makespan`, `GThreadConfig.blockLandings`, `GThreadConfig.landings`,
+`GThreadConfig.cost`, `gThreadPoints`, `GThreadConfig.IsTimetable.makespan_le`,
+`GThreadConfig.exists_isTimetable_of_makespan_eq`, `GThreadConfig.IsTimetable.min`
+(Threads/GraphConfig.lean).
+
+Against Definition 5.23. A way is a simple path of $U$, of any length, in place of a direct flight or
+of the two flights through a city, and all its landings are counted. A way may pass through a hub. A
+route may have no city: it is then the single flight $C_G \to C_I$, which must be a flight of $U$ (a
+network has no such flight, and Definition 5.23 asks for a city). A way without flight has no landing:
+it goes from a location to itself. In Lean a way is the list of its landings, and the flights of the
+routes, their origins and their destinations are read on the routes as in Definition 5.23
+(`GThreadConfig.skel`). The definition is that of the working paper `doc/theory/general-graphs.md`
+(its Definition 4.1).
+
+**Theorem 5.35 (a thread configuration on a flight graph is flown by a plan).** Let $U$ be a flight
+graph, $p, r \ge 0$ and $t = p + r$. A thread configuration that is valid on $U$, with a timetable, is
+flown by a feasible plan of $U$ with $p$ planes and $t$ passengers whose central landings are the
+landings of the configuration, so that its cost is that of the configuration, and whose makespan is
+the latest arrival of the timetable. So $\mathcal T_U \subseteq \mathcal A_U$. Nothing is assumed on
+$U$: it may be directed, lack any flight, have flights between the hubs and flights of duration 0.
+
+*Lean:* `pathLegs`, `GThreadConfig.blockLegs`, `GThreadConfig.plan`,
+`GThreadConfig.Valid.gPlaneFeasible_plan`, `GThreadConfig.planLandings_plan`,
+`GThreadConfig.planMakespan_plan` (Threads/GraphPlan.lean); `GThreadConfig.Valid.next`,
+`GThreadConfig.Valid.paxOf`, `GThreadConfig.Valid.pax_plan`, `GThreadConfig.exists_plan`,
+`gThreadPoints_subset_gAchievable` (Threads/GraphPax.lean).
+
+*Proof.* The proof is part (a) of the proof of Theorem 5.24, steps A1 to A3, with ways of any length;
+it is the one that the Lean files check, and each step names its declarations. Let $K$ be a
+configuration valid on $U$ and $\mathrm{dep}$ a timetable.
+
+*Step A1′ (the legs of a plane).* The legs of a walk from $a$ with the landings $x_1, \dots, x_m$ that
+starts at $\sigma$ are the legs $a \to x_1$, $x_1 \to x_2$, …, each leaving when the previous one
+arrives, the first at $\sigma$, and each lasting the duration of its flight. They are a route from $a$
+at $\sigma$ that ends where the walk ends, at $\sigma + |W|$; they are flights of $U$; and their
+central landings are the cities among $x_1, \dots, x_m$. Let $(f_1, \dots, f_j)$ be the block of a
+plane and $a_i$, $b_i$ as in Definition 5.34; let $\sigma_1 = 0$ and $\sigma_i = \mathrm{dep}(f_{i-1})
++ \ell(f_{i-1})$ for $i \ge 2$. The plane flies the legs of its way $W_1$ from $\sigma_1$, the leg of
+$f_1$ from $\mathrm{dep}(f_1)$ to $\mathrm{dep}(f_1) + \ell(f_1)$, the legs of $W_2$ from $\sigma_2$,
+and so on, and the legs of $W_{j+1}$ at the end. By validity $W_i$ is a walk of $U$ from $a_i$ that
+ends in $b_i$, and every flight of a block is a flight of a route, hence of $U$: every leg of the plane
+is a flight of $U$. The block inequalities say $\sigma_i + |W_i| \le \mathrm{dep}(f_i)$ for $i \le j$:
+the legs of the plane are a route from $C_I$ at time 0, it ends in $C_G$ at $\sigma_{j+1} +
+|W_{j+1}|$, the arrival of the plane in Definition 5.34, and it lands in the cities that the definition
+lists. That the ways and the routes repeat no location is not used.
+
+*Lean:* `pathLegs`, `isRoute_pathLegs`, `finalLoc_pathLegs`, `endTime_pathLegs`,
+`flies_of_mem_pathLegs`, `routeLandings_pathLegs`, `GThreadConfig.blockLegs`, `GThreadConfig.plan`,
+`GThreadConfig.flies_of_mem_blockLegs`, `GThreadConfig.isRoute_blockLegs`,
+`GThreadConfig.finalLoc_blockLegs`, `GThreadConfig.endTime_blockLegs`,
+`GThreadConfig.routeLandings_blockLegs`, `GThreadConfig.Valid.gPlaneFeasible_plan`,
+`GThreadConfig.planLandings_plan`, `GThreadConfig.planMakespan_plan` (GraphPlan.lean);
+`GThreadConfig.Valid.dur_eq` (GraphConfig.lean).
+
+*Step A2′ (the next way of a passenger).* As step A2. The legs of the flights carry no passenger. Way
+$i$ of a plane is *due* at $\mathrm{dep}(f_i)$ if $i \le j$ and at its end if $i = j + 1$; it is over
+when it is due. The partial map $\nu$ on the ways of all the planes sends a way $W$ that is followed
+by the flight $e^k_{i+1}$, $i \ge 1$, to the way that follows the flight $e^k_i$ in its block. Every
+flight is at one place of one block, so $\nu$ is a partial injection. If $\nu(W) = W'$, then $W$ ends
+at the origin of $e^k_{i+1}$, which is the destination of $e^k_i$, where $W'$ begins, and $W$ is due at
+$\mathrm{dep}(e^k_{i+1}) \le \mathrm{dep}(e^k_i) + \ell^k_i$, when $W'$ starts. A way where $\nu$ is not
+defined ends in $C_G$: it is the last way of a plane, or the flight after it is the first flight of a
+route, which leaves $C_G$. The first way of every plane and the way that follows the last flight
+$e^k_{m_k}$ of every route are $p + r$ different ways; each is a source of $\nu$ and begins in $C_I$
+(the last flight of a route arrives in $C_I$, also when the route is the single flight $C_G \to
+C_I$).
+
+*Lean:* `GThreadConfig.Seg`, `GThreadConfig.wayFrom`, `GThreadConfig.wayStart`, `GThreadConfig.wayTo`,
+`GThreadConfig.wayDue`, `GThreadConfig.wayLegs`, `GThreadConfig.IsTimetable.blockOK_drop`,
+`GThreadConfig.IsTimetable.wayStart_add_pathDur_le`, `GThreadConfig.Valid.waysOK_drop`,
+`GThreadConfig.Valid.isWay_way`, `GThreadConfig.Valid.next`, `GThreadConfig.Valid.next_eq_some`,
+`GThreadConfig.Valid.wayTo_eq_of_next`, `GThreadConfig.Valid.wayTo_eq_cg_of_next_eq_none`,
+`GThreadConfig.Valid.lastSeg`, `GThreadConfig.Valid.lastSeg_spec`, `GThreadConfig.Valid.srcSeg`,
+`GThreadConfig.Valid.srcSeg_injective`, `GThreadConfig.Valid.next_symm_srcSeg`,
+`GThreadConfig.Valid.wayFrom_srcSeg` (GraphPax.lean); `GThreadConfig.Valid.getElem?_inj`,
+`GThreadConfig.Valid.exists_getElem?` (GraphConfig.lean).
+
+*Step A3′ (the passengers).* As step A3. Number the $p + r$ sources by the passengers. The legs of a
+way carry passenger $\pi$ if the way is on the track of the source of $\pi$, and nobody if it is on
+none of these tracks. The legs that carry $\pi$ are the legs of the ways of its track; in the order of
+the track they are a route from $C_I$ at time 0, because each way is a route from its beginning to its
+end that is over when it is due, and the next way of the track begins where it ends, no earlier. A way
+without flight has no leg, and the route goes on with the next way of the track: several such ways may
+follow one another. The track ends at a sink of $\nu$, so the route ends in $C_G$. With step A1′ the
+plan is feasible on $U$, its central landings are those of $K$ and its makespan is the latest arrival
+of the timetable. $\square$
+
+*Lean:* `GThreadConfig.Valid.paxOf`, `GThreadConfig.Valid.paxOf_eq_some`, `GThreadConfig.Valid.paxAt`,
+`GThreadConfig.Valid.segLegs`, `GThreadConfig.Valid.segLegs_spec`, `GThreadConfig.blockLegs_drop`,
+`GThreadConfig.filter_blockLegs_drop`, `GThreadConfig.Valid.pax_plan`, `GThreadConfig.exists_plan`,
+`gThreadPoints_subset_gAchievable` (GraphPax.lean); `isRoute_flatMap_of_isChain` (ConfigPax.lean).
+
 ## 6. Algorithm
 
 The solver and the checkers work at *levels* $T \in \mathbb N$, bounds on the loads $\delta(X_k)$, with
