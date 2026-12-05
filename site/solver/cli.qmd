@@ -5,7 +5,7 @@ subtitle: "The four commands of zeno and every option"
 
 ```text
 zeno [front] [instance options] [--threads N] [--levels MODE] [--plans] [--certificate FILE] [--stats]
-     [--stats-json FILE] [--refine-seconds S] [--switches LIST] [--no-handover]
+     [--stats-json FILE] [--refine-seconds S] [--switches LIST] [--splits FILE] [--no-handover]
 zeno check CERTIFICATE
 zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]
@@ -161,6 +161,13 @@ The other lines, in their order:
   and satisfy (T), and a certificate lists them. The price lines of these bounds end
   `verified on the listed central flights`.
 
+`  case splits (--splits): N trees read, K gaps certified by one (…)`
+: With `--splits FILE` ([below](#splits)): the trees read, and the gaps they certify.
+
+`  gap between makespans M1 and M2 certified by case splits on the landings of the cities (Theorem 8.15): …`
+: One line per gap that only a tree of `--splits` certifies: its bound, its number of cases, and
+  the table it is verified on.
+
 `  unproved gap between makespans M1 and M2: closed by the KIND bound, which needs (A1-NS), or (T) and aligned durations`
 : One line per gap closed by a bound whose assumption the central flights violate.
 
@@ -298,6 +305,50 @@ The denominator is the least that states the prices of the linear program as int
 the supergradient ascent's where the program stopped at its work limit
 ([algorithm](algorithm.qmd#nonsymmetric)).
 
+[**Case splits on the landings.**]{#splits} The price bound
+({{< node "Proposition 3.8" >}}) holds for fractional plans, so on some gaps no prices reach the
+cost to prove, while every plan does. A plan's number of landings in a city, over all its planes,
+is a whole number. A *tree of case splits* uses this: a branch splits the plans by their number of
+landings in a city $x$, at most $k$ or at least $k + 1$, and a leaf closes its case by a price bound
+with charges on the landings ({{< node "Proposition 8.14" >}}). The two cases of a branch cover
+every plan, so a tree closes its gap when every leaf does ({{< node "Theorem 8.15" >}}). `zeno`
+does not search for trees. `--splits FILE` reads them, one per line as `<level> <tree>`, with the
+tree written as in a `split` gap of a certificate ([format](certificates.qmd#specification)).
+`zeno` verifies each tree with the checkers' evaluation on the least central table that (T)
+allows, and uses it for a gap that no bound and no price certifies; a tree that does not reach the
+gap's cost is ignored. Nothing is done when the central flights violate (T), and the option is
+refused on symmetric instances. Experiment E22 finds trees by linear programs outside `zeno`
+([results](../results.qmd#split)). On `lean/test/instances/v2split.dat` ($d = (3, 8)$,
+$\bar d = (7, 4)$, $c = (8, 3)$, a central flight of 10, $t = 3$, $p = 2$), the gap between
+makespans 24 and 26 stays open without a tree:
+
+```sh
+zeno -n 2 -t 3 -p 2 -d lean/test/instances/v2split.dat
+```
+```text
+non-symmetric instance: 3 achieved points; fastest makespan certified; 1 of 2 gaps certified; the front is a bracket
+  …
+  unproved gap between makespans 24 and 26: closed by the balanced bound, which needs (A1-NS), or (T) and aligned durations
+```
+
+`lean/test/instances/v2split.splits` holds one tree at level 25: at most 2 landings in city 1, or
+at least 3, each case closed by a leaf.
+
+```sh
+zeno -n 2 -t 3 -p 2 -d lean/test/instances/v2split.dat --splits lean/test/instances/v2split.splits --certificate split.cert
+```
+```text
+non-symmetric instance: 3 achieved points; fastest makespan certified; 2 of 2 gaps certified; the front is exact, assuming T
+  …
+  case splits (--splits): 1 tree read, 1 gap certified by one (verified on the least central table that the hub triangles (T) allow)
+  …
+  gap between makespans 24 and 26 certified by case splits on the landings of the cities (Theorem 8.15): a plan with makespan < 26 costs at least 27 (achieved: 27; 2 cases, each closed by a price bound with charges on the landings (Proposition 8.14), verified on the least central table that the hub triangles (T) allow; the tree was read from --splits)
+  …
+```
+
+The certificate holds the tree in a gap of the kind `split`, and both checkers verify it
+([below](#check)).
+
 ### Solver options
 
 `--threads N`
@@ -363,6 +414,13 @@ the supergradient ascent's where the program stopped at its work limit
   bound that no certificate can state ([above](#front)). A version 2 certificate lists the central
   flights its plans fly, if any.
 
+`--splits FILE`
+: Non-symmetric instances under the hub triangles (T): read trees of case splits on the landings
+  of the cities from `FILE`, one per line as `<level> <tree>`, and certify with them the gaps that
+  no bound and no price certifies ([above](#splits)). Each tree is verified first; one that does
+  not reach its gap's cost is ignored. `zeno` does not search for trees. Errors:
+  `cannot open FILE`, `--splits is for non-symmetric instances`.
+
 `--stats`
 : Print solver statistics on stderr:
 
@@ -420,7 +478,8 @@ the supergradient ascent's where the program stopped at its work limit
   certified, and one record per gap: the bound that closes it and every bound computed for it.
   For symmetric instances each gap also gives the relaxation $L$ at its level and whether it lies
   below the front there (the gap then needs the forest bound); for non-symmetric ones, the
-  relaxed, roles, Lagrangian and balanced bounds and the search, and the flights facts. The schema
+  relaxed, roles, Lagrangian and balanced bounds and the search, the tree of a `split` gap, and the
+  flights facts. The schema
   and what each field establishes are in
   [`doc/stats-json.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/stats-json.md).
   Standard output carries the front, so `-` is refused. The option changes neither the output
@@ -474,9 +533,19 @@ assumptions the accepted obligations needed. A line follows that explains each o
   `T+AL` are aligned, and rejects it if a pair of cities is crossed.
 
 `T`
-: `fastest work`, the `price` bounds and the `price-central` bounds. The prices of `price` are
-  verified on the least central table that the hub triangles (T) allow; those of `price-central`
-  on the listed central flights, with the least durations that (T) allows for the other pairs.
+: `fastest work`, the `price` bounds, the `price-central` bounds and the `split` bounds. The prices
+  of `price` are verified on the least central table that the hub triangles (T) allow; those of
+  `price-central` on the listed central flights, with the least durations that (T) allows for the
+  other pairs. On a certificate with `split` bounds, the line cites
+  `CentralCert.checkSplit_sound_listed` ({{< node "Theorem 8.15" >}}).
+
+`split: …`
+: The certificate has gaps of the kind `split`: their number and their cases in all. The two cases
+  of a split cover every plan, and each case is closed by a price bound with charges on the
+  landings, verified on the same table as `price` (or `price-central`). The kind needs `T` or
+  `T+AL`: without either, the certificate is rejected (`the split bound needs assumption T or
+  T+AL`), as it is when a tree is not at the level $M_{i+1} - 1$, when a case does not verify, or
+  when the least bound of its cases is below the cost to prove.
 
 `H`
 : The `odd` bounds; `zeno check` tests that the certificate has one plane.

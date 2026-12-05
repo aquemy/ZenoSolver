@@ -21,7 +21,7 @@ $p$ planes and $t$ passengers, all in $C_I$ at time 0. A plane carries at most o
 assume $1 \le p \le t$ where they use it.
 
 ::: {.node-lean}
-Lean: [`Network` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L87-L92), [`Network.duration` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L96-L104)
+Lean: [`Network` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L87-L92), [`Network.duration` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L96-L104)
 :::
 
 ```{=html}
@@ -69,7 +69,7 @@ structure Network (n : ℕ) where
   dc : Fin n → Fin n → ℕ
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 87–92](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L87-L92){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 87–92](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L87-L92){.lean-src}
 
 **Lean** `ZenoFront.Network.duration` [Lean definition]{.badge .ok}
 
@@ -85,7 +85,7 @@ def Network.duration (N : Network n) : Loc n → Loc n → Option ℕ
   | _, _ => none
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 96–104](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L96-L104){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 96–104](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L96-L104){.lean-src}
 
 
 ```{=html}
@@ -122,7 +122,7 @@ route from $C_I$ at time 0, possibly empty; item 3 is unchanged. The makespan is
 a leg (0 for a plane without legs). $\mathcal A'$ is the set of points of the plans of the variant.
 
 ::: {.node-lean}
-Lean: [`Leg` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L74-L82), [`Plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L84-L85), [`Flies` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L106-L108), [`IsRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L110-L114), [`PlaneFeasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L141-L146), [`Feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L155-L160), [`planCost` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L168-L169), [`planMakespan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L171-L172), [`durSum` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/PlanBounds.lean#L169-L170), [`achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L42-L44), [`PlaneFeasibleAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L57-L61), [`FeasibleAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L63-L69), [`achievableAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78)
+Lean: [`Leg` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L74-L82), [`Plan` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L84-L85), [`Flies` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L106-L108), [`IsRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L110-L114), [`PlaneFeasible` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L141-L146), [`Feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L155-L160), [`planCost` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L168-L169), [`planMakespan` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L171-L172), [`durSum` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/PlanBounds.lean#L169-L170), [`achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L42-L44), [`PlaneFeasibleAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L57-L61), [`FeasibleAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L63-L69), [`achievableAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78)
 :::
 
 ```{=html}
@@ -175,7 +175,7 @@ structure Leg (n t : ℕ) where
   deriving DecidableEq, Repr
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 74–82](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L74-L82){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 74–82](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L74-L82){.lean-src}
 
 **Lean** `ZenoFront.Plan` [Lean definition]{.badge .ok}
 
@@ -184,7 +184,7 @@ structure Leg (n t : ℕ) where
 abbrev Plan (n t p : ℕ) := Fin p → List (Leg n t)
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 84–85](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L84-L85){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 84–85](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L84-L85){.lean-src}
 
 **Lean** `ZenoFront.Flies` [Lean definition]{.badge .ok}
 
@@ -194,7 +194,7 @@ def Flies (N : Network n) (ℓ : Leg n t) : Prop :=
   ∃ τ, N.duration ℓ.src ℓ.dst = some τ ∧ ℓ.arr = ℓ.dep + τ
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 106–108](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L106-L108){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 106–108](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L106-L108){.lean-src}
 
 **Lean** `ZenoFront.IsRoute` [Lean definition]{.badge .ok}
 
@@ -206,7 +206,7 @@ def IsRoute : Loc n → ℕ → List (Leg n t) → Prop
   | x, τ, ℓ :: rest => ℓ.src = x ∧ τ ≤ ℓ.dep ∧ IsRoute ℓ.dst ℓ.arr rest
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 110–114](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L110-L114){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 110–114](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L110-L114){.lean-src}
 
 **Lean** `ZenoFront.PlaneFeasible` [Lean definition]{.badge .ok}
 
@@ -219,7 +219,7 @@ structure PlaneFeasible (N : Network n) (legs : List (Leg n t)) : Prop where
   ends : finalLoc .ci legs = .cg
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 141–146](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L141-L146){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 141–146](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L141-L146){.lean-src}
 
 **Lean** `ZenoFront.Feasible` [Lean definition]{.badge .ok}
 
@@ -232,7 +232,7 @@ structure Feasible (N : Network n) (P : Plan n t p) : Prop where
     finalLoc .ci route = .cg
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 155–160](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L155-L160){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 155–160](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L155-L160){.lean-src}
 
 **Lean** `ZenoFront.planCost` [Lean definition]{.badge .ok}
 
@@ -241,7 +241,7 @@ structure Feasible (N : Network n) (P : Plan n t p) : Prop where
 def planCost (c : Fin n → ℕ) (P : Plan n t p) : ℕ := ∑ k, ((P k).map (landCost c)).sum
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 168–169](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L168-L169){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 168–169](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L168-L169){.lean-src}
 
 **Lean** `ZenoFront.planMakespan` [Lean definition]{.badge .ok}
 
@@ -250,7 +250,7 @@ def planCost (c : Fin n → ℕ) (P : Plan n t p) : ℕ := ∑ k, ((P k).map (la
 def planMakespan (P : Plan n t p) : ℕ := Finset.univ.sup fun k => endTime 0 (P k)
 ```
 
-[`lean/ZenoFront/Model/Plan.lean`, lines 171–172](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Plan.lean#L171-L172){.lean-src}
+[`lean/ZenoFront/Model/Plan.lean`, lines 171–172](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Plan.lean#L171-L172){.lean-src}
 
 **Lean** `ZenoFront.durSum` [Lean definition]{.badge .ok}
 
@@ -259,7 +259,7 @@ def planMakespan (P : Plan n t p) : ℕ := Finset.univ.sup fun k => endTime 0 (P
 def durSum (legs : List (Leg n t)) : ℕ := (legs.map fun ℓ => ℓ.arr - ℓ.dep).sum
 ```
 
-[`lean/ZenoFront/Symmetric/PlanBounds.lean`, lines 169–170](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/PlanBounds.lean#L169-L170){.lean-src}
+[`lean/ZenoFront/Symmetric/PlanBounds.lean`, lines 169–170](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/PlanBounds.lean#L169-L170){.lean-src}
 
 **Lean** `ZenoFront.achievable` [Lean definition]{.badge .ok}
 
@@ -269,7 +269,7 @@ def achievable (N : Network n) (c : Fin n → ℕ) (t p : ℕ) : Set (ℕ × ℕ
   {x | ∃ P : Plan n t p, Feasible N P ∧ (planCost c P, planMakespan P) = x}
 ```
 
-[`lean/ZenoFront/Model/Front.lean`, lines 42–44](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L42-L44){.lean-src}
+[`lean/ZenoFront/Model/Front.lean`, lines 42–44](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L42-L44){.lean-src}
 
 **Lean** `ZenoFront.PlaneFeasibleAnywhere` [Lean definition]{.badge .ok}
 
@@ -281,7 +281,7 @@ structure PlaneFeasibleAnywhere (N : Network n) (legs : List (Leg n t)) : Prop w
   route : IsRoute .ci 0 legs
 ```
 
-[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 57–61](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L57-L61){.lean-src}
+[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 57–61](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L57-L61){.lean-src}
 
 **Lean** `ZenoFront.FeasibleAnywhere` [Lean definition]{.badge .ok}
 
@@ -295,7 +295,7 @@ structure FeasibleAnywhere (N : Network n) (P : Plan n t p) : Prop where
     finalLoc .ci route = .cg
 ```
 
-[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 63–69](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L63-L69){.lean-src}
+[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 63–69](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L63-L69){.lean-src}
 
 **Lean** `ZenoFront.achievableAnywhere` [Lean definition]{.badge .ok}
 
@@ -305,7 +305,7 @@ def achievableAnywhere (N : Network n) (c : Fin n → ℕ) (t p : ℕ) : Set (�
   {x | ∃ P : Plan n t p, FeasibleAnywhere N P ∧ (planCost c P, planMakespan P) = x}
 ```
 
-[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 76–78](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78){.lean-src}
+[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 76–78](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78){.lean-src}
 
 
 ```{=html}
@@ -329,7 +329,7 @@ Conversely, a feasible plan with natural-number times, read in $\mathbb K$, sati
 the same cost and makespan.
 
 ::: {.node-lean}
-Lean: [`QFeasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L102-L106), [`QFeasible.floor` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L176-L191), [`qPlanCost_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L194-L196), [`planMakespan_floor_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L224-L241), [`Feasible.toRat` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L274-L303)
+Lean: [`QFeasible` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L102-L106), [`QFeasible.floor` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L176-L191), [`qPlanCost_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L194-L196), [`planMakespan_floor_le` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L224-L241), [`Feasible.toRat` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L274-L303)
 :::
 
 ```{=html}
@@ -366,7 +366,7 @@ structure QFeasible (N : Network n) (P : QPlan 𝕂 n t p) : Prop where
     finalLoc .ci (route.map QLeg.floor) = .cg
 ```
 
-[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 102–106](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L102-L106){.lean-src}
+[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 102–106](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L102-L106){.lean-src}
 
 **Lean** `ZenoFront.QFeasible.floor` [machine-checked]{.badge .ok}
 
@@ -376,7 +376,7 @@ theorem QFeasible.floor {N : Network n} {P : QPlan 𝕂 n t p} (hP : QFeasible N
     Feasible N (floorPlan P) := …
 ```
 
-[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 176–191](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L176-L191){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 176–191](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L176-L191){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.qPlanCost_eq` [machine-checked]{.badge .ok}
 
@@ -385,7 +385,7 @@ theorem qPlanCost_eq (c : Fin n → ℕ) (P : QPlan 𝕂 n t p) :
     planCost c (floorPlan P) = qPlanCost c P := …
 ```
 
-[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 194–196](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L194-L196){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 194–196](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L194-L196){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.planMakespan_floor_le` [machine-checked]{.badge .ok}
 
@@ -395,7 +395,7 @@ theorem planMakespan_floor_le {N : Network n} {P : QPlan 𝕂 n t p} (hP : QFeas
     (planMakespan (floorPlan P) : 𝕂) ≤ qPlanMakespan P := …
 ```
 
-[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 224–241](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L224-L241){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 224–241](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L224-L241){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.toRat` [machine-checked]{.badge .ok}
 
@@ -406,7 +406,7 @@ theorem Feasible.toRat {N : Network n} (c : Fin n → ℕ) {P : Plan n t p} (hP 
       qPlanMakespan (ofPlan 𝕂 P) = (planMakespan P : 𝕂) := …
 ```
 
-[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 274–303](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/RationalPlans.lean#L274-L303){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Extensions/RationalPlans.lean`, lines 274–303](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Extensions/RationalPlans.lean#L274-L303){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}
@@ -433,7 +433,7 @@ theorem Feasible.toRat {N : Network n} (c : Fin n → ℕ) {P : Plan n t p} (hP 
 * (H) the hub triangles: $d_j \le d_i + d_c(i, j)$ and $d_i \le d_c(i, j) + d_j$ for all central $i, j$.
 
 ::: {.node-lean}
-Lean: [`Network.A1` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Converse.lean#L39-L40), [`Network.A1NS` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Scheduled/NonSymmetric.lean#L41-L43), [`Network.ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L53-L59), [`Network.ATriHub` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L61-L65)
+Lean: [`Network.A1` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Converse.lean#L39-L40), [`Network.A1NS` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Scheduled/NonSymmetric.lean#L41-L43), [`Network.ATri` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L53-L59), [`Network.ATriHub` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L61-L65)
 :::
 
 ```{=html}
@@ -477,7 +477,7 @@ condition $a \ne b$ leaves the flights $d_c(i, i)$ free.
 def Network.A1 (N : Network n) : Prop := ∀ i j, N.d i + N.d j ≤ N.dc i j
 ```
 
-[`lean/ZenoFront/Symmetric/Converse.lean`, lines 39–40](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Converse.lean#L39-L40){.lean-src}
+[`lean/ZenoFront/Symmetric/Converse.lean`, lines 39–40](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Converse.lean#L39-L40){.lean-src}
 
 **Lean** `ZenoFront.Network.A1NS` [Lean definition]{.badge .ok}
 
@@ -487,7 +487,7 @@ def Network.A1NS (N : Network n) : Prop :=
   ∀ i j, min (N.d i + N.d j) (N.dbar i + N.dbar j) ≤ N.dc i j
 ```
 
-[`lean/ZenoFront/Scheduled/NonSymmetric.lean`, lines 41–43](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Scheduled/NonSymmetric.lean#L41-L43){.lean-src}
+[`lean/ZenoFront/Scheduled/NonSymmetric.lean`, lines 41–43](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Scheduled/NonSymmetric.lean#L41-L43){.lean-src}
 
 **Lean** `ZenoFront.Network.ATri` [Lean definition]{.badge .ok}
 
@@ -501,7 +501,7 @@ def Network.ATri (N : Network n) : Prop :=
     N.duration a x = some τax → N.duration x b = some τxb → τab ≤ τax + τxb
 ```
 
-[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 53–59](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L53-L59){.lean-src}
+[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 53–59](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L53-L59){.lean-src}
 
 **Lean** `ZenoFront.Network.ATriHub` [Lean definition]{.badge .ok}
 
@@ -513,7 +513,7 @@ def Network.ATriHub (N : Network n) : Prop :=
   ∀ i j : Fin n, N.d j ≤ N.d i + N.dc i j ∧ N.d i ≤ N.dc i j + N.d j
 ```
 
-[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 61–65](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L61-L65){.lean-src}
+[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 61–65](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L61-L65){.lean-src}
 
 
 ```{=html}
@@ -532,7 +532,7 @@ def Network.ATriHub (N : Network n) : Prop :=
 **Lemma 1.5 (hub triangles).** (A1) implies (H), and (AΔ) implies (H).
 
 ::: {.node-lean}
-Lean: [`Network.A1.hub` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L72-L75), [`Network.ATri.hub` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L67-L70)
+Lean: [`Network.A1.hub` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L72-L75), [`Network.ATri.hub` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L67-L70)
 :::
 
 ```{=html}
@@ -562,7 +562,7 @@ the three flights exist. $\square$
 theorem Network.A1.hub {N : Network n} (h : N.A1) : N.ATriHub := …
 ```
 
-[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 72–75](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L72-L75){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 72–75](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L72-L75){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.ATri.hub` [machine-checked]{.badge .ok}
 
@@ -571,7 +571,7 @@ theorem Network.A1.hub {N : Network n} (h : N.A1) : N.ATriHub := …
 theorem Network.ATri.hub {N : Network n} (h : N.ATri) : N.ATriHub := …
 ```
 
-[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 67–70](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/TriSegments.lean#L67-L70){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/TriSegments.lean`, lines 67–70](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/TriSegments.lean#L67-L70){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}
@@ -595,7 +595,7 @@ S$ is the set of the minimal points of $\mathcal S$: the $z \in \mathcal S$ such
 dominated by a listed point, and the listed points are pairwise incomparable.
 
 ::: {.node-lean}
-Lean: [`achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L42-L44), [`achievableAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78), [`IsParetoFront` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L46-L51)
+Lean: [`achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L42-L44), [`achievableAnywhere` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78), [`IsParetoFront` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L46-L51)
 :::
 
 ```{=html}
@@ -624,7 +624,7 @@ def achievable (N : Network n) (c : Fin n → ℕ) (t p : ℕ) : Set (ℕ × ℕ
   {x | ∃ P : Plan n t p, Feasible N P ∧ (planCost c P, planMakespan P) = x}
 ```
 
-[`lean/ZenoFront/Model/Front.lean`, lines 42–44](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L42-L44){.lean-src}
+[`lean/ZenoFront/Model/Front.lean`, lines 42–44](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L42-L44){.lean-src}
 
 **Lean** `ZenoFront.achievableAnywhere` [Lean definition]{.badge .ok}
 
@@ -634,7 +634,7 @@ def achievableAnywhere (N : Network n) (c : Fin n → ℕ) (t p : ℕ) : Set (�
   {x | ∃ P : Plan n t p, FeasibleAnywhere N P ∧ (planCost c P, planMakespan P) = x}
 ```
 
-[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 76–78](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78){.lean-src}
+[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 76–78](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L76-L78){.lean-src}
 
 **Lean** `ZenoFront.IsParetoFront` [Lean definition]{.badge .ok}
 
@@ -647,7 +647,7 @@ structure IsParetoFront {α : Type*} [PartialOrder α] (S : Set α) (F : List α
   antichain : F.Pairwise fun a b => ¬ a ≤ b ∧ ¬ b ≤ a
 ```
 
-[`lean/ZenoFront/Model/Front.lean`, lines 46–51](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L46-L51){.lean-src}
+[`lean/ZenoFront/Model/Front.lean`, lines 46–51](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L46-L51){.lean-src}
 
 
 ```{=html}
@@ -670,7 +670,7 @@ $\mathcal A$ is weakly dominated by a point of $\mathcal B$. (b) A list that is 
 $\mathcal S$ lists exactly the points of $\mathrm{Min}\,\mathcal S$.
 
 ::: {.node-lean}
-Lean: [`minimal_iff_of_dominated` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Achievability.lean#L993-L997), [`minimal_iff_of_subset_of_dominated` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L513-L527), [`IsParetoFront.mem_iff_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L53-L70)
+Lean: [`minimal_iff_of_dominated` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Achievability.lean#L993-L997), [`minimal_iff_of_subset_of_dominated` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L513-L527), [`IsParetoFront.mem_iff_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L53-L70)
 :::
 
 ```{=html}
@@ -708,7 +708,7 @@ theorem minimal_iff_of_dominated {α : Type*} [PartialOrder α] {A B : Set α}
     Minimal (· ∈ A) x ↔ Minimal (· ∈ B) x := …
 ```
 
-[`lean/ZenoFront/Symmetric/Achievability.lean`, lines 993–997](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Achievability.lean#L993-L997){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/Achievability.lean`, lines 993–997](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Achievability.lean#L993-L997){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.minimal_iff_of_subset_of_dominated` [machine-checked]{.badge .ok}
 
@@ -720,7 +720,7 @@ theorem minimal_iff_of_subset_of_dominated {α : Type*} [PartialOrder α] {A A' 
     Minimal (· ∈ A) x ↔ Minimal (· ∈ A') x := …
 ```
 
-[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 513–527](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/Bridge.lean#L513-L527){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/Bridge.lean`, lines 513–527](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/Bridge.lean#L513-L527){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.IsParetoFront.mem_iff_minimal` [machine-checked]{.badge .ok}
 
@@ -730,7 +730,7 @@ theorem IsParetoFront.mem_iff_minimal {α : Type*} [PartialOrder α] {S : Set α
     (h : IsParetoFront S F) (x : α) : x ∈ F ↔ Minimal (· ∈ S) x := …
 ```
 
-[`lean/ZenoFront/Model/Front.lean`, lines 53–70](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L53-L70){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Model/Front.lean`, lines 53–70](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L53-L70){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}
@@ -756,7 +756,7 @@ instance is *aligned* if, for all central cities $x, y$,
 $$\bar d_x \le \bar d_y \quad\text{or}\quad d_y \le d_x.$$
 
 ::: {.node-lean}
-Lean: [`Network.ATriHub2` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L43-L45), [`Network.Aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L39-L41)
+Lean: [`Network.ATriHub2` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L43-L45), [`Network.Aligned` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L39-L41)
 :::
 
 ```{=html}
@@ -799,7 +799,7 @@ def Network.ATriHub2 (N : Network n) : Prop :=
   N.ATriHub ∧ ∀ i j, N.dbar j ≤ N.dbar i + N.dc i j ∧ N.dbar i ≤ N.dc i j + N.dbar j
 ```
 
-[`lean/ZenoFront/Aligned/Aligned.lean`, lines 43–45](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L43-L45){.lean-src}
+[`lean/ZenoFront/Aligned/Aligned.lean`, lines 43–45](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L43-L45){.lean-src}
 
 **Lean** `ZenoFront.Network.Aligned` [Lean definition]{.badge .ok}
 
@@ -809,7 +809,7 @@ def Network.ATriHub2 (N : Network n) : Prop :=
 def Network.Aligned (N : Network n) : Prop := ∀ x y, N.dbar x ≤ N.dbar y ∨ N.d y ≤ N.d x
 ```
 
-[`lean/ZenoFront/Aligned/Aligned.lean`, lines 39–41](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L39-L41){.lean-src}
+[`lean/ZenoFront/Aligned/Aligned.lean`, lines 39–41](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L39-L41){.lean-src}
 
 
 ```{=html}
@@ -829,7 +829,7 @@ def Network.Aligned (N : Network n) : Prop := ∀ x y, N.dbar x ≤ N.dbar y ∨
 every instance is aligned. (c) An instance is aligned iff no pair of central cities is crossed.
 
 ::: {.node-lean}
-Lean: [`Network.ATri.hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L47-L51), [`Network.ATriHub.hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L68-L70), [`Network.aligned_of_sym` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L53-L56), [`Network.aligned_iff_no_crossed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L58-L66)
+Lean: [`Network.ATri.hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L47-L51), [`Network.ATriHub.hub2` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L68-L70), [`Network.aligned_of_sym` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L53-L56), [`Network.aligned_iff_no_crossed` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L58-L66)
 :::
 
 ```{=html}
@@ -862,7 +862,7 @@ holds. (c) "$\bar d_x \le \bar d_y$ or $d_y \le d_x$" is the negation of "$d_x <
 theorem Network.ATri.hub2 {N : Network n} (h : N.ATri) : N.ATriHub2 := …
 ```
 
-[`lean/ZenoFront/Aligned/Aligned.lean`, lines 47–51](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L47-L51){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Aligned/Aligned.lean`, lines 47–51](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L47-L51){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.ATriHub.hub2` [machine-checked]{.badge .ok}
 
@@ -871,7 +871,7 @@ theorem Network.ATri.hub2 {N : Network n} (h : N.ATri) : N.ATriHub2 := …
 theorem Network.ATriHub.hub2 {N : Network n} (hS : N.dbar = N.d) (h : N.ATriHub) : N.ATriHub2 := …
 ```
 
-[`lean/ZenoFront/Aligned/Aligned.lean`, lines 68–70](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L68-L70){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Aligned/Aligned.lean`, lines 68–70](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L68-L70){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.aligned_of_sym` [machine-checked]{.badge .ok}
 
@@ -880,7 +880,7 @@ theorem Network.ATriHub.hub2 {N : Network n} (hS : N.dbar = N.d) (h : N.ATriHub)
 theorem Network.aligned_of_sym {N : Network n} (hS : N.dbar = N.d) : N.Aligned := …
 ```
 
-[`lean/ZenoFront/Aligned/Aligned.lean`, lines 53–56](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L53-L56){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Aligned/Aligned.lean`, lines 53–56](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L53-L56){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Network.aligned_iff_no_crossed` [machine-checked]{.badge .ok}
 
@@ -890,7 +890,7 @@ theorem Network.aligned_iff_no_crossed {N : Network n} :
     N.Aligned ↔ ¬ ∃ x y, N.d x < N.d y ∧ N.dbar y < N.dbar x := …
 ```
 
-[`lean/ZenoFront/Aligned/Aligned.lean`, lines 58–66](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/Aligned.lean#L58-L66){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Aligned/Aligned.lean`, lines 58–66](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Aligned/Aligned.lean#L58-L66){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}
@@ -916,7 +916,7 @@ with $|Y| = m$ and $w(Y) \le T$ ($\infty$ if there is none), and $G = G_d$. $d_{
 $c_{\min}$ are the least and largest durations and the least cost.
 
 ::: {.node-lean}
-Lean: [`Instance.s` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L52-L53), [`Groups` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L65-L66), [`size` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L150-L151), [`load` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L70-L72), [`cost` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L74-L75), [`totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L153-L154), [`Network.emin` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/PlanBounds.lean#L186-L188), [`oneplane` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Bounds/OnePlane.lean#L55-L59), [`minOf` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L74-L76)
+Lean: [`Instance.s` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L52-L53), [`Groups` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L65-L66), [`size` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L150-L151), [`load` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L70-L72), [`cost` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L74-L75), [`totalCost` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L153-L154), [`Network.emin` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/PlanBounds.lean#L186-L188), [`oneplane` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Bounds/OnePlane.lean#L55-L59), [`minOf` ↗](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L74-L76)
 :::
 
 ```{=html}
@@ -941,7 +941,7 @@ theory note, §1.5
 def Instance.s (I : Instance) : ℕ := 2 * I.t - I.p
 ```
 
-[`lean/ZenoFront/Model/Model.lean`, lines 52–53](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L52-L53){.lean-src}
+[`lean/ZenoFront/Model/Model.lean`, lines 52–53](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L52-L53){.lean-src}
 
 **Lean** `ZenoFront.Groups` [Lean definition]{.badge .ok}
 
@@ -950,7 +950,7 @@ def Instance.s (I : Instance) : ℕ := 2 * I.t - I.p
 abbrev Groups (n p : ℕ) := Fin p → Multiset (Fin n)
 ```
 
-[`lean/ZenoFront/Model/Model.lean`, lines 65–66](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L65-L66){.lean-src}
+[`lean/ZenoFront/Model/Model.lean`, lines 65–66](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L65-L66){.lean-src}
 
 **Lean** `ZenoFront.size` [Lean definition]{.badge .ok}
 
@@ -959,7 +959,7 @@ abbrev Groups (n p : ℕ) := Fin p → Multiset (Fin n)
 def size (X : Groups n p) : ℕ := ∑ k, (X k).card
 ```
 
-[`lean/ZenoFront/Model/Model.lean`, lines 150–151](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L150-L151){.lean-src}
+[`lean/ZenoFront/Model/Model.lean`, lines 150–151](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L150-L151){.lean-src}
 
 **Lean** `ZenoFront.load` [Lean definition]{.badge .ok}
 
@@ -969,7 +969,7 @@ serving `Y` without central flights is `2 δ(Y)`. -/
 def load (d : Fin n → ℕ) (Y : Multiset (Fin n)) : ℕ := (Y.map d).sum
 ```
 
-[`lean/ZenoFront/Model/Model.lean`, lines 70–72](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L70-L72){.lean-src}
+[`lean/ZenoFront/Model/Model.lean`, lines 70–72](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L70-L72){.lean-src}
 
 **Lean** `ZenoFront.cost` [Lean definition]{.badge .ok}
 
@@ -978,7 +978,7 @@ def load (d : Fin n → ℕ) (Y : Multiset (Fin n)) : ℕ := (Y.map d).sum
 def cost (c : Fin n → ℕ) (Y : Multiset (Fin n)) : ℕ := (Y.map c).sum
 ```
 
-[`lean/ZenoFront/Model/Model.lean`, lines 74–75](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L74-L75){.lean-src}
+[`lean/ZenoFront/Model/Model.lean`, lines 74–75](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L74-L75){.lean-src}
 
 **Lean** `ZenoFront.totalCost` [Lean definition]{.badge .ok}
 
@@ -987,7 +987,7 @@ def cost (c : Fin n → ℕ) (Y : Multiset (Fin n)) : ℕ := (Y.map c).sum
 def totalCost (c : Fin n → ℕ) (X : Groups n p) : ℕ := ∑ k, cost c (X k)
 ```
 
-[`lean/ZenoFront/Model/Model.lean`, lines 153–154](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Model.lean#L153-L154){.lean-src}
+[`lean/ZenoFront/Model/Model.lean`, lines 153–154](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Model.lean#L153-L154){.lean-src}
 
 **Lean** `ZenoFront.Network.emin` [Lean definition]{.badge .ok}
 
@@ -997,7 +997,7 @@ lasts at least this long. -/
 def Network.emin (N : Network n) (i : Fin n) : ℕ := min (N.d i) (N.dbar i)
 ```
 
-[`lean/ZenoFront/Symmetric/PlanBounds.lean`, lines 186–188](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Symmetric/PlanBounds.lean#L186-L188){.lean-src}
+[`lean/ZenoFront/Symmetric/PlanBounds.lean`, lines 186–188](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Symmetric/PlanBounds.lean#L186-L188){.lean-src}
 
 **Lean** `ZenoFront.oneplane` [Lean definition]{.badge .ok}
 
@@ -1009,7 +1009,7 @@ def oneplane : ℕ → ℕ → WithTop ℕ
   | m + 1, T => oneplaneStep d c (oneplane m) T
 ```
 
-[`lean/ZenoFront/Bounds/OnePlane.lean`, lines 55–59](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Bounds/OnePlane.lean#L55-L59){.lean-src}
+[`lean/ZenoFront/Bounds/OnePlane.lean`, lines 55–59](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Bounds/OnePlane.lean#L55-L59){.lean-src}
 
 **Lean** `ZenoFront.minOf` [Lean definition]{.badge .ok}
 
@@ -1019,7 +1019,7 @@ def minOf (f : Fin n → ℕ) : ℕ :=
   if h : 0 < n then univ.inf' ⟨⟨0, h⟩, mem_univ _⟩ f else 0
 ```
 
-[`lean/ZenoFront/Model/Front.lean`, lines 74–76](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Model/Front.lean#L74-L76){.lean-src}
+[`lean/ZenoFront/Model/Front.lean`, lines 74–76](https://github.com/aquemy/ZenoSolver/blob/0e46a1bf7c981e19f82cc05492c919abd71caab7/lean/ZenoFront/Model/Front.lean#L74-L76){.lean-src}
 
 
 ```{=html}
