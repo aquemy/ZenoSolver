@@ -182,6 +182,139 @@ theorem Network.ATri.hop_add_le_endTime (hA : N.ATri) {L : List (Leg n t)} {a b 
       simpa [Network.duration, Network.away] using this
     · exact absurd rfl ha
 
+/-- **Every way of a thread configuration is a shortest route**: a route of flights from `a`,
+other than `C_G`, to `b`, other than `C_I`, lasts at least `Network.hop z a b`, where `z` is the
+city of its first landing. This is what Theorem 3.2(b) of the thread paper uses of the triangle
+inequality. -/
+def Network.WayShortest (N : Network n) : Prop :=
+  ∀ (t : ℕ) (L : List (Leg n t)) (a b : Loc n) (τ : ℕ) (z : Fin n), (∀ ℓ ∈ L, Flies N ℓ) →
+    IsRoute a τ L → finalLoc a L = b → a ≠ .cg → b ≠ .ci →
+    (a = .ci → b = .cg → ∃ ℓ rest, L = ℓ :: rest ∧ ℓ.dst = .city z) →
+    τ + N.hop z a b ≤ endTime τ L
+
+/-- (AΔ) implies that every way is a shortest route. -/
+theorem Network.ATri.wayShortest (hA : N.ATri) : N.WayShortest :=
+  fun _ _ _ _ _ z hfl hr hfin ha hb hz => hA.hop_add_le_endTime hfl hr hfin ha hb z hz
+
+/-- **What "every way is a shortest route" says of a triangle**: the triangle inequality for
+the flights `a → b` that neither leave `C_G` nor arrive in `C_I`. -/
+theorem Network.WayShortest.le_add (hW : N.WayShortest) {a x b : Loc n} {u v w : ℕ}
+    (hab : a ≠ b) (ha : a ≠ .cg) (hb : b ≠ .ci) (h₁ : N.duration a b = some u)
+    (h₂ : N.duration a x = some v) (h₃ : N.duration x b = some w) : u ≤ v + w := by
+  obtain ⟨z⟩ : Nonempty (Fin n) := by
+    rcases a with _ | i | _
+    · rcases b with _ | j | _
+      · exact absurd rfl hb
+      · exact ⟨j⟩
+      · cases h₁
+    · exact ⟨i⟩
+    · exact absurd rfl ha
+  have h := hW 0 [⟨a, x, 0, v, none⟩, ⟨x, b, v, v + w, none⟩] a b 0 z
+    (by
+      intro ℓ hℓ
+      rcases List.mem_cons.mp hℓ with rfl | hℓ
+      · exact ⟨v, h₂, by simp⟩
+      · obtain rfl := List.mem_singleton.mp hℓ
+        exact ⟨w, h₃, rfl⟩)
+    ⟨rfl, le_rfl, rfl, le_rfl, trivial⟩ rfl ha hb
+    (fun ha' hb' => by
+      rw [ha', hb'] at h₁
+      cases h₁)
+  simp only [Network.hop, hab, ↓reduceIte, h₁, endTime_cons, endTime_nil] at h
+  omega
+
+/-- The halves of the hub triangles (T) that "every way is a shortest route" gives: the flight
+from `C_I` to a city and the flight from a city to `C_G` are no longer than through another
+city. -/
+theorem Network.WayShortest.hub_half (hW : N.WayShortest) (i j : Fin n) :
+    N.d j ≤ N.d i + N.dc i j ∧ N.dbar i ≤ N.dc i j + N.dbar j := by
+  by_cases hij : i = j
+  · subst hij
+    exact ⟨Nat.le_add_right _ _, Nat.le_add_left _ _⟩
+  · exact ⟨hW.le_add (a := .ci) (x := .city i) (b := .city j) (by simp) (by simp) (by simp)
+        rfl rfl rfl,
+      hW.le_add (a := .city i) (x := .city j) (b := .cg) (by simp) (by simp) (by simp)
+        rfl rfl rfl⟩
+
+/-- With a symmetric central table the duration of a flight does not depend on its direction. -/
+theorem Network.duration_comm (hs : ∀ i j, N.dc i j = N.dc j i) (a b : Loc n) :
+    N.duration a b = N.duration b a := by
+  rcases a with _ | i | _ <;> rcases b with _ | j | _ <;> simp [Network.duration, hs]
+
+/-- **With a symmetric central table, "every way is a shortest route" is (AΔ)**: the weaker
+hypothesis gains nothing there. -/
+theorem Network.WayShortest.aTri_of_symm (hW : N.WayShortest)
+    (hs : ∀ i j, N.dc i j = N.dc j i) : N.ATri := by
+  intro a x b hab u v w h₁ h₂ h₃
+  by_cases ha : a = .cg
+  · subst ha
+    rw [N.duration_comm hs] at h₁ h₂ h₃
+    have := hW.le_add (Ne.symm hab) (Ne.symm hab) (by simp) h₁ h₃ h₂
+    omega
+  by_cases hb : b = .ci
+  · subst hb
+    rw [N.duration_comm hs] at h₁ h₂ h₃
+    have := hW.le_add (Ne.symm hab) (by simp) hab h₁ h₃ h₂
+    omega
+  · exact hW.le_add hab ha hb h₁ h₂ h₃
+
+/-- A function that decreases by at most the duration along every flight bounds the duration of
+a route from below. -/
+theorem add_le_endTime_of_potential (φ : Loc n → ℕ)
+    (hφ : ∀ x y δ, N.duration x y = some δ → φ x ≤ δ + φ y) :
+    ∀ (L : List (Leg n t)) (x : Loc n) (τ : ℕ), (∀ ℓ ∈ L, Flies N ℓ) → IsRoute x τ L →
+    τ + φ x ≤ endTime τ L + φ (finalLoc x L)
+  | [], _, _, _, _ => le_rfl
+  | ℓ :: L, x, τ, hfl, hr => by
+    obtain ⟨δ, hδ, harr⟩ := hfl ℓ List.mem_cons_self
+    obtain ⟨rfl, hτ, hr'⟩ := hr
+    have ih := add_le_endTime_of_potential φ hφ L ℓ.dst ℓ.arr
+      (fun m hm => hfl m (List.mem_cons_of_mem _ hm)) hr'
+    have := hφ _ _ _ hδ
+    rw [endTime_cons, finalLoc_cons]
+    omega
+
+/-- **A certificate that every way is a shortest route**: for every location `b` a function
+`ψ b`, `0` at `b`, that decreases by at most the duration along every flight, is at least the
+duration of every flight to `b` that does not leave `C_G`, and at least `d̄ z` at every city
+`z` for `b = C_G`. (The distances to `b` are such functions when the hypothesis holds.) -/
+theorem Network.wayShortest_of_potential (ψ : Loc n → Loc n → ℕ)
+    (hstep : ∀ b x y δ, N.duration x y = some δ → ψ b x ≤ δ + ψ b y) (hself : ∀ b, ψ b b = 0)
+    (hdir : ∀ a b u, a ≠ .cg → b ≠ .ci → N.duration a b = some u → u ≤ ψ b a) :
+    N.WayShortest := by
+  intro t L a b τ z hfl hr hfin ha hb hz
+  have key := add_le_endTime_of_potential (ψ b) (hstep b) L a τ hfl hr
+  rw [hfin, hself] at key
+  unfold Network.hop
+  split_ifs with hab
+  · exact le_endTime L a τ hr fun ℓ hℓ => by
+      obtain ⟨δ, -, h⟩ := hfl ℓ hℓ
+      omega
+  rcases b with _ | y | _
+  · exact absurd rfl hb
+  · have := hdir a (.city y) _ ha hb (Network.toward_eq_duration hab)
+    rw [Network.toward_eq_duration hab]
+    dsimp only
+    omega
+  · rcases a with _ | x | _
+    · obtain ⟨ℓ, rest, rfl, hdst⟩ := hz rfl rfl
+      obtain ⟨δ, hδ, harr⟩ := hfl ℓ List.mem_cons_self
+      obtain ⟨hsrc, hτ, hr'⟩ := hr
+      rw [hsrc, hdst] at hδ
+      rw [hdst] at hr'
+      rw [finalLoc_cons, hdst] at hfin
+      have h₁ := add_le_endTime_of_potential (ψ .cg) (hstep .cg) rest (.city z) ℓ.arr
+        (fun m hm => hfl m (List.mem_cons_of_mem _ hm)) hr'
+      rw [hfin, hself] at h₁
+      have h₂ := hdir (.city z) .cg _ (by simp) (by simp) rfl
+      have hδ' : δ = N.d z := (Option.some.inj hδ).symm
+      simp only [Network.duration, endTime_cons] at h₂ ⊢
+      omega
+    · have := hdir (.city x) .cg _ ha hb rfl
+      simp only [Network.duration] at this ⊢
+      omega
+    · exact absurd rfl ha
+
 /-- A route that ends in a city other than its origin lands there. -/
 theorem mem_routeLandings_of_finalLoc {y : Fin n} : ∀ (L : List (Leg n t)) (x : Loc n),
     finalLoc x L = .city y → x ≠ .city y → y ∈ routeLandings L

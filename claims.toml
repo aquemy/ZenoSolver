@@ -698,6 +698,26 @@ lean_partial = "ZenoFront.ThreadExamples.zeroAcyclic_of_forall_mem, ZenoFront.Th
 paper        = "Example 5.31, doc/theory/exact-front.md §5"
 created      = "2026-12-05"
 
+[claims.thm-thread-way-shortest]
+label        = "Theorem 5.32"
+kind         = "theorem"
+statement    = "Theorem 5.32 (what the proof uses of the triangle inequality): Say that every way is a shortest route, (W), if every route of flights from a location a ≠ C_G to a location b ≠ C_I lasts at least h_z(a, b), z the city of its first landing (nothing if a = b, the duration of the flight a → b if there is one, w_z from C_I to C_G). (a) Under (W), if the flights of duration 0 between different locations form no closed walk, the conclusions of Theorem 5.24(b), Corollary 5.25 and Theorem 5.28(c) hold for p planes and t = p + r passengers. (b) (AΔ) implies (W). (c) (W) implies dur(a, b) ≤ dur(a, x) + dur(x, b) for all flights with a ≠ b, a ≠ C_G, b ≠ C_I, in particular d_j ≤ d_i + dc(i, j) and d̄_i ≤ dc(i, j) + d̄_j; with a symmetric central table (W) implies (AΔ). (d) (W) holds if for every location b some ψ_b has ψ_b(b) = 0, decreases by at most the duration along every flight, and is at least the duration of every flight a → b with a ≠ C_G and b ≠ C_I. Under (T) alone Theorem 5.24(b) is not proved and no counterexample is known. Lean form: Network.WayShortest quantifies over the routes of legs of the note; the theorems take Network.WayShortest and Network.ZeroAcyclic."
+status       = "math.machine-checked"
+lean         = "ZenoFront.Network.WayShortest, ZenoFront.Network.ATri.wayShortest, ZenoFront.Network.WayShortest.le_add, ZenoFront.Network.WayShortest.hub_half, ZenoFront.Network.WayShortest.aTri_of_symm, ZenoFront.Network.wayShortest_of_potential, ZenoFront.Feasible.exists_threadConfig_of_wayShortest, ZenoFront.minimal_achievable_iff_threadPoints_of_wayShortest, ZenoFront.isParetoFront_achievable_iff_threadPoints_of_wayShortest, ZenoFront.isParetoFront_achievable_threadFront_of_wayShortest"
+lean_partial = "ZenoFront.Network.duration_comm, ZenoFront.add_le_endTime_of_potential, ZenoFront.exists_via_of_isRoute, ZenoFront.ThreadSys.OK.exists_threadConfig, ZenoFront.achievable_dominated_threadPoints_of_wayShortest, ZenoFront.achievable_le_iff_threadPoints_of_wayShortest, ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_wayShortest"
+paper        = "Theorem 5.32, doc/theory/exact-front.md §5; Theorem 3.2(b) of doc/theory/thread-configurations.md, whose use of (AΔ) it isolates"
+created      = "2026-12-05"
+
+[claims.ex-thread-asym-ways]
+label        = "Example 5.33"
+kind         = "claim"
+statement    = "Example 5.33 (every way is a shortest route, (AΔ) and (T) fail): Let n = 2, d = (3, 1), d̄ = (2, 2), the central flight 1 → 2 of duration 1 and the flight 2 → 1 of duration 2. Every flight between different locations lasts at least 1; (AΔ) and (T) fail (the flight from city 1 to C_I lasts 3, the route 1 → 2 → C_I lasts 2); (W) holds, by Theorem 5.32(d) with the durations of the shortest routes, checked by the kernel. So for every c, p and r the computed front 𝓕_𝓛 of the thread configurations is the Pareto front of all feasible plans with p planes and p + r passengers."
+status       = "math.machine-checked"
+lean         = "ZenoFront.ThreadExamples.AsymWays.net_wayShortest, ZenoFront.ThreadExamples.AsymWays.net_not_aTri, ZenoFront.ThreadExamples.AsymWays.net_not_aTriHub2, ZenoFront.ThreadExamples.AsymWays.isParetoFront_achievable"
+lean_partial = "ZenoFront.ThreadExamples.wayShortest_of_forall_mem, ZenoFront.ThreadExamples.AsymWays.net_positive"
+paper        = "Example 5.33, doc/theory/exact-front.md §5"
+created      = "2026-12-05"
+
 # ===========================================================================
 # 6. Algorithm
 # ===========================================================================

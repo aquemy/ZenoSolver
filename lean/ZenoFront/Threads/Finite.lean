@@ -502,4 +502,14 @@ theorem isParetoFront_achievable_threadFront_of_zeroAcyclic {N : Network n} (hA 
   (isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic hA hZ c _).mpr
     (isParetoFront_threadPoints_threadFront N c)
 
+/-- **The front for `t = p + r`, computed, under `Network.WayShortest`**: if every way of a
+thread configuration is a shortest route and the flights of duration `0` between different
+locations form no closed walk, the Pareto front of the feasible plans with `p` planes and
+`p + r` passengers is the list `threadFront`. -/
+theorem isParetoFront_achievable_threadFront_of_wayShortest {N : Network n} (hW : N.WayShortest)
+    (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) :
+    IsParetoFront (achievable N c (p + r) p) (threadFront N c p r) :=
+  (isParetoFront_achievable_iff_threadPoints_of_wayShortest hW hZ c _).mpr
+    (isParetoFront_threadPoints_threadFront N c)
+
 end ZenoFront
