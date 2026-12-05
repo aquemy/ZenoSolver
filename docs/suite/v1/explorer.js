@@ -32,9 +32,13 @@ function withMeta() {
   WHY.lean_timeout = `The Lean checker went over ${M.limits.timeout_s} s before it could accept or reject the solver's certificate.`;
   const sp = M.second_pass;
   if (sp) {
-    const open = D.part.filter(p => p.split("+").includes("open")).length, left = open - sp.certified.length;
+    const open = D.part.filter(p => p.split("+").includes("between-hubs")).length, left = open - sp.certified.length;
     const fam = REG["asymmetric-between-hubs"];
-    fam.cert = fam.cert.replace("Published as ranges, out of every score.", `The build's second pass (${sp.date}) certified ${nf(sp.certified.length)} of the ${nf(open)}, scored like the rest${left ? `; ${left === 1 ? "the other one is published as a range" : `the other ${nf(left)} are published as ranges`}, out of every score` : ""}.`);
+    fam.cert = fam.cert.replace("Published as ranges, out of every score.", `The build's second pass (${sp.date}) certified ${left ? `${nf(sp.certified.length)} of the ${nf(open)}` : `all ${nf(open)}`}, scored like the rest${left ? `; ${left === 1 ? "the other one is published as a range" : `the other ${nf(left)} are published as ranges`}, out of every score` : ""}.`);
+  }
+  if (D.certified.some(c => !c)) {
+    HELP["Front"] += " Bounds only: in the asymmetric between-the-hubs family, an instance whose gaps the solver could not all close is published with its bounds.";
+    HELP["Part"] += " An instance with bounds only counts in no score.";
   }
 }
 const SHAPES = [
@@ -50,7 +54,7 @@ const CELLSH = {degenerate: "sp"};
 const PARTS = [["core", "Core", "Three per cell of the grid (family × size band × front shape), spread out by maximin."],
   ["trap", "Trap instance", "The first instance in seed order with the difficulty that has a matching control."],
   ["control", "Control", "Drawn to match its trap instance (same family, cities, passengers, planes, cost pattern and scales, front size within 10%) with no difficulty at all."],
-  ["open", "Open", "Asymmetric between the hubs, selected before its fronts were certified: scored like the rest once certified, otherwise published with proven bounds, out of every score."]];
+  ["between-hubs", "Between the hubs", "Asymmetric between the hubs, three per size band, selected before their fronts were certified; the build's second pass certified them."]];
 const PARTN = Object.fromEntries(PARTS.map(([k, l]) => [k, l]));
 const partsOf = i => D.part[i].split("+");
 const SHORT = {ho: "Hand-over", parity: "Relaxation gap", greedy: "Greedy misses", wait: "Waiting"};
@@ -70,10 +74,10 @@ const WHY = {bracket: "The solver left some gaps open: the front shown is achiev
   certificate_failed: "The certificate could not be written within the limits."};
 const HELP = {
   "Family": "The generator the instance comes from: where the cities lie on the map relative to the two hubs. It decides which theorem makes the front exact.",
-  "Front": "Exact front: the solver proved the front and a checker proved correct in Lean accepted the proof. Bounds only: in the asymmetric between-the-hubs family, an instance whose gaps the solver could not all close is published with its bounds.",
+  "Front": "Exact front: the solver proved the front and a checker proved correct in Lean accepted the proof.",
   "Front shape": "The class of the exact front, from exact arithmetic on its points: single point, two points, linear, convex, concave or mixed. It is an axis of the suite's grid, with single point and two points merged.",
   "Gapped": "Yes when some jump between neighbouring front points, on the 0–1 scale, is more than twice what evenly spaced points would give.",
-  "Part": "Core: three per cell of the grid (family × size band × front shape), spread out by maximin. Trap instance and control: a pair at equal size that differs in one difficulty. Open: the asymmetric between-the-hubs family, selected before its fronts were certified. An open instance with a certified front is scored like the rest; one with bounds only counts in no score.",
+  "Part": "Core: three per cell of the grid (family × size band × front shape), spread out by maximin. Trap instance and control: a pair at equal size that differs in one difficulty. Between the hubs: the asymmetric between-the-hubs family, three per size band, selected before their fronts were certified; the build's second pass certified them, and they are scored like the rest.",
   "Pair": "A trap instance and its control share the family, the number of cities, passengers and planes, the cost pattern and scales, and a front size within 10%. The control has no difficulty at all, so the pair isolates what the difficulty does at equal size.",
   "Cell": "The grid cell the instance fills: family, size band and front shape. The rule takes the first candidate in seed order, then each next one as far as possible from those taken (maximin).",
   "Cost scale": "The range the landing costs were drawn from.",
@@ -176,7 +180,7 @@ function sketch(fam) {
 const instLink = id => { const i = idx(id); return i < 0 ? "—" : `<a class="pairlink" href="${ih(i)}">${esc(sizeText(i))}</a><br><span class="small muted">s ${nf(D.s[i])} · ${pl(D.k[i], "front point", "front points")}</span>`; };
 function overview() {
   const cnt = p => { let c = 0; for (let i = 0; i < N; i++) if (p(i)) c++; return c; };
-  const nRows = D.part.reduce((a, _, i) => a + partsOf(i).length, 0), nBoth = cnt(i => partsOf(i).length > 1), nCore = cnt(i => partsOf(i).includes("core")), nOpen = cnt(i => partsOf(i).includes("open")), nOpenCert = cnt(i => partsOf(i).includes("open") && D.certified[i]), nPair = PAIRS.filter(p => p.trap_id).length;
+  const nRows = D.part.reduce((a, _, i) => a + partsOf(i).length, 0), nBoth = cnt(i => partsOf(i).length > 1), nCore = cnt(i => partsOf(i).includes("core")), nOpen = cnt(i => partsOf(i).includes("between-hubs")), nOpenCert = cnt(i => partsOf(i).includes("between-hubs") && D.certified[i]), nPair = PAIRS.filter(p => p.trap_id).length;
   const rows = RK.map(r => ({r, n: cnt(i => D.family[i] === r)}));
   const grid = {};
   for (let i = 0; i < N; i++) if (partsOf(i).includes("core")) { const k = `${D.family[i]}|${D.band[i]}|${CELLSH[D.cell[i]] || D.cell[i]}`; grid[k] = (grid[k] || 0) + 1; }
@@ -189,8 +193,8 @@ function overview() {
   view().innerHTML = `
   <p class="lead">The ${nf(N)} instances of revision ${M.revision}, chosen by a fixed rule from a seeded pool of ${nf(M.pool.draws)} draws, before any method ran on them. Each one is a map: a start hub, a goal hub and cities at real positions, every flight lasting the distance between its ends. Every scored instance has a known exact Pareto front of cost against makespan, computed by the solver and checked by a separate checker proved correct in Lean. The list is reproduced exactly by re-running the selection.</p>
   <div class="figs"><div><b>${nf(N)}</b><span>instances${nBoth ? ` (${nf(nRows)} rows: ${nBoth === 1 ? "one instance is" : nf(nBoth) + " instances are"} both a core pick and a trap instance)` : ""}</span></div><div><b>${nf(nCore)}</b><span>core instances, three per cell of the grid</span></div>
-    <div><b>${nf(nPair)}</b><span>trap pairs (${nf(2 * nPair)} rows): a difficulty against a matched control</span></div><div><b>${nf(nOpen)}</b><span>open instances${nOpenCert ? `: ${nf(nOpenCert)} certified by the build's second pass, ${nf(nOpen - nOpenCert)} with bounds` : ", published with bounds"}</span></div></div>
-  <section><h3>Five families of maps</h3><p class="muted small" style="margin-top:4px">What separates them is where the cities lie relative to the two hubs. The first four have exact fronts by a theorem and fill the grid; the fifth is the open part. Click one to browse it.</p>
+    <div><b>${nf(nPair)}</b><span>trap pairs (${nf(2 * nPair)} rows): a difficulty against a matched control</span></div><div><b>${nf(nOpen)}</b><span>instances between the hubs${nOpenCert === nOpen ? ", certified by the build's second pass" : nOpenCert ? `: ${nf(nOpenCert)} certified by the build's second pass, ${nf(nOpen - nOpenCert)} with bounds` : ", published with bounds"}</span></div></div>
+  <section><h3>Five families of maps</h3><p class="muted small" style="margin-top:4px">What separates them is where the cities lie relative to the two hubs. The first four have exact fronts by a theorem and fill the grid; the fifth, outside the grid, is the part between the hubs, whose fronts are certified only where the solver closes every gap. Click one to browse it.</p>
   <div class="regs">${rows.map(x => `<a class="reg" href="#browse" data-r="${x.r}" style="--rc:var(${REG[x.r].col});color:inherit;text-decoration:none">
     <h4><span>${REG[x.r].name}</span><span class="n">${nf(x.n)}</span></h4>${sketch(x.r)}<p class="small">${REG[x.r].text}</p><p class="small muted">${REG[x.r].cert}</p></a>`).join("")}</div></section>
   <section class="box"><h3>The grid</h3>
@@ -202,7 +206,7 @@ function overview() {
     <p class="small muted" style="margin-top:8px">Every greedy miss and almost every relaxation gap comes with a hand-over, so those trap instances carry two difficulties while their control carries none.</p>
     <dl class="facts" style="margin-top:12px">${TRAPS.map(([k, l, e]) => `<dt>${l}</dt><dd class="small" style="text-align:left">${e} <a href="#difficulties">See the example.</a></dd>`).join("")}</dl></section>
   <section style="margin-top:24px">
-    <div class="box"><h3>Every instance on one chart</h3><p class="small muted" style="margin-top:4px">Across: landings s = 2t − p, the size of a plan. Up: number of points on the exact front. Hollow: instances with bounds only. Ringed: trap instances and controls. Click a dot to open the instance.</p>
+    <div class="box"><h3>Every instance on one chart</h3><p class="small muted" style="margin-top:4px">Across: landings s = 2t − p, the size of a plan. Up: number of points on the exact front.${D.certified.some(c => !c) ? " Hollow: instances with bounds only." : ""} Ringed: trap instances and controls. Click a dot to open the instance.</p>
       <div class="fig" id="mapbox"><canvas id="map"></canvas><div id="tip" hidden></div></div>
       <div class="legend">${RK.map(r => `<span>${regDot(r)}${REG[r].name}</span>`).join("")}</div></div>
   </section>
@@ -264,14 +268,14 @@ function browse() {
     <fieldset><legend>Size</legend><label class="opt"><input type="radio" name="band" value="" ${!F.band ? "checked" : ""}>Any size</label>${BANDS.map(([v, l, d]) => `<label class="opt"><input type="radio" name="band" value="${v}" ${F.band === v ? "checked" : ""}>${l} <span class="muted small">${d}</span></label>`).join("")}</fieldset>
     <fieldset><legend>Front shape</legend>${SHAPES.map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="shape" value="${k}" ${F.shape.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => D.shape[i] === k))}</span></label>`).join("")}</fieldset>
     <fieldset><legend>Difficulties (all ticked must hold)</legend>${TRAPS.map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="trap" value="${k}" ${F.traps.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => traps(i)[k]))}</span></label>`).join("")}</fieldset>
-    <fieldset><legend>Front</legend><select id="f-cert"><option value="">Exact or bounds</option><option value="yes" ${F.cert === "yes" ? "selected" : ""}>Exact front only</option><option value="no" ${F.cert === "no" ? "selected" : ""}>Bounds only</option></select></fieldset>
+    <fieldset${D.certified.some(c => !c) ? "" : " hidden"}><legend>Front</legend><select id="f-cert"><option value="">Exact or bounds</option><option value="yes" ${F.cert === "yes" ? "selected" : ""}>Exact front only</option><option value="no" ${F.cert === "no" ? "selected" : ""}>Bounds only</option></select></fieldset>
     <fieldset><legend>Costs</legend><select id="f-cost"><option value="">Any cost pattern</option>${Object.entries(COSTS).map(([k, l]) => `<option value="${k}" ${F.cost === k ? "selected" : ""}>${l}</option>`).join("")}</select></fieldset>
     <fieldset><legend>Flight times</legend><select id="f-dur"><option value="">Any scale</option>${Object.entries(DUR).map(([k, l]) => `<option value="${k}" ${F.dur === k ? "selected" : ""}>${l}</option>`).join("")}</select></fieldset>
     <fieldset><legend>Instance id contains</legend><input type="search" id="f-q" value="${esc(F.q)}" placeholder="e.g. asymmetric-beyond-goal.S" autocomplete="off"></fieldset>
     <button id="reset">Clear filters</button>
   </div><div>
     <div class="presets"><span class="small muted" style="align-self:center">Quick views:</span>
-      <button data-p="pairs">Trap pairs</button><button data-p="ho">Need a hand-over</button><button data-p="concave">Concave fronts</button><button data-p="open">Open family</button></div>
+      <button data-p="pairs">Trap pairs</button><button data-p="ho">Need a hand-over</button><button data-p="concave">Concave fronts</button><button data-p="hubs">Between the hubs</button></div>
     <div class="pager" style="margin-top:0;margin-bottom:8px"><span id="count"></span><button class="primary" id="go-cmp" ${pins.length ? "" : "disabled"}>Compare ${pins.length || ""} selected</button></div>
     <div class="scroll"><table><thead><tr><th class="l">Compare</th><th class="l" data-k="id" style="cursor:pointer">Instance</th><th class="l" data-k="part" style="cursor:pointer">Part</th><th data-k="s" style="cursor:pointer">Landings</th><th data-k="k" style="cursor:pointer">Front points</th><th class="l hide-s" data-k="shape" style="cursor:pointer">Shape</th><th class="l">Difficulties</th><th class="l hide-s">Front</th></tr></thead><tbody class="rows" id="rows"></tbody></table></div>
     <div class="pager"><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></div>
@@ -289,7 +293,7 @@ function browse() {
     if (b.dataset.p === "pairs") { F.part = "pairs"; sortKey = "pair"; sortDir = 1; }
     if (b.dataset.p === "ho") { F.traps = new Set(["ho"]); F.cert = "yes"; }
     if (b.dataset.p === "concave") { F.shape = new Set(["concave"]); F.cert = "yes"; }
-    if (b.dataset.p === "open") F.reg = new Set(["asymmetric-between-hubs"]);
+    if (b.dataset.p === "hubs") F.reg = new Set(["asymmetric-between-hubs"]);
     browse(); });
   document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; sortRows(); page = 0; rowsOut(); });
   document.getElementById("prev").onclick = () => { if (page) { page--; rowsOut(); } };
@@ -320,9 +324,9 @@ function roleText(i) {
     if (p === "core") o.push(`<b>Core instance</b> of the cell ${esc(REG[D.family[i]].name)}, ${esc(D.band[i])}, ${esc(D.cell[i] === "degenerate" ? "single or two points" : (SHN[D.cell[i]] || D.cell[i]).toLowerCase())}: pick ${nf(D.rank[i])} of 3${D.rank[i] === 1 ? " (the first candidate in seed order)" : " (the farthest from the picks before it)"}.${q("Cell")}`);
     if (p === "trap" || p === "control") { const j = idx(D.partner[i]);
       o.push(`<b>${p === "trap" ? "Trap instance" : "Control"}</b> of the pair “${esc(pairName(D.pair[i]))}”. ${p === "trap" ? "Its control" : "Its trap instance"}: <a href="${ih(j)}">${esc(sizeText(j))}, ${pl(D.k[j], "front point", "front points")}</a>. <button type="button" class="btn" id="cmppair" style="min-height:30px;padding:4px 10px">Compare the two</button>${q("Pair")}`); }
-    if (p === "open") { const sp = M.second_pass, c = sp && sp.certified.includes(D.id[i]), np = c && sp.new_points[D.id[i]];
-      o.push(c ? `<b>Open instance</b>, pick ${nf(D.rank[i])} of 3 in its size band: certified by the build's second pass (${sp.date}), and scored like the rest. ${np ? `Its front has ${pl(np.length, "point", "points")} that the first build had not found, ${np.map(([c, m]) => `(${c}, ${m})`).join(" and ")}; every point the first build found is on the front.` : `The first build had found every point of the front, without proving it.`}`
-        : `<b>Open instance</b>, pick ${nf(D.rank[i])} of 3 in its size band: published with its proven bounds, out of every score.`); }
+    if (p === "between-hubs") { const sp = M.second_pass, c = sp && sp.certified.includes(D.id[i]), np = c && sp.new_points[D.id[i]], tr = c && (sp.splits || {})[D.id[i]];
+      o.push(c ? `<b>Between the hubs</b>, pick ${nf(D.rank[i])} of 3 in its size band: certified by the build's second pass (${sp.date}), and scored like the rest. ${np ? `Its front has ${pl(np.length, "point", "points")} that the first build had not found, ${np.map(([c, m]) => `(${c}, ${m})`).join(" and ")}; every point the first build found is on the front.` : `The first build had found every point of the front, without proving it.`}${tr ? ` zeno's bounds leave ${nf(tr.gaps)} of its ${nf(tr.of)} gaps open; the certificate closes them by case splits on the landings of the cities, whose trees a search outside zeno found, and which zeno and both checkers verified.` : ""}`
+        : `<b>Between the hubs</b>, pick ${nf(D.rank[i])} of 3 in its size band: published with its proven bounds, out of every score.`); }
   }
   return o.map(t => `<p style="margin-top:6px">${t}</p>`).join("");
 }
@@ -375,7 +379,8 @@ async function sheet(i) {
   const P = pairs(x.front);
   runFiles(i, x, P);
   document.getElementById("frontlist").textContent = "cost  makespan  type\n" + P.map((p, k) => `${p[0]}  ${p[1]}  ${({E: "extreme", N: "supported", U: "unsupported"})[x.cls[k]] || ""}`).join("\n");
-  document.getElementById("tech").textContent = `zeno ${x.args}\n\n${(x.report || []).join("\n")}\n\nseed ${D.seed[i]}${x.central ? "\n\ncentral flight table:\n" + x.central.map(r => r.join(" ")).join("\n") : x.has_central ? "\n\n(central flight table too large to show)" : ""}`;
+  const tr = M.second_pass && (M.second_pass.splits || {})[D.id[i]];
+  document.getElementById("tech").textContent = `zeno ${x.args}${tr ? `\n(the second pass also gave zeno, with --splits, the trees of case splits of ${pl(tr.gaps, "gap", "gaps")}; the certificate holds them)` : ""}\n\n${(x.report || []).join("\n")}\n\nseed ${D.seed[i]}${x.central ? "\n\ncentral flight table:\n" + x.central.map(r => r.join(" ")).join("\n") : x.has_central ? "\n\n(central flight table too large to show)" : ""}`;
   if (x.nh) document.getElementById("nhkey").innerHTML = `<span style="display:inline-block;width:20px;border-top:2px dashed var(--mz-ink2);vertical-align:middle;margin-right:6px"></span>best plans without hand-over`;
   plotFronts(document.getElementById("fp"), [{F: P, cls: x.cls, col: "--mz-acc"}], x.nh ? pairs(x.nh) : null, false);
 }

@@ -81,11 +81,14 @@ for f in blueprint.pdf graph/claimgraph-viewer.html graph/history-timeline.html 
          suite/v1/explorer.js suite/v1/data/index.json suite/v1/data/examples.json; do
     test -f "$root/docs/$f" || { echo "build: docs/$f is missing" >&2; exit 1; }
 done
-# The claim-graph viewer is one file that grows with every knowledge commit (about 54 KiB each), so
-# the budget leaves room for it: 16 MiB.
+# The budget is this site's own guard, so that growth is seen; GitHub Pages allows far more. Most of
+# the growth is the claim-graph viewer: it embeds claimgraph's replay, one frame per knowledge commit,
+# and each frame repeats the status of every claim, so the file grows with commits times claims
+# (8.1 MB on 2026-12-05: 193 frames of about 200 claims). Frames that store only the changes would
+# belong to claimgraph's viewer format. Until then the budget leaves room for it: 24 MiB.
 size_kb=$(du -sk "$root/docs" | cut -f1)
-if (( size_kb > 16384 )); then
-    echo "build: docs/ is ${size_kb} KiB, above the 16 MiB budget" >&2
+if (( size_kb > 24576 )); then
+    echo "build: docs/ is ${size_kb} KiB, above the 24 MiB budget" >&2
     exit 1
 fi
 echo "site: docs/ is ready ($(find "$root/docs" -type f | wc -l | tr -d ' ') files, ${size_kb} KiB)"

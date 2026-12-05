@@ -22,7 +22,7 @@ revisions did to the open part) and site/suite/_versions.md (the table of versio
 It stops, writing nothing, unless
 * every file of v1/MANIFEST.sha256 has its sha256, and frozen.tsv the one in v1/build.json;
 * the release's revision is a v1.x (the page's address holds the major version only);
-* every open instance of the second pass matches the release (verdict, points, open gaps), keeps
+* every instance of the second pass matches the release (verdict, points, open gaps), keeps
   every point of the first build, and, when certified, has its certificate accepted by both checkers;
 * every example checks out: the first three are instances of the suite, byte for byte (v1/index.tsv
   and their files), with the suite's maps, which give their flight times; the instance of the
@@ -156,6 +156,12 @@ COLS = ["id", "family", "stratum", "grp", "purpose", "band", "dscale", "cscale",
         "cost_min", "cost_max", "mk_min", "mk_max", "part", "pair", "rank", "partner", "cell"]
 
 
+# The release may rename a part of the frozen list in v1/index.tsv: frozen.tsv keeps the selection's names (its
+# sha256 is in build.json), and the site shows the release's. Any other difference stops the build.
+RELABEL = {"open": "between-hubs"}
+SECOND_PASS_PART = "between-hubs"
+
+
 def frozen_list(path: Path) -> tuple[dict, dict, dict]:
     """The frozen list's rows per instance, the trap pairs (label -> part -> id), and each partner."""
     fz: dict[str, list] = {}
@@ -217,11 +223,14 @@ def suite_tables(v1: Path, fz: dict, partner: dict, rule: dict) -> tuple[dict, d
             "sec": rec.get("seconds"), "lean_sec": num(x.get("lean_seconds")),
             "cost_min": (fr.get("ideal") or {}).get("cost"), "cost_max": (fr.get("nadir") or {}).get("cost"),
             "mk_min": (fr.get("ideal") or {}).get("makespan"), "mk_max": (fr.get("nadir") or {}).get("makespan"),
-            "part": "+".join(r["part"] for r in fz[iid]),
+            "part": ix["part"],
             "pair": next((r["pair"] for r in fz[iid] if r["pair"]), ""),
             "rank": next((int(r["rank"]) for r in fz[iid] if r["part"] in ("core", "open") and r["rank"]), None),
             "partner": partner.get(iid, ""), "cell": next((r["shape"] for r in fz[iid] if r["part"] == "core"), ""),
         }
+        frozen = "+".join(RELABEL.get(r["part"], r["part"]) for r in fz[iid])
+        if ix["part"] != frozen:
+            fail(f"{iid}: v1/index.tsv gives the part {ix['part']!r}, frozen.tsv {frozen!r}")
         for c in COLS:
             v = row[c]
             table[c].append(round(v, 5) if isinstance(v, float) else v)
@@ -257,7 +266,7 @@ def second_pass(v1: Path, build: dict, table: dict, strata: dict) -> dict | None
         exact = r["second_pass"] == "exact"
         front = strata[table["stratum"][i]][iid]["front"]
         pts = [front[j:j + 2] for j in range(0, len(front), 2)]
-        if "open" not in table["part"][i].split("+") or r["first_build"] != "bracket" \
+        if SECOND_PASS_PART not in table["part"][i].split("+") or r["first_build"] != "bracket" \
                 or table["verdict"][i] != r["second_pass"] or table["certified"][i] != exact \
                 or table["k"][i] != r["points_second_pass"] or (r["open_gaps_second_pass"] == 0) != exact:
             fail(f"records.json second_pass: {iid} does not match the release's describe and extra files")
@@ -275,7 +284,19 @@ def second_pass(v1: Path, build: dict, table: dict, strata: dict) -> dict | None
                           "open_gaps_before": r["open_gaps_first_build"]})
         if r["new_points"]:
             new[iid] = [list(q) for q in r["new_points"]]
-    return {"date": run["date"][:10], "certified": sorted(certified), "open": still, "new_points": new}
+    # Trees of case splits that zeno verified (build.json, splits_sha256): a search outside zeno found them.
+    kinds = {iid: dict((k, int(v)) for k, v in (e.split(":") for e in (x.get("kinds") or "").split(",") if e))
+             for iid, x in tsv(v1 / "extra.tsv").items()}
+    splits = {}
+    for iid in run.get("splits_sha256") or {}:
+        n = kinds.get(iid, {}).get("split", 0)
+        if iid not in certified or not n:
+            fail(f"build.json second_pass: {iid} has split trees, but no certified gap of the kind split")
+        splits[iid] = {"gaps": n, "of": table["k"][at[iid]] - 1}
+    if any(k.get("split") for iid, k in kinds.items() if iid not in splits):
+        fail("extra.tsv: an instance has gaps of the kind split, but build.json lists no split trees for it")
+    return {"date": run["date"][:10], "certified": sorted(certified), "open": still, "new_points": new,
+            "splits": splits}
 
 
 def open_text(table: dict, sp: dict | None) -> str:
@@ -283,13 +304,19 @@ def open_text(table: dict, sp: dict | None) -> str:
     if sp is None:
         return "These instances are published with the points achieved and the bounds proved so far, and they " \
                "count in no score."
-    n = sum("open" in p.split("+") for p in table["part"])
+    n = sum(SECOND_PASS_PART in p.split("+") for p in table["part"])
     a, still, new = len(sp["certified"]), sp["open"], sp["new_points"]
     count = lambda v, one, many: f"{v} {one if v == 1 else many}"
     s = (f"The first build left them with the points achieved and the bounds proved so far. On {sp['date']}, before "
          f"the suite's release, a second pass described them again with a later version of zeno, under the same "
-         f"limits: it closed every gap of {a} of the {n}, and both certificate checkers accepted their "
-         f"certificates, so they are scored like the rest. Every point the first build found is on their fronts")
+         f"limits: it closed every gap of {f'all {n}' if a == n else f'{a} of the {n}'}, and both certificate "
+         f"checkers accepted their certificates, so they are scored like the rest.")
+    for iid, x in sp["splits"].items():
+        s += (f" For {'one of them' if len(sp['splits']) == 1 else iid}, zeno's bounds leave {x['gaps']} of its "
+              f"{x['of']} gaps open; its certificate closes them by case splits on the landings of the cities "
+              f"([the kind `split`](../../solver/certificates.qmd)), whose trees a search outside zeno found, and "
+              f"which zeno and both checkers verified.")
+    s += " Every point the first build found is on their fronts"
     s += (f"; {count(len(new), 'of them gains', 'of them gain')} {count(sum(map(len, new.values())), 'point', 'points')} "
           f"that the first build had not found." if new else ".")
     if still:
@@ -558,8 +585,9 @@ def main() -> None:
     gen = "<!-- generated by site/gen_suite.py from the suite's release; do not edit -->\n"
     built = meta["built"] + (f", second pass on {sp['date']}" if sp else "")
     (PAGE / "_revision.md").write_text(
-        gen + f"Revision **{meta['revision']}**, built on {built}: {n} instances, {exact} of them with a "
-        f"certified exact front. [All versions](../index.qmd).\n", encoding="utf-8")
+        gen + f"Revision **{meta['revision']}**, built on {built}: {n} instances, "
+        f"{'each' if exact == n else f'{exact} of them'} with a certified exact front. [All versions](../index.qmd).\n",
+        encoding="utf-8")
     (PAGE / "_open.md").write_text(gen + open_text(table, sp) + "\n", encoding="utf-8")
     (SITE / "suite" / "_versions.md").write_text(
         gen + "| Version | Address | Latest revision | Built | Instances | Exact fronts |\n"
