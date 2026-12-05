@@ -24,7 +24,7 @@ usage (python3 graph_checks.py MODE ...; every mode but `selftest` needs ortools
   examples                      the instances named in the paper
   least FAM count seed [nmin nmax rmax pmax pmin]
                                 least makespans (costs 0): flow model, reduction, search, and the
-                                metric closure when U is undirected without hub flight
+                                metric closure when U has no hub flight
   fronts FAM count seed [nmin nmax rmax pmax span pmin zero]
                                 F(M) with costs on a window of levels: flow model, reduction,
                                 search; the closure as a relaxation; the sufficient condition
@@ -37,6 +37,7 @@ usage (python3 graph_checks.py MODE ...; every mode but `selftest` needs ortools
   flights FAM count seed [nmin nmax K]
                                 cliques with one flight per pair and a cost per flight, against U
   f2023 count seed              the reduction f of arXiv:2304.14659 on small graphs, both ways
+  tally FILE ...                the figures of sections 5.2 and 5.3 from the JSON lines of several runs
 FAM: path cycle star tree grid sparse hubflight directed (comma-separated lists are accepted).
 An optional last argument out=FILE appends JSON lines.
 """
@@ -566,6 +567,22 @@ def evaluate(U, cfg):
     return cost, arr, dep
 
 
+def is_timetable(U, cfg, dep):
+    """The inequalities of Definition 4.1 for the departures dep; returns the latest arrival."""
+    length = lambda f: U.dur[(cfg.orig(f), cfg.dest(f))]
+    arr = 0
+    for q, B in enumerate(cfg.blocks):
+        clock = 0
+        for j, f in enumerate(B):
+            must(clock + U.plen(cfg.ways[q][j]) <= dep[f], "block inequality", q, j)
+            clock = dep[f] + length(f)
+        arr = max(arr, clock + U.plen(cfg.ways[q][len(B)]))
+    for (k, i) in cfg.flights():
+        if i + 1 < len(cfg.routes[k]):
+            must(dep[(k, i + 1)] <= dep[(k, i)] + length((k, i)), "route inequality", k, i)
+    return arr
+
+
 def plan_of(U, cfg, dep):
     """The plan of Theorem 4.2(a): routes and journeys of the configuration with the timetable dep."""
     p, r = len(cfg.blocks), len(cfg.routes)
@@ -944,6 +961,8 @@ def reduce_plan(U, t, p, routes, journeys, M, stats=None):
         blocks.append(B)
         ways.append(Ws)
     cfg = Config(routes_c, blocks, ways)
+    valid(U, cfg, p, r)
+    must(is_timetable(U, cfg, dep) <= M, "the departures of the legs are not a timetable that ends by M")
     cost, mk = check_config(U, cfg, p, r, want=(cost0, M))
     # the landings of the configuration are among the plan's
     cr, cj = plan_of(U, cfg, evaluate(U, cfg)[2])
@@ -985,6 +1004,42 @@ def cases(fams, count, seed, nmin, nmax, costs, zero=0, K=3):
             yield fam, idx, draw(fam, n, rng, K=K, costs=costs, zero=zero)
 
 
+def tally(recs):
+    """The figures of sections 5.2 and 5.3 from the records of the runs (one per case)."""
+    import re
+    least = [x for x in recs if "M" in x]
+    if least:
+        fams = {}
+        for x in least:
+            fams.setdefault(x["fam"], []).append(x)
+        for fam, rows in fams.items():
+            ns = sorted({int(re.match(r"n=(\d+)", x["graph"]).group(1)) for x in rows})
+            print(f"  {fam}: {len({x['graph'] for x in rows})} graphs, {len(rows)} cases, cities {ns}, longest route "
+                  f"{max(len(R) - 1 for x in rows for R in x['routes'])} flights, largest least makespan "
+                  f"{max(x['M'] for x in rows)}")
+        by_r, by_p = {}, {}
+        for x in least:
+            by_r[x["r"]] = by_r.get(x["r"], 0) + 1
+            by_p[x["p"]] = by_p.get(x["p"], 0) + 1
+        print(f"  {len(least)} cases; by r: {dict(sorted(by_r.items()))}; by p: {dict(sorted(by_p.items()))}; the "
+              f"configuration of the reduction has two different routes at "
+              f"{sum(len({tuple(R) for R in x['routes']}) > 1 for x in least)}")
+    fronts = [x for x in recs if "front" in x]
+    if fronts:
+        print(f"  {len(fronts)} fronts, {sum(len(x['front']) for x in fronts)} points; "
+              f"{sum(len(x['front']) > 1 for x in fronts)} with several points on the window, at most "
+              f"{max(len(x['front']) for x in fronts)}")
+
+
+def main_tally(files):
+    recs = []
+    for name in files:
+        with open(name) as fh:
+            recs += [json.loads(line) for line in fh if line.strip()]
+    print(f"tally of {len(files)} files, {len(recs)} records")
+    tally(recs)
+
+
 def smallest(items):
     return min(items, key=lambda x: x["size"]) if items else None
 
@@ -1016,9 +1071,9 @@ def pairs_pr(rmax, pmax, n, pmin=1):
 def main_least(fams, count, seed, nmin=3, nmax=6, rmax=3, pmax=3, pmin=1, budget=20000, out=None):
     tot = {"cases": 0, "reduced": 0, "found": 0, "cut": 0, "none_below": 0, "cut_below": 0, "closure": 0,
            "closure_unfinished": 0, "noplan": 0, "unfinished": 0}
-    stats, misses, t0 = {}, [], time.time()
+    stats, misses, recs, t0 = {}, [], [], time.time()
     for fam, idx, U in cases(fams, count, seed, nmin, nmax, False):
-        clos = closure(U) if U.undirected() and not U.hub_flight() else None
+        clos = closure(U) if not U.hub_flight() else None
         for (r, p) in pairs_pr(rmax, pmax, U.n, pmin):
             t = p + r
             rec = {"fam": fam, "idx": idx, "graph": U.describe(), "p": p, "r": r}
@@ -1054,12 +1109,14 @@ def main_least(fams, count, seed, nmin=3, nmax=6, rmax=3, pmax=3, pmin=1, budget
                         tot["closure"] += 1
                     except Unfinished:
                         tot["closure_unfinished"] += 1
+                recs.append(rec)
                 emit(out, rec)
             except Unfinished:
                 tot["unfinished"] += 1
             except Failure as e:
                 misses.append({"what": str(e), "size": U.size(), **rec})
     print(f"least {fams} count={count} seed={seed} n={nmin}..{nmax} r<={rmax} p={pmin}..{pmax}: {tot}")
+    tally(recs)
     print(f"  reduction: {stats}")
     print(f"  misses: {len(misses)}" + (f"; smallest: {smallest(misses)}" if misses else ""),
           f"({time.time() - t0:.0f} s)")
@@ -1071,7 +1128,7 @@ def main_fronts(fams, count, seed, nmin=3, nmax=5, rmax=3, pmax=3, span=6, pmin=
            "noplan": 0, "unfinished": 0, "closure_cases": 0, "closure_unfinished": 0, "closure_strict": 0,
            "condition": 0,
            "condition_equal": 0, "equal_without_condition": 0}
-    stats, misses, strict, t0 = {}, [], [], time.time()
+    stats, misses, strict, recs, t0 = {}, [], [], [], time.time()
     for fam, idx, U in cases(fams, count, seed, nmin, nmax, True, zero):
         clos = closure(U) if not U.hub_flight() else None
         cond = closure_condition(U) if clos is not None else None
@@ -1116,12 +1173,14 @@ def main_fronts(fams, count, seed, nmin=3, nmax=5, rmax=3, pmax=3, span=6, pmin=
                             tot["equal_without_condition"] += bool(same and not cond)
                         except Unfinished:
                             tot["closure_unfinished"] += 1
+                    recs.append(rec)
                     emit(out, rec)
                 except Unfinished:
                     tot["unfinished"] += 1
                 except Failure as e:
                     misses.append({"what": str(e), "size": U.size(), "graph": U.describe(), "p": p, "r": r})
     print(f"fronts {fams} count={count} seed={seed} n={nmin}..{nmax} r<={rmax} p={pmin}..{pmax} span={span} zero={zero}%: {tot}")
+    tally(recs)
     print(f"  reduction: {stats}")
     if strict:
         print(f"  closure strictly below U; smallest: {smallest(strict)}")
@@ -1183,6 +1242,7 @@ def main_scale(fams, count, seed, nmin=3, nmax=5, tmax=12, out=None):
                 except Unfinished:
                     tot["unfinished"] += 1
                     continue
+                must(got is not None, "no plan with t planes at a level above the distance")
                 p, routes, journeys = got
                 if p == t:
                     continue
@@ -1355,7 +1415,7 @@ def main_flights(fams, count, seed, nmin=3, nmax=4, K=5, out=None):
                     levels = lambda V: one_plane_levels(V, M0, M0 + 8)
                 else:
                     M0 = flow_min(U, t, p)[0]
-                    levels = lambda V: {M: flow_solve(V, t, p, M, 30)[0] for M in range(M0, M0 + 5)}
+                    levels = lambda V: {M: (flow_solve(V, t, p, M, 30) or [INF])[0] for M in range(M0, M0 + 5)}
                 fu = levels(U)
                 res = {name: levels(Kq) for name, Kq in cliques.items()}
             except Unfinished:
@@ -1473,9 +1533,12 @@ def main_examples():
     V = undirected_graph(2, {(0, 1): 1, (1, 3): 1, (1, 2): 1}, [0, 5], "pendant")
     print(f"Example 3.4 (a pendant city of cost 5 behind a free city): condition {closure_condition(V)}; "
           f"U {level_costs(V, 2, 1, 2, 8)} closure {level_costs(closure(V), 2, 1, 2, 8)}")
+    must(closure_condition(V) and level_costs(V, 2, 1, 2, 8) == level_costs(closure(V), 2, 1, 2, 8), "Example 3.4")
     V2 = undirected_graph(2, {(0, 1): 1, (1, 3): 1, (1, 2): 1}, [5, 0], "pendant2")
     print(f"  the same with the costs exchanged: condition {closure_condition(V2)}; "
           f"U {level_costs(V2, 2, 1, 2, 8)} closure {level_costs(closure(V2), 2, 1, 2, 8)}")
+    must(not closure_condition(V2) and level_costs(V2, 2, 1, 6, 8) == {6: 15, 7: 15, 8: 15} and
+         level_costs(closure(V2), 2, 1, 8, 8) == {8: 10}, "Example 3.4, costs exchanged")
     V3 = undirected_graph(2, {(0, 1): 1, (1, 3): 1, (1, 2): 1}, [5, 5], "pendant3")
     f3, k3 = level_costs(V3, 2, 1, 5, 12), level_costs(closure(V3), 2, 1, 5, 12)
     print(f"  the same with costs 5 and 5: condition {closure_condition(V3)}; U {f3} closure {k3}")
@@ -1490,11 +1553,16 @@ def main_examples():
         print(f"Example 2.4 (directed, t = {t}, p = {p}): least makespan {M}, of the closure {Mk}; "
               f"configuration {cfg.show()}")
         must(Mk == M and search(D, p, t - p, M - 1, 0) is None, "Example 2.4")
+        must(all(R == (3, 2, 0) for R in cfg.routes), "Example 2.4: the return route")
 
     # Example 4.5: a hub flight
     H = undirected_graph(1, {(0, 1): 1, (1, 2): 1, (0, 2): 3}, [4], "hub flight")
     M0, pts = flow_levels(H, 2, 1, 8)
     print(f"Example 4.5 (one city of cost 4, hub flight of duration 3, t = 2, p = 1): F(M): {front_text(pts)}")
+    must([(c, M) for M, c, _ in pts] == [(12, 6), (8, 7), (4, 8), (0, 9)], "Example 4.5: the front")
+    one = undirected_graph(1, {(0, 1): 1, (1, 2): 1}, [4], "without the hub flight")
+    must(level_costs(one, 2, 1, 5, 12) == {5: None, **{M: 12 for M in range(6, 13)}}, "Example 4.5 without hub flight")
+    print("  without the hub flight: F(M) = 12 for 6 <= M <= 12")
     for (M, cost, (c1, routes, journeys)) in pts:
         cfg, c2, m2 = reduce_plan(H, 2, 1, routes, journeys, M)
         print(f"  ({cost}, {M}): {cfg.show()}")
@@ -1549,8 +1617,8 @@ def main():
         print(__doc__)
         return 0
     mode, rest = args[0], args[1:]
-    nums = [int(x) for x in rest[1:]] if mode in ("least", "fronts", "drawn", "scale", "flights") else \
-        [int(x) for x in rest]
+    nums = [] if mode == "tally" else [int(x) for x in rest[1:]] if mode in (
+        "least", "fronts", "drawn", "scale", "flights") else [int(x) for x in rest]
     misses = None
     if mode == "selftest":
         main_selftest(*nums)
@@ -1568,6 +1636,8 @@ def main():
         main_flights(rest[0], *nums, out=out)
     elif mode == "f2023":
         main_f2023(*nums, out=out)
+    elif mode == "tally":
+        main_tally(rest)
     else:
         print(__doc__)
         return 2

@@ -16,8 +16,8 @@ that reduction.
 
 **Answer.**
 
-* **Directly: yes, and with fewer hypotheses than on the clique.** Every plan on a flight graph $U$ is weakly
-  dominated by a thread configuration *on $U$*: return routes that are simple paths of $U$ from $C_G$ to $C_I$,
+* **Directly: yes, and with fewer hypotheses than on the clique.** Every plan on a flight graph $U$ with at least
+  as many passengers as planes ($t = p + r$, $r \ge 0$) is weakly dominated by a thread configuration *on $U$*: return routes that are simple paths of $U$ from $C_G$ to $C_I$,
   their flights dealt to the planes in blocks, and between two flights of its block a plane follows a simple path
   of $U$, whose landings are counted (Definition 4.1, Theorem 4.2, Corollary 4.3). The only hypothesis is that
   every flight between two different locations lasts at least 1. The triangle inequality disappears, and so do
@@ -50,9 +50,9 @@ on the graph, and no configuration better than the flow model. They are evidence
 
 | Result | Hypotheses | Status |
 |---|---|---|
-| Proposition 2.2: a plan of $U$ gives a plan of the closure with the same landings, no later; a plan of the closure gives a plan of $U$ with the same makespan and more landings | no hub flight | proved on paper; checked on 483 least makespans |
+| Proposition 2.2: a plan of $U$ gives a plan of the closure with the same landings, no later; a plan of the closure gives a plan of $U$ with the same makespan and more landings | no hub flight | proved on paper; checked on 552 least makespans |
 | Corollary 2.3: with costs 0, the least makespan of $U$ is that of the thread configurations of its closure (Theorem 5.24 of the note) | the same, $U$ undirected and connected | proved on paper from a machine-checked theorem |
-| Proposition 3.1, Example 3.2: with costs the closure is a relaxation, strict on the path with two cities, $t = p = 1$ | — | proved; computed |
+| Proposition 3.1, Example 3.2: with costs the closure is a relaxation, strict on the path with two cities, $t = p = 1$ | no hub flight | proved; computed |
 | Proposition 3.3: the closure is exact when every closure flight has a shortest route with free inner landings | no hub flight; $c \ge 0$ | proved on paper; checked on 60 cases |
 | Definition 4.1: thread configurations on a flight graph | — | definition |
 | Theorem 4.2(a): a configuration with a timetable is a plan | none | proved on paper; 1,000 random configurations simulated |
@@ -89,7 +89,7 @@ What the definition allows, and what this paper assumes:
 | flights $a \to a$ | allowed | ignored: a leg from a location to itself can be deleted from a plan, which ends no later and loses a landing |
 | durations | natural numbers, 0 included | **(P): every flight between two different locations lasts at least 1**, wherever a result says so. Zero durations are not covered and not tested |
 | landing costs | natural numbers, on cities | the same; nonnegative costs are what makes "landings among the plan's" a domination |
-| connectivity | none | none in §4. A plan exists iff $C_G$ can be reached from $C_I$ and, when $t > p$, $C_I$ from $C_G$ (Corollary 4.3). *Connected* (§2): every location can be reached from every other |
+| connectivity | none | none in §4. With $1 \le p \le t$, a plan exists iff $C_G$ can be reached from $C_I$ and, when $t > p$, $C_I$ from $C_G$ (Corollary 4.3). *Connected* (§2): every location can be reached from every other |
 
 $\delta(a, b)$ is the least duration of a route of $U$ from $a$ to $b$ ($\infty$ if there is none, 0 if $a = b$).
 A *simple path* is a route that visits no location twice; it may pass through a hub. For a path $W$, $|W|$ is its
@@ -117,15 +117,16 @@ thing: the landings of that route (§3).
 
 **Proposition 2.2 (the closure and the plans).** Let $U$ be a flight graph without hub flight.
 
-* (a) Every feasible plan of $U$ gives a feasible plan of $\bar U$ with the same planes and passengers, the same
-  legs as origins, destinations and departures, hence the same landings and the same cost, in which every leg
-  arrives no later; its makespan is at most that of the plan.
+* (a) Every feasible plan of $U$ without leg from a location to itself (such legs can be deleted, §1) gives a
+  feasible plan of $\bar U$ with the same planes and passengers, the same legs as origins, destinations and
+  departures, hence the same landings and the same cost, in which every leg arrives no later; its makespan is at
+  most that of the plan.
 * (b) Every feasible plan of $\bar U$ gives a feasible plan of $U$ with the same makespan, whose landings are those
   of the plan and, for every leg $a \to b$, the inner locations of one shortest route of $U$ from $a$ to $b$.
 * (c) So $F_{\bar U}(M) \le F_U(M)$ for every $M$, and, **when every cost is 0, $U$ and $\bar U$ have the same
   least makespan and the same set of makespans.**
 
-*Proof.* (a) A leg $a \to b$ of the plan has $a \ne b$ (§1), and $a$, $b$ are not the two hubs; $\delta(a, b)$ is at most its duration. Replace the leg by the flight $a \to b$ of
+*Proof.* (a) A leg $a \to b$ of the plan has $a \ne b$, and $a$, $b$ are not the two hubs; $\delta(a, b)$ is at most its duration. Replace the leg by the flight $a \to b$ of
 $\bar U$ with the same departure: it arrives no later. The legs of a plane, and the legs of a passenger in the
 order of its route, leave where the previous one arrives, no earlier than it now arrives: they are routes with the
 same ends. A leg carries the same passenger. (b) Choose a shortest route of $U$ for every flight of $\bar U$.
@@ -156,8 +157,9 @@ The corollary rests on a machine-checked theorem and on Proposition 2.2, which i
 * *Directed graphs.* Proposition 2.2 holds, but $\delta(C_I, x) \ne \delta(x, C_I)$ in general: $\bar U$ is not a
   network of the note, whose hub flights have one duration, and Theorem 5.24 does not apply as stated. Theorem 4.2
   below does (Example 2.4).
-* *A hub flight.* If $U$ has a flight between the hubs shorter than every route through a city, no network has
-  its closure. Theorem 4.2 covers it (Example 4.5).
+* *A hub flight.* The closure has no flight between the hubs, and a network has none: a leg $C_I \to C_G$ of a
+  plan of $U$ has no image, and Proposition 2.2(a) fails when the hub flight is shorter than every route through a
+  city. Theorem 4.2 covers such a graph (Example 4.5).
 * *A route through a hub.* Harmless: Proposition 2.2(b).
 * *Zero durations.* The closure may then have a flight of duration 0 between two different locations, and (P)
   fails for $N_U$. Not covered.
@@ -347,10 +349,11 @@ of latest arrival at most $M$. The list is finite: with $\sigma_n = \sum_{k=0}^{
 the number of simple paths between two locations, there are at most $\sigma_n$ routes, each with at most $n + 1$
 flights, at most $\binom{\sigma_n + r - 1}{r}$ lists of routes, finitely many dealings of at most $r(n + 1)$
 flights into $p$ ordered blocks, and at most $\sigma_n$ paths for each of the at most $r(n + 1) + p$ ways. In
-particular $U$ has a plan iff it has a route from $C_I$ to $C_G$ and, when $r \ge 1$, one from $C_G$ to $C_I$.
+particular, for $p \ge 1$, $U$ has a plan iff it has a route from $C_I$ to $C_G$ and, when $r \ge 1$, one from $C_G$
+to $C_I$.
 
 *Proof.* Theorem 4.2 and Lemma 1.7(a) of the note. For the last sentence: a configuration needs a way from $C_I$
-to $C_G$ for some plane or passenger ($t \ge 1$) and $r$ return routes; conversely one plane can fly a route from
+to $C_G$ for its first plane and $r$ return routes; conversely one plane can fly a route from
 $C_I$ to $C_G$ and back as often as needed. $\square$
 
 **Corollary 4.4 (the clique: Theorem 5.24(b) of the note).** Let $N$ be a network that satisfies (AΔ) and (P). A
@@ -372,7 +375,8 @@ elementary of the two.
 $C_I$–$C_G$ of duration 3, in both directions, $t = 2$, $p = 1$. The front is $\{(12, 6), (8, 7), (4, 8), (0,
 9)\}$, and each point is a thread configuration on $U$: the route $C_G \to 1 \to C_I$ with the ways $C_I \to 1 \to
 C_G$ twice (12), or once with the hub flight (8); the route $C_G \to C_I$ made of the hub flight, with one way
-through the city (4) or none (0). No network has this graph as its closure.
+through the city (4) or none (0). Without the hub flight, which is what the closure of §2 keeps of this graph,
+$F(M) = 12$ at every level: only the first point remains.
 
 **Hypotheses that remain, and those that do not.**
 
@@ -435,7 +439,7 @@ are undirected. Durations 1 to 3, costs 0 to 9 when there are costs, 3 to 6 citi
 At each case $(U, p, r)$, $t = p + r$: the least makespan $M^*$ of the flow model; the reduction of the plan
 found, which must give a configuration of makespan $M^*$; the search at $M^*$, which must find a configuration,
 and at $M^* - 1$, which must find none (by Theorem 4.2(a) one would be a plan: this tests the evaluation and the
-plan of a configuration, not the theorem); and, when $U$ is undirected without hub flight, the least makespan of
+plan of a configuration, not the theorem); and, when $U$ has no hub flight, the least makespan of
 the closure, by the flow model on $\bar U$, which must be $M^*$.
 
 | Family | Graphs | Cases | Cities | Longest route read by the reduction (flights) | Largest $M^*$ |
@@ -452,8 +456,8 @@ the closure, by the flow model on $\bar U$, which must be $M^*$.
 **670 cases** ($r = 1$: 239, $r = 2$: 239, $r = 3$: 192; $p = 1$: 94, $p = 2$: 288, $p = 3$: 288; one plane only
 on at most four cities with $r \le 2$, where the solver is slow). At every case the reduction gives a
 configuration at $M^*$. The search finds one at 659 and is cut at 11; it finds none below at 601 and is cut at
-69. The closure has the least makespan $M^*$ at the 483 cases where it was solved (13 solves of the closure did
-not finish in 20 s). The configuration read by the reduction has two different routes at 19 cases.
+69. Of the 566 cases without hub flight, 70 of them on directed graphs, the closure has the least makespan $M^*$ at
+the 552 where it was solved; 14 solves of the closure did not finish in 20 s (which ones depends on the machine). The configuration read by the reduction has two different routes at 19 cases.
 
 ### 5.3 Fronts with costs, and the closure
 
@@ -513,15 +517,17 @@ plan with the least number of planes per passenger to integers. The thread confi
 bounded family (Theorem 4.2 is stated for every $r$), so the test is run on the plans, in integers: at every
 level $M$ from $\delta(C_I, C_G)$ to $3\,\delta(C_I, C_G)$ and for $t = 2, 4, \dots, 24$, the flow model gives the
 **least number of planes** $p(t, M)$ that carry $t$ passengers by $M$, with a plan; when $p(t, M) < t$ the plan is
-reduced, with $r = t - p(t, M)$ threads. The ratio $p(t, M)/t$ decreases towards the fractional optimum as $t$
-grows; the fractional optimum itself is not computed (this work used CP-SAT only), so this is the integer form of
-the test and not the scaled linear program.
+reduced, with $r = t - p(t, M)$ threads. This is the integer form of the test, not the scaled linear program: the
+fractional optimum is not computed (this work used CP-SAT only), and whether $p(t, M)/t$ reaches it for some $t
+\le 24$ is not known.
 
 On 30 graphs without costs (5 of each of `path`, `cycle`, `grid`, `sparse`, `hubflight`, `directed`, 3 to 5
 cities): 322 levels, 1,821 plans with fewer planes than passengers, $r \ge 2$ at 1,637, $r \ge 5$ at 1,007, $r$
 up to 12. **Each is reduced to a thread configuration on the graph with the same $p$, $t$ and level.** So at
-these levels and these $t$ the family reaches the least number of planes of all plans: the test finds no gap. A
-family with a bounded number of threads, or a wrong reduction, would have failed it.
+these levels and these $t$ the family reaches the least number of planes of all plans. What this is: the
+reduction run on 1,821 more plans, with many threads, each result checked by the script's own evaluation, plan and
+simulation. It is not an independent test of the family (the search is not run for $r \ge 4$), and it has no
+costs.
 
 ### 5.6 Misses
 
@@ -637,13 +643,15 @@ minimal for duration and cost), with its duration and, as cost of the flight, th
 * it satisfies the triangle inequality for the two criteria together: for flights $a \to x$ and $x \to b$, $a \ne
   b$, some flight $a \to b$ is no longer than the two and costs no more;
 * every plan of $K^*(U)$ with $t = p + r$ is weakly dominated by a thread configuration of the form of Definition
-  5.23 — return routes through distinct locations, blocks, and every way of a plane **one flight** — whose
-  flights are flights of $K^*(U)$.
+  5.23 — return routes through distinct locations, blocks, and every way of a plane **one flight**, or none when
+  it starts where it ends — whose flights are flights of $K^*(U)$.
 
 *Proof.* A flight of $U$ is a simple path, and a flight of $K^*(U)$ expands into its path. Two flights that follow
 one another expand into a walk of $U$ from $a$ to $b$, which contains a simple path, no longer and with landings
 among its own. For the last point expand the plan into a plan of $U$, apply Theorem 4.2(b), and read every way,
-a simple path of $U$, as one flight of $K^*(U)$; the routes are made of flights of $U$. $\square$
+a simple path of $U$, as one flight of $K^*(U)$; the routes are made of flights of $U$. If $K^*(U)$ keeps the
+minimal paths only, replace the way by a minimal path that is no longer and costs no more: shorter ways keep a
+timetable. $\square$
 
 **What the model would need.** For a reduction to a clique that keeps the front with costs and on which the
 configurations have direct ways:
@@ -763,8 +771,8 @@ none.
 | `selftest 40 1` | 1,420 random configurations on graphs with 2 to 5 cities, $p \le 3$, $r \le 3$; 36 (graph, $p$, $r$) with 2 or 3 cities, $p, r \le 2$ | the 1,000 with a timetable are plans with the configuration's cost and makespan (Theorem 4.2(a)); the fronts by enumeration of every configuration (215,688 with a timetable, every simple path for every way) are those the search answers, at 109 queries |
 | `examples` | Example 5.9 of the note; Examples 2.4, 3.2, 3.4, 4.5, 6.1, 6.5 | as stated in the text |
 | `least path,cycle,star,tree 12 11 3 6 3 3 2` | 288 cases, $p = 2, 3$ | §5.2; search found 286, cut 2; none below 248, cut 40; closure 286, 2 unfinished |
-| `least grid,sparse,hubflight,directed 12 12 3 6 3 3` | 334 cases, $p \le 3$ | §5.2; search found 325, cut 9; none below 305, cut 29; closure 166, 2 unfinished |
-| `least path,cycle,star,tree,sparse,directed 4 13 3 4 2 1 1` | 48 cases, $p = 1$, $r \le 2$, 3 or 4 cities | §5.2; search found 48; none below 48; closure 31, 9 unfinished |
+| `least grid,sparse,hubflight,directed 12 12 3 6 3 3` | 334 cases, $p \le 3$ | §5.2; search found 325, cut 9; none below 305, cut 29; closure 231, 3 unfinished |
+| `least path,cycle,star,tree,sparse,directed 4 13 3 4 2 1 1` | 48 cases, $p = 1$, $r \le 2$, 3 or 4 cities | §5.2; search found 48; none below 48; closure 35, 9 unfinished |
 | `fronts path,cycle,star,tree 8 21 3 5 3 3 6 2` | 192 cases, 225 points | §5.3, first row |
 | `fronts grid,sparse,hubflight,directed 8 22 3 5 3 3 6 2` | 192 cases, 304 points | §5.3, second row |
 | `fronts cycle,grid,sparse,directed 8 24 3 5 2 3 6 2 70` | 128 cases, 169 points | §5.3, third row |
@@ -773,8 +781,9 @@ none.
 | `flights path,cycle,tree,grid,sparse,directed 8 51 3 4 5` | 43 graphs with durations 1 to 5, $(t, p) = (1, 1), (3, 2), (4, 2)$: 129 cases | the clique of the cheapest paths has the $F$ of $U$ at all (Proposition 6.2); every flight is a shortest route at 123, and there the clique of the fastest paths has it too (Proposition 6.4); it has it at the 6 others as well |
 | `f2023 12 1` | undirected graphs with 2 or 3 cities, 12 of each of `path`, `cycle`, `sparse`, `tree`, at most 12 cities in $f(U)$: 192 cases | $F_{f(U)} = F_U$ on the window at 188; above somewhere at 4; below nowhere |
 
-No run reported a miss, and no solve of the flow model on $U$ was left unfinished; the unfinished solves are those
-of the closure with one plane, counted above.
+No run reported a miss, and no solve of the flow model on $U$ was left unfinished; the unfinished solves are
+those of the closure, counted above. The table of §5.2 and the counts of §5.2 and §5.3 are printed by the runs;
+`tally FILE …` merges the records that the runs write with `out=FILE`.
 
 *What the checks rest on.* (1) The flow model: "the plans of makespan at most $M$ are the pairs of integral
 flows". A plan gives the two flows (times are natural numbers), and every pair of flows that the solver returns is
@@ -782,7 +791,8 @@ decomposed and simulated, so "a plan exists" is checked each time; "no plan exis
 least makespan is found on a horizon at which a plan exists: $\delta(C_I, C_G) + r\,(\delta(C_I, C_G) +
 \delta(C_G, C_I))$, or a smaller level at which a short search finds a configuration, which is simulated as a
 plan. The horizon bounds the model only; the least makespan is the solver's. (3) The search prunes with the two
-bounds of §5.1 and is compared with the enumeration on graphs with 2 or 3 cities only; it is cut after 20,000
+bounds of §5.1 and is compared with the enumeration on graphs with 2 or 3 cities only, and the enumeration shares
+with it the dealing of the flights, the timetable and the ends of the ways; it is cut after 20,000
 nodes, and a cut is counted, never read as "none". (4) "None below" and "none cheaper" test Theorem 4.2(a) and
 the evaluation, since a configuration is a plan; the test of Theorem 4.2(b) is that the reduction and the search
 find a configuration at every least makespan and every point.
@@ -793,10 +803,76 @@ test; graphs with flights from a location to itself.
 
 ## 9. Review and open points
 
-**Independent review.** To come: the paper and the script go to a reviewer who has not taken part in the work.
+**Independent adversarial review.** A reviewer who had not taken part in the work was given this paper and the
+script, with the statements of the note that the paper cites and the Lean files that §7 names, and asked to check
+every proof line by line, to refute the statements with code of its own, and to check that the script tests what
+the paper says. Its verdict: **no error in a statement or in a proof, and no counterexample**; Proposition 2.2,
+Corollary 2.3, Proposition 3.3, Theorem 4.2(a) and (b), Corollaries 4.3 and 4.4, Propositions 6.2, 6.3, 6.4 and the
+hand argument of Example 6.1 are correct, three of them with a hypothesis or a wording to repair. For Theorem
+4.2(b) it checked each step for a hidden use of the clique: $\psi$ is a partial injection and at least $r$ tracks
+are threads; a thread starts with a flown leg that leaves $C_G$, also when $U$ has the flight $C_I \to C_G$; the
+moves only delete or retime legs, so no flight has to exist; the delay cannot break a wait back of another thread,
+since no stop occurs twice; the normal form gives a simple path from $C_G$ to $C_I$, which may be the single hub
+flight; the new last step needs nonnegative durations only. It read `Moves.lean`, `Normal.lean` and `System.lean`:
+they name the network only as a parameter of `Base` and `OK`, `Flies` is opened once, in `OK.delay`, to keep the
+duration of the shifted leg, and positivity enters as $\mathrm{dep} < \mathrm{arr}$; `exists_chain_sublist` does
+take `Flies N` and needs the restatement of §7. This is a reading of the source, not a compilation with `GFlies`.
+
+*Its own code* (no flow model and no solver: a dynamic programme over the joint states of the planes and the
+passengers, in unit time; Definition 4.1 evaluated from the text, with every list of routes, every dealing and
+every minimal way; nothing imported from `doc/theory/checks`). Examples 2.4, 3.2, 3.4, 4.5, 6.1 and 6.5 recomputed
+as written, the census 256 / 29 / 48 / 0 included. Theorem 4.2 in both directions on 1,800 random cases with 1 to
+4 cities, durations 1 to 3, costs 0 to 5, $(p, r)$ among $(1, 0), (2, 0), (1, 1), (2, 1), (3, 1), (1, 2), (2, 2),
+(1, 3)$ — 1,444 on directed graphs, 990 with a hub flight, 315 where the cities see the hubs only, 450 with $r =
+2$, 223 with $r = 3$: **no miss either way**; at the 1,682 cases that it enumerated in full, the least cost of a
+configuration is the least cost of a plan at every level from 0 to $M^* + 3$. Propositions 2.2, 3.1, 3.3, 6.2 and
+6.4 on 500 cases without hub flight, 438 of them directed: no miss (the condition of Proposition 3.3 held at 276,
+every flight was a shortest route at 436). As a control, its comparison fails when the ways are restricted to
+the direct flight: 7 misses in 150 cases. *Not finished:* 118 cases too large for its enumeration got existence
+queries only, and 112 of these hit its cap; they are evidence neither way. It did not rerun the modes `least`,
+`fronts`, `drawn`, `scale`, `flights` and `f2023`: it checked the tables of §5 for arithmetic only.
+
+Its findings, all taken into account:
+
+1. *Overclaim.* The answer said "every plan": Theorem 4.2 is for $t = p + r$, $r \ge 0$. Now said.
+2. *Hypothesis.* "A plan exists iff …" in Corollary 4.3 and in §1 needs $p \ge 1$. Added.
+3. *Wording.* Proposition 2.2(a) said "the same legs, the same landings" while its proof deleted the legs from a
+   location to itself: the statement is now for a plan without such legs.
+4. *Wording.* "No network has its closure" (§2, Example 4.5): the closure never has a hub flight; what fails is
+   Proposition 2.2(a). Reworded, and Example 4.5 now gives the front without the hub flight.
+5. *Wording.* The row of Proposition 3.1 in §0 lacked "no hub flight".
+6. *Gap.* Proposition 6.3: a way from a location to itself has no flight; and with the minimal paths only, a way
+   has to be replaced by a minimal path, which keeps a timetable. Both added.
+7. *Overclaim.* §5.5 said that $p(t, M)/t$ decreases to the fractional optimum (neither computed nor true as
+   stated) and that a wrong reduction would have failed the test. Removed; §5.5 now says what the run is: the
+   reduction on more plans, checked by the script's own evaluation, without costs.
+8. *Script.* The table of §5.2, the counts by $r$ and $p$, "two different routes" and "several points" were not
+   printed by any run. The modes `least` and `fronts` now print them, and the mode `tally` merges the records of
+   several runs.
+9. *Script.* The least makespan of the closure was compared on undirected graphs only, although Proposition 2.2
+   is stated for directed ones. `least` now compares it on every graph without hub flight (§5.2), and the
+   reviewer's own run covers 438 directed graphs.
+10. *Script.* The departures of the legs were checked as a timetable piecewise; `reduce_plan` now checks the
+    inequalities of Definition 4.1 on them (`is_timetable`). Two solves whose "no plan" answer would have raised
+    an error instead of being read are guarded. Examples 2.4, 3.4 and 4.5 are asserted, not only printed.
+11. *Scope.* `selftest` compares the search with an enumeration that shares the dealing, the timetable and the
+    ends of the ways with it; an error there is caught only by the flow model. §8 says so.
+12. *No error found* in the two bounds of the search (§5.1) and in the restriction of the ways to the minimal
+    paths.
+
+*Where it says an error could still hide.* (1) The three moves on a flight graph rest on the Lean proof for
+networks and on the reading that it never opens `Flies`: not a compilation. (2) Routes of five flights or more
+with several threads on one plane are beyond its enumeration; only the script's reduction covers them. (3) The
+passengers of Theorem 4.2(a) with several ways without flight in a row are checked by hand and by the script's
+`plan_of`, not by a second builder.
 
 **Open points.**
 
-1. Theorem 4.2 in Lean (§7).
+1. Theorem 4.2 in Lean (§7). Until then the direct theorem is a proof on paper, reviewed once.
 2. Zero durations: Theorem 4.2(b) is not proved, and not tested, without (P).
-3. A shorter list of configurations: bounds on the number of flights of a route, of a block or of a way are not known.
+3. $t < p$ is not covered (as for the clique).
+4. A shorter list of configurations: bounds on the number of flights of a route, of a block or of a way are not
+   known, and the search is cut on the larger cases (§5.2, §5.3).
+5. Whether the reduction $f$ of arXiv:2304.14659 can have a point that no plan of $U$ reaches: not on 192 cases,
+   not proved.
+6. The fractional form of the scaling test on graphs, and graphs with more than 6 cities.
