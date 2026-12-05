@@ -785,6 +785,101 @@ def thread_configs_experiment() -> None:
     (SITE / "_results-thread-configs.md").write_text("\n".join(rows) + "\n")
 
 
+def split_experiment() -> None:
+    """E22, trees of case splits on the landings (the kind split), from its summary.json (never typed by hand)."""
+    s = json.loads((ROOT / "experiments" / "results" / "E22_split" / "summary.json").read_text())
+    if not s.get("passed"):
+        raise SystemExit("pages: E22_split did not pass its criterion; the results page says it did")
+    m = s["metrics"]
+    it, fr, tr, mu, fx = m["items"], m["fronts"], m["trees"], m["mutants"], m["fixed_case"]
+    ce = fr["certificates"]
+    if (m["problems_count"] or m["failed"] or m["rejected_certificates"] or m["fronts_exact_and_certificate_disagree"]
+            or mu["unsound_acceptances"] or mu["checkers_disagree"]
+            or not (ce["written"] == ce["accepted_by_both"] == ce["with_the_kind"] == fr["exact_with_the_trees"]["count"])
+            or tr["accepted_by_zeno"]["count"] != tr["accepted_by_zeno"]["of"]
+            or it["closed_by_a_tree"]["count"] != it["states"].get("tree")
+            or sum(it["states"].values()) != it["e18_class_c_gaps"]):
+        raise SystemExit("pages: E22 has a problem, a failed instance, a certificate or a tree rejected, or a mutant "
+                         "accepted or judged differently; the page says none")
+    if not (fx["cpp"] and fx["lean"] and fx["with"]["exact"] and fx["with"]["certified_gaps"] == fx["with"]["gaps"]):
+        raise SystemExit("pages: E22's fixed case is not certified with its trees; the page says it is")
+    if any(v for k, v in it["states"].items() if k not in ("tree", "no tree")):
+        raise SystemExit("pages: E22 has gaps whose points changed or that are certified without a tree; the page says none")
+    why = it["not_closed_why"]
+    if any(not k.startswith("a fractional plan with whole numbers of landings") for k in why):
+        raise SystemExit("pages: E22 has a gap left without a tree for another reason; the page gives only one")
+
+    rows = ["| Gaps of E18's class c | Gaps | Closed by a tree [95% interval] |", "|---|--:|--:|"]
+    groups = [("both families", it["closed_by_a_tree"])]
+    groups += [(f"`{f}`", it["by_family"][f]) for f in sorted(it["by_family"])]
+    for key in ("by_r", "by_p", "by_n"):
+        for g in sorted(it[key], key=lambda k: int(k.split("=")[1])):
+            name = g.replace("r = ", "t - p = ")
+            groups.append((f"${name}$", it[key][g]))
+    for name, d in groups:
+        rows.append(f"| {name} | {d['of']:,} | {share(d)} |")
+
+    e18 = it["against_e18"]
+    rows += ["", "| E18's diagnosis of the gap | Gaps | Closed by a tree |", "|---|--:|--:|"]
+    for key, name in (("e18_one_split_on_landings_with_prices", "one split on the landings of a city, prices in both cases"),
+                      ("e18_no_such_split", "no such split"),
+                      ("e18_some_split_with_prices_of_its_four_kinds", "one split of any of its four kinds, prices in both cases"),
+                      ("e18_none_of_its_four_kinds", "no such split of any of its four kinds")):
+        d = e18[key]
+        rows.append(f"| {name} | {d['of']:,} | {d['count']:,} ({percent(ratio(d))}) |")
+
+    e8 = s["sizes"]["mutants"]["mutations"][:7]
+    labels = {"drop-T": "the token `T` removed", "drop-charges": "the charges of a leaf dropped",
+              "halve-prices": "the prices of a leaf halved", "double-denominator": "the denominator of a leaf doubled",
+              "swap-cases": "the two cases of a branch swapped", "shift-branch": "the number of a branch moved by one",
+              "prune-case": "a branch replaced by one of its cases", "shift-level": "the level lowered by one"}
+    bm = mu["by_mutation"]
+    if set(bm) - set(e8) - set(labels) or any(v.get("cpp_rejected", 0) != v.get("lean_rejected", 0) for v in bm.values()):
+        raise SystemExit("pages: E22 has a mutation the page does not name, or the checkers reject different counts")
+    rows += ["", "| Mutation | Mutants | Must be rejected | Rejected by both checkers |", "|---|--:|--:|--:|"]
+    tot = lambda ks, f: sum(bm.get(k, {}).get(f, 0) for k in ks)
+    rows.append(f"| E8's seven (a point dropped, a cost or a makespan lowered, a leg shifted, a passenger changed, "
+                f"an assumption dropped, a gap weakened to `relaxed`) | {tot(e8, 'mutants'):,} | "
+                f"{tot(e8, 'must_reject'):,} | {tot(e8, 'cpp_rejected'):,} |")
+    for k, name in labels.items():
+        rows.append(f"| {name} | {tot([k], 'mutants'):,} | {tot([k], 'must_reject'):,} | {tot([k], 'cpp_rejected'):,} |")
+
+    weak = bm["weaken-gap"]["cpp_rejected"] - bm["weaken-gap"]["must_reject"]
+    if tot(e8, "cpp_rejected") - tot(e8, "must_reject") != weak:
+        raise SystemExit("pages: E22 rejects E8 mutants beyond the weakened gaps; the page names only those")
+    left = sum(why.values())
+    limit = sum(v for k, v in why.items() if "limit" in k)
+    one = tr["cities_split"].get("1", 0)
+    ex = fr["exact_with_the_trees"]
+    fams = "; ".join(f"`{f}` {d['count']:,} of {d['of']:,}" for f, d in sorted(fr["by_family"].items()))
+    w, wo = fx["with"], fx["without"]
+    sz = s["sizes"]["fixed_case"]
+    rows += ["",
+             f"Items: the {it['e18_class_c_gaps']:,} gaps of E18's class c, on {it['fronts']:,} fronts, solved again by "
+             f"E15's command; none is certified without a tree. `zeno` accepts all {tr['accepted_by_zeno']['count']:,} "
+             f"trees that the search returns. The other {left:,} gaps have no tree: at each the search ends at a "
+             f"fractional plan whose numbers of landings are whole in every city it may split on ({limit:,} of them "
+             f"also met the limit on the programs). {one:,} trees split on one city, the others on 2 to "
+             f"{max(int(k) for k in tr['cities_split'])}; a tree has {tr['leaves']['median']} cases at the median, "
+             f"{tr['leaves']['p90']} at the 90% quantile and {tr['leaves']['max']} at most; the search of a gap takes "
+             f"{tr['programs_per_gap']['median']} linear programs and {seconds(1000 * tr['seconds_per_gap']['median'])} "
+             f"at the median (indicative). Whole fronts exact: {fr['exact_before']:,} without the trees, "
+             f"{ex['count']:,} of {ex['of']:,} ({percent(ratio(ex))}) with them ({fams}). Both checkers accept all "
+             f"{ce['written']:,} certificates, {ce['with_the_kind_and_a_central_block']:,} of which list central "
+             f"flights; of {mu['generated']:,} mutated certificates, from {mu['bases']:,} of them, both reject the "
+             f"{mu['must_reject']:,} that must be rejected. A mutated tree must be rejected when it no longer reaches "
+             f"the cost of its gap, by a third evaluation written in the experiment. Beyond those, both also reject "
+             f"the {weak:,} gaps weakened to `relaxed`, which the experiment does not require.",
+             "",
+             f"The fixed case `{fx['name']}` ($n = {sz['n']}$, $t = {sz['t']}$, $p = {sz['p']}$, a map with "
+             f"durations in the hundreds) is beyond these sizes. It has {w['points']} points; without trees "
+             f"{wo['certified_gaps']} of its {wo['gaps']} gaps are certified, and with its {fx['trees']} trees "
+             f"({w['cases']} cases, found by the same search with longer limits) all {w['gaps']}: the front is exact, "
+             f"assuming `T`. `zeno check` accepts the certificate in {fx['cpp_seconds']} s and the Lean `zeno-check` "
+             f"in {fx['lean_seconds']} s.", ""]
+    (SITE / "_results-split.md").write_text("\n".join(rows) + "\n")
+
+
 def ablation() -> None:
     """The optimisation switches of the symmetric solver, from bench/ablation (never typed by hand):
     the speed-up of a variant over a base, geometric mean over the instances that take at least 0.5 s
@@ -832,6 +927,7 @@ def main() -> None:
     price_program_experiment()
     price_central_experiment()
     thread_configs_experiment()
+    split_experiment()
     ablation()
     zeno_help(a.zeno)
     certificate_format()

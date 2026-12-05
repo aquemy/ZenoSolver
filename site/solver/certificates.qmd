@@ -210,6 +210,16 @@ listed flights and satisfies the listed assumptions, as above
 ([Theorem 8.13](../proofs.qmd#node-theorem-8-13)). `zeno` writes this kind only where `price` fails
 (switch `price-central`, [command line](cli.qmd); [results](../results.qmd#price-central)).
 
+Prices hold for fractional plans, so some gaps have no prices on any table. The kind `split` closes
+such a gap by a tree of case splits on the numbers of landings in the cities: a branch splits the
+plans into those with at most $k$ landings in a city and those with at least $k + 1$, and each leaf
+is a price bound whose weights carry a charge on the landings
+([Proposition 8.14](../proofs.qmd#node-proposition-8-14)). The two cases of a branch cover every
+plan, so the checkers test no cover: they evaluate every leaf on the box of landings its branches
+leave, and take the least bound. The kind needs `T` or `T+AL`
+([Theorem 8.15](../proofs.qmd#node-theorem-8-15)). `zeno` writes it only for trees given with
+`--splits` ([command line](cli.qmd#splits); [results](../results.qmd#split)).
+
 ## The specification {#specification}
 
 {{< include _certificate-format.md >}}

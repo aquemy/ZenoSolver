@@ -440,6 +440,7 @@ window.Quarto = {
   <li><a href="#price-program" id="toc-price-program" class="nav-link" data-scroll-target="#price-program">Prices by linear program</a></li>
   <li><a href="#price-central" id="toc-price-central" class="nav-link" data-scroll-target="#price-central">Prices on the instance’s central flights</a></li>
   <li><a href="#thread-configs" id="toc-thread-configs" class="nav-link" data-scroll-target="#thread-configs">Two passengers or more beyond the planes</a></li>
+  <li><a href="#split" id="toc-split" class="nav-link" data-scroll-target="#split">Case splits on the landings</a></li>
   </ul></li>
   <li><a href="#the-test-and-timing-suites" id="toc-the-test-and-timing-suites" class="nav-link" data-scroll-target="#the-test-and-timing-suites">The test and timing suites</a>
   <ul class="collapse">
@@ -1292,7 +1293,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Within the time limit, the program changes which gaps are certified, not the points. A run that reaches the time limit (<code>--refine-seconds</code>) stops refining and searching prices by the wall clock; such instances are counted apart. The shares hold for E15’s grid and its two crossed families. On E18’s instances, every item still uncertified is in another of E18’s classes: a better plan exists; the prices would need the instance’s own central table, which a certificate of the kind <code>price</code> does not hold (<a href="#price-central">next</a>); no bound of the fractional flow model closes it; or E18 could not decide.</p>
+<p>Within the time limit, the program changes which gaps are certified, not the points. A run that reaches the time limit (<code>--refine-seconds</code>) stops refining and searching prices by the wall clock; such instances are counted apart. The shares hold for E15’s grid and its two crossed families. On E18’s instances, every item still uncertified is in another of E18’s classes: a better plan exists; the prices would need the instance’s own central table, which a certificate of the kind <code>price</code> does not hold (<a href="#price-central">next</a>); no bound of the fractional flow model closes it (<a href="#split">case splits</a>); or E18 could not decide.</p>
 </section>
 <section id="price-central" class="level3">
 <h3 class="anchored" data-anchor-id="price-central">Prices on the instance’s central flights</h3>
@@ -1679,6 +1680,207 @@ window.Quarto = {
 </table>
 <p><em>Before</em> is <code>--switches thread-configs=off</code>; <em>after</em> is the default command, with the work limits <code>threadWork</code> 3,000,000 and <code>threadSetWork</code> 100,000. E15’s instances: its crossed cells with <span class="math inline">\(t \ge p + 2\)</span>, 30,800 instances; with one plane nothing is searched. Of the 250 fronts of E18 that lacked a plan, 249 have every plan after, and 207 are certified (0 before); the 7 items still missing are found with ten times both limits. Points that are the front of all plans (flow model, small instances with <span class="math inline">\(t - p\)</span> of 2 and 3), before → after: <code>asymmetric-between-hubs</code> 164 → 180 of 180; <code>ns-crossed</code> 436 → 450 of 450; no contradiction. Both checkers accept all 25,218 certificates of the after arm, 2,314 of which list the central flights of a thread configuration; of 2,230 mutated certificates, both reject the 2,006 that must be rejected. 7,616 plans of 924 second runs pass a simulator written in the experiment, and each second run repeats the first. 906 instances reached <code>--refine-seconds</code>; the 28 differences between the arms on them are counted apart.</p>
 <p>The gain is largest for <span class="math inline">\(t - p = 2\)</span>, where the search finishes on most of the instances it searches. From <span class="math inline">\(t - p = 6\)</span> up it never finishes within its limits, and few fronts change. The shares hold for E15’s grid and its two crossed families.</p>
+</section>
+<section id="split" class="level3">
+<h3 class="anchored" data-anchor-id="split">Case splits on the landings</h3>
+<p>The price bound holds for fractional plans. In E18’s class c no plan is missing, and no prices exist: the fractional flow model has a fractional plan below the cost to prove. A plan’s number of landings in a city is a whole number. The kind <code>split</code> closes such a gap by a tree of case splits: a branch splits the plans into those with at most <span class="math inline">\(k\)</span> landings in a city and those with at least <span class="math inline">\(k + 1\)</span>, and each case is closed by a price bound with charges on the landings (<a href="./proofs.html#node-proposition-8-14" title="Theory note, §8">Proposition 8.14</a> <span class="badge ok">machine-checked</span>, <a href="./proofs.html#node-theorem-8-15" title="Theory note, §8">Theorem 8.15</a> <span class="badge ok">machine-checked</span>; <a href="./solver/certificates.html#specification">format</a>). <code>zeno</code> verifies trees and does not search for them (<a href="./solver/cli.html#splits">command line</a>). E22 searches for trees outside <code>zeno</code>, by a branch and bound of linear programs in floating point (HiGHS), and gives them to <code>zeno --splits</code>. Only the trees it returns are trusted, and only after checking: <code>zeno</code> verifies each in exact integers, and both checkers verify the certificates. The experiment measures the kind and one search for trees, not the default command. Source: <code>experiments/results/E22_split/summary.json</code>; <a href="https://github.com/aquemy/ZenoSolver/blob/master/experiments/E22_split/README.md">its README</a> describes the search.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Gaps of E18’s class c</th>
+<th style="text-align: right;">Gaps</th>
+<th style="text-align: right;">Closed by a tree [95% interval]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>both families</td>
+<td style="text-align: right;">2,111</td>
+<td style="text-align: right;">93.2% [92.0, 94.2]</td>
+</tr>
+<tr class="even">
+<td><code>asymmetric-between-hubs</code></td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">83.3% [73.1, 90.2]</td>
+</tr>
+<tr class="odd">
+<td><code>ns-crossed</code></td>
+<td style="text-align: right;">2,039</td>
+<td style="text-align: right;">93.5% [92.4, 94.5]</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t - p = 1\)</span></td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">84.9% [76.9, 90.5]</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t - p = 2\)</span></td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;">85.8% [80.7, 89.8]</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t - p = 3\)</span></td>
+<td style="text-align: right;">883</td>
+<td style="text-align: right;">92.8% [90.9, 94.3]</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t - p = 4\)</span></td>
+<td style="text-align: right;">896</td>
+<td style="text-align: right;">96.4% [95.0, 97.5]</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p = 2\)</span></td>
+<td style="text-align: right;">1,151</td>
+<td style="text-align: right;">94.3% [92.8, 95.5]</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(p = 3\)</span></td>
+<td style="text-align: right;">692</td>
+<td style="text-align: right;">93.4% [91.3, 95.0]</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p = 4\)</span></td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">88.1% [83.6, 91.4]</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(n = 2\)</span></td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">96.6% [90.4, 98.8]</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(n = 3\)</span></td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">95.0% [92.3, 96.8]</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(n = 4\)</span></td>
+<td style="text-align: right;">543</td>
+<td style="text-align: right;">94.3% [92.0, 96.0]</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(n = 5\)</span></td>
+<td style="text-align: right;">542</td>
+<td style="text-align: right;">92.1% [89.5, 94.1]</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(n = 6\)</span></td>
+<td style="text-align: right;">561</td>
+<td style="text-align: right;">91.4% [88.8, 93.5]</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>E18’s diagnosis of the gap</th>
+<th style="text-align: right;">Gaps</th>
+<th style="text-align: right;">Closed by a tree</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>one split on the landings of a city, prices in both cases</td>
+<td style="text-align: right;">1,540</td>
+<td style="text-align: right;">1,535 (99.7%)</td>
+</tr>
+<tr class="even">
+<td>no such split</td>
+<td style="text-align: right;">571</td>
+<td style="text-align: right;">432 (75.7%)</td>
+</tr>
+<tr class="odd">
+<td>one split of any of its four kinds, prices in both cases</td>
+<td style="text-align: right;">1,630</td>
+<td style="text-align: right;">1,596 (97.9%)</td>
+</tr>
+<tr class="even">
+<td>no such split of any of its four kinds</td>
+<td style="text-align: right;">481</td>
+<td style="text-align: right;">371 (77.1%)</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mutation</th>
+<th style="text-align: right;">Mutants</th>
+<th style="text-align: right;">Must be rejected</th>
+<th style="text-align: right;">Rejected by both checkers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E8’s seven (a point dropped, a cost or a makespan lowered, a leg shifted, a passenger changed, an assumption dropped, a gap weakened to <code>relaxed</code>)</td>
+<td style="text-align: right;">1,765</td>
+<td style="text-align: right;">1,460</td>
+<td style="text-align: right;">1,760</td>
+</tr>
+<tr class="even">
+<td>the token <code>T</code> removed</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="odd">
+<td>the charges of a leaf dropped</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td>the prices of a leaf halved</td>
+<td style="text-align: right;">292</td>
+<td style="text-align: right;">258</td>
+<td style="text-align: right;">258</td>
+</tr>
+<tr class="odd">
+<td>the denominator of a leaf doubled</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">282</td>
+</tr>
+<tr class="even">
+<td>the two cases of a branch swapped</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="odd">
+<td>the number of a branch moved by one</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">296</td>
+</tr>
+<tr class="even">
+<td>a branch replaced by one of its cases</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">294</td>
+<td style="text-align: right;">294</td>
+</tr>
+<tr class="odd">
+<td>the level lowered by one</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+</tr>
+</tbody>
+</table>
+<p>Items: the 2,111 gaps of E18’s class c, on 583 fronts, solved again by E15’s command; none is certified without a tree. <code>zeno</code> accepts all 1,967 trees that the search returns. The other 144 gaps have no tree: at each the search ends at a fractional plan whose numbers of landings are whole in every city it may split on (19 of them also met the limit on the programs). 1,219 trees split on one city, the others on 2 to 6; a tree has 2 cases at the median, 8 at the 90% quantile and 30 at most; the search of a gap takes 7 linear programs and 40 ms at the median (indicative). Whole fronts exact: 0 without the trees, 462 of 583 (79.2%) with them (<code>asymmetric-between-hubs</code> 37 of 49; <code>ns-crossed</code> 425 of 534). Both checkers accept all 462 certificates, 39 of which list central flights; of 4,157 mutated certificates, from 300 of them, both reject the 3,790 that must be rejected. A mutated tree must be rejected when it no longer reaches the cost of its gap, by a third evaluation written in the experiment. Beyond those, both also reject the 300 gaps weakened to <code>relaxed</code>, which the experiment does not require.</p>
+<p>The fixed case <code>asymmetric-between-hubs.M.d2.c1k-0000</code> (<span class="math inline">\(n = 4\)</span>, <span class="math inline">\(t = 12\)</span>, <span class="math inline">\(p = 4\)</span>, a map with durations in the hundreds) is beyond these sizes. It has 47 points; without trees 34 of its 46 gaps are certified, and with its 12 trees (31 cases, found by the same search with longer limits) all 46: the front is exact, assuming <code>T</code>. <code>zeno check</code> accepts the certificate in 0.01 s and the Lean <code>zeno-check</code> in 0.16 s.</p>
+<p>Most trees split on one city; the others need more, which is why the kind is a tree. A gap without a tree is not a gap that no tree closes: this search stops at a plan whose landings are whole, and such a gap may need a split on another quantity (E18 found splits on the departures from <span class="math inline">\(C_I\)</span> or the arrivals in <span class="math inline">\(C_G\)</span> by a time), which the kind does not have. The sizes are E18’s: <span class="math inline">\(n \le 6\)</span> on the random tables and <span class="math inline">\(n \le 4\)</span> on the map, <span class="math inline">\(p \le 4\)</span>, <span class="math inline">\(t \le 8\)</span>.</p>
 </section>
 </section>
 <section id="the-test-and-timing-suites" class="level2">

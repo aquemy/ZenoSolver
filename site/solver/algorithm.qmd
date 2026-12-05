@@ -805,7 +805,9 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    own central flights, the kind `price-central` lists the flights they rely on, and the checkers
    verify the prices on the table that gives those flights their durations and the other pairs the
    least durations (T) allows; the statement is then for the same tables
-   {{< node "Theorem 8.13" >}}.
+   {{< node "Theorem 8.13" >}}. A gap that no price closes can be closed by a tree of case splits
+   on the numbers of landings in the cities, read with `--splits`: the kind `split`, under `T` or
+   `T+AL` {{< node "Theorem 8.15" >}}. `zeno` verifies such trees and does not search for them.
 3. *Report.* The front is exact when the fastest makespan is certified, every gap is closed, and a
    certificate can state the bounds. A certificate cannot state the work bound of a central table
    that violates (T): then `zeno` says that the bounds close the front but does not report it
