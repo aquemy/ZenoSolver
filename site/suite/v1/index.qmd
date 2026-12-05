@@ -13,12 +13,13 @@ was accepted by the checker proved correct in Lean:
 [Theorem 8.2](../../proofs.qmd#node-theorem-8-2) in the two symmetric families,
 [Theorem 8.8](../../proofs.qmd#node-theorem-8-8) in the two families where both hubs rank the
 cities alike, whose front is that of [Theorem 5.12](../../proofs.qmd#node-theorem-5-12) and
-[Corollary 5.13](../../proofs.qmd#node-corollary-5-13). In the fifth family no front is certified
-in this revision: its instances are published with the points achieved and the bounds proved so
-far, and they count in no score. Each of them satisfies the triangle inequality, with every flight
-between two different locations lasting at least 1, so its front is that of the thread
+[Corollary 5.13](../../proofs.qmd#node-corollary-5-13). In the fifth family a front is certified
+only when zeno closes every gap. Each of its instances satisfies the triangle inequality, with every
+flight between two different locations lasting at least 1, so its front is that of the thread
 configurations of [Corollary 5.25](../../proofs.qmd#node-corollary-5-25), which zeno searches only
-within a work limit, for their plans. The fronts without hand-over are those of
+within a work limit, for their plans.
+{{< include _open.md >}}
+The fronts without hand-over are not computed in this family. Elsewhere they are those of
 [Theorem 5.17](../../proofs.qmd#node-theorem-5-17), and
 [Example 5.20](../../proofs.qmd#node-example-5-20) is the example of a plane that must wait.
 
