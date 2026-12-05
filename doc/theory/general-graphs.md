@@ -701,8 +701,9 @@ graph, not a clique: completing it to a clique meets the same question again.
 
 ## 7. Lean plan
 
-Nothing below is written in Lean; the statements are not compiled. The plan is for Theorem 4.2 and Corollary 4.3;
-the closure (§2) comes last, because Theorem 4.2 makes it unnecessary for the front.
+This section is the plan as it was written before any Lean: its statements were not compiled. §10 is the design
+that is being implemented, with the statements as Lean accepts them, and says what is done. The plan is for
+Theorem 4.2 and Corollary 4.3; the closure (§2) comes last, because Theorem 4.2 makes it unnecessary for the front.
 
 **What `Extensions/Graph.lean` already has.** The model: `FlightGraph` (a duration or `none` for every ordered
 pair), `GFlies`, `GPlaneFeasible`, `GFeasible`, `gAchievable`, with the legs, plans, cost and makespan of
@@ -912,3 +913,104 @@ passengers of Theorem 4.2(a) with several ways without flight in a row are check
 5. Whether the reduction $f$ of arXiv:2304.14659 can have a point that no plan of $U$ reaches: not on 192 cases,
    not proved.
 6. The fractional form of the scaling test on graphs, and graphs with more than 6 cities.
+
+## 10. Lean: the design, and what is machine-checked
+
+This section follows the Lean development of Theorem 4.2 and Corollary 4.3 (`lean/ZenoFront/Threads/`, on
+`FlightGraph`, `GFeasible` and `gAchievable` of `Extensions/Graph.lean`). It is updated by each pull request;
+the last paragraph says what the kernel has checked so far.
+
+### 10.1 The thread systems are generalised, not copied
+
+The proof of Theorem 5.24(b) of the note works on *thread systems on legs* (`ThreadSys`, `Threads/System.lean`):
+the three moves (`Threads/Moves.lean`) and the normal form (`Threads/Normal.lean`), 1,100 lines. Their only
+link to the network was the field `flies` of `ThreadSys.Base`, "every live leg is a flight of `N`".
+
+* `ThreadSys.Base` and `ThreadSys.OK` now take a flight graph: `Base (U : FlightGraph n) (M : ℕ)`, with
+  `flies : ∀ i ∈ S.live, GFlies U (S.leg i)`. `System.lean`, `Moves.lean` and `Normal.lean` **compile with this
+  change and no other**: no proof was touched. This settles point (1) of the reviewer in §9: the three moves and
+  the normal form (`ThreadSys.OK.shortcut`, `loop`, `delay`, `exists_normal`, `flown_spec`) are theorems about
+  any flight graph, directed or not, with or without flights between the hubs.
+* The clique keeps its names: for a network `N`, `Flies N ℓ` and `GFlies N.toGraph ℓ` are the same proposition
+  by definition, so the thread system of a plan of a network is a system on `N.toGraph`
+  (`Feasible.exists_threadSys` now concludes `S.OK N.toGraph _`), and `Extract.lean` and `Front.lean` read the
+  network back (`ThreadSys.OK.flies_network`). Theorem 5.24 and its corollaries are unchanged statements.
+* The hypotheses on the durations are stated for a flight graph: `FlightGraph.Positive` is (P),
+  `FlightGraph.ZeroAcyclic` is the hypothesis of Remark 4.6, and `FlightGraph.Positive.zeroAcyclic` says that
+  (P) implies it. `Network.ZeroAcyclic N` is `N.toGraph.ZeroAcyclic` by definition.
+* The chain of a passenger (`exists_chain_sublist`, `Aligned/LegSystem.lean`) took "every leg is a flight of
+  `N`" to know that a leg from `C_I` lands in a city. It now takes what it uses, "no leg goes from `C_I` to
+  `C_I`", and has the case of §4: a leg from `C_I` to `C_G` is a chain by itself. `exists_chain_idx_of_route`
+  is the chain on the legs of a plan for any flights; `Feasible.exists_chain_idx` is its case for a network.
+* `GFeasible.dropLoops` and `GFeasible.exists_threadSys` are the first two steps of the proof of Theorem 4.2(b)
+  on a flight graph (the legs from a location to itself are removed; a plan with `p` planes and `p + r`
+  passengers has a sound thread system of size `r` on its legs, under `U.ZeroAcyclic`). The network forms
+  `Feasible.dropLoops` and `Feasible.exists_threadSys` are their corollaries.
+
+### 10.2 The statements
+
+A thread configuration on a flight graph is a new structure (the configurations of Definition 5.23 have a city
+for every connection; here a way is a list of locations):
+
+```lean
+structure GThreadConfig (n p r : ℕ) where
+  route : Fin r → List (Fin n)       -- the inner cities of the return route C_G → … → C_I
+  block : Fin p → List (Fin r × ℕ)   -- the flights that a plane flies, in order
+  way   : Fin p → ℕ → List (Loc n)   -- the locations where the plane lands on its j-th way, in order
+```
+
+A way is given by its landings: the way of plane `k` before its `j`-th flight, from `a`, is the list `a ::
+K.way k j` of locations; it has no flight if `K.way k j = []`. `K.Valid U` says: the cities of every route are
+distinct; every flight of every route is a flight of `U` (a route may have no city: it is then the hub flight
+$C_G \to C_I$, which must be a flight of `U`); every flight is in exactly one block, once; and every way is a
+simple path of `U` between the right ends (consecutive locations are joined by a flight of `U`, the last one is
+the origin of the next flight of the block, or `C_G`, and no location is repeated). `K.IsTimetable U dep`,
+`K.arrival U dep`, `K.landings`, `K.cost c` are those of Definition 4.1, with `pathDur U (a :: K.way k j)` for
+the duration of a way, and `gThreadPoints U c p r` is $\mathcal T_U$.
+
+```lean
+/-- Theorem 4.2(a). No hypothesis on `U`. -/
+theorem GThreadConfig.exists_plan {U : FlightGraph n} {K : GThreadConfig n p r} (hK : K.Valid U)
+    {dep : Fin r × ℕ → ℕ} (hdep : K.IsTimetable U dep) :
+    ∃ P : Plan n (p + r) p, GFeasible U P ∧ planLandings P = K.landings ∧
+      planMakespan P = K.arrival U dep
+
+/-- Theorem 4.2(b), under the hypothesis of Remark 4.6, which (P) implies. -/
+theorem GFeasible.exists_gThreadConfig {U : FlightGraph n} (hZ : U.ZeroAcyclic)
+    {P : Plan n (p + r) p} (hP : GFeasible U P) :
+    ∃ K : GThreadConfig n p r, K.Valid U ∧ ∃ dep, K.IsTimetable U dep ∧
+      K.arrival U dep ≤ planMakespan P ∧ K.landings ≤ planLandings P
+
+/-- Corollary 4.3. -/
+theorem minimal_gAchievable_iff_gThreadPoints {U : FlightGraph n} (hZ : U.ZeroAcyclic)
+    (c : Fin n → ℕ) (x : ℕ × ℕ) :
+    Minimal (· ∈ gAchievable U c (p + r) p) x ↔ Minimal (· ∈ gThreadPoints U c p r) x
+```
+
+with the forms of `Threads/Front.lean`: `IsParetoFront`, "some plan within $(C, M)$ iff some configuration
+within $(C, M)$", and the points with the makespan of a configuration. `K.landings ≤ planLandings P` is an
+inequality of multisets of cities: the landings of the configuration are different landings of the plan.
+
+**Against the statements of §4 and §7.**
+
+* $t = p + r$ with $r \ge 0$ is in the types (`Plan n (p + r) p`); $t < p$ is not covered. No statement asks
+  $p \ge 1$: with $p = 0$ there is no plan and no configuration unless $r = 0$. The sentence of Corollary 4.3 on
+  the existence of a plan (which needs $p \ge 1$) and the count of the family are not formalised.
+* Flights from a location to itself are allowed in `U` and in a plan. A configuration uses none (its routes and
+  its ways repeat no location); the proof of (b) deletes the legs from a location to itself first.
+* (b) is proved under `U.ZeroAcyclic` (Remark 4.6), so Theorem 4.2(b) under (P) is a corollary.
+* §7 proposed `way : Fin p → ℕ → List (Loc n)` as "the locations of every way"; the list kept is that of the
+  landings, without the location where the way starts, so that a way without flight is the empty list.
+
+### 10.3 Pull requests and status
+
+1. *Thread systems on a flight graph* (§10.1): `ThreadSys.Base` on `FlightGraph`; `FlightGraph.Positive`,
+   `FlightGraph.ZeroAcyclic`; `exists_chain_idx_of_route`; `GFeasible.dropLoops`, `GFeasible.exists_threadSys`.
+2. *Theorem 4.2(a)*: `GThreadConfig` and its plan.
+3. *Theorem 4.2(b), Corollary 4.3, Corollary 4.4*: the configuration of a normal thread system on a flight
+   graph, the fronts, and the clique theorem read from the graph theorem.
+
+**Machine-checked so far:** the first pull request. With it the kernel has checked, for every flight graph whose
+flights of duration 0 between different locations form no closed walk: the threads of a plan, the three moves
+and the normal form, that is, the proof of Theorem 4.2(b) up to its last step ("The configuration"). Theorem
+4.2 itself is not machine-checked yet.

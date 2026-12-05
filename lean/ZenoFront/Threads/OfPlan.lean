@@ -30,9 +30,11 @@ least `1` under `Network.Positive`, and every leg of duration `0` climbs for the
 
 ## Main results
 
-* `ZenoFront.Feasible.dropLoops`: that plan is feasible, ends no later, and lands among the
-  landings of the plan.
-* `ZenoFront.Feasible.exists_threadSys`: **Lemma 1.2(b)**, on legs.
+* `ZenoFront.GFeasible.dropLoops`, `ZenoFront.Feasible.dropLoops`: that plan is feasible, ends
+  no later, and lands among the landings of the plan, on a flight graph and on a network.
+* `ZenoFront.GFeasible.exists_threadSys`: **Lemma 1.2(b)**, on legs, for a flight graph: the
+  flights may be directed, some may be missing, and the hubs may be joined.
+* `ZenoFront.Feasible.exists_threadSys`: its case for a network.
 -/
 
 @[expose] public section
@@ -41,7 +43,7 @@ namespace ZenoFront
 
 open Finset
 
-variable {n t p r : ℕ} {N : Network n}
+variable {n t p r : ℕ} {N : Network n} {U : FlightGraph n}
 
 /-! ### Plans without legs from a location to itself -/
 
@@ -88,11 +90,11 @@ theorem routeLandings_filter_le (q : Leg n t → Bool) : ∀ L : List (Leg n t),
       · exact Multiset.le_cons_self _ _
       · exact le_rfl
 
-/-- **The legs from a location to itself can be removed from a feasible plan**: the plan
-obtained is feasible, has no such leg, ends no later, and its landings are among those of the
-plan. -/
-theorem Feasible.dropLoops {P : Plan n t p} (hP : Feasible N P) :
-    Feasible N (dropLoops P) ∧ (∀ k, ∀ ℓ ∈ dropLoops P k, ℓ.src ≠ ℓ.dst) ∧
+/-- **The legs from a location to itself can be removed from a feasible plan of a flight
+graph**: the plan obtained is feasible, has no such leg, ends no later, and its landings are
+among those of the plan. -/
+theorem GFeasible.dropLoops {P : Plan n t p} (hP : GFeasible U P) :
+    GFeasible U (dropLoops P) ∧ (∀ k, ∀ ℓ ∈ dropLoops P k, ℓ.src ≠ ℓ.dst) ∧
       planMakespan (dropLoops P) ≤ planMakespan P ∧
       planLandings (dropLoops P) ≤ planLandings P := by
   have hle : ∀ k, ∀ ℓ ∈ P k, ℓ.dep ≤ ℓ.arr := fun k ℓ hℓ => by
@@ -105,9 +107,9 @@ theorem Feasible.dropLoops {P : Plan n t p} (hP : Feasible N P) :
       h₂.trans (hP.planes k).ends⟩
   · obtain ⟨route, hperm, hroute, hfin⟩ := hP.pax π
     have hle' : ∀ ℓ ∈ route, ℓ.dep ≤ ℓ.arr := fun ℓ hℓ => by
-      obtain ⟨τ, -, h⟩ := hP.flies_of_mem_allLegs
+      obtain ⟨k, -, hk⟩ := List.mem_flatMap.mp
         (mem_allLegs_of_mem_paxLegs (hperm.mem_iff.mp hℓ)).1
-      omega
+      exact hle k ℓ hk
     obtain ⟨h₁, h₂, -⟩ := isRoute_filter_loops route .ci 0 hle' hroute
     refine ⟨route.filter fun ℓ => decide (ℓ.src ≠ ℓ.dst), ?_, h₁, h₂.trans hfin⟩
     have : paxLegs (ZenoFront.dropLoops P) π =
@@ -117,6 +119,16 @@ theorem Feasible.dropLoops {P : Plan n t p} (hP : Feasible N P) :
     rw [this]
     exact hperm.filter _
   · exact (isRoute_filter_loops (P k) .ci 0 (hle k) (hP.planes k).route).2.2
+
+/-- **The legs from a location to itself can be removed from a feasible plan**: the plan
+obtained is feasible, has no such leg, ends no later, and its landings are among those of the
+plan. -/
+theorem Feasible.dropLoops {P : Plan n t p} (hP : Feasible N P) :
+    Feasible N (dropLoops P) ∧ (∀ k, ∀ ℓ ∈ dropLoops P k, ℓ.src ≠ ℓ.dst) ∧
+      planMakespan (dropLoops P) ≤ planMakespan P ∧
+      planLandings (dropLoops P) ≤ planLandings P := by
+  obtain ⟨h₁, h₂⟩ := ((feasible_iff_gFeasible N P).mp hP).dropLoops
+  exact ⟨(feasible_iff_gFeasible N _).mpr h₁, h₂⟩
 
 /-! ### Threads from the chains of the passengers -/
 
@@ -290,17 +302,20 @@ theorem routeLandings_eq_sum_map : ∀ L : List (Leg n t),
     have ih := routeLandings_eq_sum_map L
     cases dst <;> simp [routeLandings, Loc.cities, ih]
 
-/-- **Lemma 1.2(b), on legs (the threads of a plan).** A feasible plan with `p` planes and
-`p + r` passengers, without leg from a location to itself, in a network whose flights of
-duration `0` between different locations form no closed walk, gives a sound thread system of size `r` on its legs: all
-of them are live, they arrive by the makespan of the plan, and their landings are those of the
-plan. -/
-theorem Feasible.exists_threadSys (hpos : N.ZeroAcyclic) {P : Plan n (p + r) p}
-    (hP : Feasible N P) (hnl : ∀ k, ∀ ℓ ∈ P k, ℓ.src ≠ ℓ.dst) :
-    ∃ S : ThreadSys n (p + r) p r (PlanIdx P), S.OK N (planMakespan P) ∧
+/-- **Lemma 1.2(b), on legs (the threads of a plan of a flight graph).** A feasible plan with
+`p` planes and `p + r` passengers, without leg from a location to itself, in a flight graph
+whose flights of duration `0` between different locations form no closed walk, gives a sound
+thread system of size `r` on its legs: all of them are live, they arrive by the makespan of the
+plan, and their landings are those of the plan. The graph may be directed, lack any flight and
+have flights between the hubs. -/
+theorem GFeasible.exists_threadSys (hpos : U.ZeroAcyclic) {P : Plan n (p + r) p}
+    (hP : GFeasible U P) (hnl : ∀ k, ∀ ℓ ∈ P k, ℓ.src ≠ ℓ.dst) :
+    ∃ S : ThreadSys n (p + r) p r (PlanIdx P), S.OK U (planMakespan P) ∧
       S.landings = planLandings P := by
   classical
-  choose a c hnd hpax hsrc hch z hz hzd using hP.exists_chain_idx
+  choose a c hnd hpax hsrc hch z hz hzd using fun π =>
+    exists_chain_idx_of_route P π (hP.pax π) fun b hs hd =>
+      hnl b.1 _ (planLeg_mem b) (hs.trans hd.symm)
   have hdisj : ∀ π π' b, b ∈ a π :: c π → b ∈ a π' :: c π' → π = π' := fun π π' b hb hb' =>
     Option.some.inj ((hpax π b hb).symm.trans (hpax π' b hb'))
   have hlen : ∀ k, 0 < (P k).length := fun k => by
@@ -324,7 +339,7 @@ theorem Feasible.exists_threadSys (hpos : N.ZeroAcyclic) {P : Plan n (p + r) p}
   obtain ⟨T, hstop, hchain, hhead, hlast, hnodup⟩ := exists_threads_of_chains (S := S₀)
     (ch := fun π => a π :: c π) hnd hdisj hch (a := a) (z := z) (fun _ => rfl) hz hsrc hzd hsink
     le_rfl
-  have hfl : ∀ b : PlanIdx P, Flies N (planLeg P b) := fun b =>
+  have hfl : ∀ b : PlanIdx P, GFlies U (planLeg P b) := fun b =>
     (hP.planes b.1).flies _ (planLeg_mem b)
   refine ⟨⟨planLeg P, univ, planSucc P, fun k => ⟨k, ⟨0, hlen k⟩⟩, T⟩, ⟨?_, ?_⟩, ?_⟩
   · refine
@@ -391,5 +406,16 @@ theorem Feasible.exists_threadSys (hpos : N.ZeroAcyclic) {P : Plan n (p + r) p}
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [routeLandings_eq_sum_map]
     exact sum_fin_getElem (P k) fun ℓ => ℓ.dst.cities
+
+/-- **Lemma 1.2(b), on legs (the threads of a plan).** A feasible plan with `p` planes and
+`p + r` passengers, without leg from a location to itself, in a network whose flights of
+duration `0` between different locations form no closed walk, gives a sound thread system of
+size `r` on its legs, the legs of the flight graph of the network: all of them are live, they
+arrive by the makespan of the plan, and their landings are those of the plan. -/
+theorem Feasible.exists_threadSys (hpos : N.ZeroAcyclic) {P : Plan n (p + r) p}
+    (hP : Feasible N P) (hnl : ∀ k, ∀ ℓ ∈ P k, ℓ.src ≠ ℓ.dst) :
+    ∃ S : ThreadSys n (p + r) p r (PlanIdx P), S.OK N.toGraph (planMakespan P) ∧
+      S.landings = planLandings P :=
+  ((feasible_iff_gFeasible N P).mp hP).exists_threadSys (U := N.toGraph) hpos hnl
 
 end ZenoFront

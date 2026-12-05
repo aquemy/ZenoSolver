@@ -43,7 +43,7 @@ variable {n t p r : ℕ} {ι : Type}
 
 namespace ThreadSys
 
-variable (S : ThreadSys n t p r ι) {N : Network n} {M : ℕ}
+variable (S : ThreadSys n t p r ι) {U : FlightGraph n} {M : ℕ}
 
 /-- **A normal thread system**: no shortcut back, no forward loop and no delay applies. -/
 structure Normal : Prop where
@@ -84,8 +84,8 @@ theorem landings_delay [DecidableEq ι] (b c : ι) : (S.delay b c).landings = S.
 /-- **Every sound thread system leads to a normal one**, with arrivals at most `M` still and
 landings among its own. -/
 theorem OK.exists_normal [DecidableEq ι] : ∀ (c s k : ℕ) (S : ThreadSys n t p r ι),
-    S.live.card = c → S.size = s → S.slack M = k → S.OK N M →
-    ∃ S' : ThreadSys n t p r ι, S'.OK N M ∧ S'.Normal ∧ S'.landings ≤ S.landings := by
+    S.live.card = c → S.size = s → S.slack M = k → S.OK U M →
+    ∃ S' : ThreadSys n t p r ι, S'.OK U M ∧ S'.Normal ∧ S'.landings ≤ S.landings := by
   intro c
   induction c using Nat.strong_induction_on with
   | _ c ihc =>
@@ -97,11 +97,11 @@ theorem OK.exists_normal [DecidableEq ι] : ∀ (c s k : ℕ) (S : ThreadSys n t
   | _ k ihk =>
   intro S hc hs hk h
   -- a smaller system gives the normal one
-  have smaller : ∀ S' : ThreadSys n t p r ι, S'.OK N M → S'.landings ≤ S.landings →
+  have smaller : ∀ S' : ThreadSys n t p r ι, S'.OK U M → S'.landings ≤ S.landings →
       S'.live.card ≤ c → (S'.live.card = c → S'.size < s ∨ (S'.size = s ∧ S'.slack M < k)) →
-      ∃ S'' : ThreadSys n t p r ι, S''.OK N M ∧ S''.Normal ∧ S''.landings ≤ S.landings := by
+      ∃ S'' : ThreadSys n t p r ι, S''.OK U M ∧ S''.Normal ∧ S''.landings ≤ S.landings := by
     intro S' h' hland hcard hrest
-    have key : ∃ S'' : ThreadSys n t p r ι, S''.OK N M ∧ S''.Normal ∧
+    have key : ∃ S'' : ThreadSys n t p r ι, S''.OK U M ∧ S''.Normal ∧
         S''.landings ≤ S'.landings := by
       rcases Nat.lt_or_eq_of_le hcard with hlt | heq
       · exact ihc _ hlt _ _ S' rfl rfl rfl h'
@@ -148,7 +148,7 @@ theorem OK.exists_normal [DecidableEq ι] : ∀ (c s k : ℕ) (S : ThreadSys n t
 /-! ### The flown legs -/
 
 /-- A wait back does not change the location. -/
-theorem OK.dst_eq_of_step (h : S.OK N M) {x y : ι} (hstep : S.Step x y)
+theorem OK.dst_eq_of_step (h : S.OK U M) {x y : ι} (hstep : S.Step x y)
     (hfly : S.succ x ≠ some y) : (S.leg y).dst = (S.leg x).dst := by
   rcases hstep with hf | ⟨o, ho, hloc, -⟩
   · exact absurd hf hfly
@@ -156,7 +156,7 @@ theorem OK.dst_eq_of_step (h : S.OK N M) {x y : ι} (hstep : S.Step x y)
 
 /-- **In a normal system two stops of a thread at one location follow one another**, the
 second by a wait back, and the plane of the second leaves before the first arrives. -/
-theorem OK.adjacent_of_dst_eq (h : S.OK N M) (hN : S.Normal) {κ : Fin r} {A Q B : List ι}
+theorem OK.adjacent_of_dst_eq (h : S.OK U M) (hN : S.Normal) {κ : Fin r} {A Q B : List ι}
     {x y : ι} (hT : S.thread κ = A ++ x :: (Q ++ y :: B))
     (hd : (S.leg y).dst = (S.leg x).dst) :
     Q = [] ∧ S.succ x ≠ some y ∧ ∃ o', S.succ y = some o' ∧ (S.leg o').dep < (S.leg x).arr := by
@@ -223,7 +223,7 @@ theorem flown_sublist (L : List ι) : (S.flown L).Sublist L :=
   (flown_sublist_tail L).trans (List.tail_sublist L)
 
 /-- The first flown leg leaves from where the first stop is. -/
-theorem OK.src_head_flown (h : S.OK N M) : ∀ (L : List ι) (c : ι), (c :: L).IsChain S.Step →
+theorem OK.src_head_flown (h : S.OK U M) : ∀ (L : List ι) (c : ι), (c :: L).IsChain S.Step →
     ∀ g ∈ (S.flown (c :: L)).head?, (S.leg g).src = (S.leg c).dst
   | [], _, _, g, hg => by simp [flown] at hg
   | d :: L, c, hch, g, hg => by
@@ -236,7 +236,7 @@ theorem OK.src_head_flown (h : S.OK N M) : ∀ (L : List ι) (c : ι), (c :: L).
       rw [h.src_head_flown L d hch' g hg, h.dst_eq_of_step hstep hfly]
 
 /-- The last flown leg arrives where the last stop is. -/
-theorem OK.dst_getLast_flown (h : S.OK N M) : ∀ (L : List ι) (c : ι),
+theorem OK.dst_getLast_flown (h : S.OK U M) : ∀ (L : List ι) (c : ι),
     (c :: L).IsChain S.Step → ∃ z, (c :: L).getLast? = some z ∧
       ((S.flown (c :: L) = [] ∧ (S.leg z).dst = (S.leg c).dst) ∨
         ∃ g, (S.flown (c :: L)).getLast? = some g ∧ (S.leg g).dst = (S.leg z).dst)
@@ -263,7 +263,7 @@ theorem OK.dst_getLast_flown (h : S.OK N M) : ∀ (L : List ι) (c : ι),
 
 /-- The chain of the flown legs after a flown leg `f` whose stop, or the stop after it by a
 wait back, is `c`. -/
-theorem OK.isChain_cons_flown (h : S.OK N M) (hN : S.Normal) (κ : Fin r) :
+theorem OK.isChain_cons_flown (h : S.OK U M) (hN : S.Normal) (κ : Fin r) :
     ∀ (L : List ι) (c : ι) (P : List ι) (f a : ι) (A : List ι), S.thread κ = P ++ c :: L →
     S.succ a = some f → ((f = c ∧ P = A ++ [a]) ∨
       (P = A ++ [a, f] ∧ S.succ f ≠ some c ∧ (S.leg c).dst = (S.leg f).dst)) →
@@ -297,7 +297,7 @@ theorem OK.isChain_cons_flown (h : S.OK N M) (hN : S.Normal) (κ : Fin r) :
 
 /-- **In a normal system every flown leg of a thread leaves where the previous one arrives, no
 later than it arrives.** -/
-theorem OK.isChain_flown (h : S.OK N M) (hN : S.Normal) (κ : Fin r) :
+theorem OK.isChain_flown (h : S.OK U M) (hN : S.Normal) (κ : Fin r) :
     ∀ (L : List ι) (c : ι) (P : List ι), S.thread κ = P ++ c :: L →
     (S.flown (c :: L)).IsChain fun f g =>
       (S.leg f).dst = (S.leg g).src ∧ (S.leg g).dep ≤ (S.leg f).arr
@@ -311,7 +311,7 @@ theorem OK.isChain_flown (h : S.OK N M) (hN : S.Normal) (κ : Fin r) :
       exact h.isChain_flown hN κ L d (P ++ [c]) hT'
 
 /-- In a normal system two flown legs of a thread arrive at different locations. -/
-theorem OK.eq_of_mem_flown_of_dst_eq (h : S.OK N M) (hN : S.Normal) (κ : Fin r) {f g : ι}
+theorem OK.eq_of_mem_flown_of_dst_eq (h : S.OK U M) (hN : S.Normal) (κ : Fin r) {f g : ι}
     (hf : f ∈ S.flown (S.thread κ)) (hg : g ∈ S.flown (S.thread κ))
     (hd : (S.leg f).dst = (S.leg g).dst) : f = g := by
   by_contra hne
@@ -372,7 +372,7 @@ structure Flown (S : ThreadSys n t p r ι) (F : Fin r → List ι) : Prop where
 /-- **The flown legs of a normal thread system** (Lemma 3.1 of the thread paper, on legs): every
 thread flies a walk from `C_G` to `C_I` through distinct locations, and each of its legs leaves
 no later than the previous one arrives. -/
-theorem OK.flown_spec (h : S.OK N M) (hN : S.Normal) :
+theorem OK.flown_spec (h : S.OK U M) (hN : S.Normal) :
     S.Flown fun κ => S.flown (S.thread κ) := by
   have hcons : ∀ κ, ∃ c L, S.thread κ = c :: L ∧ (S.leg c).dst = .cg := fun κ => by
     obtain ⟨c, hc, hcd⟩ := h.head κ

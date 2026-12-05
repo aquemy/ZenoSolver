@@ -37,6 +37,8 @@ gives them the costs `ω(w) + ω(e)` (the landings after the first vertex).
 ## Main results
 
 * `ZenoFront.FlightGraph`, `ZenoFront.GFeasible`, `ZenoFront.gAchievable`: the model.
+* `ZenoFront.FlightGraph.Positive`, `ZenoFront.FlightGraph.ZeroAcyclic`: the flights between
+  different locations last at least `1`; those of duration `0` form no closed walk.
 * `ZenoFront.feasible_iff_gFeasible`: a network's plans are the plans of its flight graph.
 * `ZenoFront.GFeasible.mono`: a plan stays feasible when flights are added.
 * `ZenoFront.GFeasible.feasible_of_clique`: a plan of a clique instance without central flights is
@@ -64,6 +66,22 @@ def Undirected (U : FlightGraph n) : Prop := ∀ a b, U.dur a b = U.dur b a
 
 /-- There is no flight between the two hubs. -/
 def NoHubFlight (U : FlightGraph n) : Prop := U.dur .ci .cg = none ∧ U.dur .cg .ci = none
+
+/-- Every flight between two different locations lasts at least `1`. (The flights from a
+location to itself are not constrained.) -/
+def Positive (U : FlightGraph n) : Prop :=
+  ∀ a b : Loc n, a ≠ b → ∀ τ, U.dur a b = some τ → 0 < τ
+
+/-- **The flights of duration `0` between two different locations form no closed walk**: some
+rank of the locations increases along each of them. (The flights from a location to itself are
+not constrained.) -/
+def ZeroAcyclic (U : FlightGraph n) : Prop :=
+  ∃ ρ : Loc n → ℕ, ∀ a b : Loc n, a ≠ b → U.dur a b = some 0 → ρ a < ρ b
+
+/-- A flight graph whose flights between different locations last at least `1` has no flight of
+duration `0` between them. -/
+theorem Positive.zeroAcyclic {U : FlightGraph n} (h : U.Positive) : U.ZeroAcyclic :=
+  ⟨fun _ => 0, fun a b hab h0 => absurd (h a b hab 0 h0) (lt_irrefl 0)⟩
 
 end FlightGraph
 

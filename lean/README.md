@@ -692,6 +692,13 @@ cites (`_ATri` for (AΔ)).
   `ThreadSys.OK.exists_normal`, `ThreadSys.OK.flown_spec` (the normal form),
   `Network.ATri.hop_add_le_endTime` (a way is a shortest route) and
   `ThreadSys.OK.exists_threadConfig` (the configuration).
+* `ThreadSys.Base`, `ThreadSys.OK` are stated for a flight graph (`FlightGraph`), so the three
+  moves and the normal form hold on every flight graph; a network is the case `N.toGraph`
+  (`ThreadSys.OK.flies_network`). `FlightGraph.Positive`, `FlightGraph.ZeroAcyclic`,
+  `exists_chain_idx_of_route` (the chain of a passenger for any flights),
+  `GFeasible.dropLoops`, `GFeasible.exists_threadSys`: the threads of a plan of a flight graph,
+  directed or not, with or without flights between the hubs (`doc/theory/general-graphs.md`,
+  §10).
 * `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`,
   `minimal_achievable_iff_threadMakespanPoints`, `achievable_le_iff_threadPoints`
   (**Corollary 5.25**): the front is that of the thread configurations.
