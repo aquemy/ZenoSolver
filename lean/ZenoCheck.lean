@@ -1,6 +1,7 @@
 import ZenoFront.Checker.Parse
 import ZenoFront.Checker.CheckerOnePlane
 import ZenoFront.Checker.CheckerCentralPrice
+import ZenoFront.Checker.CheckerSplit
 
 /-!
 # `zeno-check`: the Lean checker for front certificates
@@ -8,8 +9,9 @@ import ZenoFront.Checker.CheckerCentralPrice
 `lake exe zeno-check FILE` parses a certificate (format v1 or v2), runs the verified checker
 (`ZenoFront.Cert.check`, `ZenoFront.Cert2.check`, `ZenoFront.Cert2.checkOdd` for the one-plane
 certificates, whose bounds have the kind `odd`, `ZenoFront.CentralCert.check` for the
-certificates that list central flights, or `ZenoFront.CentralCert.checkPrice` for those of them
-that use the kind `price-central`), and prints
+certificates that list central flights, `ZenoFront.CentralCert.checkPrice` for those of them
+that use the kind `price-central`, or `ZenoFront.CentralCert.checkSplit` for a certificate that
+uses the kind `split`, with or without listed central flights), and prints
 
 * `accepted: …` (exit code 0) when the checker returns `true`. By
   `ZenoFront.Cert.check_sound_hub`, the listed points of a v1 certificate are then the exact
@@ -29,7 +31,10 @@ that use the kind `price-central`), and prints
   are the exact front for every table that agrees with the listed flights and satisfies the
   listed assumptions (`ZenoFront.CentralCert.check_sound_listed`, and
   `ZenoFront.CentralCert.checkPrice_sound_listed` when a bound has the kind `price-central`, which
-  is verified on the listed flights);
+  is verified on the listed flights). Those of a certificate with a bound of the kind `split`
+  are the exact front for every table that satisfies the hub triangles (T), the other listed
+  assumptions, and agrees with the listed flights if there are any
+  (`ZenoFront.CentralCert.checkSplit_sound_listed`);
 * `rejected: <reason>` (exit code 1) when the certificate is malformed or an obligation fails.
 
 Only the `accepted` verdict is backed by the theorem; the reasons are diagnostics recomputed
@@ -109,9 +114,11 @@ def crossedPair (C : Cert2) : Option (Fin C.n × Fin C.n) :=
 /-- The failed obligations of a v2 certificate, with `why` for the plans (the reason a plan is not
 accepted with its point, if any) and `pcNet` the network of the `price-central` bounds (the
 table of a certificate that lists central flights; `none` for a certificate without the block,
-which cannot use the kind). -/
+which cannot use the kind), and `splitNet` the network of the `split` bounds (`none` when the
+certificate is not read by `CentralCert.checkSplit`). -/
 def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → Option String)
-    (pcNet : Option (Network C.n) := none) : Array String := Id.run do
+    (pcNet : Option (Network C.n) := none) (splitNet : Option (Network C.n) := none) :
+    Array String := Id.run do
   let mut errs : Array String := #[]
   if C.assumptions.contains "T+AL" && !C.aligned then
     errs := errs.push (match crossedPair C with
@@ -241,6 +248,22 @@ def reasons2With (C : Cert2) (why : ℕ → Plan C.n C.t C.p → ℕ × ℕ → 
             if !decide ((x.1 : WithTop ℕ) ≤ b) then
               errs := errs.push s!"gap {i + 1}: the price-central bound {showBound b} is below \
                 the cost {x.1}"
+      | .split level tree =>
+        match splitNet with
+        | none => errs := errs.push s!"gap {i + 1}: the split bound is not verified by this checker"
+        | some N =>
+          if !C.triAssumed then
+            errs := errs.push s!"gap {i + 1}: the split bound needs assumption T or T+AL"
+          else if level + 1 != y.2 then
+            errs := errs.push s!"gap {i + 1}: the split bound is at level {level}, not \
+              M_(i+1) - 1 = {y.2 - 1}"
+          else
+            let b := treeBound N C.c C.t C.p level C.priceMu (LandBox.all C.n) tree
+            if !decide ((x.1 : WithTop ℕ) ≤ b) then
+              errs := errs.push s!"gap {i + 1}: the split bound {showBound b} is below the cost \
+                {x.1} (the least bound of its cases; a case whose walk or route inequalities \
+                fail, whose denominator is 0, or whose charge is positive on a city without an \
+                upper end, has bound 0)"
       | k => errs := errs.push s!"gap {i + 1}: the {k.name} bound is not verified by the Lean \
           checker"
   return errs
@@ -266,7 +289,8 @@ def planReasonC {n t p : ℕ} (d dbar c : Fin n → ℕ) (entries : List (Fin n 
 
 /-- The failed obligations of a certificate that lists central flights; with `price`, the kind
 `price-central` is verified on the table of the certificate, as `CentralCert.checkPrice` does. -/
-def reasonsC (K : CentralCert) (price : Bool := false) : Array String := Id.run do
+def reasonsC (K : CentralCert) (price : Bool := false) (split : Bool := false) :
+    Array String := Id.run do
   let mut errs : Array String := #[]
   let C := K.base
   for e in K.central do
@@ -288,7 +312,7 @@ def reasonsC (K : CentralCert) (price : Bool := false) : Array String := Id.run 
     errs := errs.push "a certificate that lists central flights cannot use the odd bound"
   if !errs.isEmpty then return errs
   return reasons2With C (planReasonC C.d C.dbar C.c K.central)
-    (if price then some K.priceNet else none)
+    (if price then some K.priceNet else none) (if split then some K.priceNet else none)
 
 /-- Whether a v2 certificate uses the kind `odd`, the bound of the one-plane certificates. -/
 def usesOdd (C : Cert2) : Bool := C.fastest == .odd || C.gaps.any (· == .odd)
@@ -329,6 +353,28 @@ def reasonsOdd (C : Cert2) : Array String := Id.run do
         errs := errs.push s!"gap {i + 1}: the odd bound {showBound (b y.2)} is below the cost {x.1}"
   return errs
 
+/-- The number of leaves of a tree of case splits. -/
+def ZenoFront.SplitTree.leaves : SplitTree → ℕ
+  | .leaf .. => 1
+  | .branch _ _ low high => low.leaves + high.leaves
+
+/-- The verdict line of a certificate accepted by `CentralCert.checkSplit`. -/
+def acceptedSplit (K : CentralCert) : String :=
+  let C := K.base
+  let a1ns := C.assumptions.contains "A1-NS"
+  let tables := if a1ns then "satisfying the hub triangles (T) and A1-NS"
+    else "satisfying the hub triangles (T)"
+  let sp := (C.gaps.filter Kind2.isSplit).length
+  let cases := (C.gaps.map fun g => match g with
+    | .split _ tree => tree.leaves
+    | _ => 0).sum
+  let block := if K.central.isEmpty then "" else s!" with {K.central.length} central flight(s)"
+  let agrees := if K.central.isEmpty then "" else " that agrees with the listed central flights"
+  s!"accepted: the {C.front.length} points are the Pareto front of all feasible plans (version \
+    2{block}, fastest {C.fastest.name}, {sp} split gap(s) closed by {cases} case(s) on the \
+    landings of the cities: for every central flight table {tables}{agrees}; \
+    ZenoFront.CentralCert.checkSplit_sound_listed)"
+
 def main (args : List String) : IO UInt32 := do
   let [file] := args | do
     IO.eprintln "usage: zeno-check FILE"
@@ -339,6 +385,17 @@ def main (args : List String) : IO UInt32 := do
     IO.println s!"rejected: {e}"
     return 1
   | .ok (.v2 C) =>
+    if C.gaps.any Kind2.isSplit then
+      -- The kind `split`, without listed central flights: `checkSplit` with no entry.
+      let K : CentralCert := ⟨C, []⟩
+      if K.usesPriceCentral then
+        IO.println "rejected: the price-central bound needs a central block"
+        return 1
+      if K.checkSplit then
+        IO.println (acceptedSplit K)
+        return 0
+      IO.println s!"rejected: {(reasonsC K false true).getD 0 "an obligation fails"}"
+      return 1
     if usesOdd C then
       if C.checkOdd then
         IO.println s!"accepted: the {C.front.length} points are the Pareto front of all feasible \
@@ -391,6 +448,13 @@ def main (args : List String) : IO UInt32 := do
     IO.println s!"rejected: {(reasons2 C).getD 0 "an obligation fails"}"
     return 1
   | .ok (.v2c K) =>
+    if K.usesSplit then
+      -- The kind `split`: verified on the listed central flights (`checkSplit`).
+      if K.checkSplit then
+        IO.println (acceptedSplit K)
+        return 0
+      IO.println s!"rejected: {(reasonsC K true true).getD 0 "an obligation fails"}"
+      return 1
     if K.usesPriceCentral then
       -- The kind `price-central`: verified on the listed central flights (`checkPrice`).
       if K.checkPrice then
