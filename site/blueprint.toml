@@ -562,7 +562,7 @@ lean = ["ZenoFront.Network.PriceBoundedBy", "ZenoFront.Network.priceBounded_iff"
 [[node]]
 section = "certificates"
 label = "Proposition 8.14"
-lean = ["ZenoFront.legLands", "ZenoFront.landCount", "ZenoFront.locCharge", "ZenoFront.landWeight", "ZenoFront.locCharge_dst", "ZenoFront.sum_legWeight_landWeight", "ZenoFront.Feasible.price_bound_landings", "ZenoFront.LandBox", "ZenoFront.LandBox.all", "ZenoFront.InBox", "ZenoFront.inBox_all", "ZenoFront.boxEnd", "ZenoFront.chargeSideOK", "ZenoFront.charge_mul_le", "ZenoFront.Feasible.price_bound_landings_of_mem", "ZenoFront.Feasible.price_bound_landings_tri"]
+lean = ["ZenoFront.legLands", "ZenoFront.landCount", "ZenoFront.sum_legLands_eq_count", "ZenoFront.landCount_eq_count", "ZenoFront.locCharge", "ZenoFront.landWeight", "ZenoFront.locCharge_dst", "ZenoFront.sum_legWeight_landWeight", "ZenoFront.Feasible.price_bound_landings", "ZenoFront.LandBox", "ZenoFront.LandBox.all", "ZenoFront.InBox", "ZenoFront.inBox_all", "ZenoFront.boxEnd", "ZenoFront.chargeSideOK", "ZenoFront.charge_mul_le", "ZenoFront.Feasible.price_bound_landings_of_mem", "ZenoFront.Feasible.price_bound_landings_tri"]
 
 [[node]]
 section = "certificates"

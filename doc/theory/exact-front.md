@@ -3508,7 +3508,8 @@ $V(M, C_G) = +\infty$, no feasible plan has makespan at most $M$.
 hold for the feasible plans of $N$ with a walk bound and a route bound of $N'$; in particular, under (T),
 with those of the least table that (T) allows.
 
-*Lean:* `legLands`, `landCount`, `locCharge`, `landWeight`, `locCharge_dst`, `sum_legWeight_landWeight`,
+*Lean:* `legLands`, `landCount`, `sum_legLands_eq_count`, `landCount_eq_count`, `locCharge`, `landWeight`,
+`locCharge_dst`, `sum_legWeight_landWeight`,
 `Feasible.price_bound_landings`, `LandBox`, `LandBox.all`, `InBox`, `inBox_all`, `boxEnd`, `chargeSideOK`,
 `charge_mul_le`, `Feasible.price_bound_landings_of_mem`, `Feasible.price_bound_landings_tri`
 (LandingBound.lean).
@@ -3536,7 +3537,8 @@ charges is the optimum of the linear program of Proposition 3.8 with the rows $l
 the least table, and on every table of the model, a city has a flight to itself that lasts 0 (Definition
 1.1), which lands in it once more at its cost and at no time: so a charge below $-q\,c(x) + \mu(x, x)$
 makes that flight negative, no walk bound exists, and a lower end $lo_x$ never raises the bound by more
-than $c(x)$ per landing. With all charges 0 and the box of all plans, (b) is Proposition 3.8(a).
+than $c(x)$ per landing. With all charges 0 and the box of all plans, (b) is Proposition 3.8(a). $L_x(P)$ is the multiplicity
+of $x$ in the central landings of $P$, the multiset of Theorems 4.4 and 5.24 (`landCount_eq_count`).
 
 *Trees of case splits.* A *tree of case splits* is a *leaf*, which states a
 denominator $q$, charges and prices, or a *branch*, which states a city $x$, a natural number $k$ and two

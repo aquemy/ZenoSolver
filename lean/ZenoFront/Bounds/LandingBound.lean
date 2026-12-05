@@ -30,7 +30,9 @@ every city a range `lo ≤ · ≤ hi` (`hi` may be absent). For a plan whose lan
 
 ## Main results
 
-* `ZenoFront.landCount`: the number of landings of a plan in a city.
+* `ZenoFront.landCount`: the number of landings of a plan in a city;
+  `ZenoFront.landCount_eq_count`: it is the multiplicity of the city in the central landings of
+  the plan (`planLandings`).
 * `ZenoFront.landWeight`: the weights with charges on the landings.
 * `ZenoFront.Feasible.price_bound_landings`: **Proposition 8.14(a)**.
 * `ZenoFront.LandBox`, `ZenoFront.InBox`: the boxes, and the plans of a box.
@@ -52,6 +54,31 @@ def legLands (x : Fin n) (ℓ : Leg n t) : ℕ := if ℓ.dst = .city x then 1 el
 
 /-- The number of landings of a plan in the city `x`, over all its planes. -/
 def landCount (x : Fin n) (P : Plan n t p) : ℕ := ∑ k, ((P k).map (legLands x)).sum
+
+/-- The landings of a list of legs in the city `x` are the multiplicity of `x` in its central
+landings (`routeLandings`). -/
+theorem sum_legLands_eq_count (x : Fin n) : ∀ legs : List (Leg n t),
+    (legs.map (legLands x)).sum = (routeLandings legs).count x
+  | [] => by simp [routeLandings]
+  | ⟨src, dst, dep, arr, pax⟩ :: rest => by
+    have ih := sum_legLands_eq_count x rest
+    simp only [List.map_cons, List.sum_cons, ih, legLands]
+    cases dst with
+    | ci => simp [routeLandings]
+    | cg => simp [routeLandings]
+    | city i =>
+      by_cases h : i = x
+      · subst h
+        simp [routeLandings, add_comm]
+      · have h' : x ≠ i := fun e => h e.symm
+        simp [routeLandings, h, Multiset.count_cons_of_ne h']
+
+/-- **The count of landings is the multiplicity in the central landings of the plan**
+(`planLandings`, the multiset of Theorem 4.4 and of Theorem 5.24): `landCount x P` is the number
+of times `x` occurs in it. -/
+theorem landCount_eq_count (x : Fin n) (P : Plan n t p) :
+    landCount x P = (planLandings P).count x := by
+  simp only [landCount, planLandings, sum_legLands_eq_count, Multiset.count_sum']
 
 /-- The charge of a location: `ch x` at the city `x`, `0` at a hub. -/
 def locCharge (ch : Fin n → ℤ) : Loc n → ℤ
