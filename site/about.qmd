@@ -6,7 +6,7 @@ subtitle: "The project, what is proved and how, and how this site is built"
 ## The project
 
 ZenoBench is a benchmark of MultiZenoTravel instances, each with its exact Pareto front, cost
-against makespan, or, in the open part where the solver could not close the front, proved bounds. The fronts are computed and proved with
+against makespan. The fronts are computed and proved with
 ZenoSolver: the solver `zeno`, the theory note
 [`doc/theory/exact-front.md`](https://github.com/aquemy/ZenoSolver/blob/master/doc/theory/exact-front.md),
 the Lean 4 formalization in `lean/`, the certificate format and its two checkers, the benchmarks
