@@ -2119,6 +2119,16 @@ origin and destination. The flight-by-flight minimum of two timetables is a time
 (`ThreadConfig.IsTimetable.min`). The working paper describes the makespan as the largest weight of a
 path of a precedence graph: Definition 5.26 and Theorem 5.27.
 
+*On the word "thread".* A thread, here, is not a thread of execution (the option `--threads` of `zeno`
+counts those). It is the path of an empty seat through a plan: it rides a flight that is flown empty,
+and where the plane then takes a passenger it goes back to the flight that brought that passenger
+(steps B1 and B2 of the proof of Theorem 5.24). In the terms of network flows a thread is an
+alternating path: a path of the residual graph of the passengers' flow in the time-expanded network
+(`doc/theory/thread-configurations.md`, §1). In the terms of vehicle scheduling the flights it rides
+are deadhead legs; read in the order of the thread they form a *return route* from $C_G$ to $C_I$,
+and the flights of the routes that one plane flies, in order, are its *block*. A thread configuration
+keeps the return routes and the blocks, and forgets the rest of the plan.
+
 **Theorem 5.24 (thread configurations and plans).** Let $p, r \ge 0$ and $t = p + r$.
 
 (a) For all durations and every central table, a valid thread configuration with a timetable is flown
