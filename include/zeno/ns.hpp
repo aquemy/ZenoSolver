@@ -95,8 +95,9 @@ struct GapBounds
 /// largest bound of the kinds of GapProof, named by `fastestProof`; like the
 /// gaps, it needs schedulable domination unless it is Relaxed. `work` is the
 /// work bound of Proposition 3.7 for the central flights of the instance,
-/// which needs no assumption. The fastest makespan is certified when the
-/// fastest achieved point reaches one of the two (and the first holds for the
+/// which needs no assumption on the central flights beyond the symmetry zeno
+/// requires of every table. The fastest makespan is certified when the fastest
+/// achieved point reaches one of the two (and the first holds for the
 /// instance).
 ///
 /// The price bound of Proposition 3.8 is the last resort, on a non-symmetric
@@ -147,6 +148,14 @@ struct BracketResult
     std::vector<std::optional<PriceProof>> gapPrice;
     /// Prices that prove that no plan is faster than the fastest point, when it needed them.
     std::optional<PriceProof> fastestPrice;
+    /// Per gap: a tree of case splits on the landings of the cities whose bound
+    /// (Proposition 8.14, evaluateSplit on the least table that (T) allows)
+    /// reaches upper[i].cost below upper[i + 1].makespan, when no bound that
+    /// holds for these flights and no price certifies the gap and such a tree
+    /// was given (applySplits). The solver does not search for trees.
+    std::vector<std::optional<SplitProof>> gapSplit;
+    /// Gap i is certified by a tree of case splits.
+    [[nodiscard]] bool bySplit(std::size_t i) const { return i < gapSplit.size() && gapSplit[i].has_value(); }
     /// Per gap: the prices of gapPrice[i] are verified on the listed central
     /// flights `priceCentral` (the certificate kind `price-central`), not on
     /// the least table that (T) allows. Empty or 0 otherwise.
@@ -294,4 +303,14 @@ inline constexpr const char* kHubTrianglesCI = "H";
 /// and central flights that satisfy (H) it is solveOnePlane's exact front
 /// (switch one-plane).
 [[nodiscard]] BracketResult solveBracket(const Instance& instance, const SolveOptions& options = {});
+
+/// Case splits found outside the solver (zeno --splits; experiments/E22_split):
+/// every gap of `result` that no bound holding for these central flights and no
+/// price certifies gets the first tree of `proofs` at its level, M_{i+1} - 1,
+/// that evaluateSplit verifies on the least table that (T) allows with a bound
+/// of at least upper[i].cost. Nothing is done unless the central flights
+/// satisfy the hub triangles (T), which the kind `split` needs. A tree that
+/// does not verify or does not reach the cost is ignored: the gap stays as it
+/// was. Returns the number of gaps certified this way.
+std::size_t applySplits(const Instance& instance, BracketResult& result, const std::vector<SplitProof>& proofs);
 } // namespace zeno

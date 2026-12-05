@@ -181,8 +181,10 @@ for it, and `addCost(a, b)` is saturating addition.
 : `upper` lists points achieved by simulated plans, and `plans` the plans with `options.plans`.
   For the gap between `upper[i]` and `upper[i + 1]`, `gapLower[i]` bounds the cost of every plan
   with makespan below `upper[i + 1].makespan`, and `gapProof[i]` says how; `gapPrice[i]` holds
-  prices that close the gap when the other bounds do not. `fastestLower` and `fastestProof`,
-  `work` (the work bound of {{< node "Proposition 3.7" >}}, which needs no assumption) and
+  prices that close the gap when the other bounds do not, and `gapSplit[i]` a tree of case splits
+  given by `applySplits` when neither does (`bySplit(i)`). `fastestLower` and `fastestProof`,
+  `work` (the work bound of {{< node "Proposition 3.7" >}}, which needs no assumption beyond a
+  symmetric central table) and
   `fastestPrice` rule out faster plans. `exact()` is true when the fastest makespan is certified
   and every gap closed. `assumptions()` lists `"H"` for a one-plane result, and otherwise `"A1-NS"`
   when a bound other than `Relaxed` is used. The bracket's bounds do not read the central flights:
@@ -233,13 +235,22 @@ for it, and `addCost(a, b)` is saturating addition.
   central table that (T) allows, as both checkers run it. `searchPrices` and `solvePriceProgram`
   look for the prices.
 
+`evaluateSplit(instance, proof, listed = {}) -> SplitEvaluation`, `applySplits(instance, result, proofs)`, `readSplitProofs(input, n)`
+: A tree of case splits on the landings of the cities (`SplitTree`, `SplitProof`;
+  {{< node "Proposition 8.14" >}}, {{< node "Theorem 8.15" >}}): `evaluateSplit` computes the least
+  bound of its leaves as both checkers do, each leaf a price bound with charges on the landings;
+  `applySplits` gives each gap that no bound and no price certifies the first tree at its level
+  that reaches its cost, and does nothing when the central flights violate (T); `readSplitProofs`
+  reads the file of `zeno --splits`. The solver does not search for trees.
+
 ### Certificates: `zeno/certificate.hpp`
 
 `Certificate`
 : `version` (1 or 2), the `instance`, `assumptions` (`"S"`, `"A1"` or `"A1|AD"`, `"A1-NS"`,
   `"T+AL"`, `"T"`, `"H"`), the `front` by increasing makespan, one plan per point, one `GapBound`
   per gap, Lagrangian `multipliers` (v2), the `fastest` bound (v2), the prices of `price` bounds
-  (`gapPrices`, `fastestPrice`) and the listed `central` flights. [Format](certificates.qmd).
+  (`gapPrices`, `fastestPrice`), the trees of `split` gaps (`gapSplits`) and the listed `central`
+  flights. [Format](certificates.qmd).
 
 `makeCertificate(instance, result)`
 : The version 1 certificate of a solved front (requires `SolveOptions::plans`). A gap gets

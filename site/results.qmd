@@ -161,7 +161,7 @@ such instances are counted apart. The shares hold for E15's grid and its two cro
 E18's instances, every item still uncertified is in another of E18's classes: a better plan exists;
 the prices would need the instance's own central table, which a certificate of the kind `price`
 does not hold ([next](#price-central)); no bound
-of the fractional flow model closes it; or E18 could not decide.
+of the fractional flow model closes it ([case splits](#split)); or E18 could not decide.
 
 ### Prices on the instance's central flights {#price-central}
 
@@ -207,6 +207,31 @@ give each family by $n$, $p$ and $t - p$.
 The gain is largest for $t - p = 2$, where the search finishes on most of the instances it
 searches. From $t - p = 6$ up it never finishes within its limits, and few fronts change. The shares
 hold for E15's grid and its two crossed families.
+
+### Case splits on the landings {#split}
+
+The price bound holds for fractional plans. In E18's class c no plan is missing, and no prices
+exist: the fractional flow model has a fractional plan below the cost to prove. A plan's number of
+landings in a city is a whole number. The kind `split` closes such a gap by a tree of case splits:
+a branch splits the plans into those with at most $k$ landings in a city and those with at least
+$k + 1$, and each case is closed by a price bound with charges on the landings
+({{< node "Proposition 8.14" >}}, {{< node "Theorem 8.15" >}};
+[format](solver/certificates.qmd#specification)). `zeno` verifies trees and does not search for them
+([command line](solver/cli.qmd#splits)). E22 searches for trees outside `zeno`, by a branch and
+bound of linear programs in floating point (HiGHS), and gives them to `zeno --splits`. Only the
+trees it returns are trusted, and only after checking: `zeno` verifies each in exact integers, and
+both checkers verify the certificates. The experiment measures the kind and one search for trees,
+not the default command. Source: `experiments/results/E22_split/summary.json`;
+[its README](https://github.com/aquemy/ZenoSolver/blob/master/experiments/E22_split/README.md)
+describes the search.
+
+{{< include _results-split.md >}}
+
+Most trees split on one city; the others need more, which is why the kind is a tree. A gap without a tree
+is not a gap that no tree closes: this search stops at a plan whose landings are whole, and such a
+gap may need a split on another quantity (E18 found splits on the departures from $C_I$ or the
+arrivals in $C_G$ by a time), which the kind does not have. The sizes are E18's: $n \le 6$ on the
+random tables and $n \le 4$ on the map, $p \le 4$, $t \le 8$.
 
 ## The test and timing suites
 

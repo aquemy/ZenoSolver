@@ -113,6 +113,17 @@ namespace ZenoFront
 
 open Finset
 
+/-- A **tree of case splits** on the numbers of landings of a plan in the cities (the kind
+`split`). A `branch city k low high` splits the plans by their number of landings in `city`
+(`0`-based): at most `k` (`low`), or at least `k + 1` (`high`). A `leaf` closes its case by a
+price bound with charges on the landings (Proposition 8.14): a denominator `q`, the charges
+`(city, charge)` (`0`-based cities; a city not listed has charge `0`), and the prices
+`(from, to, price)`, locations numbered by `Loc.code`. -/
+inductive SplitTree where
+  | leaf (q : ℕ) (charges : List (ℕ × ℤ)) (prices : List (ℕ × ℕ × ℕ))
+  | branch (city k : ℕ) (low high : SplitTree)
+  deriving DecidableEq, Repr
+
 /-- The bound kinds of format v2: for the fastest point (`closed`, `relaxed`, `roles`,
 `balanced`, `search`, `work`, `price`) and for the gaps (`relaxed`, `forest`, `roles`,
 `lagrangian` with one multiplier per city, `balanced`, `search`, `price`). A `price` kind holds
@@ -121,7 +132,11 @@ its level, its denominator `q` and its prices `(from, to, price)`, locations num
 `Cert2.check` gives it no bound, and `Cert2.checkOdd` (CheckerOnePlane.lean) verifies it. The kind
 `priceCentral` (`price-central` in the file; fastest point and gaps) is the price bound verified
 on the central flights that the certificate lists; `Cert2.check` and `CentralCert.check` give it
-no bound, and `CentralCert.checkPrice` (CheckerCentralPrice.lean) verifies it. -/
+no bound, and `CentralCert.checkPrice` (CheckerCentralPrice.lean) verifies it. The kind `split`
+(gaps only) is a tree of case splits on the numbers of landings in the cities, each leaf closed by
+a price bound with charges on the landings (Proposition 8.14); `Cert2.check`, `CentralCert.check`
+and `CentralCert.checkPrice` give it no bound, and `CentralCert.checkSplit` (CheckerSplit.lean)
+verifies it. -/
 inductive Kind2 where
   | closed
   | relaxed
@@ -134,6 +149,7 @@ inductive Kind2 where
   | price (level q : ℕ) (prices : List (ℕ × ℕ × ℕ))
   | odd
   | priceCentral (level q : ℕ) (prices : List (ℕ × ℕ × ℕ))
+  | split (level : ℕ) (tree : SplitTree)
   deriving DecidableEq, Repr
 
 /-- The name of a kind, as in the file. -/
@@ -149,6 +165,7 @@ def Kind2.name : Kind2 → String
   | .price .. => "price"
   | .odd => "odd"
   | .priceCentral .. => "price-central"
+  | .split .. => "split"
 
 /-- Whether a kind is `price`. -/
 def Kind2.isPrice : Kind2 → Bool

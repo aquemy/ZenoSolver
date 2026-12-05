@@ -274,7 +274,8 @@ std::vector<CentralEntry> centralTable(const Instance& in)
     return out;
 }
 
-PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool costs, const std::vector<CentralEntry>& central)
+PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool costs, const std::vector<CentralEntry>& central,
+                              const std::vector<std::int64_t>* charge)
 {
     PriceEvaluation out;
     const int n = in.n(), L = n + 2, goal = n + 1;
@@ -324,6 +325,9 @@ PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool 
         if(costs && !mulChecked(proof.q, landing(in, f.to), qc))
             return fail("the price bound overflows 64-bit arithmetic");
         if(!addChecked(qc, -mu[at(f.from) * at(L) + at(f.to)], w[k]))
+            return fail("the price bound overflows 64-bit arithmetic");
+        // The charge on the landings of a city (Proposition 8.14).
+        if(charge && f.to >= 1 && f.to <= n && at(f.to - 1) < charge->size() && !addChecked(w[k], (*charge)[at(f.to - 1)], w[k]))
             return fail("the price bound overflows 64-bit arithmetic");
     }
 
@@ -432,6 +436,98 @@ PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool 
         out.bound = !out.reachable ? kInfCost : std::min<Cost>(kInfCost, std::max<std::int64_t>(0, ceilDiv(out.value, proof.q)));
     else
         out.infeasible = !out.reachable || out.value > 0;
+    return out;
+}
+
+namespace
+{
+/// A range of landings: lo <= landings, and landings <= hi when hi >= 0 (hi < 0: no upper end).
+struct LandRange
+{
+    std::int64_t lo = 0;
+    std::int64_t hi = -1;
+};
+
+void evaluateSplitNode(const Instance& in, Time level, const SplitTree& node, std::vector<LandRange>& box, const std::vector<CentralEntry>& listed,
+                       int depth, SplitEvaluation& out)
+{
+    if(!out.error.empty())
+        return;
+    const auto at = [](std::int64_t v) { return static_cast<std::size_t>(v); };
+    const auto fail = [&](std::string why) { out.error = std::move(why); };
+    out.depth = std::max(out.depth, depth);
+    if(depth > 4096)
+        return fail("the tree of case splits is too deep for this checker");
+    if(!node.leaf)
+    {
+        if(node.city < 0 || node.city >= in.n())
+            return fail("a branch names a city outside 1.." + std::to_string(in.n()));
+        if(node.k < 0 || node.k == std::numeric_limits<std::int64_t>::max())
+            return fail("a branch needs a number of landings k >= 0");
+        if(node.children.size() != 2)
+            return fail("a branch has two cases");
+        const LandRange saved = box[at(node.city)];
+        // At most k landings in the city.
+        box[at(node.city)].hi = saved.hi < 0 ? node.k : std::min(saved.hi, node.k);
+        evaluateSplitNode(in, level, node.children[0], box, listed, depth + 1, out);
+        // At least k + 1.
+        box[at(node.city)] = {std::max(saved.lo, node.k + 1), saved.hi};
+        evaluateSplitNode(in, level, node.children[1], box, listed, depth + 1, out);
+        box[at(node.city)] = saved;
+        return;
+    }
+    ++out.leaves;
+    const std::string leaf = "case " + std::to_string(out.leaves) + ": ";
+    std::vector<std::int64_t> charge(at(in.n()), 0);
+    std::vector<char> seen(at(in.n()), 0);
+    for(const auto& [city, value] : node.charges)
+    {
+        if(city < 0 || city >= in.n())
+            return fail(leaf + "a charge names a city outside 1.." + std::to_string(in.n()));
+        if(seen[at(city)])
+            return fail(leaf + "city " + std::to_string(city + 1) + " has two charges");
+        seen[at(city)] = 1;
+        charge[at(city)] = value;
+    }
+    std::int64_t correction = 0;
+    for(int x = 0; x < in.n(); ++x)
+    {
+        const std::int64_t ch = charge[at(x)];
+        if(ch > 0 && box[at(x)].hi < 0)
+            return fail(leaf + "the charge of city " + std::to_string(x + 1) + " is positive and its case has no largest number of landings");
+        const std::int64_t end = ch >= 0 ? std::max<std::int64_t>(box[at(x)].hi, 0) : box[at(x)].lo;
+        std::int64_t term = 0;
+        if(!mulChecked(ch, end, term) || !addChecked(correction, term, correction))
+            return fail(leaf + "the bound overflows 64-bit arithmetic");
+    }
+    PriceProof prices;
+    prices.level = level;
+    prices.q = node.q;
+    prices.prices = node.prices;
+    const PriceEvaluation e = evaluatePrice(in, prices, true, listed, &charge);
+    if(!e.verified)
+        return fail(leaf + e.error);
+    Cost bound = kInfCost;
+    if(e.reachable)
+    {
+        std::int64_t value = 0;
+        if(correction == std::numeric_limits<std::int64_t>::min() || !addChecked(e.value, -correction, value))
+            return fail(leaf + "the bound overflows 64-bit arithmetic");
+        bound = std::min<Cost>(kInfCost, std::max<std::int64_t>(0, ceilDiv(value, node.q)));
+    }
+    out.bound = std::min(out.bound, bound);
+}
+} // namespace
+
+SplitEvaluation evaluateSplit(const Instance& in, const SplitProof& proof, const std::vector<CentralEntry>& listed)
+{
+    SplitEvaluation out;
+    out.bound = kInfCost;
+    std::vector<LandRange> box(static_cast<std::size_t>(in.n()));
+    evaluateSplitNode(in, proof.level, proof.tree, box, listed, 0, out);
+    out.verified = out.error.empty();
+    if(!out.verified)
+        out.bound = 0;
     return out;
 }
 

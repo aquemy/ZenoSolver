@@ -53,6 +53,14 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           checked by simulation; they add points and no bound, and the
           certificate of a front with such a plan lists the central
           flights the plans fly.
+          With two passengers or more beyond the planes (t >= p + 2) and
+          central flights that violate (A1-NS), the achieved points include
+          plans that fly between central cities too (the thread
+          configurations of doc/theory/exact-front.md, Definition 5.23),
+          searched within a work limit where the bounds leave a gap or the
+          fastest point uncertified, each checked by simulation; they add
+          points and no bound, and the certificate of a front with such a
+          plan lists the central flights the plans fly.
           Under the hub triangles (T), a gap or a fastest point that the
           price bound (Proposition 3.8) leaves open on the least central
           table that (T) allows is tried on the instance's own central
@@ -77,7 +85,10 @@ check     verify a front certificate (doc/certificate-format.md) and print
           (a `central` block) states the front for the central tables that
           agree with them, CentralCert.check_sound_listed; its bounds of the
           kind price-central are verified on the listed flights,
-          CentralCert.checkPrice_sound_listed
+          CentralCert.checkPrice_sound_listed. A gap of the kind split is
+          closed by a tree of case splits on the numbers of landings in the
+          cities, each case by a price bound with charges on the landings
+          (Theorem 8.15), CentralCert.checkSplit_sound_listed
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -104,6 +115,15 @@ Solver (front):
   --stats-json FILE    write the statistics, the front and one record per gap
                        (the bound that closes it and the bounds computed) to
                        FILE as one JSON object (doc/stats-json.md)
+  --splits FILE        non-symmetric instances under the hub triangles (T): read
+                       trees of case splits on the landings of the cities
+                       from FILE, one per line as '<level> <tree>' (the tree
+                       as in a `split` gap, doc/certificate-format.md). A gap
+                       that no bound and no price certifies is certified by
+                       a tree at its level whose bound, verified here,
+                       reaches the cost to prove (Theorem 8.15); a tree that
+                       does not is ignored. The solver does not search for
+                       trees (experiments/E22_split finds them)
   --refine-seconds S   non-symmetric instances: stop refining open gaps after
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation
@@ -295,10 +315,22 @@ int runNoHandover(const zeno::Instance& instance, unsigned threads, bool plans, 
 
 // Non-symmetric instances: the certified bracket of zeno::solveBracket.
 int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool plans, const std::optional<std::string>& certificate, bool stats,
-               const std::optional<std::string>& statsJson)
+               const std::optional<std::string>& statsJson, const std::optional<std::string>& splits)
 {
     options.plans = plans || certificate.has_value();
-    const zeno::BracketResult result = zeno::solveBracket(instance, options);
+    zeno::BracketResult solved = zeno::solveBracket(instance, options);
+    // --splits: trees of case splits found outside the solver, each verified here (evaluateSplit).
+    std::size_t splitsRead = 0;
+    if(splits)
+    {
+        std::ifstream file(*splits);
+        if(!file)
+            throw std::runtime_error("cannot open " + *splits);
+        const std::vector<zeno::SplitProof> proofs = zeno::readSplitProofs(file, instance.n());
+        splitsRead = proofs.size();
+        zeno::applySplits(instance, solved, proofs);
+    }
+    const zeno::BracketResult& result = solved;
     for(const auto& point : std::views::reverse(result.upper))
         std::cout << point.cost << " " << point.makespan << "\n";
     if(plans)
@@ -366,9 +398,11 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     // A gap is certified by a bound that holds for these flights, or by prices
     // (Proposition 3.8, searched under (T) for the others).
     const auto byPrice = [&](std::size_t i) { return i < result.gapPrice.size() && result.gapPrice[i].has_value(); };
+    // Or by a tree of case splits given with --splits (Theorem 8.15).
+    const auto bySplit = [&](std::size_t i) { return result.bySplit(i); };
     std::size_t closed = 0;
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
-        closed += proved(result.gapProof[i]) || byPrice(i);
+        closed += proved(result.gapProof[i]) || byPrice(i) || bySplit(i);
     // The fastest point is certified by the bound the bracket found, when that
     // bound reaches it and holds for these flights, or by the work bound W of
     // Proposition 3.7, which holds for the central flights of the instance
@@ -412,8 +446,8 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     bool usesPrice = fastestByPrice;
     for(std::size_t i = 0; i < result.gapProof.size(); ++i)
     {
-        usesRoute = usesRoute || (!byPrice(i) && needsRoute(result.gapProof[i]));
-        usesPrice = usesPrice || byPrice(i);
+        usesRoute = usesRoute || (!byPrice(i) && !bySplit(i) && needsRoute(result.gapProof[i]));
+        usesPrice = usesPrice || byPrice(i) || bySplit(i);
     }
     const bool routeStatesT = usesRoute && std::string_view(route) == zeno::kAlignedRoute;
     if(exact && onePlane)
@@ -431,7 +465,7 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         std::cerr << " (through central flights; min_i (d_i + dbar_i) = " << work.hubPhi << ")";
     else
         std::cerr << ", min_i (d_i + dbar_i)";
-    std::cerr << "; it needs no assumption on the central flights; "
+    std::cerr << "; it needs no assumption on the central flights beyond the symmetry zeno requires of every table; "
               << (!fastestByWork    ? "the fastest plan found takes " + std::to_string(fastestMakespan)
                   : fastestByBounds ? "the fastest plan found takes " + std::to_string(fastestMakespan) + ", so W certifies it too"
                                     : "the fastest plan found takes " + std::to_string(fastestMakespan) + ", so W certifies it")
@@ -499,6 +533,14 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
         std::cerr << ") and on the least durations that (T) allows for the others; " << (exact ? "the front is exact" : "these bounds hold")
                   << " for the central tables that agree with the listed flights and satisfy (T), and a certificate lists them\n";
     }
+    if(splits)
+    {
+        std::size_t used = 0;
+        for(std::size_t i = 0; i < result.gapProof.size(); ++i)
+            used += bySplit(i);
+        std::cerr << "  case splits (--splits): " << splitsRead << (splitsRead == 1 ? " tree" : " trees") << " read, " << used
+                  << (used == 1 ? " gap" : " gaps") << " certified by one (verified on the least central table that the hub triangles (T) allow)\n";
+    }
     if(fastestByPrice)
         std::cerr << "  price bound (Proposition 3.8): no plan has makespan at most " << fastestMakespan - 1 << ", so the fastest plan found ("
                   << fastestMakespan << ") is the fastest; " << describe(*result.fastestPrice, result.fastestPriceCentral) << "\n";
@@ -511,6 +553,16 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                       << " certified by the price bound (Proposition 3.8): a plan with makespan < " << result.upper[i + 1].makespan << " costs at least "
                       << (zeno::isInf(e.bound) ? std::string("infinity") : std::to_string(e.bound)) << " (achieved: " << result.upper[i].cost << "; "
                       << describe(*result.gapPrice[i], onListed(i)) << ")\n";
+        }
+        else if(!proved(result.gapProof[i]) && bySplit(i))
+        {
+            const zeno::SplitEvaluation e = zeno::evaluateSplit(instance, *result.gapSplit[i]);
+            std::cerr << "  gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
+                      << " certified by case splits on the landings of the cities (Theorem 8.15): a plan with makespan < "
+                      << result.upper[i + 1].makespan << " costs at least " << (zeno::isInf(e.bound) ? std::string("infinity") : std::to_string(e.bound))
+                      << " (achieved: " << result.upper[i].cost << "; " << e.leaves << (e.leaves == 1 ? " case" : " cases")
+                      << ", each closed by a price bound with charges on the landings (Proposition 8.14), verified on the least central table that "
+                      << "the hub triangles (T) allow; the tree was read from --splits)\n";
         }
         else if(result.gapProof[i] != zeno::GapProof::Open && !proved(result.gapProof[i]))
             std::cerr << "  unproved gap between makespans " << result.upper[i].makespan << " and " << result.upper[i + 1].makespan
@@ -528,7 +580,7 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
     {
         // A gap that the bracket left open and prices certify is not open (BracketResult::exact).
         for(std::size_t i = 0; i < result.gapProof.size(); ++i)
-            if(result.gapProof[i] == zeno::GapProof::Open && !byPrice(i))
+            if(result.gapProof[i] == zeno::GapProof::Open && !byPrice(i) && !bySplit(i))
                 throw std::runtime_error("no certificate: the front is a bracket with open gaps");
         if(!result.exact())
             throw std::runtime_error("no certificate: the front is a bracket, its fastest makespan is not certified");
@@ -620,6 +672,7 @@ int runFront(const std::vector<std::string>& args)
     const bool plans = takeFlag(rest, "--plans");
     const bool stats = takeFlag(rest, "--stats");
     const auto statsJson = takeValue(rest, "--stats-json");
+    const auto splits = takeValue(rest, "--splits");
     if(statsJson && *statsJson == "-")
         throw std::invalid_argument("--stats-json needs a file: standard output carries the front");
     const bool noHandover = takeFlag(rest, "--no-handover");
@@ -634,7 +687,9 @@ int runFront(const std::vector<std::string>& args)
         return runNoHandover(instance, options.threads, plans, stats);
     }
     if(!instance.symmetric())
-        return runBracket(instance, options, plans, certificate, stats, statsJson);
+        return runBracket(instance, options, plans, certificate, stats, statsJson, splits);
+    if(splits)
+        throw std::invalid_argument("--splits is for non-symmetric instances");
     const zeno::SolveResult result = zeno::solveFront(instance, options);
     for(const auto& point : std::views::reverse(result.front))
         std::cout << point.cost << " " << point.makespan << "\n";
@@ -671,6 +726,14 @@ int runCheck(const std::vector<std::string>& args)
     for(const auto& a : report.relied)
         std::cout << " " << a;
     std::cout << "\n";
+    if(report.split > 0)
+        std::cout << "split: " << report.split << (report.split == 1 ? " gap is" : " gaps are") << " closed by case splits on the numbers of landings in "
+                  << "the cities, " << report.splitCases << (report.splitCases == 1 ? " case" : " cases") << " in all; the two cases of a split cover "
+                  << "every plan, and each case is closed by a price bound with charges on the landings (Proposition 8.14), verified on "
+                  << (report.centralFlights > 0 ? "the listed central flights and on the least durations that the hub triangles (T) allow for the others"
+                                                : "the least central table that the hub triangles (T) allow")
+                  << " (checked); the Lean checker is proved sound for the central tables that satisfy (T)"
+                  << (report.centralFlights > 0 ? " and agree with the listed flights" : "") << " (CentralCert.checkSplit_sound_listed)\n";
     if(report.centralFlights > 0 && report.priceCentral > 0)
         std::cout << "central: the certificate lists " << report.centralFlights << (report.centralFlights == 1 ? " central flight" : " central flights")
                   << "; a plan flies between central cities only along a listed flight, with the listed duration (checked), "
@@ -694,7 +757,7 @@ int runCheck(const std::vector<std::string>& args)
     if(reliedT && report.reliedWork)
         std::cout << zeno::kHubTriangles << ": the fastest makespan is the work bound ceil((2t - p) min(d + dbar) / p) (checked), which no plan beats "
                   << "when the central flights satisfy the hub triangles (T) (Proposition 3.7); the Lean checker is proved sound for such tables "
-                  << "(Cert2.check_sound_work)\n";
+                  << "(" << (report.split > 0 ? "CentralCert.checkSplit_sound_listed" : "Cert2.check_sound_work") << ")\n";
     if(report.reliedOdd)
         std::cout << zeno::kHubTrianglesCI << ": one plane (checked); the bounds on the odd multisets of 2t - 1 landings hold when the central flights "
                   << "satisfy the hub triangles through C_I (H), whatever the durations to C_G (Corollary 5.18); the Lean checker is proved sound for "
@@ -702,7 +765,8 @@ int runCheck(const std::vector<std::string>& args)
     if(report.reliedPrice)
         std::cout << (reliedT ? zeno::kHubTriangles : zeno::kAlignedRoute)
                   << ": the price bounds (Proposition 3.8) are verified on the least central table that the hub triangles (T) allow (checked), "
-                  << "so they hold when the central flights satisfy (T); the Lean checker is proved sound for such tables (Cert2.check_sound_price)\n";
+                  << "so they hold when the central flights satisfy (T); the Lean checker is proved sound for such tables ("
+                  << (report.split > 0 ? "CentralCert.checkSplit_sound_listed" : "Cert2.check_sound_price") << ")\n";
     return 0;
 }
 

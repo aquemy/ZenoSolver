@@ -386,6 +386,36 @@ section = "nonsymmetric"
 label = "Corollary 5.25"
 lean = ["ZenoFront.minimal_achievable_iff_threadPoints", "ZenoFront.isParetoFront_achievable_iff_threadPoints", "ZenoFront.threadMakespanPoints", "ZenoFront.minimal_achievable_iff_threadMakespanPoints", "ZenoFront.achievable_le_iff_threadPoints", "ZenoFront.Shuttle.net_positive", "ZenoFront.Shuttle.exists_threadConfig", "ZenoFront.Shuttle.minimal_threadPoints", "ZenoFront.Shuttle.threadConfig", "ZenoFront.Shuttle.threadConfig_makespan", "ZenoFront.ThreadExamples.TwoThreads.mem_achievable"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Definition 5.26"
+lean = ["ZenoFront.LongestPath.Feasible", "ZenoFront.LongestPath.IsWalk", "ZenoFront.LongestPath.weight", "ZenoFront.LongestPath.NoPosCycle", "ZenoFront.LongestPath.dist", "ZenoFront.LongestPath.Closed", "ZenoFront.PNode", "ZenoFront.ThreadConfig.arcs", "ZenoFront.ThreadConfig.makespanLP", "ZenoFront.LongestPath.relax", "ZenoFront.ThreadConfig.threadArcs", "ZenoFront.ThreadConfig.blockArcs", "ZenoFront.ThreadConfig.pot", "ZenoFront.ThreadConfig.lpTable"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.27"
+lean = ["ZenoFront.ThreadConfig.feasible_pot_iff", "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle", "ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_closed", "ZenoFront.ThreadConfig.Valid.makespan_eq_makespanLP", "ZenoFront.ThreadConfig.Valid.isGreatest_weight_of_makespan_eq", "ZenoFront.LongestPath.Feasible.weight_le", "ZenoFront.LongestPath.Feasible.noPosCycle", "ZenoFront.LongestPath.NoPosCycle.exists_short", "ZenoFront.LongestPath.exists_isWalk_of_dist_eq", "ZenoFront.LongestPath.IsWalk.weight_le_dist", "ZenoFront.LongestPath.Feasible.dist_le", "ZenoFront.LongestPath.closed_dist_of_noPosCycle", "ZenoFront.LongestPath.Closed.feasible", "ZenoFront.LongestPath.feasible_iff_closed", "ZenoFront.LongestPath.feasible_iff_noPosCycle", "ZenoFront.LongestPath.dist_eq_coe_iff_isGreatest", "ZenoFront.ThreadConfig.Valid.exists_isTimetable_of_feasible"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.28"
+lean = ["ZenoFront.ThreadConfig.enum", "ZenoFront.ThreadConfig.valid_of_mem_enum", "ZenoFront.ThreadConfig.Valid.exists_mem_enum", "ZenoFront.threadPoints_eq_enum", "ZenoFront.threadFront", "ZenoFront.isParetoFront_threadPoints_threadFront", "ZenoFront.isParetoFront_achievable_threadFront", "ZenoFront.listsOfLength", "ZenoFront.nodupLists", "ZenoFront.splits", "ZenoFront.prodLists", "ZenoFront.insertMinimal", "ZenoFront.minimalList", "ZenoFront.isParetoFront_minimalList", "ZenoFront.ThreadConfig.Agree", "ZenoFront.ThreadConfig.Agree.isTimetable_iff", "ZenoFront.ThreadConfig.Agree.arrival_eq", "ZenoFront.ThreadConfig.Agree.landings_eq", "ZenoFront.ThreadConfig.Agree.makespan_eq", "ZenoFront.ThreadConfig.ofLists", "ZenoFront.ThreadConfig.routeLists", "ZenoFront.ThreadConfig.enumFrom", "ZenoFront.threadPointList", "ZenoFront.mem_threadPointList", "ZenoFront.isParetoFront_threadMakespanPoints_threadFront"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.29"
+lean = ["ZenoFront.ThreadExamples.Shuttle.config_makespan", "ZenoFront.ThreadExamples.TwoThreads.config_makespan", "ZenoFront.ThreadExamples.Shuttle.threadFront_one", "ZenoFront.ThreadExamples.Shuttle.isParetoFront_one", "ZenoFront.ThreadExamples.Shuttle.config_makespanLP", "ZenoFront.ThreadExamples.TwoThreads.config_makespanLP"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.30"
+lean = ["ZenoFront.Network.ZeroAcyclic", "ZenoFront.Network.Positive.zeroAcyclic", "ZenoFront.Feasible.exists_threadConfig_of_zeroAcyclic", "ZenoFront.achievable_dominated_threadPoints_of_zeroAcyclic", "ZenoFront.minimal_achievable_iff_threadPoints_of_zeroAcyclic", "ZenoFront.isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic", "ZenoFront.achievable_le_iff_threadPoints_of_zeroAcyclic", "ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic", "ZenoFront.isParetoFront_achievable_threadFront_of_zeroAcyclic", "ZenoFront.ThreadSys.Base.dep_le_arr", "ZenoFront.ThreadSys.OK.exists_key", "ZenoFront.ThreadSys.OK.succ_ne", "ZenoFront.ThreadSys.OK.onTrack", "ZenoFront.Feasible.exists_threadSys"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.31"
+lean = ["ZenoFront.ThreadExamples.ZeroFlight.net_aTri", "ZenoFront.ThreadExamples.ZeroFlight.net_not_positive", "ZenoFront.ThreadExamples.ZeroFlight.net_zeroAcyclic", "ZenoFront.ThreadExamples.ZeroFlight.isParetoFront_one", "ZenoFront.ThreadExamples.zeroAcyclic_of_forall_mem", "ZenoFront.ThreadExamples.ZeroFlight.threadFront_one"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"
@@ -558,6 +588,16 @@ lean = ["ZenoFront.CentralCert", "ZenoFront.CentralAgrees", "ZenoFront.centralLo
 section = "certificates"
 label = "Theorem 8.13"
 lean = ["ZenoFront.Network.PriceBoundedBy", "ZenoFront.Network.priceBounded_iff", "ZenoFront.Network.PriceBoundedBy.of_dc_le", "ZenoFront.SchedDominated.priceBoundedBy", "ZenoFront.priceCostBound_le_of_boundedBy", "ZenoFront.lt_makespan_of_priceFastOK_of_boundedBy", "ZenoFront.Kind2.isPriceCentral", "ZenoFront.gapsOK_congr", "ZenoFront.CentralCert.priceNet", "ZenoFront.CentralCert.table_le_of_agrees", "ZenoFront.CentralCert.priceBoundedBy_of_agrees", "ZenoFront.CentralCert.priceCentralWith", "ZenoFront.CentralCert.usesPriceCentral", "ZenoFront.CentralCert.boundWithP", "ZenoFront.CentralCert.fastCentralOK", "ZenoFront.CentralCert.fastestOKP", "ZenoFront.CentralCert.boundsCheckP", "ZenoFront.CentralCert.boundP", "ZenoFront.CentralCert.boundsCheckP_eq", "ZenoFront.CentralCert.checkPrice", "ZenoFront.CentralCert.fastestOKP_eq", "ZenoFront.CentralCert.boundWithP_eq", "ZenoFront.CentralCert.checkPrice_eq_check", "ZenoFront.CentralCert.priceCentralWith_le", "ZenoFront.CentralCert.checkPrice_sound_of_workBounded", "ZenoFront.CentralCert.checkPrice_sound_listed", "ZenoFront.CentralCert.checkPrice_sound_listed_minimal", "ZenoFront.CentralCert.checkPrice_sound_tri", "ZenoFront.CentralCert.entriesOK_of_checkPrice", "ZenoFront.CentralCert.priceCentral_of_checkPrice", "ZenoFront.CentralCert.fastest_priceCentral_of_checkPrice", "ZenoFront.CentralCert.exists_table_of_checkPrice", "ZenoFront.CentralCert.lookup_of_entriesOK", "ZenoFront.CentralCert.table_agrees_of_entriesOK", "ZenoFront.CentralCert.table_aTriHub2", "ZenoFront.Cert2.bound_le", "ZenoFront.Cert2.le_makespan_of_fastestOK", "ZenoFront.Cert2.front_of_bounds"]
+
+[[node]]
+section = "certificates"
+label = "Proposition 8.14"
+lean = ["ZenoFront.legLands", "ZenoFront.landCount", "ZenoFront.sum_legLands_eq_count", "ZenoFront.landCount_eq_count", "ZenoFront.locCharge", "ZenoFront.landWeight", "ZenoFront.locCharge_dst", "ZenoFront.sum_legWeight_landWeight", "ZenoFront.Feasible.price_bound_landings", "ZenoFront.LandBox", "ZenoFront.LandBox.all", "ZenoFront.InBox", "ZenoFront.inBox_all", "ZenoFront.boxEnd", "ZenoFront.chargeSideOK", "ZenoFront.charge_mul_le", "ZenoFront.Feasible.price_bound_landings_of_mem", "ZenoFront.Feasible.price_bound_landings_tri"]
+
+[[node]]
+section = "certificates"
+label = "Theorem 8.15"
+lean = ["ZenoFront.SplitTree", "ZenoFront.LandBox.atMost", "ZenoFront.LandBox.atLeast", "ZenoFront.InBox.atMost", "ZenoFront.InBox.atLeast", "ZenoFront.chargeFn", "ZenoFront.leafBound", "ZenoFront.leafBound_le", "ZenoFront.treeBound", "ZenoFront.treeBound_le", "ZenoFront.Kind2.isSplit", "ZenoFront.CentralCert.splitWith", "ZenoFront.CentralCert.usesSplit", "ZenoFront.CentralCert.boundWithS", "ZenoFront.CentralCert.boundsCheckS", "ZenoFront.CentralCert.boundS", "ZenoFront.CentralCert.boundsCheckS_eq", "ZenoFront.CentralCert.checkSplit", "ZenoFront.CentralCert.boundWithS_eq", "ZenoFront.CentralCert.checkSplit_eq_checkPrice", "ZenoFront.CentralCert.splitWith_le", "ZenoFront.CentralCert.checkSplit_sound_listed", "ZenoFront.CentralCert.checkSplit_sound_listed_minimal", "ZenoFront.CentralCert.checkSplit_sound_tri", "ZenoFront.CentralCert.centralAgrees_nil", "ZenoFront.CentralCert.checkSplit_sound_noEntries", "ZenoFront.CentralCert.entriesOK_of_checkSplit", "ZenoFront.CentralCert.split_of_checkSplit", "ZenoFront.CentralCert.exists_table_of_checkSplit"]
 
 
 # The main results, shown first on the page: the four headline theorems of §0 of the note, and the

@@ -22,11 +22,31 @@ Corollary 5.25:
   cities are crossed and whose plan flies a central flight, `Shuttle.exists_threadConfig`,
   `Shuttle.minimal_threadPoints` and `Shuttle.threadConfig_makespan`.
 
-**Not machine-checked:** the flow lemmas of the paper as they are written, the longest-path formula for the
-makespan (node L1), the counts of Corollary 3.3 (§4). This document chooses the route, gives the statements that the Lean
+**Machine-checked since (2026-12-05), node L1 and the finiteness of the family:** the precedence graph and the
+longest-walk formula for the makespan (`ThreadConfig.arcs`, `ThreadConfig.feasible_pot_iff`,
+`ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`, `ThreadConfig.Valid.makespan_eq_makespanLP`,
+`ThreadConfig.Valid.isGreatest_weight_of_makespan_eq`, on the generic file `Threads/LongestPath.lean`), a
+computable list of the configurations and the computed front (`ThreadConfig.enum`,
+`ThreadConfig.Valid.exists_mem_enum`, `threadFront`, `isParetoFront_achievable_threadFront`), and a front
+evaluated by the kernel (`ThreadExamples.Shuttle.isParetoFront_one`). In the note: Definition 5.26, Theorems
+5.27 and 5.28, Example 5.29. The parts of this document written before say "later" or "not planned" for them.
+
+**Flights of duration 0 (2026-12-05).** `Network.Positive` is weakened to `Network.ZeroAcyclic`: the flights of
+duration 0 between two different locations form no closed walk (Theorem 5.30 of the note,
+`Feasible.exists_threadConfig_of_zeroAcyclic` and the forms of the corollary with the same suffix). The field
+`pos` of `ThreadSys.Base` now says that every live leg lasts at least 1 or climbs for a rank of the locations;
+`ThreadSys.OK.exists_key` replaces "the time increases along `succ`". With a closed walk of flights of duration
+0 the forward loop (S2) can detach a closed tour from a plane, and the statement is open there; an exhaustive
+search of plans (`doc/theory/checks/zero_duration_search.py`) found no counterexample.
+
+**Not machine-checked:** the flow lemmas of the paper as they are written, the counts of Corollary 3.3 (§4).
+This document chooses the route, gives the statements that the Lean
 files will prove and their order, and says what the kernel will and will not have checked at the end. Lean files
-with `sorry` are not allowed in the repository, so the statements to come live here. §3 is a proof on paper: it was
-written for this plan and was not reviewed; the Lean files now check it.
+with `sorry` are not allowed in the repository, so the statements to come live here. §3 is the sketch of the proof
+on legs that was written for this plan, before the Lean files. The Lean files now check that proof, and its full
+text, step for step with the Lean declarations, is the proof of Theorem 5.24 in the note (steps A1 to A3 and B0 to
+B7), which was reviewed against the Lean files; §3 was brought into agreement with it and says which step each
+of its parts is.
 
 ## 0. Summary
 
@@ -173,16 +193,20 @@ Checked in the pinned Mathlib (v4.36.0) by search of the sources.
 
 ## 3. The proof on legs
 
-This section is the mathematics that the Lean files follow. It is self-contained up to the note's model.
+This section is the sketch that the Lean files follow. The proof itself, with every step and its Lean
+declarations, is the proof of Theorem 5.24 in the note; where the two differ, the note is right. The parts of
+this section are the steps of the note as follows: §3.1 is B1; §3.2 is B0 and B2; §3.3 is B3; §3.4 is B4 and B5;
+§3.5 is B6 and B7; §3.6 is A1 to A3. `doc/theory/thread-proof-for-paper.md` has the proof at two shorter lengths,
+and §3.1 of the paper says how it corresponds to the flow proof.
 
 ### 3.1 Thread systems on legs
 
 A *system* consists of finitely many legs (flights with a departure and an arrival), some of them *live*; a partial
-injection `succ` on the live legs, *the next leg of the plane*; and $p$ live legs, the *starts*. It is *sound* if
-every live leg is a flight; `succ ℓ = o` implies that $o$ leaves where $\ell$ arrives, no earlier; a live leg
-without next leg arrives in $C_G$; and the live legs without previous leg are the starts, which leave $C_I$. With
-flights that last at least 1, the time increases along `succ`, so the live legs are the legs of $p$ routes from
-$C_I$ to $C_G$ (no closed part).
+injection `succ` on the live legs, *the next leg of the plane*; and $p$ live legs, the *starts*. It is *sound*
+for a bound $M$ if every live leg is a flight that lasts at least 1 and arrives by $M$; `succ ℓ = o` implies that
+$o$ leaves where $\ell$ arrives, no earlier; a live leg without next leg arrives in $C_G$; and the live legs
+without previous leg are the starts, which are different and leave $C_I$. The time increases along `succ`, so
+the live legs are the legs of $p$ routes from $C_I$ to $C_G$ (no closed part).
 
 A *stop* is a live leg $\ell$ that has a next leg $o$: the plane arrives by $\ell$ at $\mathrm{arr}(\ell)$ and
 leaves by $o$ at $\mathrm{dep}(o)$. A **step** from a stop $x$ (next leg $o$) to a stop $y$ is
@@ -202,8 +226,11 @@ stronger than the packing condition (two planes on one arc are two stops), and i
 
 ### 3.2 The threads of a plan (Lemma 1.2(b))
 
-**Lemma T1.** A feasible plan with $p$ planes and $p + r$ passengers gives a sound system on its legs (all live,
-`succ` the next leg in the plane's list) with a thread system of size $r$.
+**Lemma T1.** If every flight between two different locations lasts at least 1, a feasible plan with $p$ planes
+and $p + r$ passengers and no leg from a location to itself gives a sound system on its legs (all live, `succ` the
+next leg in the plane's list, $M$ the makespan, the landings those of the plan) with a thread system of size $r$.
+Every feasible plan gives one without such a leg, no later and with landings among its own (`Feasible.dropLoops`,
+step B0 of the note).
 
 *Proof.* Every passenger has a *chain*: legs that carry it, from $C_I$, each leaving the central city where the
 previous one arrives, no earlier, the last arriving in $C_G$ (`Feasible.exists_chain_idx`); the chains do not meet.
@@ -223,7 +250,7 @@ of the central landings of the live legs. Each move gives a sound system with a 
 arrivals at most $M$ and landings a sub-multiset of $\Lambda$.
 
 * **(S1) Shortcut back.** A thread passes the stop $x$ (next leg $o$), then other stops, then a stop $y$ that
-  arrives where $x$ does, with $\mathrm{arr}(y) \le \mathrm{dep}(o)$. Delete the stops between them: $x \to y$ is
+  arrives where $o$ leaves (which is where $x$ arrives), with $\mathrm{arr}(y) \le \mathrm{dep}(o)$. Delete the stops between them: $x \to y$ is
   a wait back. Nothing else changes.
 * **(C) Contraction** of a step $x \to y$ of a thread, $o$ and $o'$ the next legs of $x$ and $y$. If the step is
   a flight ($y = o$): $y$ is no longer live, and the next leg of $x$ becomes $o'$. If it is a wait back: the next
@@ -240,8 +267,10 @@ arrivals at most $M$ and landings a sub-multiset of $\Lambda$.
   \mathrm{dep}(c)$. Fly $b$ later, so as to arrive at $\mathrm{dep}(c)$. The stop $b$ is entered by a flight step,
   so no wait back looks at its arrival.
 
-(S1) is the first case of Lemma 3.1 of the paper, (S2) its second case and Step 3 of Theorem 3.2(b); Step 1 has no
-counterpart; (D) is the remark at the end of the proof of Theorem 7.7 of the guarantees paper.
+(S1) is the first case of Lemma 3.1 of the paper and (S2) its second case; Step 1 of Theorem 3.2(b) has no
+counterpart; (D) does what Step 3 does, a thread that does not wait forward between two flights of its route (it
+is also the remark at the end of the proof of Theorem 7.7 of the guarantees paper). In the note (S1), (S2) with
+(C), and (D) are the moves (i), (ii), (iii) of step B3.
 
 ### 3.4 The normal form (Lemma 3.1)
 
@@ -249,7 +278,7 @@ counterpart; (D) is the remark at the end of the proof of Theorem 7.7 of the gua
 legs $f_1, \dots, f_q$ form a walk from $C_G$ to $C_I$ through distinct locations, and $\mathrm{dep}(f_{i+1}) \le
 \mathrm{arr}(f_i)$.
 
-*Proof.* (S1) keeps the legs and shortens a thread; (S2) loses legs or keeps them, and shortens a thread; (D)
+*Proof.* (S1), applied when at least one stop lies between $x$ and $y$, keeps the legs and shortens a thread; (S2) loses legs or keeps them, and shortens a thread; (D)
 keeps both and increases a departure, bounded by $M$. So (number of live legs, number of stops, $\sum (M -
 \mathrm{dep})$) decreases in the lexicographic order. Suppose that no move applies and let $x$, $y$ be two stops
 of a thread at one location, $x$ first, with next legs $o$, $o'$. (S2) does not apply: $\mathrm{dep}(o') <
@@ -269,12 +298,12 @@ a timetable of latest arrival at most $M$ and landings a sub-multiset of $\Lambd
 least one since no flight joins the hubs. The block of a plane lists the flown legs on its route, in order, and
 the departure of a flight is that of its leg; the thread inequalities are Lemma T2. Between two flown legs $f$,
 $g$ of a plane (or before the first, or after the last) the plane flies a route $S$ from $a$ to $b$. If $a = b$
-there is nothing to show. If there is a flight $a \to b$, $S$ lasts at least as long: under (AΔ), $x \mapsto
-\mathrm{dur}(x, b)$ (0 at $b$, and $\Phi_0$ at $C_I$ when $b = C_G$) decreases by at most the duration along every
-flight. Otherwise $a = C_I$, $b = C_G$, the first leg of $S$ lands in a city $z$, the rest lasts at least $\bar
+there is nothing to show. If there is a flight $a \to b$, $S$ lasts at least as long: under (AΔ), for a city $b$,
+$x \mapsto \mathrm{dur}(x, b)$ (0 at $b$) decreases by at most the duration along every flight, and for a city
+$a$ and $b = C_G$, $x \mapsto \mathrm{dur}(a, x)$ (0 at $a$) increases by at most it. Otherwise $a = C_I$, $b = C_G$, the first leg of $S$ lands in a city $z$, the rest lasts at least $\bar
 d_z$, and $z$ is the city of the connection. So the departures are a timetable, and every plane is in $C_G$ by
-$M$. The landings of the configuration are those of the flown legs, of the last leg of every $S$ that ends in a
-city, and of the first leg of every $S$ from $C_I$ to $C_G$: different live legs. $\square$
+$M$. The landings of the configuration are those of the flown legs, of a leg of every $S$ that ends in a city
+other than its origin, and of the first leg of every $S$ from $C_I$ to $C_G$: different live legs. $\square$
 
 Theorem 3.2(b) is Lemmas T1, T2, T3 in a row, with $M$ the makespan of the plan and $\Lambda$ its landings.
 
@@ -337,7 +366,8 @@ existing Lean file changes. Lines are estimates of Lean with docstrings.
 | **T-b** | `Feasible.exists_threadConfig`, `achievable_dominated_threadPoints` | `Front.lean` | T1, T2, X3 | 60 |
 | **C** | `minimal_achievable_iff_threadPoints`, `isParetoFront_achievable_iff_threadPoints`, the forms with `makespan`, and $r = 1$ (Theorem 7.7) | `Front.lean` | T-a, T-b, D2 | 100 |
 | N | the statements at the end of §5 of the note, ledger and blueprint entries, `lean/README.md` | — | C | — |
-| L1 | later: the makespan is the largest weight of a path of the precedence graph | `LongestPath.lean` | D2 | 400 |
+| L1 | done: the makespan is the largest weight of a walk of the precedence graph, and is computable | `LongestPath.lean`, `Precedence.lean` | D2 | 760 |
+| F1 | done: a computable list of the configurations, and the computed front | `Finite.lean`, `FiniteExamples.lean` | L1, C | 500 |
 | P0 | a feasible plan without leg from a location to itself, no later and with landings among the plan's | `OfPlan.lean` | `Plan` | 200 |
 
 ```mermaid
@@ -412,3 +442,46 @@ non-terminal `simp`; no new name with an upper-case assumption suffix; helper le
 needs them. The directory imports `Plan`, `Converse`, `Checker` (for `achievable`), `TriSegments`, `PartialInj`,
 `LegSystem` and `NonSymmetric` (the append lemmas of routes); after the move of the library into directories only
 these import lines change.
+
+## 8. Review of the written proof on legs
+
+The proof of Theorem 5.24 in the note (steps A1 to A3, B0 to B7) was reviewed once, by a reviewer who was given
+that text and the Lean files only, and who had not taken part in either. The question was whether each step
+follows and whether it says what the Lean declaration it cites says (hypotheses, quantifiers, indices).
+
+**Verdict.** No error: every step follows and matches its declarations; the statements of Theorem 5.24 and
+Corollary 5.25 say what `ThreadConfig.exists_plan`, `Feasible.exists_threadConfig` and the four theorems of
+`Front.lean` prove, with the same hypotheses.
+
+**Corrected in the text.**
+
+1. "Where the hypotheses are used" said that flights of at least 1 are needed in steps B1, B3 and B5. The strict
+   inequality $\mathrm{dep} < \mathrm{arr}$ is needed in B1 only (no closed chain of live legs); B3 (iii) and B5
+   quote it, as Lean does, where $\le$ would do.
+2. Step B5 said that the chain of inequalities for a flight step "is where a flight from a location to itself is
+   excluded"; step B0 has removed those legs already. Reworded.
+3. Step B3 (ii) split a contraction into "flight step" and "wait back", which the definition of a step does not
+   make exclusive; the split is now on $y = o$ or $y \ne o$, as in `ThreadSys.contract`.
+4. Two one-line arguments were missing: that the $p + r$ sources of step A2 are different
+   (`ThreadConfig.Valid.srcSeg_injective`), and that the leg $c$ of a delay is not the delayed leg.
+5. Step B7: the city of a connection is the first landing of the piece "if it has a leg and it lands in a city"
+   (`firstCity`); the step uses the five properties of the flown legs, not normality. Step B4: "normal" does not
+   include "sound" (`ThreadSys.Normal`). Step B5: the first bullet is conditional on a flown leg existing, which
+   the second proves. Step B0 is named among the reasons why the landings decrease. Seven declarations without
+   content were added to "Left to Lean".
+
+**Not changed, because they are in a numbered statement or in Lean** (reported to the owner).
+
+1. Definition 5.23 agrees with Lean for valid configurations, which are the only ones in $\mathcal T$. For an
+   invalid one the two differ: the text counts the cities of the routes as landings, Lean
+   (`ThreadConfig.blockLandings`) the destinations of the flights in the blocks; `ThreadConfig.len` gives the
+   duration 0 to a flight that does not exist; a block is in Lean a list of pairs $(k, i)$, which validity
+   forces to be flights of the routes; `Network.hop` is $w_z$ for every pair without flight.
+2. Definition 5.23 does not say that the latest arrival is 0 for $p = 0$ (`Finset.sup`, the convention of the
+   makespan of a plan). For $n = 0$ and $p \ge 1$ there is no configuration and no feasible plan.
+3. The docstrings of `Threads/` number the results after the working paper (Definition 2.1, Theorem 3.2,
+   Corollary 3.3), and the header of `Extract.lean` names `exists_route_of_flown` for `exists_route_of_nodup`.
+4. The Lean line of Definition 1.2 of the note places `achievable` in `Checker.lean`; it is in `Model/Front.lean`.
+
+**Not reviewed.** Lemma 3.2(a) and Lemma 1.7(a) of the note as written (their Lean counterparts say what steps
+B2 and the corollary use), and the two shorter versions of `doc/theory/thread-proof-for-paper.md`.

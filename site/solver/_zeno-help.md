@@ -23,6 +23,14 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           checked by simulation; they add points and no bound, and the
           certificate of a front with such a plan lists the central
           flights the plans fly.
+          With two passengers or more beyond the planes (t >= p + 2) and
+          central flights that violate (A1-NS), the achieved points include
+          plans that fly between central cities too (the thread
+          configurations of doc/theory/exact-front.md, Definition 5.23),
+          searched within a work limit where the bounds leave a gap or the
+          fastest point uncertified, each checked by simulation; they add
+          points and no bound, and the certificate of a front with such a
+          plan lists the central flights the plans fly.
           Under the hub triangles (T), a gap or a fastest point that the
           price bound (Proposition 3.8) leaves open on the least central
           table that (T) allows is tried on the instance's own central
@@ -47,7 +55,10 @@ check     verify a front certificate (doc/certificate-format.md) and print
           (a `central` block) states the front for the central tables that
           agree with them, CentralCert.check_sound_listed; its bounds of the
           kind price-central are verified on the listed flights,
-          CentralCert.checkPrice_sound_listed
+          CentralCert.checkPrice_sound_listed. A gap of the kind split is
+          closed by a tree of case splits on the numbers of landings in the
+          cities, each case by a price bound with charges on the landings
+          (Theorem 8.15), CentralCert.checkSplit_sound_listed
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -123,6 +134,15 @@ Solver (front):
   --stats-json FILE    write the statistics, the front and one record per gap
                        (the bound that closes it and the bounds computed) to
                        FILE as one JSON object (doc/stats-json.md)
+  --splits FILE        non-symmetric instances under the hub triangles (T): read
+                       trees of case splits on the landings of the cities
+                       from FILE, one per line as '<level> <tree>' (the tree
+                       as in a `split` gap, doc/certificate-format.md). A gap
+                       that no bound and no price certifies is certified by
+                       a tree at its level whose bound, verified here,
+                       reaches the cost to prove (Theorem 8.15); a tree that
+                       does not is ignored. The solver does not search for
+                       trees (experiments/E22_split finds them)
   --refine-seconds S   non-symmetric instances: stop refining open gaps after
                        S seconds (default 30); they stay open, with their bounds
   --switches LIST      turn algorithmic optimisations on or off, for ablation

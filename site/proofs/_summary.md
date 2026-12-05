@@ -60,6 +60,12 @@
 | [Definition 5.23 (thread configurations)](#node-definition-5-23) | [Lean definition]{.badge .ok} | §5 | `def-thread-config` |
 | [Theorem 5.24 (thread configurations and plans)](#node-theorem-5-24) | [machine-checked]{.badge .ok} | §5 | `thm-thread-config` |
 | [Corollary 5.25 (the front for $t = p + r$)](#node-corollary-5-25) | [machine-checked]{.badge .ok} | §5 | `cor-thread-front` |
+| [Definition 5.26 (the precedence graph)](#node-definition-5-26) | [Lean definition]{.badge .ok} | §5 | `def-precedence-graph` |
+| [Theorem 5.27 (the makespan is a longest walk)](#node-theorem-5-27) | [machine-checked]{.badge .ok} | §5 | `thm-thread-longest-walk` |
+| [Theorem 5.28 (the thread configurations form a finite family)](#node-theorem-5-28) | [machine-checked]{.badge .ok} | §5 | `thm-thread-finite` |
+| [Example 5.29 (a front computed from the family)](#node-example-5-29) | [machine-checked]{.badge .ok} | §5 | `ex-thread-front-computed` |
+| [Theorem 5.30 (flights of duration 0)](#node-theorem-5-30) | [machine-checked]{.badge .ok} | §5 | `thm-thread-zero-flights` |
+| [Example 5.31 (an instance with a zero flight)](#node-example-5-31) | [machine-checked]{.badge .ok} | §5 | `ex-thread-zero-flight` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |
@@ -87,3 +93,5 @@
 | [Theorem 8.11 (v2 checker, one-plane certificates, H3)](#node-theorem-8-11) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-one-plane` |
 | [Theorem 8.12 (v2 checker, certificates that list central flights, H3)](#node-theorem-8-12) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-central` |
 | [Theorem 8.13 (v2 checker, the price bound on listed central flights, H3)](#node-theorem-8-13) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-price-central` |
+| [Proposition 8.14 (price bound with charges on the landings)](#node-proposition-8-14) | [machine-checked]{.badge .ok} | §8 | `prop-price-bound-landings` |
+| [Theorem 8.15 (v2 checker, case splits on the landings, H3)](#node-theorem-8-15) | [machine-checked]{.badge .ok} | §8 | `thm-checker-v2-split` |

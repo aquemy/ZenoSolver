@@ -94,15 +94,17 @@ def LinkedAt (i : ι) : Prop :=
   ∀ j, S.succ i = some j → (S.leg i).dst = (S.leg j).src ∧ (S.leg i).arr ≤ (S.leg j).dep
 
 /-- The conditions on a thread system that the moves never break: the live legs are flights
-that last at least `1` and arrive by `M`, `succ` joins live legs, the live legs without next
-leg arrive in `C_G`, those without previous leg are the first legs of the planes and leave
-`C_I`, and the threads are lists of stops joined by steps, from `C_G` to `C_I`, without common
-stop. -/
+that arrive by `M`, those of duration `0` form no closed walk, `succ` joins live legs, the live
+legs without next leg arrive in `C_G`, those without previous leg are the first legs of the
+planes and leave `C_I`, and the threads are lists of stops joined by steps, from `C_G` to `C_I`,
+without common stop. -/
 structure Base (N : Network n) (M : ℕ) : Prop where
   /-- Every live leg is a flight. -/
   flies : ∀ i ∈ S.live, Flies N (S.leg i)
-  /-- Every live leg lasts at least `1`. -/
-  pos : ∀ i ∈ S.live, (S.leg i).dep < (S.leg i).arr
+  /-- Every live leg lasts at least `1` or climbs for a rank of the locations: the live legs of
+  duration `0` form no closed walk. -/
+  pos : ∃ ρ : Loc n → ℕ, ∀ i ∈ S.live,
+    (S.leg i).dep < (S.leg i).arr ∨ ρ (S.leg i).src < ρ (S.leg i).dst
   /-- Every live leg arrives by `M`. -/
   bound : ∀ i ∈ S.live, (S.leg i).arr ≤ M
   /-- `succ` joins live legs. -/
@@ -164,28 +166,68 @@ theorem Base.thread_inj (h : S.Base N M) {κ κ' : Fin r} {x : ι} (hx : x ∈ S
   exact List.disjoint_left.mp ((List.nodup_flatMap.mp h.nodup).2.forall (List.mem_finRange κ)
     (List.mem_finRange κ') hne) hx hx'
 
-/-- The time increases along `succ`. -/
-theorem OK.arr_lt_arr (h : S.OK N M) {i j : ι} (hij : S.succ i = some j) :
-    (S.leg i).arr < (S.leg j).arr :=
-  lt_of_le_of_lt (h.linked i j hij).2 (h.pos j (h.succ_live i j hij).2)
+/-- A live leg does not arrive before it leaves. -/
+theorem Base.dep_le_arr (h : S.Base N M) {i : ι} (hi : i ∈ S.live) :
+    (S.leg i).dep ≤ (S.leg i).arr := by
+  obtain ⟨τ, -, harr⟩ := h.flies i hi
+  omega
 
-/-- **Every live leg is a leg of a plane**: the time increases along `succ`, so no live leg
-lies on a closed part. -/
-theorem OK.onTrack (h : S.OK N M) : ∀ (a : ℕ) (i : ι), i ∈ S.live → (S.leg i).arr = a →
-    OnTrack S.succ i := by
+/-- A rank of the locations is bounded. -/
+theorem rank_le_sum (ρ : Loc n → ℕ) (a : Loc n) :
+    ρ a ≤ ρ .ci + ρ .cg + ∑ x : Fin n, ρ (.city x) := by
+  rcases a with _ | x | _
+  · omega
+  · have := Finset.single_le_sum (f := fun x : Fin n => ρ (.city x)) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_univ x)
+    omega
+  · omega
+
+/-- **A key that increases along `succ`**: the arrival, then the rank of the destination. The
+time does not decrease along `succ`, and a leg of duration `0` climbs for the rank. -/
+theorem OK.exists_key (h : S.OK N M) :
+    ∃ key : ι → ℕ, ∀ i j, S.succ i = some j → key i < key j := by
+  obtain ⟨ρ, hρ⟩ := h.pos
+  obtain ⟨B, hB⟩ : ∃ B, ∀ a, ρ a ≤ B := ⟨_, rank_le_sum ρ⟩
+  refine ⟨fun i => (S.leg i).arr * (B + 1) + ρ (S.leg i).dst, fun i j hij => ?_⟩
+  obtain ⟨hloc, htime⟩ := h.linked i j hij
+  have hj := (h.succ_live i j hij).2
+  have hle := h.dep_le_arr hj
+  have hbi := hB (S.leg i).dst
+  beta_reduce
+  rcases hρ j hj with hlt | hlt
+  · have h₁ : ((S.leg i).arr + 1) * (B + 1) ≤ (S.leg j).arr * (B + 1) :=
+      Nat.mul_le_mul_right _ (by omega)
+    rw [Nat.add_mul, Nat.one_mul] at h₁
+    omega
+  · have h₁ : (S.leg i).arr * (B + 1) ≤ (S.leg j).arr * (B + 1) :=
+      Nat.mul_le_mul_right _ (by omega)
+    rw [hloc] at hbi ⊢
+    omega
+
+/-- A leg is not its own next leg. -/
+theorem OK.succ_ne (h : S.OK N M) {i j : ι} (hij : S.succ i = some j) : i ≠ j := by
+  obtain ⟨key, hkey⟩ := h.exists_key
+  rintro rfl
+  exact lt_irrefl _ (hkey i i hij)
+
+/-- **Every live leg is a leg of a plane**: a key increases along `succ`, so no live leg lies on
+a closed part. -/
+theorem OK.onTrack (h : S.OK N M) (i : ι) : OnTrack S.succ i := by
+  obtain ⟨key, hkey⟩ := h.exists_key
+  suffices H : ∀ (a : ℕ) (i : ι), key i = a → OnTrack S.succ i from H _ i rfl
   intro a
   induction a using Nat.strong_induction_on with
   | _ a ih =>
-    intro i hi ha
+    intro i ha
     cases hj : S.succ.symm i with
     | none => exact onTrack_of_source hj
     | some j =>
       have hji : S.succ j = some i := S.succ.eq_some_iff.mp hj
-      have := h.arr_lt_arr hji
-      exact (ih (S.leg j).arr (by omega) j (h.succ_live j i hji).1 rfl).step hji
+      have := hkey j i hji
+      exact (ih (key j) (by omega) j rfl).step hji
 
 theorem OK.onTrack_start (h : S.OK N M) (k : Fin p) : OnTrack S.succ (S.start k) :=
-  h.onTrack _ _ (h.start_live k) rfl
+  h.onTrack _
 
 variable [Fintype ι]
 
@@ -199,7 +241,7 @@ theorem OK.live_of_mem_track (h : S.OK N M) {k : Fin p} {i : ι} (hi : i ∈ S.t
 
 /-- Every live leg is on the track of a plane. -/
 theorem OK.exists_mem_track (h : S.OK N M) {i : ι} (hi : i ∈ S.live) : ∃ k, i ∈ S.track k := by
-  obtain ⟨s, hs, hr⟩ := h.onTrack _ i hi rfl
+  obtain ⟨s, hs, hr⟩ := h.onTrack i
   have hslive : s ∈ S.live := by
     rcases Relation.ReflTransGen.cases_head hr with heq | ⟨j, hsj, -⟩
     · rwa [heq]

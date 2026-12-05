@@ -190,7 +190,7 @@ class StatsJson(unittest.TestCase):
                 self.assertEqual(set(cert["kinds"] + [cert["fastest"]]), {"odd"}, args)
                 self.assertEqual(cert["assume"], ["H"], args)
                 self.assertEqual(data["instance"]["p"], 1, args)
-            elif any(kind not in ("relaxed", "work", "price", "price-central") for kind in cert["kinds"] + [cert["fastest"]]):
+            elif any(kind not in ("relaxed", "work", "price", "price-central", "split") for kind in cert["kinds"] + [cert["fastest"]]):
                 self.assertIn(route, cert["assume"], args)
             if cert["fastest"] == "work":
                 self.assertIn("T", cert["assume"], args)
@@ -207,6 +207,13 @@ class StatsJson(unittest.TestCase):
                     self.assertGreaterEqual(float(gap["price"]["bound"]), gap["cost_to_beat"], args)
                     self.assertEqual(gap["price"]["level"], gap["makespan_interval"][1] - 1, args)
                     self.assertEqual(gap["price"]["central"], gap["kind"] == "price-central", args)
+                # The kind split (Theorem 8.15): a tree of case splits read from --splits, with its record.
+                self.assertEqual(gap["split"] is not None, gap["kind"] == "split", args)
+                if gap["kind"] == "split":
+                    self.assertTrue("T" in cert["assume"] or "T+AL" in cert["assume"], args)
+                    self.assertGreaterEqual(float(gap["split"]["bound"]), gap["cost_to_beat"], args)
+                    self.assertEqual(gap["split"]["level"], gap["makespan_interval"][1] - 1, args)
+                    self.assertGreaterEqual(gap["split"]["cases"], 1, args)
             self.assertEqual(data["fastest"]["price"] is not None, data["fastest"]["kind"] in prices, args)
             kinds = [g["kind"] for g in data["gaps"]]
             central = data["price_central"]
