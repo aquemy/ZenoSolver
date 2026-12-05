@@ -5,7 +5,7 @@ subtitle: "Instances of MultiZenoTravel with known exact Pareto fronts, chosen b
 
 ZenoBench is a suite of bi-objective planning instances, cost against makespan,
 for comparing planners. Each instance is drawn on a map. It comes with its exact Pareto front or,
-in the open part of the suite, with proved bounds. It belongs to a grid of families, sizes and
+in the open part of the suite where the solver could not close the front, with proved bounds. It belongs to a grid of families, sizes and
 front shapes, or to a pair that isolates one difficulty. The instances were chosen by a fixed rule
 from a seeded pool, before any method ran on them. [Plans and scoring](../instances/evaluate.qmd)
 says how to run a planner on them and score its plans.
@@ -17,9 +17,11 @@ Each major version has a fixed address: a result reported on v1 can always be ch
 
 {{< include _versions.md >}}
 
-Within a major version, a revision only adds descriptors or files. The instances and their fronts
-do not change, so results stay comparable across revisions. Errors are published as errata. A new
-major version changes the instances; it gets a new address, and the earlier versions stay online.
+Within a major version, the instances do not change, and neither does a certified front; errors
+are published as errata. A revision adds descriptors or files, or certifies instances of the open
+part, which are then scored: revision 1.1 certified 8 of the 9, so scores on 1.0 and 1.1 differ on
+those 8. A new major version changes the instances; it gets a new address, and the earlier versions
+stay online.
 
 ## Not to be confused with
 

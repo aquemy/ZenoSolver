@@ -33,5 +33,5 @@ plane 2: CI->c1[0,2]p3 c1->CG[2,4]p3 CG->c1[4,6] c1->CG[6,8]p1
 levels 4..10 (x1, 7 levels), cities 3, max tree 2
 settled: bracket 7, pairs 0, chains 0, monotone 0, exact 0
 work: 3 states, 140 relaxations
-seconds: table 1.916e-06, bracket 0.000442626, chains 0, exact 0, plans 5.7083e-05
+seconds: table 2.083e-06, bracket 0.000508874, chains 0, exact 0, plans 6.8375e-05
 ```
