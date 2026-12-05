@@ -2659,9 +2659,14 @@ the flights, and by (a) it is a timetable with every plane in $C_G$ by $D(s')$. 
 every timetable the latest arrival $M$ gives a solution with $x(s) = 0$ and $x(s') = M$, and $D(s')
 \le M$. $\square$
 
-The walks of (d) may pass several times through a vertex; without closed walk of positive weight the
-largest weight is that of a walk with at most $|A|$ arcs. The working paper states (b) and (d) for
-cycles and paths.
+Statements (b) and (d) are about *walks*, which may pass several times through a vertex, where the
+working paper says cycles and paths. This is enough. A closed walk of positive weight contains a cycle
+of positive weight, since it splits into cycles. And when no closed walk is positive, a walk of the
+largest weight may be taken without repeated vertex: the part between two visits of a vertex is a
+closed walk, of weight at most 0, and removing it does not lower the weight; so the largest weight of
+a walk from $s$ to $s'$ is the largest weight of a path. Lean proves the statements for walks, and
+that the largest weight is that of a walk with at most $|A|$ arcs (`LongestPath.NoPosCycle.exists_short`,
+by this removal); the two sentences about cycles and paths are not formalised as such.
 
 **Theorem 5.28 (the thread configurations form a finite family).** For $n$ cities, $p$ planes and
 $r$ routes let $\mathcal L$ be the list of the configurations obtained from: a list of $r$ lists of
@@ -2723,9 +2728,11 @@ L} = [(3, 12)]$, which by Theorem 5.28(c) is the Pareto front of all feasible pl
 compiled evaluation). $\square$
 
 The lists grow fast. For two planes and three passengers, the case of Example 5.10, $\mathcal L$ has
-1,728 configurations and the compiled evaluation of $\mathcal F_{\mathcal L}$ returns $[(4, 10), (15,
-8)]$; the kernel confirms it in about 95 s with 21 GB of memory, so this is not a theorem of the
-library. For two cities, one plane and two routes $\mathcal L$ has 433,152 configurations.
+1,728 configurations and the compiled evaluation of $\mathcal F_{\mathcal L}$ (`#eval threadFront net
+c 2 1`) returns $[(4, 10), (15, 8)]$. This is a computation, not machine-checked: the kernel check
+of that equality needs about 95 s and 21 GB of memory and is not in the library, so the front of
+Example 5.10 with two planes is not a theorem here. For two cities, one plane and two routes
+$\mathcal L$ has 433,152 configurations.
 
 ## 6. Algorithm
 
