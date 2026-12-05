@@ -95,8 +95,9 @@ struct GapBounds
 /// largest bound of the kinds of GapProof, named by `fastestProof`; like the
 /// gaps, it needs schedulable domination unless it is Relaxed. `work` is the
 /// work bound of Proposition 3.7 for the central flights of the instance,
-/// which needs no assumption. The fastest makespan is certified when the
-/// fastest achieved point reaches one of the two (and the first holds for the
+/// which needs no assumption on the central flights beyond the symmetry zeno
+/// requires of every table. The fastest makespan is certified when the fastest
+/// achieved point reaches one of the two (and the first holds for the
 /// instance).
 ///
 /// The price bound of Proposition 3.8 is the last resort, on a non-symmetric
