@@ -21,6 +21,10 @@ note, word for word; the proof of part (a) (a configuration is flown by a plan) 
 
 For a reader who knows role configurations and templates.
 
+**The word.** A thread is not a thread of execution. It is an alternating path of empty seats: in
+the time-expanded flow of the passengers it is a path of the residual graph, and the flights it
+rides are deadhead legs that form a return route from $C_G$ to $C_I$. Say so at the first use.
+
 **What a thread is, on legs.** Take a plan and keep its legs, each with its plane and its place on
 that plane. "The next leg of the plane" is a partial injection on the legs. A *stop* is a leg that
 has a next leg: a plane lands by it and leaves by the next one. A *thread* is the path of an empty
@@ -189,7 +193,8 @@ sources are the $p$ first pieces and the $r$ pieces after the last flight of a r
 tracks are the routes of $p + r$ passengers.
 (b) Keep the legs of the plan, with ``the next leg of the plane'' as a partial injection; legs from a
 location to itself are deleted first, so every leg takes time. A \emph{stop} is a leg $x$ with a next
-leg $o$. A \emph{thread} is a list of stops from $C_G$ to $C_I$ in which each stop $x$ is followed by
+leg $o$. A \emph{thread} (an alternating path of empty seats, whose flights are deadhead legs) is a
+list of stops from $C_G$ to $C_I$ in which each stop $x$ is followed by
 $o$ (the thread \emph{flies} $o$, which is empty) or by a stop $y$ that arrives where $o$ leaves, no
 later (it \emph{waits back}: the passenger of $o$ came by $y$). Following, from the last leg of every
 passenger, the leg before in its chain or the empty next leg of the plane gives $p + r$ disjoint

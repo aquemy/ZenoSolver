@@ -38,6 +38,10 @@ cities (five in one example); they are not proofs, and no statement of §3 rests
 
 ## 0. Summary
 
+*The word.* A *thread* is not a thread of execution: it is an alternating path of empty seats, that is,
+a path of the residual graph of the passengers' flow (§1); the flights it rides are deadhead legs that
+form a return route from $C_G$ to $C_I$.
+
 Throughout $1 \le p$, $r = t - p \ge 1$, every flight between two different locations lasts at least 1, and flights
 $x \to x$ are ignored. Definition 1.1 of the note allows flights of duration 0: **instances with a zero duration are
 not covered** by any statement here, and not tested (the time-expanded network is then not a model of the plans: it

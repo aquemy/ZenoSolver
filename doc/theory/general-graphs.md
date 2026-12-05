@@ -295,7 +295,9 @@ locations and lasts at least 1 by (P). Take the legs with their plane and positi
 next one of its plane. A *stop* is a leg $x$ with a next leg $o$. A *step* from a stop $x$ to a stop $y$ is a
 *flight*, $y = o$, or a *wait back*: $y$ arrives where $o$ leaves, no later than $o$ leaves. A *thread* is a list
 of stops, each followed by a step, the first arriving in $C_G$ and the next leg of the last leaving $C_I$. A
-*thread system* is $r$ threads in which no stop occurs twice.
+*thread system* is $r$ threads in which no stop occurs twice. A thread is not a thread of execution: it is an
+alternating path of empty seats, and the legs it flies are deadhead legs that form a return route from $C_G$ to
+$C_I$.
 
 *The threads of the plan.* Every passenger has a *chain*: legs that carry it, the first leaving $C_I$, each
 leaving the city where the previous one arrives, no earlier, the last arriving in $C_G$. (In the route of the
