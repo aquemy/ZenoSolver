@@ -138,10 +138,35 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
     enumerate(0, links, 0, 0);
     if(!complete_)
         return;
-    // Fast path: options by increasing cost, so the loop over them can stop
-    // at the first one that cannot beat the target.
+    // Fast path: every plane flies at least one crossing, so an option that
+    // leaves no room for one within T is never taken.
     if(fast)
-        std::ranges::stable_sort(options_, {}, &Option::cost);
+        std::erase_if(options_, [&](const Option& o) { return fill.maxLandings() < 1 || isInf(fill(1, T - o.load)); });
+    // Fast path: options by increasing least plane cost (the option and one
+    // crossing: an odd number of crossings costs at least one, costs being
+    // nonnegative), so the loop over them can stop at the first one that
+    // cannot beat the target.
+    const auto planeCost = [&](const Option& o) { return o.cost + fill(1, T - o.load); };
+    if(fast)
+        std::ranges::stable_sort(options_, [&](const Option& x, const Option& y) { return planeCost(x) < planeCost(y); });
+    std::vector<Cost> leastPlane(fast ? options_.size() : 0);
+    for(std::size_t o = 0; o < leastPlane.size(); ++o)
+        leastPlane[o] = planeCost(options_[o]);
+    // The least cost of q more planes: remaining[q][m] over m, and at least
+    // one landing each.
+    const Cost cminAll = *std::ranges::min_element(r.c);
+    std::vector<Cost> restLeast(at(r.p + 1), 0);
+    for(int q = 0; q <= r.p; ++q)
+    {
+        restLeast[at(q)] = static_cast<Cost>(q) * cminAll;
+        if(remaining)
+        {
+            Cost least = kInfCost;
+            for(Cost c : (*remaining)[at(q)])
+                least = std::min(least, c);
+            restLeast[at(q)] = std::max(restLeast[at(q)], least);
+        }
+    }
 
     // Layers over planes: state (imbalance, landings so far), packed into one
     // 128-bit key = landings + (s + 1) * sum_i (v_i + links) * B^i with
@@ -361,8 +386,9 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
             }
             for(std::size_t o = 0; o < options_.size(); ++o)
             {
-                // Options by increasing cost: none after this one beats the target.
-                if(fast && !isInf(target) && prev[st].cost + options_[o].cost + cmin >= target)
+                // Options by increasing least plane cost: none after this one
+                // beats the target, with the planes still to come.
+                if(fast && !isInf(target) && addCost(prev[st].cost + leastPlane[o], restLeast[at(planesLeft)]) >= target)
                     break;
                 work += fast ? 1 : 0;
                 if(!tryOption(o))
