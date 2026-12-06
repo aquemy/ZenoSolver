@@ -256,6 +256,23 @@ struct BracketResult
         std::uint64_t rejected = 0;   ///< plans dropped because the simulation did not confirm their point (expected 0)
         double seconds = 0;           ///< the search and the bounds computed again after it
     } thread;
+    /// What the refinement of the open gaps did (step 3 of solveBracket), for
+    /// --stats: how often each bound ran and its time. The times add up the
+    /// work of every thread (with --threads 1, wall time); `seconds` is the
+    /// wall time of the whole refinement.
+    struct RefineStats
+    {
+        int rounds = 0;                        ///< rounds of the refinement
+        std::uint64_t lagrangianRuns = 0;      ///< levels where the Lagrangian bound ran
+        std::uint64_t lagrangianIterations = 0;///< its subgradient steps, in all
+        std::uint64_t balancedRuns = 0;        ///< levels where the balanced program ran
+        std::uint64_t balancedIncomplete = 0;  ///< of these, those that gave up (limits or time)
+        std::uint64_t balancedTimedOut = 0;    ///< of these, those that gave up at --refine-seconds
+        std::uint64_t schedules = 0;           ///< balanced optima scheduled (scheduleRoles)
+        std::uint64_t searches = 0;            ///< gap searches run (searchGap)
+        double lagrangianSeconds = 0, balancedSeconds = 0, scheduleSeconds = 0, searchSeconds = 0;
+        double seconds = 0;
+    } refinement;
     std::vector<char> threadPoint;    ///< per point of `upper`: its plan is that of a thread configuration
     std::vector<char> centralFlights; ///< per point of `upper`: its plan flies between two central cities
     /// Some point's plan flies between central cities. A certificate holds no
