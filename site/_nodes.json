@@ -775,5 +775,19 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Theorem 8.17": {
+"anchor": "node-theorem-8-17",
+"title": "Theorem 8.17 (certificates of graph instances, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
+},
+"Example 8.18": {
+"anchor": "node-example-8-18",
+"title": "Example 8.18 (four certificates of graph instances)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }

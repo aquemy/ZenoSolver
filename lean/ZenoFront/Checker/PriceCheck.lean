@@ -21,6 +21,11 @@ a time, by Boolean functions (`walkBoundOK`, `routeBoundOK`) that are proved to 
 and `Network.IsRouteBound` (`walkBoundOK_spec`, `routeBoundOK_spec`). A table that fails a check (for
 instance when a cycle of flights of duration `0` has negative weight) makes the use rejected.
 
+The checks and the programs are written for a flight graph (`gWalkBoundOK`, `gRouteBoundOK`,
+`gWalkTable`, `gRouteTable`), with one more check and one more program for the walk bounds without
+time (`gFreeBoundOK`, `gPotTable`); those of a network are their values on `Network.toGraph`. The
+programs are folds over lists, which the kernel evaluates.
+
 Where the bound holds is a property of the network, `Network.PriceBounded`: walk and route bounds
 of the least table that (T) allows bound the cost of every feasible plan. It holds under (T)
 (`Network.ATriHub2.priceBounded`, Proposition 3.8 through `Feasible.price_bound_hub2`) and under
@@ -114,24 +119,25 @@ def addW : Option ℤ → ℤ → Option ℤ
 theorem optTop_addW (x : Option ℤ) (w : ℤ) : optTop (addW x w) = optTop x + (w : WithTop ℤ) := by
   cases x <;> simp [addW, optTop, ← WithTop.coe_add]
 
-/-- **The inequalities of a walk bound**, checked one by one: `V 0 C_I ≤ 0`, waiting at every
-location before `M`, and every flight `a → b` of duration `δ` leaving at a time `τ` with
-`τ + δ ≤ M`. `V` takes values in `Option ℤ`, `none` for `⊤`. -/
-def walkBoundOK (N : Network n) (M : ℕ) (w : Loc n → Loc n → ℤ) (V : ℕ → Loc n → Option ℤ) : Bool :=
+/-- **The inequalities of a walk bound of a flight graph**, checked one by one: `V 0 C_I ≤ 0`,
+waiting at every location before `M`, and every flight `a → b` of duration `δ` leaving at a time
+`τ` with `τ + δ ≤ M`. `V` takes values in `Option ℤ`, `none` for `⊤`. -/
+def gWalkBoundOK (U : FlightGraph n) (M : ℕ) (w : Loc n → Loc n → ℤ) (V : ℕ → Loc n → Option ℤ) :
+    Bool :=
   leTop (V 0 .ci) (some 0) &&
     (List.range M).all (fun τ => (allLocs n).all fun x => leTop (V (τ + 1) x) (V τ x)) &&
     (allLocs n).all fun a => (allLocs n).all fun b =>
-      match N.duration a b with
+      match U.dur a b with
       | none => true
       | some δ =>
         let wab := w a b
         (List.range (M + 1 - δ)).all fun τ => leTop (V (τ + δ) b) (addW (V τ a) wab)
 
-/-- `walkBoundOK` implies the hypotheses of a walk bound. -/
-theorem walkBoundOK_spec {N : Network n} {M : ℕ} {w : Loc n → Loc n → ℤ}
-    {V : ℕ → Loc n → Option ℤ} (h : walkBoundOK N M w V = true) :
-    N.IsWalkBound M w fun τ x => optTop (V τ x) := by
-  simp only [walkBoundOK, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h
+/-- `gWalkBoundOK` implies the hypotheses of a walk bound of the flight graph. -/
+theorem gWalkBoundOK_spec {U : FlightGraph n} {M : ℕ} {w : Loc n → Loc n → ℤ}
+    {V : ℕ → Loc n → Option ℤ} (h : gWalkBoundOK U M w V = true) :
+    U.IsWalkBound M w fun τ x => optTop (V τ x) := by
+  simp only [gWalkBoundOK, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h
   obtain ⟨⟨h0, hwait⟩, hfly⟩ := h
   refine ⟨?_, fun τ x hτ => (leTop_iff _ _).mp (hwait τ hτ x (mem_allLocs x)), ?_⟩
   · have := (leTop_iff _ _).mp h0
@@ -142,27 +148,75 @@ theorem walkBoundOK_spec {N : Network n} {M : ℕ} {w : Loc n → Loc n → ℤ}
     have := (leTop_iff _ _).mp (hab τ (by omega))
     rwa [optTop_addW] at this
 
-/-- **The inequalities of a route bound**, checked one by one: `ρ C_I ≤ 0` and every flight. -/
-def routeBoundOK (N : Network n) (μ : Loc n → Loc n → ℕ) (ρ : Loc n → ℤ) : Bool :=
+/-- **The inequalities of a walk bound**, checked one by one on the flights of a network
+(`gWalkBoundOK` on its flight graph). -/
+def walkBoundOK (N : Network n) (M : ℕ) (w : Loc n → Loc n → ℤ) (V : ℕ → Loc n → Option ℤ) : Bool :=
+  gWalkBoundOK N.toGraph M w V
+
+/-- `walkBoundOK` implies the hypotheses of a walk bound. -/
+theorem walkBoundOK_spec {N : Network n} {M : ℕ} {w : Loc n → Loc n → ℤ}
+    {V : ℕ → Loc n → Option ℤ} (h : walkBoundOK N M w V = true) :
+    N.IsWalkBound M w fun τ x => optTop (V τ x) :=
+  Network.isWalkBound_iff_toGraph.mpr (gWalkBoundOK_spec h)
+
+/-- **The inequalities of a walk bound without time** (`FlightGraph.IsFreeWalkBound`), checked
+one by one: `V C_I ≤ 0` and every flight. -/
+def gFreeBoundOK (U : FlightGraph n) (w : Loc n → Loc n → ℤ) (V : Loc n → Option ℤ) : Bool :=
+  leTop (V .ci) (some 0) &&
+    (allLocs n).all fun a => (allLocs n).all fun b =>
+      match U.dur a b with
+      | none => true
+      | some _ => leTop (V b) (addW (V a) (w a b))
+
+/-- `gFreeBoundOK` implies the hypotheses of a walk bound without time. -/
+theorem gFreeBoundOK_spec {U : FlightGraph n} {w : Loc n → Loc n → ℤ} {V : Loc n → Option ℤ}
+    (h : gFreeBoundOK U w V = true) : U.IsFreeWalkBound w fun x => optTop (V x) := by
+  simp only [gFreeBoundOK, Bool.and_eq_true, List.all_eq_true] at h
+  obtain ⟨h0, hfly⟩ := h
+  refine ⟨?_, fun a b δ hd => ?_⟩
+  · have := (leTop_iff _ _).mp h0
+    simpa [optTop] using this
+  · have hab := hfly a (mem_allLocs a) b (mem_allLocs b)
+    simp only [hd] at hab
+    have := (leTop_iff _ _).mp hab
+    rwa [optTop_addW] at this
+
+/-- **The inequalities of a route bound of a flight graph**, checked one by one: `ρ C_I ≤ 0` and
+every flight. -/
+def gRouteBoundOK (U : FlightGraph n) (μ : Loc n → Loc n → ℕ) (ρ : Loc n → ℤ) : Bool :=
   decide (ρ .ci ≤ 0) && (allLocs n).all fun a => (allLocs n).all fun b =>
-    match N.duration a b with
+    match U.dur a b with
     | none => true
     | some _ => decide (ρ b ≤ ρ a + μ a b)
 
-/-- `routeBoundOK` implies the hypotheses of a route bound. -/
-theorem routeBoundOK_spec {N : Network n} {μ : Loc n → Loc n → ℕ} {ρ : Loc n → ℤ}
-    (h : routeBoundOK N μ ρ = true) : N.IsRouteBound μ ρ := by
-  simp only [routeBoundOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+/-- `gRouteBoundOK` implies the hypotheses of a route bound of the flight graph. -/
+theorem gRouteBoundOK_spec {U : FlightGraph n} {μ : Loc n → Loc n → ℕ} {ρ : Loc n → ℤ}
+    (h : gRouteBoundOK U μ ρ = true) : U.IsRouteBound μ ρ := by
+  simp only [gRouteBoundOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
   refine ⟨h.1, fun a b δ hd => ?_⟩
   have hab := h.2 a (mem_allLocs a) b (mem_allLocs b)
   simpa [hd] using hab
 
+/-- **The inequalities of a route bound**, checked one by one on the flights of a network
+(`gRouteBoundOK` on its flight graph). -/
+def routeBoundOK (N : Network n) (μ : Loc n → Loc n → ℕ) (ρ : Loc n → ℤ) : Bool :=
+  gRouteBoundOK N.toGraph μ ρ
+
+/-- `routeBoundOK` implies the hypotheses of a route bound. -/
+theorem routeBoundOK_spec {N : Network n} {μ : Loc n → Loc n → ℕ} {ρ : Loc n → ℤ}
+    (h : routeBoundOK N μ ρ = true) : N.IsRouteBound μ ρ :=
+  Network.isRouteBound_iff_toGraph.mpr (gRouteBoundOK_spec h)
+
 /-! ### The dynamic programs (untrusted) -/
+
+/-- The flights of a flight graph with their weights, as `(code a, code b, δ, w a b)`. -/
+def gFlightList (U : FlightGraph n) (w : Loc n → Loc n → ℤ) : List (ℕ × ℕ × ℕ × ℤ) :=
+  (allLocs n).flatMap fun a => (allLocs n).filterMap fun b =>
+    (U.dur a b).map fun δ => (a.code, b.code, δ, w a b)
 
 /-- The flights of `N` with their weights, as `(code a, code b, δ, w a b)`. -/
 def flightList (N : Network n) (w : Loc n → Loc n → ℤ) : List (ℕ × ℕ × ℕ × ℤ) :=
-  (allLocs n).flatMap fun a => (allLocs n).filterMap fun b =>
-    (N.duration a b).map fun δ => (a.code, b.code, δ, w a b)
+  gFlightList N.toGraph w
 
 /-- `row[b] := min(row[b], v + wt)`, `none` standing for `⊤`. -/
 def relaxCell (row : Array (Option ℤ)) (b : ℕ) (v : Option ℤ) (wt : ℤ) : Array (Option ℤ) :=
@@ -173,39 +227,55 @@ def relaxCell (row : Array (Option ℤ)) (b : ℕ) (v : Option ℤ) (wt : ℤ) :
     | some y => if x + wt < y then row.set! b (some (x + wt)) else row
     | none => row.set! b (some (x + wt))
 
-/-- The walk bound by dynamic programming over the times `0, …, M`: row `τ` starts from row
-`τ − 1` (waiting), takes the flights of positive duration that arrive at `τ`, then `n + 2` rounds
-of the flights of duration `0`. Indexed by `Loc.code`; `none` is `⊤`. Not proved correct:
-`walkBoundOK` checks its output. -/
+/-- The walk bound of a flight graph by dynamic programming over the times `0, …, M`: row `τ`
+starts from row `τ − 1` (waiting), takes the flights of positive duration that arrive at `τ`, then
+`n + 2` rounds of the flights of duration `0`. Indexed by `Loc.code`; `none` is `⊤`. Not proved
+correct: `gWalkBoundOK` checks its output. It is written with folds over lists, which the kernel
+evaluates (`decide +kernel` on a certificate). -/
+def gWalkTable (U : FlightGraph n) (M : ℕ) (w : Loc n → Loc n → ℤ) : Array (Array (Option ℤ)) :=
+  let L := n + 2
+  let fl := gFlightList U w
+  let pos := fl.filter fun f => 0 < f.2.2.1
+  let zero := fl.filter fun f => f.2.2.1 = 0
+  (List.range (M + 1)).foldl (fun tbl τ =>
+    let row₀ : Array (Option ℤ) :=
+      if τ = 0 then (Array.replicate L none).set! 0 (some 0) else tbl.getD (τ - 1) #[]
+    let row₁ := pos.foldl (fun row f =>
+      if f.2.2.1 ≤ τ then
+        relaxCell row f.2.1 ((tbl.getD (τ - f.2.2.1) #[]).getD f.1 none) f.2.2.2
+      else row) row₀
+    let row₂ := (List.range L).foldl (fun row _ =>
+      zero.foldl (fun row f => relaxCell row f.2.1 (row.getD f.1 none) f.2.2.2) row) row₁
+    tbl.push row₂) #[]
+
+/-- The walk bound of a network by dynamic programming (`gWalkTable` on its flight graph). Not
+proved correct: `walkBoundOK` checks its output. -/
 def walkTable (N : Network n) (M : ℕ) (w : Loc n → Loc n → ℤ) : Array (Array (Option ℤ)) :=
-  Id.run do
-    let L := n + 2
-    let fl := flightList N w
-    let pos := fl.filter fun f => 0 < f.2.2.1
-    let zero := fl.filter fun f => f.2.2.1 = 0
-    let mut tbl : Array (Array (Option ℤ)) := #[]
-    for τ in [0:M + 1] do
-      let mut row : Array (Option ℤ) :=
-        if τ = 0 then (Array.replicate L none).set! 0 (some 0) else tbl.getD (τ - 1) #[]
-      for f in pos do
-        if f.2.2.1 ≤ τ then
-          row := relaxCell row f.2.1 ((tbl.getD (τ - f.2.2.1) #[]).getD f.1 none) f.2.2.2
-      for _ in [0:L] do
-        for f in zero do
-          row := relaxCell row f.2.1 (row.getD f.1 none) f.2.2.2
-      tbl := tbl.push row
-    return tbl
+  gWalkTable N.toGraph M w
+
+/-- `n + 2` rounds of Bellman–Ford from `C_I` over the flights of a flight graph, for integer
+weights, indexed by `Loc.code`; `none` is `⊤`. It is the program of the route bound (weights: the
+prices) and of the walk bound without time. Not proved correct: `gRouteBoundOK` and
+`gFreeBoundOK` check its output. -/
+def gPotTable (U : FlightGraph n) (w : Loc n → Loc n → ℤ) : Array (Option ℤ) :=
+  let L := n + 2
+  let fl := gFlightList U w
+  (List.range L).foldl (fun row _ =>
+    fl.foldl (fun row f => relaxCell row f.2.1 (row.getD f.1 none) f.2.2.2) row)
+    ((Array.replicate L none).set! 0 (some 0))
+
+/-- The largest value of a table of `gPotTable` (`0` if it has none, or only negative ones). -/
+def potMax (arr : Array (Option ℤ)) : ℤ := arr.foldl (fun m v => max m (v.getD 0)) 0
+
+/-- The route bound of a flight graph by `n + 2` rounds of Bellman–Ford from `C_I`, indexed by
+`Loc.code`. Not proved correct: `gRouteBoundOK` checks its output. -/
+def gRouteTable (U : FlightGraph n) (μ : Loc n → Loc n → ℕ) : Array (Option ℤ) :=
+  gPotTable U fun a b => (μ a b : ℤ)
 
 /-- The route bound by `n + 2` rounds of Bellman–Ford from `C_I`, indexed by `Loc.code`. Not
 proved correct: `routeBoundOK` checks its output. -/
-def routeTable (N : Network n) (μ : Loc n → Loc n → ℕ) : Array (Option ℤ) := Id.run do
-  let L := n + 2
-  let fl := flightList N fun a b => (μ a b : ℤ)
-  let mut row : Array (Option ℤ) := (Array.replicate L none).set! 0 (some 0)
-  for _ in [0:L] do
-    for f in fl do
-      row := relaxCell row f.2.1 (row.getD f.1 none) f.2.2.2
-  return row
+def routeTable (N : Network n) (μ : Loc n → Loc n → ℕ) : Array (Option ℤ) :=
+  gRouteTable N.toGraph μ
 
 /-- The prices of a certificate's list `(from, to, price)` (codes of `Loc.code`), as an array
 indexed by `from · (n + 2) + to`; a pair not listed has price `0`. -/

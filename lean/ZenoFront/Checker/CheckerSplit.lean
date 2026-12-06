@@ -19,6 +19,10 @@ plans whose landings are in a box (`LandBox`), by a price bound with charges on 
 plan, because the number of landings of a plan in a city is a natural number: the cover is a
 property of the shape of the tree, and the checker has nothing to test for it.
 
+* `ZenoFront.gLeafBound`, `ZenoFront.gTreeBound`, `ZenoFront.gTreeBound_le` (Theorem 8.17(a)):
+  the bounds of a leaf and of a tree on a flight graph, at a level `some M` or without time
+  (`none`, `ZenoFront.gWalkEnd`), and the proof that they are lower bounds for the plans of the
+  box whose makespan fits the level. The bounds below are their values on `Network.toGraph`.
 * `ZenoFront.leafBound`: the bound of a leaf in a box, computed by the dynamic programs of
   `PriceCheck.lean` on the charged weights and checked by `walkBoundOK` and `routeBoundOK`.
 * `ZenoFront.treeBound`: the bound of a tree in a box, the least bound of its leaves.
@@ -94,25 +98,112 @@ theorem InBox.atLeast {B : LandBox n} {P : Plan n t p} (h : InBox B P) {x : Fin 
 def chargeFn (n : ℕ) (charges : List (ℕ × ℤ)) (x : Fin n) : ℤ :=
   ((charges.find? fun e => e.1 == x.val).map fun e => e.2).getD 0
 
+/-- A makespan **fits a level**: it is at most the level `some M`, and any makespan fits the
+level `none` (no level: the bounds without time, for the cost floor). -/
+def FitsLevel (lvl : Option ℕ) (m : ℕ) : Prop := ∀ M ∈ lvl, m ≤ M
+
+theorem fitsLevel_none (m : ℕ) : FitsLevel none m := fun _ h => by simp at h
+
+theorem fitsLevel_some {M m : ℕ} : FitsLevel (some M) m ↔ m ≤ M := by simp [FitsLevel]
+
+/-- **The end of the walk bound of a flight graph at a level**, by the dynamic programs, checked:
+at the level `some M`, the value at `(M, C_G)` of the table of `gWalkTable`, if it passes
+`gWalkBoundOK`; at the level `none`, the value at `C_G` of the table without time (`gPotTable`),
+if it passes `gFreeBoundOK`. The result is `none` if the check fails, `some none` if the value is
+`⊤`. -/
+def gWalkEnd (U : FlightGraph n) (lvl : Option ℕ) (w : Loc n → Loc n → ℤ) : Option (Option ℤ) :=
+  match lvl with
+  | some M =>
+    let tbl := gWalkTable U M w
+    let V : ℕ → Loc n → Option ℤ := fun τ x => (tbl.getD τ #[]).getD x.code none
+    if gWalkBoundOK U M w V then some (V M .cg) else none
+  | none =>
+    let arr := gPotTable U w
+    let V : Loc n → Option ℤ := fun x => arr.getD x.code none
+    if gFreeBoundOK U w V then some (V .cg) else none
+
+/-- An end returned by `gWalkEnd` is at most the value at `C_G` of a walk bound up to every
+makespan that fits the level. -/
+theorem gWalkEnd_spec {U : FlightGraph n} {lvl : Option ℕ} {w : Loc n → Loc n → ℤ}
+    {e : Option ℤ} (h : gWalkEnd U lvl w = some e) {m : ℕ} (hm : FitsLevel lvl m) :
+    ∃ V : ℕ → Loc n → WithTop ℤ, U.IsWalkBound m w V ∧ optTop e ≤ V m .cg := by
+  cases lvl with
+  | some M =>
+    have hmM : m ≤ M := fitsLevel_some.mp hm
+    simp only [gWalkEnd] at h
+    split_ifs at h with hok
+    have hV := gWalkBoundOK_spec hok
+    refine ⟨_, hV.of_le hmM, ?_⟩
+    rw [← Option.some.inj h]
+    exact hV.wait_le hmM le_rfl
+  | none =>
+    simp only [gWalkEnd] at h
+    split_ifs at h with hok
+    refine ⟨_, (gFreeBoundOK_spec hok).isWalkBound m, ?_⟩
+    rw [← Option.some.inj h]
+
+/-- **The bound of a leaf on a flight graph**, in the box `B` at a level: with the route bound
+of the dynamic program and the end `v` of the walk bound for the charged weights (`landWeight`,
+`gWalkEnd`), `⌈(p · v + t · ρ(C_G) − ∑ x, ch x · k x) / q⌉` (as a natural number, `0` if
+negative), where `k x` is the end of the range of `x` that the charge reads (`boxEnd`), or `⊤`
+when `v = ⊤`; `0` (no bound) if `q = 0`, if a check fails, or if a city with a charge `> 0` has
+no upper end in the box. At the level `none` the walk bound is without time, and the bound holds
+for every makespan. A location that the route program does not reach from `C_I` gets the largest
+value of its table (`potMax`): on a directed graph a flight may leave such a location, and the
+inequality of that flight then holds. On a network every location is reached. -/
+def gLeafBound (U : FlightGraph n) (c : Fin n → ℕ) (t p : ℕ) (lvl : Option ℕ) (B : LandBox n)
+    (q : ℕ) (ch : Fin n → ℤ) (μ : Loc n → Loc n → ℕ) : WithTop ℕ :=
+  let arr := gRouteTable U μ
+  let far := potMax arr
+  let ρ : Loc n → ℤ := fun x => (arr.getD x.code none).getD far
+  if decide (0 < q) && gRouteBoundOK U μ ρ && chargeSideOK B ch then
+    match gWalkEnd U lvl (landWeight c q μ ch) with
+    | none => 0
+    | some none => ⊤
+    | some (some v) =>
+      (((p * v + t * ρ .cg - ∑ x, ch x * (boxEnd B ch x : ℤ) + q - 1) / q).toNat : WithTop ℕ)
+  else 0
+
+/-- **The bound of a leaf is a lower bound, on a flight graph** (Proposition 8.14 for flight
+graphs, Proposition 8.16(a) at the level `none`): let every flight of `U` be a flight of `U'`
+that lasts at most as long (in particular `U' = U`), and `p ≥ 1`. Every feasible plan of `U`
+whose makespan fits the level and whose landings are in the box costs at least the bound computed
+on `U'`. -/
+theorem gLeafBound_le {U U' : FlightGraph n}
+    (hU : ∀ a b δ, U.dur a b = some δ → ∃ δ', δ' ≤ δ ∧ U'.dur a b = some δ') (hp : 0 < p)
+    {c : Fin n → ℕ} {lvl : Option ℕ} {B : LandBox n} {q : ℕ} {ch : Fin n → ℤ}
+    {μ : Loc n → Loc n → ℕ} {P : Plan n t p} (hP : GFeasible U P)
+    (hM : FitsLevel lvl (planMakespan P)) (hB : InBox B P) :
+    gLeafBound U' c t p lvl B q ch μ ≤ (planCost c P : WithTop ℕ) := by
+  unfold gLeafBound
+  dsimp only
+  split_ifs with hok
+  · simp only [Bool.and_eq_true, decide_eq_true_eq] at hok
+    obtain ⟨⟨hq, hroute⟩, hside⟩ := hok
+    have hρ : U.IsRouteBound μ _ := (gRouteBoundOK_spec hroute).mono fun a b δ hd => by
+      obtain ⟨δ', -, h⟩ := hU a b δ hd
+      exact ⟨δ', h⟩
+    split
+    · exact zero_le
+    · rename_i hend
+      obtain ⟨V, hV, hle⟩ := gWalkEnd_spec hend hM
+      exact absurd (top_le_iff.mp hle) (hP.walkBound_ne_top (hV.mono hU) hp le_rfl)
+    · rename_i v hend
+      obtain ⟨V, hV, hle⟩ := gWalkEnd_spec hend hM
+      have hb := hP.price_bound_landings_of_mem (hV.mono hU) hρ hle le_rfl hB hside
+      have hc := int_ceil_div_le_of_le_mul hq hb
+      exact WithTop.coe_le_coe.mpr (Int.toNat_le.mpr hc)
+  · exact zero_le
+
 /-- **The bound of a leaf** in the box `B`, on the network `N` at the level `M`: with the walk
 and route bounds of the dynamic programs for the charged weights (`landWeight`),
 `⌈(p · V(M, C_G) + t · ρ(C_G) − ∑ x, ch x · k x) / q⌉` (as a natural number, `0` if negative),
 where `k x` is the end of the range of `x` that the charge reads (`boxEnd`), or `⊤` when
 `V(M, C_G) = ⊤`; `0` (no bound) if `q = 0`, if a check fails, or if a city with a charge `> 0`
-has no upper end in the box. -/
+has no upper end in the box. It is `gLeafBound` on the flight graph of `N`. -/
 def leafBound (N : Network n) (c : Fin n → ℕ) (t p M : ℕ) (B : LandBox n) (q : ℕ)
     (ch : Fin n → ℤ) (μ : Loc n → Loc n → ℕ) : WithTop ℕ :=
-  let w := landWeight c q μ ch
-  let tbl := walkTable N M w
-  let arr := routeTable N μ
-  let V : ℕ → Loc n → Option ℤ := fun τ x => (tbl.getD τ #[]).getD x.code none
-  let ρ : Loc n → ℤ := fun x => (arr.getD x.code none).getD 0
-  if decide (0 < q) && walkBoundOK N M w V && routeBoundOK N μ ρ && chargeSideOK B ch then
-    match V M .cg with
-    | none => ⊤
-    | some v =>
-      (((p * v + t * ρ .cg - ∑ x, ch x * (boxEnd B ch x : ℤ) + q - 1) / q).toNat : WithTop ℕ)
-  else 0
+  gLeafBound N.toGraph c t p (some M) B q ch μ
 
 /-- **The bound of a leaf is a lower bound** for the plans of its box: let `N'` have the hub
 durations of `N` and a central table that is nowhere longer. Every feasible plan of `N` of
@@ -122,69 +213,68 @@ theorem leafBound_le {N N' : Network n} (hd : N'.d = N.d) (hdb : N'.dbar = N.dba
     (hdc : ∀ i j, N'.dc i j ≤ N.dc i j) (hp : 0 < p) {c : Fin n → ℕ} {M : ℕ} {B : LandBox n}
     {q : ℕ} {ch : Fin n → ℤ} {μ : Loc n → Loc n → ℕ} {P : Plan n t p} (hP : Feasible N P)
     (hM : planMakespan P ≤ M) (hB : InBox B P) :
-    leafBound N' c t p M B q ch μ ≤ (planCost c P : WithTop ℕ) := by
-  unfold leafBound
-  dsimp only
-  split_ifs with hok
-  · simp only [Bool.and_eq_true, decide_eq_true_eq] at hok
-    obtain ⟨⟨⟨hq, hwalk⟩, hroute⟩, hside⟩ := hok
-    have hV := walkBoundOK_spec hwalk
-    have hρ := routeBoundOK_spec hroute
-    have key : ∀ v : ℤ, ((v : WithTop ℤ) ≤ optTop
-        (((walkTable N' M (landWeight c q μ ch)).getD M #[]).getD (Loc.cg : Loc n).code none)) →
-        (p : ℤ) * v + t * ((routeTable N' μ).getD (Loc.cg : Loc n).code none).getD 0 -
-          ∑ x, ch x * (boxEnd B ch x : ℤ) ≤ q * planCost c P :=
-      fun v hv => hP.price_bound_landings_tri hd hdb hdc hV hρ hv hM hB hside
-    split
-    · rename_i hnone
-      exfalso
-      refine not_forall_le_of_top (t := t) (q := 1)
-        (r := ((routeTable N' μ).getD (Loc.cg : Loc n).code none).getD 0)
-        (C := q * planCost c P + ∑ x, ch x * (boxEnd B ch x : ℤ)) hp fun v => ?_
-      have := key v (by rw [hnone]; exact le_top)
-      push_cast
-      linarith
-    · rename_i v hv
-      have hb := key v (by rw [hv]; exact le_rfl)
-      have hc := int_ceil_div_le_of_le_mul hq hb
-      exact WithTop.coe_le_coe.mpr (Int.toNat_le.mpr hc)
-  · exact zero_le
+    leafBound N' c t p M B q ch μ ≤ (planCost c P : WithTop ℕ) :=
+  gLeafBound_le (Network.toGraph_le_of_dc_le hd hdb hdc) hp ((feasible_iff_gFeasible N P).mp hP)
+    (fitsLevel_some.mpr hM) hB
 
 /-! ### The bound of a tree -/
+
+/-- **The bound of a tree on a flight graph**, in the box `B` at a level: the bound of a leaf
+(`gLeafBound`), and for a branch on the city `x` at `k` the smaller of the bounds of its two
+subtrees, the first in the box of the plans with at most `k` landings in `x` and the second in
+that of the plans with at least `k + 1`. A branch that names no city of the instance gives `0`
+(no bound). -/
+def gTreeBound (U : FlightGraph n) (c : Fin n → ℕ) (t p : ℕ) (lvl : Option ℕ)
+    (priceMu : List (ℕ × ℕ × ℕ) → Loc n → Loc n → ℕ) : LandBox n → SplitTree → WithTop ℕ
+  | B, .leaf q charges prices => gLeafBound U c t p lvl B q (chargeFn n charges) (priceMu prices)
+  | B, .branch city k low high =>
+    if h : city < n then
+      min (gTreeBound U c t p lvl priceMu (B.atMost ⟨city, h⟩ k) low)
+        (gTreeBound U c t p lvl priceMu (B.atLeast ⟨city, h⟩ (k + 1)) high)
+    else 0
+
+/-- **The bound of a tree is a lower bound, on a flight graph**: let every flight of `U` be a
+flight of `U'` that lasts at most as long, and `p ≥ 1`. Every feasible plan of `U` whose makespan
+fits the level and whose landings are in the box costs at least the bound of the tree computed
+on `U'`. The two cases of a branch cover the plans: a plan has at most `k` landings in the city,
+or at least `k + 1`. -/
+theorem gTreeBound_le {U U' : FlightGraph n}
+    (hU : ∀ a b δ, U.dur a b = some δ → ∃ δ', δ' ≤ δ ∧ U'.dur a b = some δ') (hp : 0 < p)
+    {c : Fin n → ℕ} {lvl : Option ℕ} (priceMu : List (ℕ × ℕ × ℕ) → Loc n → Loc n → ℕ)
+    {P : Plan n t p} (hP : GFeasible U P) (hM : FitsLevel lvl (planMakespan P)) :
+    ∀ (T : SplitTree) (B : LandBox n), InBox B P →
+      gTreeBound U' c t p lvl priceMu B T ≤ (planCost c P : WithTop ℕ)
+  | .leaf q charges prices, B, hB => by
+    simp only [gTreeBound]
+    exact gLeafBound_le hU hp hP hM hB
+  | .branch city k low high, B, hB => by
+    simp only [gTreeBound]
+    split_ifs with h
+    · rcases Nat.lt_or_ge k (landCount ⟨city, h⟩ P) with hgt | hle
+      · exact (min_le_right _ _).trans
+          (gTreeBound_le hU hp priceMu hP hM high _ (hB.atLeast hgt))
+      · exact (min_le_left _ _).trans
+          (gTreeBound_le hU hp priceMu hP hM low _ (hB.atMost hle))
+    · exact zero_le
 
 /-- **The bound of a tree** in the box `B`: the bound of a leaf, and for a branch on the city
 `x` at `k` the smaller of the bounds of its two subtrees, the first in the box of the plans with
 at most `k` landings in `x` and the second in that of the plans with at least `k + 1`. A branch
-that names no city of the instance gives `0` (no bound). -/
+that names no city of the instance gives `0` (no bound). It is `gTreeBound` on the flight graph
+of `N`, at the level `M`. -/
 def treeBound (N : Network n) (c : Fin n → ℕ) (t p M : ℕ) (priceMu : List (ℕ × ℕ × ℕ) →
-    Loc n → Loc n → ℕ) : LandBox n → SplitTree → WithTop ℕ
-  | B, .leaf q charges prices => leafBound N c t p M B q (chargeFn n charges) (priceMu prices)
-  | B, .branch city k low high =>
-    if h : city < n then
-      min (treeBound N c t p M priceMu (B.atMost ⟨city, h⟩ k) low)
-        (treeBound N c t p M priceMu (B.atLeast ⟨city, h⟩ (k + 1)) high)
-    else 0
+    Loc n → Loc n → ℕ) (B : LandBox n) (T : SplitTree) : WithTop ℕ :=
+  gTreeBound N.toGraph c t p (some M) priceMu B T
 
 /-- **The bound of a tree is a lower bound** for the plans of its box. The two cases of a branch
 cover them: a plan has at most `k` landings in the city, or at least `k + 1`. -/
 theorem treeBound_le {N N' : Network n} (hd : N'.d = N.d) (hdb : N'.dbar = N.dbar)
     (hdc : ∀ i j, N'.dc i j ≤ N.dc i j) (hp : 0 < p) {c : Fin n → ℕ} {M : ℕ}
     (priceMu : List (ℕ × ℕ × ℕ) → Loc n → Loc n → ℕ) {P : Plan n t p} (hP : Feasible N P)
-    (hM : planMakespan P ≤ M) :
-    ∀ (T : SplitTree) (B : LandBox n), InBox B P →
-      treeBound N' c t p M priceMu B T ≤ (planCost c P : WithTop ℕ)
-  | .leaf q charges prices, B, hB => by
-    simp only [treeBound]
-    exact leafBound_le hd hdb hdc hp hP hM hB
-  | .branch city k low high, B, hB => by
-    simp only [treeBound]
-    split_ifs with h
-    · rcases Nat.lt_or_ge k (landCount ⟨city, h⟩ P) with hgt | hle
-      · exact (min_le_right _ _).trans
-          (treeBound_le hd hdb hdc hp priceMu hP hM high _ (hB.atLeast hgt))
-      · exact (min_le_left _ _).trans
-          (treeBound_le hd hdb hdc hp priceMu hP hM low _ (hB.atMost hle))
-    · exact zero_le
+    (hM : planMakespan P ≤ M) (T : SplitTree) (B : LandBox n) (hB : InBox B P) :
+    treeBound N' c t p M priceMu B T ≤ (planCost c P : WithTop ℕ) :=
+  gTreeBound_le (Network.toGraph_le_of_dc_le hd hdb hdc) hp priceMu
+    ((feasible_iff_gFeasible N P).mp hP) (fitsLevel_some.mpr hM) T B hB
 
 /-- Whether a kind is `split`. -/
 def Kind2.isSplit : Kind2 → Bool
