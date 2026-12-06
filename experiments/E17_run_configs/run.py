@@ -539,7 +539,9 @@ def truth_measures(results: list[dict], rows: dict) -> dict:
 
 
 def pct(x: dict) -> str:
-    return "—" if not x["of"] else f"{100 * x['share']:.1f}% ({x['count']} of {x['of']})"
+    """A share with its counts. The share is computed from the counts: `share` in summary.json is rounded to 4 digits, and rounding it
+    again moves a share such as 44.495% to 44%."""
+    return "—" if not x["of"] else f"{100 * x['count'] / x['of']:.1f}% ({x['count']} of {x['of']})"
 
 
 def render(families: dict, truth: dict, e15: dict, mutants: dict, previous: dict) -> str:
@@ -588,7 +590,7 @@ def render(families: dict, truth: dict, e15: dict, mutants: dict, previous: dict
             out += [f"| {title} | certified exact, before | after | exact by the bounds, before | after | fastest certified, before | after | "
                     "fastest = B, before | after | enumeration complete |", "|---|---|---|---|---|---|---|---|---|---|"]
             for value, arms in fam[axis].items():
-                cell = lambda arm, key: f"{100 * arms[arm][key]['share']:.0f}%"  # noqa: E731
+                cell = lambda arm, key: f"{100 * arms[arm][key]['count'] / arms[arm][key]['of']:.0f}%"  # noqa: E731
                 out.append(f"| {value} | " + " | ".join(f"{cell('before', k)} | {cell('after', k)}" for k in
                                                          ("certified_exact", "zeno_reports_exact", "fastest_certified", "fastest_is_return_bound"))
                            + f" | {cell('after', 'enumeration_complete')} |")
@@ -619,7 +621,22 @@ def render(families: dict, truth: dict, e15: dict, mutants: dict, previous: dict
     return "\n".join(out) + "\n"
 
 
+def write_tables() -> None:
+    """tables.md from the committed summary.json, without running anything (`run.py --tables`)."""
+    m = json.loads((C.RESULTS / NAME / "summary.json").read_text())["metrics"]
+    # summary.json sorts its keys: the orders of main() are put back.
+    families = {f: dict(m["families"][f], **{axis: dict(sorted(m["families"][f][axis].items(), key=lambda kv: int(kv[0])))
+                                             for axis in ("by_n", "by_p")}) for f in FAMILIES}
+    in_order = lambda d, keys: {k: d[k] for k in keys if k in d}  # noqa: E731
+    mutants = dict(m["mutants"], by_mutation=in_order(m["mutants"]["by_mutation"], MUTATIONS))
+    (C.RESULTS / NAME / "tables.md").write_text(render(families, in_order(m["truth"], TRUTH), in_order(m["e15_committed"], E15.CROSSED),
+                                                       mutants, in_order(m["previous_after_arm"], E15.CROSSED)))
+
+
 def main() -> int:
+    if "--tables" in sys.argv:
+        write_tables()
+        return 0
     C.require_zeno()
     C.require_lean()
     cache = cache_dir()

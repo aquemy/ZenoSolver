@@ -1184,9 +1184,12 @@ def solver_versions() -> dict:
 
 
 def pct(s: dict) -> str:
+    """A share with its counts. The share and its Wilson interval are computed from the counts: `share` and `wilson95` in summary.json
+    are rounded to 4 digits, and rounding them again moves a share such as 44.495% to 44%."""
     if not s["of"]:
         return "none"
-    return f"{s['count']} ({100 * s['share']:.0f}% [{100 * s['wilson95'][0]:.0f}, {100 * s['wilson95'][1]:.0f}])"
+    lo, hi = C.wilson(s["count"], s["of"])
+    return f"{s['count']} ({100 * s['count'] / s['of']:.0f}% [{100 * lo:.0f}, {100 * hi:.0f}])"
 
 
 def class_table(title: str, first: str, groups: dict) -> list[str]:

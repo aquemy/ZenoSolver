@@ -9,10 +9,10 @@ public import ZenoFront.Threads.FiniteExamples
 /-!
 # An instance with a flight of duration `0`
 
-Theorem 3.2(b) of the thread paper asks that every flight between two different locations lasts
-at least `1`. The proof on legs needs less: the flights of duration `0` between different
-locations must form no closed walk (`Network.ZeroAcyclic`). This file checks that the weaker
-hypothesis covers an instance that the stronger one excludes.
+Theorem 5.24(b) of the note (thread paper: 3.2(b)) asks that every flight between two different
+locations lasts at least `1`. The proof on legs needs less: the flights of duration `0` between
+different locations must form no closed walk (`Network.ZeroAcyclic`). This file checks that the
+weaker hypothesis covers an instance that the stronger one excludes.
 
 The network has two cities at `2` from both hubs, a flight of duration `0` from the first to
 the second and of duration `1` back. It satisfies (AΔ), it is not `Network.Positive`, and it is

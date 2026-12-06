@@ -33,9 +33,9 @@ with the makespan of `Threads/Precedence.lean`.
   configurations are those of the listed ones.
 * `ZenoFront.isParetoFront_threadPoints_threadFront`: `threadFront` is the Pareto front of the
   thread configurations, for every network.
-* `ZenoFront.isParetoFront_achievable_threadFront`: under the hypotheses of Theorem 3.2(b),
-  `threadFront` is the Pareto front of the feasible plans with `p` planes and `p + r`
-  passengers.
+* `ZenoFront.isParetoFront_achievable_threadFront`: under the hypotheses of Theorem 5.24(b) (thread
+  paper: 3.2(b)), `threadFront` is the Pareto front of the feasible plans with `p` planes and
+  `p + r` passengers.
 -/
 
 @[expose] public section

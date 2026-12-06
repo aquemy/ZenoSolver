@@ -25,17 +25,30 @@ For a reader who knows role configurations and templates.
 the time-expanded flow of the passengers it is a path of the residual graph, and the flights it
 rides are deadhead legs that form a return route from $C_G$ to $C_I$. Say so at the first use.
 
+**Against the earlier parametrization.** In the parametrization of the earlier papers (EvoCOP 2015
+and arXiv:2304.14659, as the note recalls them in "The per-PPP greedy of both papers", §4) a plan
+has $t$ eastbound and $t - p$ westbound landings, $2t - p$ in all, and a westbound landing is a
+return route through one city: flown by one plane it is a crossing $\bar A$, and shared by two
+planes at the city it is a drop-off $B$ and a pick-up $\bar B$ there (the types of §3 of the note).
+A thread configuration differs by its return routes through several cities and its ways between two
+cities, and by its timetable in place of a sum of durations for each plane: a plane may have to wait
+(harmful waiting, Proposition 5.7 and Example 5.20 of the note).
+
 **What a thread is, on legs.** Take a plan and keep its legs, each with its plane and its place on
 that plane. "The next leg of the plane" is a partial injection on the legs. A *stop* is a leg that
 has a next leg: a plane lands by it and leaves by the next one. A *thread* is the path of an empty
-seat, read backwards in time, from $C_G$ at the end of the plan to $C_I$ at its start. It is a list
+seat from $C_G$ to $C_I$. It is a list
 of stops. From a stop $x$, whose plane leaves by the leg $o$, the thread goes on in one of two
 ways. Either $o$ is flown empty, and the thread *flies* $o$: the next stop is $o$. Or $o$ carries a
 passenger, who was brought to that city by another leg $y$ and waited for $o$: the thread *waits
-back* to the stop $y$. The legs that a thread flies, read in the order of the thread, go from $C_G$
-to $C_I$: this is a return route, flown piece by piece, by any planes, each piece leaving no later
-than the previous one arrives. A plan with $p$ planes and $p + r$ passengers has $r$ threads without
-common stop: follow, from the last leg of each passenger, the leg before it in the passenger's
+back* to the stop $y$. A thread is not read in one direction of time: it moves forward in time while
+it flies a leg, and at a wait back it jumps back in time by the time the passenger waited, from the
+departure of $o$ to the arrival of $y$. The legs that a thread flies, read in the order of the
+thread, go from $C_G$ to $C_I$: this is a return route, flown piece by piece, by any planes, in any
+order in time such that each piece leaves no later than the previous one arrives. When one plane
+flies a whole return route (it lands in $C_G$, flies $C_G \to a \to C_I$ empty, and then carries
+another passenger), the thread only moves forward in time. A plan with $p$ planes and $p + r$
+passengers has $r$ threads without common stop: follow, from the last leg of each passenger, the leg before it in the passenger's
 journey or the empty next leg of the plane; of the $p + r$ lists obtained, at most $p$ end at the
 last leg of a plane, and the others end where a plane leaves $C_I$. A thread
 configuration is what remains when one forgets everything except the return routes, which plane
