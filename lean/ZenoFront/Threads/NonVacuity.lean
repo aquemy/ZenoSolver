@@ -14,13 +14,15 @@ The instance of Example 5.10 of the note (`Shuttle.net`: `d = (1, 3)`, `d̄ = (3
 flight of duration `2`, two planes and three passengers) has a crossed pair of cities
 (`Shuttle.net_not_aligned`), satisfies (AΔ) (`Shuttle.net_ATri`) and has flights of duration at
 least `1` between different locations. Its plan `Shuttle.plan` is feasible and flies the central
-flight `2 → 1`, empty. So the hypotheses of Theorem 3.2(b) and of Corollary 3.3 hold on a real
-plan with a central flight:
+flight `2 → 1`, empty. So the hypotheses of Theorem 5.24(b) (thread paper: 3.2(b)) and of Corollary
+5.25 (thread paper: 3.3) hold on a real plan with a central flight:
 
-* `Shuttle.exists_threadConfig`: Theorem 3.2(b) applied to that plan gives a thread
-  configuration with one route, a timetable of latest arrival at most `8` and cost at most `15`;
+* `Shuttle.exists_threadConfig`: Theorem 5.24(b) (thread paper: 3.2(b)) applied to that plan gives a
+  thread configuration with one route, a timetable of latest arrival at most `8` and cost at most
+  `15`;
 * `Shuttle.minimal_threadPoints`: the point `(15, 8)` of the front of all plans
-  (`Shuttle.front_point`) is, by Corollary 3.3, a minimal point of the thread configurations;
+  (`Shuttle.front_point`) is, by Corollary 5.25 (thread paper: 3.3), a minimal point of the thread
+  configurations;
 * `Shuttle.threadConfig`, with `Shuttle.threadConfig_valid`, `Shuttle.threadDep_isTimetable`,
   `Shuttle.threadConfig_arrival`, `Shuttle.threadConfig_cost`: a configuration with that point,
   decided by the kernel, and `Shuttle.threadConfig_makespan`: its makespan, the least latest
@@ -37,9 +39,9 @@ namespace ZenoFront.Shuttle
 theorem net_positive : net.Positive :=
   ThreadExamples.positive_of_forall_mem (by decide +kernel)
 
-/-- **Theorem 3.2(b) on the plan of Example 5.10**, which flies a central flight between two
-crossed cities: a valid thread configuration with one route and a timetable, in `C_G` by `8`,
-of cost at most `15`. -/
+/-- **Theorem 5.24(b) (thread paper: 3.2(b)) on the plan of Example 5.10**, which flies a central
+flight between two crossed cities: a valid thread configuration with one route and a timetable, in
+`C_G` by `8`, of cost at most `15`. -/
 theorem exists_threadConfig : ∃ K : ThreadConfig 2 2 1, K.Valid ∧ ∃ dep,
     K.IsTimetable net dep ∧ K.arrival net dep ≤ 8 ∧ K.cost c ≤ 15 := by
   obtain ⟨K, hK, dep, hdep, harr, hland⟩ :=
@@ -49,8 +51,8 @@ theorem exists_threadConfig : ∃ K : ThreadConfig 2 2 1, K.Valid ∧ ∃ dep,
   have := cost_le_planCost_of_le_planLandings hland c
   rwa [plan_cost] at this
 
-/-- **Corollary 3.3 on Example 5.10**: the point `(15, 8)` of the front of all plans is a
-minimal point of the thread configurations with one route. -/
+/-- **Corollary 5.25 (thread paper: 3.3) on Example 5.10**: the point `(15, 8)` of the front of all
+plans is a minimal point of the thread configurations with one route. -/
 theorem minimal_threadPoints : Minimal (· ∈ threadPoints net c 2 1) ((15, 8) : ℕ × ℕ) :=
   (minimal_achievable_iff_threadPoints (p := 2) (r := 1) net_ATri net_positive c _).mp
     (front_point net_ATri.hub2 rfl)

@@ -22,7 +22,7 @@ landing of that route.
 
 ## Main results
 
-* `ZenoFront.exists_route_of_flown`: the destinations of the flown legs of a thread are distinct
+* `ZenoFront.exists_route_of_nodup`: the destinations of the flown legs of a thread are distinct
   cities followed by `C_I`.
 * `ZenoFront.exists_via_of_isRoute`: the ways of one plane.
 * `ZenoFront.ThreadSys.OK.exists_threadConfig`: the thread configuration and its timetable.

@@ -158,7 +158,7 @@ route from $C_I$ at time 0, possibly empty; item 3 is unchanged. The makespan is
 a leg (0 for a plane without legs). $\mathcal A'$ is the set of points of the plans of the variant.
 
 *Lean:* `Leg`, `Plan`, `Flies`, `IsRoute`, `PlaneFeasible`, `Feasible`, `planCost`, `planMakespan`
-(Plan.lean); `durSum` (PlanBounds.lean); `achievable` (Checker.lean); `PlaneFeasibleAnywhere`,
+(Plan.lean); `durSum` (PlanBounds.lean); `achievable` (Model/Front.lean); `PlaneFeasibleAnywhere`,
 `FeasibleAnywhere`, `achievableAnywhere` (Bridge.lean).
 
 Waiting is implicit: a departure may be later than the preceding arrival, for planes and for
@@ -2117,7 +2117,11 @@ to a city or $C_G$, and the only pair without flight is $(C_I, C_G)$. A route ma
 two routes may share cities, and the flights of two routes are different flights even with the same
 origin and destination. The flight-by-flight minimum of two timetables is a timetable
 (`ThreadConfig.IsTimetable.min`). The working paper describes the makespan as the largest weight of a
-path of a precedence graph: Definition 5.26 and Theorem 5.27.
+path of a precedence graph: Definition 5.26 and Theorem 5.27. For $p = 0$ there is no plane and the
+latest arrival is 0 (`ThreadConfig.arrival` is a supremum over the planes). The Lean definitions agree
+with this definition on the valid configurations, which are the only ones in $\mathcal T$; for a
+configuration that is not valid, `ThreadConfig.len` gives the duration 0 to a flight that does not
+exist, and `Network.hop` is $w_z$ for every pair of different locations without a flight.
 
 *On the word "thread".* A thread, here, is not a thread of execution (the option `--threads` of `zeno`
 counts those). It is the path of an empty seat through a plan: it rides a flight that is flown empty,
@@ -2127,7 +2131,16 @@ alternating path: a path of the residual graph of the passengers' flow in the ti
 (`doc/theory/thread-configurations.md`, §1). In the terms of vehicle scheduling the flights it rides
 are deadhead legs; read in the order of the thread they form a *return route* from $C_G$ to $C_I$,
 and the flights of the routes that one plane flies, in order, are its *block*. A thread configuration
-keeps the return routes and the blocks, and forgets the rest of the plan.
+keeps the return routes and the blocks, and forgets the rest of the plan. A block, here, is the list
+of the flights of the routes that one plane flies; it is not the *vehicle block* of transit
+scheduling, which is the whole sequence of the trips of one vehicle. In the parametrization of the
+earlier papers (EvoCOP 2015 and arXiv:2304.14659; "The per-PPP greedy of both papers", §4) a plan has
+$t$ eastbound and $t - p$ westbound landings, $2t - p$ in all, and a westbound landing is a return
+route through one city: flown by one plane it is a crossing $\bar A$, and shared by two planes at the
+city it is a drop-off $B$ and a pick-up $\bar B$ there (the types of §3). A thread configuration
+differs by its return routes through several cities and its ways between two cities, and by its
+timetable in place of a sum of durations for each plane: a plane may have to wait (harmful waiting,
+Proposition 5.7 and Example 5.20).
 
 **Theorem 5.24 (thread configurations and plans).** Let $p, r \ge 0$ and $t = p + r$.
 
@@ -2624,9 +2637,9 @@ Bellman–Ford iteration); a table $D$ is *closed* if $D(u) + w \le D(v)$ for ev
 
 *Lean:* `LongestPath.Arc`, `LongestPath.Feasible`, `LongestPath.IsWalk`, `LongestPath.weight`,
 `LongestPath.NoPosCycle`, `LongestPath.relax`, `LongestPath.dist`, `LongestPath.Closed`
-(Threads/LongestPath.lean); `PNode`, `ThreadConfig.threadArcs`, `ThreadConfig.blockArcs`,
-`ThreadConfig.arcs`, `ThreadConfig.pot`, `ThreadConfig.lpTable`, `ThreadConfig.makespanLP`
-(Threads/Precedence.lean).
+(Threads/LongestPath.lean); `PNode` (Threads/BlockSystem.lean); `ThreadConfig.threadArcs`,
+`ThreadConfig.blockArcs`, `ThreadConfig.arcs`, `ThreadConfig.pot`, `ThreadConfig.lpTable`,
+`ThreadConfig.makespanLP` (Threads/Precedence.lean).
 
 **Theorem 5.27 (the makespan is a longest walk).** Let $A$ be the list of the arcs of the precedence
 graph of a thread configuration, for given durations, and $D = D_{|A|}$ its table from $s$ after
@@ -3151,8 +3164,9 @@ for it still needs (W). So, for the wider family, the question left after Theore
 under (T) alone, or with no triangle hypothesis, the front of a network for $t = p + r$ is that of the
 thread configurations whose ways are simple paths. Whether the smaller family of Definition 5.23 gives
 the front under (T) alone stays open. The family of Definition 5.34 is finite for given $U$, $p$ and $r$ (a simple path has at
-most $n + 1$ flights); no list of it and no count are formalised, so the front of a flight graph is
-not computed by the kernel as Theorem 5.28 does for a network.
+most $n + 1$ flights): Theorem 5.42 lists it and computes the front of a flight graph from the list,
+as Theorem 5.28 does for a network, and Example 5.43 evaluates three fronts by the kernel. No count of
+the family is formalised.
 
 **Corollary 5.38 (the clique theorem from the graph theorem).** Let $N$ be a network in which every
 way is a shortest route ((W) of Theorem 5.32, which (AΔ) implies). A thread configuration that is
@@ -3208,6 +3222,232 @@ C_G$; the front is $\mathrm{Min}\,\mathcal T_U$ by Corollary 5.37. A network has
 
 *Proof.* The kernel decides that the configurations are valid, that the departures are timetables, and
 their costs and latest arrivals. $\square$
+
+**Definition 5.40 (block systems; the precedence graph on a flight graph).** A *block system* for
+$p$ planes and $r$ routes consists of: for every route $k$, a number $m_k \ge 1$, the route having the
+flights $e^k_1, \dots, e^k_{m_k}$; for every plane, its *block*, a list of flights; for every flight
+$f$ an origin $o(f)$, a destination $v(f)$ and a duration $\ell(f)$; and, for every plane, every $i
+\ge 1$ and all locations $a$ and $b$, a number $g_i(a, b)$, the duration of the $i$-th way of the plane
+when it goes from $a$ to $b$. A *timetable* of the system gives every flight a departure such that,
+for every plane, with the block $(f_1, \dots, f_j)$,
+$$g_1(C_I, o(f_1)) \le \mathrm{dep}(f_1),\qquad \mathrm{dep}(f_i) + \ell(f_i) + g_{i+1}(v(f_i),
+o(f_{i+1})) \le \mathrm{dep}(f_{i+1}) \quad (1 \le i < j),$$
+and $\mathrm{dep}(e^k_{i+1}) \le \mathrm{dep}(e^k_i) + \ell^k_i$ for every route $k$ and $1 \le i <
+m_k$; the plane arrives in $C_G$ at $\mathrm{dep}(f_j) + \ell(f_j) + g_{j+1}(v(f_j), C_G)$, and at
+$g_1(C_I, C_G)$ if its block is empty; the latest arrival and the makespan are defined as in
+Definition 5.23. The *precedence graph* of the system has a source $s$, a sink $s'$ and the flights as
+vertices, and the arcs
+
+* $e^k_{i+1} \to e^k_i$ of weight $-\ell^k_i$, for every route $k$ and $1 \le i < m_k$;
+* for every plane with the block $(f_1, \dots, f_j)$, $j \ge 1$: $s \to f_1$ of weight $g_1(C_I,
+  o(f_1))$, $f_i \to f_{i+1}$ of weight $\ell(f_i) + g_{i+1}(v(f_i), o(f_{i+1}))$, and $f_j \to s'$ of
+  weight $\ell(f_j) + g_{j+1}(v(f_j), C_G)$;
+* for every plane with an empty block: $s \to s'$ of weight $g_1(C_I, C_G)$.
+
+The system is *covered* if every flight of every route is in a block. The block system of a thread
+configuration of Definition 5.23, for given durations, has its routes, blocks, origins, destinations
+and durations, and $g_i(a, b) = h_{z_i}(a, b)$; its timetables and its precedence graph are those of
+Definitions 5.23 and 5.26. The block system of a thread configuration on a flight graph $U$
+(Definition 5.34) has its routes, blocks, origins, destinations and durations, and $g_i(a, b) =
+|W_i|$, the duration of the walk from $a$ with the landings of the way $W_i$; its timetables are those
+of Definition 5.34, and its precedence graph is *the precedence graph of the configuration on $U$*:
+the arcs of the routes, and for a plane with the block $(f_1, \dots, f_j)$ and the ways $W_1, \dots,
+W_{j+1}$ the arcs $s \to f_1$ of weight $|W_1|$, $f_i \to f_{i+1}$ of weight $\ell(f_i) + |W_{i+1}|$
+and $f_j \to s'$ of weight $\ell(f_j) + |W_{j+1}|$ (the arc $s \to s'$ of weight $|W_1|$ if the block
+is empty). Both systems are covered when the configuration is valid.
+
+*Lean:* `PNode.pot`, `BlockSys`, `BlockSys.BlockOK`, `BlockSys.blockArr`, `BlockSys.IsTimetable`,
+`BlockSys.arrival`, `BlockSys.makespan`, `BlockSys.Covered`, `BlockSys.threadArcs`,
+`BlockSys.blockArcs`, `BlockSys.arcs`, `BlockSys.lpTable`, `BlockSys.makespanLP`
+(Threads/BlockSystem.lean); `ThreadConfig.sys`, `ThreadConfig.isTimetable_sys`,
+`ThreadConfig.arrival_sys`, `ThreadConfig.makespan_sys`, `ThreadConfig.arcs_sys`,
+`ThreadConfig.makespanLP_sys`, `ThreadConfig.Valid.covered` (Threads/Precedence.lean);
+`GThreadConfig.sys`, `GThreadConfig.isTimetable_sys`, `GThreadConfig.arrival_sys`,
+`GThreadConfig.makespan_sys`, `GThreadConfig.Valid.covered`, `GThreadConfig.arcs`,
+`GThreadConfig.lpTable`, `GThreadConfig.makespanLP` (Threads/GraphPrecedence.lean).
+
+In Lean the ways of a plane are numbered from 0, a block system reads the locations of a network
+(`Loc n`), and the number of cities $m_k - 1$ of a route is the field `rlen`. The duration $|W|$ of a
+way is read on the list of its landings (`pathDur`), a pair of locations without flight counting for
+0; a valid configuration has no such pair. On a flight graph the function $g_i$ does not depend on
+$b$.
+
+**Theorem 5.41 (the makespan on a flight graph is a longest walk).** Let $A$ be the list of the arcs
+of the precedence graph of a block system and $D = D_{|A|}$ its table from $s$ after $|A|$ rounds
+(Definition 5.26).
+
+(a) Departures $\mathrm{dep}$ are a timetable of the system with every plane in $C_G$ by $M$ iff the
+values $x(s) = 0$, $x(f) = \mathrm{dep}(f)$, $x(s') = M$ satisfy $x(u) + w \le x(v)$ for every arc $(u,
+v, w)$.
+
+Let the system be covered.
+
+(b) It has a timetable iff no closed walk of the graph has a positive weight, iff $D$ is closed.
+
+(c) Its makespan is $D(s')$ if $D$ is closed (0 if moreover $p = 0$), and $\infty$ otherwise.
+
+(d) If it has a timetable and $p \ge 1$, its makespan is the largest weight of a walk from $s$ to
+$s'$.
+
+In particular (a) holds for every thread configuration on a flight graph $U$ and (b), (c), (d) for
+every configuration that is valid on $U$, with the precedence graph of Definition 5.40: its makespan
+is computed by $|A|$ rounds of the Bellman–Ford iteration. Theorem 5.27 is the same statement for the
+block system of a configuration of Definition 5.23.
+
+*Lean:* `BlockSys.feasible_pot_iff`, `BlockSys.Covered.exists_isTimetable_of_feasible`,
+`BlockSys.Covered.exists_isTimetable_iff_noPosCycle`,
+`BlockSys.Covered.exists_isTimetable_iff_closed`, `BlockSys.Covered.makespan_eq_makespanLP`,
+`BlockSys.Covered.isGreatest_weight_of_makespan_eq` (Threads/BlockSystem.lean);
+`GThreadConfig.feasible_pot_iff`, `GThreadConfig.Valid.exists_isTimetable_of_feasible`,
+`GThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`,
+`GThreadConfig.Valid.exists_isTimetable_iff_closed`, `GThreadConfig.Valid.makespan_eq_makespanLP`,
+`GThreadConfig.Valid.isGreatest_weight_of_makespan_eq` (Threads/GraphPrecedence.lean).
+
+*Proof.* The proof of Theorem 5.27 reads the configuration only through its block system. (a) The
+arcs of a route are its inequalities, and along a block the arcs are the block inequalities with $g$,
+the last one saying that the plane is in $C_G$ by $x(s')$ (`BlockSys.blockArcs_iff`). (b), (c), (d) As
+in Theorem 5.27, with the facts on difference constraints proved there (Threads/LongestPath.lean,
+unchanged): a timetable is a solution, so no closed walk is positive and $D$ is closed; no arc enters
+$s$, so $D(s) = 0$; a closed $D$ is finite along every block, hence at every flight because the system
+is covered, and at $s'$ if there is a plane; it is nonnegative at the flights, and by (a) it is a
+timetable with every plane in $C_G$ by $D(s')$; and $D(s') \le M$ for the latest arrival $M$ of every
+timetable. For a configuration on $U$: its timetables, latest arrivals and makespan are those of its
+block system, by induction along the blocks (`GThreadConfig.blockOK_sys`,
+`GThreadConfig.blockArr_sys`), and a valid configuration is covered since its blocks partition the
+flights. $\square$
+
+The proofs of Theorem 5.27 in Threads/Precedence.lean are now these: the precedence graph of
+Definition 5.26 is the graph of the block system of the configuration (`ThreadConfig.arcs_sys`), and
+each statement of Theorem 5.27 is read from the one above. Its statements and the definitions
+`ThreadConfig.arcs` and `ThreadConfig.makespanLP` are unchanged. As for Theorem 5.27, (b) and (d) are
+about walks.
+
+**Theorem 5.42 (the thread configurations on a flight graph form a finite family).** Let $U$ be a
+flight graph with $n$ central vertices, and $p, r \ge 0$.
+
+(a) For two locations $a$ and $b$, the list of simple paths of Definition 5.8, computed by a search
+from $a$ that never returns to a visited location and stops at $b$, contains exactly the simple paths
+of $U$ from $a$ to $b$: every list of it is $a$ followed by the landings of a simple path of $U$ from
+$a$ that ends in $b$, and every such simple path is in it. A simple path has at most $n + 1$ flights.
+
+Let $\mathcal L_U$ be the list of the configurations obtained from: a list of $r$ *return routes of
+$U$*, lists of distinct cities $y_1, \dots, y_{m-1}$, $m \ge 1$, such that $C_G \to y_1$, …, $y_{m-1}
+\to C_I$ are flights of $U$; an order of all their flights; a cut of this order into $p$ consecutive
+blocks, in the order of the planes; and, for every plane, with the block $(f_1, \dots, f_j)$, a
+simple path of $U$ for each of its ways $W_1, \dots, W_{j+1}$, taken in the lists of (a) between the
+ends that Definition 5.34 prescribes.
+
+(b) Every configuration of $\mathcal L_U$ is valid on $U$, and every configuration that is valid on
+$U$ has the routes, the blocks and, for every plane with a block of $j$ flights, the first $j + 1$ ways
+of a configuration of $\mathcal L_U$. Two such configurations have the same timetables, latest
+arrivals, makespan, landings and cost, and one is valid on $U$ iff the other is.
+
+(c) $\mathcal T_U$ is the set of the points of the configurations of $\mathcal L_U$, and the list
+$\mathcal F_{\mathcal L_U}$ of the minimal points among the points (cost, makespan) of the
+configurations of $\mathcal L_U$ that have a timetable, the makespan being computed by Theorem
+5.41(c), is the Pareto front of $\mathcal T_U$.
+
+(d) If the flights of duration 0 between different locations of $U$ form no closed walk, $\mathcal
+F_{\mathcal L_U}$ is the Pareto front of $\mathcal A_U$ for $p$ planes and $t = p + r$ passengers. In
+particular, for a network $N$ whose flights of duration 0 between different locations form no closed
+walk, without (AΔ) and without (T), the front of $N$ for $t = p + r$ is the list $\mathcal
+F_{\mathcal L_U}$ of its flight graph $U$.
+
+*Lean:* `walkEnd_mem`, `FlightGraph.IsWay.eq_nil`, `mem_simplePathsFrom`,
+`FlightGraph.IsWay.length_lt`, `mem_simplePaths`, `wayLists`, `mem_wayLists`, `mem_prodLists`,
+`GThreadConfig.Agree`, `GThreadConfig.Agree.valid_iff`, `GThreadConfig.Agree.isTimetable_iff`,
+`GThreadConfig.Agree.arrival_eq`, `GThreadConfig.Agree.landings_eq`,
+`GThreadConfig.Agree.makespan_eq`, `GThreadConfig.skelOf`, `GThreadConfig.ofLists`,
+`GThreadConfig.RouteOK`, `GThreadConfig.routeLists`, `GThreadConfig.mem_routeLists`,
+`GThreadConfig.flight_iff_routeOK`, `GThreadConfig.wayChoices`,
+`GThreadConfig.waysOK_of_mem_wayChoices`, `GThreadConfig.mem_wayChoices_of_waysOK`,
+`GThreadConfig.enum`, `GThreadConfig.valid_of_mem_enum`, `GThreadConfig.Valid.exists_mem_enum`,
+`gThreadPoints_eq_enum`, `gThreadPointList`, `mem_gThreadPointList`, `gThreadFront`,
+`isParetoFront_gThreadMakespanPoints_gThreadFront`, `isParetoFront_gThreadPoints_gThreadFront`,
+`isParetoFront_gAchievable_gThreadFront`, `isParetoFront_gAchievable_gThreadFront_of_positive`,
+`isParetoFront_achievable_gThreadFront` (Threads/GraphFinite.lean).
+
+*Proof.* (a) The search from $x$ with the visited locations $S$ and a bound $f$ on the number of
+vertices lists the paths $x, x_1, \dots, x_m$ from $x$ to $b$ with $m < f$ whose landings avoid $S$,
+by induction on $f$. If $x = b$ the only simple path from $b$ to $b$ has no flight, since a walk with a
+flight ends at one of its landings, which differ from $b$. If $x \ne b$ a simple path has a first
+flight $x \to y$, with $y \notin S$ and $y \ne x$, and the rest is a simple path from $y$ whose landings
+avoid $S$ and $x$; conversely a listed path from $y$ avoiding $S \cup \{x\}$, after the flight $x \to
+y$, is a simple path from $x$. The locations of a simple path are distinct and there are $n + 2$
+locations, so the bound $f = n + 2$ of Definition 5.8 loses no path. (b) A route of a valid
+configuration is a return route of $U$: its cities are distinct, at most $n$ of them, and its flights
+are flights of $U$. The blocks, one after the other, are an order of all the flights, cut into $p$
+pieces. By (a) the ways of a plane of a valid configuration are in the lists, and a choice in the
+lists is made of simple paths between the right ends, by induction along the block. The validity of
+the ways, the timetables, the arrivals and the landings of a plane read its $i$-th way only for $i$ at
+most the length of its block plus one. (c) By (b), Theorem 5.41(c) and the fact that the makespan is
+attained (Definition 5.34); the minimal points of a finite list are computed as in Theorem 5.28. (d)
+Corollary 5.37. $\square$
+
+A return route of $U$ is a simple path of $U$ from $C_G$ to $C_I$: such a path passes through distinct
+cities, the two hubs being its ends. Lean lists the routes as the lists of distinct cities whose
+flights are flights of $U$ (`GThreadConfig.routeLists`), and the ways from `simplePaths`; that the two
+descriptions of the routes agree is not a Lean theorem. No route and no way needs a city where a list
+is too short, so, unlike $\mathcal L$ of Theorem 5.28, $\mathcal L_U$ is defined for $n = 0$ too. The
+list $\mathcal L_U$ depends on the flights of $U$ and not on their durations, which enter with the
+makespans. Its size is not bounded here.
+
+**Example 5.43 (fronts of three flight graphs, computed from the family).** (a) Let $U$ be the path
+$C_I$–$a$–$b$–$C_G$ of Example 5.9 (durations 1, 2, 1, $c_a = c_b = 1$). It has one return route, $C_G
+\to b \to a \to C_I$, and one simple path between two locations. With one route, $\mathcal L_U$ has 6,
+24 and 60 configurations for one, two and three planes, and $\mathcal F_{\mathcal L_U}$ is $[(6,
+12)]$, $[(8, 8)]$ and $[(10, 8)]$. So, by Theorem 5.42(d), the front of all the feasible plans of the
+path is $\{(6, 12)\}$ for one plane and two passengers, $\{(8, 8)\}$ for two planes and three
+passengers, the point of Example 5.9, and $\{(10, 8)\}$ for three planes and four passengers.
+
+(b) Let $U$ be the graph of Example 5.39(b): one city of cost 4, the flights $C_I$–1 and 1–$C_G$ of
+duration 1 and the flight $C_I$–$C_G$ of duration 3, in both directions. It has two return routes, the
+flight $C_G \to C_I$ and $C_G \to 1 \to C_I$. With one route, $\mathcal L_U$ has 16 configurations for
+one plane and 96 for two, and the front of all the feasible plans is $\{(0, 9), (4, 8), (8, 7), (12,
+6)\}$ for one plane and two passengers and $\{(0, 9), (4, 8), (8, 5), (16, 4)\}$ for two planes and
+three passengers.
+
+(c) Let $U$ be the directed graph on two cities with the flights $C_I \to 1$, $C_G \to 2$, $2 \to C_I$
+and $2 \to 1$ of duration 1, $1 \to C_G$ of duration 2 and $C_G \to C_I$ of duration 4, and $c = (2,
+3)$. No flight has a return flight. It has two return routes, the flight $C_G \to C_I$ and $C_G \to 2
+\to C_I$. With one route, $\mathcal L_U$ has 4 configurations for one plane and 12 for two, and the
+front of all the feasible plans is $\{(4, 10), (7, 8)\}$ for one plane and two passengers and $\{(6,
+10), (9, 8)\}$ for two planes and three passengers.
+
+*Lean:* `GraphThreads.Path.length_enum_one`, `GraphThreads.Path.length_enum_two`,
+`GraphThreads.Path.length_enum_three`, `GraphThreads.Path.gThreadFront_one`, `GraphThreads.Path.gThreadFront_two`,
+`GraphThreads.Path.gThreadFront_three`, `GraphThreads.Path.isParetoFront_one`,
+`GraphThreads.Path.isParetoFront_two`, `GraphThreads.Path.isParetoFront_three`,
+`GraphThreads.HubFlight.length_enum_one`, `GraphThreads.HubFlight.length_enum_two`,
+`GraphThreads.HubFlight.gThreadFront_one`,
+`GraphThreads.HubFlight.gThreadFront_two`, `GraphThreads.HubFlight.isParetoFront_one`,
+`GraphThreads.HubFlight.isParetoFront_two`, `GraphThreads.OneWay.U`, `GraphThreads.OneWay.c`,
+`GraphThreads.OneWay.U_positive`, `GraphThreads.OneWay.U_oneWay`,
+`GraphThreads.OneWay.routeLists_eq`, `GraphThreads.OneWay.length_enum_one`,
+`GraphThreads.OneWay.length_enum_two`, `GraphThreads.OneWay.gThreadFront_one`, `GraphThreads.OneWay.gThreadFront_two`,
+`GraphThreads.OneWay.isParetoFront_one`, `GraphThreads.OneWay.isParetoFront_two`
+(Examples/GraphFronts.lean).
+
+*Proof.* Every flight of the three graphs between two different locations lasts at least 1. The
+kernel evaluates the lists, the tables and the minimal points (`decide +kernel`, no compiled
+evaluation), and Theorem 5.42(d) applies. $\square$
+
+The lists are written in the order in which the computation returns them: $[(0, 9), (4, 8), (12, 6),
+(8, 7)]$ and $[(0, 9), (4, 8), (16, 4), (8, 5)]$ in (b). The sizes of the lists are decided by the
+kernel too.
+
+*What the kernel does not evaluate.* The same computation, compiled, returns $[(12, 8)]$ for four
+planes and five passengers on the path (120 configurations) and $[(0, 9), (4, 8), (16, 4), (8, 5)]$
+for three planes and four passengers on the graph of (b) (384 configurations): these two values are
+evaluations (`#eval gThreadFront U c p 1`), not machine-checked. With two return routes the list of
+the path has 720 configurations for one plane and 5,040 for two, by the same evaluation. For one
+plane and three passengers the compiled code returns $[(10, 20)]$ after about five minutes; this is
+an evaluation too. It was not run for two planes, and the kernel was not asked for either. The time
+goes into the tables: the table $D_k$ of Definition 5.26 is defined as a function of the vertex,
+evaluated again at every use, so its cost grows exponentially with the number of rounds, which is the
+number of arcs of the precedence graph: 11 for one plane and the two routes of the path, against 7
+for two planes and one route. A table kept as a list, proved equal to $D_k$, would remove this limit;
+it is not written.
 
 ## 6. Algorithm
 

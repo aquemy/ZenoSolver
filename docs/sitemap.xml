@@ -2,94 +2,94 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://quemy.info/ZenoSolver/history.html</loc>
-    <lastmod>2026-12-04T09:57:38.522Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.974Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/proofs.html</loc>
-    <lastmod>2026-12-04T09:57:22.304Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.980Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/solver/algorithm.html</loc>
-    <lastmod>2026-12-06T15:07:57.906Z</lastmod>
+    <lastmod>2026-12-06T15:56:51.658Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/solver/certificates.html</loc>
-    <lastmod>2026-12-05T14:42:33.577Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.988Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/solver/cli.html</loc>
-    <lastmod>2026-12-06T15:07:57.905Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.989Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/suite/v1/index.html</loc>
-    <lastmod>2026-12-05T17:48:16.171Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.998Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/sizing.html</loc>
-    <lastmod>2026-12-04T09:50:11.075Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/suites.html</loc>
-    <lastmod>2026-12-04T12:59:21.072Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.979Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/generator.html</loc>
-    <lastmod>2026-12-04T09:48:32.551Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/evaluate.html</loc>
-    <lastmod>2026-12-04T12:59:21.071Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/problem.html</loc>
-    <lastmod>2026-12-06T15:07:57.905Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.980Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/index.html</loc>
-    <lastmod>2026-12-06T13:14:16.876Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/index.html</loc>
-    <lastmod>2026-12-04T12:59:21.071Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/model.html</loc>
-    <lastmod>2026-12-04T09:54:24.558Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/pddl.html</loc>
-    <lastmod>2026-12-04T12:59:21.072Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/instances/known-fronts.html</loc>
-    <lastmod>2026-12-04T12:59:21.071Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.978Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/suite/index.html</loc>
-    <lastmod>2026-12-06T14:15:27.644Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.991Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/solver/install.html</loc>
-    <lastmod>2026-12-05T04:50:23.697Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.989Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/solver/api.html</loc>
-    <lastmod>2026-12-06T15:07:57.906Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.988Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/solver/lean.html</loc>
-    <lastmod>2026-12-05T14:42:33.577Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.989Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/results.html</loc>
-    <lastmod>2026-12-06T15:08:08.073Z</lastmod>
+    <lastmod>2026-12-06T15:56:51.658Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/claimgraph.html</loc>
-    <lastmod>2026-12-04T09:57:35.282Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.962Z</lastmod>
   </url>
   <url>
     <loc>https://quemy.info/ZenoSolver/about.html</loc>
-    <lastmod>2026-12-05T15:02:55.692Z</lastmod>
+    <lastmod>2026-12-06T15:40:06.961Z</lastmod>
   </url>
 </urlset>

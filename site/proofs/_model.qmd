@@ -158,7 +158,7 @@ any city.
 ```
 
 *Lean:* `Leg`, `Plan`, `Flies`, `IsRoute`, `PlaneFeasible`, `Feasible`, `planCost`, `planMakespan`
-(Plan.lean); `durSum` (PlanBounds.lean); `achievable` (Checker.lean); `PlaneFeasibleAnywhere`,
+(Plan.lean); `durSum` (PlanBounds.lean); `achievable` (Model/Front.lean); `PlaneFeasibleAnywhere`,
 `FeasibleAnywhere`, `achievableAnywhere` (Bridge.lean).
 
 **Lean** `ZenoFront.Leg` [Lean definition]{.badge .ok}

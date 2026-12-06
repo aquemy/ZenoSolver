@@ -9,7 +9,7 @@ public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
 public import Mathlib.Order.Lattice.Nat
 
 /-!
-# Thread configurations (Definition 2.1 of the thread paper)
+# Thread configurations (Definition 5.23 of the note; thread paper: 2.1)
 
 `doc/theory/thread-configurations.md` describes the plans with `p` planes and `p + r` passengers
 by *thread configurations*: `r` return routes `C_G → y₁ → … → y_{m-1} → C_I` through distinct
@@ -93,8 +93,8 @@ theorem routeLandings_cons {t : ℕ} (ℓ : Leg n t) (L : List (Leg n t)) :
   obtain ⟨src, dst, dep, arr, pax⟩ := ℓ
   cases dst <;> simp [routeLandings, Loc.cities]
 
-/-- **A thread configuration** (Definition 2.1) for `p` planes and `r` return routes. The flight
-`(k, i)` is the `i`-th flight of route `k`, counted from `0`. -/
+/-- **A thread configuration** (Definition 5.23; thread paper: 2.1) for `p` planes and `r` return
+routes. The flight `(k, i)` is the `i`-th flight of route `k`, counted from `0`. -/
 structure ThreadConfig (n p r : ℕ) where
   /-- The cities `y₁, …, y_{m-1}` of the return route `C_G → y₁ → … → y_{m-1} → C_I`. -/
   route : Fin r → List (Fin n)
@@ -152,8 +152,8 @@ def blockArr (N : Network n) (dep : Fin r × ℕ → ℕ) (k : Fin p) :
   | a, τ, j, [] => τ + N.hop (K.via k j) a .cg
   | _, _, j, f :: fs => blockArr N dep k (K.dest f) (dep f + K.len N f) (j + 1) fs
 
-/-- **A timetable** (Definition 2.1): departures that every plane can fly along its block, and
-such that every flight of a route leaves no later than the previous one arrives. -/
+/-- **A timetable** (Definition 5.23; thread paper: 2.1): departures that every plane can fly along
+its block, and such that every flight of a route leaves no later than the previous one arrives. -/
 structure IsTimetable (N : Network n) (dep : Fin r × ℕ → ℕ) : Prop where
   /-- Every plane can fly its block. -/
   block : ∀ k, K.BlockOK N dep k .ci 0 0 (K.block k)

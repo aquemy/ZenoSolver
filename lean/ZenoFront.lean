@@ -86,6 +86,7 @@ public import ZenoFront.Threads.OfPlan
 public import ZenoFront.Threads.Extract
 public import ZenoFront.Threads.NonVacuity
 public import ZenoFront.Threads.LongestPath
+public import ZenoFront.Threads.BlockSystem
 public import ZenoFront.Threads.Precedence
 public import ZenoFront.Threads.Finite
 public import ZenoFront.Threads.FiniteExamples
@@ -98,3 +99,6 @@ public import ZenoFront.Threads.GraphExtract
 public import ZenoFront.Threads.GraphFront
 public import ZenoFront.Threads.GraphClique
 public import ZenoFront.Examples.GraphThreads
+public import ZenoFront.Threads.GraphPrecedence
+public import ZenoFront.Threads.GraphFinite
+public import ZenoFront.Examples.GraphFronts

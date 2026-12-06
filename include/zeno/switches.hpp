@@ -48,6 +48,20 @@ struct Switches
     /// table-merge: the one-plane table's staircase layout merges the shifted
     /// staircases of the row before instead of sorting the candidates.
     bool tableMerge = true;
+    /// balanced-first: at each open gap's level, the refinement of the
+    /// non-symmetric bracket runs the balanced role program first, and the
+    /// Lagrangian bound only where the program gives up (its state or work
+    /// limit, or the time limit). Off, the Lagrangian bound first and the
+    /// program where it falls short of the gap's cost, as before the switch.
+    /// Both are lower bounds of the same balanced optimum, and a complete
+    /// program reaches the gap's cost whenever the Lagrangian bound does, so
+    /// the gaps certified are the same, except where the time limit cuts the
+    /// refinement; only the kind of some proofs changes (balanced instead of
+    /// lagrangian). On the 204 instances of the suite it divides the time by
+    /// 6; where the program gives up at its limits and the Lagrangian bound
+    /// closes the gap, it costs the program's time (tests/price-central/
+    /// open-gaps.dat: 2.4 s off, 4.9 s on).
+    bool balancedFirst = true;
     /// price-bound: on a non-symmetric instance whose central flights satisfy
     /// the hub triangles (T), the bracket searches prices (Proposition 3.8,
     /// searchPrices in zeno/flights.hpp) for the gaps its other bounds leave

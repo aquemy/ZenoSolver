@@ -753,9 +753,12 @@ def main() -> int:
 
 
 def pct(s: dict) -> str:
+    """A share with its counts. The share and its Wilson interval are computed from the counts: `share` and `wilson95` in summary.json
+    are rounded to 4 digits, and rounding them again moves a share such as 44.495% to 44%."""
     if not s["of"]:
         return "none"
-    return f"{s['count']} of {s['of']} ({100 * s['share']:.0f}% [{100 * s['wilson95'][0]:.0f}, {100 * s['wilson95'][1]:.0f}])"
+    lo, hi = C.wilson(s["count"], s["of"])
+    return f"{s['count']} of {s['of']} ({100 * s['count'] / s['of']:.0f}% [{100 * lo:.0f}, {100 * hi:.0f}])"
 
 
 def ms(x) -> str:
@@ -830,7 +833,8 @@ def write_tables() -> None:
             n = c["instances"]
             out.append(f"| {family} | {n} | {c['e18_certified_by_zeno']} ({100 * c['e18_certified_by_zeno'] / n:.0f}%) | {f[PREVIOUS]} "
                        f"({100 * f[PREVIOUS] / n:.0f}%) | {f[FORECAST]} ({100 * f[FORECAST] / n:.0f}%) | {c['before']['exact']['count']} "
-                       f"({100 * c['before']['exact']['share']:.0f}%) | {c['after']['exact']['count']} ({100 * c['after']['exact']['share']:.0f}%) |")
+                       f"({100 * c['before']['exact']['count'] / c['before']['exact']['of']:.0f}%) | {c['after']['exact']['count']} "
+                       f"({100 * c['after']['exact']['count'] / c['after']['exact']['of']:.0f}%) |")
         out.append("")
 
     def searches(c: dict) -> list[str]:

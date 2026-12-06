@@ -19,7 +19,8 @@ loses legs or keeps them and deletes stops, a delay keeps both and makes a leg l
 In a normal system the legs that a thread flies (`ThreadSys.flown`) form a walk from `C_G` to
 `C_I` through distinct locations, and each leaves no later than the previous one arrives
 (`ThreadSys.OK.flown_spec`): this is Lemma 3.1 of the thread paper together with the timetable
-inequality of Definition 2.1, and what `Extract.lean` reads a thread configuration from.
+inequality of Definition 5.23 (thread paper: 2.1), and what `Extract.lean` reads a thread
+configuration from.
 
 ## Main definitions
 

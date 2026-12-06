@@ -9,7 +9,8 @@ to the planes in ordered blocks). (Theorems 5.27 and 5.28 of the note compute th
 list the family, Theorem 5.30 allows flights of duration 0 that form no closed walk, and Theorem 5.32 replaces
 (AΔ) by what the proof uses of it; they were added to the note while this paper was written, and §4 and §7 say
 what they change here. Since then the direct theorem of §4 has been machine-checked: it is Definition 5.34 to
-Example 5.39 of the note, and §10 says exactly what the kernel has checked.) The question of this paper is the
+Example 5.39 of the note, and §10 says exactly what the kernel has checked. The family on a flight graph is now
+listed and its front computed: Definition 5.40 to Example 5.43 of the note, §10.4.) The question of this paper is the
 owner's:
 
 > We have the proof for the clique instance in general; could we somehow prove the general instance for an
@@ -65,7 +66,7 @@ on the graph, and no configuration better than the flow model. They are evidence
 | Definition 4.1: thread configurations on a flight graph | — | definition |
 | Theorem 4.2(a): a configuration with a timetable is a plan | none | **machine-checked** (Theorem 5.35 of the note, `GThreadConfig.exists_plan`; §10); 1,000 random configurations simulated |
 | Theorem 4.2(b): every plan with $t = p + r$ is weakly dominated by a configuration on $U$, whose flights are among the plan's legs | flights at least 1; $c \ge 0$ | **machine-checked** with "landings among the plan's landings" (Theorem 5.36 of the note, `GFeasible.exists_gThreadConfig`, under the weaker hypothesis of Remark 4.6); "flights among the plan's legs" is proved on paper only; checked on 670 least makespans, 698 points of fronts, 4,629 reduced plans |
-| Corollary 4.3: the front of $U$ for $t = p + r$ is the Pareto set of a finite list | the same | **machine-checked**: $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$ and its forms (Corollary 5.37 of the note); the count of the list and "a plan exists iff" are proved on paper only |
+| Corollary 4.3: the front of $U$ for $t = p + r$ is the Pareto set of a finite list | the same | **machine-checked**: $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$ and its forms (Corollary 5.37 of the note), and the finite list with the front computed from it (Theorem 5.42 of the note, §10.4); the count of the list and "a plan exists iff" are proved on paper only |
 | Corollary 4.4: Theorem 5.24(b) of the note is the case of a network under (AΔ) | — | **machine-checked** (Corollary 5.38 of the note, `GThreadConfig.exists_threadConfig`), under (W) of Theorem 5.32 |
 | The reduction $f$ of arXiv:2304.14659 §2.4 | — | false (Example 5.9 of the note); its front is above that of $U$ at 4 of 192 cases, never below |
 | A clique with one flight per pair and a cost per flight, exact and metric | — | impossible on Example 6.1 (by hand and by enumeration of the 256 cliques) |
@@ -915,8 +916,8 @@ passengers of Theorem 4.2(a) with several ways without flight in a row are check
 **Open points.**
 
 1. Theorem 4.2 in Lean: done (§10). Left on paper: the flights of the configuration as legs of the plan (Lean
-   has the landings), the count of Corollary 4.3 and its sentence on the existence of a plan, and a list of the
-   family that the kernel could evaluate (G7 and G8 of §7).
+   has the landings), the count of Corollary 4.3 and its sentence on the existence of a plan. The list of the
+   family that the kernel evaluates (G7 and G8 of §7) is done (§10.4).
 2. Zero durations: Remark 4.6 is machine-checked and not tested by data; with a closed walk of flights of
    duration 0 Theorem 4.2(b) is open, as on the clique.
 3. $t < p$ is not covered (as for the clique).
@@ -1047,8 +1048,8 @@ otherwise. The extraction (`exists_ways_of_isRoute`, `ThreadSys.OK.exists_gThrea
   (Theorem 4.2(b)), and with it the sentence on a cost per flight after Example 4.5. Lean proves the
   consequence that the theorem uses: the landings of the configuration form a sub-multiset of the plan's.
 * The count of Corollary 4.3 and "for $p \ge 1$, $U$ has a plan iff …".
-* Finiteness as a computed list: no `enum` of the configurations on a graph and no front evaluated by the
-  kernel (G7 and G8 of §7). Example 5.39 decides single configurations, not a front.
+* Finiteness as a computed list was on paper when the three pull requests were merged; it is now in Lean
+  (§10.4: G7 and G8 of §7).
 * §§2, 3 and 6 (the closure, the reductions).
 * $t < p$, and a closed walk of flights of duration 0: open, as for the clique.
 
@@ -1082,3 +1083,45 @@ Theorem 5.24.
 *The reviewer's point (3)* (§9: several ways without flight in a row on the track of a passenger were checked
 by hand and by the script only) is settled by `GThreadConfig.Valid.pax_plan`: a way without flight has no leg,
 and the route of the passenger goes on with the next way of its track.
+
+### 10.4 The computed front on a flight graph (G7 and G8)
+
+A fourth pull request does steps G7 and G8 of §7. It is Definition 5.40 to Example 5.43 of the note.
+
+**G7, shared and not copied.** §7 planned to redo `Precedence.lean` for `GThreadConfig`. Instead the
+precedence graph and its theorems are proved once, for a *block system* (`BlockSys`,
+`Threads/BlockSystem.lean`): the lengths of the routes, the blocks, the origins, destinations and durations of
+the flights, and a function that gives the duration of every way of every plane. This is all that a timetable
+reads. The block system of a `ThreadConfig` has the durations $h$ of Definition 5.23, that of a `GThreadConfig`
+the flight time $|W|$ of each way, read on its list of landings (`pathDur`). `Threads/Precedence.lean` keeps
+its definitions and its statements, and its proofs are now read from the block system
+(`ThreadConfig.arcs_sys`); `Threads/GraphPrecedence.lean` reads the same theorems for a flight graph, in 170
+lines without a new proof. `Threads/LongestPath.lean` is used as it is.
+
+**G8.** `Threads/GraphFinite.lean` proves that `simplePaths` is sound and complete (`mem_simplePaths`: its
+lists are exactly the simple paths between the two locations), lists the configurations on a flight graph
+(`GThreadConfig.enum`: the return routes of the graph, every order of their flights, every cut into blocks, a
+simple path for every way) and computes the front (`gThreadFront`).
+
+| Statement | Lean | In the note |
+|---|---|---|
+| The precedence graph of a configuration on $U$; its solutions are the timetables; a valid configuration has a timetable iff no closed walk is positive; its makespan is computed, and is the largest weight of a walk from the source to the sink | `GThreadConfig.arcs`, `GThreadConfig.feasible_pot_iff`, `GThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`, `GThreadConfig.Valid.makespan_eq_makespanLP`, `GThreadConfig.Valid.isGreatest_weight_of_makespan_eq` | Definition 5.40, Theorem 5.41 |
+| `simplePaths` lists exactly the simple paths | `mem_simplePaths` | Theorem 5.42(a) |
+| Corollary 4.3, "a finite list": every listed configuration is valid on $U$, every valid one agrees with a listed one | `GThreadConfig.valid_of_mem_enum`, `GThreadConfig.Valid.exists_mem_enum`, `gThreadPoints_eq_enum` | Theorem 5.42(b), (c) |
+| The computed front is the Pareto front of $\mathcal T_U$ for every $U$, and of $\mathcal A_U$ under `U.ZeroAcyclic`; for a network, without triangle inequality | `isParetoFront_gThreadPoints_gThreadFront`, `isParetoFront_gAchievable_gThreadFront`, `isParetoFront_achievable_gThreadFront` | Theorem 5.42(c), (d) |
+| Example 5.9's path: the fronts $\{(6, 12)\}$, $\{(8, 8)\}$, $\{(10, 8)\}$ for $(t, p) = (2, 1), (3, 2), (4, 3)$; Example 4.5's graph and a directed graph, for $(2, 1)$ and $(3, 2)$ | `GraphThreads.Path.isParetoFront_two`, `GraphThreads.HubFlight.isParetoFront_one`, `GraphThreads.OneWay.isParetoFront_one` and four more | Example 5.43 |
+
+**What the kernel evaluates, and what it does not.** With one return route the kernel evaluates the whole
+front on the three graphs (lists of 4 to 96 configurations, a few seconds). The compiled code (`#eval`) goes a
+little further, to 120 and 384 configurations, and these values are evaluations, not theorems. With two routes
+the compiled code returns the front $[(10, 20)]$ of the path for one plane and three passengers after about
+five minutes (720 configurations); it was not run for two planes (5,040 configurations), and the kernel was not
+asked for either. The Bellman–Ford table of `LongestPath.lean` is a function of the vertex, evaluated again at
+every use, so its cost is exponential in the number of rounds, the number of arcs of the precedence graph. The
+limit is in the way the table is defined more than in the size of the list. A table kept as a list and proved
+equal to the function would remove it.
+
+**What stays on paper** after this pull request: the count of Corollary 4.3 and its sentence on the existence
+of a plan; "the flights of the configuration are legs of the plan"; §§2, 3 and 6; $t < p$; a closed walk of
+flights of duration 0. That a return route of the list is a simple path from $C_G$ to $C_I$ is plain from the
+definition and is not a Lean theorem.

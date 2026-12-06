@@ -3563,17 +3563,11 @@ to a city or $C_G$, and the only pair without flight is $(C_I, C_G)$. A route ma
 two routes may share cities, and the flights of two routes are different flights even with the same
 origin and destination. The flight-by-flight minimum of two timetables is a timetable
 (`ThreadConfig.IsTimetable.min`). The working paper describes the makespan as the largest weight of a
-path of a precedence graph: Definition 5.26 and Theorem 5.27.
-
-*On the word "thread".* A thread, here, is not a thread of execution (the option `--threads` of `zeno`
-counts those). It is the path of an empty seat through a plan: it rides a flight that is flown empty,
-and where the plane then takes a passenger it goes back to the flight that brought that passenger
-(steps B1 and B2 of the proof of Theorem 5.24). In the terms of network flows a thread is an
-alternating path: a path of the residual graph of the passengers' flow in the time-expanded network
-(`doc/theory/thread-configurations.md`, §1). In the terms of vehicle scheduling the flights it rides
-are deadhead legs; read in the order of the thread they form a *return route* from $C_G$ to $C_I$,
-and the flights of the routes that one plane flies, in order, are its *block*. A thread configuration
-keeps the return routes and the blocks, and forgets the rest of the plan.
+path of a precedence graph: Definition 5.26 and Theorem 5.27. For $p = 0$ there is no plane and the
+latest arrival is 0 (`ThreadConfig.arrival` is a supremum over the planes). The Lean definitions agree
+with this definition on the valid configurations, which are the only ones in $\mathcal T$; for a
+configuration that is not valid, `ThreadConfig.len` gives the duration 0 to a flight that does not
+exist, and `Network.hop` is $w_z$ for every pair of different locations without a flight.
 
 ```{=html}
 </details>
@@ -3593,8 +3587,8 @@ keeps the return routes and the blocks, and forgets the rest of the plan.
 **Lean** `ZenoFront.ThreadConfig` [Lean definition]{.badge .ok}
 
 ```lean
-/-- **A thread configuration** (Definition 2.1) for `p` planes and `r` return routes. The flight
-`(k, i)` is the `i`-th flight of route `k`, counted from `0`. -/
+/-- **A thread configuration** (Definition 5.23; thread paper: 2.1) for `p` planes and `r` return
+routes. The flight `(k, i)` is the `i`-th flight of route `k`, counted from `0`. -/
 structure ThreadConfig (n p r : ℕ) where
   /-- The cities `y₁, …, y_{m-1}` of the return route `C_G → y₁ → … → y_{m-1} → C_I`. -/
   route : Fin r → List (Fin n)
@@ -3641,8 +3635,8 @@ def Network.hop (N : Network n) (z : Fin n) (a b : Loc n) : ℕ :=
 **Lean** `ZenoFront.ThreadConfig.IsTimetable` [Lean definition]{.badge .ok}
 
 ```lean
-/-- **A timetable** (Definition 2.1): departures that every plane can fly along its block, and
-such that every flight of a route leaves no later than the previous one arrives. -/
+/-- **A timetable** (Definition 5.23; thread paper: 2.1): departures that every plane can fly along
+its block, and such that every flight of a route leaves no later than the previous one arrives. -/
 structure IsTimetable (N : Network n) (dep : Fin r × ℕ → ℕ) : Prop where
   /-- Every plane can fly its block. -/
   block : ∀ k, K.BlockOK N dep k .ci 0 0 (K.block k)
@@ -3733,7 +3727,7 @@ with a timetable of latest arrival at most $M$ whose landings form a sub-multise
 landings of the plan. So every point of $\mathcal A$ is weakly dominated by a point of $\mathcal T$.
 
 ::: {.node-lean}
-Lean: [`ThreadConfig.exists_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L427-L435), [`threadPoints_subset_achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L44-L51), [`Feasible.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L80-L89), [`achievable_dominated_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L108-L113)
+Lean: [`ThreadConfig.exists_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L427-L435), [`threadPoints_subset_achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L47-L54), [`Feasible.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L83-L92), [`achievable_dominated_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L111-L116)
 :::
 
 ```{=html}
@@ -4175,10 +4169,10 @@ is the central city of a location, as a multiset, in the definitions of the land
 **Lean** `ZenoFront.ThreadConfig.exists_plan` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Theorem 3.2(a) (a thread configuration is flown by a plan).** A valid thread configuration
-with a timetable is flown by a feasible plan with `p` planes and `p + r` passengers, whose
-central landings are those of the configuration and whose makespan is the latest arrival of
-the timetable. The central table is arbitrary. -/
+/-- **Theorem 5.24(a) (thread paper: 3.2(a)) (a thread configuration is flown by a plan).** A valid
+thread configuration with a timetable is flown by a feasible plan with `p` planes and `p + r`
+passengers, whose central landings are those of the configuration and whose makespan is the latest
+arrival of the timetable. The central table is arbitrary. -/
 theorem exists_plan (hK : K.Valid) (hdep : K.IsTimetable N dep) :
     ∃ P : Plan n (p + r) p, Feasible N P ∧ planLandings P = K.landings ∧
       planMakespan P = K.arrival N dep := …
@@ -4189,45 +4183,45 @@ theorem exists_plan (hK : K.Valid) (hdep : K.IsTimetable N dep) :
 **Lean** `ZenoFront.threadPoints_subset_achievable` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Theorem 3.2(a), on points.** Every point (cost, latest arrival) of a valid thread
-configuration with a timetable is the point of a feasible plan with `p` planes and `p + r`
-passengers. The central table is arbitrary. -/
+/-- **Theorem 5.24(a) (thread paper: 3.2(a)), on points.** Every point (cost, latest arrival) of a
+valid thread configuration with a timetable is the point of a feasible plan with `p` planes and
+`p + r` passengers. The central table is arbitrary. -/
 theorem threadPoints_subset_achievable (N : Network n) (c : Fin n → ℕ) :
     threadPoints N c p r ⊆ achievable N c (p + r) p := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 44–51](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L44-L51){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 47–54](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L47-L54){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Feasible.exists_threadConfig` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Theorem 3.2(b) (every plan is dominated by a thread configuration).** Under (AΔ), if
-every flight between two different locations lasts at least `1`, every feasible plan with `p`
-planes and `p + r` passengers gives a valid thread configuration with a timetable whose planes
-are in `C_G` by the makespan of the plan and whose central landings form a sub-multiset of those
-of the plan. -/
+/-- **Theorem 5.24(b) (thread paper: 3.2(b)) (every plan is dominated by a thread configuration).**
+Under (AΔ), if every flight between two different locations lasts at least `1`, every feasible plan
+with `p` planes and `p + r` passengers gives a valid thread configuration with a timetable whose
+planes are in `C_G` by the makespan of the plan and whose central landings form a sub-multiset of
+those of the plan. -/
 theorem Feasible.exists_threadConfig {N : Network n} (hA : N.ATri) (hpos : N.Positive)
     {P : Plan n (p + r) p} (hP : Feasible N P) :
     ∃ K : ThreadConfig n p r, K.Valid ∧ ∃ dep, K.IsTimetable N dep ∧
       K.arrival N dep ≤ planMakespan P ∧ K.landings ≤ planLandings P := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 80–89](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L80-L89){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 83–92](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L83-L92){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.achievable_dominated_threadPoints` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Theorem 3.2(b), on points.** Under (AΔ), with flights between different locations that
-last at least `1`, the point of every feasible plan with `p` planes and `p + r` passengers is
-weakly dominated by the point of a thread configuration with a timetable. -/
+/-- **Theorem 5.24(b) (thread paper: 3.2(b)), on points.** Under (AΔ), with flights between
+different locations that last at least `1`, the point of every feasible plan with `p` planes and
+`p + r` passengers is weakly dominated by the point of a thread configuration with a timetable. -/
 theorem achievable_dominated_threadPoints {N : Network n} (hA : N.ATri) (hpos : N.Positive)
     (c : Fin n → ℕ) : ∀ y ∈ achievable N c (p + r) p, ∃ x ∈ threadPoints N c p r, x ≤ y := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 108–113](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L108-L113){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 111–116](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L111-L116){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`hopLegs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L42-L48), [`ThreadConfig.blockLegs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L117-L124), [`ThreadConfig.plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L126-L129), [`ThreadConfig.Valid.planeFeasible_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L183-L190), [`ThreadConfig.Valid.planLandings_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L192-L197), [`ThreadConfig.planMakespan_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L199-L201), [`ThreadConfig.Valid.next` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L200-L214), [`ThreadConfig.Valid.paxOf` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L304-L306), [`ThreadConfig.Valid.pax_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L367-L423), [`Network.Positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L41-L44), [`Network.ATri.hop_add_le_endTime` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L144-L183), [`hopLandings_le_routeLandings` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L329-L346), [`ThreadSys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L69-L81), [`ThreadSys.Step` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L87-L91), [`ThreadSys.Base` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L97-L132), [`ThreadSys.OK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L134-L138), [`ThreadSys.OK.onTrack` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L214-L228), [`ThreadSys.OK.isRoute_track` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L262-L277), [`dropLoops` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L50-L52), [`Feasible.dropLoops` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L123-L131), [`threadNext` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L140-L164), [`exists_threads_of_chains` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L226-L292), [`Feasible.exists_threadSys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L410-L419), [`ThreadSys.OK.shortcut` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L95-L121), [`ThreadSys.contract` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L147-L155), [`ThreadSys.Base.contract` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L214-L387), [`ThreadSys.Base.contract_loop` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L429-L470), [`ThreadSys.OK.loop` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L472-L501), [`ThreadSys.OK.delay` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L538-L659), [`ThreadSys.Normal` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L48-L60), [`ThreadSys.OK.exists_normal` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L84-L146), [`ThreadSys.flown` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L184-L187), [`ThreadSys.Flown` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L354-L370), [`ThreadSys.OK.flown_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L372-L432), [`exists_via_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L93-L183), [`ThreadSys.OK.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L235-L380)
+Further declarations: [`hopLegs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L42-L48), [`ThreadConfig.blockLegs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L117-L124), [`ThreadConfig.plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L126-L129), [`ThreadConfig.Valid.planeFeasible_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L183-L190), [`ThreadConfig.Valid.planLandings_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L192-L197), [`ThreadConfig.planMakespan_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPlan.lean#L199-L201), [`ThreadConfig.Valid.next` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L200-L214), [`ThreadConfig.Valid.paxOf` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L304-L306), [`ThreadConfig.Valid.pax_plan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/ConfigPax.lean#L367-L423), [`Network.Positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L41-L44), [`Network.ATri.hop_add_le_endTime` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L144-L183), [`hopLandings_le_routeLandings` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L329-L346), [`ThreadSys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L69-L81), [`ThreadSys.Step` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L87-L91), [`ThreadSys.Base` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L97-L132), [`ThreadSys.OK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L134-L138), [`ThreadSys.OK.onTrack` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L214-L228), [`ThreadSys.OK.isRoute_track` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L262-L277), [`dropLoops` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L50-L52), [`Feasible.dropLoops` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L123-L131), [`threadNext` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L140-L164), [`exists_threads_of_chains` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L226-L292), [`Feasible.exists_threadSys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L410-L419), [`ThreadSys.OK.shortcut` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L96-L122), [`ThreadSys.contract` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L148-L156), [`ThreadSys.Base.contract` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L215-L388), [`ThreadSys.Base.contract_loop` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L430-L471), [`ThreadSys.OK.loop` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L473-L502), [`ThreadSys.OK.delay` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Moves.lean#L539-L660), [`ThreadSys.Normal` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L49-L61), [`ThreadSys.OK.exists_normal` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L85-L147), [`ThreadSys.flown` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L185-L188), [`ThreadSys.Flown` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L355-L371), [`ThreadSys.OK.flown_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L373-L433), [`exists_via_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L93-L183), [`ThreadSys.OK.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L235-L380)
 :::
 
 
@@ -4254,7 +4248,7 @@ at most $M$ iff some valid thread configuration has cost at most $C$ and a timet
 at most $M$.
 
 ::: {.node-lean}
-Lean: [`minimal_achievable_iff_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L134-L141), [`isParetoFront_achievable_iff_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L159-L165), [`minimal_achievable_iff_threadMakespanPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L232-L240), [`achievable_le_iff_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L187-L194)
+Lean: [`minimal_achievable_iff_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L137-L144), [`isParetoFront_achievable_iff_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L162-L168), [`minimal_achievable_iff_threadMakespanPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L237-L245), [`achievable_le_iff_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L191-L198)
 :::
 
 ```{=html}
@@ -4320,61 +4314,61 @@ is derived here.
 **Lean** `ZenoFront.minimal_achievable_iff_threadPoints` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 (the front for `t = p + r`).** Under (AΔ), with flights between different
-locations that last at least `1`, the minimal (cost, makespan) points of the feasible plans
-with `p` planes and `p + r` passengers are the minimal points of the thread configurations with
-`r` routes. For `r = 1` this is Theorem 7.7 of the guarantees paper. -/
+/-- **Corollary 5.25 (thread paper: 3.3) (the front for `t = p + r`).** Under (AΔ), with flights
+between different locations that last at least `1`, the minimal (cost, makespan) points of the
+feasible plans with `p` planes and `p + r` passengers are the minimal points of the thread
+configurations with `r` routes. For `r = 1` this is Theorem 7.7 of the guarantees paper. -/
 theorem minimal_achievable_iff_threadPoints {N : Network n} (hA : N.ATri) (hpos : N.Positive)
     (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadPoints N c p r) x := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 134–141](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L134-L141){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 137–144](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L137-L144){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.isParetoFront_achievable_iff_threadPoints` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3, Pareto-front form.** A list of points is the Pareto front of the feasible
-plans with `p` planes and `p + r` passengers iff it is the Pareto front of the thread
-configurations. -/
+/-- **Corollary 5.25 (thread paper: 3.3), Pareto-front form.** A list of points is the Pareto front
+of the feasible plans with `p` planes and `p + r` passengers iff it is the Pareto front of the
+thread configurations. -/
 theorem isParetoFront_achievable_iff_threadPoints {N : Network n} (hA : N.ATri)
     (hpos : N.Positive) (c : Fin n → ℕ) (F : List (ℕ × ℕ)) :
     IsParetoFront (achievable N c (p + r) p) F ↔ IsParetoFront (threadPoints N c p r) F := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 159–165](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L159-L165){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 162–168](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L162-L168){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.minimal_achievable_iff_threadMakespanPoints` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3, with the makespans of the configurations.** Under (AΔ), with flights
-between different locations that last at least `1`, the front for `p` planes and `p + r`
-passengers is the set of the minimal points (cost, makespan) of the valid thread
-configurations, the makespan of a configuration being the least latest arrival over its
-timetables. -/
+/-- **Corollary 5.25 (thread paper: 3.3), with the makespans of the configurations.** Under (AΔ),
+with flights between different locations that last at least `1`, the front for `p` planes and
+`p + r` passengers is the set of the minimal points (cost, makespan) of the valid thread
+configurations, the makespan of a configuration being the least latest arrival
+over its timetables. -/
 theorem minimal_achievable_iff_threadMakespanPoints {N : Network n} (hA : N.ATri)
     (hpos : N.Positive) (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadMakespanPoints N c p r) x := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 232–240](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L232-L240){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 237–245](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L237-L245){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.achievable_le_iff_threadPoints` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3, as a function of the level.** Some feasible plan has cost at most `C` and
-makespan at most `M` iff some thread configuration has cost at most `C` and a timetable of
-latest arrival at most `M`: `F(M)` is the least cost of a thread configuration of makespan at
-most `M`. -/
+/-- **Corollary 5.25 (thread paper: 3.3), as a function of the level.** Some feasible plan has cost
+at most `C` and makespan at most `M` iff some thread configuration has cost at most `C` and a
+timetable of latest arrival at most `M`: `F(M)` is the least cost of a thread configuration of
+makespan at most `M`. -/
 theorem achievable_le_iff_threadPoints {N : Network n} (hA : N.ATri) (hpos : N.Positive)
     (c : Fin n → ℕ) (y : ℕ × ℕ) :
     (∃ x ∈ achievable N c (p + r) p, x ≤ y) ↔ ∃ x ∈ threadPoints N c p r, x ≤ y := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 187–194](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L187-L194){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 191–198](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L191-L198){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`threadMakespanPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L196-L198), [`Shuttle.net_positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L36-L38), [`Shuttle.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L40-L50), [`Shuttle.minimal_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L52-L56), [`Shuttle.threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L58-L63), [`Shuttle.threadConfig_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L76-L90), [`ThreadExamples.TwoThreads.mem_achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Examples.lean#L133-L137)
+Further declarations: [`threadMakespanPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L200-L202), [`Shuttle.net_positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L38-L40), [`Shuttle.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L42-L52), [`Shuttle.minimal_threadPoints` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L54-L58), [`Shuttle.threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L60-L65), [`Shuttle.threadConfig_makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/NonVacuity.lean#L78-L92), [`ThreadExamples.TwoThreads.mem_achievable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Examples.lean#L134-L138)
 :::
 
 
@@ -4408,7 +4402,7 @@ $v \ne s$, and $D_{k+1}(v) = \max\bigl(D_k(v), \max\{D_k(u) + w : (u, v, w) \in 
 Bellman–Ford iteration); a table $D$ is *closed* if $D(u) + w \le D(v)$ for every arc $(u, v, w)$.
 
 ::: {.node-lean}
-Lean: [`LongestPath.Feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L58-L59), [`LongestPath.IsWalk` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L61-L64), [`LongestPath.weight` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L66-L67), [`LongestPath.NoPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L69-L70), [`LongestPath.dist` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L211-L215), [`LongestPath.Closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L217-L219), [`PNode` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L47-L53), [`ThreadConfig.arcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L71-L73), [`ThreadConfig.makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L250-L254)
+Lean: [`LongestPath.Feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L58-L59), [`LongestPath.IsWalk` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L61-L64), [`LongestPath.weight` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L66-L67), [`LongestPath.NoPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L69-L70), [`LongestPath.dist` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L211-L215), [`LongestPath.Closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L217-L219), [`PNode` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L55-L61), [`ThreadConfig.arcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L67-L69), [`ThreadConfig.makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L89-L93)
 :::
 
 ```{=html}
@@ -4428,9 +4422,9 @@ theory note, §5 · ledger `def-precedence-graph`
 
 *Lean:* `LongestPath.Arc`, `LongestPath.Feasible`, `LongestPath.IsWalk`, `LongestPath.weight`,
 `LongestPath.NoPosCycle`, `LongestPath.relax`, `LongestPath.dist`, `LongestPath.Closed`
-(Threads/LongestPath.lean); `PNode`, `ThreadConfig.threadArcs`, `ThreadConfig.blockArcs`,
-`ThreadConfig.arcs`, `ThreadConfig.pot`, `ThreadConfig.lpTable`, `ThreadConfig.makespanLP`
-(Threads/Precedence.lean).
+(Threads/LongestPath.lean); `PNode` (Threads/BlockSystem.lean); `ThreadConfig.threadArcs`,
+`ThreadConfig.blockArcs`, `ThreadConfig.arcs`, `ThreadConfig.pot`, `ThreadConfig.lpTable`,
+`ThreadConfig.makespanLP` (Threads/Precedence.lean).
 
 **Lean** `ZenoFront.LongestPath.Feasible` [Lean definition]{.badge .ok}
 
@@ -4504,7 +4498,7 @@ inductive PNode (r : ℕ) where
   deriving DecidableEq
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 47–53](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L47-L53){.lean-src}
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 55–61](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L55-L61){.lean-src}
 
 **Lean** `ZenoFront.ThreadConfig.arcs` [Lean definition]{.badge .ok}
 
@@ -4514,7 +4508,7 @@ def arcs : List (Arc (PNode r)) :=
   K.threadArcs N ++ (List.finRange p).flatMap fun k => K.blockArcs N k .ci .src 0 0 (K.block k)
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 71–73](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L71-L73){.lean-src}
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 67–69](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L67-L69){.lean-src}
 
 **Lean** `ZenoFront.ThreadConfig.makespanLP` [Lean definition]{.badge .ok}
 
@@ -4526,10 +4520,10 @@ def makespanLP : WithTop ℕ :=
   if Closed (K.arcs N) (K.lpTable N) then (((K.lpTable N .snk).unbotD 0).toNat : WithTop ℕ) else ⊤
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 250–254](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L250-L254){.lean-src}
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 89–93](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L89-L93){.lean-src}
 
 ::: {.node-lean}
-Further declarations: [`LongestPath.relax` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L207-L209), [`ThreadConfig.threadArcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L59-L62), [`ThreadConfig.blockArcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L64-L69), [`ThreadConfig.pot` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L75-L79), [`ThreadConfig.lpTable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L246-L248)
+Further declarations: [`LongestPath.relax` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L207-L209), [`ThreadConfig.threadArcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L55-L58), [`ThreadConfig.blockArcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L60-L65), [`ThreadConfig.pot` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L71-L72), [`ThreadConfig.lpTable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L85-L87)
 :::
 
 
@@ -4564,7 +4558,7 @@ $\infty$ otherwise. So the makespan is computed by $|A|$ rounds of the iteration
 $s'$.
 
 ::: {.node-lean}
-Lean: [`ThreadConfig.feasible_pot_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L199-L220), [`ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L304-L311), [`ThreadConfig.Valid.exists_isTimetable_iff_closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L313-L317), [`ThreadConfig.Valid.makespan_eq_makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L330-L344), [`ThreadConfig.Valid.isGreatest_weight_of_makespan_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L346-L362)
+Lean: [`ThreadConfig.feasible_pot_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L151-L159), [`ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L189-L194), [`ThreadConfig.Valid.exists_isTimetable_iff_closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L196-L200), [`ThreadConfig.Valid.makespan_eq_makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L202-L207), [`ThreadConfig.Valid.isGreatest_weight_of_makespan_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L209-L216)
 :::
 
 ```{=html}
@@ -4637,11 +4631,12 @@ by this removal); the two sentences about cycles and paths are not formalised as
 /-- **Timetables are the solutions of the precedence graph**: departures are a timetable with
 every plane in `C_G` by `M` iff, with `0` at the source and `M` at the sink, they satisfy the
 constraints of the arcs. -/
-theorem feasible_pot_iff (dep : Fin r × ℕ → ℕ) (M : ℤ) : LongestPath.Feasible (K.arcs N) (pot dep M) ↔
-    K.IsTimetable N dep ∧ ∀ k, (K.blockArr N dep k .ci 0 0 (K.block k) : ℤ) ≤ M := …
+theorem feasible_pot_iff (dep : Fin r × ℕ → ℕ) (M : ℤ) :
+    LongestPath.Feasible (K.arcs N) (pot dep M) ↔
+      K.IsTimetable N dep ∧ ∀ k, (K.blockArr N dep k .ci 0 0 (K.block k) : ℤ) ≤ M := …
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 199–220](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L199-L220){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 151–159](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L151-L159){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle` [machine-checked]{.badge .ok}
 
@@ -4652,7 +4647,7 @@ theorem Valid.exists_isTimetable_iff_noPosCycle (hK : K.Valid) :
     (∃ dep, K.IsTimetable N dep) ↔ NoPosCycle (K.arcs N) := …
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 304–311](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L304-L311){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 189–194](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L189-L194){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.ThreadConfig.Valid.exists_isTimetable_iff_closed` [machine-checked]{.badge .ok}
 
@@ -4662,7 +4657,7 @@ theorem Valid.exists_isTimetable_iff_closed (hK : K.Valid) :
     (∃ dep, K.IsTimetable N dep) ↔ Closed (K.arcs N) (K.lpTable N) := …
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 313–317](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L313-L317){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 196–200](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L196-L200){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.ThreadConfig.Valid.makespan_eq_makespanLP` [machine-checked]{.badge .ok}
 
@@ -4673,7 +4668,7 @@ the value of the closed table at the sink, and `⊤` if the table is not closed.
 theorem Valid.makespan_eq_makespanLP (hK : K.Valid) : K.makespan N = K.makespanLP N := …
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 330–344](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L330-L344){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 202–207](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L202-L207){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.ThreadConfig.Valid.isGreatest_weight_of_makespan_eq` [machine-checked]{.badge .ok}
 
@@ -4685,10 +4680,10 @@ theorem Valid.isGreatest_weight_of_makespan_eq (hK : K.Valid) (hp : 0 < p) {M : 
     IsGreatest {w | ∃ l, IsWalk (K.arcs N) .src l .snk ∧ weight l = w} (M : ℤ) := …
 ```
 
-[`lean/ZenoFront/Threads/Precedence.lean`, lines 346–362](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L346-L362){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 209–216](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L209-L216){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`LongestPath.Feasible.weight_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L117-L129), [`LongestPath.Feasible.noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L131-L134), [`LongestPath.NoPosCycle.exists_short` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L165-L193), [`LongestPath.exists_isWalk_of_dist_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L303-L329), [`LongestPath.IsWalk.weight_le_dist` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L331-L350), [`LongestPath.Feasible.dist_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L352-L356), [`LongestPath.closed_dist_of_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L358-L371), [`LongestPath.Closed.feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L374-L386), [`LongestPath.feasible_iff_closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L388-L394), [`LongestPath.feasible_iff_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L396-L402), [`LongestPath.dist_eq_coe_iff_isGreatest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L404-L429), [`ThreadConfig.Valid.exists_isTimetable_of_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L222-L240)
+Further declarations: [`LongestPath.Feasible.weight_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L117-L129), [`LongestPath.Feasible.noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L131-L134), [`LongestPath.NoPosCycle.exists_short` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L165-L193), [`LongestPath.exists_isWalk_of_dist_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L303-L329), [`LongestPath.IsWalk.weight_le_dist` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L331-L350), [`LongestPath.Feasible.dist_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L352-L356), [`LongestPath.closed_dist_of_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L358-L371), [`LongestPath.Closed.feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L374-L386), [`LongestPath.feasible_iff_closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L388-L394), [`LongestPath.feasible_iff_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L396-L402), [`LongestPath.dist_eq_coe_iff_isGreatest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/LongestPath.lean#L404-L429), [`ThreadConfig.Valid.exists_isTimetable_of_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L161-L168)
 :::
 
 
@@ -4994,7 +4989,7 @@ $\mathcal F = \mathrm{Min}\,\mathcal T$, with the three other forms of Corollary
 F_{\mathcal L}$ is the Pareto front of $\mathcal A$.
 
 ::: {.node-lean}
-Lean: [`Network.ZeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L46-L50), [`Network.Positive.zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L52-L55), [`Feasible.exists_threadConfig_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L69-L78), [`achievable_dominated_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L100-L106), [`minimal_achievable_iff_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L125-L132), [`isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L151-L157), [`achievable_le_iff_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L177-L185), [`minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L224-L230), [`isParetoFront_achievable_threadFront_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Finite.lean#L496-L503)
+Lean: [`Network.ZeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L46-L50), [`Network.Positive.zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L52-L55), [`Feasible.exists_threadConfig_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L72-L81), [`achievable_dominated_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L103-L109), [`minimal_achievable_iff_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L128-L135), [`isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L154-L160), [`achievable_le_iff_threadPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L181-L189), [`minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L229-L235), [`isParetoFront_achievable_threadFront_of_zeroAcyclic` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Finite.lean#L496-L503)
 :::
 
 ```{=html}
@@ -5101,65 +5096,65 @@ theorem Network.Positive.zeroAcyclic {N : Network n} (h : N.Positive) : N.ZeroAc
 **Lean** `ZenoFront.Feasible.exists_threadConfig_of_zeroAcyclic` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Theorem 3.2(b) with flights of duration `0`.** Under (AΔ), if the flights of duration `0`
-between different locations form no closed walk (`Network.ZeroAcyclic`), every feasible plan
-with `p` planes and `p + r` passengers gives a valid thread configuration with a timetable whose
-planes are in `C_G` by the makespan of the plan and whose central landings form a sub-multiset
-of those of the plan. -/
+/-- **Theorem 5.24(b) (thread paper: 3.2(b)) with flights of duration `0`.** Under (AΔ), if the
+flights of duration `0` between different locations form no closed walk (`Network.ZeroAcyclic`),
+every feasible plan with `p` planes and `p + r` passengers gives a valid thread configuration with a
+timetable whose planes are in `C_G` by the makespan of the plan and whose central landings form a
+sub-multiset of those of the plan. -/
 theorem Feasible.exists_threadConfig_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic) {P : Plan n (p + r) p} (hP : Feasible N P) :
     ∃ K : ThreadConfig n p r, K.Valid ∧ ∃ dep, K.IsTimetable N dep ∧
       K.arrival N dep ≤ planMakespan P ∧ K.landings ≤ planLandings P := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 69–78](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L69-L78){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 72–81](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L72-L81){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.achievable_dominated_threadPoints_of_zeroAcyclic` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Theorem 3.2(b) with flights of duration `0`, on points.** Under (AΔ) and
-`Network.ZeroAcyclic`, the point of every feasible plan with `p` planes and `p + r` passengers
+/-- **Theorem 5.24(b) (thread paper: 3.2(b)) with flights of duration `0`, on points.** Under (AΔ)
+and `Network.ZeroAcyclic`, the point of every feasible plan with `p` planes and `p + r` passengers
 is weakly dominated by the point of a thread configuration with a timetable. -/
 theorem achievable_dominated_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic)
     (c : Fin n → ℕ) : ∀ y ∈ achievable N c (p + r) p, ∃ x ∈ threadPoints N c p r, x ≤ y := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 100–106](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L100-L106){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 103–109](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L103-L109){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.minimal_achievable_iff_threadPoints_of_zeroAcyclic` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 with flights of duration `0`.** Under (AΔ) and `Network.ZeroAcyclic`, the
-minimal (cost, makespan) points of the feasible plans with `p` planes and `p + r` passengers
-are the minimal points of the thread configurations with `r` routes. -/
+/-- **Corollary 5.25 (thread paper: 3.3) with flights of duration `0`.** Under (AΔ) and
+`Network.ZeroAcyclic`, the minimal (cost, makespan) points of the feasible plans with `p` planes and
+`p + r` passengers are the minimal points of the thread configurations with `r` routes. -/
 theorem minimal_achievable_iff_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic)
     (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadPoints N c p r) x := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 125–132](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L125-L132){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 128–135](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L128-L135){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 with flights of duration `0`, Pareto-front form.** Under (AΔ) and
-`Network.ZeroAcyclic`, a list of points is the Pareto front of the feasible plans with `p`
+/-- **Corollary 5.25 (thread paper: 3.3) with flights of duration `0`, Pareto-front form.** Under
+(AΔ) and `Network.ZeroAcyclic`, a list of points is the Pareto front of the feasible plans with `p`
 planes and `p + r` passengers iff it is the Pareto front of the thread configurations. -/
 theorem isParetoFront_achievable_iff_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) (F : List (ℕ × ℕ)) :
     IsParetoFront (achievable N c (p + r) p) F ↔ IsParetoFront (threadPoints N c p r) F := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 151–157](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L151-L157){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 154–160](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L154-L160){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.achievable_le_iff_threadPoints_of_zeroAcyclic` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 with flights of duration `0`, as a function of the level.** Under (AΔ) and
-`Network.ZeroAcyclic`, some feasible plan has cost at most `C` and makespan at most `M` iff
-some thread configuration has cost at most `C` and a timetable of latest arrival at most
+/-- **Corollary 5.25 (thread paper: 3.3) with flights of duration `0`, as a function of the level.**
+Under (AΔ) and `Network.ZeroAcyclic`, some feasible plan has cost at most `C` and makespan at most
+`M` iff some thread configuration has cost at most `C` and a timetable of latest arrival at most
 `M`. -/
 theorem achievable_le_iff_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic)
@@ -5167,20 +5162,20 @@ theorem achievable_le_iff_threadPoints_of_zeroAcyclic {N : Network n} (hA : N.AT
     (∃ x ∈ achievable N c (p + r) p, x ≤ y) ↔ ∃ x ∈ threadPoints N c p r, x ≤ y := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 177–185](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L177-L185){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 181–189](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L181-L189){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 with flights of duration `0`, with the makespans of the configurations.**
-Under (AΔ) and `Network.ZeroAcyclic`, the front for `p` planes and `p + r` passengers is the set
-of the minimal points (cost, makespan) of the valid thread configurations. -/
+/-- **Corollary 5.25 (thread paper: 3.3) with flights of duration `0`, with the makespans of the
+configurations.** Under (AΔ) and `Network.ZeroAcyclic`, the front for `p` planes and `p + r`
+passengers is the set of the minimal points (cost, makespan) of the valid thread configurations. -/
 theorem minimal_achievable_iff_threadMakespanPoints_of_zeroAcyclic {N : Network n} (hA : N.ATri)
     (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadMakespanPoints N c p r) x := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 224–230](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L224-L230){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 229–235](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L229-L235){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.isParetoFront_achievable_threadFront_of_zeroAcyclic` [machine-checked]{.badge .ok}
 
@@ -5320,7 +5315,7 @@ $\psi_b(b) = 0$, $\psi_b(x) \le \mathrm{dur}(x, y) + \psi_b(y)$ for every flight
 $\mathrm{dur}(a, b) \le \psi_b(a)$ for every flight $a \to b$ with $a \ne C_G$ and $b \ne C_I$.
 
 ::: {.node-lean}
-Lean: [`Network.WayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L185-L193), [`Network.ATri.wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L195-L197), [`Network.WayShortest.le_add` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L199-L224), [`Network.WayShortest.hub_half` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L226-L237), [`Network.WayShortest.aTri_of_symm` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L244-L259), [`Network.wayShortest_of_potential` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L277-L316), [`Feasible.exists_threadConfig_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L53-L67), [`minimal_achievable_iff_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L115-L123), [`isParetoFront_achievable_iff_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L143-L149), [`isParetoFront_achievable_threadFront_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Finite.lean#L505-L513)
+Lean: [`Network.WayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L185-L193), [`Network.ATri.wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L195-L197), [`Network.WayShortest.le_add` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L199-L224), [`Network.WayShortest.hub_half` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L226-L237), [`Network.WayShortest.aTri_of_symm` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L244-L259), [`Network.wayShortest_of_potential` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L277-L316), [`Feasible.exists_threadConfig_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L56-L70), [`minimal_achievable_iff_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L118-L126), [`isParetoFront_achievable_iff_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L146-L152), [`isParetoFront_achievable_threadFront_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Finite.lean#L505-L513)
 :::
 
 ```{=html}
@@ -5403,8 +5398,8 @@ durations $8, 1, 1, 3, 10, 7$ for the pairs $12, 13, 14, 23, 24, 34$, $t = 13$, 
 ```lean
 /-- **Every way of a thread configuration is a shortest route**: a route of flights from `a`,
 other than `C_G`, to `b`, other than `C_I`, lasts at least `Network.hop z a b`, where `z` is the
-city of its first landing. This is what Theorem 3.2(b) of the thread paper uses of the triangle
-inequality. -/
+city of its first landing. This is what Theorem 5.24(b) of the note (thread paper: 3.2(b)) uses of
+the triangle inequality. -/
 def Network.WayShortest (N : Network n) : Prop :=
   ∀ (t : ℕ) (L : List (Leg n t)) (a b : Loc n) (τ : ℕ) (z : Fin n), (∀ ℓ ∈ L, Flies N ℓ) →
     IsRoute a τ L → finalLoc a L = b → a ≠ .cg → b ≠ .ci →
@@ -5476,45 +5471,45 @@ theorem Network.wayShortest_of_potential (ψ : Loc n → Loc n → ℕ)
 **Lean** `ZenoFront.Feasible.exists_threadConfig_of_wayShortest` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Theorem 3.2(b) under the hypothesis that its proof uses.** If every way of a thread
-configuration is a shortest route (`Network.WayShortest`, which (AΔ) implies) and the flights of
-duration `0` between different locations form no closed walk, every feasible plan with `p`
-planes and `p + r` passengers gives a valid thread configuration with a timetable whose planes
-are in `C_G` by the makespan of the plan and whose central landings form a sub-multiset of those
-of the plan. -/
+/-- **Theorem 5.24(b) (thread paper: 3.2(b)) under the hypothesis that its proof uses.** If every
+way of a thread configuration is a shortest route (`Network.WayShortest`, which (AΔ) implies) and
+the flights of duration `0` between different locations form no closed walk, every feasible plan
+with `p` planes and `p + r` passengers gives a valid thread configuration with a timetable whose
+planes are in `C_G` by the makespan of the plan and whose central landings form a sub-multiset of
+those of the plan. -/
 theorem Feasible.exists_threadConfig_of_wayShortest {N : Network n} (hW : N.WayShortest)
     (hZ : N.ZeroAcyclic) {P : Plan n (p + r) p} (hP : Feasible N P) :
     ∃ K : ThreadConfig n p r, K.Valid ∧ ∃ dep, K.IsTimetable N dep ∧
       K.arrival N dep ≤ planMakespan P ∧ K.landings ≤ planLandings P := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 53–67](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L53-L67){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 56–70](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L56-L70){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.minimal_achievable_iff_threadPoints_of_wayShortest` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 under `Network.WayShortest`**: the minimal (cost, makespan) points of the
-feasible plans with `p` planes and `p + r` passengers are the minimal points of the thread
-configurations with `r` routes. -/
+/-- **Corollary 5.25 (thread paper: 3.3) under `Network.WayShortest`**: the minimal (cost, makespan)
+points of the feasible plans with `p` planes and `p + r` passengers are the minimal points of the
+thread configurations with `r` routes. -/
 theorem minimal_achievable_iff_threadPoints_of_wayShortest {N : Network n} (hW : N.WayShortest)
     (hZ : N.ZeroAcyclic)
     (c : Fin n → ℕ) (x : ℕ × ℕ) :
     Minimal (· ∈ achievable N c (p + r) p) x ↔ Minimal (· ∈ threadPoints N c p r) x := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 115–123](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L115-L123){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 118–126](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L118-L126){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.isParetoFront_achievable_iff_threadPoints_of_wayShortest` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 under `Network.WayShortest`, Pareto-front form.** -/
+/-- **Corollary 5.25 (thread paper: 3.3) under `Network.WayShortest`, Pareto-front form.** -/
 theorem isParetoFront_achievable_iff_threadPoints_of_wayShortest {N : Network n}
     (hW : N.WayShortest)
     (hZ : N.ZeroAcyclic) (c : Fin n → ℕ) (F : List (ℕ × ℕ)) :
     IsParetoFront (achievable N c (p + r) p) F ↔ IsParetoFront (threadPoints N c p r) F := …
 ```
 
-[`lean/ZenoFront/Threads/Front.lean`, lines 143–149](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L143-L149){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Threads/Front.lean`, lines 146–152](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L146-L152){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.isParetoFront_achievable_threadFront_of_wayShortest` [machine-checked]{.badge .ok}
 
@@ -5531,7 +5526,7 @@ theorem isParetoFront_achievable_threadFront_of_wayShortest {N : Network n} (hW 
 [`lean/ZenoFront/Threads/Finite.lean`, lines 505–513](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Finite.lean#L505-L513){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Network.duration_comm` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L239-L242), [`add_le_endTime_of_potential` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L261-L275), [`exists_via_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L93-L183), [`ThreadSys.OK.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L235-L380), [`achievable_dominated_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L91-L98), [`achievable_le_iff_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L167-L175), [`minimal_achievable_iff_threadMakespanPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L215-L222)
+Further declarations: [`Network.duration_comm` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L239-L242), [`add_le_endTime_of_potential` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Shortest.lean#L261-L275), [`exists_via_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L93-L183), [`ThreadSys.OK.exists_threadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Extract.lean#L235-L380), [`achievable_dominated_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L94-L101), [`achievable_le_iff_threadPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L170-L179), [`minimal_achievable_iff_threadMakespanPoints_of_wayShortest` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Front.lean#L219-L227)
 :::
 
 
@@ -5612,9 +5607,9 @@ theorem net_not_aTriHub2 : ¬net.ATriHub2 := …
 **Lean** `ZenoFront.ThreadExamples.AsymWays.isParetoFront_achievable` [machine-checked]{.badge .ok}
 
 ```lean
-/-- **Corollary 3.3 applies to this network**, which (AΔ) excludes: for every `p` and `r` the
-Pareto front of the feasible plans with `p` planes and `p + r` passengers is the computed front
-of the thread configurations. -/
+/-- **Corollary 5.25 (thread paper: 3.3) applies to this network**, which (AΔ) excludes: for every
+`p` and `r` the Pareto front of the feasible plans with `p` planes and `p + r` passengers is the
+computed front of the thread configurations. -/
 theorem isParetoFront_achievable (c : Fin 2 → ℕ) (p r : ℕ) :
     IsParetoFront (achievable net c (p + r) p) (threadFront net c p r) := …
 ```
@@ -6210,7 +6205,7 @@ theorem gAchievable_dominated_gThreadPoints (hZ : U.ZeroAcyclic) (c : Fin n → 
 [`lean/ZenoFront/Threads/GraphFront.lean`, lines 69–77](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFront.lean#L69-L77){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`FlightGraph.Positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/Graph.lean#L70-L73), [`exists_chain_sublist` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/LegSystem.lean#L157-L189), [`exists_chain_idx_of_route` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/LegSystem.lean#L298-L337), [`GFeasible.dropLoops` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L93-L121), [`GFeasible.exists_threadSys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L305-L408), [`ThreadSys.Base` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L97-L132), [`ThreadSys.OK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L134-L138), [`ThreadSys.OK.exists_normal` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L84-L146), [`ThreadSys.OK.flown_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L372-L432), [`FlightGraph.IsWalk.of_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L43-L47), [`walkEnd_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L49-L52), [`pathDur_le_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L54-L63), [`wayCities_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L65-L67), [`exists_isWay_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L69-L104), [`exists_ways_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L108-L196), [`ThreadSys.OK.exists_gThreadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L204-L341)
+Further declarations: [`FlightGraph.Positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Extensions/Graph.lean#L70-L73), [`exists_chain_sublist` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/LegSystem.lean#L157-L189), [`exists_chain_idx_of_route` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Aligned/LegSystem.lean#L298-L337), [`GFeasible.dropLoops` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L93-L121), [`GFeasible.exists_threadSys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/OfPlan.lean#L305-L408), [`ThreadSys.Base` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L97-L132), [`ThreadSys.OK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/System.lean#L134-L138), [`ThreadSys.OK.exists_normal` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L85-L147), [`ThreadSys.OK.flown_spec` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Normal.lean#L373-L433), [`FlightGraph.IsWalk.of_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L43-L47), [`walkEnd_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L49-L52), [`pathDur_le_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L54-L63), [`wayCities_append` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L65-L67), [`exists_isWay_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L69-L104), [`exists_ways_of_isRoute` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L108-L196), [`ThreadSys.OK.exists_gThreadConfig` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphExtract.lean#L204-L341)
 :::
 
 
@@ -6276,8 +6271,9 @@ for it still needs (W). So, for the wider family, the question left after Theore
 under (T) alone, or with no triangle hypothesis, the front of a network for $t = p + r$ is that of the
 thread configurations whose ways are simple paths. Whether the smaller family of Definition 5.23 gives
 the front under (T) alone stays open. The family of Definition 5.34 is finite for given $U$, $p$ and $r$ (a simple path has at
-most $n + 1$ flights); no list of it and no count are formalised, so the front of a flight graph is
-not computed by the kernel as Theorem 5.28 does for a network.
+most $n + 1$ flights): Theorem 5.42 lists it and computes the front of a flight graph from the list,
+as Theorem 5.28 does for a network, and Example 5.43 evaluates three fronts by the kernel. No count of
+the family is formalised.
 
 ```{=html}
 </details>
@@ -6601,6 +6597,853 @@ theorem minimal_gAchievable_iff (x : ℕ × ℕ) :
 
 ::: {.node-lean}
 Further declarations: [`GraphThreads.positive_of_forall_mem` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L38-L42), [`GraphThreads.Path.config` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L48-L55), [`GraphThreads.Path.U_positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L60-L61), [`GraphThreads.Path.config_valid` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L63-L63), [`GraphThreads.Path.dep_isTimetable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L65-L65), [`GraphThreads.HubFlight.U` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L95-L101), [`GraphThreads.HubFlight.config` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L106-L111), [`GraphThreads.HubFlight.U_positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L116-L116), [`GraphThreads.HubFlight.mem_gAchievable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphThreads.lean#L130-L132)
+:::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Definition 5.40 (block systems; the precedence graph on a flight graph) {#node-definition-5-40}
+
+::: {.node-badge}
+[Lean definition]{.badge .ok}
+:::
+
+::: {.node-body}
+**Definition 5.40 (block systems; the precedence graph on a flight graph).** A *block system* for
+$p$ planes and $r$ routes consists of: for every route $k$, a number $m_k \ge 1$, the route having the
+flights $e^k_1, \dots, e^k_{m_k}$; for every plane, its *block*, a list of flights; for every flight
+$f$ an origin $o(f)$, a destination $v(f)$ and a duration $\ell(f)$; and, for every plane, every $i
+\ge 1$ and all locations $a$ and $b$, a number $g_i(a, b)$, the duration of the $i$-th way of the plane
+when it goes from $a$ to $b$. A *timetable* of the system gives every flight a departure such that,
+for every plane, with the block $(f_1, \dots, f_j)$,
+$$g_1(C_I, o(f_1)) \le \mathrm{dep}(f_1),\qquad \mathrm{dep}(f_i) + \ell(f_i) + g_{i+1}(v(f_i),
+o(f_{i+1})) \le \mathrm{dep}(f_{i+1}) \quad (1 \le i < j),$$
+and $\mathrm{dep}(e^k_{i+1}) \le \mathrm{dep}(e^k_i) + \ell^k_i$ for every route $k$ and $1 \le i <
+m_k$; the plane arrives in $C_G$ at $\mathrm{dep}(f_j) + \ell(f_j) + g_{j+1}(v(f_j), C_G)$, and at
+$g_1(C_I, C_G)$ if its block is empty; the latest arrival and the makespan are defined as in
+Definition 5.23. The *precedence graph* of the system has a source $s$, a sink $s'$ and the flights as
+vertices, and the arcs
+
+* $e^k_{i+1} \to e^k_i$ of weight $-\ell^k_i$, for every route $k$ and $1 \le i < m_k$;
+* for every plane with the block $(f_1, \dots, f_j)$, $j \ge 1$: $s \to f_1$ of weight $g_1(C_I,
+  o(f_1))$, $f_i \to f_{i+1}$ of weight $\ell(f_i) + g_{i+1}(v(f_i), o(f_{i+1}))$, and $f_j \to s'$ of
+  weight $\ell(f_j) + g_{j+1}(v(f_j), C_G)$;
+* for every plane with an empty block: $s \to s'$ of weight $g_1(C_I, C_G)$.
+
+The system is *covered* if every flight of every route is in a block. The block system of a thread
+configuration of Definition 5.23, for given durations, has its routes, blocks, origins, destinations
+and durations, and $g_i(a, b) = h_{z_i}(a, b)$; its timetables and its precedence graph are those of
+Definitions 5.23 and 5.26. The block system of a thread configuration on a flight graph $U$
+(Definition 5.34) has its routes, blocks, origins, destinations and durations, and $g_i(a, b) =
+|W_i|$, the duration of the walk from $a$ with the landings of the way $W_i$; its timetables are those
+of Definition 5.34, and its precedence graph is *the precedence graph of the configuration on $U$*:
+the arcs of the routes, and for a plane with the block $(f_1, \dots, f_j)$ and the ways $W_1, \dots,
+W_{j+1}$ the arcs $s \to f_1$ of weight $|W_1|$, $f_i \to f_{i+1}$ of weight $\ell(f_i) + |W_{i+1}|$
+and $f_j \to s'$ of weight $\ell(f_j) + |W_{j+1}|$ (the arc $s \to s'$ of weight $|W_1|$ if the block
+is empty). Both systems are covered when the configuration is valid.
+
+::: {.node-lean}
+Lean: [`BlockSys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L69-L84), [`BlockSys.IsTimetable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L102-L108), [`BlockSys.makespan` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L114-L116), [`BlockSys.Covered` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L118-L119), [`BlockSys.arcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L135-L137), [`BlockSys.makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L309-L313), [`ThreadConfig.sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L74-L81), [`ThreadConfig.arcs_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L133-L136), [`GThreadConfig.sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L56-L64), [`GThreadConfig.arcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L66-L67), [`GThreadConfig.makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L73-L76)
+:::
+
+```{=html}
+<details class="node-more"><summary>In the note</summary>
+```
+
+theory note, §5 · ledger `def-graph-precedence`
+
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+In Lean the ways of a plane are numbered from 0, a block system reads the locations of a network
+(`Loc n`), and the number of cities $m_k - 1$ of a route is the field `rlen`. The duration $|W|$ of a
+way is read on the list of its landings (`pathDur`), a pair of locations without flight counting for
+0; a valid configuration has no such pair. On a flight graph the function $g_i$ does not depend on
+$b$.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `PNode.pot`, `BlockSys`, `BlockSys.BlockOK`, `BlockSys.blockArr`, `BlockSys.IsTimetable`,
+`BlockSys.arrival`, `BlockSys.makespan`, `BlockSys.Covered`, `BlockSys.threadArcs`,
+`BlockSys.blockArcs`, `BlockSys.arcs`, `BlockSys.lpTable`, `BlockSys.makespanLP`
+(Threads/BlockSystem.lean); `ThreadConfig.sys`, `ThreadConfig.isTimetable_sys`,
+`ThreadConfig.arrival_sys`, `ThreadConfig.makespan_sys`, `ThreadConfig.arcs_sys`,
+`ThreadConfig.makespanLP_sys`, `ThreadConfig.Valid.covered` (Threads/Precedence.lean);
+`GThreadConfig.sys`, `GThreadConfig.isTimetable_sys`, `GThreadConfig.arrival_sys`,
+`GThreadConfig.makespan_sys`, `GThreadConfig.Valid.covered`, `GThreadConfig.arcs`,
+`GThreadConfig.lpTable`, `GThreadConfig.makespanLP` (Threads/GraphPrecedence.lean).
+
+**Lean** `ZenoFront.BlockSys` [Lean definition]{.badge .ok}
+
+```lean
+/-- **A block system** for `p` planes and `r` routes: what the timetables of a thread
+configuration read. The flight `(κ, i)` is the `i`-th flight of route `κ`, counted from `0`, and
+route `κ` has the flights `(κ, 0), …, (κ, rlen κ)`. -/
+structure BlockSys (n p r : ℕ) where
+  /-- The number of cities of a route: it has one flight more. -/
+  rlen : Fin r → ℕ
+  /-- The block of a plane: the flights that it flies, in order. -/
+  block : Fin p → List (Fin r × ℕ)
+  /-- The origin of a flight. -/
+  orig : Fin r × ℕ → Loc n
+  /-- The destination of a flight. -/
+  dest : Fin r × ℕ → Loc n
+  /-- The duration of a flight. -/
+  len : Fin r × ℕ → ℕ
+  /-- The duration of the `j`-th way of plane `k`, from one location to another. -/
+  gap : Fin p → ℕ → Loc n → Loc n → ℕ
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 69–84](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L69-L84){.lean-src}
+
+**Lean** `ZenoFront.BlockSys.IsTimetable` [Lean definition]{.badge .ok}
+
+```lean
+/-- **A timetable**: departures that every plane can fly along its block, and such that every
+flight of a route leaves no later than the previous one arrives. -/
+structure IsTimetable (dep : Fin r × ℕ → ℕ) : Prop where
+  /-- Every plane can fly its block. -/
+  block : ∀ k, S.BlockOK dep k .ci 0 0 (S.block k)
+  /-- No thread waits forward. -/
+  thread : ∀ κ i, i < S.rlen κ → dep (κ, i + 1) ≤ dep (κ, i) + S.len (κ, i)
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 102–108](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L102-L108){.lean-src}
+
+**Lean** `ZenoFront.BlockSys.makespan` [Lean definition]{.badge .ok}
+
+```lean
+/-- The makespan: the least latest arrival over the timetables, `⊤` if there is none. -/
+noncomputable def makespan : WithTop ℕ :=
+  ⨅ dep : {dep // S.IsTimetable dep}, (S.arrival dep.1 : WithTop ℕ)
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 114–116](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L114-L116){.lean-src}
+
+**Lean** `ZenoFront.BlockSys.Covered` [Lean definition]{.badge .ok}
+
+```lean
+/-- Every flight of a route is in a block. -/
+def Covered : Prop := ∀ κ i, i ≤ S.rlen κ → ∃ k, (κ, i) ∈ S.block k
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 118–119](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L118-L119){.lean-src}
+
+**Lean** `ZenoFront.BlockSys.arcs` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The precedence graph** of a block system. -/
+def arcs : List (Arc (PNode r)) :=
+  S.threadArcs ++ (List.finRange p).flatMap fun k => S.blockArcs k .ci .src 0 0 (S.block k)
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 135–137](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L135-L137){.lean-src}
+
+**Lean** `ZenoFront.BlockSys.makespanLP` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The makespan as a longest walk**, computed: if the table is closed, its value at the sink
+(the largest weight of a walk from the source to the sink; `0` without plane), and `⊤`
+otherwise. -/
+def makespanLP : WithTop ℕ :=
+  if Closed S.arcs S.lpTable then (((S.lpTable .snk).unbotD 0).toNat : WithTop ℕ) else ⊤
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 309–313](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L309-L313){.lean-src}
+
+**Lean** `ZenoFront.ThreadConfig.sys` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The block system of a configuration on a network**: the duration of a way is `h`. -/
+def sys : BlockSys n p r where
+  rlen κ := (K.route κ).length
+  block := K.block
+  orig := K.orig
+  dest := K.dest
+  len := K.len N
+  gap k j a b := N.hop (K.via k j) a b
+```
+
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 74–81](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L74-L81){.lean-src}
+
+**Lean** `ZenoFront.ThreadConfig.arcs_sys` [machine-checked]{.badge .ok}
+
+```lean
+/-- The precedence graph of a configuration is that of its block system. -/
+theorem arcs_sys : (K.sys N).arcs = K.arcs N := …
+```
+
+[`lean/ZenoFront/Threads/Precedence.lean`, lines 133–136](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L133-L136){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.sys` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The block system of a configuration on a flight graph**: the duration of a way is the
+flight time of its simple path. -/
+def sys : BlockSys n p r where
+  rlen κ := (K.route κ).length
+  block := K.block
+  orig := K.orig
+  dest := K.dest
+  len := K.len U
+  gap k j a _ := pathDur U (a :: K.way k j)
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 56–64](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L56-L64){.lean-src}
+
+**Lean** `ZenoFront.GThreadConfig.arcs` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The precedence graph** of a configuration on a flight graph. -/
+def arcs : List (Arc (PNode r)) := (K.sys U).arcs
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 66–67](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L66-L67){.lean-src}
+
+**Lean** `ZenoFront.GThreadConfig.makespanLP` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The makespan as a longest walk**, computed: if the table is closed, its value at the sink
+(the largest weight of a walk from the source to the sink; `0` without plane), and `⊤`
+otherwise. -/
+def makespanLP : WithTop ℕ := (K.sys U).makespanLP
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 73–76](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L73-L76){.lean-src}
+
+::: {.node-lean}
+Further declarations: [`PNode.pot` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L63-L67), [`BlockSys.BlockOK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L90-L95), [`BlockSys.blockArr` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L97-L100), [`BlockSys.arrival` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L110-L112), [`BlockSys.threadArcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L123-L126), [`BlockSys.blockArcs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L128-L133), [`BlockSys.lpTable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L305-L307), [`ThreadConfig.isTimetable_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L117-L120), [`ThreadConfig.arrival_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L122-L123), [`ThreadConfig.makespan_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L125-L131), [`ThreadConfig.makespanLP_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L141-L142), [`ThreadConfig.Valid.covered` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Precedence.lean#L144-L147), [`GThreadConfig.isTimetable_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L94-L97), [`GThreadConfig.arrival_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L99-L100), [`GThreadConfig.makespan_sys` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L102-L108), [`GThreadConfig.Valid.covered` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L110-L113), [`GThreadConfig.lpTable` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L69-L71)
+:::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Theorem 5.41 (the makespan on a flight graph is a longest walk) {#node-theorem-5-41}
+
+::: {.node-badge}
+[machine-checked]{.badge .ok}
+:::
+
+::: {.node-body}
+**Theorem 5.41 (the makespan on a flight graph is a longest walk).** Let $A$ be the list of the arcs
+of the precedence graph of a block system and $D = D_{|A|}$ its table from $s$ after $|A|$ rounds
+(Definition 5.26).
+
+(a) Departures $\mathrm{dep}$ are a timetable of the system with every plane in $C_G$ by $M$ iff the
+values $x(s) = 0$, $x(f) = \mathrm{dep}(f)$, $x(s') = M$ satisfy $x(u) + w \le x(v)$ for every arc $(u,
+v, w)$.
+
+Let the system be covered.
+
+(b) It has a timetable iff no closed walk of the graph has a positive weight, iff $D$ is closed.
+
+(c) Its makespan is $D(s')$ if $D$ is closed (0 if moreover $p = 0$), and $\infty$ otherwise.
+
+(d) If it has a timetable and $p \ge 1$, its makespan is the largest weight of a walk from $s$ to
+$s'$.
+
+In particular (a) holds for every thread configuration on a flight graph $U$ and (b), (c), (d) for
+every configuration that is valid on $U$, with the precedence graph of Definition 5.40: its makespan
+is computed by $|A|$ rounds of the Bellman–Ford iteration. Theorem 5.27 is the same statement for the
+block system of a configuration of Definition 5.23.
+
+::: {.node-lean}
+Lean: [`BlockSys.feasible_pot_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L257-L279), [`BlockSys.Covered.exists_isTimetable_iff_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L379-L386), [`BlockSys.Covered.exists_isTimetable_iff_closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L388-L392), [`BlockSys.Covered.makespan_eq_makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L405-L419), [`BlockSys.Covered.isGreatest_weight_of_makespan_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L421-L437), [`GThreadConfig.feasible_pot_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L117-L125), [`GThreadConfig.Valid.exists_isTimetable_iff_noPosCycle` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L135-L140), [`GThreadConfig.Valid.exists_isTimetable_iff_closed` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L142-L146), [`GThreadConfig.Valid.makespan_eq_makespanLP` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L148-L154), [`GThreadConfig.Valid.isGreatest_weight_of_makespan_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L156-L162)
+:::
+
+```{=html}
+<details class="node-more"><summary>Proof</summary>
+```
+
+theory note, §5 · ledger `thm-graph-longest-walk`
+
+*Proof.* The proof of Theorem 5.27 reads the configuration only through its block system. (a) The
+arcs of a route are its inequalities, and along a block the arcs are the block inequalities with $g$,
+the last one saying that the plane is in $C_G$ by $x(s')$ (`BlockSys.blockArcs_iff`). (b), (c), (d) As
+in Theorem 5.27, with the facts on difference constraints proved there (Threads/LongestPath.lean,
+unchanged): a timetable is a solution, so no closed walk is positive and $D$ is closed; no arc enters
+$s$, so $D(s) = 0$; a closed $D$ is finite along every block, hence at every flight because the system
+is covered, and at $s'$ if there is a plane; it is nonnegative at the flights, and by (a) it is a
+timetable with every plane in $C_G$ by $D(s')$; and $D(s') \le M$ for the latest arrival $M$ of every
+timetable. For a configuration on $U$: its timetables, latest arrivals and makespan are those of its
+block system, by induction along the blocks (`GThreadConfig.blockOK_sys`,
+`GThreadConfig.blockArr_sys`), and a valid configuration is covered since its blocks partition the
+flights. $\square$
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+The proofs of Theorem 5.27 in Threads/Precedence.lean are now these: the precedence graph of
+Definition 5.26 is the graph of the block system of the configuration (`ThreadConfig.arcs_sys`), and
+each statement of Theorem 5.27 is read from the one above. Its statements and the definitions
+`ThreadConfig.arcs` and `ThreadConfig.makespanLP` are unchanged. As for Theorem 5.27, (b) and (d) are
+about walks.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `BlockSys.feasible_pot_iff`, `BlockSys.Covered.exists_isTimetable_of_feasible`,
+`BlockSys.Covered.exists_isTimetable_iff_noPosCycle`,
+`BlockSys.Covered.exists_isTimetable_iff_closed`, `BlockSys.Covered.makespan_eq_makespanLP`,
+`BlockSys.Covered.isGreatest_weight_of_makespan_eq` (Threads/BlockSystem.lean);
+`GThreadConfig.feasible_pot_iff`, `GThreadConfig.Valid.exists_isTimetable_of_feasible`,
+`GThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`,
+`GThreadConfig.Valid.exists_isTimetable_iff_closed`, `GThreadConfig.Valid.makespan_eq_makespanLP`,
+`GThreadConfig.Valid.isGreatest_weight_of_makespan_eq` (Threads/GraphPrecedence.lean).
+
+**Lean** `ZenoFront.BlockSys.feasible_pot_iff` [machine-checked]{.badge .ok}
+
+```lean
+/-- **Timetables are the solutions of the precedence graph**: departures are a timetable with
+every plane in `C_G` by `M` iff, with `0` at the source and `M` at the sink, they satisfy the
+constraints of the arcs. -/
+theorem feasible_pot_iff (dep : Fin r × ℕ → ℕ) (M : ℤ) :
+    LongestPath.Feasible S.arcs (PNode.pot dep M) ↔
+      S.IsTimetable dep ∧ ∀ k, (S.blockArr dep k .ci 0 0 (S.block k) : ℤ) ≤ M := …
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 257–279](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L257-L279){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.BlockSys.Covered.exists_isTimetable_iff_noPosCycle` [machine-checked]{.badge .ok}
+
+```lean
+/-- **A covered system has a timetable iff no closed walk of its precedence graph has a positive
+weight.** -/
+theorem Covered.exists_isTimetable_iff_noPosCycle (hS : S.Covered) :
+    (∃ dep, S.IsTimetable dep) ↔ NoPosCycle S.arcs := …
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 379–386](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L379-L386){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.BlockSys.Covered.exists_isTimetable_iff_closed` [machine-checked]{.badge .ok}
+
+```lean
+/-- A covered system has a timetable iff its table is closed, which is decidable. -/
+theorem Covered.exists_isTimetable_iff_closed (hS : S.Covered) :
+    (∃ dep, S.IsTimetable dep) ↔ Closed S.arcs S.lpTable := …
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 388–392](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L388-L392){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.BlockSys.Covered.makespan_eq_makespanLP` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The makespan is a longest walk, computed.** The makespan of a covered system, the least
+latest arrival over its timetables, is the value that the Bellman–Ford iteration gives: the
+value of the closed table at the sink, and `⊤` if the table is not closed. -/
+theorem Covered.makespan_eq_makespanLP (hS : S.Covered) : S.makespan = S.makespanLP := …
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 405–419](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L405-L419){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.BlockSys.Covered.isGreatest_weight_of_makespan_eq` [machine-checked]{.badge .ok}
+
+```lean
+/-- **A finite makespan is the largest weight of a walk from the source to the sink** of the
+precedence graph, for a covered system with at least one plane. -/
+theorem Covered.isGreatest_weight_of_makespan_eq (hS : S.Covered) (hp : 0 < p) {M : ℕ}
+    (h : S.makespan = M) :
+    IsGreatest {w | ∃ l, IsWalk S.arcs .src l .snk ∧ weight l = w} (M : ℤ) := …
+```
+
+[`lean/ZenoFront/Threads/BlockSystem.lean`, lines 421–437](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L421-L437){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.feasible_pot_iff` [machine-checked]{.badge .ok}
+
+```lean
+/-- **Timetables are the solutions of the precedence graph**: departures are a timetable with
+every plane in `C_G` by `M` iff, with `0` at the source and `M` at the sink, they satisfy the
+constraints of the arcs. -/
+theorem feasible_pot_iff (dep : Fin r × ℕ → ℕ) (M : ℤ) :
+    LongestPath.Feasible (K.arcs U) (PNode.pot dep M) ↔
+      K.IsTimetable U dep ∧ ∀ k, (K.blockArr U dep k .ci 0 0 (K.block k) : ℤ) ≤ M := …
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 117–125](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L117-L125){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.Valid.exists_isTimetable_iff_noPosCycle` [machine-checked]{.badge .ok}
+
+```lean
+/-- **A valid configuration has a timetable iff no closed walk of its precedence graph has a
+positive weight.** -/
+theorem Valid.exists_isTimetable_iff_noPosCycle (hK : K.Valid U) :
+    (∃ dep, K.IsTimetable U dep) ↔ NoPosCycle (K.arcs U) := …
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 135–140](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L135-L140){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.Valid.exists_isTimetable_iff_closed` [machine-checked]{.badge .ok}
+
+```lean
+/-- A valid configuration has a timetable iff its table is closed, which is decidable. -/
+theorem Valid.exists_isTimetable_iff_closed (hK : K.Valid U) :
+    (∃ dep, K.IsTimetable U dep) ↔ Closed (K.arcs U) (K.lpTable U) := …
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 142–146](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L142-L146){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.Valid.makespan_eq_makespanLP` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The makespan is a longest walk, computed.** The makespan of a valid configuration on a
+flight graph, the least latest arrival over its timetables, is the value that the Bellman–Ford
+iteration gives: the value of the closed table at the sink, and `⊤` if the table is not
+closed. -/
+theorem Valid.makespan_eq_makespanLP (hK : K.Valid U) : K.makespan U = K.makespanLP U := …
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 148–154](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L148-L154){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.Valid.isGreatest_weight_of_makespan_eq` [machine-checked]{.badge .ok}
+
+```lean
+/-- **A finite makespan is the largest weight of a walk from the source to the sink** of the
+precedence graph, for a valid configuration with at least one plane. -/
+theorem Valid.isGreatest_weight_of_makespan_eq (hK : K.Valid U) (hp : 0 < p) {M : ℕ}
+    (h : K.makespan U = M) :
+    IsGreatest {w | ∃ l, IsWalk (K.arcs U) .src l .snk ∧ weight l = w} (M : ℤ) := …
+```
+
+[`lean/ZenoFront/Threads/GraphPrecedence.lean`, lines 156–162](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L156-L162){.lean-src} (statement only; the proof is elided)
+
+::: {.node-lean}
+Further declarations: [`BlockSys.Covered.exists_isTimetable_of_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/BlockSystem.lean#L281-L299), [`GThreadConfig.Valid.exists_isTimetable_of_feasible` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphPrecedence.lean#L127-L133)
+:::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Theorem 5.42 (the thread configurations on a flight graph form a finite family) {#node-theorem-5-42}
+
+::: {.node-badge}
+[machine-checked]{.badge .ok}
+:::
+
+::: {.node-body}
+**Theorem 5.42 (the thread configurations on a flight graph form a finite family).** Let $U$ be a
+flight graph with $n$ central vertices, and $p, r \ge 0$.
+
+(a) For two locations $a$ and $b$, the list of simple paths of Definition 5.8, computed by a search
+from $a$ that never returns to a visited location and stops at $b$, contains exactly the simple paths
+of $U$ from $a$ to $b$: every list of it is $a$ followed by the landings of a simple path of $U$ from
+$a$ that ends in $b$, and every such simple path is in it. A simple path has at most $n + 1$ flights.
+
+Let $\mathcal L_U$ be the list of the configurations obtained from: a list of $r$ *return routes of
+$U$*, lists of distinct cities $y_1, \dots, y_{m-1}$, $m \ge 1$, such that $C_G \to y_1$, …, $y_{m-1}
+\to C_I$ are flights of $U$; an order of all their flights; a cut of this order into $p$ consecutive
+blocks, in the order of the planes; and, for every plane, with the block $(f_1, \dots, f_j)$, a
+simple path of $U$ for each of its ways $W_1, \dots, W_{j+1}$, taken in the lists of (a) between the
+ends that Definition 5.34 prescribes.
+
+(b) Every configuration of $\mathcal L_U$ is valid on $U$, and every configuration that is valid on
+$U$ has the routes, the blocks and, for every plane with a block of $j$ flights, the first $j + 1$ ways
+of a configuration of $\mathcal L_U$. Two such configurations have the same timetables, latest
+arrivals, makespan, landings and cost, and one is valid on $U$ iff the other is.
+
+(c) $\mathcal T_U$ is the set of the points of the configurations of $\mathcal L_U$, and the list
+$\mathcal F_{\mathcal L_U}$ of the minimal points among the points (cost, makespan) of the
+configurations of $\mathcal L_U$ that have a timetable, the makespan being computed by Theorem
+5.41(c), is the Pareto front of $\mathcal T_U$.
+
+(d) If the flights of duration 0 between different locations of $U$ form no closed walk, $\mathcal
+F_{\mathcal L_U}$ is the Pareto front of $\mathcal A_U$ for $p$ planes and $t = p + r$ passengers. In
+particular, for a network $N$ whose flights of duration 0 between different locations form no closed
+walk, without (AΔ) and without (T), the front of $N$ for $t = p + r$ is the list $\mathcal
+F_{\mathcal L_U}$ of its flight graph $U$.
+
+::: {.node-lean}
+Lean: [`mem_simplePaths` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L134-L140), [`GThreadConfig.enum` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L416-L423), [`GThreadConfig.valid_of_mem_enum` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L425-L441), [`GThreadConfig.Valid.exists_mem_enum` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L443-L472), [`gThreadPoints_eq_enum` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L478-L489), [`gThreadFront` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L519-L522), [`isParetoFront_gThreadPoints_gThreadFront` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L533-L538), [`isParetoFront_gAchievable_gThreadFront` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L540-L547), [`isParetoFront_achievable_gThreadFront` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L555-L564)
+:::
+
+```{=html}
+<details class="node-more"><summary>Proof</summary>
+```
+
+theory note, §5 · ledger `thm-graph-thread-finite`
+
+*Proof.* (a) The search from $x$ with the visited locations $S$ and a bound $f$ on the number of
+vertices lists the paths $x, x_1, \dots, x_m$ from $x$ to $b$ with $m < f$ whose landings avoid $S$,
+by induction on $f$. If $x = b$ the only simple path from $b$ to $b$ has no flight, since a walk with a
+flight ends at one of its landings, which differ from $b$. If $x \ne b$ a simple path has a first
+flight $x \to y$, with $y \notin S$ and $y \ne x$, and the rest is a simple path from $y$ whose landings
+avoid $S$ and $x$; conversely a listed path from $y$ avoiding $S \cup \{x\}$, after the flight $x \to
+y$, is a simple path from $x$. The locations of a simple path are distinct and there are $n + 2$
+locations, so the bound $f = n + 2$ of Definition 5.8 loses no path. (b) A route of a valid
+configuration is a return route of $U$: its cities are distinct, at most $n$ of them, and its flights
+are flights of $U$. The blocks, one after the other, are an order of all the flights, cut into $p$
+pieces. By (a) the ways of a plane of a valid configuration are in the lists, and a choice in the
+lists is made of simple paths between the right ends, by induction along the block. The validity of
+the ways, the timetables, the arrivals and the landings of a plane read its $i$-th way only for $i$ at
+most the length of its block plus one. (c) By (b), Theorem 5.41(c) and the fact that the makespan is
+attained (Definition 5.34); the minimal points of a finite list are computed as in Theorem 5.28. (d)
+Corollary 5.37. $\square$
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+A return route of $U$ is a simple path of $U$ from $C_G$ to $C_I$: such a path passes through distinct
+cities, the two hubs being its ends. Lean lists the routes as the lists of distinct cities whose
+flights are flights of $U$ (`GThreadConfig.routeLists`), and the ways from `simplePaths`; that the two
+descriptions of the routes agree is not a Lean theorem. No route and no way needs a city where a list
+is too short, so, unlike $\mathcal L$ of Theorem 5.28, $\mathcal L_U$ is defined for $n = 0$ too. The
+list $\mathcal L_U$ depends on the flights of $U$ and not on their durations, which enter with the
+makespans. Its size is not bounded here.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `walkEnd_mem`, `FlightGraph.IsWay.eq_nil`, `mem_simplePathsFrom`,
+`FlightGraph.IsWay.length_lt`, `mem_simplePaths`, `wayLists`, `mem_wayLists`, `mem_prodLists`,
+`GThreadConfig.Agree`, `GThreadConfig.Agree.valid_iff`, `GThreadConfig.Agree.isTimetable_iff`,
+`GThreadConfig.Agree.arrival_eq`, `GThreadConfig.Agree.landings_eq`,
+`GThreadConfig.Agree.makespan_eq`, `GThreadConfig.skelOf`, `GThreadConfig.ofLists`,
+`GThreadConfig.RouteOK`, `GThreadConfig.routeLists`, `GThreadConfig.mem_routeLists`,
+`GThreadConfig.flight_iff_routeOK`, `GThreadConfig.wayChoices`,
+`GThreadConfig.waysOK_of_mem_wayChoices`, `GThreadConfig.mem_wayChoices_of_waysOK`,
+`GThreadConfig.enum`, `GThreadConfig.valid_of_mem_enum`, `GThreadConfig.Valid.exists_mem_enum`,
+`gThreadPoints_eq_enum`, `gThreadPointList`, `mem_gThreadPointList`, `gThreadFront`,
+`isParetoFront_gThreadMakespanPoints_gThreadFront`, `isParetoFront_gThreadPoints_gThreadFront`,
+`isParetoFront_gAchievable_gThreadFront`, `isParetoFront_gAchievable_gThreadFront_of_positive`,
+`isParetoFront_achievable_gThreadFront` (Threads/GraphFinite.lean).
+
+**Lean** `ZenoFront.mem_simplePaths` [machine-checked]{.badge .ok}
+
+```lean
+/-- **`simplePaths` is sound and complete**: its lists are the simple paths of the graph from
+`a` to `b`, by their vertices, all of them. -/
+theorem mem_simplePaths {U : FlightGraph n} {a b : Loc n} {l : List (Loc n)} :
+    l ∈ simplePaths U a b ↔ ∃ w, l = a :: w ∧ U.IsWay a w b := …
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 134–140](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L134-L140){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.enum` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The list of the thread configurations on a flight graph** for `p` planes and `r` routes:
+every list of `r` return routes of the graph, every order of their flights, every way to cut it
+into `p` blocks, and every choice of a simple path of the graph for every way. -/
+def enum (U : FlightGraph n) (p r : ℕ) : List (GThreadConfig n p r) :=
+  (listsOfLength (routeLists U) r).flatMap fun R =>
+    (skelOf (r := r) R).flights.permutations'.flatMap fun π =>
+      (splits p π).flatMap fun B =>
+        (prodLists (B.map fun b => wayChoices U (skelOf R) .ci b)).map fun W => ofLists R B W
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 416–423](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L416-L423){.lean-src}
+
+**Lean** `ZenoFront.GThreadConfig.valid_of_mem_enum` [machine-checked]{.badge .ok}
+
+```lean
+/-- **Every listed configuration is valid on the graph.** -/
+theorem valid_of_mem_enum {U : FlightGraph n} {K : GThreadConfig n p r} (h : K ∈ enum U p r) :
+    K.Valid U := …
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 425–441](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L425-L441){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.Valid.exists_mem_enum` [machine-checked]{.badge .ok}
+
+```lean
+/-- **Every valid configuration on the graph agrees with a listed one.** -/
+theorem Valid.exists_mem_enum {U : FlightGraph n} {K : GThreadConfig n p r} (hK : K.Valid U) :
+    ∃ K' ∈ enum U p r, K.Agree K' := …
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 443–472](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L443-L472){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.gThreadPoints_eq_enum` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The points of the thread configurations on a flight graph are those of the listed
+ones.** -/
+theorem gThreadPoints_eq_enum (U : FlightGraph n) (c : Fin n → ℕ) :
+    gThreadPoints U c p r = {x | ∃ K ∈ GThreadConfig.enum U p r, ∃ dep, K.IsTimetable U dep ∧
+      (K.cost c, K.arrival U dep) = x} := …
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 478–489](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L478-L489){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.gThreadFront` [Lean definition]{.badge .ok}
+
+```lean
+/-- **The front of the thread configurations on a flight graph, computed**: the minimal points
+(cost, makespan) of the listed configurations. -/
+def gThreadFront (U : FlightGraph n) (c : Fin n → ℕ) (p r : ℕ) : List (ℕ × ℕ) :=
+  minimalList (gThreadPointList U c p r)
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 519–522](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L519-L522){.lean-src}
+
+**Lean** `ZenoFront.isParetoFront_gThreadPoints_gThreadFront` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The computed front is the Pareto front of the thread configurations on the graph**, for
+every flight graph: the family is finite and its front is the list `gThreadFront`. -/
+theorem isParetoFront_gThreadPoints_gThreadFront (U : FlightGraph n) (c : Fin n → ℕ) :
+    IsParetoFront (gThreadPoints U c p r) (gThreadFront U c p r) := …
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 533–538](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L533-L538){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.isParetoFront_gAchievable_gThreadFront` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of a flight graph for `t = p + r`, computed.** If the flights of duration `0`
+between different locations form no closed walk, the Pareto front of the feasible plans of the
+flight graph with `p` planes and `p + r` passengers is the list `gThreadFront`. The graph may be
+directed, lack any flight and have flights between the hubs. -/
+theorem isParetoFront_gAchievable_gThreadFront {U : FlightGraph n} (hZ : U.ZeroAcyclic)
+    (c : Fin n → ℕ) : IsParetoFront (gAchievable U c (p + r) p) (gThreadFront U c p r) := …
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 540–547](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L540-L547){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.isParetoFront_achievable_gThreadFront` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of a network for `t = p + r`, computed, without triangle inequality.** If the
+flights of duration `0` between different locations form no closed walk, the Pareto front of
+the feasible plans of a network with `p` planes and `p + r` passengers is the list
+`gThreadFront` of its flight graph. Neither (AΔ) nor the hub triangles (T) are assumed; the ways
+are the simple paths of the complete network. -/
+theorem isParetoFront_achievable_gThreadFront {N : Network n} (hZ : N.ZeroAcyclic)
+    (c : Fin n → ℕ) :
+    IsParetoFront (achievable N c (p + r) p) (gThreadFront N.toGraph c p r) := …
+```
+
+[`lean/ZenoFront/Threads/GraphFinite.lean`, lines 555–564](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L555-L564){.lean-src} (statement only; the proof is elided)
+
+::: {.node-lean}
+Further declarations: [`walkEnd_mem` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L61-L64), [`FlightGraph.IsWay.eq_nil` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L66-L72), [`mem_simplePathsFrom` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L74-L124), [`FlightGraph.IsWay.length_lt` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L126-L132), [`wayLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L142-L144), [`mem_wayLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L146-L153), [`mem_prodLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L157-L167), [`GThreadConfig.Agree` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L184-L193), [`GThreadConfig.Agree.valid_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L228-L242), [`GThreadConfig.Agree.isTimetable_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L272-L286), [`GThreadConfig.Agree.arrival_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L288-L294), [`GThreadConfig.Agree.landings_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L296-L301), [`GThreadConfig.Agree.makespan_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L306-L315), [`GThreadConfig.skelOf` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L321-L324), [`GThreadConfig.ofLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L326-L332), [`GThreadConfig.RouteOK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L334-L337), [`GThreadConfig.routeLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L342-L346), [`GThreadConfig.mem_routeLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L348-L354), [`GThreadConfig.flight_iff_routeOK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L362-L373), [`GThreadConfig.wayChoices` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L375-L381), [`GThreadConfig.waysOK_of_mem_wayChoices` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L383-L401), [`GThreadConfig.mem_wayChoices_of_waysOK` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L403-L414), [`gThreadPointList` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L491-L495), [`mem_gThreadPointList` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L497-L517), [`isParetoFront_gThreadMakespanPoints_gThreadFront` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L524-L531), [`isParetoFront_gAchievable_gThreadFront_of_positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/GraphFinite.lean#L549-L553)
+:::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Example 5.43 (fronts of three flight graphs, computed from the family) {#node-example-5-43}
+
+::: {.node-badge}
+[machine-checked]{.badge .ok}
+:::
+
+::: {.node-body}
+**Example 5.43 (fronts of three flight graphs, computed from the family).** (a) Let $U$ be the path
+$C_I$–$a$–$b$–$C_G$ of Example 5.9 (durations 1, 2, 1, $c_a = c_b = 1$). It has one return route, $C_G
+\to b \to a \to C_I$, and one simple path between two locations. With one route, $\mathcal L_U$ has 6,
+24 and 60 configurations for one, two and three planes, and $\mathcal F_{\mathcal L_U}$ is $[(6,
+12)]$, $[(8, 8)]$ and $[(10, 8)]$. So, by Theorem 5.42(d), the front of all the feasible plans of the
+path is $\{(6, 12)\}$ for one plane and two passengers, $\{(8, 8)\}$ for two planes and three
+passengers, the point of Example 5.9, and $\{(10, 8)\}$ for three planes and four passengers.
+
+(b) Let $U$ be the graph of Example 5.39(b): one city of cost 4, the flights $C_I$–1 and 1–$C_G$ of
+duration 1 and the flight $C_I$–$C_G$ of duration 3, in both directions. It has two return routes, the
+flight $C_G \to C_I$ and $C_G \to 1 \to C_I$. With one route, $\mathcal L_U$ has 16 configurations for
+one plane and 96 for two, and the front of all the feasible plans is $\{(0, 9), (4, 8), (8, 7), (12,
+6)\}$ for one plane and two passengers and $\{(0, 9), (4, 8), (8, 5), (16, 4)\}$ for two planes and
+three passengers.
+
+(c) Let $U$ be the directed graph on two cities with the flights $C_I \to 1$, $C_G \to 2$, $2 \to C_I$
+and $2 \to 1$ of duration 1, $1 \to C_G$ of duration 2 and $C_G \to C_I$ of duration 4, and $c = (2,
+3)$. No flight has a return flight. It has two return routes, the flight $C_G \to C_I$ and $C_G \to 2
+\to C_I$. With one route, $\mathcal L_U$ has 4 configurations for one plane and 12 for two, and the
+front of all the feasible plans is $\{(4, 10), (7, 8)\}$ for one plane and two passengers and $\{(6,
+10), (9, 8)\}$ for two planes and three passengers.
+
+::: {.node-lean}
+Lean: [`GraphThreads.Path.isParetoFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L73-L75), [`GraphThreads.Path.isParetoFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L77-L80), [`GraphThreads.Path.isParetoFront_three` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L82-L84), [`GraphThreads.HubFlight.isParetoFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L106-L109), [`GraphThreads.HubFlight.isParetoFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L111-L115), [`GraphThreads.OneWay.isParetoFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L160-L162), [`GraphThreads.OneWay.isParetoFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L164-L166)
+:::
+
+```{=html}
+<details class="node-more"><summary>Proof</summary>
+```
+
+theory note, §5 · ledger `ex-graph-front-computed`
+
+*Proof.* Every flight of the three graphs between two different locations lasts at least 1. The
+kernel evaluates the lists, the tables and the minimal points (`decide +kernel`, no compiled
+evaluation), and Theorem 5.42(d) applies. $\square$
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+The lists are written in the order in which the computation returns them: $[(0, 9), (4, 8), (12, 6),
+(8, 7)]$ and $[(0, 9), (4, 8), (16, 4), (8, 5)]$ in (b). The sizes of the lists are decided by the
+kernel too.
+
+*What the kernel does not evaluate.* The same computation, compiled, returns $[(12, 8)]$ for four
+planes and five passengers on the path (120 configurations) and $[(0, 9), (4, 8), (16, 4), (8, 5)]$
+for three planes and four passengers on the graph of (b) (384 configurations): these two values are
+evaluations (`#eval gThreadFront U c p 1`), not machine-checked. With two return routes the list of
+the path has 720 configurations for one plane and 5,040 for two, by the same evaluation. For one
+plane and three passengers the compiled code returns $[(10, 20)]$ after about five minutes; this is
+an evaluation too. It was not run for two planes, and the kernel was not asked for either. The time
+goes into the tables: the table $D_k$ of Definition 5.26 is defined as a function of the vertex,
+evaluated again at every use, so its cost grows exponentially with the number of rounds, which is the
+number of arcs of the precedence graph: 11 for one plane and the two routes of the path, against 7
+for two planes and one route. A table kept as a list, proved equal to $D_k$, would remove this limit;
+it is not written.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `GraphThreads.Path.length_enum_one`, `GraphThreads.Path.length_enum_two`,
+`GraphThreads.Path.length_enum_three`, `GraphThreads.Path.gThreadFront_one`, `GraphThreads.Path.gThreadFront_two`,
+`GraphThreads.Path.gThreadFront_three`, `GraphThreads.Path.isParetoFront_one`,
+`GraphThreads.Path.isParetoFront_two`, `GraphThreads.Path.isParetoFront_three`,
+`GraphThreads.HubFlight.length_enum_one`, `GraphThreads.HubFlight.length_enum_two`,
+`GraphThreads.HubFlight.gThreadFront_one`,
+`GraphThreads.HubFlight.gThreadFront_two`, `GraphThreads.HubFlight.isParetoFront_one`,
+`GraphThreads.HubFlight.isParetoFront_two`, `GraphThreads.OneWay.U`, `GraphThreads.OneWay.c`,
+`GraphThreads.OneWay.U_positive`, `GraphThreads.OneWay.U_oneWay`,
+`GraphThreads.OneWay.routeLists_eq`, `GraphThreads.OneWay.length_enum_one`,
+`GraphThreads.OneWay.length_enum_two`, `GraphThreads.OneWay.gThreadFront_one`, `GraphThreads.OneWay.gThreadFront_two`,
+`GraphThreads.OneWay.isParetoFront_one`, `GraphThreads.OneWay.isParetoFront_two`
+(Examples/GraphFronts.lean).
+
+**Lean** `ZenoFront.GraphThreads.Path.isParetoFront_one` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of the path of Example 5.9 with one plane and two passengers.** -/
+theorem isParetoFront_one : IsParetoFront (gAchievable U c (1 + 1) 1) [(6, 12)] := …
+```
+
+[`lean/ZenoFront/Examples/GraphFronts.lean`, lines 73–75](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L73-L75){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GraphThreads.Path.isParetoFront_two` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of the path of Example 5.9 with two planes and three passengers** is the point
+`(8, 8)` of the example. -/
+theorem isParetoFront_two : IsParetoFront (gAchievable U c (2 + 1) 2) [(8, 8)] := …
+```
+
+[`lean/ZenoFront/Examples/GraphFronts.lean`, lines 77–80](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L77-L80){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GraphThreads.Path.isParetoFront_three` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of the path of Example 5.9 with three planes and four passengers.** -/
+theorem isParetoFront_three : IsParetoFront (gAchievable U c (3 + 1) 3) [(10, 8)] := …
+```
+
+[`lean/ZenoFront/Examples/GraphFronts.lean`, lines 82–84](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L82-L84){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GraphThreads.HubFlight.isParetoFront_one` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of the graph with a flight between the hubs, one plane and two passengers.** -/
+theorem isParetoFront_one :
+    IsParetoFront (gAchievable U c (1 + 1) 1) [(0, 9), (4, 8), (12, 6), (8, 7)] := …
+```
+
+[`lean/ZenoFront/Examples/GraphFronts.lean`, lines 106–109](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L106-L109){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GraphThreads.HubFlight.isParetoFront_two` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of the graph with a flight between the hubs, two planes and three
+passengers.** -/
+theorem isParetoFront_two :
+    IsParetoFront (gAchievable U c (2 + 1) 2) [(0, 9), (4, 8), (16, 4), (8, 5)] := …
+```
+
+[`lean/ZenoFront/Examples/GraphFronts.lean`, lines 111–115](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L111-L115){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GraphThreads.OneWay.isParetoFront_one` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of the directed graph with one plane and two passengers.** -/
+theorem isParetoFront_one : IsParetoFront (gAchievable U c (1 + 1) 1) [(4, 10), (7, 8)] := …
+```
+
+[`lean/ZenoFront/Examples/GraphFronts.lean`, lines 160–162](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L160-L162){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GraphThreads.OneWay.isParetoFront_two` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The front of the directed graph with two planes and three passengers.** -/
+theorem isParetoFront_two : IsParetoFront (gAchievable U c (2 + 1) 2) [(6, 10), (9, 8)] := …
+```
+
+[`lean/ZenoFront/Examples/GraphFronts.lean`, lines 164–166](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L164-L166){.lean-src} (statement only; the proof is elided)
+
+::: {.node-lean}
+Further declarations: [`GraphThreads.Path.length_enum_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L52-L52), [`GraphThreads.Path.length_enum_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L54-L54), [`GraphThreads.Path.length_enum_three` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L56-L56), [`GraphThreads.Path.gThreadFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L59-L61), [`GraphThreads.Path.gThreadFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L64-L66), [`GraphThreads.Path.gThreadFront_three` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L69-L71), [`GraphThreads.HubFlight.length_enum_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L90-L90), [`GraphThreads.HubFlight.length_enum_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L92-L92), [`GraphThreads.HubFlight.gThreadFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L95-L98), [`GraphThreads.HubFlight.gThreadFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L101-L104), [`GraphThreads.OneWay.U` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L121-L132), [`GraphThreads.OneWay.c` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L134-L135), [`GraphThreads.OneWay.U_positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L137-L137), [`GraphThreads.OneWay.U_oneWay` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L139-L141), [`GraphThreads.OneWay.routeLists_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L143-L144), [`GraphThreads.OneWay.length_enum_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L146-L146), [`GraphThreads.OneWay.length_enum_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L148-L148), [`GraphThreads.OneWay.gThreadFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L151-L153), [`GraphThreads.OneWay.gThreadFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L156-L158)
 :::
 
 
