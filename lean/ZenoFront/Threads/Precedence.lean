@@ -10,8 +10,9 @@ public import ZenoFront.Threads.BlockSystem
 # The makespan of a thread configuration is a longest walk
 
 The timetables of a thread configuration are the solutions of a system of difference
-constraints (Definition 2.1 of `doc/theory/thread-configurations.md`, "the makespan is a longest
-path"). The *precedence graph* has a source, a sink and the flights as vertices, and the arcs
+constraints (Definition 5.26 of the note; in Definition 2.1 of
+`doc/theory/thread-configurations.md`, "the makespan is a longest path"). The *precedence graph* has
+a source, a sink and the flights as vertices, and the arcs
 
 * `e_{i+1} → e_i` of weight `-ℓ_i` along every route (the thread does not wait forward);
 * for the block `(f₁, …, f_j)` of a plane: source `→ f₁` of weight `h(C_I, o(f₁))`,

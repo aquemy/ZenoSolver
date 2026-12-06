@@ -18,8 +18,8 @@ Here the kernel evaluates both.
   timetable of them arrives earlier than the ones given there.
 * On the instance of Example 5.10 of the note (two crossed cities), the kernel lists the `224`
   configurations for one plane and one route, computes the makespan of each, and returns the
-  front `[(3, 12)]`. With Corollary 3.3 this is the front of all feasible plans with one plane
-  and two passengers.
+  front `[(3, 12)]`. With Corollary 5.25 (thread paper: 3.3) this is the front of all feasible plans
+  with one plane and two passengers.
 
 For two planes and one route the list has `1728` configurations and the front is
 `[(4, 10), (15, 8)]` (`#eval threadFront net c 2 1`). The kernel confirms it by `decide +kernel`

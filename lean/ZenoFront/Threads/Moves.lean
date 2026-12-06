@@ -23,7 +23,8 @@ gives a sound system with the same number of threads, no later arrival and no ne
 * **Forward loop** (`ThreadSys.OK.loop`): a thread passes `x` and later `y`, which arrives where
   `x` does, and `x` arrives no later than the plane of `y` leaves. The steps from `x` to `y` are
   contracted one after the other; then the next leg of `x` is that of `y` and the system is
-  sound again. This is the second case of Lemma 3.1 and Step 3 of Theorem 3.2(b).
+  sound again. This is the second case of Lemma 3.1 and Step 3 of Theorem 3.2(b) of the thread
+  paper, and step B3 (ii) of Theorem 5.24(b) of the note.
 * **Delay** (`ThreadSys.OK.delay`): a thread flies the leg `b` and then the leg `c` of one
   plane, and `b` arrives before `c` leaves. The leg `b` is flown later, so as to arrive when `c`
   leaves.

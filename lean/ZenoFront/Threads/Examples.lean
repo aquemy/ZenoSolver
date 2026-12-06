@@ -19,9 +19,9 @@ public import ZenoFront.Extensions.Graph
   on two planes that both fly flights of both routes; its point is `(15, 22)`.
 
 In both, validity, the timetable, the cost and the latest arrival are decided by the kernel, and
-Theorem 3.2(a) gives a feasible plan with that point. Both networks satisfy (AΔ) and have
-flights of duration at least `1` between different locations, so Corollary 3.3 applies to them.
-Cities are numbered from `0`.
+Theorem 5.24(a) (thread paper: 3.2(a)) gives a feasible plan with that point. Both networks satisfy
+(AΔ) and have flights of duration at least `1` between different locations, so Corollary 5.25
+(thread paper: 3.3) applies to them. Cities are numbered from `0`.
 -/
 
 @[expose] public section
@@ -68,7 +68,8 @@ def config : ThreadConfig 2 2 1 where
 /-- The departures of the three flights. -/
 def dep : Fin 1 × ℕ → ℕ := ofTable [[6, 3, 1]]
 
-/-- The hypotheses of Theorem 3.2(b) hold on this network (its flights `x → x` last `0`). -/
+/-- The hypotheses of Theorem 5.24(b) (thread paper: 3.2(b)) hold on this network (its flights
+`x → x` last `0`). -/
 theorem net_aTri : net.ATri := aTri_of_forall_mem (by decide +kernel)
 
 theorem net_positive : net.Positive := positive_of_forall_mem (by decide +kernel)
@@ -87,8 +88,8 @@ theorem mem_achievable : (15, 8) ∈ achievable net c (2 + 1) 2 :=
   threadPoints_subset_achievable net c
     ⟨config, config_valid, dep, dep_isTimetable, by rw [cost_eq, arrival_eq]⟩
 
-/-- Corollary 3.3 applies to the instance of Example 5.10: its front for two planes and three
-passengers is that of the thread configurations with one route. -/
+/-- Corollary 5.25 (thread paper: 3.3) applies to the instance of Example 5.10: its front for two
+planes and three passengers is that of the thread configurations with one route. -/
 theorem minimal_achievable_iff (x : ℕ × ℕ) :
     Minimal (· ∈ achievable net c (2 + 1) 2) x ↔ Minimal (· ∈ threadPoints net c 2 1) x :=
   minimal_achievable_iff_threadPoints net_aTri net_positive c x
@@ -117,7 +118,7 @@ def config : ThreadConfig 5 2 2 where
 /-- The departures of the five flights. -/
 def dep : Fin 2 × ℕ → ℕ := ofTable [[16, 5, 3], [12, 9]]
 
-/-- The hypotheses of Theorem 3.2(b) hold on this network. -/
+/-- The hypotheses of Theorem 5.24(b) (thread paper: 3.2(b)) hold on this network. -/
 theorem net_aTri : net.ATri := aTri_of_forall_mem (by decide +kernel)
 
 theorem net_positive : net.Positive := positive_of_forall_mem (by decide +kernel)
@@ -136,8 +137,9 @@ theorem mem_achievable : (15, 22) ∈ achievable net c (2 + 2) 2 :=
   threadPoints_subset_achievable net c
     ⟨config, config_valid, dep, dep_isTimetable, by rw [cost_eq, arrival_eq]⟩
 
-/-- Corollary 3.3 applies to the instance of Example 2.2: its front for two planes and four
-passengers is that of the thread configurations with two routes. -/
+/-- Corollary 5.25 (thread paper: 3.3) applies to the instance of Example 2.2 of the thread paper:
+its front for two planes and four passengers is that of the thread
+configurations with two routes. -/
 theorem minimal_achievable_iff (x : ℕ × ℕ) :
     Minimal (· ∈ achievable net c (2 + 2) 2) x ↔ Minimal (· ∈ threadPoints net c 2 2) x :=
   minimal_achievable_iff_threadPoints net_aTri net_positive c x
