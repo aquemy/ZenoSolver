@@ -32,6 +32,16 @@ target_compile_definitions(ut-price PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOUR
 add_test(NAME ut-price COMMAND ut-price)
 set_tests_properties(ut-price PROPERTIES TIMEOUT 1500)
 
+# Instances on a flight graph and their certificates, format v3 (Theorem 8.17): the readers,
+# the simulation on a graph, the bounds of the trees, and the verdicts on the Lean test
+# certificates of the format (lean/test/certificates/*/v3-*.cert), which lean/test/run.sh
+# checks with the Lean checker.
+add_executable(ut-graph ut-graph.cpp)
+target_link_libraries(ut-graph PRIVATE zeno::core zeno_build_settings)
+target_compile_definitions(ut-graph PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOURCE_DIR}/lean/test/certificates")
+add_test(NAME ut-graph COMMAND ut-graph)
+set_tests_properties(ut-graph PROPERTIES TIMEOUT 600)
+
 # The front without hand-over (Theorems 5.17 and 6.11): against an enumeration
 # of the odd partitions, with checked plans that fly crossings only.
 add_executable(ut-no-handover ut-no-handover.cpp)

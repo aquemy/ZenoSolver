@@ -10,6 +10,8 @@
 #include <zeno/parallel.hpp>
 #include <zeno/reduce.hpp>
 
+#include "text_reader.hpp"
+
 #include <algorithm>
 #include <istream>
 #include <numeric>
@@ -20,6 +22,10 @@
 
 namespace zeno
 {
+using detail::Lines;
+using detail::readSplitTree;
+using detail::writeSplitTree;
+
 namespace
 {
 std::size_t at(int v) { return static_cast<std::size_t>(v); }
@@ -126,94 +132,6 @@ std::optional<GapBound> kindFromName(const std::string& name)
     return std::nullopt;
 }
 
-/// Tokenised lines without comments or blank lines, with their numbers.
-class Lines
-{
-public:
-    explicit Lines(std::istream& in)
-    {
-        int number = 0;
-        for(std::string line; std::getline(in, line);)
-        {
-            ++number;
-            std::istringstream words(line);
-            std::vector<std::string> tokens;
-            for(std::string w; words >> w;)
-                tokens.push_back(w);
-            if(tokens.empty() || tokens.front().starts_with('#'))
-                continue;
-            lines_.push_back({number, std::move(tokens)});
-        }
-    }
-
-    const std::vector<std::string>& next(const std::string& keyword, std::size_t arity)
-    {
-        if(pos_ >= lines_.size())
-            throw std::runtime_error("certificate: unexpected end of file, expected '" + keyword + "'");
-        const auto& [number, tokens] = lines_[pos_++];
-        line_ = number;
-        if(!keyword.empty() && tokens.front() != keyword)
-            fail("expected '" + keyword + "', found '" + tokens.front() + "'");
-        if(arity != kAny && tokens.size() != arity)
-            fail("expected " + std::to_string(arity) + " tokens");
-        return tokens;
-    }
-
-    [[noreturn]] void fail(const std::string& why) const
-    {
-        throw std::runtime_error("certificate, line " + std::to_string(line_) + ": " + why);
-    }
-
-    /// Whether the next line starts with `keyword`; nothing is consumed.
-    [[nodiscard]] bool peek(const std::string& keyword) const
-    {
-        return pos_ < lines_.size() && lines_[pos_].second.front() == keyword;
-    }
-
-    std::int64_t number(const std::string& token) const
-    {
-        // Decimal digits only: std::stoll alone would also read a leading '+',
-        // which the Lean reader (Parse.number) rejects.
-        const bool digits = !token.empty() && std::ranges::all_of(token, [](char ch) { return ch >= '0' && ch <= '9'; });
-        std::size_t used = 0;
-        long long v = -1;
-        try
-        {
-            if(digits)
-                v = std::stoll(token, &used);
-        }
-        catch(const std::exception&)
-        {
-            used = 0;
-        }
-        if(!digits || used != token.size() || v < 0)
-            fail("expected a non-negative integer, found '" + token + "'");
-        if(v > kMaxValue)
-            fail("value " + token + " exceeds the limit 2^36 of this reader");
-        return v;
-    }
-
-    std::int64_t signedNumber(const std::string& token) const
-    {
-        if(!token.empty() && token.front() == '-')
-            return -number(token.substr(1));
-        return number(token);
-    }
-
-    bool done() const { return pos_ >= lines_.size(); }
-
-    static constexpr std::size_t kAny = static_cast<std::size_t>(-1);
-    /// Limits of this reader: they keep every sum of the checker far from
-    /// overflow (at most 10^7 legs of values below 2^36).
-    static constexpr std::int64_t kMaxValue = std::int64_t{1} << 36;
-    static constexpr std::int64_t kMaxCount = 100'000;
-    static constexpr std::int64_t kMaxLegs = 10'000'000;
-
-private:
-    std::vector<std::pair<int, std::vector<std::string>>> lines_;
-    std::size_t pos_ = 0;
-    int line_ = 0;
-};
 } // namespace
 
 std::vector<GapBound> symmetricGaps(const Instance& instance, const Front& front)
@@ -457,6 +375,8 @@ std::optional<std::string> noCertificateReason(const Instance& instance, const B
     return std::nullopt;
 }
 
+namespace detail
+{
 /// A tree of case splits, as tokens: `leaf <q> <m>` and m pairs `<city> <charge>`, `<k>` and k
 /// triples `<from> <to> <price>`; or `branch <city> <k>` and the two cases. Cities 1..n.
 void writeSplitTree(std::ostream& out, const SplitTree& node)
@@ -475,6 +395,75 @@ void writeSplitTree(std::ostream& out, const SplitTree& node)
     for(const SplitTree& child : node.children)
         writeSplitTree(out, child);
 }
+
+/// A tree of case splits from tokens[pos], as writeSplitTree writes it; `pos` ends after it.
+SplitTree readSplitTree(Lines& lines, const std::vector<std::string>& tokens, std::size_t& pos, std::int64_t n, int depth, PricePairs pairs)
+{
+    const auto need = [&](std::size_t count) {
+        if(tokens.size() - pos < count)
+            lines.fail("a split bound ends too early");
+    };
+    if(depth > 4096)
+        lines.fail("a split bound is too deep");
+    need(1);
+    SplitTree node;
+    const std::string& head = tokens[pos++];
+    if(head == "branch")
+    {
+        need(2);
+        const auto city = lines.number(tokens[pos]);
+        if(city < 1 || city > n)
+            lines.fail("a branch names city " + std::to_string(city) + ", not one of 1.." + std::to_string(n));
+        node.leaf = false;
+        node.city = static_cast<int>(city - 1);
+        node.k = lines.number(tokens[pos + 1]);
+        pos += 2;
+        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1, pairs));
+        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1, pairs));
+        return node;
+    }
+    if(head != "leaf")
+        lines.fail("a split bound is made of 'leaf' and 'branch'");
+    need(2);
+    node.q = lines.number(tokens[pos]);
+    const auto m = lines.number(tokens[pos + 1]);
+    pos += 2;
+    if(static_cast<std::uint64_t>(m) > (tokens.size() - pos) / 2)
+        lines.fail("a split bound ends too early");
+    std::vector<std::int64_t> cities;
+    for(std::int64_t j = 0; j < m; ++j, pos += 2)
+    {
+        const auto city = lines.number(tokens[pos]);
+        if(city < 1 || city > n)
+            lines.fail("a charge names city " + std::to_string(city) + ", not one of 1.." + std::to_string(n));
+        cities.push_back(city);
+        node.charges.emplace_back(static_cast<int>(city - 1), lines.signedNumber(tokens[pos + 1]));
+    }
+    std::ranges::sort(cities);
+    if(std::ranges::adjacent_find(cities) != cities.end())
+        lines.fail("a city has two charges");
+    need(1);
+    const auto k = lines.number(tokens[pos++]);
+    if(static_cast<std::uint64_t>(k) > (tokens.size() - pos) / 3)
+        lines.fail("a split bound ends too early");
+    const auto goal = n + 1;
+    std::vector<std::pair<std::int64_t, std::int64_t>> seen;
+    for(std::int64_t j = 0; j < k; ++j, pos += 3)
+    {
+        const auto from = lines.number(tokens[pos]), to = lines.number(tokens[pos + 1]), price = lines.number(tokens[pos + 2]);
+        if(from > goal || to > goal)
+            lines.fail("unknown location in a price");
+        if(pairs == PricePairs::NoHubPair && (from == 0 || from == goal) && (to == 0 || to == goal))
+            lines.fail("a price names " + std::to_string(from) + " " + std::to_string(to) + ", which is not a flight");
+        seen.emplace_back(from, to);
+        node.prices.push_back({static_cast<int>(from), static_cast<int>(to), price});
+    }
+    std::ranges::sort(seen);
+    if(std::ranges::adjacent_find(seen) != seen.end())
+        lines.fail("a flight has two prices");
+    return node;
+}
+} // namespace detail
 
 void writeCertificate(std::ostream& out, const Certificate& cert)
 {
@@ -542,73 +531,6 @@ void writeCertificate(std::ostream& out, const Certificate& cert)
     out << "end\n";
 }
 
-/// A tree of case splits from tokens[pos], as writeSplitTree writes it; `pos` ends after it.
-SplitTree readSplitTree(Lines& lines, const std::vector<std::string>& tokens, std::size_t& pos, std::int64_t n, int depth)
-{
-    const auto need = [&](std::size_t count) {
-        if(tokens.size() - pos < count)
-            lines.fail("a split bound ends too early");
-    };
-    if(depth > 4096)
-        lines.fail("a split bound is too deep");
-    need(1);
-    SplitTree node;
-    const std::string& head = tokens[pos++];
-    if(head == "branch")
-    {
-        need(2);
-        const auto city = lines.number(tokens[pos]);
-        if(city < 1 || city > n)
-            lines.fail("a branch names city " + std::to_string(city) + ", not one of 1.." + std::to_string(n));
-        node.leaf = false;
-        node.city = static_cast<int>(city - 1);
-        node.k = lines.number(tokens[pos + 1]);
-        pos += 2;
-        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1));
-        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1));
-        return node;
-    }
-    if(head != "leaf")
-        lines.fail("a split bound is made of 'leaf' and 'branch'");
-    need(2);
-    node.q = lines.number(tokens[pos]);
-    const auto m = lines.number(tokens[pos + 1]);
-    pos += 2;
-    if(static_cast<std::uint64_t>(m) > (tokens.size() - pos) / 2)
-        lines.fail("a split bound ends too early");
-    std::vector<std::int64_t> cities;
-    for(std::int64_t j = 0; j < m; ++j, pos += 2)
-    {
-        const auto city = lines.number(tokens[pos]);
-        if(city < 1 || city > n)
-            lines.fail("a charge names city " + std::to_string(city) + ", not one of 1.." + std::to_string(n));
-        cities.push_back(city);
-        node.charges.emplace_back(static_cast<int>(city - 1), lines.signedNumber(tokens[pos + 1]));
-    }
-    std::ranges::sort(cities);
-    if(std::ranges::adjacent_find(cities) != cities.end())
-        lines.fail("a city has two charges");
-    need(1);
-    const auto k = lines.number(tokens[pos++]);
-    if(static_cast<std::uint64_t>(k) > (tokens.size() - pos) / 3)
-        lines.fail("a split bound ends too early");
-    const auto goal = n + 1;
-    std::vector<std::pair<std::int64_t, std::int64_t>> seen;
-    for(std::int64_t j = 0; j < k; ++j, pos += 3)
-    {
-        const auto from = lines.number(tokens[pos]), to = lines.number(tokens[pos + 1]), price = lines.number(tokens[pos + 2]);
-        if(from > goal || to > goal)
-            lines.fail("unknown location in a price");
-        if((from == 0 || from == goal) && (to == 0 || to == goal))
-            lines.fail("a price names " + std::to_string(from) + " " + std::to_string(to) + ", which is not a flight");
-        seen.emplace_back(from, to);
-        node.prices.push_back({static_cast<int>(from), static_cast<int>(to), price});
-    }
-    std::ranges::sort(seen);
-    if(std::ranges::adjacent_find(seen) != seen.end())
-        lines.fail("a flight has two prices");
-    return node;
-}
 
 std::vector<SplitProof> readSplitProofs(std::istream& input, int n)
 {
