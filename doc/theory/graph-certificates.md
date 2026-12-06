@@ -2,8 +2,7 @@
 
 Working paper, 6 December 2026. It states what a certificate of the Pareto front of a MultiZenoTravel
 instance on a flight graph is, what its checker verifies, and what is proved in Lean. The numbered
-results are in `doc/theory/exact-front.md`, §8: Proposition 8.16 (this pull request), and Theorem 8.17
-and Example 8.18 (the next one, with the checker; §3 to §5 below are its design). The
+results are in `doc/theory/exact-front.md`, §8: Proposition 8.16, Theorem 8.17 and Example 8.18. The
 model is that of `doc/theory/general-graphs.md`, Definition 1.1 (Definition 5.8 of the note).
 
 ## 0. Summary
@@ -17,7 +16,7 @@ model is that of `doc/theory/general-graphs.md`, Definition 1.1 (Definition 5.8 
 | Theorem 8.17(a): the bound of a tree of case splits is a lower bound on a flight graph, at a level and without time | $p \ge 1$ | **machine-checked** (`gTreeBound_le`) |
 | Theorem 8.17(b): an accepted certificate of a graph instance lists the Pareto front of all the feasible plans of its graph | none (the checker tests $p \ge 1$) | **machine-checked** (`GraphCert.check_sound`) |
 | Example 8.18: four complete certificates, evaluated by the kernel | — | **machine-checked** (`GraphCerts.Path.front`, `GraphCerts.OneWay.front`, `GraphCerts.HubFlight.front`, `GraphCerts.Split.front`) |
-| a certificate exists for every front (completeness) | — | not claimed; §6 gives counts on 200 small graphs |
+| a certificate exists for every front (completeness) | — | not claimed; §6: on 350 small graphs the Lean checker accepts the certificates of 349 fronts |
 | the certificate as a file, read by `zeno-check` and `zeno check` | — | not done; §7 proposes the format |
 
 No hypothesis on the graph is used anywhere: the flights may be one-way, a flight may join the two hubs,
@@ -146,7 +145,8 @@ with at a leaf (`gLeafBound`)
 * the route bound of the Bellman–Ford program on $U'$, tested (`gRouteBoundOK`). A location that the
   program does not reach from $C_I$ gets the largest value of its table: on a directed graph a flight
   may leave such a location, and its inequality then holds. (With the value 0 that the clique used, 9
-  of the 200 graphs of §6 had a fastest point or a floor that no prices verified.)
+  of the 77 graphs with a one-way flight of the first sample of §6 had a fastest point or a floor that
+  no prices verified.)
 * the end of the walk bound for the charged weights (`gWalkEnd`): at a level $M$, the value at $(M,
   C_G)$ of the table of the dynamic program over the times $0, \dots, M$, tested (`gWalkBoundOK`);
   without time, the value at $C_G$ of the table of $n + 2$ rounds of Bellman–Ford over all the
@@ -190,13 +190,137 @@ and makespan 0, and the bound $+\infty$ of an unreachable $C_G$ would be wrong).
 tested and not needed: with more planes than passengers the planes still fly to $C_G$, and the bounds
 count them.
 
-## 5. Examples
+## 5. Examples (Example 8.18)
 
-Added with the checker (Example 8.18).
+Four certificates are terms of Lean; the kernel evaluates the checker on each (`decide +kernel`), and
+Theorem 8.17 gives the front of all the feasible plans. The plans come from the flow model of
+`doc/theory/checks/graph_checks.py`, the prices and the tree from a linear program (§6); only the
+certificate is trusted.
 
-## 6. Data
+| instance | graph | $t, p$ | front | bounds |
+|---|---|---|---|---|
+| `GraphCerts.Path` | the path $C_I$–$a$–$b$–$C_G$ of Example 5.9: durations 1, 2, 1, costs 1, 1 | 3, 2 | $(8, 8)$ | prices |
+| `GraphCerts.OneWay` | two cities; the flight $a \to C_G$ is one-way | 2, 1 | $(7, 7), (5, 8), (3, 9)$ | prices |
+| `GraphCerts.HubFlight` | one city and a flight $C_I \leftrightarrow C_G$ of duration 3 | 3, 2 | $(8, 4), (4, 5), (2, 8), (0, 9)$ | prices |
+| `GraphCerts.Split` | four cities and a one-way flight $C_I \to C_G$ | 2, 1 | $(9, 9), (6, 12), (3, 15)$ | prices, and one case split for the first gap |
 
-Added with the checker.
+**The path has one point.** The brief asked for the path with $t > p$ "so that the front has several
+points". It has none of that: for $(t, p) = (1, 1), (2, 1), (3, 1), (2, 2), (3, 2), (4, 2), (4, 3)$ the
+front of the path is a single point, $(2, 4)$, $(6, 12)$, $(10, 20)$, $(4, 4)$, $(8, 8)$, $(12, 12)$,
+$(10, 8)$, and each is certified (the bound without time reaches the cost of the fastest plan). On a
+path every way of a plane lands in both cities, so the cheapest plan is also the fastest. The
+certificate of $(8, 8)$ is the one that shows the metric closure wrong: the closure of the path has a
+flight $C_I \to b$ and $F_{\bar U}(8) = 5$ (Example 3.2 of `general-graphs.md`), and a checker that
+verified the bounds on the closure would accept nothing above 5. The fronts with several points are
+the three other instances.
+
+## 6. Data: how many fronts does the route certify?
+
+*Search.* For each bound (fastest point, gap, floor), the linear program of the price bound on the
+graph (plane flows in the time-expanded graph, or without time for the floor; passenger flows without
+time; a row per city for its landings), then a branch and bound on the fractional numbers of landings,
+at most 40 programs; the duals are rounded to integers and each leaf is kept only if the exact integer
+evaluation of the checker reaches the target (HiGHS, one thread, in another process).
+
+**What is counted.** A front is *certified* only if `GraphCert.check` accepts its certificate: the
+certificate is written as a Lean term and the checker is run on it by `#eval` (the compiled evaluation
+of Lean, not the kernel; the kernel is used for the four certificates of Example 8.18). The script that
+searches also evaluates every leaf in exact integers, but its verdict is not what the tables report.
+The two samples were drawn once, with the generators and seeds below; nothing was tuned on them, except
+one rule of the checker, stated after the first table.
+
+**The truth.** For both samples, by the flow model of `doc/theory/checks/graph_checks.py` (integer
+plane and passenger flows in the time-expanded graph, CP-SAT, one worker; every plan is decomposed
+and simulated): the least makespan, then the least cost at every level above it, each solved to
+optimality, until the cost reaches the least cost of integer flows *without time*, which is a lower
+bound on the cost of every plan. So every front below is complete: its last cost is proved least by
+that bound, independently of the certificates. An instance is *not settled* when the scan reaches its
+cap of levels before the cost reaches that bound (the front may go on), and *unfinished* when a solve
+passes its time limit; such instances are not in the samples, and are counted.
+
+### Sample 1: random sparse graphs
+
+200 flight graphs: 3 to 5 cities; a random spanning tree on the $n + 2$ locations plus 1 to 4 more
+two-way flights, durations 1 to 3, costs 0 to 9 (not all 0); in one third of the draws 1 to 3 directed
+flights are removed, in one sixth a flight between the hubs is added (one-way in half of them); $p \in
+\{1, 2\}$, $t - p \in \{1, 2, 3\}$; kept when $C_I$ and $C_G$ reach each other and $D + (t - p)(D + D')
+\le 26$, $D$ and $D'$ the lengths of the shortest routes between the hubs. Seed 20261206. 123 graphs are
+undirected, 77 have a one-way flight, 32 a flight between the hubs. No instance was unfinished; 3 were
+not settled at the first cap and were scanned further, to the bound.
+
+| | count |
+|---|---|
+| fronts | 200, with 278 points: 169 fronts of one point, 11 of two, 7 of three, 8 of four, 3 of six, 2 of eight |
+| fronts certified (accepted by the Lean checker) | **200 of 200** |
+| … by prices alone | 198 |
+| … with one case split in some gap | 2 |
+| bounds of the fastest point | 200 of 200 by prices alone |
+| bounds of the gaps | 78: 74 by prices alone, 4 with one case split |
+| bounds of the cost floor | 200 of 200 by prices alone |
+| open | 0 |
+
+169 of the 200 fronts have a single point: on a sparse graph the fastest plan is usually also the
+cheapest. This sample says that the fastest point and the floor are certified by prices on such
+graphs, also with one-way flights; it says little about the gaps.
+
+*One rule of the checker came from this sample.* With the value 0 at the locations that the route
+program does not reach from $C_I$ (the rule of the clique, where every location is reached), 9 of the
+77 graphs with a one-way flight had a fastest point or a floor that no prices verified: a flight
+leaving an unreached location failed its inequality. The rule of §3 (the largest value of the table)
+is sound for the same reason as any route bound, since the inequalities are tested, and these 9 fronts
+are then certified.
+
+### Sample 2: graphs built to have trade-offs
+
+Every city has a speed $s \in \{1, 2, 3\}$; a flight lasts the larger speed of its two ends (a hub has
+speed 1) plus 0 or 1; the landing cost is $3(3 - s) + 3 \pm 1$ for $s \in \{1, 2\}$ and 0 to 2 for $s
+= 3$: the fast city is the dear one, and a slow cheap detour exists (at least one city of each of the
+speeds 1 and 3). A spanning tree plus 2 to 5 more two-way flights; in one third of the draws 1 to 3
+directed flights are removed, in one third a slow flight between the hubs (duration 4 to 7, one-way
+in half of them) is added; 3 to 5 cities, $p \in \{1, 2\}$, $t - p \in \{1, 2, 3\}$. Seed 20261207.
+**Kept only when the true front has at least 3 points.** Of 1,031 draws, 528 were dropped for a
+horizon $D + (t - p)(D + D') > 22$, 320 for a front of fewer than 3 points, 30 were unfinished (a
+solve passed 10 s) and 3 not settled (22 levels above the least makespan); 150 were kept: 76
+undirected, 74 with a one-way flight, 89 with a flight between the hubs; $t$ from 2 to 5. Larger $t$
+was not tried: the flow model already passes its limit on 30 draws.
+
+| | count |
+|---|---|
+| fronts | 150, with 700 points: 36 of three points, 59 of four, 18 of five, 19 of six, 18 of seven to fifteen |
+| fronts certified (accepted by the Lean checker) | **149 of 150** |
+| … by prices alone | 93 |
+| … whose worst gap needs one case split | 53 |
+| … two case splits | 2 |
+| … three or more (four) | 1 |
+| fronts not certified | 1 (one gap open) |
+| bounds of the fastest point | 150 of 150 by prices alone |
+| bounds of the cost floor | 150 of 150 by prices alone |
+| bounds of the gaps | 550: 417 by prices alone, 127 with one case split, 4 with two, 1 with four, **1 open** |
+
+*The open gap.* Three cities, a flight between the hubs, $t = 4$, $p = 2$, five points; below the
+point of makespan 15 the cost to prove is 32 and the linear program of the price bound gives 25, with
+whole numbers of landings in every city, so no case split on the landings applies: the best bound is
+25, a relative distance of $7/32 = 22\%$. As a probe only (linear programs, no certificate, nothing
+verified by a checker), a branch and bound that may also split on the number of times a *flight* is
+flown closes this gap with one split on a flight and one on a landing.
+
+### Reading
+
+On these sizes (3 to 5 cities, $t \le 5$, $p \le 2$) the route works: 349 of 350 fronts are certified
+by certificates that the Lean checker accepts, 1,327 of 1,328 bounds. The fastest point and the cost
+floor never needed a case split (350 of 350 each); a gap needs one in 136 of 628 cases (22%), and in
+24% of the gaps of the sample built for trade-offs. The denominators stay small (at most 3), the
+trees too (at most 4 branches). What this does not say: nothing about larger instances, where the
+price bound of the clique is known to stay below the cost on some gaps whatever the prices (experiment
+E18, class c), nor about the time of the search, which is here a linear program per node on tiny
+graphs. The floor is the bound that the brief did not list; it closed everywhere, though it drops the
+times of both the planes and the passengers.
+
+*Files* (scratch folder of the session, not in the repository:
+`.claude/session-tools/work/lean-graph-bounds/data/`): `truth.py` and `extend.py` (sample 1),
+`truth3.py` (sample 2), `gsplit.py` (the search), `tolean.py` and `allcheck.py` (the Lean terms and
+the run of the checker), `report.py`, `probe_flights.py`, and `results/` (the fronts with their plans,
+the trees, the two reports).
 
 ## 7. What the solver work needs
 
@@ -248,13 +372,15 @@ time for the floor.
 
 * **Completeness.** No theorem says that a front has a certificate. The price bound drops the times
   of the passengers, and the floor drops the times of the planes too; §6 counts what this loses on
-  small graphs.
+  small graphs (one gap of 628, no fastest point and no floor of 350).
 * **Other case splits.** The splits are on the numbers of landings in the cities. On a graph the
   number of times a flight is flown is another natural number that every plan has; a charge per flight
   and a split on it would follow the same proof (the accounting of Proposition 8.14 with one more term
-  per flight). Not done: §6 does not show a need for it at this size.
+  per flight). Not done. §6 shows one gap of 628 that needs it, and a probe with linear programs
+  closes that gap with one split on a flight.
 * **The reader.** `zeno-check` does not read a graph certificate from a file; the certificates of
   Example 8.18 are Lean terms.
 * **Cost of the checker.** The walk program takes time proportional to $M$ times the number of
   flights per leaf, as on the clique; nothing is measured here beyond the four examples, which the
-  kernel evaluates in a few seconds.
+  kernel evaluates in about 5 s together, and the 349 certificates of §6, which `#eval`
+  runs through the checker in about 12 s together.
