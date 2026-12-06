@@ -2,8 +2,6 @@
 $ zeno --help
 usage: zeno [front] [instance options] [solver options]
        zeno check CERTIFICATE
-       zeno graph FILE [--plans] [--certificate FILE] [--stats]
-                       [--thread-work N] [--no-threads] [--no-closure]
        zeno pddl [instance options] [-O FILE] [--no-front]
        zeno generate [instance options] [-O FILE]
 
@@ -61,26 +59,7 @@ check     verify a front certificate (doc/certificate-format.md) and print
           CentralCert.checkPrice_sound_listed. A gap of the kind split is
           closed by a tree of case splits on the numbers of landings in the
           cities, each case by a price bound with charges on the landings
-          (Theorem 8.15), CentralCert.checkSplit_sound_listed. A certificate
-          of version 3 states the front of an instance on a flight graph
-          (doc/graph-format.md), with no assumption: its plans are simulated
-          on the listed flights and its bounds verified on them
-          (Theorem 8.17), GraphCert.check_sound
-graph     the front of an instance on a flight graph (doc/graph-format.md),
-          whose flights may be one-way, join the hubs or a location to
-          itself: "cost makespan" lines by increasing cost, achieved by plans
-          simulated on the graph (thread configurations on the graph, with
-          Pareto-optimal ways, within --thread-work N timetables, default
-          20000000; and, for an undirected connected graph without a flight
-          between the hubs, the clique solver on its metric closure, the
-          plans unfolded along shortest paths). Every bound (the fastest
-          point, every gap, the cost floor) is a tree of case splits on the
-          landings of the cities, each case closed by the price bound on the
-          graph (Proposition 8.16), searched by a linear program. stderr
-          says which are certified; the front is exact when all are and the
-          certificate (version 3, --certificate FILE) is accepted by the
-          checker (Theorem 8.17, GraphCert.check_sound), and a bracket
-          otherwise, with its open gaps and their lower bounds
+          (Theorem 8.15), CentralCert.checkSplit_sound_listed.
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
