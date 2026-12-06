@@ -345,9 +345,20 @@ GapSearch searchGap(const Instance& instance, const ReducedInstance& r, const On
     };
     std::vector<Option> options;
     std::vector<int> D(at(n), 0), P(at(n), 0);
+    // The clock, read every 4096 plane contents: past the deadline the search
+    // stops before it starts (Incomplete).
+    std::size_t parts = 0;
+    bool late = false;
     std::function<void(int, int, Time, Cost)> roleParts = [&](int i, int left, Time load, Cost cost) {
+        if(late)
+            return;
         if(i == n)
         {
+            if(++parts % 4096 == 0 && std::chrono::steady_clock::now() >= deadline)
+            {
+                late = true;
+                return;
+            }
             Option base;
             for(int x = 0; x < n; ++x)
             {
@@ -382,6 +393,11 @@ GapSearch searchGap(const Instance& instance, const ReducedInstance& r, const On
         D[at(i)] = P[at(i)] = 0;
     };
     roleParts(0, links, 0, 0);
+    if(late)
+    {
+        result.outcome = GapSearch::Outcome::Incomplete;
+        return result;
+    }
     std::ranges::sort(options, [](const Option& a, const Option& b) { return a.cost < b.cost; });
 
     const auto remaining = remainingPlanesBound(r, roles, T);

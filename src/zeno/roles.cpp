@@ -92,13 +92,25 @@ private:
 } // namespace
 
 BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill, Time T, std::size_t stateLimit, std::size_t workLimit,
-                             Cost target, const std::vector<std::vector<Cost>>* remaining, bool fast)
+                             Cost target, const std::vector<std::vector<Cost>>* remaining, bool fast,
+                             std::chrono::steady_clock::time_point deadline)
     : r_(r)
     , fill_(fill)
     , T_(T)
     , target_(target)
 {
     const int n = r.n(), s = r.landings(), links = r.t - r.p;
+    // The clock, read once every 4096 calls: past the deadline the program
+    // gives up, as at its limits.
+    const bool timed = deadline != std::chrono::steady_clock::time_point::max();
+    std::size_t ticks = 0;
+    const auto late = [&] {
+        if(!timed || (++ticks & 4095) != 0 || std::chrono::steady_clock::now() < deadline)
+            return false;
+        complete_ = false;
+        timedOut_ = true;
+        return true;
+    };
     // Plane imbalances: every Delta with ||Delta||_1 <= t - p whose
     // drop-offs and pick-ups fit in T.
     std::vector<int> delta(at(n), 0);
@@ -110,6 +122,7 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
             options_.push_back({delta, load, cost, links - left});
             if(options_.size() > stateLimit)
                 complete_ = false;
+            late();
             return;
         }
         for(int v = -left; v <= left; ++v)
@@ -223,6 +236,8 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
         const int planesLeft = r.p - k; // planes after this one, at least one landing each
         for(std::size_t st = 0; st < prev.size(); ++st)
         {
+            if(late())
+                return;
             // Decode the imbalance and the landings of the state.
             const Key key = prevKeys[st];
             const int j = static_cast<int>(key % static_cast<Key>(s + 1));
@@ -551,8 +566,12 @@ LagrangianBound lagrangianRoles(const ReducedInstance& r, Time T, Cost target, i
         const Cost value = lagrangianEvaluate(r, T, mu, cellLimit, &g);
         if(value == std::numeric_limits<Cost>::min())
             return best; // too large for the dense knapsack
+        best.iterations = it + 1;
         if(value > best.value)
-            best = {value, mu};
+        {
+            best.value = value;
+            best.multipliers = mu;
+        }
         if(isInf(value) || best.value >= target)
             break;
         Cost norm = 0;

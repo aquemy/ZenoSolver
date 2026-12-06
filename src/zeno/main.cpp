@@ -625,6 +625,12 @@ int runBracket(const zeno::Instance& instance, zeno::SolveOptions options, bool 
                   << ts.timetables << ", work " << ts.work << ", complete " << yesNo(ts.complete) << ", sets of routes through at most "
                   << ts.routeCities << " cities, sets left unfinished " << ts.setsCut << ", stopped at the work limit " << yesNo(ts.workCut)
                   << ", points " << count(result.threadPoint) << ", rejected " << ts.rejected << ", seconds " << ts.seconds << "\n";
+        const auto& fs = result.refinement;
+        std::cerr << "refinement: rounds " << fs.rounds << ", Lagrangian bounds " << fs.lagrangianRuns << " (iterations "
+                  << fs.lagrangianIterations << ", seconds " << fs.lagrangianSeconds << "), balanced programs " << fs.balancedRuns
+                  << " (gave up " << fs.balancedIncomplete << ", at the time limit " << fs.balancedTimedOut << ", seconds " << fs.balancedSeconds
+                  << "), schedules " << fs.schedules << " (seconds " << fs.scheduleSeconds << "), gap searches " << fs.searches << " (seconds "
+                  << fs.searchSeconds << "), seconds " << fs.seconds << "\n";
         const auto& ps = result.price;
         std::cerr << "price bound: searched " << yesNo(ps.searched) << ", gaps tried " << ps.gapsTried << ", certified " << ps.gapsCertified
                   << ", beyond the size caps " << ps.gapsSkipped << ", fastest tried " << yesNo(ps.fastestTried) << ", certified "
