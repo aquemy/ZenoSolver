@@ -4,7 +4,7 @@ const REG = {
   "symmetric-clusters": {name: "Symmetric clusters", col: "--mz-r2", text: "As the symmetric line, but the cities come in a few tight clusters along that line, so many flight times are close.", cert: "by Theorem 4.5."},
   "asymmetric-beyond-goal": {name: "Asymmetric beyond the goal", col: "--mz-r3", text: "The cities lie past the goal hub, so both hubs rank them alike: the farther from the start, the farther from the goal.", cert: "by Theorem 5.12."},
   "asymmetric-off-centre-line": {name: "Asymmetric off-centre line", col: "--mz-r4", text: "The cities lie on a line across the route, nearer one hub. The farther a city is from the route, the farther it is from both hubs, so both hubs rank the cities alike.", cert: "by Theorem 5.12."},
-  "asymmetric-between-hubs": {name: "Asymmetric between the hubs", col: "--mz-r5", text: "The cities are scattered between the start and the goal, like real routes. Two cities can be ranked in opposite orders by the two hubs.", cert: "by its certificate, which closes every gap."}};
+  "asymmetric-between-hubs": {name: "Asymmetric between the hubs", col: "--mz-r5", text: "The cities are scattered between the start and the goal, like real routes. Two cities can be ranked in opposite orders by the two hubs.", cert: "by its certificate, which closes every gap. Its fronts come from a later version of the solver (545b5ef), which proves the bounds crossed maps need; as in every family, only instances with a certified front could be picked, here 331 of the 440 in the pool.", readme: true}};
 const RK = Object.keys(REG), CORE = RK.slice(0, 4);
 const view = () => document.getElementById("mz-view");
 const DATA = new URL("data/", document.currentScript.src).href, PINKEY = "zenosolver-suite-v1-pins";
@@ -24,10 +24,6 @@ function withMeta() {
   HELP["Landings in a plan (2t − p)"] += ` Size band: ${bandText()}.`;
   WHY.lean_memory = `The Lean checker went over ${M.limits.memory_gib} GiB of memory before it could accept or reject the solver's certificate.`;
   WHY.lean_timeout = `The Lean checker went over ${M.limits.timeout_s} s before it could accept or reject the solver's certificate.`;
-  if (D.certified.some(c => !c)) {
-    HELP["Front"] += " Bounds only: in the asymmetric between-the-hubs family, an instance whose gaps the solver could not all close is published with its bounds.";
-    HELP["Part"] += " An instance with bounds only counts in no score.";
-  }
 }
 const SHAPES = [
   ["single", "Single point", "One plan is both the cheapest and the fastest: the front has one point."],
@@ -37,15 +33,12 @@ const SHAPES = [
   ["concave", "Concave", "Only the two end points are reachable by a weighted sum: every point in between is unsupported."],
   ["mixed", "Mixed", "Some points between the ends are reachable by a weighted sum, some are not."]];
 const SHN = Object.fromEntries(SHAPES.map(([k, l]) => [k, l]));
-const PARTS = [["core", "Core", "Three per cell of the grid (family × size band × front shape), spread out by maximin."],
-  ["trap", "Trap instance", "The first instance in seed order with the difficulty that has a matching control."],
-  ["control", "Control", "Drawn to match its trap instance (same family, cities, passengers, planes, cost pattern and scales, front size within 10%) with no difficulty at all."],
-  ["between-hubs", "Between the hubs", "Asymmetric between the hubs, three per size band."]];
+const PARTS = [["core", "Core", "Three per cell of the grid (family × size band × front shape), spread out by maximin."]];
 const PARTN = Object.fromEntries(PARTS.map(([k, l]) => [k, l]));
 const partsOf = i => D.part[i].split("+");
 const SHORT = {ho: "Hand-over", parity: "Relaxation gap", greedy: "Greedy misses", wait: "Waiting"};
 const TRAPS = [
-  ["ho", "Needs a hand-over", "Some best plans need a passenger to change plane."],
+  ["ho", "Needs a hand-over", "Some best plans need a passenger to change plane. Not established for the asymmetric between-the-hubs family, whose instances never match this filter."],
   ["parity", "Relaxation gap", "Between two front points, the simple relaxation underestimates the cost."],
   ["greedy", "Greedy misses points", "A simple greedy scheduler misses points of the front (tested on the symmetric families only)."],
   ["wait", "Waiting matters", "A plane has to wait for a passenger, and that changes the front."]];
@@ -63,7 +56,6 @@ const HELP = {
   "Front": "Exact front: the solver proved the front and a checker proved correct in Lean accepted the proof.",
   "Front shape": "The class of the exact front, from exact arithmetic on its points: single point, two points, linear, convex, concave or mixed. It is an axis of the suite's grid, with single point and two points merged.",
   "Gapped": "Yes when some jump between neighbouring front points, on the 0–1 scale, is more than twice what evenly spaced points would give.",
-  "Part": "Core: three per cell of the grid (family × size band × front shape), spread out by maximin. Trap instance and control: a pair at equal size that differs in one difficulty. Between the hubs: the asymmetric between-the-hubs family, three per size band.",
   "Pair": "A trap instance and its control share the family, the number of cities, passengers and planes, the cost pattern and scales, and a front size within 10%. The control has no difficulty at all, so the pair isolates what the difficulty does at equal size.",
   "Cell": "The grid cell the instance fills: family, size band and front shape. The rule takes the first candidate in seed order, then each next one as far as possible from those taken (maximin).",
   "Cost scale": "The range the landing costs were drawn from.",
@@ -167,27 +159,22 @@ function sketch(fam) {
 const instLink = id => { const i = idx(id); return i < 0 ? "—" : `<a class="pairlink" href="${ih(i)}">${esc(sizeText(i))}</a><br><span class="small muted">s ${nf(D.s[i])} · ${pl(D.k[i], "front point", "front points")}</span>`; };
 function overview() {
   const cnt = p => { let c = 0; for (let i = 0; i < N; i++) if (p(i)) c++; return c; };
-  const nCore = cnt(i => partsOf(i).includes("core")), nHubs = cnt(i => partsOf(i).includes("between-hubs")), nPair = PAIRS.filter(p => p.trap_id).length;
   const rows = RK.map(r => ({r, n: cnt(i => D.family[i] === r)}));
-  const trapRow = ([k, l, e]) => { const ps = PAIRS.filter(p => TRAPKEY[p.trap] === k && p.trap_id);
-    return `<tr><td class="l"><a href="#difficulties" title="${esc(e)}">${l}</a></td><td class="l">${ps.length ? ps.map(p => `<button type="button" class="btn" data-cmp="${idx(p.trap_id)},${idx(p.control_id)}" style="min-height:30px;padding:4px 10px;margin:2px 6px 2px 0">${regDot(p.family)}${esc(REG[p.family].name)}</button>`).join("") : `<span class="muted small">no pair in v${M.revision.split(".")[0]}</span>`}</td></tr>`; };
   view().innerHTML = `
   <p class="lead">Each instance is a map: a start hub, a goal hub and cities, every flight lasting the distance between its ends. Each comes with its <a href="../../problem.html#proved">exact Pareto front</a> of cost against makespan, accepted by a checker proved correct in Lean. A fixed rule chose the instances from a seeded pool, before any method ran on them.</p>
-  <div class="figs"><div><b>${nf(N)}</b><span>instances</span></div><div><b>${nf(nCore)}</b><span>core instances, three per family, size and front shape</span></div>
-    <div><b>${nf(nPair)}</b><span>trap pairs: one difficulty against a matched control</span></div><div><b>${nf(nHubs)}</b><span>instances between the hubs</span></div></div>
+  <div class="figs"><div><b>${nf(N)}</b><span>instances</span></div><div><b>${nf(RK.length)}</b><span>families of maps</span></div>
+    <div><b>3</b><span>instances per cell of family, size band and front shape</span></div></div>
   <section><h3>Five families of maps</h3><p class="muted small" style="margin-top:4px">They differ in where the cities lie relative to the two hubs. Click one to browse it.</p>
   <div class="regs">${rows.map(x => `<a class="reg" href="#browse" data-r="${x.r}" style="--rc:var(${REG[x.r].col});color:inherit;text-decoration:none">
-    <h4><span>${REG[x.r].name}</span><span class="n">${nf(x.n)}</span></h4>${sketch(x.r)}<p class="small">${REG[x.r].text}</p></a>`).join("")}</div></section>
-  <section class="box"><h3>Trap pairs</h3><p class="small muted" style="margin-top:4px">Each pair sets an instance with one difficulty against a control of the same size without any. Click a family to compare the two.</p>
-    <div class="scroll" style="margin-top:10px"><table><tbody>${TRAPS.map(trapRow).join("")}</tbody></table></div></section>
+    <h4><span>${REG[x.r].name}</span><span class="n">${nf(x.n)}</span></h4>${sketch(x.r)}<p class="small">${REG[x.r].text}</p></a>`).join("")}</div>
+    <p class="small muted" style="margin-top:10px">How the asymmetric between-the-hubs family was selected, and every change since the first build: <a href="${DATA}README.md">the release's README</a>.</p></section>
   <section style="margin-top:24px">
-    <div class="box"><h3>Every instance on one chart</h3><p class="small muted" style="margin-top:4px">Across: landings 2t − p, the size of a plan. Up: points on the exact front.${D.certified.some(c => !c) ? " Hollow: instances with bounds only." : ""} Ringed: trap pairs. Click a dot to open the instance.</p>
+    <div class="box"><h3>Every instance on one chart</h3><p class="small muted" style="margin-top:4px">Across: landings 2t − p, the size of a plan. Up: points on the exact front.${D.certified.some(c => !c) ? " Hollow: instances with bounds only." : ""} Click a dot to open the instance.</p>
       <div class="fig" id="mapbox"><canvas id="map"></canvas><div id="tip" hidden></div></div>
       <div class="legend">${RK.map(r => `<span>${regDot(r)}${REG[r].name}</span>`).join("")}</div></div>
   </section>
   <p class="small muted" style="margin-top:28px">Revision ${M.revision}: ${nf(M.files)} files, checked against the release's <code>MANIFEST.sha256</code>. Limits per instance: ${M.limits.timeout_s} s, ${M.limits.threads === 1 ? "one thread" : M.limits.threads + " threads"}, ${M.limits.memory_gib} GiB of memory.</p>`;
   document.querySelectorAll(".reg").forEach(a => a.onclick = () => { Object.assign(F, F0()); F.reg = new Set([a.dataset.r]); });
-  document.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => { pins = b.dataset.cmp.split(",").map(Number); savePins(); location.hash = "compare"; });
   mapChart();
 }
 let mapPts = [];
@@ -237,11 +224,10 @@ function browse() {
   view().innerHTML = `
   <h2>Browse the suite</h2><p class="lead">Filter on the left, click an instance to open its sheet, tick boxes to compare up to six.</p>
   <div class="browse" style="margin-top:20px"><div class="side" role="search" aria-label="Filters">
-    <fieldset><legend>Part${q("Part")}</legend><select id="f-part"><option value="">Every part</option>${PARTS.map(([k, l]) => `<option value="${k}" ${F.part === k ? "selected" : ""}>${l} (${nf(count(i => partsOf(i).includes(k)))})</option>`).join("")}<option value="pairs" ${F.part === "pairs" ? "selected" : ""}>Trap instances and controls (${nf(count(i => !!D.pair[i]))})</option></select></fieldset>
     <fieldset><legend>Family</legend>${RK.map(r => `<label class="opt"><input type="checkbox" data-f="reg" value="${r}" ${F.reg.has(r) ? "checked" : ""}>${regDot(r)}${REG[r].name}<span class="c">${nf(count(i => D.family[i] === r))}</span></label>`).join("")}</fieldset>
     <fieldset><legend>Size</legend><label class="opt"><input type="radio" name="band" value="" ${!F.band ? "checked" : ""}>Any size</label>${BANDS.map(([v, l, d]) => `<label class="opt"><input type="radio" name="band" value="${v}" ${F.band === v ? "checked" : ""}>${l} <span class="muted small">${d}</span></label>`).join("")}</fieldset>
     <fieldset><legend>Front shape</legend>${SHAPES.map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="shape" value="${k}" ${F.shape.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => D.shape[i] === k))}</span></label>`).join("")}</fieldset>
-    <fieldset><legend>Difficulties (all ticked must hold)</legend>${TRAPS.map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="trap" value="${k}" ${F.traps.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => traps(i)[k]))}</span></label>`).join("")}</fieldset>
+    <fieldset><legend>Difficulties (all ticked must hold)</legend>${TRAPS.filter(([k]) => count(i => traps(i)[k])).map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="trap" value="${k}" ${F.traps.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => traps(i)[k]))}</span></label>`).join("")}</fieldset>
     <fieldset${D.certified.some(c => !c) ? "" : " hidden"}><legend>Front</legend><select id="f-cert"><option value="">Exact or bounds</option><option value="yes" ${F.cert === "yes" ? "selected" : ""}>Exact front only</option><option value="no" ${F.cert === "no" ? "selected" : ""}>Bounds only</option></select></fieldset>
     <fieldset><legend>Costs</legend><select id="f-cost"><option value="">Any cost pattern</option>${Object.entries(COSTS).map(([k, l]) => `<option value="${k}" ${F.cost === k ? "selected" : ""}>${l}</option>`).join("")}</select></fieldset>
     <fieldset><legend>Flight times</legend><select id="f-dur"><option value="">Any scale</option>${Object.entries(DUR).map(([k, l]) => `<option value="${k}" ${F.dur === k ? "selected" : ""}>${l}</option>`).join("")}</select></fieldset>
@@ -249,9 +235,9 @@ function browse() {
     <button id="reset">Clear filters</button>
   </div><div>
     <div class="presets"><span class="small muted" style="align-self:center">Quick views:</span>
-      <button data-p="pairs">Trap pairs</button><button data-p="ho">Need a hand-over</button><button data-p="concave">Concave fronts</button><button data-p="hubs">Between the hubs</button></div>
+      <button data-p="ho">Need a hand-over</button><button data-p="concave">Concave fronts</button><button data-p="hubs">Between the hubs</button></div>
     <div class="pager" style="margin-top:0;margin-bottom:8px"><span id="count"></span><button class="primary" id="go-cmp" ${pins.length ? "" : "disabled"}>Compare ${pins.length || ""} selected</button></div>
-    <div class="scroll"><table><thead><tr><th class="l">Compare</th><th class="l" data-k="id" style="cursor:pointer">Instance</th><th class="l" data-k="part" style="cursor:pointer">Part</th><th data-k="s" style="cursor:pointer">Landings</th><th data-k="k" style="cursor:pointer">Front points</th><th class="l hide-s" data-k="shape" style="cursor:pointer">Shape</th><th class="l">Difficulties</th>${ALLX() ? "" : '<th class="l hide-s">Front</th>'}</tr></thead><tbody class="rows" id="rows"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th class="l">Compare</th><th class="l" data-k="id" style="cursor:pointer">Instance</th><th data-k="s" style="cursor:pointer">Landings</th><th data-k="k" style="cursor:pointer">Front points</th><th class="l hide-s" data-k="shape" style="cursor:pointer">Shape</th><th class="l">Difficulties</th>${ALLX() ? "" : '<th class="l hide-s">Front</th>'}</tr></thead><tbody class="rows" id="rows"></tbody></table></div>
     <div class="pager"><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></div>
   </div></div>`;
   const re = () => { shown = []; for (let i = 0; i < N; i++) if (keep(i)) shown.push(i); sortRows(); page = 0; rowsOut(); };
@@ -259,12 +245,11 @@ function browse() {
   document.querySelectorAll("[data-f=trap]").forEach(c => c.onchange = () => { c.checked ? F.traps.add(c.value) : F.traps.delete(c.value); re(); });
   document.querySelectorAll("[data-f=shape]").forEach(c => c.onchange = () => { c.checked ? F.shape.add(c.value) : F.shape.delete(c.value); re(); });
   document.querySelectorAll("[name=band]").forEach(c => c.onchange = () => { F.band = c.value; re(); });
-  [["f-cert", "cert"], ["f-cost", "cost"], ["f-dur", "dur"], ["f-part", "part"]].forEach(([id, k]) => document.getElementById(id).onchange = e => { F[k] = e.target.value; re(); });
+  [["f-cert", "cert"], ["f-cost", "cost"], ["f-dur", "dur"]].forEach(([id, k]) => document.getElementById(id).onchange = e => { F[k] = e.target.value; re(); });
   document.getElementById("f-q").oninput = e => { F.q = e.target.value.trim(); re(); };
   document.getElementById("reset").onclick = () => { Object.assign(F, F0()); browse(); };
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
     Object.assign(F, F0());
-    if (b.dataset.p === "pairs") { F.part = "pairs"; sortKey = "pair"; sortDir = 1; }
     if (b.dataset.p === "ho") { F.traps = new Set(["ho"]); F.cert = "yes"; }
     if (b.dataset.p === "concave") { F.shape = new Set(["concave"]); F.cert = "yes"; }
     if (b.dataset.p === "hubs") F.reg = new Set(["asymmetric-between-hubs"]);
@@ -282,9 +267,8 @@ function rowsOut() {
   const tb = document.getElementById("rows");
   tb.innerHTML = sl.map(i => `<tr data-i="${i}"><td class="l"><input type="checkbox" class="pin" data-i="${i}" ${pins.includes(i) ? "checked" : ""} aria-label="Compare this instance"></td>
     <td class="l">${regDot(D.family[i])}<span class="name">${esc(REG[D.family[i]].name)}</span><br><span class="small">${esc(sizeText(i))}</span><span class="id">${esc(D.id[i])}</span></td>
-    <td class="l">${partTags(i)}${D.pair[i] ? `<br><span class="small muted">${esc(pairName(D.pair[i]))}</span>` : ""}</td>
     <td class="num">${nf(D.s[i])}</td><td class="num">${nf(D.k[i])}</td><td class="l hide-s"><span class="shp">${esc(SHN[D.shape[i]] || "—")}${D.gapped[i] ? ", gapped" : ""}</span></td><td class="l">${trapTags(i) || '<span class="muted small">none</span>'}</td>${ALLX() ? "" : `<td class="l hide-s">${status(i)}</td>`}</tr>`).join("")
-    || `<tr><td colspan="${ALLX() ? 7 : 8}" class="l muted">No instance matches. Clear a filter.</td></tr>`;
+    || `<tr><td colspan="${ALLX() ? 6 : 7}" class="l muted">No instance matches. Clear a filter.</td></tr>`;
   tb.querySelectorAll("tr[data-i]").forEach(tr => tr.onclick = e => { if (!e.target.classList.contains("pin")) location.hash = ih(+tr.dataset.i).slice(1); });
   tb.querySelectorAll(".pin").forEach(c => c.onchange = () => { togglePin(+c.dataset.i); c.checked = pins.includes(+c.dataset.i); const b = document.getElementById("go-cmp"); b.disabled = !pins.length; b.textContent = `Compare ${pins.length || ""} selected`; });
   document.getElementById("pg").textContent = shown.length ? `${nf(page * 40 + 1)}–${nf(Math.min(shown.length, page * 40 + 40))} of ${nf(shown.length)}` : "";
@@ -296,9 +280,7 @@ function roleText(i) {
   const o = [];
   for (const p of partsOf(i)) {
     if (p === "core") o.push(`<b>Core instance</b> of the cell ${esc(REG[D.family[i]].name)}, ${esc(D.band[i])}, ${esc(D.cell[i] === "degenerate" ? "single or two points" : (SHN[D.cell[i]] || D.cell[i]).toLowerCase())}: pick ${nf(D.rank[i])} of 3${D.rank[i] === 1 ? " (the first candidate in seed order)" : " (the farthest from the picks before it)"}.${q("Cell")}`);
-    if (p === "trap" || p === "control") { const j = idx(D.partner[i]);
-      o.push(`<b>${p === "trap" ? "Trap instance" : "Control"}</b> of the pair “${esc(pairName(D.pair[i]))}”. ${p === "trap" ? "Its control" : "Its trap instance"}: <a href="${ih(j)}">${esc(sizeText(j))}, ${pl(D.k[j], "front point", "front points")}</a>. <button type="button" class="btn" id="cmppair" style="min-height:30px;padding:4px 10px">Compare the two</button>${q("Pair")}`); }
-    if (p === "between-hubs") o.push(`<b>Between the hubs</b>, pick ${nf(D.rank[i])} of 3 in its size band${D.certified[i] ? "." : ": published with its proven bounds, out of every score."}`);
+
   }
   return o.map(t => `<p style="margin-top:6px">${t}</p>`).join("");
 }
@@ -310,7 +292,7 @@ async function sheet(i) {
     <div class="actions">${pos > 0 ? `<a class="btn" href="${ih(shown[pos - 1])}">Previous</a>` : ""}${pos >= 0 && pos < shown.length - 1 ? `<a class="btn" href="${ih(shown[pos + 1])}">Next</a>` : ""}
       <button id="pinbtn" class="${pins.includes(i) ? "" : "primary"}">${pins.includes(i) ? "Remove from comparison" : "Add to comparison"}</button></div></div>
   <div class="note">${roleText(i)}</div>
-  <p style="margin-top:12px">${regDot(D.family[i])}${esc(REG[D.family[i]].text)} ${status(i)}${D.certified[i] ? ` <span class="muted small">${esc(REG[D.family[i]].cert)}</span>` : ` <span class="muted small">${esc(WHY[D.why_not[i]] || D.why_not[i] || D.verdict[i])}</span>`}</p>
+  <p style="margin-top:12px">${regDot(D.family[i])}${esc(REG[D.family[i]].text)} ${status(i)}${D.certified[i] ? ` <span class="muted small">${esc(REG[D.family[i]].cert)}${REG[D.family[i]].readme ? ` <a href="${DATA}README.md">How it was selected.</a>` : ""}</span>` : ` <span class="muted small">${esc(WHY[D.why_not[i]] || D.why_not[i] || D.verdict[i])}</span>`}</p>
   <section class="cols" style="margin-top:16px">
     <div class="box"><h3>${D.certified[i] ? "Exact Pareto front" : "Best plans found (bounds only)"}</h3><p class="small muted" style="margin-top:4px">${D.certified[i] ? "Each point is a plan no other plan beats on both cost and makespan." : "Each point is a plan the solver found; the exact front may hold better plans where gaps stayed open."}</p>
       <div class="fig" id="fp"></div>
@@ -322,7 +304,7 @@ async function sheet(i) {
       <dt>Unsupported points${q("Unsupported points")}</dt><dd>${nf(D.unsup[i])} (${pct(D.unsup_share[i])})</dd>
       <dt>Cost range${q("Cost range")}</dt><dd>${nf(D.cost_min[i])} to ${nf(D.cost_max[i])}</dd><dt>Makespan range${q("Makespan range")}</dt><dd>${nf(D.mk_min[i])} to ${nf(D.mk_max[i])}</dd>
       <dt>Costs${q("Costs")}</dt><dd>${esc(COSTS[D.assoc[i]] || D.assoc[i])}</dd><dt>Cost scale${q("Cost scale")}</dt><dd>${esc(CSC[D.cscale[i]] || D.cscale[i])}</dd>
-      <dt>Flight times${q("Flight times")}</dt><dd>${esc(DUR[D.dscale[i]] || D.dscale[i])}</dd><dt>Part${q("Part")}</dt><dd>${partsOf(i).map(p => esc(PARTN[p])).join(" and ")}</dd></dl>
+      <dt>Flight times${q("Flight times")}</dt><dd>${esc(DUR[D.dscale[i]] || D.dscale[i])}</dd></dl>
       <h4 style="margin-top:16px">Difficulties</h4><dl class="facts" style="margin-top:4px">${TRAPS.map(([k, l]) => `<dt>${l}${q(l)}</dt><dd>${detail(i, k, t[k])}</dd>`).join("")}</dl></div>
   </section>
   <section class="cols"><div class="box"><h3>The instance</h3><div class="fig dia" id="inst"></div><p class="small muted" id="centraltext"></p><p class="small muted" style="margin-top:8px" id="cityintro"></p><div class="scroll" style="max-height:340px;overflow-y:auto;margin-top:8px"><table id="cities"></table></div></div>
@@ -371,7 +353,7 @@ function runFiles(i, x, P) {
   document.getElementById("runcmd").textContent = cmd.join("\n");
 }
 function detail(i, k, on) {
-  if (k === "ho") return D.needs_ho[i] == null ? "not computed" : on ? `yes: ${nf(D.ho_points[i])} front points need one` : "no";
+  if (k === "ho") return D.needs_ho[i] == null ? "not established for this family" : on ? `yes: ${nf(D.ho_points[i])} front points need one` : "no";
   if (k === "parity") return D.parity_gaps[i] == null ? "not tested" : on ? `yes: ${nf(D.parity_gaps[i])} gaps` : "no";
   if (k === "greedy") return D.greedy[i] !== "ok" ? "not tested" : on ? `yes: misses ${nf(D.greedy_missed[i])} points` : "no";
   return D.waiting_gaps[i] == null ? (D.family[i].startsWith("symmetric") ? "impossible (Theorem 4.5)" : "not tested") : on ? `yes: ${nf(D.waiting_gaps[i])} gaps` : "no";
@@ -626,20 +608,15 @@ async function difficulties() {
   try { EX = EX || await (await fetch(DATA + "examples.json")).json(); } catch { v.innerHTML = `<p class="empty">The examples could not be loaded.</p>`; return; }
   if (location.hash !== "#difficulties") return;
   const suiteLink = id => { const i = D.id.indexOf(id); return i >= 0 ? ` <a href="${ih(i)}">It is in the suite: open it.</a>` : ""; };
-  // The suite's trap pair for difficulty k, of the example's family when there is one.
-  const pairLink = (k, x) => {
-    const ps = PAIRS.filter(q => TRAPKEY[q.trap] === k && q.trap_id), p = ps.find(q => q.family === x.id.split(".")[0]) || ps[0];
-    if (!p) return "";
-    const name = esc(REG[p.family].name.toLowerCase());
-    return p.trap_id === x.id ? ` It is the trap instance of the suite's ${name} pair for this difficulty.` : ` <a href="${ih(idx(p.trap_id))}">The suite's ${name} pair for this difficulty.</a>`;
-  };
+  // Whether the example is an instance of the suite; the relaxation-gap one no longer is.
+  const pairLink = (k, x) => x.in_suite === false ? " It is not in the suite: no instance of v1 has this difficulty." : "";
   const block = (key, title, lead, instText, body, figs) => `<section class="ex" id="ex-${key}"><div>
       <h3>${title}</h3><p class="lead" style="font-size:16px">${lead}</p>
       <div class="fig dia" id="d-${key}"></div><p class="small muted" id="n-${key}"></p><p class="small muted">${instText}</p>
       <div class="exbody">${body}</div></div><div class="exfigs">${figs}</div></section>`;
   const E = EX, fmt = v => nf(v);
   v.innerHTML = `<h2>Four difficulties, by example</h2>
-  <p class="lead">One small example per difficulty: the first three are instances of the suite, the fourth is Example 5.20 of the theory note. S is the start hub, G the goal hub, numbers are cities; dashed lines are direct flights between cities, which none of the plans below uses.</p>
+  <p class="lead">One small example per difficulty; each says whether it is an instance of the suite. S is the start hub, G the goal hub, numbers are cities; dashed lines are direct flights between cities, which none of the plans below uses.</p>
   ${block("ho", "Needs a hand-over", "Some best plans need a passenger to change plane on the way.",
     `${exSize(E.ho.inst)} ${centralText(E.ho.inst)}${suiteLink(E.ho.inst.id)}${pairLink("ho", E.ho.inst)}`,
     `<p>At cost 6 the best plan ends at 766. Plane 1 flies passenger 1 to city 3 and leaves them there at 107. Plane 2 delivers passenger 3, comes back from the goal, picks passenger 1 up at 659 and flies them to the goal. Each plane lands twice.</p>
@@ -670,7 +647,7 @@ async function difficulties() {
     `<p>In this plan of cost 5 every plane flies exactly 14. Planes 1 and 2 each drop three passengers at city 1, at times 2, 6 and 10, then cross with a fourth. Planes 3, 4 and 5 cross at city 2, then collect the dropped passengers at city 1 and fly them to the goal.</p>
      <p>All three collectors reach city 1 at time 5, but only two passengers are there yet. Plane 5 waits until 6, and the plan ends at 15.</p>
      <p>Counting flying time only would put a point at cost 5, makespan 14. There is none: no plan finishing by 14 costs less than 6 (Example 5.20, checked in Lean).</p>
-     <p class="small muted">${waitPoolText()} So the suite has no waiting pair in v1.</p>`,
+     <p class="small muted">${waitPoolText()} No instance of v1 has this difficulty.</p>`,
     `<h4>The plan of cost 5: every plane flies 14, it ends at 15</h4><div class="fig gantt" id="g-wa"></div>
      <h4>The front near that point</h4><div class="fig fr" id="f-wa"></div>`)}`;
   const H = id => document.getElementById(id);
@@ -689,14 +666,14 @@ async function difficulties() {
 /* ---------- comparison ---------- */
 async function compare() {
   const v = view();
-  if (!pins.length) { v.innerHTML = `<h2>Compare instances</h2><p class="empty" style="margin-top:20px">Nothing selected yet. In <a href="#browse">Browse</a>, tick up to six instances, or use “Compare the two” on a trap pair.</p>`; return; }
+  if (!pins.length) { v.innerHTML = `<h2>Compare instances</h2><p class="empty" style="margin-top:20px">Nothing selected yet. In <a href="#browse">Browse</a>, tick up to six instances.</p>`; return; }
   v.innerHTML = `<div class="sheet-head"><div><h2>Compare ${pins.length} instance${pins.length > 1 ? "s" : ""}</h2><p class="lead">Fronts are scaled to 0–1 on both axes so that their shapes can be compared; the small charts keep each instance's own units.</p></div>
     <div class="actions"><a class="btn" href="#browse">Add more</a><button id="clear">Clear all</button></div></div>
   <section class="box"><h3>Front shapes, overlaid</h3><div class="fig" id="ov"></div>
     <div class="legend">${pins.map((i, k) => `<span><span class="dot" style="background:var(${PINC[k]})"></span>${k + 1}. ${esc(title(i))}</span>`).join("")}</div></section>
   <div class="multi">${pins.map((i, k) => `<div class="mini" style="--pc:var(${PINC[k]})"><div class="sheet-head"><h4>${k + 1}. <a href="${ih(i)}">${esc(REG[D.family[i]].name)}</a></h4><button data-rm="${i}" aria-label="Remove">Remove</button></div><p class="id">${esc(D.id[i])}</p><div class="fig" id="m${k}"></div></div>`).join("")}</div>
   <section class="scroll"><table><thead><tr><th class="l"></th>${pins.map((i, k) => `<th class="l"><span class="dot" style="background:var(${PINC[k]})"></span>${k + 1}</th>`).join("")}</tr></thead><tbody>
-    ${[["Family", i => regDot(D.family[i]) + esc(REG[D.family[i]].name)], ["Part", i => partTags(i)], ...(ALLX() ? [] : [["Front", status]]), ["Front shape", i => esc(SHN[D.shape[i]] || "—") + (D.gapped[i] ? ", gapped" : "")], ["Cities", i => nf(D.n[i])], ["Passengers", i => nf(D.t[i])], ["Planes", i => nf(D.p[i])], ["Landings (2t − p)", i => nf(D.s[i])],
+    ${[["Family", i => regDot(D.family[i]) + esc(REG[D.family[i]].name)], ...(ALLX() ? [] : [["Front", status]]), ["Front shape", i => esc(SHN[D.shape[i]] || "—") + (D.gapped[i] ? ", gapped" : "")], ["Cities", i => nf(D.n[i])], ["Passengers", i => nf(D.t[i])], ["Planes", i => nf(D.p[i])], ["Landings (2t − p)", i => nf(D.s[i])],
        ["Points on the front", i => nf(D.k[i])], ["Unsupported points", i => `${nf(D.unsup[i])} (${pct(D.unsup_share[i])})`], ["Cost range", i => `${nf(D.cost_min[i])}–${nf(D.cost_max[i])}`],
        ["Makespan range", i => `${nf(D.mk_min[i])}–${nf(D.mk_max[i])}`], ["Bulge κ", i => f3(D.kappa[i])], ["Knee strength", i => f3(D.knee[i])], ["Costs", i => esc(COSTS[D.assoc[i]] || "")], ["Flight times", i => esc(DUR[D.dscale[i]] || "")],
        ...TRAPS.map(([k, l]) => [l, i => detail(i, k, traps(i)[k])]), ["Solver time", i => D.sec[i] == null ? "—" : D.sec[i].toFixed(2) + " s"]]

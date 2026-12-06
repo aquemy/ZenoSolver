@@ -143,7 +143,7 @@ html, body { overflow-x: clip; }
   margin: 0 0 var(--space-3);
 }
 .home-map { margin: 0; min-width: 0; }
-.zs-home .zs-plan-story { margin-top: var(--space-2); }
+.zs-home .zs-plan-gantt { margin-top: var(--space-3); }
 .home-map figcaption {
   margin-top: var(--space-3);
   font-size: var(--text-small);
@@ -174,8 +174,19 @@ html, body { overflow-x: clip; }
   stroke-linecap: round;
 }
 .home-front .pt { cursor: pointer; outline: none; }
-.home-front .pt .ring { fill: none; stroke: var(--zs-series-2); stroke-width: 2; opacity: 0; }
-.home-front .pt.is-sel .ring { opacity: 1; }
+.home-front .pt .ring { fill: none; stroke: var(--zs-series-1); stroke-width: 1.5; opacity: 0.55; }
+.home-front .pt.is-sel .ring { stroke: var(--zs-series-2); stroke-width: 2.5; opacity: 1; }
+.home-front .pt:hover .dot { transform-box: fill-box; transform-origin: center; transform: scale(1.35); }
+/* Until the reader picks a point, the other points pulse: they are buttons. */
+@keyframes home-pt-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 0.3; } }
+.home-front:not(.was-picked) .pt:not(.is-sel) .halo { animation: home-pt-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .home-front .pt .halo { animation: none !important; } }
+.zs-home .front-cta {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--zs-series-1);
+}
 .home-front .pt .hit { fill: transparent; }
 .home-front .pt .dot { fill: var(--zs-series-1); stroke: var(--home-bg); stroke-width: 2; }
 .home-front .pt .halo { fill: var(--zs-series-1); opacity: 0; }
@@ -393,3 +404,30 @@ html, body { overflow-x: clip; }
   .zs-home a.route:hover .arrow { transform: none; }
 }
 .zs-home .nobr { white-space: nowrap; }
+
+/* ---- References ---- */
+.zs-home .home-cite { white-space: nowrap; }
+.zs-home .home-refs { padding-left: 1.4em; font-size: var(--text-small); line-height: 1.55; color: var(--zs-ink-2); max-width: 52rem; }
+.zs-home .home-refs li { margin-bottom: var(--space-2); }
+.zs-home .home-refs li:target { color: var(--zs-ink); }
+
+/* ---- Instance selector ---- */
+.zs-home .home-pickbar { margin-top: var(--space-10); padding-top: var(--space-6); border-top: 1px solid var(--zs-rule); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.zs-home .home-pick-label {
+  font-family: var(--home-mono); font-size: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--zs-ink-2);
+}
+.zs-home .home-pick {
+  font: inherit; font-size: var(--text-small); padding: 6px 34px 6px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--zs-rule); background-color: var(--home-bg); color: var(--zs-ink);
+}
+.zs-home .home-pick:focus-visible { outline: 2px solid var(--zs-series-1); outline-offset: 2px; }
+.zs-home .home-pick-text { margin: 0; font-size: var(--text-small); color: var(--zs-ink-2); max-width: 44rem; }
+.zs-home .home-pickbar + .home-demo { margin-top: var(--space-5); }
+.home-front .pt.off .dot { fill: var(--home-bg); stroke: var(--zs-series-2); stroke-width: 2; }
+.home-front .off-label, .home-front .missed-label { font-size: 11px; fill: var(--zs-ink-2); }
+.home-front .phantom path { stroke: var(--zs-series-2); stroke-width: 2; }
+.home-front .phantom text { font-size: 11px; fill: var(--zs-series-2); }
+
+.zs-home .home-demo-title { flex-basis: 100%; margin: 0; font-size: 1.25rem; font-weight: 600; }
+.home-front .hull { fill: none; stroke: var(--zs-ink-3); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.home-front .pt.unsup .dot { fill: var(--home-bg); stroke: var(--zs-series-1); stroke-width: 2; }

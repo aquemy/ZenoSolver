@@ -307,3 +307,7 @@ main table.zs-account {
 .zs-plan-front {
   max-width: 640px;
 }
+
+/* A plane on the ground in a city, waiting before its next flight. */
+.zs-gantt-groundwait { stroke: var(--zs-ink-2); stroke-width: 2; stroke-dasharray: 2 3; }
+.zs-gantt-legend .sw.groundwait { background: none; border-top: 2px dotted var(--zs-ink-2); height: 0; margin-top: 6px; }

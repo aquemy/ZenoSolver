@@ -6,7 +6,7 @@
 SUITE is the suite's folder, with
 * `v1/`, the built release: index.tsv, descriptors.tsv, extra.tsv, describe/ID.json,
   instances/STRATUM/ID.dat and .coords, nh/ID.front, limits.json, build.json and records.json (their
-  `second_pass`: the open part described again by a later solver before the release), MANIFEST.sha256;
+  `removed` and `between_hubs_cells`: the owner's changes to the frozen list), MANIFEST.sha256;
 * `selection/`, the frozen list (frozen.tsv) and the selection report (selection.md);
 * `pool/`, the candidate pool: index.tsv and extra.tsv, read only for counts, and waiting/README.md,
   the record of the Lean check of the one pool instance where waiting matters.
@@ -22,8 +22,8 @@ of versions).
 It stops, writing nothing, unless
 * every file of v1/MANIFEST.sha256 has its sha256, and frozen.tsv the one in v1/build.json;
 * the release's revision is a v1.x (the page's address holds the major version only);
-* every instance of the second pass matches the release (verdict, points, open gaps), keeps
-  every point of the first build, and, when certified, has its certificate accepted by both checkers;
+* the selection, as build.json states its changes to the frozen list, lists the release's instances,
+  each in the part the release gives it;
 * every example checks out: the first three are instances of the suite, byte for byte (v1/index.tsv
   and their files), with the suite's maps, which give their flight times; the instance of the
   waiting example is Example 5.20 of the theory note; every plan is simulated (continuity, flight
@@ -137,7 +137,7 @@ def selection_report(path: Path, by_pair: dict) -> tuple[dict, list, dict]:
         row = [x.strip() for x in line.strip("|").split("|")] if line.startswith("|") else []
         if sec is None and len(row) == 5 and row[0] not in ("family", "---") and row[3].isdigit():
             cells[f"{row[0]}|{row[1]}|{row[2]}"] = int(row[4])
-        if sec == "Pairs" and len(row) == 8 and row[0] not in ("trap", "---"):
+        if sec == "Pairs" and by_pair and len(row) == 8 and row[0] not in ("trap", "---"):
             trap, fam, band, hits, tryable, tried, draws, route = row
             lab = f"{trap}-{fam}"
             pairs.append({"trap": trap, "family": fam, "band": band, "hits": hits, "tryable": tryable,
@@ -159,7 +159,6 @@ COLS = ["id", "family", "stratum", "grp", "purpose", "band", "dscale", "cscale",
 # The release may rename a part of the frozen list in v1/index.tsv: frozen.tsv keeps the selection's names (its
 # sha256 is in build.json), and the site shows the release's. Any other difference stops the build.
 RELABEL = {"open": "between-hubs"}
-SECOND_PASS_PART = "between-hubs"
 
 
 # The suite page and the explorer say that the instances of this family satisfy the triangle inequality
@@ -190,12 +189,29 @@ def triangle_and_positive(d: list, db: list | None, central: list) -> bool:
                for x in locs if dur(a, x) is not None and dur(x, b) is not None)
 
 
-def frozen_list(path: Path) -> tuple[dict, dict, dict]:
-    """The frozen list's rows per instance, the trap pairs (label -> part -> id), and each partner."""
+def frozen_list(sel: Path, build: dict) -> tuple[dict, dict, dict]:
+    """The selection's rows per instance, the trap pairs (label -> part -> id), and each partner.
+
+    selection/frozen.tsv is the list frozen before any method ran. build.json records the owner's two
+    later changes, and each is applied here as it states itself: `removed`, the trap pairs (their trap
+    and control rows go; an instance that was also a core pick stays as one); `between_hubs_cells`, the
+    asymmetric between-hubs family selected by the grid's cells (selection/between-hubs/frozen.tsv,
+    whose sha256 build.json gives) in place of the between-hubs part."""
+    read = lambda path: list(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"))
+    rows = read(sel / "frozen.tsv")
+    if "removed" in build:
+        gone = set(build["removed"]["instances"])
+        rows = [r for r in rows if r["part"] not in ("trap", "control")]
+        if gone & {r["id"] for r in rows if r["part"] != "open"}:
+            fail("build.json removed an instance that the selection keeps as a core pick")
+    if "between_hubs_cells" in build:
+        bh = sel / "between-hubs" / "frozen.tsv"
+        if sha256(bh.read_bytes()) != build["between_hubs_cells"]["frozen_sha256"]:
+            fail("selection/between-hubs/frozen.tsv does not match build.json's between_hubs_cells")
+        rows = [r for r in rows if r["part"] != "open"] + read(bh)
     fz: dict[str, list] = {}
-    with open(path, encoding="utf-8") as f:
-        for r in csv.DictReader(f, delimiter="\t"):
-            fz.setdefault(r["id"], []).append(r)
+    for r in rows:
+        fz.setdefault(r["id"], []).append(r)
     by_pair: dict[str, dict] = {}
     for iid, rs in fz.items():
         for r in rs:
@@ -280,60 +296,6 @@ def suite_tables(v1: Path, fz: dict, partner: dict, rule: dict) -> tuple[dict, d
             "args": " ".join(rec.get("zeno_args", [])), "report": rec.get("report") or [],
         }
     return table, strata
-
-
-def second_pass(v1: Path, build: dict, table: dict, strata: dict) -> dict | None:
-    """The build's second pass over the open part (records.json and build.json, `second_pass`), checked against
-    the release: the verdict, the number of points and the open gaps of every instance, both checkers' acceptance
-    of each new certificate, and every point of the first build kept (its points plus the new ones)."""
-    rec = json.loads((v1 / "records.json").read_text(encoding="utf-8")).get("second_pass")
-    if rec is None:
-        return None
-    run = build.get("second_pass") or fail("records.json has a second pass, build.json does not")
-    at = {iid: i for i, iid in enumerate(table["id"])}
-    certified, still, new = [], [], {}
-    for iid, r in rec.items():
-        i = at[iid] if iid in at else fail(f"records.json second_pass: {iid} is not in the suite")
-        exact = r["second_pass"] == "exact"
-        front = strata[table["stratum"][i]][iid]["front"]
-        pts = [front[j:j + 2] for j in range(0, len(front), 2)]
-        if SECOND_PASS_PART not in table["part"][i].split("+") or r["first_build"] != "bracket" \
-                or table["verdict"][i] != r["second_pass"] or table["certified"][i] != exact \
-                or table["k"][i] != r["points_second_pass"] or (r["open_gaps_second_pass"] == 0) != exact:
-            fail(f"records.json second_pass: {iid} does not match the release's describe and extra files")
-        if r["points_second_pass"] != r["points_first_build"] + len(r["new_points"]) \
-                or any(list(q) not in pts for q in r["new_points"]):
-            fail(f"records.json second_pass: {iid} lost a point of the first build, or a new point is not on its front")
-        if exact:
-            cert = json.loads((v1 / "describe" / f"{iid}.json").read_text(encoding="utf-8")).get("certificate") or {}
-            if (cert.get("cpp_check") or {}).get("verdict") != "accepted" \
-                    or (cert.get("lean_check") or {}).get("verdict") != "accepted":
-                fail(f"{iid}: certified by the second pass, but a checker did not accept its certificate")
-            certified.append(iid)
-        else:
-            still.append({"id": iid, "open_gaps": r["open_gaps_second_pass"],
-                          "open_gaps_before": r["open_gaps_first_build"]})
-        if r["new_points"]:
-            new[iid] = [list(q) for q in r["new_points"]]
-    # Trees of case splits that zeno verified (build.json, splits_sha256): a search outside zeno found them.
-    kinds = {iid: dict((k, int(v)) for k, v in (e.split(":") for e in (x.get("kinds") or "").split(",") if e))
-             for iid, x in tsv(v1 / "extra.tsv").items()}
-    splits = {}
-    for iid, digest in (run.get("splits_sha256") or {}).items():
-        n = kinds.get(iid, {}).get("split", 0)
-        if iid not in certified or not n:
-            fail(f"build.json second_pass: {iid} has split trees, but no certified gap of the kind split")
-        # the trees ship in v1/splits/, and the recorded command reads them
-        trees = v1 / "splits" / f"{iid}.splits"
-        args = json.loads((v1 / "describe" / f"{iid}.json").read_text(encoding="utf-8")).get("zeno_args") or []
-        if not trees.exists() or sha256(trees.read_bytes()) != digest \
-                or "--splits" not in args or args[args.index("--splits") + 1:][:1] != [f"splits/{iid}.splits"]:
-            fail(f"{iid}: v1/splits/{iid}.splits is missing, differs from splits_sha256, or zeno_args does not read it")
-        splits[iid] = {"gaps": n, "of": table["k"][at[iid]] - 1}
-    if any(k.get("split") for iid, k in kinds.items() if iid not in splits):
-        fail("extra.tsv: an instance has gaps of the kind split, but build.json lists no split trees for it")
-    return {"date": run["date"][:10], "certified": sorted(certified), "open": still, "new_points": new,
-            "splits": splits}
 
 
 def pool_counts(pool: Path) -> dict:
@@ -421,7 +383,12 @@ def check_examples(ex: dict, v1: Path, zeno: str | None) -> dict:
     index = tsv(v1 / "index.tsv")
     for key in ("ho", "parity", "greedy"):
         inst = ex[key]["inst"]
-        row = index.get(inst["id"]) or fail(f"examples: {inst['id']} is not in the suite")
+        row = index.get(inst["id"])
+        inst["in_suite"] = row is not None
+        if row is None:
+            if key != "parity":
+                fail(f"examples: {inst['id']} is not in the suite")
+            continue  # outside the suite: its front is still recomputed and its plans simulated below
         text = dat_text(inst["d"], inst["db"], inst["c"], inst["central"])
         if sha256(text.encode()) != row["sha256"] or (int(row["t"]), int(row["p"])) != (inst["t"], inst["p"]) \
                 or (v1 / row["path"]).read_text(encoding="utf-8") != text:
@@ -570,15 +537,13 @@ def main() -> None:
 
     build = check_release(v1, sel)
     limits = json.loads((v1 / "limits.json").read_text(encoding="utf-8"))
-    fz, by_pair, partner = frozen_list(sel / "frozen.tsv")
+    fz, by_pair, partner = frozen_list(sel, build)
     cells, pairs, rule = selection_report(sel / "selection.md", by_pair)
     table, strata = suite_tables(v1, fz, partner, rule)
-    sp = second_pass(v1, build, table, strata)
     examples = check_examples(json.loads(EXAMPLES.read_text(encoding="utf-8")), v1, args.zeno)
     meta = {"revision": build["revision"], "built": build["date"][:10], "files": build["files"],
             "frozen_sha256": build["frozen_sha256"], "limits": limits, "rule": rule,
-            "pool": pool_counts(pool), "waiting_record": waiting_record(pool / "waiting" / "README.md"),
-            "second_pass": sp}
+            "pool": pool_counts(pool), "waiting_record": waiting_record(pool / "waiting" / "README.md")}
 
     if OUT.exists():
         for f in sorted(OUT.rglob("*.json")):
@@ -590,16 +555,20 @@ def main() -> None:
     for name, v in sorted(strata.items()):
         (OUT / "strata" / f"{name}.json").write_text(dump(v), encoding="utf-8")
     (OUT / "examples.json").write_text(dump(examples), encoding="utf-8")
+    # The release's own account, published byte for byte: check_release has matched it to MANIFEST.sha256.
+    (OUT / "README.md").write_bytes((v1 / "README.md").read_bytes())
     n, exact = len(table["id"]), sum(table["certified"])
+    if exact != n:
+        fail(f"{n - exact} instances without an exact front; the pages say every instance has one")
     gen = "<!-- generated by site/gen_suite.py from the suite's release; do not edit -->\n"
     (PAGE / "_revision.md").write_text(
         gen + f"Revision **{meta['revision']}**: {n} instances"
         f"{'' if exact == n else f', {exact} of them with an exact front'}. [All versions](../index.qmd).\n",
         encoding="utf-8")
     (SITE / "suite" / "_versions.md").write_text(
-        gen + "| Version | Address | Latest revision | Instances | Exact fronts |\n"
-        "|---|---|---|---:|---:|\n"
-        f"| v{MAJOR} | [suite/v{MAJOR}/](v{MAJOR}/index.qmd) | {meta['revision']} | {n} | {exact} |\n",
+        gen + "| Version | Address | Latest revision | Instances |\n"
+        "|---|---|---|---:|\n"
+        f"| v{MAJOR} | [suite/v{MAJOR}/](v{MAJOR}/index.qmd) | {meta['revision']} | {n} |\n",
         encoding="utf-8")
     size = sum(f.stat().st_size for f in OUT.rglob("*.json"))
     print(f"suite: v{meta['revision']}, {len(table['id'])} instances, {len(strata)} strata, "
