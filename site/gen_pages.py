@@ -70,6 +70,20 @@ def certificate_summary(rel: str) -> str:
     return f"{points} points; gaps: {gaps}"
 
 
+# The owner's decision of 2026-12-06: the site does not show the flight-graph work for now
+# (`zeno graph`, the graph format, version 3 certificates), though the repository has it.
+def graph_certificate(name: str) -> bool:
+    return name.rsplit("/", 1)[-1].startswith("v3-")
+
+
+def without_graph_help(text: str) -> str:
+    """`zeno --help` without the command `graph` and the sentence on version 3 certificates."""
+    text = re.sub(r"\n *zeno graph [^\n]*(\n {20,}\[[^\n]*)*", "", text)
+    text = re.sub(r"\ngraph {5}.*?(?=\n\S)", "", text, flags=re.S)
+    text = re.sub(r" A certificate\s+of version 3 .*?GraphCert\.check_sound", "", text, flags=re.S)
+    return text
+
+
 def results() -> None:
     _, zeno = load("zeno", "zeno")
     zctx = load("zeno", "zeno")[0]
@@ -120,7 +134,7 @@ def results() -> None:
     (SITE / "_results-instances.md").write_text("\n".join(rows) + "\n")
 
     # the Lean checker on its own test sets
-    sets = [("zeno-check", "test certificates (`lean/test/certificates`, versions 1, 2 and 3)"),
+    sets = [("zeno-check", "test certificates (`lean/test/certificates`, versions 1 and 2)"),
             ("zeno-check-v2", "version 2 certificates of random non-symmetric instances"),
             ("zeno-check-many-cities", "certificates whose cities all survive the dominance merge")]
     def verdicts(b: list[dict]) -> str:
@@ -137,8 +151,10 @@ def results() -> None:
     out = ["| Set | Certificates | Verdicts | Median | Slowest | Recorded |", "|---|--:|---|--:|---|---|"]
     notes = []
     tctx, tests = load("lean", sets[0][0])
+    tests = [x for x in tests if not graph_certificate(x["name"])]
     for name, what in sets:
         ctx, b = load("lean", name)
+        b = [x for x in b if not graph_certificate(x["name"])]
         slow = max(b, key=lambda x: x["real_time"])
         out.append(f"| Lean `zeno-check`, {what} | {len(b)} | {verdicts(b)} | "
                    f"{seconds(statistics.median(x['real_time'] for x in b))} | "
@@ -154,6 +170,7 @@ def results() -> None:
             notes.append(f"The instance of `{slow['name']}` is also the test certificate `{same[0]['name']}`: "
                          f"recorded on {tctx['date'][:10]}, the checker takes {seconds(same[0]['real_time'])} on it.")
     cctx, cpp = load("zeno", "zeno-check-cpp")
+    cpp = [x for x in cpp if not graph_certificate(x["name"])]
     slow = max(cpp, key=lambda x: x["real_time"])
     out.append(f"| C++ `zeno check`, test certificates | {len(cpp)} | {verdicts(cpp)} | "
                f"{seconds(statistics.median(x['real_time'] for x in cpp))} | "
@@ -193,7 +210,8 @@ def zeno_help(exe: Path | None) -> None:
     candidates = [exe] if exe else [ROOT / "build" / p / "zeno" for p in ("release", "bench", "default")]
     for c in candidates:
         if c and c.exists():
-            text = subprocess.run([str(c), "--help"], capture_output=True, text=True, check=True).stdout
+            text = without_graph_help(
+                subprocess.run([str(c), "--help"], capture_output=True, text=True, check=True).stdout)
             target.write_text("```text\n$ zeno --help\n" + text.rstrip() + "\n```\n")
             print(f"pages: zeno --help from {c}")
             return
@@ -203,7 +221,9 @@ def zeno_help(exe: Path | None) -> None:
 
 
 def certificate_format() -> None:
-    text = (ROOT / "doc" / "certificate-format.md").read_text().splitlines()
+    text = (ROOT / "doc" / "certificate-format.md").read_text()
+    text = re.sub(r"\n## Version 3: instances on a flight graph\n.*?(?=\n## |\Z)", "\n", text, flags=re.S)
+    text = text.splitlines()
     if text and text[0].startswith("# "):
         text = text[1:]
     # nest the document's sections under the page's "The specification"

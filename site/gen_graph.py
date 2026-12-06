@@ -119,6 +119,11 @@ def cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ").strip()
 
 
+# The owner's decision of 2026-12-06: the site does not show the solver's flight-graph work for
+# now, so the history leaves out the commits of its experiment (E23).
+HIDDEN_SUBJECTS = ("experiment(e23)",)
+
+
 def history_table(frames: list[dict], labels: dict[str, str], archived: set[str]) -> str:
     """The knowledge commits, oldest first: date, commit, subject (which starts with the type),
     and the claims touched, by slug with their current label (archived claims marked so)."""
@@ -129,6 +134,7 @@ def history_table(frames: list[dict], labels: dict[str, str], archived: set[str]
         return f"`{sid}` ({labels[sid]})" if sid in labels else f"`{sid}`"
 
     rows = ["| # | Date | Commit | Subject | Claims touched |", "|--:|---|---|---|---|"]
+    frames = [fr for fr in frames if not str(fr.get("subject") or "").startswith(HIDDEN_SUBJECTS)]
     for k, fr in enumerate(frames, 1):
         sha = str(fr.get("hash") or "")
         short = sha[:7]
