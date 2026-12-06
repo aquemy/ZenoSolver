@@ -7479,6 +7479,54 @@
     ]
    }
   },
+  "ZenoFront.GThreadConfig.isWalk_route_iff": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.isWalk_route_iff",
+   "range": {
+    "end": [
+     415,
+     41
+    ],
+    "name": [
+     402,
+     8
+    ],
+    "start": [
+     400,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.isWay_of_mem_routeLists": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.isWay_of_mem_routeLists",
+   "range": {
+    "end": [
+     431,
+     21
+    ],
+    "name": [
+     425,
+     8
+    ],
+    "start": [
+     423,
+     0
+    ]
+   }
+  },
   "ZenoFront.GThreadConfig.landings": {
    "axioms": [
     "propext",
@@ -7521,6 +7569,243 @@
     ],
     "start": [
      125,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_enum_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_enum_le",
+   "range": {
+    "end": [
+     493,
+     18
+    ],
+    "name": [
+     474,
+     8
+    ],
+    "start": [
+     470,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_enum_le_maxWays": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_enum_le_maxWays",
+   "range": {
+    "end": [
+     508,
+     85
+    ],
+    "name": [
+     505,
+     8
+    ],
+    "start": [
+     502,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_enum_le_numRoutes": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_enum_le_numRoutes",
+   "range": {
+    "end": [
+     500,
+     77
+    ],
+    "name": [
+     496,
+     8
+    ],
+    "start": [
+     495,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_flights_skelOf_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_flights_skelOf_le",
+   "range": {
+    "end": [
+     468,
+     18
+    ],
+    "name": [
+     457,
+     8
+    ],
+    "start": [
+     456,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_prodLists_wayChoices_le": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_prodLists_wayChoices_le",
+   "range": {
+    "end": [
+     388,
+     9
+    ],
+    "name": [
+     375,
+     8
+    ],
+    "start": [
+     375,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_routeLists_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_routeLists_le",
+   "range": {
+    "end": [
+     454,
+     37
+    ],
+    "name": [
+     450,
+     8
+    ],
+    "start": [
+     448,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_routeLists_le_maxWays": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_routeLists_le_maxWays",
+   "range": {
+    "end": [
+     446,
+     72
+    ],
+    "name": [
+     445,
+     8
+    ],
+    "start": [
+     445,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_routeLists_le_wayLists": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_routeLists_le_wayLists",
+   "range": {
+    "end": [
+     443,
+     18
+    ],
+    "name": [
+     434,
+     8
+    ],
+    "start": [
+     433,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_wayChoices_le": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_wayChoices_le",
+   "range": {
+    "end": [
+     373,
+     58
+    ],
+    "name": [
+     365,
+     8
+    ],
+    "start": [
+     365,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.length_wayLists_le": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.length_wayLists_le",
+   "range": {
+    "end": [
+     358,
+     98
+    ],
+    "name": [
+     356,
+     8
+    ],
+    "start": [
+     356,
      0
     ]
    }
@@ -7621,6 +7906,28 @@
     ]
    }
   },
+  "ZenoFront.GThreadConfig.maxWays": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.maxWays",
+   "range": {
+    "end": [
+     354,
+     93
+    ],
+    "name": [
+     353,
+     4
+    ],
+    "start": [
+     352,
+     0
+    ]
+   }
+  },
   "ZenoFront.GThreadConfig.mem_routeLists": {
    "axioms": [
     "propext",
@@ -7687,6 +7994,29 @@
     ],
     "start": [
      326,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.one_le_maxWays": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.one_le_maxWays",
+   "range": {
+    "end": [
+     363,
+     47
+    ],
+    "name": [
+     361,
+     8
+    ],
+    "start": [
+     360,
      0
     ]
    }
@@ -7801,6 +8131,52 @@
     ],
     "start": [
      342,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.routeLoc": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.routeLoc",
+   "range": {
+    "end": [
+     393,
+     84
+    ],
+    "name": [
+     393,
+     4
+    ],
+    "start": [
+     392,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GThreadConfig.routeOK_iff_isWalk": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.GThreadConfig.routeOK_iff_isWalk",
+   "range": {
+    "end": [
+     421,
+     17
+    ],
+    "name": [
+     417,
+     8
+    ],
+    "start": [
+     417,
      0
     ]
    }
@@ -16031,6 +16407,30 @@
     ]
    }
   },
+  "ZenoFront.ThreadConfig.enum_zero_planes": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.enum_zero_planes",
+   "range": {
+    "end": [
+     338,
+     30
+    ],
+    "name": [
+     334,
+     8
+    ],
+    "start": [
+     333,
+     0
+    ]
+   }
+  },
   "ZenoFront.ThreadConfig.exists_isTimetable_of_makespan_eq": {
    "axioms": [
     "propext",
@@ -16190,6 +16590,149 @@
     ]
    }
   },
+  "ZenoFront.ThreadConfig.length_enum": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.length_enum",
+   "range": {
+    "end": [
+     331,
+     40
+    ],
+    "name": [
+     327,
+     8
+    ],
+    "start": [
+     326,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.length_enumFrom": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.length_enumFrom",
+   "range": {
+    "end": [
+     289,
+     18
+    ],
+    "name": [
+     277,
+     8
+    ],
+    "start": [
+     274,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.length_enum_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.length_enum_le",
+   "range": {
+    "end": [
+     316,
+     48
+    ],
+    "name": [
+     308,
+     8
+    ],
+    "start": [
+     305,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.length_flights": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.length_flights",
+   "range": {
+    "end": [
+     248,
+     37
+    ],
+    "name": [
+     246,
+     8
+    ],
+    "start": [
+     246,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.length_flights_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.length_flights_le",
+   "range": {
+    "end": [
+     303,
+     18
+    ],
+    "name": [
+     292,
+     8
+    ],
+    "start": [
+     291,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.length_routeLists": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.length_routeLists",
+   "range": {
+    "end": [
+     244,
+     26
+    ],
+    "name": [
+     237,
+     8
+    ],
+    "start": [
+     236,
+     0
+    ]
+   }
+  },
   "ZenoFront.ThreadConfig.lpTable": {
    "axioms": [
     "propext",
@@ -16306,6 +16849,52 @@
     ],
     "start": [
      125,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.numConfigs": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.numConfigs",
+   "range": {
+    "end": [
+     324,
+     85
+    ],
+    "name": [
+     320,
+     4
+    ],
+    "start": [
+     318,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadConfig.numRoutes": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.ThreadConfig.numRoutes",
+   "range": {
+    "end": [
+     231,
+     74
+    ],
+    "name": [
+     231,
+     4
+    ],
+    "start": [
+     229,
      0
     ]
    }
@@ -16506,6 +17095,264 @@
     ],
     "start": [
      372,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.Path.bound_eq": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.Path.bound_eq",
+   "range": {
+    "end": [
+     74,
+     16
+    ],
+    "name": [
+     71,
+     8
+    ],
+    "start": [
+     69,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.Path.length_routeLists": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.Path.length_routeLists",
+   "range": {
+    "end": [
+     67,
+     74
+    ],
+    "name": [
+     67,
+     8
+    ],
+    "start": [
+     66,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.Path.maxWays_eq": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.Path.maxWays_eq",
+   "range": {
+    "end": [
+     64,
+     55
+    ],
+    "name": [
+     64,
+     8
+    ],
+    "start": [
+     63,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.bound_211": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.bound_211",
+   "range": {
+    "end": [
+     57,
+     94
+    ],
+    "name": [
+     57,
+     8
+    ],
+    "start": [
+     56,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.length_enum_211": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.length_enum_211",
+   "range": {
+    "end": [
+     42,
+     47
+    ],
+    "name": [
+     41,
+     8
+    ],
+    "start": [
+     40,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.length_enum_212": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.length_enum_212",
+   "range": {
+    "end": [
+     50,
+     47
+    ],
+    "name": [
+     49,
+     8
+    ],
+    "start": [
+     48,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.length_enum_221": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.length_enum_221",
+   "range": {
+    "end": [
+     46,
+     47
+    ],
+    "name": [
+     45,
+     8
+    ],
+    "start": [
+     44,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.length_enum_311": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.length_enum_311",
+   "range": {
+    "end": [
+     54,
+     47
+    ],
+    "name": [
+     53,
+     8
+    ],
+    "start": [
+     52,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.numRoutes_four": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.numRoutes_four",
+   "range": {
+    "end": [
+     38,
+     62
+    ],
+    "name": [
+     38,
+     8
+    ],
+    "start": [
+     38,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.numRoutes_three": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.numRoutes_three",
+   "range": {
+    "end": [
+     36,
+     63
+    ],
+    "name": [
+     36,
+     8
+    ],
+    "start": [
+     36,
+     0
+    ]
+   }
+  },
+  "ZenoFront.ThreadCounts.numRoutes_two": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.ThreadCounts",
+   "name": "ZenoFront.ThreadCounts.numRoutes_two",
+   "range": {
+    "end": [
+     34,
+     60
+    ],
+    "name": [
+     34,
+     8
+    ],
+    "start": [
+     34,
      0
     ]
    }
@@ -19566,6 +20413,52 @@
     ]
    }
   },
+  "ZenoFront.configCount": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.configCount",
+   "range": {
+    "end": [
+     214,
+     76
+    ],
+    "name": [
+     214,
+     4
+    ],
+    "start": [
+     212,
+     0
+    ]
+   }
+  },
+  "ZenoFront.configCount_mono": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.configCount_mono",
+   "range": {
+    "end": [
+     219,
+     40
+    ],
+    "name": [
+     216,
+     8
+    ],
+    "start": [
+     216,
+     0
+    ]
+   }
+  },
   "ZenoFront.configPoints": {
    "axioms": [
     "propext",
@@ -20831,6 +21724,29 @@
     ],
     "start": [
      54,
+     0
+    ]
+   }
+  },
+  "ZenoFront.filter_notMem_nodupLists": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.filter_notMem_nodupLists",
+   "range": {
+    "end": [
+     148,
+     29
+    ],
+    "name": [
+     130,
+     8
+    ],
+    "start": [
+     130,
      0
     ]
    }
@@ -22442,6 +23358,171 @@
     ],
     "start": [
      71,
+     0
+    ]
+   }
+  },
+  "ZenoFront.length_gThreadFront_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.length_gThreadFront_le",
+   "range": {
+    "end": [
+     540,
+     64
+    ],
+    "name": [
+     538,
+     8
+    ],
+    "start": [
+     536,
+     0
+    ]
+   }
+  },
+  "ZenoFront.length_listsOfLength": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.length_listsOfLength",
+   "range": {
+    "end": [
+     70,
+     79
+    ],
+    "name": [
+     66,
+     8
+    ],
+    "start": [
+     66,
+     0
+    ]
+   }
+  },
+  "ZenoFront.length_minimalList_le": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.length_minimalList_le",
+   "range": {
+    "end": [
+     525,
+     50
+    ],
+    "name": [
+     522,
+     8
+    ],
+    "start": [
+     521,
+     0
+    ]
+   }
+  },
+  "ZenoFront.length_nodupLists": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.length_nodupLists",
+   "range": {
+    "end": [
+     176,
+     90
+    ],
+    "name": [
+     163,
+     8
+    ],
+    "start": [
+     163,
+     0
+    ]
+   }
+  },
+  "ZenoFront.length_prodLists": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.length_prodLists",
+   "range": {
+    "end": [
+     77,
+     86
+    ],
+    "name": [
+     72,
+     8
+    ],
+    "start": [
+     72,
+     0
+    ]
+   }
+  },
+  "ZenoFront.length_splits": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.length_splits",
+   "range": {
+    "end": [
+     113,
+     82
+    ],
+    "name": [
+     104,
+     8
+    ],
+    "start": [
+     104,
+     0
+    ]
+   }
+  },
+  "ZenoFront.length_threadFront_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.length_threadFront_le",
+   "range": {
+    "end": [
+     534,
+     78
+    ],
+    "name": [
+     531,
+     8
+    ],
+    "start": [
+     529,
      0
     ]
    }
@@ -24540,6 +25621,74 @@
     ],
     "start": [
      75,
+     0
+    ]
+   }
+  },
+  "ZenoFront.nodup_nodupLists": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.nodup_nodupLists",
+   "range": {
+    "end": [
+     208,
+     41
+    ],
+    "name": [
+     193,
+     8
+    ],
+    "start": [
+     192,
+     0
+    ]
+   }
+  },
+  "ZenoFront.numNodup": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.numNodup",
+   "range": {
+    "end": [
+     151,
+     75
+    ],
+    "name": [
+     151,
+     4
+    ],
+    "start": [
+     150,
+     0
+    ]
+   }
+  },
+  "ZenoFront.numSplits": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Threads.Count",
+   "name": "ZenoFront.numSplits",
+   "range": {
+    "end": [
+     83,
+     32
+    ],
+    "name": [
+     80,
+     4
+    ],
+    "start": [
+     79,
      0
     ]
    }
@@ -28383,10 +29532,10 @@
   }
  },
  "library": {
-  "declarations": 8368,
-  "modules": 114,
+  "declarations": 8514,
+  "modules": 116,
   "nonstandard": [],
-  "theorems": 5129
+  "theorems": 5232
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
