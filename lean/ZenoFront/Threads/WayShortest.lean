@@ -9,12 +9,12 @@ public import ZenoFront.Threads.ZeroDuration
 /-!
 # An instance where every way is a shortest route and (AΔ) fails
 
-The proof of Theorem 3.2(b) of the thread paper uses the triangle inequality only through
-`Network.WayShortest`: the ways of the configurations are shortest routes. With a symmetric
-central table this is (AΔ) (`Network.WayShortest.aTri_of_symm`). With a central table that is
-not symmetric it is weaker: it does not constrain the flights into `C_I` and out of `C_G`. This
-file gives a network that satisfies it, violates (AΔ) and violates the hub triangles (T), so
-that the hypothesis is not between (T) and (AΔ).
+The proof of Theorem 5.24(b) of the note (thread paper: 3.2(b)) uses the triangle inequality only
+through `Network.WayShortest`: the ways of the configurations are shortest routes. With a symmetric
+central table this is (AΔ) (`Network.WayShortest.aTri_of_symm`). With a central table that is not
+symmetric it is weaker: it does not constrain the flights into `C_I` and out of `C_G`. This file
+gives a network that satisfies it, violates (AΔ) and violates the hub triangles (T), so that the
+hypothesis is not between (T) and (AΔ).
 
 The network has two cities, `d = (3, 1)`, `d̄ = (2, 2)`, and central flights of duration `1`
 from the first city to the second and `2` back. The flight from the first city to `C_I` lasts
@@ -70,9 +70,9 @@ theorem net_not_aTri : ¬net.ATri := fun h =>
 /-- The hub triangles (T) fail too. -/
 theorem net_not_aTriHub2 : ¬net.ATriHub2 := fun h => absurd (h.1 0 1).2 (by decide)
 
-/-- **Corollary 3.3 applies to this network**, which (AΔ) excludes: for every `p` and `r` the
-Pareto front of the feasible plans with `p` planes and `p + r` passengers is the computed front
-of the thread configurations. -/
+/-- **Corollary 5.25 (thread paper: 3.3) applies to this network**, which (AΔ) excludes: for every
+`p` and `r` the Pareto front of the feasible plans with `p` planes and `p + r` passengers is the
+computed front of the thread configurations. -/
 theorem isParetoFront_achievable (c : Fin 2 → ℕ) (p r : ℕ) :
     IsParetoFront (achievable net c (p + r) p) (threadFront net c p r) :=
   isParetoFront_achievable_threadFront_of_wayShortest net_wayShortest net_positive.zeroAcyclic c

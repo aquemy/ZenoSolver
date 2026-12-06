@@ -11,11 +11,11 @@ public import ZenoFront.Threads.ConfigPlan
 
 Under the triangle inequality (`Network.ATri`) a route of flights from `a` to `b` lasts at least
 as long as the direct flight, and a route from `C_I` to `C_G` at least `d z + d̄ z` for the city
-`z` of its first landing. These are the two facts that Theorem 3.2(b) of the thread paper takes
-from the flow paper (its Lemma 2.1 and (N8)). They are proved with two potentials: the duration
-of the flight *to* a city (`Network.toward`), which decreases by at most the duration along every
-flight, and the duration of the flight *from* a city (`Network.away`), which increases by at most
-the duration.
+`z` of its first landing. These are step B6 of Theorem 5.24(b) of the note, and the two facts
+that Theorem 3.2(b) of the thread paper takes from the flow paper (its Lemma 2.1 and (N8)). They
+are proved with two potentials: the duration of the flight *to* a city (`Network.toward`), which
+decreases by at most the duration along every flight, and the duration of the flight *from* a city
+(`Network.away`), which increases by at most the duration.
 
 ## Main definitions
 
@@ -184,8 +184,8 @@ theorem Network.ATri.hop_add_le_endTime (hA : N.ATri) {L : List (Leg n t)} {a b 
 
 /-- **Every way of a thread configuration is a shortest route**: a route of flights from `a`,
 other than `C_G`, to `b`, other than `C_I`, lasts at least `Network.hop z a b`, where `z` is the
-city of its first landing. This is what Theorem 3.2(b) of the thread paper uses of the triangle
-inequality. -/
+city of its first landing. This is what Theorem 5.24(b) of the note (thread paper: 3.2(b)) uses of
+the triangle inequality. -/
 def Network.WayShortest (N : Network n) : Prop :=
   ∀ (t : ℕ) (L : List (Leg n t)) (a b : Loc n) (τ : ℕ) (z : Fin n), (∀ ℓ ∈ L, Flies N ℓ) →
     IsRoute a τ L → finalLoc a L = b → a ≠ .cg → b ≠ .ci →

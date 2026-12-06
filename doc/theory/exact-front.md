@@ -158,7 +158,7 @@ route from $C_I$ at time 0, possibly empty; item 3 is unchanged. The makespan is
 a leg (0 for a plane without legs). $\mathcal A'$ is the set of points of the plans of the variant.
 
 *Lean:* `Leg`, `Plan`, `Flies`, `IsRoute`, `PlaneFeasible`, `Feasible`, `planCost`, `planMakespan`
-(Plan.lean); `durSum` (PlanBounds.lean); `achievable` (Checker.lean); `PlaneFeasibleAnywhere`,
+(Plan.lean); `durSum` (PlanBounds.lean); `achievable` (Model/Front.lean); `PlaneFeasibleAnywhere`,
 `FeasibleAnywhere`, `achievableAnywhere` (Bridge.lean).
 
 Waiting is implicit: a departure may be later than the preceding arrival, for planes and for
@@ -2117,7 +2117,11 @@ to a city or $C_G$, and the only pair without flight is $(C_I, C_G)$. A route ma
 two routes may share cities, and the flights of two routes are different flights even with the same
 origin and destination. The flight-by-flight minimum of two timetables is a timetable
 (`ThreadConfig.IsTimetable.min`). The working paper describes the makespan as the largest weight of a
-path of a precedence graph: Definition 5.26 and Theorem 5.27.
+path of a precedence graph: Definition 5.26 and Theorem 5.27. For $p = 0$ there is no plane and the
+latest arrival is 0 (`ThreadConfig.arrival` is a supremum over the planes). The Lean definitions agree
+with this definition on the valid configurations, which are the only ones in $\mathcal T$; for a
+configuration that is not valid, `ThreadConfig.len` gives the duration 0 to a flight that does not
+exist, and `Network.hop` is $w_z$ for every pair of different locations without a flight.
 
 *On the word "thread".* A thread, here, is not a thread of execution (the option `--threads` of `zeno`
 counts those). It is the path of an empty seat through a plan: it rides a flight that is flown empty,
@@ -2127,7 +2131,16 @@ alternating path: a path of the residual graph of the passengers' flow in the ti
 (`doc/theory/thread-configurations.md`, §1). In the terms of vehicle scheduling the flights it rides
 are deadhead legs; read in the order of the thread they form a *return route* from $C_G$ to $C_I$,
 and the flights of the routes that one plane flies, in order, are its *block*. A thread configuration
-keeps the return routes and the blocks, and forgets the rest of the plan.
+keeps the return routes and the blocks, and forgets the rest of the plan. A block, here, is the list
+of the flights of the routes that one plane flies; it is not the *vehicle block* of transit
+scheduling, which is the whole sequence of the trips of one vehicle. In the parametrization of the
+earlier papers (EvoCOP 2015 and arXiv:2304.14659; "The per-PPP greedy of both papers", §4) a plan has
+$t$ eastbound and $t - p$ westbound landings, $2t - p$ in all, and a westbound landing is a return
+route through one city: flown by one plane it is a crossing $\bar A$, and shared by two planes at the
+city it is a drop-off $B$ and a pick-up $\bar B$ there (the types of §3). A thread configuration
+differs by its return routes through several cities and its ways between two cities, and by its
+timetable in place of a sum of durations for each plane: a plane may have to wait (harmful waiting,
+Proposition 5.7 and Example 5.20).
 
 **Theorem 5.24 (thread configurations and plans).** Let $p, r \ge 0$ and $t = p + r$.
 

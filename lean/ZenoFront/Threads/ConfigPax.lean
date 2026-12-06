@@ -9,7 +9,7 @@ public import ZenoFront.Mathlib.PartialInj
 public import ZenoFront.Scheduled.Template
 
 /-!
-# The passengers of a thread configuration (Theorem 3.2(a) of the thread paper)
+# The passengers of a thread configuration (Theorem 5.24(a) of the note; thread paper: 3.2(a))
 
 The legs of a plane of a configuration are cut by its flights into *ways*: the way to its first
 flight, the ways between two flights, the way to `C_G` (`ThreadConfig.Seg`). The flights are
@@ -28,9 +28,9 @@ its track, which ends in `C_G`. A way on no track is flown empty.
 
 ## Main results
 
-* `ZenoFront.ThreadConfig.exists_plan`: **Theorem 3.2(a)**. A valid thread configuration with a
-  timetable is flown by a feasible plan with `p + r` passengers, its landings, and the latest
-  arrival of the timetable as makespan.
+* `ZenoFront.ThreadConfig.exists_plan`: **Theorem 5.24(a) (thread paper: 3.2(a))**. A valid thread
+  configuration with a timetable is flown by a feasible plan with `p + r` passengers, its landings,
+  and the latest arrival of the timetable as makespan.
 -/
 
 @[expose] public section
@@ -424,10 +424,10 @@ theorem pax_plan (hdep : K.IsTimetable N dep) (π : Fin (p + r)) :
 
 end Valid
 
-/-- **Theorem 3.2(a) (a thread configuration is flown by a plan).** A valid thread configuration
-with a timetable is flown by a feasible plan with `p` planes and `p + r` passengers, whose
-central landings are those of the configuration and whose makespan is the latest arrival of
-the timetable. The central table is arbitrary. -/
+/-- **Theorem 5.24(a) (thread paper: 3.2(a)) (a thread configuration is flown by a plan).** A valid
+thread configuration with a timetable is flown by a feasible plan with `p` planes and `p + r`
+passengers, whose central landings are those of the configuration and whose makespan is the latest
+arrival of the timetable. The central table is arbitrary. -/
 theorem exists_plan (hK : K.Valid) (hdep : K.IsTimetable N dep) :
     ∃ P : Plan n (p + r) p, Feasible N P ∧ planLandings P = K.landings ∧
       planMakespan P = K.arrival N dep :=
