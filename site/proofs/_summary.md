@@ -113,3 +113,6 @@
 | [Proposition 8.16 (the price bound on a flight graph; the cost floor and the fastest point)](#node-proposition-8-16) | [machine-checked]{.badge .ok} | §8 | `prop-graph-price-bound` |
 | [Theorem 8.17 (certificates of graph instances, H3)](#node-theorem-8-17) | [machine-checked]{.badge .ok} | §8 | `thm-checker-graph` |
 | [Example 8.18 (four certificates of graph instances)](#node-example-8-18) | [machine-checked]{.badge .ok} | §8 | `ex-graph-certificates` |
+| [Proposition 8.19 (price bound with charges on the flights)](#node-proposition-8-19) | [machine-checked]{.badge .ok} | §8 | `prop-graph-flight-charges` |
+| [Theorem 8.20 (trees with case splits on the flights, H3)](#node-theorem-8-20) | [machine-checked]{.badge .ok} | §8 | `thm-checker-flight-splits` |
+| [Example 8.21 (a gap that no case split on the landings closes)](#node-example-8-21) | [machine-checked]{.badge .ok} | §8 | `ex-graph-flight-split` |

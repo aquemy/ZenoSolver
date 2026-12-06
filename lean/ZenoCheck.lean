@@ -357,6 +357,8 @@ def reasonsOdd (C : Cert2) : Array String := Id.run do
 def ZenoFront.SplitTree.leaves : SplitTree → ℕ
   | .leaf .. => 1
   | .branch _ _ low high => low.leaves + high.leaves
+  | .fleaf .. => 1
+  | .fbranch _ _ _ low high => low.leaves + high.leaves
 
 /-- The verdict line of a certificate accepted by `CentralCert.checkSplit`. -/
 def acceptedSplit (K : CentralCert) : String :=

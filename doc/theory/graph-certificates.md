@@ -2,7 +2,8 @@
 
 Working paper, 6 December 2026. It states what a certificate of the Pareto front of a MultiZenoTravel
 instance on a flight graph is, what its checker verifies, and what is proved in Lean. The numbered
-results are in `doc/theory/exact-front.md`, §8: Proposition 8.16, Theorem 8.17 and Example 8.18. The
+results are in `doc/theory/exact-front.md`, §8: Proposition 8.16, Theorem 8.17, Example 8.18, and for the
+case splits on the flights Proposition 8.19, Theorem 8.20 and Example 8.21. The
 model is that of `doc/theory/general-graphs.md`, Definition 1.1 (Definition 5.8 of the note).
 
 ## 0. Summary
@@ -16,7 +17,10 @@ model is that of `doc/theory/general-graphs.md`, Definition 1.1 (Definition 5.8 
 | Theorem 8.17(a): the bound of a tree of case splits is a lower bound on a flight graph, at a level and without time | $p \ge 1$ | **machine-checked** (`gTreeBound_le`) |
 | Theorem 8.17(b): an accepted certificate of a graph instance lists the Pareto front of all the feasible plans of its graph | none (the checker tests $p \ge 1$) | **machine-checked** (`GraphCert.check_sound`) |
 | Example 8.18: four complete certificates, evaluated by the kernel | — | **machine-checked** (`GraphCerts.Path.front`, `GraphCerts.OneWay.front`, `GraphCerts.HubFlight.front`, `GraphCerts.Split.front`) |
-| a certificate exists for every front (completeness) | — | not claimed; §6: on 350 small graphs the Lean checker accepts the certificates of 349 fronts |
+| Proposition 8.19: the price bound with charges on the numbers of flights as well, for every plan and in boxes on the landings and on the flights | none | **machine-checked** (`GFeasible.price_bound_flights`, `GFeasible.price_bound_flights_of_mem`; the landings alone are the case without charged flights) |
+| Theorem 8.20: trees that also branch on the number of flights from one location to another, with leaves charged on the flights; both checkers sound for them, old trees unchanged | $p \ge 1$ | **machine-checked** (`gTreeBoundF_le`, `gTreeBound_leaf`, `gTreeBound_branch`) |
+| Example 8.21: the open gap of §6 closed by a split on a flight, evaluated by the kernel | — | **machine-checked** (`GraphCerts.FlightSplit.front`) |
+| a certificate exists for every front (completeness) | — | not claimed; §6: on 350 small graphs the Lean checker accepts the certificates of 349 fronts, and of the last with a split on a flight (Example 8.21) |
 | the certificate as a file, read by `zeno-check` and `zeno check` | — | not done; §7 proposes the format |
 
 No hypothesis on the graph is used anywhere: the flights may be one-way, a flight may join the two hubs,
@@ -304,6 +308,11 @@ whole numbers of landings in every city, so no case split on the landings applie
 verified by a checker), a branch and bound that may also split on the number of times a *flight* is
 flown closes this gap with one split on a flight and one on a landing.
 
+*Closed since.* With the case splits on the flights (Proposition 8.19, Theorem 8.20) the gap has a
+certificate that the kernel accepts (Example 8.21): one split on the number of flights $C_I \to 1$
+(at most 0, or at least 1), then one on the landings in city 1, three leaves, $q = 1$, two of them
+charged on the flight $C_I \to 1$. Sample 2 is now **150 of 150**, and the two samples 350 of 350.
+
 ### Reading
 
 On these sizes (3 to 5 cities, $t \le 5$, $p \le 2$) the route works: 349 of 350 fronts are certified
@@ -320,7 +329,9 @@ times of both the planes and the passengers.
 `.claude/session-tools/work/lean-graph-bounds/data/`): `truth.py` and `extend.py` (sample 1),
 `truth3.py` (sample 2), `gsplit.py` (the search), `tolean.py` and `allcheck.py` (the Lean terms and
 the run of the checker), `report.py`, `probe_flights.py`, and `results/` (the fronts with their plans,
-the trees, the two reports).
+the trees, the two reports). The splits on the flights: `.claude/session-tools/work/lean-flight-splits/data/`,
+`fsplit.py` (the search with splits on the flights, and the exact evaluation of a leaf),
+`tolean_f.py`, `e22_flights.py`, `e22_annotate.py`, `e22_tolean.py` and their outputs.
 
 ## 7. What the solver work needs
 
@@ -346,7 +357,11 @@ end
 ```
 
 with `<tree>` the trees of the kind `split` of format 2 (`leaf <q> <m> <x> <ch> ... <k> <from> <to>
-<mu> ...` and `branch <x> <k> <tree> <tree>`). No line `assume`, no level (the levels are $M_1 - 1$,
+<mu> ...` and `branch <x> <k> <tree> <tree>`), and the two nodes of Theorem 8.20, proposed for
+format 2 as well: `fbranch <from> <to> <k> <tree> <tree>` (at most `k` flights from `<from>` to `<to>`,
+or at least `k + 1`) and `fleaf <q> <m> <x> <ch> ... <f> <from> <to> <kappa> ... <k> <from> <to> <mu>
+...`, a `leaf` with `f` charged flights between the charges and the prices; locations numbered as in
+the prices. No line `assume`, no level (the levels are $M_1 - 1$,
 $M_{i+1} - 1$ and "no time"), no kind.
 
 **What `zeno check` must implement**, to agree with `GraphCert.check`:
@@ -373,13 +388,20 @@ time for the floor.
 * **Completeness.** No theorem says that a front has a certificate. The price bound drops the times
   of the passengers, and the floor drops the times of the planes too; §6 counts what this loses on
   small graphs (one gap of 628, no fastest point and no floor of 350).
-* **Other case splits.** The splits are on the numbers of landings in the cities. On a graph the
-  number of times a flight is flown is another natural number that every plan has; a charge per flight
-  and a split on it would follow the same proof (the accounting of Proposition 8.14 with one more term
-  per flight). Not done. §6 shows one gap of 628 that needs it, and a probe with linear programs
-  closes that gap with one split on a flight.
+* **Other case splits.** Done for the number of times a flight is flown: Proposition 8.19 (one
+  charge per flight in the accounting of Proposition 8.14) and Theorem 8.20 (a branch on a flight in
+  the trees of both checkers). A count, untrusted (linear programs with HiGHS, integer leaves checked
+  by an evaluation written in Python, then the trees evaluated by Lean's `treeBound` with `#eval`, the
+  compiled evaluation, not the kernel), on the 144 gaps of experiment E22 that no tree on the landings
+  closed, on the least table that (T) allows: a branch and bound on the landings and then on the
+  flights, 200 programs at most per gap, closes **123**; `treeBound` reaches the cost at all 123. 106
+  of the 123 trees branch on a flight at least once; the 17 others branch on the landings only and
+  close because this search allows 200 programs where E22 allowed 60. 21 stay open: at 18 the search
+  ends at a fractional plan with whole numbers of landings and of flights, and 3 meet the limit. The
+  solver does not search for these trees, and no file reader reads them yet. Other natural numbers
+  (the departures from $C_I$ or the arrivals in $C_G$ by a time, E18) are not done.
 * **The reader.** `zeno-check` does not read a graph certificate from a file; the certificates of
-  Example 8.18 are Lean terms.
+  Examples 8.18 and 8.21 are Lean terms.
 * **Cost of the checker.** The walk program takes time proportional to $M$ times the number of
   flights per leaf, as on the clique; nothing is measured here beyond the four examples, which the
   kernel evaluates in about 5 s together, and the 349 certificates of §6, which `#eval`

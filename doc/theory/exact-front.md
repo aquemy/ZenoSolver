@@ -4824,6 +4824,154 @@ The metric closure of the path has a flight $C_I \to b$ and a plan of cost 5 and
 (`doc/theory/general-graphs.md`, Example 3.2), so its bounds do not certify $(8, 8)$: a certificate of a
 graph instance is verified on the graph, not on a clique derived from it.
 
+*Case splits on the flights.* On a flight graph the number of times a plan flies a given flight is
+another natural number that every plan has. For a plan $P$ and locations $a, b$, let $F_{ab}(P)$ be the
+number of legs of $P$, over all its planes, from $a$ to $b$. A list $E$ of *charged flights* is a list of
+triples $(a, b, \kappa)$ with $a, b$ locations and $\kappa \in \mathbb Z$; a pair may be listed more than
+once, and its charges then add up.
+
+**Proposition 8.19 (price bound with charges on the flights).** Let $U$ be a flight graph with landing
+costs $c$, $t$ passengers and $p$ planes, and fix a level $M$, prices $\mu(a, b) \in \mathbb N$, a
+denominator $q \in \mathbb N$, a charge $\lambda_x \in \mathbb Z$ for every city $x$ and a list $E$ of
+charged flights. The weight of a flight $a \to b$ is
+$$w_{\lambda, E}(a, b) = q\,c(b) - \mu(a, b) + \lambda_b + \sum_{(a, b, \kappa) \in E} \kappa,$$
+with $c(b) = \lambda_b = 0$ at a hub, the sum over the entries of $E$ that name the pair $(a, b)$.
+Nothing is assumed on $U$, on the signs of the charges or on $E$.
+
+(a) Let $V$ be a walk bound of $U$ up to $M$ for the weights $w_{\lambda, E}$, $\rho$ a route bound of $U$
+for $\mu$, and $v$ an integer with $v \le V(M, C_G)$. Every feasible plan $P$ of $U$ with cost $C$ and
+makespan at most $M$ satisfies
+$$p\,v + t\,\rho(C_G) \le q\,C + \sum_x \lambda_x\,L_x(P) + \sum_{(a, b, \kappa) \in E} \kappa\,F_{ab}(P).$$
+
+(b) A *box on the flights* gives every ordered pair of locations $(a, b)$ a range: a natural number
+$lo_{ab}$ and, possibly, a natural number $hi_{ab}$; a plan is in it if $lo_{ab} \le F_{ab}(P)$ for every
+pair, and $F_{ab}(P) \le hi_{ab}$ for every pair that has a $hi_{ab}$. Let $B$ be a box on the landings
+as in Proposition 8.14(b), in which every city with $\lambda_x > 0$ has a $hi_x$, and $F$ a box on the
+flights in which every entry $(a, b, \kappa)$ of $E$ with $\kappa > 0$ has a $hi_{ab}$. Let $k_x$ be as in
+Proposition 8.14(b), and for an entry $e = (a, b, \kappa)$ let $k_e = hi_{ab}$ if $\kappa > 0$ and $k_e =
+lo_{ab}$ if $\kappa < 0$ (any value if $\kappa = 0$). Under the hypotheses of (a), every feasible plan of
+$U$ in $B$ and in $F$ with cost $C$ and makespan at most $M$ satisfies
+$$p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x - \sum_{e = (a, b, \kappa) \in E} \kappa\,k_e \le q\,C.$$
+
+(c) For a network $N$, (a) and (b) hold for its feasible plans with walk bounds and route bounds of $N$:
+the case $U = U_N$. With $E$ empty, (a) and (b) are Propositions 8.14(a) and 8.14(b) on $U$ (Proposition
+8.16(a)).
+
+*Lean:* `legFlies`, `flightCount`, `flightCharge`, `flightWeight`, `flightWeight_nil`, `flightCharge_leg`,
+`sum_legWeight_flightWeight`, `sum_list_sum_comm`, `GFeasible.price_bound_flights`,
+`Feasible.price_bound_flights`, `FlightBox`, `FlightBox.all`, `InFBox`, `inFBox_all`, `fboxEnd`,
+`fchargeSideOK`, `sum_fcharge_le`, `GFeasible.price_bound_flights_of_mem`,
+`Feasible.price_bound_flights_of_mem` (LandingBound.lean).
+
+*Proof.* (a) As Proposition 8.14(a). The walk accounting does not read the weights: the legs of every
+plane, a route from $C_I$ at time 0 that ends in $C_G$ by $M$, weigh at least $V(M, C_G) \ge v$ in total
+(Proposition 8.16(a)). The weight of a leg from $a$ to $b$ is $q$ times its landing cost, minus its price,
+plus $\lambda_x$ if it lands in a city $x$, plus $\kappa$ for every entry $(a', b', \kappa)$ of $E$ with
+$(a', b') = (a, b)$, that is, $\sum_{(a', b', \kappa) \in E} \kappa\,[a' = a,\ b' = b]$
+(`flightCharge_leg`). Summing over the legs of a plane and then over the planes, and exchanging the sum
+over the planes with the sum over $E$, $p\,v \le q\,C - \Pi + \sum_x \lambda_x\,L_x(P) + \sum_{(a, b, \kappa)
+\in E} \kappa\,F_{ab}(P)$, where $\Pi$ is the sum of the prices of all the legs. The route accounting reads
+the prices only: $\Pi \ge t\,\rho(C_G)$. (b) For a plan in the boxes, $\lambda_x\,L_x(P) \le \lambda_x\,k_x$
+for every city, as in Proposition 8.14(b), and $\kappa\,F_{ab}(P) \le \kappa\,k_e$ for every entry, by the
+same three cases on the sign of $\kappa$; summing, with (a). (c) A network has the flights, the walk
+bounds, the route bounds and the feasible plans of its flight graph (Proposition 8.16(a)). With $E$ empty
+the weights are those of Proposition 8.14 (`flightWeight_nil`) and the last sums are 0: in Lean,
+`GFeasible.price_bound_landings` is derived from `GFeasible.price_bound_flights` this way. $\square$
+
+The charges on the landings are a case of the charges on the flights: $L_x(P) = \sum_a F_{ax}(P)$, so
+charging every flight into $x$ with $\lambda_x$ is charging the landings in $x$. They are kept apart
+because a box on the landings is not a box on the flights. As for Proposition 8.14, (a) is the Lagrangian
+bound of Proposition 3.8 with one more multiplier per charged flight, on the row that counts its legs:
+for boxes, the best bound of (b) over the prices and the charges is the optimum of the linear program of
+Proposition 3.8 with the rows $lo_x \le L_x \le hi_x$ and $lo_{ab} \le F_{ab} \le hi_{ab}$. A pair that is
+not a flight of $U$ may be charged: no feasible plan flies it, so $F_{ab}(P) = 0$, and its charge changes
+no weight of a flight.
+
+*Trees with case splits on the flights.* The trees of Theorem 8.15 have two more kinds of node, numbered
+by `Loc.code` (0 for $C_I$, $i$ for the city $i$, $n + 1$ for $C_G$): a *charged leaf*, which states a
+denominator $q$, charges on the cities, a list of charged flights $(i, j, \kappa)$ and prices, and a
+*branch on a flight*, which states two numbers $i, j$, a natural number $k$ and two trees, the low one and
+the high one. The bound of a tree is now taken in a box $B$ on the landings and a box $F$ on the flights,
+at a level, on a flight graph $U'$. A leaf and a branch on a city are as in Theorems 8.15 and 8.17 and do
+not read $F$. A charged leaf whose list names a number that is no location has the bound 0; otherwise its
+bound is that of a leaf of Theorem 8.17 with the weights $w_{\lambda, E}$, the term $\sum_{e \in E}
+\kappa\,k_e$ subtracted as well, and the bound 0 also if an entry with a positive charge has no $hi_{ab}$
+in $F$. A branch on a flight whose numbers name locations $a, b$ has the smaller of the bound of the low
+tree in $B$ and in $F$ with $hi_{ab}$ replaced by $\min(hi_{ab}, k)$ ($k$ if the pair had none), and of the
+bound of the high tree in $B$ and in $F$ with $lo_{ab}$ replaced by $\max(lo_{ab}, k + 1)$; if a number
+names no location, the bound is 0. The bound of a tree in a box $B$, as Theorems 8.15 and 8.17 use it, is
+its bound in $B$ and in the box on the flights of all plans ($lo_{ab} = 0$, no $hi_{ab}$). On a tree
+without the two new kinds of node, the bound is the one of Theorems 8.15 and 8.17, computed by the same
+expressions.
+
+**Theorem 8.20 (trees with case splits on the flights, H3).**
+
+* (a) Let every flight of a flight graph $U$ be a flight of a flight graph $U'$ that lasts at most as
+  long, and $p \ge 1$. For every tree, with or without the two new kinds of node, every box $B$ on the
+  landings, every box $F$ on the flights and every level, the bound of the tree in $B$ and $F$ at the
+  level on $U'$ is at most the cost of every feasible plan of $U$ in $B$ and in $F$ whose makespan fits
+  the level.
+* (b) Theorems 8.15(a), 8.15(c), 8.17(a) and 8.17(b) hold, with the same statements, for the trees with
+  the two new kinds of node: if `CentralCert.checkSplit` accepts a certificate of format v2, or
+  `GraphCert.check` a certificate of a graph instance, whose trees use them, the conclusions of
+  Theorem 8.15(c) and of Theorem 8.17(b) hold.
+* (c) On a certificate whose trees do not use them, the bounds, and so the verdicts of both checkers, are
+  those of Theorems 8.15 and 8.17.
+
+*Lean:* `SplitTree.fleaf`, `SplitTree.fbranch` (CheckerV2.lean); `FlightBox.atMost`, `FlightBox.atLeast`,
+`InFBox.atMost`, `InFBox.atLeast`, `Loc.ofCode?`, `fchargeLocs`, `gLeafBoundF`, `gLeafBoundF_le`,
+`gTreeBoundF`, `gTreeBoundF_le`, `gTreeBound`, `gTreeBound_leaf`, `gTreeBound_branch`, `gTreeBound_le`,
+`treeBound_le`,
+`CentralCert.checkSplit_sound_listed` (CheckerSplit.lean); `GraphCert.check_sound` (CheckerGraph.lean).
+
+*Proof.* (a) By induction on the tree. A leaf and a branch on a city are as in Theorem 8.17(a), and keep
+$F$. For a charged leaf whose bound is not 0, the tests give a route bound of $U'$, hence of $U$, $q \ge 1$,
+a $hi_x$ for every city and a $hi_{ab}$ for every entry with a positive charge, and a walk bound of $U'$
+for the weights $w_{\lambda, E}$ (at a level $M$, up to $M$; at the level no time, without time), which is
+a walk bound of $U$ up to the makespan of the plan, as in Theorem 8.17(a); Proposition 8.19(b) gives the
+bound, rounded up as in Proposition 8.14(b), and if $v = +\infty$ no such plan exists, as $p \ge 1$. For a
+branch on the flight $a \to b$ at $k$: $F_{ab}(P)$ is a natural number, so $F_{ab}(P) \le k$ or $F_{ab}(P)
+\ge k + 1$, and $P$ is in the boxes of the low tree or in those of the high tree; by induction the bound
+of that tree is at most the cost of $P$, and so is the smaller of the two. Nothing is used of the list
+of charged flights but its decoding into locations, and nothing of $a, b$ but that they are locations: a
+branch on a pair that is not a flight is sound, its low case holds every plan for $k \ge 0$. (b) Every plan
+is in the box on the flights of all plans (`inFBox_all`), so (a) gives Theorems 8.15(a) and 8.17(a) for the
+extended trees; the proofs of 8.15(c) and 8.17(b) use the trees only through them. (c) A leaf and a branch on
+a city do not read $F$ and pass it unchanged to their subtrees, so the bound in $B$ and in the box on the
+flights of all plans satisfies the two equations that define the bound of Theorems 8.15 and 8.17 on a
+leaf and on a branch on a city (`gTreeBound_leaf`, `gTreeBound_branch`); by induction on the tree the two
+bounds are equal on every tree without the new kinds. $\square$
+
+The two new kinds of node are terms of `SplitTree` and the checkers evaluate them; the readers of
+`zeno-check` do not read them yet. The proposed text is `fbranch <from> <to> <k> <tree> <tree>`, and
+`fleaf <q> <m> (<city> <charge>)^m <f> (<from> <to> <charge>)^f <k> (<from> <to> <price>)^k`, a `leaf`
+with the block of charged flights between the charges and the prices, the locations numbered as in the
+prices. As for the cities, the checker tests nothing for the cover: a branch may repeat a flight, a case
+may be empty, and its leaf must still verify.
+
+**Example 8.21 (a gap that no case split on the landings closes).** Three cities with the two-way flights
+$C_I$–1 (duration 4), $C_I$–3 (2), $C_I$–$C_G$ (6), 1–2 (4), 1–$C_G$ (3), 2–3 (2), 3–$C_G$ (1), costs
+$(1, 9, 8)$, $t = 4$, $p = 2$. The kernel evaluates `GraphCert.check` on a certificate to `true`, so by
+Theorem 8.17(b), with Theorem 8.20(b) for its trees, the Pareto front of all its feasible plans is
+$\{(48, 9), (40, 11), (32, 12), (16, 15), (0, 18)\}$. The tree of the gap below $(16, 15)$, at the level
+14 against the cost 32, branches on the number of flights $C_I \to 1$: at most 0, a charged leaf with the
+charge $14$ on $C_I \to 1$ (its bound is 32); at least 1, a branch on the landings in city 1: at most 1, a
+charged leaf with $\lambda_1 = 15$ and the charge $-16$ on $C_I \to 1$ (bound 33), at least 2, a leaf with
+$\lambda_1 = -9$ (bound 34). Every leaf has $q = 1$. The other bounds of the certificate are trees with one
+leaf and no charge.
+
+*Lean:* `GraphCerts.FlightSplit.cert`, `GraphCerts.FlightSplit.cert_check`, `GraphCerts.FlightSplit.front`
+(GraphCerts.lean).
+
+*Proof.* The kernel reduces `GraphCert.check` on the certificate to `true` (`decide +kernel`). Theorem
+8.17(b) concludes. $\square$
+
+The instance is the one gap of sample 2 of `doc/theory/graph-certificates.md` (§6) that no tree of case
+splits on the landings closed: the linear program of Proposition 3.8 gives 25 there, and the branch and
+bound on the landings stops at a fractional plan with whole numbers of landings, still at 25. The plans,
+the prices, the charges and the tree come from a flow model and from linear programs outside Lean; only
+the certificate is verified.
+
 ## Changes from revision 2
 
 *Model.* §1 now describes the model that Lean encodes: natural-number durations, times and costs, with

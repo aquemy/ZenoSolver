@@ -877,15 +877,15 @@
    "name": "ZenoFront.CentralCert.boundS",
    "range": {
     "end": [
-     325,
+     514,
      63
     ],
     "name": [
-     325,
+     514,
      4
     ],
     "start": [
-     324,
+     513,
      0
     ]
    }
@@ -949,15 +949,15 @@
    "name": "ZenoFront.CentralCert.boundWithS",
    "range": {
     "end": [
-     306,
+     495,
      28
     ],
     "name": [
-     304,
+     493,
      4
     ],
     "start": [
-     302,
+     491,
      0
     ]
    }
@@ -973,15 +973,15 @@
    "name": "ZenoFront.CentralCert.boundWithS_eq",
    "range": {
     "end": [
-     356,
+     545,
      68
     ],
     "name": [
-     354,
+     543,
      8
     ],
     "start": [
-     354,
+     543,
      0
     ]
    }
@@ -1045,15 +1045,15 @@
    "name": "ZenoFront.CentralCert.boundsCheckS",
    "range": {
     "end": [
-     322,
+     511,
      64
     ],
     "name": [
-     309,
+     498,
      4
     ],
     "start": [
-     308,
+     497,
      0
     ]
    }
@@ -1069,15 +1069,15 @@
    "name": "ZenoFront.CentralCert.boundsCheckS_eq",
    "range": {
     "end": [
-     344,
+     533,
      5
     ],
     "name": [
-     327,
+     516,
      8
     ],
     "start": [
-     327,
+     516,
      0
     ]
    }
@@ -1091,15 +1091,15 @@
    "name": "ZenoFront.CentralCert.centralAgrees_nil",
    "range": {
     "end": [
-     474,
+     663,
      12
     ],
     "name": [
-     472,
+     661,
      8
     ],
     "start": [
-     471,
+     660,
      0
     ]
    }
@@ -1283,15 +1283,15 @@
    "name": "ZenoFront.CentralCert.checkSplit",
    "range": {
     "end": [
-     350,
+     539,
      33
     ],
     "name": [
-     348,
+     537,
      4
     ],
     "start": [
-     346,
+     535,
      0
     ]
    }
@@ -1307,15 +1307,15 @@
    "name": "ZenoFront.CentralCert.checkSplit_eq_checkPrice",
    "range": {
     "end": [
-     365,
+     554,
      40
     ],
     "name": [
-     359,
+     548,
      8
     ],
     "start": [
-     358,
+     547,
      0
     ]
    }
@@ -1331,15 +1331,15 @@
    "name": "ZenoFront.CentralCert.checkSplit_sound_listed",
    "range": {
     "end": [
-     450,
+     639,
      31
     ],
     "name": [
-     390,
+     579,
      8
     ],
     "start": [
-     384,
+     573,
      0
     ]
    }
@@ -1355,15 +1355,15 @@
    "name": "ZenoFront.CentralCert.checkSplit_sound_listed_minimal",
    "range": {
     "end": [
-     460,
+     649,
      65
     ],
     "name": [
-     453,
+     642,
      8
     ],
     "start": [
-     452,
+     641,
      0
     ]
    }
@@ -1379,15 +1379,15 @@
    "name": "ZenoFront.CentralCert.checkSplit_sound_noEntries",
    "range": {
     "end": [
-     485,
+     674,
      63
     ],
     "name": [
-     481,
+     670,
      8
     ],
     "start": [
-     476,
+     665,
      0
     ]
    }
@@ -1403,15 +1403,15 @@
    "name": "ZenoFront.CentralCert.checkSplit_sound_tri",
    "range": {
     "end": [
-     469,
+     658,
      65
     ],
     "name": [
-     465,
+     654,
      8
     ],
     "start": [
-     462,
+     651,
      0
     ]
    }
@@ -1571,15 +1571,15 @@
    "name": "ZenoFront.CentralCert.entriesOK_of_checkSplit",
    "range": {
     "end": [
-     491,
+     680,
      11
     ],
     "name": [
-     489,
+     678,
      8
     ],
     "start": [
-     489,
+     678,
      0
     ]
    }
@@ -1643,15 +1643,15 @@
    "name": "ZenoFront.CentralCert.exists_table_of_checkSplit",
    "range": {
     "end": [
-     512,
+     701,
      54
     ],
     "name": [
-     508,
+     697,
      8
     ],
     "start": [
-     505,
+     694,
      0
     ]
    }
@@ -1927,15 +1927,15 @@
    "name": "ZenoFront.CentralCert.splitWith",
    "range": {
     "end": [
-     297,
+     486,
      8
     ],
     "name": [
-     293,
+     482,
      4
     ],
     "start": [
-     290,
+     479,
      0
     ]
    }
@@ -1951,15 +1951,15 @@
    "name": "ZenoFront.CentralCert.splitWith_le",
    "range": {
     "end": [
-     382,
+     571,
      17
     ],
     "name": [
-     372,
+     561,
      8
     ],
     "start": [
-     369,
+     558,
      0
     ]
    }
@@ -1975,15 +1975,15 @@
    "name": "ZenoFront.CentralCert.split_of_checkSplit",
    "range": {
     "end": [
-     503,
+     692,
      49
     ],
     "name": [
-     495,
+     684,
      8
     ],
     "start": [
-     493,
+     682,
      0
     ]
    }
@@ -2134,15 +2134,15 @@
    "name": "ZenoFront.CentralCert.usesSplit",
    "range": {
     "end": [
-     300,
+     489,
      53
     ],
     "name": [
-     300,
+     489,
      4
     ],
     "start": [
-     299,
+     488,
      0
     ]
    }
@@ -2462,15 +2462,15 @@
    "name": "ZenoFront.Cert2",
    "range": {
     "end": [
-     187,
+     194,
      19
     ],
     "name": [
-     176,
+     183,
      10
     ],
     "start": [
-     175,
+     182,
      0
     ]
    }
@@ -2482,15 +2482,15 @@
    "name": "ZenoFront.Cert2.aligned",
    "range": {
     "end": [
-     207,
+     214,
      73
     ],
     "name": [
-     207,
+     214,
      4
     ],
     "start": [
-     205,
+     212,
      0
     ]
    }
@@ -2504,15 +2504,15 @@
    "name": "ZenoFront.Cert2.aligned_iff",
    "range": {
     "end": [
-     213,
+     220,
      5
     ],
     "name": [
-     210,
+     217,
      8
     ],
     "start": [
-     209,
+     216,
      0
     ]
    }
@@ -2528,15 +2528,15 @@
    "name": "ZenoFront.Cert2.aligned_of_check",
    "range": {
     "end": [
-     632,
+     639,
      13
     ],
     "name": [
-     626,
+     633,
      8
     ],
     "start": [
-     624,
+     631,
      0
     ]
    }
@@ -2552,15 +2552,15 @@
    "name": "ZenoFront.Cert2.balWith_le",
    "range": {
     "end": [
-     575,
+     582,
      17
     ],
     "name": [
-     552,
+     559,
      8
     ],
     "start": [
-     551,
+     558,
      0
     ]
    }
@@ -2576,15 +2576,15 @@
    "name": "ZenoFront.Cert2.bound_le",
    "range": {
     "end": [
-     739,
+     746,
      21
     ],
     "name": [
-     726,
+     733,
      8
     ],
     "start": [
-     721,
+     728,
      0
     ]
    }
@@ -2600,15 +2600,15 @@
    "name": "ZenoFront.Cert2.check",
    "range": {
     "end": [
-     428,
+     435,
      82
     ],
     "name": [
-     427,
+     434,
      4
     ],
     "start": [
-     426,
+     433,
      0
     ]
    }
@@ -2816,15 +2816,15 @@
    "name": "ZenoFront.Cert2.check_eq_false_of_crossed",
    "range": {
     "end": [
-     641,
+     648,
      39
     ],
     "name": [
-     636,
+     643,
      8
     ],
     "start": [
-     634,
+     641,
      0
     ]
    }
@@ -2840,15 +2840,15 @@
    "name": "ZenoFront.Cert2.check_sound",
    "range": {
     "end": [
-     968,
+     975,
      89
     ],
     "name": [
-     962,
+     969,
      8
     ],
     "start": [
-     954,
+     961,
      0
     ]
    }
@@ -2864,15 +2864,15 @@
    "name": "ZenoFront.Cert2.check_sound_A1NS",
    "range": {
     "end": [
-     945,
+     952,
      73
     ],
     "name": [
-     941,
+     948,
      8
     ],
     "start": [
-     939,
+     946,
      0
     ]
    }
@@ -2960,15 +2960,15 @@
    "name": "ZenoFront.Cert2.check_sound_of_schedDominated",
    "range": {
     "end": [
-     937,
+     944,
      27
     ],
     "name": [
-     918,
+     925,
      8
     ],
     "start": [
-     905,
+     912,
      0
     ]
    }
@@ -2984,15 +2984,15 @@
    "name": "ZenoFront.Cert2.check_sound_of_workBounded",
    "range": {
     "end": [
-     903,
+     910,
      35
     ],
     "name": [
-     893,
+     900,
      8
     ],
     "start": [
-     879,
+     886,
      0
     ]
    }
@@ -3032,15 +3032,15 @@
    "name": "ZenoFront.Cert2.check_sound_work",
    "range": {
     "end": [
-     1004,
+     1011,
      72
     ],
     "name": [
-     997,
+     1004,
      8
     ],
     "start": [
-     988,
+     995,
      0
     ]
    }
@@ -3056,15 +3056,15 @@
    "name": "ZenoFront.Cert2.check_sound_work_hub2",
    "range": {
     "end": [
-     1012,
+     1019,
      56
     ],
     "name": [
-     1008,
+     1015,
      8
     ],
     "start": [
-     1006,
+     1013,
      0
     ]
    }
@@ -3080,15 +3080,15 @@
    "name": "ZenoFront.Cert2.exists_repConfig",
    "range": {
     "end": [
-     512,
+     519,
      7
     ],
     "name": [
-     491,
+     498,
      8
     ],
     "start": [
-     489,
+     496,
      0
     ]
    }
@@ -3104,15 +3104,15 @@
    "name": "ZenoFront.Cert2.fastestOK",
    "range": {
     "end": [
-     387,
+     394,
      16
     ],
     "name": [
-     373,
+     380,
      4
     ],
     "start": [
-     367,
+     374,
      0
     ]
    }
@@ -3128,15 +3128,15 @@
    "name": "ZenoFront.Cert2.fastest_price_of_check",
    "range": {
     "end": [
-     719,
+     726,
      23
     ],
     "name": [
-     707,
+     714,
      8
     ],
     "start": [
-     704,
+     711,
      0
     ]
    }
@@ -3152,15 +3152,15 @@
    "name": "ZenoFront.Cert2.front_of_bounds",
    "range": {
     "end": [
-     850,
+     857,
      60
     ],
     "name": [
-     819,
+     826,
      8
     ],
     "start": [
-     814,
+     821,
      0
     ]
    }
@@ -3224,15 +3224,15 @@
    "name": "ZenoFront.Cert2.lagWith_le",
    "range": {
     "end": [
-     549,
+     556,
      17
     ],
     "name": [
-     529,
+     536,
      8
     ],
     "start": [
-     527,
+     534,
      0
     ]
    }
@@ -3248,15 +3248,15 @@
    "name": "ZenoFront.Cert2.le_makespan_of_fastestOK",
    "range": {
     "end": [
-     812,
+     819,
      40
     ],
     "name": [
-     743,
+     750,
      8
     ],
     "start": [
-     741,
+     748,
      0
     ]
    }
@@ -3416,15 +3416,15 @@
    "name": "ZenoFront.Cert2.pos_of_gapsOK",
    "range": {
     "end": [
-     690,
+     697,
      62
     ],
     "name": [
-     675,
+     682,
      8
     ],
     "start": [
-     672,
+     679,
      0
     ]
    }
@@ -3440,15 +3440,15 @@
    "name": "ZenoFront.Cert2.priceWith",
    "range": {
     "end": [
-     350,
+     357,
      8
     ],
     "name": [
-     347,
+     354,
      4
     ],
     "start": [
-     344,
+     351,
      0
     ]
    }
@@ -3464,15 +3464,15 @@
    "name": "ZenoFront.Cert2.priceWith_le",
    "range": {
     "end": [
-     670,
+     677,
      17
     ],
     "name": [
-     660,
+     667,
      8
     ],
     "start": [
-     657,
+     664,
      0
     ]
    }
@@ -3488,15 +3488,15 @@
    "name": "ZenoFront.Cert2.price_of_check",
    "range": {
     "end": [
-     702,
+     709,
      47
     ],
     "name": [
-     694,
+     701,
      8
     ],
     "start": [
-     692,
+     699,
      0
     ]
    }
@@ -3512,15 +3512,15 @@
    "name": "ZenoFront.Cert2.relaxedWith_le",
    "range": {
     "end": [
-     448,
+     455,
      7
     ],
     "name": [
-     438,
+     445,
      8
     ],
     "start": [
-     436,
+     443,
      0
     ]
    }
@@ -3536,15 +3536,15 @@
    "name": "ZenoFront.Cert2.rolesWith_le",
    "range": {
     "end": [
-     525,
+     532,
      17
     ],
     "name": [
-     516,
+     523,
      8
     ],
     "start": [
-     514,
+     521,
      0
     ]
    }
@@ -3560,15 +3560,15 @@
    "name": "ZenoFront.Cert2.schedAssumed",
    "range": {
     "end": [
-     219,
+     226,
      90
     ],
     "name": [
-     219,
+     226,
      4
     ],
     "start": [
-     215,
+     222,
      0
     ]
    }
@@ -3584,15 +3584,15 @@
    "name": "ZenoFront.Cert2.searchWith_le",
    "range": {
     "end": [
-     617,
+     624,
      17
     ],
     "name": [
-     583,
+     590,
      8
     ],
     "start": [
-     577,
+     584,
      0
     ]
    }
@@ -3608,15 +3608,15 @@
    "name": "ZenoFront.Cert2.sound_of_obligations",
    "range": {
     "end": [
-     877,
+     884,
      56
     ],
     "name": [
-     858,
+     865,
      8
     ],
     "start": [
-     852,
+     859,
      0
     ]
    }
@@ -3632,15 +3632,15 @@
    "name": "ZenoFront.Cert2.triAssumed",
    "range": {
     "end": [
-     224,
+     231,
      84
     ],
     "name": [
-     224,
+     231,
      4
     ],
     "start": [
-     221,
+     228,
      0
     ]
    }
@@ -3654,15 +3654,15 @@
    "name": "ZenoFront.Cert2.usesPrice",
    "range": {
     "end": [
-     353,
+     360,
      69
     ],
     "name": [
-     353,
+     360,
      4
     ],
     "start": [
-     352,
+     359,
      0
     ]
    }
@@ -3698,15 +3698,15 @@
    "name": "ZenoFront.Cert2.work_of_check",
    "range": {
     "end": [
-     655,
+     662,
      13
     ],
     "name": [
-     645,
+     652,
      8
     ],
     "start": [
-     643,
+     650,
      0
     ]
    }
@@ -5294,6 +5294,54 @@
     ]
    }
   },
+  "ZenoFront.Feasible.price_bound_flights": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.Feasible.price_bound_flights",
+   "range": {
+    "end": [
+     365,
+     90
+    ],
+    "name": [
+     356,
+     8
+    ],
+    "start": [
+     354,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Feasible.price_bound_flights_of_mem": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.Feasible.price_bound_flights_of_mem",
+   "range": {
+    "end": [
+     437,
+     19
+    ],
+    "name": [
+     425,
+     8
+    ],
+    "start": [
+     423,
+     0
+    ]
+   }
+  },
   "ZenoFront.Feasible.price_bound_hub2": {
    "axioms": [
     "propext",
@@ -5329,15 +5377,15 @@
    "name": "ZenoFront.Feasible.price_bound_landings",
    "range": {
     "end": [
-     159,
+     263,
      90
     ],
     "name": [
-     152,
+     256,
      8
     ],
     "start": [
-     147,
+     251,
      0
     ]
    }
@@ -5353,15 +5401,15 @@
    "name": "ZenoFront.Feasible.price_bound_landings_of_mem",
    "range": {
     "end": [
-     231,
+     335,
      9
     ],
     "name": [
-     222,
+     326,
      8
     ],
     "start": [
-     218,
+     322,
      0
     ]
    }
@@ -5377,15 +5425,15 @@
    "name": "ZenoFront.Feasible.price_bound_landings_tri",
    "range": {
     "end": [
-     246,
+     350,
      64
     ],
     "name": [
-     237,
+     341,
      8
     ],
     "start": [
-     233,
+     337,
      0
     ]
    }
@@ -6113,15 +6161,15 @@
    "name": "ZenoFront.FitsLevel",
    "range": {
     "end": [
-     103,
+     168,
      65
     ],
     "name": [
-     103,
+     168,
      4
     ],
     "start": [
-     101,
+     166,
      0
     ]
    }
@@ -6144,6 +6192,86 @@
     ],
     "start": [
      106,
+     0
+    ]
+   }
+  },
+  "ZenoFront.FlightBox": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.FlightBox",
+   "range": {
+    "end": [
+     369,
+     56
+    ],
+    "name": [
+     369,
+     7
+    ],
+    "start": [
+     367,
+     0
+    ]
+   }
+  },
+  "ZenoFront.FlightBox.all": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.FlightBox.all",
+   "range": {
+    "end": [
+     372,
+     63
+    ],
+    "name": [
+     372,
+     4
+    ],
+    "start": [
+     371,
+     0
+    ]
+   }
+  },
+  "ZenoFront.FlightBox.atLeast": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.FlightBox.atLeast",
+   "range": {
+    "end": [
+     117,
+     63
+    ],
+    "name": [
+     116,
+     4
+    ],
+    "start": [
+     115,
+     0
+    ]
+   }
+  },
+  "ZenoFront.FlightBox.atMost": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.FlightBox.atMost",
+   "range": {
+    "end": [
+     113,
+     12
+    ],
+    "name": [
+     109,
+     4
+    ],
+    "start": [
+     108,
      0
     ]
    }
@@ -6971,6 +7099,54 @@
     ]
    }
   },
+  "ZenoFront.GFeasible.price_bound_flights": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.GFeasible.price_bound_flights",
+   "range": {
+    "end": [
+     233,
+     10
+    ],
+    "name": [
+     211,
+     8
+    ],
+    "start": [
+     203,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GFeasible.price_bound_flights_of_mem": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.GFeasible.price_bound_flights_of_mem",
+   "range": {
+    "end": [
+     421,
+     10
+    ],
+    "name": [
+     406,
+     8
+    ],
+    "start": [
+     400,
+     0
+    ]
+   }
+  },
   "ZenoFront.GFeasible.price_bound_landings": {
    "axioms": [
     "propext",
@@ -6982,15 +7158,15 @@
    "name": "ZenoFront.GFeasible.price_bound_landings",
    "range": {
     "end": [
-     145,
-     10
+     249,
+     15
     ],
     "name": [
-     128,
+     242,
      8
     ],
     "start": [
-     122,
+     235,
      0
     ]
    }
@@ -7006,15 +7182,15 @@
    "name": "ZenoFront.GFeasible.price_bound_landings_of_mem",
    "range": {
     "end": [
-     216,
+     320,
      10
     ],
     "name": [
-     205,
+     309,
      8
     ],
     "start": [
-     200,
+     304,
      0
     ]
    }
@@ -9444,6 +9620,76 @@
     ]
    }
   },
+  "ZenoFront.GraphCerts.FlightSplit.cert": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Examples.GraphCerts",
+   "name": "ZenoFront.GraphCerts.FlightSplit.cert",
+   "range": {
+    "end": [
+     279,
+     6
+    ],
+    "name": [
+     234,
+     4
+    ],
+    "start": [
+     229,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GraphCerts.FlightSplit.cert_check": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.GraphCerts",
+   "name": "ZenoFront.GraphCerts.FlightSplit.cert_check",
+   "range": {
+    "end": [
+     282,
+     59
+    ],
+    "name": [
+     282,
+     8
+    ],
+    "start": [
+     281,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GraphCerts.FlightSplit.front": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Examples.GraphCerts",
+   "name": "ZenoFront.GraphCerts.FlightSplit.front",
+   "range": {
+    "end": [
+     288,
+     29
+    ],
+    "name": [
+     285,
+     8
+    ],
+    "start": [
+     284,
+     0
+    ]
+   }
+  },
   "ZenoFront.GraphCerts.HubFlight.cert": {
    "axioms": [
     "propext"
@@ -9453,15 +9699,15 @@
    "name": "ZenoFront.GraphCerts.HubFlight.cert",
    "range": {
     "end": [
-     156,
+     162,
      6
     ],
     "name": [
-     129,
+     135,
      4
     ],
     "start": [
-     128,
+     134,
      0
     ]
    }
@@ -9477,15 +9723,15 @@
    "name": "ZenoFront.GraphCerts.HubFlight.cert_check",
    "range": {
     "end": [
-     159,
+     165,
      59
     ],
     "name": [
-     159,
+     165,
      8
     ],
     "start": [
-     158,
+     164,
      0
     ]
    }
@@ -9501,15 +9747,15 @@
    "name": "ZenoFront.GraphCerts.HubFlight.front",
    "range": {
     "end": [
-     164,
+     170,
      29
     ],
     "name": [
-     162,
+     168,
      8
     ],
     "start": [
-     161,
+     167,
      0
     ]
    }
@@ -9525,15 +9771,15 @@
    "name": "ZenoFront.GraphCerts.HubFlight.mem_front_iff",
    "range": {
     "end": [
-     170,
+     176,
      39
     ],
     "name": [
-     167,
+     173,
      8
     ],
     "start": [
-     166,
+     172,
      0
     ]
    }
@@ -9547,15 +9793,15 @@
    "name": "ZenoFront.GraphCerts.OneWay.cert",
    "range": {
     "end": [
-     108,
+     114,
      48
     ],
     "name": [
-     85,
+     91,
      4
     ],
     "start": [
-     84,
+     90,
      0
     ]
    }
@@ -9571,15 +9817,15 @@
    "name": "ZenoFront.GraphCerts.OneWay.cert_check",
    "range": {
     "end": [
-     111,
+     117,
      59
     ],
     "name": [
-     111,
+     117,
      8
     ],
     "start": [
-     110,
+     116,
      0
     ]
    }
@@ -9595,15 +9841,15 @@
    "name": "ZenoFront.GraphCerts.OneWay.front",
    "range": {
     "end": [
-     116,
+     122,
      29
     ],
     "name": [
-     114,
+     120,
      8
     ],
     "start": [
-     113,
+     119,
      0
     ]
    }
@@ -9619,15 +9865,15 @@
    "name": "ZenoFront.GraphCerts.OneWay.mem_front_iff",
    "range": {
     "end": [
-     122,
+     128,
      39
     ],
     "name": [
-     119,
+     125,
      8
     ],
     "start": [
-     118,
+     124,
      0
     ]
    }
@@ -9641,15 +9887,15 @@
    "name": "ZenoFront.GraphCerts.Path.cert",
    "range": {
     "end": [
-     64,
+     70,
      37
     ],
     "name": [
-     47,
+     53,
      4
     ],
     "start": [
-     46,
+     52,
      0
     ]
    }
@@ -9665,15 +9911,15 @@
    "name": "ZenoFront.GraphCerts.Path.cert_check",
    "range": {
     "end": [
-     67,
+     73,
      59
     ],
     "name": [
-     67,
+     73,
      8
     ],
     "start": [
-     66,
+     72,
      0
     ]
    }
@@ -9689,15 +9935,15 @@
    "name": "ZenoFront.GraphCerts.Path.front",
    "range": {
     "end": [
-     72,
+     78,
      29
     ],
     "name": [
-     70,
+     76,
      8
     ],
     "start": [
-     69,
+     75,
      0
     ]
    }
@@ -9713,15 +9959,15 @@
    "name": "ZenoFront.GraphCerts.Path.mem_front_iff",
    "range": {
     "end": [
-     78,
+     84,
      39
     ],
     "name": [
-     75,
+     81,
      8
     ],
     "start": [
-     74,
+     80,
      0
     ]
    }
@@ -9735,15 +9981,15 @@
    "name": "ZenoFront.GraphCerts.Split.cert",
    "range": {
     "end": [
-     203,
+     209,
      37
     ],
     "name": [
-     178,
+     184,
      4
     ],
     "start": [
-     176,
+     182,
      0
     ]
    }
@@ -9759,15 +10005,15 @@
    "name": "ZenoFront.GraphCerts.Split.cert_check",
    "range": {
     "end": [
-     206,
+     212,
      59
     ],
     "name": [
-     206,
+     212,
      8
     ],
     "start": [
-     205,
+     211,
      0
     ]
    }
@@ -9783,15 +10029,15 @@
    "name": "ZenoFront.GraphCerts.Split.front",
    "range": {
     "end": [
-     211,
+     217,
      29
     ],
     "name": [
-     209,
+     215,
      8
     ],
     "start": [
-     208,
+     214,
      0
     ]
    }
@@ -9807,15 +10053,15 @@
    "name": "ZenoFront.GraphCerts.Split.mem_front_iff",
    "range": {
     "end": [
-     217,
+     223,
      39
     ],
     "name": [
-     214,
+     220,
      8
     ],
     "start": [
-     213,
+     219,
      0
     ]
    }
@@ -11067,15 +11313,15 @@
    "name": "ZenoFront.InBox",
    "range": {
     "end": [
-     171,
+     275,
      65
     ],
     "name": [
-     170,
+     274,
      4
     ],
     "start": [
-     169,
+     273,
      0
     ]
    }
@@ -11091,15 +11337,15 @@
    "name": "ZenoFront.InBox.atLeast",
    "range": {
     "end": [
-     93,
+     104,
      63
     ],
     "name": [
-     86,
+     97,
      8
     ],
     "start": [
-     86,
+     97,
      0
     ]
    }
@@ -11115,15 +11361,87 @@
    "name": "ZenoFront.InBox.atMost",
    "range": {
     "end": [
-     84,
+     95,
      62
     ],
     "name": [
-     68,
+     79,
      8
     ],
     "start": [
-     68,
+     79,
+     0
+    ]
+   }
+  },
+  "ZenoFront.InFBox": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.InFBox",
+   "range": {
+    "end": [
+     376,
+     79
+    ],
+    "name": [
+     375,
+     4
+    ],
+    "start": [
+     374,
+     0
+    ]
+   }
+  },
+  "ZenoFront.InFBox.atLeast": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.InFBox.atLeast",
+   "range": {
+    "end": [
+     144,
+     62
+    ],
+    "name": [
+     137,
+     8
+    ],
+    "start": [
+     137,
+     0
+    ]
+   }
+  },
+  "ZenoFront.InFBox.atMost": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.InFBox.atMost",
+   "range": {
+    "end": [
+     135,
+     61
+    ],
+    "name": [
+     119,
+     8
+    ],
+    "start": [
+     119,
      0
     ]
    }
@@ -11459,15 +11777,15 @@
    "name": "ZenoFront.Kind2.isSplit",
    "range": {
     "end": [
-     282,
+     471,
      14
     ],
     "name": [
-     280,
+     469,
      4
     ],
     "start": [
-     279,
+     468,
      0
     ]
    }
@@ -11631,15 +11949,15 @@
    "name": "ZenoFront.LandBox",
    "range": {
     "end": [
-     164,
+     268,
      46
     ],
     "name": [
-     164,
+     268,
      7
     ],
     "start": [
-     163,
+     267,
      0
     ]
    }
@@ -11651,15 +11969,15 @@
    "name": "ZenoFront.LandBox.all",
    "range": {
     "end": [
-     167,
+     271,
      57
     ],
     "name": [
-     167,
+     271,
      4
     ],
     "start": [
-     166,
+     270,
      0
     ]
    }
@@ -11671,15 +11989,15 @@
    "name": "ZenoFront.LandBox.atLeast",
    "range": {
     "end": [
-     66,
+     77,
      46
     ],
     "name": [
-     65,
+     76,
      4
     ],
     "start": [
-     64,
+     75,
      0
     ]
    }
@@ -11691,15 +12009,15 @@
    "name": "ZenoFront.LandBox.atMost",
    "range": {
     "end": [
-     62,
+     73,
      17
     ],
     "name": [
-     59,
+     70,
      4
     ],
     "start": [
-     58,
+     69,
      0
     ]
    }
@@ -12026,6 +12344,29 @@
     ],
     "start": [
      293,
+     0
+    ]
+   }
+  },
+  "ZenoFront.Loc.ofCode?": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.Loc.ofCode?",
+   "range": {
+    "end": [
+     151,
+     11
+    ],
+    "name": [
+     147,
+     4
+    ],
+    "start": [
+     146,
      0
     ]
    }
@@ -17001,16 +17342,56 @@
    "name": "ZenoFront.SplitTree",
    "range": {
     "end": [
-     125,
+     132,
      28
     ],
     "name": [
-     122,
+     126,
      10
     ],
     "start": [
      116,
      0
+    ]
+   }
+  },
+  "ZenoFront.SplitTree.fbranch": {
+   "axioms": [],
+   "kind": "constructor",
+   "module": "ZenoFront.Checker.CheckerV2",
+   "name": "ZenoFront.SplitTree.fbranch",
+   "range": {
+    "end": [
+     131,
+     50
+    ],
+    "name": [
+     131,
+     4
+    ],
+    "start": [
+     131,
+     2
+    ]
+   }
+  },
+  "ZenoFront.SplitTree.fleaf": {
+   "axioms": [],
+   "kind": "constructor",
+   "module": "ZenoFront.Checker.CheckerV2",
+   "name": "ZenoFront.SplitTree.fleaf",
+   "range": {
+    "end": [
+     130,
+     33
+    ],
+    "name": [
+     129,
+     4
+    ],
+    "start": [
+     129,
+     2
     ]
    }
   },
@@ -21586,15 +21967,15 @@
    "name": "ZenoFront.boxEnd",
    "range": {
     "end": [
-     179,
+     283,
      46
     ],
     "name": [
-     178,
+     282,
      4
     ],
     "start": [
-     176,
+     280,
      0
     ]
    }
@@ -21792,15 +22173,15 @@
    "name": "ZenoFront.chargeFn",
    "range": {
     "end": [
-     99,
+     164,
      65
     ],
     "name": [
-     98,
+     163,
      4
     ],
     "start": [
-     97,
+     162,
      0
     ]
    }
@@ -21812,15 +22193,15 @@
    "name": "ZenoFront.chargeSideOK",
    "range": {
     "end": [
-     183,
+     287,
      48
     ],
     "name": [
-     182,
+     286,
      4
     ],
     "start": [
-     181,
+     285,
      0
     ]
    }
@@ -21836,15 +22217,15 @@
    "name": "ZenoFront.charge_mul_le",
    "range": {
     "end": [
-     198,
+     302,
      43
     ],
     "name": [
-     186,
+     290,
      8
     ],
     "start": [
-     185,
+     289,
      0
     ]
    }
@@ -23213,6 +23594,69 @@
     ]
    }
   },
+  "ZenoFront.fboxEnd": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.fboxEnd",
+   "range": {
+    "end": [
+     384,
+     63
+    ],
+    "name": [
+     383,
+     4
+    ],
+    "start": [
+     381,
+     0
+    ]
+   }
+  },
+  "ZenoFront.fchargeLocs": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.fchargeLocs",
+   "range": {
+    "end": [
+     158,
+     22
+    ],
+    "name": [
+     154,
+     4
+    ],
+    "start": [
+     153,
+     0
+    ]
+   }
+  },
+  "ZenoFront.fchargeSideOK": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.fchargeSideOK",
+   "range": {
+    "end": [
+     388,
+     63
+    ],
+    "name": [
+     387,
+     4
+    ],
+    "start": [
+     386,
+     0
+    ]
+   }
+  },
   "ZenoFront.feasible_iff_gFeasible": {
    "axioms": [
     "propext"
@@ -23287,15 +23731,15 @@
    "name": "ZenoFront.fitsLevel_none",
    "range": {
     "end": [
-     105,
+     170,
      76
     ],
     "name": [
-     105,
+     170,
      8
     ],
     "start": [
-     105,
+     170,
      0
     ]
    }
@@ -23310,15 +23754,129 @@
    "name": "ZenoFront.fitsLevel_some",
    "range": {
     "end": [
-     107,
+     172,
      86
     ],
     "name": [
-     107,
+     172,
      8
     ],
     "start": [
-     107,
+     172,
+     0
+    ]
+   }
+  },
+  "ZenoFront.flightCharge": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.flightCharge",
+   "range": {
+    "end": [
+     154,
+     65
+    ],
+    "name": [
+     153,
+     4
+    ],
+    "start": [
+     151,
+     0
+    ]
+   }
+  },
+  "ZenoFront.flightCharge_leg": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.flightCharge_leg",
+   "range": {
+    "end": [
+     179,
+     8
+    ],
+    "name": [
+     169,
+     8
+    ],
+    "start": [
+     168,
+     0
+    ]
+   }
+  },
+  "ZenoFront.flightCount": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.flightCount",
+   "range": {
+    "end": [
+     149,
+     89
+    ],
+    "name": [
+     149,
+     4
+    ],
+    "start": [
+     147,
+     0
+    ]
+   }
+  },
+  "ZenoFront.flightWeight": {
+   "axioms": [
+    "propext"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.flightWeight",
+   "range": {
+    "end": [
+     160,
+     48
+    ],
+    "name": [
+     158,
+     4
+    ],
+    "start": [
+     156,
+     0
+    ]
+   }
+  },
+  "ZenoFront.flightWeight_nil": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.flightWeight_nil",
+   "range": {
+    "end": [
+     166,
+     35
+    ],
+    "name": [
+     163,
+     8
+    ],
+    "start": [
+     162,
      0
     ]
    }
@@ -23564,15 +24122,63 @@
    "name": "ZenoFront.gLeafBound",
    "range": {
     "end": [
-     165,
+     230,
      8
     ],
     "name": [
-     154,
+     219,
      4
     ],
     "start": [
-     145,
+     210,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gLeafBoundF": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.gLeafBoundF",
+   "range": {
+    "end": [
+     303,
+     8
+    ],
+    "name": [
+     290,
+     4
+    ],
+    "start": [
+     285,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gLeafBoundF_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.gLeafBoundF_le",
+   "range": {
+    "end": [
+     334,
+     17
+    ],
+    "name": [
+     309,
+     8
+    ],
+    "start": [
+     305,
      0
     ]
    }
@@ -23588,15 +24194,15 @@
    "name": "ZenoFront.gLeafBound_le",
    "range": {
     "end": [
-     196,
+     261,
      17
     ],
     "name": [
-     172,
+     237,
      8
     ],
     "start": [
-     167,
+     232,
      0
     ]
    }
@@ -23839,15 +24445,87 @@
    "name": "ZenoFront.gTreeBound",
    "range": {
     "end": [
-     234,
-     10
+     414,
+     55
     ],
     "name": [
-     227,
+     411,
      4
     ],
     "start": [
-     222,
+     405,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gTreeBoundF": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "def",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.gTreeBoundF",
+   "range": {
+    "end": [
+     363,
+     15
+    ],
+    "name": [
+     345,
+     4
+    ],
+    "start": [
+     338,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gTreeBoundF_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.gTreeBoundF_le",
+   "range": {
+    "end": [
+     403,
+     19
+    ],
+    "name": [
+     371,
+     8
+    ],
+    "start": [
+     365,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gTreeBound_branch": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.gTreeBound_branch",
+   "range": {
+    "end": [
+     434,
+     19
+    ],
+    "name": [
+     427,
+     8
+    ],
+    "start": [
+     425,
      0
     ]
    }
@@ -23863,15 +24541,39 @@
    "name": "ZenoFront.gTreeBound_le",
    "range": {
     "end": [
-     258,
-     19
+     447,
+     74
     ],
     "name": [
-     241,
+     441,
      8
     ],
     "start": [
-     236,
+     436,
+     0
+    ]
+   }
+  },
+  "ZenoFront.gTreeBound_leaf": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Checker.CheckerSplit",
+   "name": "ZenoFront.gTreeBound_leaf",
+   "range": {
+    "end": [
+     423,
+     77
+    ],
+    "name": [
+     419,
+     8
+    ],
+    "start": [
+     416,
      0
     ]
    }
@@ -23927,15 +24629,15 @@
    "name": "ZenoFront.gWalkEnd",
    "range": {
     "end": [
-     123,
+     188,
      53
     ],
     "name": [
-     114,
+     179,
      4
     ],
     "start": [
-     109,
+     174,
      0
     ]
    }
@@ -23951,15 +24653,15 @@
    "name": "ZenoFront.gWalkEnd_spec",
    "range": {
     "end": [
-     143,
+     208,
      28
     ],
     "name": [
-     127,
+     192,
      8
     ],
     "start": [
-     125,
+     190,
      0
     ]
    }
@@ -24293,15 +24995,39 @@
    "name": "ZenoFront.inBox_all",
    "range": {
     "end": [
-     174,
+     278,
      21
     ],
     "name": [
-     173,
+     277,
      8
     ],
     "start": [
-     173,
+     277,
+     0
+    ]
+   }
+  },
+  "ZenoFront.inFBox_all": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.inFBox_all",
+   "range": {
+    "end": [
+     379,
+     42
+    ],
+    "name": [
+     378,
+     8
+    ],
+    "start": [
+     378,
      0
     ]
    }
@@ -24982,15 +25708,15 @@
    "name": "ZenoFront.landCount",
    "range": {
     "end": [
-     59,
+     79,
      83
     ],
     "name": [
-     59,
+     79,
      4
     ],
     "start": [
-     58,
+     78,
      0
     ]
    }
@@ -25006,15 +25732,15 @@
    "name": "ZenoFront.landCount_eq_count",
    "range": {
     "end": [
-     84,
+     104,
      81
     ],
     "name": [
-     82,
+     102,
      8
     ],
     "start": [
-     79,
+     99,
      0
     ]
    }
@@ -25028,15 +25754,15 @@
    "name": "ZenoFront.landWeight",
    "range": {
     "end": [
-     95,
+     115,
      40
     ],
     "name": [
-     93,
+     113,
      4
     ],
     "start": [
-     91,
+     111,
      0
     ]
    }
@@ -25123,15 +25849,15 @@
    "name": "ZenoFront.leafBound",
    "range": {
     "end": [
-     206,
+     271,
      46
     ],
     "name": [
-     204,
+     269,
      4
     ],
     "start": [
-     198,
+     263,
      0
     ]
    }
@@ -25147,15 +25873,15 @@
    "name": "ZenoFront.leafBound_le",
    "range": {
     "end": [
-     218,
+     283,
      30
     ],
     "name": [
-     212,
+     277,
      8
     ],
     "start": [
-     208,
+     273,
      0
     ]
    }
@@ -25176,6 +25902,26 @@
     ],
     "start": [
      104,
+     0
+    ]
+   }
+  },
+  "ZenoFront.legFlies": {
+   "axioms": [],
+   "kind": "def",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.legFlies",
+   "range": {
+    "end": [
+     145,
+     86
+    ],
+    "name": [
+     145,
+     4
+    ],
+    "start": [
+     144,
      0
     ]
    }
@@ -25210,15 +25956,15 @@
    "name": "ZenoFront.legLands",
    "range": {
     "end": [
-     56,
+     76,
      78
     ],
     "name": [
-     56,
+     76,
      4
     ],
     "start": [
-     55,
+     75,
      0
     ]
    }
@@ -25594,15 +26340,15 @@
    "name": "ZenoFront.locCharge",
    "range": {
     "end": [
-     89,
+     109,
      10
     ],
     "name": [
-     87,
+     107,
      4
     ],
     "start": [
-     86,
+     106,
      0
     ]
    }
@@ -25618,15 +26364,15 @@
    "name": "ZenoFront.locCharge_dst",
    "range": {
     "end": [
-     104,
+     124,
      65
     ],
     "name": [
-     98,
+     118,
      8
     ],
     "start": [
-     97,
+     117,
      0
     ]
    }
@@ -30243,6 +30989,30 @@
     ]
    }
   },
+  "ZenoFront.sum_fcharge_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.sum_fcharge_le",
+   "range": {
+    "end": [
+     398,
+     68
+    ],
+    "name": [
+     392,
+     8
+    ],
+    "start": [
+     390,
+     0
+    ]
+   }
+  },
   "ZenoFront.sum_legLands_eq_count": {
    "axioms": [
     "propext",
@@ -30254,15 +31024,38 @@
    "name": "ZenoFront.sum_legLands_eq_count",
    "range": {
     "end": [
-     77,
+     97,
      61
     ],
     "name": [
-     63,
+     83,
      8
     ],
     "start": [
-     61,
+     81,
+     0
+    ]
+   }
+  },
+  "ZenoFront.sum_legWeight_flightWeight": {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.sum_legWeight_flightWeight",
+   "range": {
+    "end": [
+     194,
+     8
+    ],
+    "name": [
+     183,
+     8
+    ],
+    "start": [
+     181,
      0
     ]
    }
@@ -30278,15 +31071,15 @@
    "name": "ZenoFront.sum_legWeight_landWeight",
    "range": {
     "end": [
-     120,
+     140,
      8
     ],
     "name": [
-     108,
+     128,
      8
     ],
     "start": [
-     106,
+     126,
      0
     ]
    }
@@ -30309,6 +31102,30 @@
     ],
     "start": [
      94,
+     0
+    ]
+   }
+  },
+  "ZenoFront.sum_list_sum_comm": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.LandingBound",
+   "name": "ZenoFront.sum_list_sum_comm",
+   "range": {
+    "end": [
+     201,
+     52
+    ],
+    "name": [
+     197,
+     8
+    ],
+    "start": [
+     196,
      0
     ]
    }
@@ -30827,15 +31644,15 @@
    "name": "ZenoFront.treeBound",
    "range": {
     "end": [
-     267,
+     456,
      49
     ],
     "name": [
-     265,
+     454,
      4
     ],
     "start": [
-     260,
+     449,
      0
     ]
    }
@@ -31043,15 +31860,15 @@
    "name": "ZenoFront.treeBound_le",
    "range": {
     "end": [
-     277,
+     466,
      71
     ],
     "name": [
-     271,
+     460,
      8
     ],
     "start": [
-     269,
+     458,
      0
     ]
    }
@@ -31513,10 +32330,10 @@
   }
  },
  "library": {
-  "declarations": 8697,
+  "declarations": 8794,
   "modules": 119,
   "nonstandard": [],
-  "theorems": 5337
+  "theorems": 5404
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",

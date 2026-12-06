@@ -789,5 +789,26 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Proposition 8.19": {
+"anchor": "node-proposition-8-19",
+"title": "Proposition 8.19 (price bound with charges on the flights)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
+},
+"Theorem 8.20": {
+"anchor": "node-theorem-8-20",
+"title": "Theorem 8.20 (trees with case splits on the flights, H3)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
+},
+"Example 8.21": {
+"anchor": "node-example-8-21",
+"title": "Example 8.21 (a gap that no case split on the landings closes)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }
