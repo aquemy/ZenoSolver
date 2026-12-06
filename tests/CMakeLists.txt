@@ -354,14 +354,21 @@ set_tests_properties(price-central/least-table-certificate PROPERTIES LABELS "ce
 add_test(NAME price/open-gaps-report
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
             "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--refine-seconds|3600|--stats|--certificate|${CMAKE_CURRENT_BINARY_DIR}/certificates/open-gaps-report.cert" -DCODE=0
-            "-DEXPECT=28 of 28 gaps certified; the front is exact, assuming T@gap proofs: balanced 2 lagrangian 8 open 1 roles 17"
+            "-DEXPECT=28 of 28 gaps certified; the front is exact, assuming T@gap proofs: balanced 5 lagrangian 5 open 1 roles 17"
             "-DREJECT=no certificate@the front is a bracket"
+            -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
+# The switch balanced-first off: the Lagrangian bound first, the same verdict with other proof kinds.
+add_test(NAME price/open-gaps-report-lagrangian-first
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno>
+            "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--refine-seconds|3600|--stats|--switches|balanced-first=off"
+            "-DEXPECT=28 of 28 gaps certified; the front is exact, assuming T@gap proofs: balanced 2 lagrangian 8 open 1 roles 17"
+            "-DREJECT=the front is a bracket"
             -P ${ZS_ALIGNED_DIR}/checkReport.cmake)
 add_test(NAME price/open-gaps-certificate
     COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> "-DARGS=-n|6|-t|12|-p|4|-d|${ZS_PRICE_CENTRAL_DIR}/open-gaps.dat|--threads|1|--refine-seconds|3600"
             -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/open-gaps.cert
             -P ${ZS_GOLDEN_DIR}/checkCertificate.cmake)
-set_tests_properties(price/open-gaps-report price/open-gaps-certificate PROPERTIES TIMEOUT 1500)
+set_tests_properties(price/open-gaps-report price/open-gaps-report-lagrangian-first price/open-gaps-certificate PROPERTIES TIMEOUT 1500)
 set_tests_properties(price/open-gaps-certificate PROPERTIES LABELS "certificate"
     PASS_REGULAR_EXPRESSION "certificate accepted, assuming T")
 

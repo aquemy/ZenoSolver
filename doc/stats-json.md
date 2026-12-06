@@ -134,8 +134,9 @@ that needs flights that violate both (A1) and (AΔ) (Example 4.7).
   limit or the deadline stopped it.
 
 The bracket tries the bounds in this order: `relaxed` and `roles` on every gap; on the gaps they
-leave open, while the refinement time lasts (`--refine-seconds`, 30 s), the Lagrangian bound, then
-the balanced program if the Lagrangian bound did not reach its target; then, in a round that found
+leave open, while the refinement time lasts (`--refine-seconds`, 30 s), the balanced program, then
+the Lagrangian bound if the program gave up (switch `balanced-first`; off, the Lagrangian bound
+first and the balanced program if it did not reach its target); then, in a round that found
 no new point, the search on the gaps still open. A `null` bound was not attempted, mostly because an
 earlier bound closed the gap: it never means that the bound would fail. The Lagrangian and balanced
 results are kept per level, so they may have been computed for an earlier left end of the gap, with

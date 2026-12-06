@@ -383,7 +383,9 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         std::ranges::sort(wanted);
         wanted.erase(std::unique(wanted.begin(), wanted.end()), wanted.end());
         std::erase_if(wanted, [&](Time T) { return cache.contains(T); });
-        // The Lagrangian bound first: polynomial, and enough for most gaps.
+        // At each level: the balanced program and, where it gives up, the
+        // Lagrangian bound (switch balanced-first); off, the Lagrangian bound
+        // first and the program where it falls short of the target.
         std::map<Time, Cost> target;
         for(std::size_t i = 0; i < result.gapProof.size(); ++i)
             if(result.gapProof[i] == GapProof::Open)
@@ -392,36 +394,66 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         parallelFor(wanted.size(), threads, [&](std::size_t k) {
             if(std::chrono::steady_clock::now() >= refineUntil)
                 return; // out of time: the level stays incomplete
-            if(const auto it = target.find(wanted[k]); it != target.end())
-            {
+            const Time T = wanted[k];
+            const auto it = target.find(T);
+            Balanced& b = computed[k];
+            // The Lagrangian bound against the gap's cost, with up to
+            // `iterations` subgradient steps; true when it reaches the cost.
+            constexpr int kIterations = 60;
+            const auto lagrangian = [&](int iterations) {
+                if(it == target.end())
+                    return false;
                 const auto lagrangeStart = std::chrono::steady_clock::now();
-                LagrangianBound lagrange = lagrangianRoles(r, wanted[k], it->second);
-                computed[k].lagrangeSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - lagrangeStart).count();
-                computed[k].lagrangeIterations = lagrange.iterations;
-                computed[k].lagrangeRan = true;
-                computed[k].lagrangeTarget = it->second;
-                computed[k].lagrange = lagrange.value;
-                computed[k].multipliers = std::move(lagrange.multipliers);
-                if(computed[k].lagrange >= it->second)
+                LagrangianBound lagrange = lagrangianRoles(r, T, it->second, iterations);
+                b.lagrangeSeconds += std::chrono::duration<double>(std::chrono::steady_clock::now() - lagrangeStart).count();
+                b.lagrangeIterations += lagrange.iterations;
+                b.lagrangeRan = true;
+                b.lagrangeTarget = it->second;
+                if(lagrange.value > b.lagrange)
                 {
-                    computed[k].complete = false; // not the optimum, only a bound
+                    b.lagrange = lagrange.value;
+                    b.multipliers = std::move(lagrange.multipliers);
+                }
+                return b.lagrange >= it->second;
+            };
+            // Bound on the planes still to come: the role relaxation per plane.
+            const auto remaining = remainingPlanesBound(r, roles, T);
+            std::optional<BalancedRoles> found;
+            const auto balanced = [&] {
+                const auto balancedStart = std::chrono::steady_clock::now();
+                found.emplace(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining, options.switches.roleDp,
+                              refineUntil);
+                b.balancedSeconds += std::chrono::duration<double>(std::chrono::steady_clock::now() - balancedStart).count();
+                b.timedOut = found->timedOut();
+                b.balancedRan = true;
+                b.balancedTarget = it == target.end() ? kInfCost : it->second;
+                b.complete = found->complete();
+                b.value = found->value();
+                return b.complete;
+            };
+            // Switch balanced-first: the balanced program first, and the
+            // Lagrangian bound where it gives up. Off: the Lagrangian bound
+            // first, and the program where it falls short of the gap's cost.
+            if(options.switches.balancedFirst)
+            {
+                if(!balanced())
+                {
+                    if(std::chrono::steady_clock::now() < refineUntil)
+                        lagrangian(kIterations);
                     return;
                 }
             }
-            // Bound on the planes still to come: the role relaxation per plane.
-            const Time T = wanted[k];
-            const auto balancedStart = std::chrono::steady_clock::now();
-            const auto remaining = remainingPlanesBound(r, roles, T);
-            const auto it = target.find(T);
-            const BalancedRoles program(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining,
-                                        options.switches.roleDp, refineUntil);
-            Balanced& b = computed[k];
-            b.balancedSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - balancedStart).count();
-            b.timedOut = program.timedOut();
-            b.balancedRan = true;
-            b.balancedTarget = it == target.end() ? kInfCost : it->second;
-            b.complete = program.complete();
-            b.value = program.value();
+            else
+            {
+                if(lagrangian(kIterations))
+                {
+                    b.complete = false; // not the optimum, only a bound
+                    return;
+                }
+                if(!balanced())
+                    return;
+            }
+            const BalancedRoles& program = *found;
             if(!program.optimal() || isInf(b.value))
                 return;
             const auto scheduleStart = std::chrono::steady_clock::now();
