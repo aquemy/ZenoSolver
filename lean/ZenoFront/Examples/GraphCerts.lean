@@ -51,11 +51,12 @@ def cert : GraphCert where
   flights := [(0, 1, 1), (1, 0, 1), (1, 2, 2), (2, 1, 2), (2, 3, 1), (3, 2, 1)]
   c := ![1, 1]
   front := [(8, 8)]
-  plans := [![[⟨.ci, .city 0, 0, 1, some 2⟩, ⟨.city 0, .ci, 1, 2, none⟩, ⟨.ci, .city 0, 2, 3, some 0⟩,
-       ⟨.city 0, .city 1, 3, 5, some 1⟩, ⟨.city 1, .cg, 5, 6, some 2⟩, ⟨.cg, .city 1, 6, 7, none⟩,
-       ⟨.city 1, .cg, 7, 8, some 1⟩],
-      [⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .city 1, 1, 3, some 2⟩, ⟨.city 1, .city 0, 3, 5, none⟩,
-       ⟨.city 0, .city 1, 5, 7, some 0⟩, ⟨.city 1, .cg, 7, 8, some 0⟩]]]
+  plans := [![[⟨.ci, .city 0, 0, 1, some 2⟩, ⟨.city 0, .ci, 1, 2, none⟩,
+       ⟨.ci, .city 0, 2, 3, some 0⟩, ⟨.city 0, .city 1, 3, 5, some 1⟩,
+       ⟨.city 1, .cg, 5, 6, some 2⟩, ⟨.cg, .city 1, 6, 7, none⟩, ⟨.city 1, .cg, 7, 8, some 1⟩],
+      [⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .city 1, 1, 3, some 2⟩,
+       ⟨.city 1, .city 0, 3, 5, none⟩, ⟨.city 0, .city 1, 5, 7, some 0⟩,
+       ⟨.city 1, .cg, 7, 8, some 0⟩]]]
   fastest := .leaf 1 []
     [(1, 2, 20)]
   gaps := []
@@ -66,12 +67,14 @@ def cert : GraphCert where
 theorem cert_check : cert.check = true := by decide +kernel
 
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 8)] :=
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 8)] :=
   cert.check_sound cert_check
 
 /-- The points of the front are the minimal points of the feasible plans. -/
 theorem mem_front_iff (x : ℕ × ℕ) :
-    x ∈ ([(8, 8)] : List (ℕ × ℕ)) ↔ Minimal (· ∈ gAchievable cert.graph cert.c 3 2) x :=
+    x ∈ ([(8, 8)] : List (ℕ × ℕ)) ↔
+      Minimal (· ∈ gAchievable cert.graph cert.c 3 2) x :=
   cert.check_sound_minimal cert_check x
 
 end Path
@@ -86,12 +89,15 @@ def cert : GraphCert where
   flights := [(0, 1, 1), (0, 2, 2), (1, 0, 1), (1, 3, 1), (2, 0, 2), (2, 3, 1), (3, 2, 1)]
   c := ![3, 1]
   front := [(7, 7), (5, 8), (3, 9)]
-  plans := [![[⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .cg, 1, 2, some 1⟩, ⟨.cg, .city 1, 2, 3, none⟩,
-       ⟨.city 1, .ci, 3, 5, none⟩, ⟨.ci, .city 0, 5, 6, some 0⟩, ⟨.city 0, .cg, 6, 7, some 0⟩]],
-    ![[⟨.ci, .city 1, 0, 2, some 1⟩, ⟨.city 1, .cg, 2, 3, some 1⟩, ⟨.cg, .city 1, 3, 4, none⟩,
-       ⟨.city 1, .ci, 4, 6, none⟩, ⟨.ci, .city 0, 6, 7, some 0⟩, ⟨.city 0, .cg, 7, 8, some 0⟩]],
-    ![[⟨.ci, .city 1, 0, 2, some 1⟩, ⟨.city 1, .cg, 2, 3, some 1⟩, ⟨.cg, .city 1, 3, 4, none⟩,
-       ⟨.city 1, .ci, 4, 6, none⟩, ⟨.ci, .city 1, 6, 8, some 0⟩, ⟨.city 1, .cg, 8, 9, some 0⟩]]]
+  plans := [![[⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .cg, 1, 2, some 1⟩,
+       ⟨.cg, .city 1, 2, 3, none⟩, ⟨.city 1, .ci, 3, 5, none⟩, ⟨.ci, .city 0, 5, 6, some 0⟩,
+       ⟨.city 0, .cg, 6, 7, some 0⟩]],
+    ![[⟨.ci, .city 1, 0, 2, some 1⟩, ⟨.city 1, .cg, 2, 3, some 1⟩,
+       ⟨.cg, .city 1, 3, 4, none⟩, ⟨.city 1, .ci, 4, 6, none⟩, ⟨.ci, .city 0, 6, 7, some 0⟩,
+       ⟨.city 0, .cg, 7, 8, some 0⟩]],
+    ![[⟨.ci, .city 1, 0, 2, some 1⟩, ⟨.city 1, .cg, 2, 3, some 1⟩,
+       ⟨.cg, .city 1, 3, 4, none⟩, ⟨.city 1, .ci, 4, 6, none⟩, ⟨.ci, .city 1, 6, 8, some 0⟩,
+       ⟨.city 1, .cg, 8, 9, some 0⟩]]]
   fastest := .leaf 1 []
     [(0, 1, 7), (0, 2, 13), (1, 3, 13), (2, 3, 7)]
   gaps := [.leaf 1 []
@@ -105,12 +111,14 @@ def cert : GraphCert where
 theorem cert_check : cert.check = true := by decide +kernel
 
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 2 1) [(7, 7), (5, 8), (3, 9)] :=
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 2 1) [(7, 7), (5, 8), (3, 9)] :=
   cert.check_sound cert_check
 
 /-- The points of the front are the minimal points of the feasible plans. -/
 theorem mem_front_iff (x : ℕ × ℕ) :
-    x ∈ ([(7, 7), (5, 8), (3, 9)] : List (ℕ × ℕ)) ↔ Minimal (· ∈ gAchievable cert.graph cert.c 2 1) x :=
+    x ∈ ([(7, 7), (5, 8), (3, 9)] : List (ℕ × ℕ)) ↔
+      Minimal (· ∈ gAchievable cert.graph cert.c 2 1) x :=
   cert.check_sound_minimal cert_check x
 
 end OneWay
@@ -125,10 +133,10 @@ def cert : GraphCert where
   flights := [(0, 1, 1), (0, 2, 3), (1, 0, 1), (1, 2, 1), (2, 0, 3), (2, 1, 1)]
   c := ![2]
   front := [(8, 4), (4, 5), (2, 8), (0, 9)]
-  plans := [![[⟨.ci, .city 0, 0, 1, some 2⟩, ⟨.city 0, .ci, 1, 2, none⟩, ⟨.ci, .city 0, 2, 3, some 0⟩,
-       ⟨.city 0, .cg, 3, 4, some 1⟩],
-      [⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .cg, 1, 2, some 2⟩, ⟨.cg, .city 0, 2, 3, none⟩,
-       ⟨.city 0, .cg, 3, 4, some 0⟩]],
+  plans := [![[⟨.ci, .city 0, 0, 1, some 2⟩, ⟨.city 0, .ci, 1, 2, none⟩,
+       ⟨.ci, .city 0, 2, 3, some 0⟩, ⟨.city 0, .cg, 3, 4, some 1⟩],
+      [⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .cg, 1, 2, some 2⟩,
+       ⟨.cg, .city 0, 2, 3, none⟩, ⟨.city 0, .cg, 3, 4, some 0⟩]],
     ![[⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .ci, 1, 2, none⟩, ⟨.ci, .cg, 2, 5, some 0⟩],
       [⟨.ci, .cg, 0, 3, some 2⟩, ⟨.cg, .city 0, 3, 4, none⟩, ⟨.city 0, .cg, 4, 5, some 1⟩]],
     ![[⟨.ci, .cg, 1, 4, some 1⟩],
@@ -151,12 +159,14 @@ def cert : GraphCert where
 theorem cert_check : cert.check = true := by decide +kernel
 
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 4), (4, 5), (2, 8), (0, 9)] :=
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 4), (4, 5), (2, 8), (0, 9)] :=
   cert.check_sound cert_check
 
 /-- The points of the front are the minimal points of the feasible plans. -/
 theorem mem_front_iff (x : ℕ × ℕ) :
-    x ∈ ([(8, 4), (4, 5), (2, 8), (0, 9)] : List (ℕ × ℕ)) ↔ Minimal (· ∈ gAchievable cert.graph cert.c 3 2) x :=
+    x ∈ ([(8, 4), (4, 5), (2, 8), (0, 9)] : List (ℕ × ℕ)) ↔
+      Minimal (· ∈ gAchievable cert.graph cert.c 3 2) x :=
   cert.check_sound_minimal cert_check x
 
 end HubFlight
@@ -169,12 +179,13 @@ def cert : GraphCert where
   n := 4
   t := 2
   p := 1
-  flights := [(0, 1, 1), (0, 2, 3), (0, 5, 6), (1, 0, 1), (1, 2, 3), (1, 4, 1), (1, 5, 2), (2, 0, 3), (2, 1, 3),
-    (2, 5, 3), (3, 4, 3), (4, 1, 1), (4, 3, 3), (5, 1, 2), (5, 2, 3)]
+  flights := [(0, 1, 1), (0, 2, 3), (0, 5, 6), (1, 0, 1), (1, 2, 3), (1, 4, 1), (1, 5, 2),
+    (2, 0, 3), (2, 1, 3), (2, 5, 3), (3, 4, 3), (4, 1, 1), (4, 3, 3), (5, 1, 2), (5, 2, 3)]
   c := ![3, 5, 0, 1]
   front := [(9, 9), (6, 12), (3, 15)]
-  plans := [![[⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .cg, 1, 3, some 1⟩, ⟨.cg, .city 0, 3, 5, none⟩,
-       ⟨.city 0, .ci, 5, 6, none⟩, ⟨.ci, .city 0, 6, 7, some 0⟩, ⟨.city 0, .cg, 7, 9, some 0⟩]],
+  plans := [![[⟨.ci, .city 0, 0, 1, some 1⟩, ⟨.city 0, .cg, 1, 3, some 1⟩,
+       ⟨.cg, .city 0, 3, 5, none⟩, ⟨.city 0, .ci, 5, 6, none⟩, ⟨.ci, .city 0, 6, 7, some 0⟩,
+       ⟨.city 0, .cg, 7, 9, some 0⟩]],
     ![[⟨.ci, .cg, 0, 6, some 1⟩, ⟨.cg, .city 0, 6, 8, none⟩, ⟨.city 0, .ci, 8, 9, none⟩,
        ⟨.ci, .city 0, 9, 10, some 0⟩, ⟨.city 0, .cg, 10, 12, some 0⟩]],
     ![[⟨.ci, .cg, 0, 6, some 1⟩, ⟨.cg, .city 0, 6, 8, none⟩, ⟨.city 0, .ci, 8, 9, none⟩,
@@ -195,12 +206,14 @@ def cert : GraphCert where
 theorem cert_check : cert.check = true := by decide +kernel
 
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 2 1) [(9, 9), (6, 12), (3, 15)] :=
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 2 1) [(9, 9), (6, 12), (3, 15)] :=
   cert.check_sound cert_check
 
 /-- The points of the front are the minimal points of the feasible plans. -/
 theorem mem_front_iff (x : ℕ × ℕ) :
-    x ∈ ([(9, 9), (6, 12), (3, 15)] : List (ℕ × ℕ)) ↔ Minimal (· ∈ gAchievable cert.graph cert.c 2 1) x :=
+    x ∈ ([(9, 9), (6, 12), (3, 15)] : List (ℕ × ℕ)) ↔
+      Minimal (· ∈ gAchievable cert.graph cert.c 2 1) x :=
   cert.check_sound_minimal cert_check x
 
 end Split

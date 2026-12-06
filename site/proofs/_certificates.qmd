@@ -3060,7 +3060,7 @@ of all its feasible plans.
   and no charge.
 
 ::: {.node-lean}
-Lean: [`GraphCerts.Path.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L68-L70), [`GraphCerts.OneWay.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L107-L109), [`GraphCerts.HubFlight.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L153-L155), [`GraphCerts.Split.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L197-L199)
+Lean: [`GraphCerts.Path.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L69-L72), [`GraphCerts.OneWay.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L113-L116), [`GraphCerts.HubFlight.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L161-L164), [`GraphCerts.Split.front` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L208-L211)
 :::
 
 ```{=html}
@@ -3109,40 +3109,44 @@ graph instance is verified on the graph, not on a clique derived from it.
 
 ```lean
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 8)] := …
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 8)] := …
 ```
 
-[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 68–70](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L68-L70){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 69–72](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L69-L72){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.GraphCerts.OneWay.front` [machine-checked]{.badge .ok}
 
 ```lean
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 2 1) [(7, 7), (5, 8), (3, 9)] := …
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 2 1) [(7, 7), (5, 8), (3, 9)] := …
 ```
 
-[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 107–109](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L107-L109){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 113–116](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L113-L116){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.GraphCerts.HubFlight.front` [machine-checked]{.badge .ok}
 
 ```lean
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 4), (4, 5), (2, 8), (0, 9)] := …
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 3 2) [(8, 4), (4, 5), (2, 8), (0, 9)] := …
 ```
 
-[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 153–155](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L153-L155){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 161–164](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L161-L164){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.GraphCerts.Split.front` [machine-checked]{.badge .ok}
 
 ```lean
 /-- **The front of the instance**, over all its feasible plans. -/
-theorem front : IsParetoFront (gAchievable cert.graph cert.c 2 1) [(9, 9), (6, 12), (3, 15)] := …
+theorem front :
+    IsParetoFront (gAchievable cert.graph cert.c 2 1) [(9, 9), (6, 12), (3, 15)] := …
 ```
 
-[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 197–199](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L197-L199){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Examples/GraphCerts.lean`, lines 208–211](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L208-L211){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`GraphCerts.Path.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L46-L63), [`GraphCerts.Path.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L65-L66), [`GraphCerts.Path.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L72-L75), [`GraphCerts.OneWay.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L81-L102), [`GraphCerts.OneWay.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L104-L105), [`GraphCerts.OneWay.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L111-L114), [`GraphCerts.HubFlight.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L120-L148), [`GraphCerts.HubFlight.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L150-L151), [`GraphCerts.HubFlight.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L157-L160), [`GraphCerts.Split.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L166-L192), [`GraphCerts.Split.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L194-L195), [`GraphCerts.Split.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L201-L204)
+Further declarations: [`GraphCerts.Path.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L46-L64), [`GraphCerts.Path.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L66-L67), [`GraphCerts.Path.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L74-L78), [`GraphCerts.OneWay.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L84-L108), [`GraphCerts.OneWay.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L110-L111), [`GraphCerts.OneWay.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L118-L122), [`GraphCerts.HubFlight.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L128-L156), [`GraphCerts.HubFlight.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L158-L159), [`GraphCerts.HubFlight.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L166-L170), [`GraphCerts.Split.cert` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L176-L203), [`GraphCerts.Split.cert_check` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L205-L206), [`GraphCerts.Split.mem_front_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphCerts.lean#L213-L217)
 :::
 
 
