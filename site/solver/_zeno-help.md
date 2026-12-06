@@ -15,8 +15,7 @@ front     Pareto front (cost, makespan) as "cost makespan" lines by
           (Example 4.7). For non-symmetric instances: achieved points
           (simulated plans) and, on stderr, which gaps a lower bound
           certifies, and the work bound on the fastest makespan
-          (Proposition 3.7), which needs no assumption on the central
-          flights beyond the symmetry zeno requires of every table.
+          (Proposition 3.7), which holds whatever the central flights.
           With one passenger more than planes (t = p + 1, two planes or
           more) and central flights that violate (A1-NS), the achieved
           points include plans that fly between central cities (the run

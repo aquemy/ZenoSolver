@@ -43,8 +43,8 @@ central flights change about one front in five. This is not a rate for larger in
 
 ## The work bound {#work}
 
-{{< node "Proposition 3.7" >}} bounds the makespan of every plan from below, whatever the central
-flights: no plan is faster than $W = \lceil (2t - p)\Phi / p \rceil$, where $\Phi$ is the shortest
+{{< node "Proposition 3.7" >}} bounds the makespan of every plan from below, with no assumption on the
+central flights beyond the symmetry `zeno` requires of every table: no plan is faster than $W = \lceil (2t - p)\Phi / p \rceil$, where $\Phi$ is the shortest
 route from $C_I$ to $C_G$. The experiment compares the $W$ that `zeno` reports with the fastest
 makespan of the flow model, on tiny random non-symmetric instances within the triangle inequality
 ($n \le 4$, $t \le 5$), half aligned and half with a crossed pair. Source:
