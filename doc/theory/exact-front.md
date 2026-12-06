@@ -4623,6 +4623,102 @@ $hi_x$ landings in every city $x$. This is not done. The solver does not search 
 trees found by a linear program outside it (experiment E22), verifies each as the checkers do, and writes
 the kind for the gaps that nothing else certifies.
 
+*Flight graphs.* The certificates above hold hub durations and no central table. A flight graph
+(Definition 5.8) is given outright, so its bounds can be verified on the graph itself, with no
+assumption. For a flight graph $U$, a *walk bound of $U$* up to $M$ for weights $w$ and a *route bound of
+$U$* for prices $\mu$ are those of Proposition 3.8 with the flights of $U$: the third condition of a walk
+bound and the second of a route bound are asked of every flight $a \to b$ of $U$, with its duration. A
+network $N$ has the flights and the feasible plans of its flight graph $U_N$ (`Network.toGraph`,
+`feasible_iff_gFeasible`), hence the same walk bounds and route bounds. `doc/theory/graph-certificates.md`
+is the working paper of what follows.
+
+**Proposition 8.16 (the price bound on a flight graph; the cost floor and the fastest point).** Let $U$ be a
+flight graph with landing costs $c$, $t$ passengers and $p$ planes. Nothing is assumed on $U$: flights may
+be one-way, a flight may join the two hubs or a location to itself, and flights may last 0.
+
+(a) Propositions 3.8(a), 3.8(c), 8.14(a) and 8.14(b) hold for the feasible plans of $U$, with walk bounds
+and route bounds of $U$. If every flight of $U$ is a flight of a flight graph $U'$ that lasts at most as
+long, every walk bound of $U'$ is a walk bound of $U$; if every flight of $U$ is a flight of $U'$, every
+route bound of $U'$ is a route bound of $U$. The statements of Propositions 3.8 and 8.14 for a network
+$N$ are the case $U = U_N$.
+
+(b) *Cost floor.* A *walk bound without time* for weights $w$ is a family $V(x) \in \mathbb Z \cup
+\{+\infty\}$ over the locations with $V(C_I) \le 0$ and $V(b) \le V(a) + w(a, b)$ for every flight $a \to
+b$. Let $V$ be one for the charged weights $w_\lambda$ of Proposition 8.14, $\rho$ a route bound for
+$\mu$, and $v$ an integer with $v \le V(C_G)$. Every feasible plan of $U$ in a box $B$ in which every city
+with a positive charge has a $hi_x$, with cost $C$ and **any makespan**, satisfies $p\,v + t\,\rho(C_G) -
+\sum_x \lambda_x\,k_x \le q\,C$, with $k_x$ as in Proposition 8.14(b).
+
+(c) *Shortest routes.* Let $D(x) \in \mathbb N$ over the locations with $D(C_I) = 0$ and $D(b) \le D(a) +
+\delta$ for every flight $a \to b$ of duration $\delta$. If $p \ge 1$, every feasible plan has makespan at
+least $D(C_G)$. Every feasible plan with makespan $M$ satisfies $t\,D(C_G) \le p\,M$.
+
+(d) *Work bound.* A *potential* of $U$ is a family $\psi(x) \in \mathbb N$ over the locations with
+$\psi(C_I) = 0$ and, for every flight $a \to b$ of duration $\delta$, both $\psi(b) \le \psi(a) + \delta$
+and $\psi(a) \le \psi(b) + \delta$. For every potential, every feasible plan with makespan $M$ satisfies
+$t\,\psi(C_G) \le p\,\lfloor (M + \psi(C_G))/2\rfloor$, hence $2t\,\psi(C_G) \le p\,(M + \psi(C_G))$. A
+potential of a network (Proposition 3.7), with the value 0 in $C_I$, is a potential of its flight graph.
+
+*Lean:* `GFlies.dep_le_arr`, `FlightGraph.IsWalkBound`, `FlightGraph.IsWalkBound.wait_le`,
+`FlightGraph.IsWalkBound.of_le`, `FlightGraph.IsWalkBound.route_le`, `FlightGraph.IsWalkBound.le_planeSum`,
+`FlightGraph.IsWalkBound.mono`, `FlightGraph.IsFreeWalkBound`, `FlightGraph.IsFreeWalkBound.isWalkBound`,
+`FlightGraph.IsRouteBound`, `FlightGraph.IsRouteBound.route_le`, `FlightGraph.IsRouteBound.mono`,
+`GFeasible.route_bound_le`, `GFeasible.walk_bound_le`, `GFeasible.price_bound`,
+`GFeasible.walkBound_ne_top`, `GFeasible.lt_makespan_of_top`, `priceWeight_zero`,
+`GFeasible.lt_makespan_of_price`, `Network.isWalkBound_iff_toGraph`, `Network.isRouteBound_iff_toGraph`,
+`Network.toGraph_le_of_dc_le` (PriceBound.lean); `GFeasible.price_bound_landings`,
+`GFeasible.price_bound_landings_of_mem` (LandingBound.lean); `GFeasible.price_floor_landings_of_mem`,
+`GFeasible.price_floor`, `FlightGraph.IsDistBound`, `GFeasible.dist_le_makespan`, `GFeasible.carry_bound`,
+`FlightGraph.IsPotential`, `FlightGraph.IsPotential.isDistBound`, `GFeasible.work_bound_div`,
+`GFeasible.work_bound`, `Network.IsPotential.toGraph` (GraphBound.lean).
+
+*Proof.* (a) The proofs of Propositions 3.8(a), 3.8(c), 8.14(a) and 8.14(b) read a leg of a plan through
+two facts only: it is a flight, and it lasts the duration of that flight. They hold word for word with
+the flights of $U$: the induction along a route, the sum over the legs of a plane, the sum over the
+passengers, and the bound of the charges by the ends of the box. The two monotonicity claims are
+Proposition 3.8(b): for a flight of $U$ of duration $\delta$, of duration $\delta' \le \delta$ in $U'$,
+$V(\tau + \delta, b) \le V(\tau + \delta', b) \le V(\tau, a) + w(a, b)$ by waiting; a route bound reads
+only which pairs are flights. For a network, $U_N$ has the same flights with the same durations, so the
+two notions of walk bound, of route bound and of feasible plan coincide.
+
+(b) $V'(\tau, x) = V(x)$ is a walk bound of $U$ up to every $M$: the first condition is $V(C_I) \le 0$,
+waiting changes nothing, and the third is the inequality of the flight. Apply (a), in the form of
+Proposition 8.14(b), with $M$ the makespan of the plan.
+
+(c) For the second claim take the prices $\mu(a, b) = \delta$, the duration of the flight, the route bound
+$\rho = D$, and $V(\tau, x) = -\tau$, which is a walk bound up to every $M$ for the weights $-\mu$: $-(\tau
++ 1) \le -\tau$ and $-(\tau + \delta) = -\tau - \delta$. By Proposition 3.8(a) on $U$ with no landing
+cost and $q = 0$, $p\,(-M) + t\,D(C_G) \le 0$ for a plan of makespan $M$. For the first claim let
+$V(\tau, x) = 0$ if $D(x) \le \tau$ and $+\infty$ otherwise. It is a walk bound up to every $M$ for the
+weights 0: $D(C_I) = 0$; if $D(x) \le \tau$ then $D(x) \le \tau + 1$; and if $D(a) \le \tau$ then $D(b)
+\le \tau + \delta$. If a feasible plan had makespan $M < D(C_G)$, then $V(M, C_G) = +\infty$, against
+Proposition 3.8(c) on $U$, as $p \ge 1$.
+
+(d) Take the prices $\mu(a, b) = \max(\psi(b) - \psi(a), 0)$ and the route bound $\rho = \psi$: $\psi(C_I) =
+0$ and $\psi(b) \le \psi(a) + \mu(a, b)$. Let $V(\tau, x) = -\lfloor (\tau + \psi(x))/2\rfloor$. It is a
+walk bound up to every $M$ for the weights $-\mu$: $V(0, C_I) = 0$; it does not increase with $\tau$; and
+for a flight $a \to b$ of duration $\delta$, if $\psi(b) \ge \psi(a)$ then $\tau + \delta + \psi(b) \ge
+\tau + \psi(a) + 2(\psi(b) - \psi(a))$ since $\delta \ge \psi(b) - \psi(a)$, so $\lfloor (\tau + \delta +
+\psi(b))/2\rfloor \ge \lfloor (\tau + \psi(a))/2\rfloor + \mu(a, b)$; otherwise $\mu(a, b) = 0$ and $\tau +
+\delta + \psi(b) \ge \tau + \psi(a)$ since $\psi(a) \le \psi(b) + \delta$. By Proposition 3.8(a) on $U$
+with no landing cost and $q = 0$, $-p\,\lfloor (M + \psi(C_G))/2\rfloor + t\,\psi(C_G) \le 0$. The five
+inequalities of a potential of a network are those of (d) for its flights, one case per kind of flight.
+$\square$
+
+In (d) both inequalities are asked of every flight, also of a one-way flight: the second is the one that
+bounds the fall of a leg, and the proof of Proposition 3.7(a) charges a plane for its falls. On a
+directed graph the lengths of the shortest routes from $C_I$ satisfy the first only, and give (c), which
+has no term for the returns of a plane. The largest value $\psi(C_G)$ of a potential is the length of the
+shortest route from $C_I$ to $C_G$ in the graph whose flights are flown both ways; on a graph whose
+flights are two-way with one duration it is the shortest route of $U$, as for the symmetric tables that
+the solver requires (the remark after Proposition 3.7). (c) and (d) are cases of (a): a checker that
+recomputes the walk bound of the weights $-\mu$ reaches their values with the prices of their proofs, so
+a certificate needs no kind for them. A flight of duration 0 does not weaken any statement; it changes
+whether a walk bound exists: a closed walk of flights of duration 0 of negative weight leaves no finite
+walk bound at the locations it reaches. Without time the same holds for the closed walks of all the
+flights. (d) is a second proof of Proposition 3.7(a) for feasible plans, through the price bound; the
+proof by rises and falls of `WorkBound.lean` is kept, and also covers the planes that end anywhere.
+
 ## Changes from revision 2
 
 *Model.* §1 now describes the model that Lean encodes: natural-number durations, times and costs, with

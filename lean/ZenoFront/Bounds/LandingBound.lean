@@ -34,6 +34,9 @@ every city a range `lo ≤ · ≤ hi` (`hi` may be absent). For a plan whose lan
   `ZenoFront.landCount_eq_count`: it is the multiplicity of the city in the central landings of
   the plan (`planLandings`).
 * `ZenoFront.landWeight`: the weights with charges on the landings.
+* `ZenoFront.GFeasible.price_bound_landings`, `ZenoFront.GFeasible.price_bound_landings_of_mem`:
+  (a) and (b) for the plans of a flight graph (Proposition 8.16(a)), of which the statements for
+  networks are the case `U = N.toGraph`.
 * `ZenoFront.Feasible.price_bound_landings`: **Proposition 8.14(a)**.
 * `ZenoFront.LandBox`, `ZenoFront.InBox`: the boxes, and the plans of a box.
 * `ZenoFront.Feasible.price_bound_landings_of_mem`: **Proposition 8.14(b)**.
@@ -116,23 +119,19 @@ theorem sum_legWeight_landWeight (c : Fin n → ℕ) (q : ℕ) (μ : Loc n → L
       mul_add, Finset.sum_add_distrib]
     ring
 
-/-- **Proposition 8.14(a) (price bound with charges on the landings).** Let `V` be a walk bound
-up to `M` for the weights `q · c(b) − μ a b`, plus `ch b` on the flights that land in a city
-`b`, and `ρ` a route bound for the prices `μ`. Every feasible plan of makespan at most `M`
-satisfies `p · v + t · ρ C_G ≤ q · cost + ∑ x, ch x · (landings in x)` for every `v ≤ V M C_G`.
-Nothing is assumed on the central flights, on the signs of the charges, or on the plan. -/
-theorem Feasible.price_bound_landings {N : Network n} {c : Fin n → ℕ} {q M : ℕ}
+/-- **The price bound with charges on the landings, on a flight graph (Proposition 8.14(a) for
+`GFeasible`).** Let `V` be a walk bound of `U` up to `M` for the weights `q · c(b) − μ a b`, plus
+`ch b` on the flights that land in a city `b`, and `ρ` a route bound of `U` for the prices `μ`.
+Every feasible plan of `U` of makespan at most `M` satisfies
+`p · v + t · ρ C_G ≤ q · cost + ∑ x, ch x · (landings in x)` for every `v ≤ V M C_G`. Nothing is
+assumed on the graph, on the signs of the charges, or on the plan. -/
+theorem GFeasible.price_bound_landings {U : FlightGraph n} {c : Fin n → ℕ} {q M : ℕ}
     {μ : Loc n → Loc n → ℕ} {ch : Fin n → ℤ} {V : ℕ → Loc n → WithTop ℤ} {ρ : Loc n → ℤ}
-    (hV : N.IsWalkBound M (landWeight c q μ ch) V) (hρ : N.IsRouteBound μ ρ) {v : ℤ}
-    (hv : (v : WithTop ℤ) ≤ V M .cg) {P : Plan n t p} (hP : Feasible N P)
+    (hV : U.IsWalkBound M (landWeight c q μ ch) V) (hρ : U.IsRouteBound μ ρ) {v : ℤ}
+    (hv : (v : WithTop ℤ) ≤ V M .cg) {P : Plan n t p} (hP : GFeasible U P)
     (hM : planMakespan P ≤ M) :
     p * v + t * ρ .cg ≤ q * planCost c P + ∑ x, ch x * (landCount x P : ℤ) := by
-  have hk : ∀ k, v ≤ ((P k).map (legWeight (landWeight c q μ ch))).sum := fun k =>
-    WithTop.coe_le_coe.mp
-      (hv.trans (hV.le_planeSum (hP.planes k) ((endTime_le_planMakespan P k).trans hM)))
-  have hplanes : (p : ℤ) * v ≤ ∑ k, ((P k).map (legWeight (landWeight c q μ ch))).sum :=
-    calc (p : ℤ) * v = ∑ _k : Fin p, v := by simp
-      _ ≤ _ := Finset.sum_le_sum fun k _ => hk k
+  have hplanes := hP.walk_bound_le hV hv hM
   have hw : ∑ k, ((P k).map (legWeight (landWeight c q μ ch))).sum =
       q * (planCost c P : ℤ) - ((∑ k, ((P k).map (legPrice μ)).sum : ℕ) : ℤ) +
         ∑ x, ch x * (landCount x P : ℤ) := by
@@ -144,6 +143,20 @@ theorem Feasible.price_bound_landings {N : Network n} {c : Fin n → ℕ} {q M :
   have hpax := hP.route_bound_le hρ
   rw [hw] at hplanes
   linarith
+
+/-- **Proposition 8.14(a) (price bound with charges on the landings).** Let `V` be a walk bound
+up to `M` for the weights `q · c(b) − μ a b`, plus `ch b` on the flights that land in a city
+`b`, and `ρ` a route bound for the prices `μ`. Every feasible plan of makespan at most `M`
+satisfies `p · v + t · ρ C_G ≤ q · cost + ∑ x, ch x · (landings in x)` for every `v ≤ V M C_G`.
+Nothing is assumed on the central flights, on the signs of the charges, or on the plan. -/
+theorem Feasible.price_bound_landings {N : Network n} {c : Fin n → ℕ} {q M : ℕ}
+    {μ : Loc n → Loc n → ℕ} {ch : Fin n → ℤ} {V : ℕ → Loc n → WithTop ℤ} {ρ : Loc n → ℤ}
+    (hV : N.IsWalkBound M (landWeight c q μ ch) V) (hρ : N.IsRouteBound μ ρ) {v : ℤ}
+    (hv : (v : WithTop ℤ) ≤ V M .cg) {P : Plan n t p} (hP : Feasible N P)
+    (hM : planMakespan P ≤ M) :
+    p * v + t * ρ .cg ≤ q * planCost c P + ∑ x, ch x * (landCount x P : ℤ) :=
+  ((feasible_iff_gFeasible N P).mp hP).price_bound_landings
+    (Network.isWalkBound_iff_toGraph.mp hV) (Network.isRouteBound_iff_toGraph.mp hρ) hv hM
 
 /-! ### Boxes -/
 
@@ -184,6 +197,24 @@ theorem charge_mul_le {ch : ℤ} {L lo : ℕ} {hi : Option ℕ} (hlo : lo ≤ L)
     have hL : (lo : ℤ) ≤ L := by exact_mod_cast hlo
     exact mul_le_mul_of_nonpos_left hL hneg
 
+/-- **The plans of a box, on a flight graph (Proposition 8.14(b) for `GFeasible`).** Under the
+hypotheses of `GFeasible.price_bound_landings`, let the landings of the plan be in the box `B`,
+and let every city with a charge `> 0` have an upper end. Then
+`p · v + t · ρ C_G − ∑ x, ch x · k x ≤ q · cost`, where `k x` is the upper end of the range of
+`x` for a charge `≥ 0` and its lower end for a charge `< 0`. -/
+theorem GFeasible.price_bound_landings_of_mem {U : FlightGraph n} {c : Fin n → ℕ} {q M : ℕ}
+    {μ : Loc n → Loc n → ℕ} {ch : Fin n → ℤ} {V : ℕ → Loc n → WithTop ℤ} {ρ : Loc n → ℤ}
+    (hV : U.IsWalkBound M (landWeight c q μ ch) V) (hρ : U.IsRouteBound μ ρ) {v : ℤ}
+    (hv : (v : WithTop ℤ) ≤ V M .cg) {P : Plan n t p} (hP : GFeasible U P)
+    (hM : planMakespan P ≤ M) {B : LandBox n} (hB : InBox B P)
+    (hside : chargeSideOK B ch = true) :
+    p * v + t * ρ .cg - ∑ x, ch x * (boxEnd B ch x : ℤ) ≤ q * planCost c P := by
+  have h := hP.price_bound_landings hV hρ hv hM
+  have hside' : ∀ x, ch x ≤ 0 ∨ (B x).2.isSome = true := by simpa [chargeSideOK] using hside
+  have h' : ∑ x, ch x * (landCount x P : ℤ) ≤ ∑ x, ch x * (boxEnd B ch x : ℤ) :=
+    Finset.sum_le_sum fun x _ => charge_mul_le (hB x).1 (hB x).2 (hside' x)
+  linarith
+
 /-- **Proposition 8.14(b) (the plans of a box).** Under the hypotheses of (a), let the landings
 of the plan be in the box `B`, and let every city with a charge `> 0` have an upper end. Then
 `p · v + t · ρ C_G − ∑ x, ch x · k x ≤ q · cost`, where `k x` is the upper end of the range of
@@ -194,12 +225,10 @@ theorem Feasible.price_bound_landings_of_mem {N : Network n} {c : Fin n → ℕ}
     (hv : (v : WithTop ℤ) ≤ V M .cg) {P : Plan n t p} (hP : Feasible N P)
     (hM : planMakespan P ≤ M) {B : LandBox n} (hB : InBox B P)
     (hside : chargeSideOK B ch = true) :
-    p * v + t * ρ .cg - ∑ x, ch x * (boxEnd B ch x : ℤ) ≤ q * planCost c P := by
-  have h := hP.price_bound_landings hV hρ hv hM
-  have hside' : ∀ x, ch x ≤ 0 ∨ (B x).2.isSome = true := by simpa [chargeSideOK] using hside
-  have h' : ∑ x, ch x * (landCount x P : ℤ) ≤ ∑ x, ch x * (boxEnd B ch x : ℤ) :=
-    Finset.sum_le_sum fun x _ => charge_mul_le (hB x).1 (hB x).2 (hside' x)
-  linarith
+    p * v + t * ρ .cg - ∑ x, ch x * (boxEnd B ch x : ℤ) ≤ q * planCost c P :=
+  ((feasible_iff_gFeasible N P).mp hP).price_bound_landings_of_mem
+    (Network.isWalkBound_iff_toGraph.mp hV) (Network.isRouteBound_iff_toGraph.mp hρ) hv hM hB
+    hside
 
 /-- **Proposition 8.14(c) (shorter central flights).** The bound of (b) from walk and route
 bounds of a network `N'` with the hub durations of `N` and a central table that is nowhere

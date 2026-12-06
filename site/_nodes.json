@@ -768,5 +768,12 @@
 "lean": "machine-checked",
 "class": "ok",
 "where": "§8"
+},
+"Proposition 8.16": {
+"anchor": "node-proposition-8-16",
+"title": "Proposition 8.16 (the price bound on a flight graph; the cost floor and the fastest point)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§8"
 }
 }

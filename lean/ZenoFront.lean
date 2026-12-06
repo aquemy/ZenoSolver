@@ -63,6 +63,7 @@ public import ZenoFront.Checker.CheckerAligned
 public import ZenoFront.Checker.CheckerCentral
 public import ZenoFront.Checker.CheckerCentralPrice
 public import ZenoFront.Bounds.LandingBound
+public import ZenoFront.Bounds.GraphBound
 public import ZenoFront.Checker.CheckerSplit
 public import ZenoFront.Checker.CheckerOnePlane
 public import ZenoFront.Bounds.WorkBound
