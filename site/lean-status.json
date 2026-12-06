@@ -5089,15 +5089,15 @@
    "name": "ZenoFront.Feasible.lt_makespan_of_price",
    "range": {
     "end": [
-     488,
+     498,
      92
     ],
     "name": [
-     482,
+     492,
      8
     ],
     "start": [
-     479,
+     489,
      0
     ]
    }
@@ -5113,15 +5113,15 @@
    "name": "ZenoFront.Feasible.lt_makespan_of_top",
    "range": {
     "end": [
-     477,
+     487,
      11
     ],
     "name": [
-     473,
+     483,
      8
     ],
     "start": [
-     471,
+     481,
      0
     ]
    }
@@ -5305,15 +5305,15 @@
    "name": "ZenoFront.Feasible.price_bound_hub2",
    "range": {
     "end": [
-     556,
+     566,
      96
     ],
     "name": [
-     549,
+     559,
      8
     ],
     "start": [
-     546,
+     556,
      0
     ]
    }
@@ -5497,15 +5497,15 @@
    "name": "ZenoFront.Feasible.walkBound_ne_top",
    "range": {
     "end": [
-     469,
+     479,
      9
     ],
     "name": [
-     465,
+     475,
      8
     ],
     "start": [
-     463,
+     473,
      0
     ]
    }
@@ -6943,6 +6943,30 @@
     ],
     "start": [
      290,
+     0
+    ]
+   }
+  },
+  "ZenoFront.GFeasible.price_bound_ceil": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "kind": "theorem",
+   "module": "ZenoFront.Bounds.PriceBound",
+   "name": "ZenoFront.GFeasible.price_bound_ceil",
+   "range": {
+    "end": [
+     469,
+     59
+    ],
+    "name": [
+     463,
+     8
+    ],
+    "start": [
+     461,
      0
     ]
    }
@@ -13055,15 +13079,15 @@
    "name": "ZenoFront.Network.IsWalkBound.mono",
    "range": {
     "end": [
-     500,
+     510,
      88
     ],
     "name": [
-     495,
+     505,
      8
     ],
     "start": [
-     492,
+     502,
      0
     ]
    }
@@ -13079,15 +13103,15 @@
    "name": "ZenoFront.Network.IsWalkBound.of_dc_le",
    "range": {
     "end": [
-     520,
+     530,
      49
     ],
     "name": [
-     517,
+     527,
      8
     ],
     "start": [
-     515,
+     525,
      0
     ]
    }
@@ -13404,15 +13428,15 @@
    "name": "ZenoFront.Network.aTriHub2_iff_triLower_le",
    "range": {
     "end": [
-     540,
+     550,
      69
     ],
     "name": [
-     531,
+     541,
      8
     ],
     "start": [
-     530,
+     540,
      0
     ]
    }
@@ -13717,15 +13741,15 @@
    "name": "ZenoFront.Network.toGraph_le_of_dc_le",
    "range": {
     "end": [
-     513,
+     523,
      34
     ],
     "name": [
-     504,
+     514,
      8
     ],
     "start": [
-     502,
+     512,
      0
     ]
    }
@@ -13737,15 +13761,15 @@
    "name": "ZenoFront.Network.triLower",
    "range": {
     "end": [
-     528,
+     538,
      95
     ],
     "name": [
-     524,
+     534,
      4
     ],
     "start": [
-     522,
+     532,
      0
     ]
    }
@@ -13761,15 +13785,15 @@
    "name": "ZenoFront.Network.triLower_aTriHub2",
    "range": {
     "end": [
-     544,
+     554,
      61
     ],
     "name": [
-     543,
+     553,
      8
     ],
     "start": [
-     542,
+     552,
      0
     ]
    }
@@ -31489,10 +31513,10 @@
   }
  },
  "library": {
-  "declarations": 8696,
+  "declarations": 8697,
   "modules": 119,
   "nonstandard": [],
-  "theorems": 5336
+  "theorems": 5337
  },
  "meta": {
   "lean": "leanprover/lean4:v4.36.0",
