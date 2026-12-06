@@ -53,7 +53,7 @@ has cycles).
 | Definition 2.1: thread configurations; the makespan is a longest path | — | definition |
 | Lemma 3.1: a plan with $t = p + r$ gives one, with landings among its own, whose $r$ threads each visit every location once | flights at least 1 | proved on paper; the reduction ran on 31,234 plans (§4.2, §4.3) |
 | Theorem 3.2: (a) a thread configuration with a timetable is flown by a plan; (b) every plan with $t = p + r$ is weakly dominated by one, with landings among the plan's | flights at least 1, $c \ge 0$; (b): (AΔ) | proved on paper; checked on 1,674 least makespans and 683 fronts, 1,593 points (§4.1), and the reduction on 31,234 plans (§4.2, §4.3); the statement is machine-checked, by the proof on legs (§3.1) |
-| Corollary 3.3: the front for $t = p + r$ is the Pareto set of a finite list of configurations | (AΔ), flights at least 1, $c \ge 0$ | proved on paper; the statement is machine-checked, by the proof on legs (§3.1) |
+| Corollary 3.3: the front for $t = p + r$ is the Pareto set of a finite list of configurations | (AΔ), flights at least 1, $c \ge 0$ | proved on paper; the statement is machine-checked, by the proof on legs (§3.1); the count is machine-checked in an explicit form (Theorem 5.44 of the note) |
 | Candidate (ii), exchange of ends at a common city, the planes kept | — | false (Example 4.3); not needed |
 | Restricted families (no common city, no common flight, no plane on two threads, one flight per plane, equal routes) | — | each loses a least makespan (Examples 4.4 to 4.7) |
 
@@ -309,9 +309,27 @@ arrival over its timetables, which is a longest path of its precedence graph, a 
 durations, when it has a timetable, and $\infty$ otherwise (whether it has one depends on the durations: the graph
 must have no cycle of positive weight). There are $\rho_n = \sum_{k=1}^{n} n!/(n - k)!$ return routes, at most $\binom{\rho_n + r -
 1}{r}$ lists of routes, each with at most $r(n + 1)$ flights, finitely many partitions of these into ordered blocks,
-and at most $n$ cities for each connection and each plane without block.
+and at most $n$ cities for each connection and each plane without block. Explicitly, for $p \ge 1$: $F$ flights
+have $F!$ orders, an order is cut into $p$ consecutive blocks in $\binom{F + p - 1}{p - 1}$ ways, and every
+partition into at most $p$ ordered blocks is such a cut; so, with $F = r(n + 1)$, the family has at most
+$$\rho_n^{\,r}\; F!\,\binom{F + p - 1}{p - 1}\, n^{F + p}$$
+configurations.
 
 *Proof.* Theorem 3.2(a) gives $F(M)$ at most that cost, and (b) at least. $\square$
+
+*The count, machine-checked (added 2026-12-06).* The counts above were right and left the partitions into
+blocks uncounted; the explicit bound is added. It is Theorem 5.44 of the note, in Lean
+(`ThreadConfig.length_enum_le`, `Threads/Count.lean`), for the list $\mathcal L$ of Theorem 5.28 of the note:
+$\rho_n$ is proved to be the number of routes (`ThreadConfig.length_routeLists`), $\binom{L + p - 1}{p - 1}$ the
+number of cuts (`length_splits`), and the length of $\mathcal L$ is proved equal to $\sum_R F(R)!\,\binom{F(R) +
+p - 1}{p - 1}\,n^{F(R) + p}$, the sum being over the $\rho_n^r$ lists $R$ of $r$ routes and $F(R)$ their number
+of flights (`ThreadConfig.length_enum`). The list $\mathcal L$ is longer than the family of Definition 2.1: it
+takes the lists of routes in every order ($\rho_n^r$ of them, not $\binom{\rho_n + r - 1}{r}$), the blocks in
+the order of the planes, and a city for every way of a plane, connection or not. So the bound holds for the
+family too, and it is loose for it. Sizes: for two cities $\mathcal L$ has 224 configurations for $(p, r) = (1,
+1)$, 1,728 for $(2, 1)$ and 433,152 for $(1, 2)$ (decided by the kernel); for four cities, 12,405,248 for $(1,
+1)$ and about $9.2 \times 10^{15}$ for $(1, 2)$ (evaluations of the proved formula). The table for $n \le 4$,
+$p \le 3$, $r \le 3$ is after Example 5.46 of the note.
 
 **What is proved, and what is not.** For every $r$, under (AΔ), the front is that of the thread configurations.
 The list is finite and long (§5). Theorem 3.2 does not bound the number of flights that a plane flies, nor say
@@ -371,7 +389,8 @@ the same plan, and correspond as follows.
 
 Both proofs assume (AΔ) for (b), flights of at least 1 between different locations, and nonnegative costs. What
 the proof on legs does not give: Lemma 1.2(a) for a general thread system, the longest-path formula of §2 for
-the makespan, and the counts of Corollary 3.3.
+the makespan, and the counts of Corollary 3.3. (The last two are machine-checked separately: Theorems 5.27 and
+5.44 of the note.)
 
 ## 4. What the data say
 

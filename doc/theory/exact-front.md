@@ -2616,8 +2616,7 @@ front is a minimal point of $\mathcal T$, and the configuration with the route $
 C_I$, the blocks $(e_3, e_1)$ and $(e_2)$ and the connection through city 2 has makespan 8 and cost
 15, as the kernel decides. The corollary describes the front by a finite family for given $n$, $p$
 and $r$ only up to the choice of the timetable; Theorems 5.27 and 5.28 below remove that choice and
-list the family. The counts of the working paper are not formalised, and no algorithm for the solver
-is derived here.
+list the family, and Theorem 5.44 counts it. No algorithm for the solver is derived here.
 
 **Definition 5.26 (the precedence graph).** Let a thread configuration and durations be given. Its
 *precedence graph* has a source $s$, a sink $s'$ and the flights as vertices, and the arcs
@@ -2732,8 +2731,9 @@ of its block plus one. (b) By (a), Theorem 5.27(c) and the fact that the makespa
 to a list of pairwise incomparable points. (c) Corollary 5.25. $\square$
 
 The numbers of the working paper (its Corollary 3.3: $\rho_n = \sum_{k=1}^{n} n!/(n-k)!$ routes, at
-most $\binom{\rho_n + r - 1}{r}$ lists of routes up to their order) are not formalised; $\mathcal L$
-has $\rho_n^r$ lists of routes, in every order.
+most $\binom{\rho_n + r - 1}{r}$ lists of routes up to their order) are the subject of Theorem 5.44,
+which gives the length of $\mathcal L$ and an explicit bound; $\mathcal L$ has $\rho_n^r$ lists of
+routes, in every order.
 
 **Example 5.29 (a front computed from the family).** On the instance of Example 5.10 ($n = 2$, $d =
 (1, 3)$, $\bar d = (3, 1)$, $c = (6, 1)$, central flights of duration 2), whose two cities are
@@ -3165,8 +3165,8 @@ under (T) alone, or with no triangle hypothesis, the front of a network for $t =
 thread configurations whose ways are simple paths. Whether the smaller family of Definition 5.23 gives
 the front under (T) alone stays open. The family of Definition 5.34 is finite for given $U$, $p$ and $r$ (a simple path has at
 most $n + 1$ flights): Theorem 5.42 lists it and computes the front of a flight graph from the list,
-as Theorem 5.28 does for a network, and Example 5.43 evaluates three fronts by the kernel. No count of
-the family is formalised.
+as Theorem 5.28 does for a network, and Example 5.43 evaluates three fronts by the kernel. Theorem
+5.45 bounds the size of the list.
 
 **Corollary 5.38 (the clique theorem from the graph theorem).** Let $N$ be a network in which every
 way is a shortest route ((W) of Theorem 5.32, which (AΔ) implies). A thread configuration that is
@@ -3386,11 +3386,11 @@ Corollary 5.37. $\square$
 
 A return route of $U$ is a simple path of $U$ from $C_G$ to $C_I$: such a path passes through distinct
 cities, the two hubs being its ends. Lean lists the routes as the lists of distinct cities whose
-flights are flights of $U$ (`GThreadConfig.routeLists`), and the ways from `simplePaths`; that the two
-descriptions of the routes agree is not a Lean theorem. No route and no way needs a city where a list
+flights are flights of $U$ (`GThreadConfig.routeLists`), and the ways from `simplePaths`; Theorem
+5.45(a) proves that a listed route is such a simple path. No route and no way needs a city where a list
 is too short, so, unlike $\mathcal L$ of Theorem 5.28, $\mathcal L_U$ is defined for $n = 0$ too. The
 list $\mathcal L_U$ depends on the flights of $U$ and not on their durations, which enter with the
-makespans. Its size is not bounded here.
+makespans. Theorem 5.45 bounds its size.
 
 **Example 5.43 (fronts of three flight graphs, computed from the family).** (a) Let $U$ be the path
 $C_I$–$a$–$b$–$C_G$ of Example 5.9 (durations 1, 2, 1, $c_a = c_b = 1$). It has one return route, $C_G
@@ -3448,6 +3448,157 @@ evaluated again at every use, so its cost grows exponentially with the number of
 number of arcs of the precedence graph: 11 for one plane and the two routes of the path, against 7
 for two planes and one route. A table kept as a list, proved equal to $D_k$, would remove this limit;
 it is not written.
+
+**Theorem 5.44 (the number of thread configurations).** Let $n, r \ge 0$ and $p \ge 1$, and let
+$\mathcal L$ be the list of Theorem 5.28 for $n$ cities, $p$ planes and $r$ routes.
+
+(a) There are $\rho_n = \sum_{k=1}^{n} n!/(n-k)!$ return routes, the nonempty lists of distinct
+cities; a route has at most $n + 1$ flights. A list of $L$ flights is cut into $p$ consecutive blocks
+in $\binom{L + p - 1}{p - 1}$ ways.
+
+(b) For a list $R$ of $r$ routes let $F(R)$ be its number of flights, the sum over its routes of the
+number of cities plus one. Then
+$$|\mathcal L| \;=\; \sum_{R} F(R)!\,\binom{F(R) + p - 1}{p - 1}\,n^{F(R) + p},$$
+the sum being over the $\rho_n^r$ lists of $r$ routes.
+
+(c) With $F = r(n + 1)$,
+$$|\mathcal L| \;\le\; \rho_n^{\,r}\; F!\,\binom{F + p - 1}{p - 1}\, n^{F + p}.$$
+
+(d) The front $\mathcal F_{\mathcal L}$ of Theorem 5.28 has at most $|\mathcal L|$ points, for all
+durations and every central table.
+
+Without plane, $\mathcal L$ is empty if $r \ge 1$, and has one configuration if $r = 0$.
+
+*Lean:* `length_listsOfLength`, `length_prodLists`, `numSplits`, `length_splits`,
+`filter_notMem_nodupLists`, `numNodup`, `length_nodupLists`, `nodup_nodupLists`, `configCount`,
+`configCount_mono`, `ThreadConfig.numRoutes`, `ThreadConfig.length_routeLists`,
+`ThreadConfig.length_flights`, `ThreadConfig.length_enumFrom`, `ThreadConfig.length_flights_le`,
+`ThreadConfig.numConfigs`, `ThreadConfig.length_enum`, `ThreadConfig.length_enum_le`,
+`ThreadConfig.enum_zero_planes`, `length_minimalList_le`, `length_threadFront_le`
+(Threads/Count.lean).
+
+*Proof.* (a) Let $A(s, m)$ be the number of lists of at most $m$ distinct elements among $s$. Such a
+list is empty or has a first element $a$ and a rest that is a list of at most $m - 1$ distinct elements
+among the $s - 1$ others: the listed lists that avoid $a$ are the lists listed for the other elements
+(`filter_notMem_nodupLists`). So $A(s, m + 1) = 1 + s\,A(s - 1, m)$ and $A(s, 0) = 1$, which gives
+$A(s, m) = \sum_{k=0}^{m} s!/(s-k)!$; the routes are the lists counted by $A(n, n)$ but the empty one.
+A cut of a list of length $L$ into $p + 1$ pieces is a first piece of length $i \le L$ and a cut of the
+rest into $p$ pieces, so the number $S(p, L)$ of cuts satisfies $S(p + 1, L) = \sum_{i \le L} S(p, L -
+i)$, with $S(0, 0) = 1$ and $S(0, L) = 0$ for $L \ge 1$; hence $S(1, L) = 1$ and, by the identity
+$\sum_{i \le L} \binom{L - i + q}{q} = \binom{L + q + 1}{q + 1}$, $S(q + 2, L) = \binom{L + q +
+1}{q + 1}$. (b) The list is built by four nested choices: a list $R$ of $r$ routes; one of the
+$F(R)!$ orders of its flights; a cut of the order into $p$ blocks; and, for a block of $j$ flights, $j
++ 1$ cities, that is $n^{j+1}$ choices. The numbers of cities over the blocks of a cut add up to $F(R)
++ p$, whatever the cut. (c) A route has at most $n$ cities, so $F(R) \le r(n + 1)$, and each of the
+three factors of (b) does not decrease with $F(R)$, for $n \ge 1$; without city $\mathcal L$ is empty,
+as $p \ge 1$. (d) The minimal points of a list are obtained by adding its points one by one, each
+addition adding at most one point; and the points are those of the configurations of $\mathcal L$
+that have a timetable. Without plane the blocks of a valid configuration are empty, so it has no
+flight and no route. $\square$
+
+This is Corollary 3.3 of the working paper with its count made explicit. The working paper counts
+the lists of routes up to their order, $\binom{\rho_n + r - 1}{r}$ of them, and does not count the
+dealings of the flights into blocks; $\mathcal L$ takes the lists of routes in every order and the
+blocks in the order of the planes, and gives a city to every way, used or not, so it is longer than
+the family of the working paper and (c) bounds both. In Lean the statements for $p \ge 1$ are stated
+for $p + 1$ planes, and (b) for every $p$ with `numSplits`. The sum of (b) is the function
+`ThreadConfig.numConfigs`, computed without building the list. Grouping the lists of routes by the
+numbers $k_1, \dots, k_r$ of their cities, (b) reads $\sum_{k \in \{1..n\}^r} \prod_i n!/(n-k_i)!
+\cdot F!\binom{F + p - 1}{p - 1} n^{F + p}$ with $F = r + \sum_i k_i$; this grouping is not a Lean
+theorem.
+
+**Theorem 5.45 (the number of thread configurations on a flight graph).** Let $U$ be a flight graph
+with $n$ central vertices, $\sigma$ the number of its return routes (Theorem 5.42), and $\omega$ the
+largest number of simple paths of $U$ from a location to a location; let $r \ge 0$, $p \ge 1$ and
+$\mathcal L_U$ the list of Theorem 5.42.
+
+(a) A return route of $U$ through the cities $y_1, \dots, y_{m-1}$ is the simple path of $U$ from
+$C_G$ with the landings $y_1, \dots, y_{m-1}, C_I$. So $\sigma$ is at most the number of simple paths
+from $C_G$ to $C_I$, and $\sigma \le \omega$. Also $\sigma \le \rho_n + 1$, and $\omega \ge 1$.
+
+(b) With $F = r(n + 1)$,
+$$|\mathcal L_U| \;\le\; \sigma^{\,r}\; F!\,\binom{F + p - 1}{p - 1}\, \omega^{F + p} \;\le\;
+\omega^{\,r}\; F!\,\binom{F + p - 1}{p - 1}\, \omega^{F + p}.$$
+
+(c) The front $\mathcal F_{\mathcal L_U}$ of Theorem 5.42 has at most $|\mathcal L_U|$ points.
+
+*Lean:* `GThreadConfig.maxWays`, `GThreadConfig.length_wayLists_le`,
+`GThreadConfig.one_le_maxWays`, `GThreadConfig.length_wayChoices_le`,
+`GThreadConfig.length_prodLists_wayChoices_le`, `GThreadConfig.routeLoc`,
+`GThreadConfig.isWalk_route_iff`, `GThreadConfig.routeOK_iff_isWalk`,
+`GThreadConfig.isWay_of_mem_routeLists`, `GThreadConfig.length_routeLists_le_wayLists`,
+`GThreadConfig.length_routeLists_le_maxWays`, `GThreadConfig.length_routeLists_le`,
+`GThreadConfig.length_flights_skelOf_le`, `GThreadConfig.length_enum_le`,
+`GThreadConfig.length_enum_le_numRoutes`, `GThreadConfig.length_enum_le_maxWays`,
+`length_gThreadFront_le` (Threads/Count.lean).
+
+*Proof.* (a) The flights of the route are flights of $U$, one after the other from $C_G$, and they end
+in $C_I$; the cities are distinct and are not hubs. Different routes are different paths and the list
+of the routes has no repetition (`nodup_nodupLists`), so the routes are at most as many as the simple
+paths from $C_G$ to $C_I$, which Theorem 5.42(a) lists. The routes are lists of distinct cities, of
+which there are $\rho_n + 1$ with the empty one. A location is joined to itself by one simple path.
+(b) As Theorem 5.44(b) and (c), with inequalities: a plane with a block of $j$ flights has at most
+$\omega$ simple paths for each of its $j + 1$ ways, by induction along the block, so a cut of an order
+of $F'$ flights has at most $\omega^{F' + p}$ choices of ways; $F' \le F$ since a route has at most $n$
+cities, and $\omega \ge 1$. (c) As Theorem 5.44(d). $\square$
+
+The numbers $\sigma$ and $\omega$ are computable (`GThreadConfig.routeLists`, `GThreadConfig.maxWays`)
+and depend on the flights of $U$, not on their durations. The working paper `general-graphs.md`
+bounds both by $\sigma_n = \rho_n + 1$ (its Corollary 4.3); Lean proves $\sigma \le \rho_n + 1$, and
+not $\omega \le \rho_n + 1$, which stays on paper (the inner locations of a simple path between two
+different locations are distinct and are among the $n$ others). No exact count of $\mathcal L_U$ is
+proved: the number of simple paths depends on the ends. That every simple path from $C_G$ to $C_I$
+is a listed route, the converse of (a), is not a Lean theorem; the bound does not need it.
+
+**Example 5.46 (sizes of the lists).** (a) $\rho_2 = 4$, $\rho_3 = 15$, $\rho_4 = 64$. (b) For $(n,
+p, r) = (2, 1, 1)$, $(2, 2, 1)$, $(2, 1, 2)$ and $(3, 1, 1)$ the list $\mathcal L$ has 224, 1,728,
+433,152 and 38,070 configurations; for $(2, 1, 1)$ the bound of Theorem 5.44(c) is 384. (c) On the
+path of Example 5.9, $\sigma = \omega = 1$, and for one route and one, two and three planes the bound
+of Theorem 5.45(b) is 6, 24 and 60, the lengths of $\mathcal L_U$ (Example 5.43): the bound is
+attained.
+
+*Lean:* `ThreadCounts.numRoutes_two`, `ThreadCounts.numRoutes_three`, `ThreadCounts.numRoutes_four`,
+`ThreadCounts.length_enum_211`, `ThreadCounts.length_enum_221`, `ThreadCounts.length_enum_212`,
+`ThreadCounts.length_enum_311`, `ThreadCounts.bound_211`, `ThreadCounts.Path.maxWays_eq`,
+`ThreadCounts.Path.length_routeLists`, `ThreadCounts.Path.bound_eq` (Examples/ThreadCounts.lean).
+
+*Proof.* The kernel evaluates the sum of Theorem 5.44(b) and the bounds (`decide +kernel`); the lists
+of (b) are not built. $\square$
+
+*How long the lists are.* The table gives $|\mathcal L|$ for $n = 2, 3, 4$ cities, $p = 1, 2, 3$
+planes and $r = 1, 2, 3$ routes. These numbers are **evaluations**, by the compiled code, of the
+function `ThreadConfig.numConfigs`, which Theorem 5.44(b) proves equal to the length of the list
+(`#eval ThreadConfig.numConfigs n p r`); only the four values of Example 5.46(b) are decided by the
+kernel. For the eight cases $(2, p, 1)$, $(2, 1, 2)$, $(2, 2, 2)$ and $(3, p, 1)$ the list itself was
+built by the compiled code and has the length of the table (`#eval (ThreadConfig.enum n p r).length`).
+
+| $n$ | $r$ | $p = 1$ | $p = 2$ | $p = 3$ |
+|---|---|---|---|---|
+| 2 | 1 | 224 | 1,728 | 8,448 |
+| 2 | 2 | 433,152 | 5,928,960 | 46,632,960 |
+| 2 | 3 | 3,499,868,160 | 68,878,172,160 | 747,719,884,800 |
+| 3 | 1 | 38,070 | 561,330 | 4,995,108 |
+| 3 | 2 | 31,067,699,688 | 830,976,106,680 | 12,371,528,413,080 |
+| 3 | 3 | $1.79 \times 10^{17}$ | $6.95 \times 10^{18}$ | $1.45 \times 10^{20}$ |
+| 4 | 1 | 12,405,248 | 295,213,056 | 4,108,173,312 |
+| 4 | 2 | $9.22 \times 10^{15}$ | $4.04 \times 10^{17}$ | $9.65 \times 10^{18}$ |
+| 4 | 3 | $8.16 \times 10^{25}$ | $5.21 \times 10^{27}$ | $1.77 \times 10^{29}$ |
+
+The exact values of the rounded entries are, for $(3, 3)$: 179,345,621,089,018,800;
+6,949,320,004,109,765,520; 145,128,998,822,671,644,480; for $(4, 2)$: 9,217,665,521,811,456;
+403,723,387,223,408,640; 9,652,490,762,736,107,520; for $(4, 3)$:
+81,629,454,038,176,672,272,875,520; 5,207,900,427,174,814,153,325,936,640;
+176,578,838,263,034,177,790,777,753,600. The bound of Theorem 5.44(c) is larger by a factor between
+1.7 and 18.2 on this table (384 against 224 for $(2, 1, 1)$; $1.47 \times 10^{27}$ against $8.16 \times
+10^{25}$ for $(4, 1, 3)$): it counts every route as if it had $n + 1$ flights. The list is redundant:
+it has every order of the routes, every order of the planes, and a city for every way, of which only
+the connections count. On the flight graphs of Example 5.43, by evaluation of the lists
+(`#eval (GThreadConfig.enum U p r).length`), for $p = 1, 2, 3$: the path has 6, 24, 60 configurations
+with one route and 720, 5,040, 20,160 with two, and the bound of Theorem 5.45(b) is attained in the
+six cases; the graph with a flight between the hubs ($\sigma = \omega = 2$) has 16, 96, 384 and 592,
+6,240, 38,784, against the bounds 32, 192, 768 and 3,072, 30,720, 184,320; the directed graph
+($\sigma = 2$, $\omega = 3$) has 4, 12, 24 and 74, 390, 1,212, against 972, 11,664, 87,480 and about
+$6.3 \times 10^{6}$, $1.3 \times 10^{8}$, $1.6 \times 10^{9}$.
 
 ## 6. Algorithm
 

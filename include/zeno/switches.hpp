@@ -36,7 +36,9 @@ struct Switches
     bool stepFunctions = true;
     /// role-dp: the balanced role program (BalancedRoles) of the non-symmetric
     /// bracket takes its fast path: a flat state index, options by cost with a
-    /// stop at the target, sparse norms, the last plane by lookup.
+    /// stop at the target, sparse norms, the last plane by lookup, a balance
+    /// bound (the imbalance left costs its landings), and from four planes on
+    /// the layers up to ceil(p / 2) planes only, joined to themselves.
     bool roleDp = true;
     /// schedule-search: the exact schedule search of a role configuration
     /// (exactSchedule) builds only valid matchings, with symmetry and
