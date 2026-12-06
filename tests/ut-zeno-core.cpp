@@ -3,6 +3,7 @@
 // The reference is the enumeration oracle (tests/oracle/partitionEnum.hpp),
 // which shares no code with the library: every landing multiset, every
 // admissible partition.
+#include <chrono>
 #include <zeno/certificate.hpp>
 #include <zeno/flights.hpp>
 #include <zeno/forest.hpp>
@@ -468,6 +469,15 @@ void testBalancedRoles(std::mt19937& rng, int trials)
             {
                 const zeno::BalancedRoles fast(r, G, T, 2'000'000, 50'000'000, zeno::kInfCost, nullptr, true);
                 check(fast.complete() && fast.value() == full.value(), "fast search agrees: " + where);
+                // A deadline far ahead changes nothing; one already passed may
+                // stop the program, which then says so and is incomplete.
+                const zeno::BalancedRoles ahead(r, G, T, 2'000'000, 50'000'000, zeno::kInfCost, nullptr, true,
+                                                std::chrono::steady_clock::now() + std::chrono::hours(1));
+                check(ahead.complete() && !ahead.timedOut() && ahead.value() == full.value(), "a deadline ahead changes nothing: " + where);
+                const zeno::BalancedRoles passed(r, G, T, 2'000'000, 50'000'000, zeno::kInfCost, nullptr, true,
+                                                 std::chrono::steady_clock::now() - std::chrono::seconds(1));
+                check(passed.timedOut() ? !passed.complete() : passed.complete() && passed.value() == full.value(),
+                      "a passed deadline stops the program or changes nothing: " + where);
                 const zeno::RoleConfig fc = fast.reconstruct();
                 zeno::Cost fcost = 0;
                 for(std::size_t k = 0; k < fc.drops.size(); ++k)

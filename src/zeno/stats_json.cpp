@@ -462,6 +462,20 @@ void writeStatsJson(std::ostream& out, const Instance& instance, const BracketRe
                                                          {"rejected", ts.rejected},
                                                          {"points", std::move(threadPoints)},
                                                          {"seconds", ts.seconds}});
+    const auto& fs = result.refinement;
+    o.emplace_back("refinement", Json::Object{{"rounds", fs.rounds},
+                                              {"lagrangian_runs", fs.lagrangianRuns},
+                                              {"lagrangian_iterations", fs.lagrangianIterations},
+                                              {"balanced_runs", fs.balancedRuns},
+                                              {"balanced_incomplete", fs.balancedIncomplete},
+                                              {"balanced_timed_out", fs.balancedTimedOut},
+                                              {"schedules", fs.schedules},
+                                              {"searches", fs.searches},
+                                              {"seconds", Json::Object{{"lagrangian", fs.lagrangianSeconds},
+                                                                       {"balanced", fs.balancedSeconds},
+                                                                       {"schedule", fs.scheduleSeconds},
+                                                                       {"search", fs.searchSeconds},
+                                                                       {"total", fs.seconds}}}});
     o.emplace_back("gaps", std::move(records));
     Json(std::move(o)).write(out);
     out << "\n";
