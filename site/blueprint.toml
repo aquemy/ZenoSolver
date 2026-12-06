@@ -476,6 +476,21 @@ section = "nonsymmetric"
 label = "Example 5.43"
 lean = ["ZenoFront.GraphThreads.Path.isParetoFront_one", "ZenoFront.GraphThreads.Path.isParetoFront_two", "ZenoFront.GraphThreads.Path.isParetoFront_three", "ZenoFront.GraphThreads.HubFlight.isParetoFront_one", "ZenoFront.GraphThreads.HubFlight.isParetoFront_two", "ZenoFront.GraphThreads.OneWay.isParetoFront_one", "ZenoFront.GraphThreads.OneWay.isParetoFront_two", "ZenoFront.GraphThreads.Path.length_enum_one", "ZenoFront.GraphThreads.Path.length_enum_two", "ZenoFront.GraphThreads.Path.length_enum_three", "ZenoFront.GraphThreads.Path.gThreadFront_one", "ZenoFront.GraphThreads.Path.gThreadFront_two", "ZenoFront.GraphThreads.Path.gThreadFront_three", "ZenoFront.GraphThreads.HubFlight.length_enum_one", "ZenoFront.GraphThreads.HubFlight.length_enum_two", "ZenoFront.GraphThreads.HubFlight.gThreadFront_one", "ZenoFront.GraphThreads.HubFlight.gThreadFront_two", "ZenoFront.GraphThreads.OneWay.U", "ZenoFront.GraphThreads.OneWay.c", "ZenoFront.GraphThreads.OneWay.U_positive", "ZenoFront.GraphThreads.OneWay.U_oneWay", "ZenoFront.GraphThreads.OneWay.routeLists_eq", "ZenoFront.GraphThreads.OneWay.length_enum_one", "ZenoFront.GraphThreads.OneWay.length_enum_two", "ZenoFront.GraphThreads.OneWay.gThreadFront_one", "ZenoFront.GraphThreads.OneWay.gThreadFront_two"]
 
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.44"
+lean = ["ZenoFront.length_splits", "ZenoFront.length_nodupLists", "ZenoFront.ThreadConfig.length_routeLists", "ZenoFront.ThreadConfig.length_enum", "ZenoFront.ThreadConfig.length_enum_le", "ZenoFront.ThreadConfig.enum_zero_planes", "ZenoFront.length_threadFront_le", "ZenoFront.length_listsOfLength", "ZenoFront.length_prodLists", "ZenoFront.numSplits", "ZenoFront.filter_notMem_nodupLists", "ZenoFront.numNodup", "ZenoFront.nodup_nodupLists", "ZenoFront.configCount", "ZenoFront.configCount_mono", "ZenoFront.ThreadConfig.numRoutes", "ZenoFront.ThreadConfig.length_flights", "ZenoFront.ThreadConfig.length_enumFrom", "ZenoFront.ThreadConfig.length_flights_le", "ZenoFront.ThreadConfig.numConfigs", "ZenoFront.length_minimalList_le"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Theorem 5.45"
+lean = ["ZenoFront.GThreadConfig.isWay_of_mem_routeLists", "ZenoFront.GThreadConfig.length_routeLists_le_wayLists", "ZenoFront.GThreadConfig.length_routeLists_le_maxWays", "ZenoFront.GThreadConfig.length_routeLists_le", "ZenoFront.GThreadConfig.one_le_maxWays", "ZenoFront.GThreadConfig.length_enum_le", "ZenoFront.GThreadConfig.length_enum_le_maxWays", "ZenoFront.length_gThreadFront_le", "ZenoFront.GThreadConfig.maxWays", "ZenoFront.GThreadConfig.length_wayLists_le", "ZenoFront.GThreadConfig.length_wayChoices_le", "ZenoFront.GThreadConfig.length_prodLists_wayChoices_le", "ZenoFront.GThreadConfig.routeLoc", "ZenoFront.GThreadConfig.isWalk_route_iff", "ZenoFront.GThreadConfig.routeOK_iff_isWalk", "ZenoFront.GThreadConfig.length_flights_skelOf_le", "ZenoFront.GThreadConfig.length_enum_le_numRoutes"]
+
+[[node]]
+section = "nonsymmetric"
+label = "Example 5.46"
+lean = ["ZenoFront.ThreadCounts.numRoutes_two", "ZenoFront.ThreadCounts.numRoutes_three", "ZenoFront.ThreadCounts.numRoutes_four", "ZenoFront.ThreadCounts.length_enum_211", "ZenoFront.ThreadCounts.length_enum_221", "ZenoFront.ThreadCounts.length_enum_212", "ZenoFront.ThreadCounts.length_enum_311", "ZenoFront.ThreadCounts.bound_211", "ZenoFront.ThreadCounts.Path.maxWays_eq", "ZenoFront.ThreadCounts.Path.length_routeLists", "ZenoFront.ThreadCounts.Path.bound_eq"]
+
 [[section]]
 id = "algorithm"
 title = "Algorithm"

@@ -22,7 +22,7 @@ The partition is *admissible* if it has a parity matrix. The matrix *touches* th
 \bigcup_k \eta_k$, and its *entries* are the pairs $(k, i)$ with $i \in \eta_k$.
 
 ::: {.node-lean}
-Lean: [`IsParityWitness` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L54-L64), [`Admissible` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L66-L67)
+Lean: [`IsParityWitness` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L54-L64), [`Admissible` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L66-L67)
 :::
 
 ```{=html}
@@ -73,7 +73,7 @@ structure IsParityWitness (X : Groups n p) (h : Fin p → Finset (Fin n)) : Prop
   col : ∀ i, Even #{k | i ∈ h k}
 ```
 
-[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 54–64](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L54-L64){.lean-src}
+[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 54–64](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L54-L64){.lean-src}
 
 **Lean** `ZenoFront.Admissible` [Lean definition]{.badge .ok}
 
@@ -82,7 +82,7 @@ structure IsParityWitness (X : Groups n p) (h : Fin p → Finset (Fin n)) : Prop
 def Admissible (X : Groups n p) : Prop := ∃ h, IsParityWitness X h
 ```
 
-[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 66–67](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L66-L67){.lean-src}
+[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 66–67](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L66-L67){.lean-src}
 
 
 ```{=html}
@@ -103,7 +103,7 @@ has $\tilde h_{k,i} \le X_k(i)$ for all $k, i$, $\sum_i \tilde h_{k,i} \equiv |X
 plane $k$, and $\sum_k \tilde h_{k,i}$ even for every city $i$.
 
 ::: {.node-lean}
-Lean: [`admissible_iff_exists_natWitness` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L142-L171)
+Lean: [`admissible_iff_exists_natWitness` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L142-L171)
 :::
 
 ```{=html}
@@ -139,10 +139,10 @@ theorem admissible_iff_exists_natWitness (X : Groups n p) :
       (∀ k, (∑ i, w k i) % 2 = ((X k).card + 1) % 2) ∧ ∀ i, Even (∑ k, w k i) := …
 ```
 
-[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 142–171](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L142-L171){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 142–171](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L142-L171){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`card_filter_odd_mod_two` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L135-L140)
+Further declarations: [`card_filter_odd_mod_two` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L135-L140)
 :::
 
 
@@ -163,7 +163,7 @@ Further declarations: [`card_filter_odd_mod_two` ↗](https://github.com/aquemy/
 group has odd size.
 
 ::: {.node-lean}
-Lean: [`admissible_iff_odd_of_disjoint` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Solver/Complexity.lean#L73-L103)
+Lean: [`admissible_iff_odd_of_disjoint` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Solver/Complexity.lean#L73-L103)
 :::
 
 ```{=html}
@@ -197,7 +197,7 @@ theorem admissible_iff_odd_of_disjoint {X : Groups n p}
     (hX : ∀ i k k', i ∈ X k → i ∈ X k' → k = k') : Admissible X ↔ ∀ k, Odd (X k).card := …
 ```
 
-[`lean/ZenoFront/Solver/Complexity.lean`, lines 73–103](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Solver/Complexity.lean#L73-L103){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Solver/Complexity.lean`, lines 73–103](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Solver/Complexity.lean#L73-L103){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}
@@ -217,7 +217,7 @@ theorem admissible_iff_odd_of_disjoint {X : Groups n p}
 groups of an admissible partition are non-empty, and $|X| \equiv p \pmod 2$.
 
 ::: {.node-lean}
-Lean: [`IsParityWitness.card_add_one_le` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L101-L109), [`Admissible.card_pos` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L119-L125), [`IsParityWitness.size_mod_two` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Shrink.lean#L39-L51)
+Lean: [`IsParityWitness.card_add_one_le` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L101-L109), [`Admissible.card_pos` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L119-L125), [`IsParityWitness.size_mod_two` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Shrink.lean#L39-L51)
 :::
 
 ```{=html}
@@ -251,7 +251,7 @@ theorem card_add_one_le (hw : IsParityWitness X h) (k : Fin p) :
     (h k).card + 1 ≤ (X k).card := …
 ```
 
-[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 101–109](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L101-L109){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 101–109](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L101-L109){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.Admissible.card_pos` [machine-checked]{.badge .ok}
 
@@ -262,7 +262,7 @@ theorem Admissible.card_pos {X : Groups n p} (hX : Admissible X) (k : Fin p) :
     0 < (X k).card := …
 ```
 
-[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 119–125](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Admissible.lean#L119-L125){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/Admissible.lean`, lines 119–125](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Admissible.lean#L119-L125){.lean-src} (statement only; the proof is elided)
 
 **Lean** `ZenoFront.IsParityWitness.size_mod_two` [machine-checked]{.badge .ok}
 
@@ -271,7 +271,7 @@ theorem Admissible.card_pos {X : Groups n p} (hX : Admissible X) (k : Fin p) :
 theorem size_mod_two (hw : IsParityWitness X h) : size X % 2 = p % 2 := …
 ```
 
-[`lean/ZenoFront/Symmetric/Shrink.lean`, lines 39–51](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/Shrink.lean#L39-L51){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/Shrink.lean`, lines 39–51](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/Shrink.lean#L39-L51){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}
@@ -295,7 +295,7 @@ odd number of free landings. A *link forest* of a partition is a list of rooted 
 (F2) whose groups are the groups of the partition, up to relabelling the planes.
 
 ::: {.node-lean}
-Lean: [`LTree` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L50-L52), [`LKids` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L53-L56), [`LTree.groups` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L65-L68), [`LTree.WF` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L76-L78), [`forestGroups` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L85-L87)
+Lean: [`LTree` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L50-L52), [`LKids` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L53-L56), [`LTree.groups` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L65-L68), [`LTree.WF` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L76-L78), [`forestGroups` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L85-L87)
 :::
 
 ```{=html}
@@ -338,7 +338,7 @@ inductive LTree (n : ℕ) : Type where
   | node (free : Multiset (Fin n)) (kids : LKids n)
 ```
 
-[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 50–52](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L50-L52){.lean-src}
+[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 50–52](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L50-L52){.lean-src}
 
 **Lean** `ZenoFront.LKids` [Lean definition]{.badge .ok}
 
@@ -349,7 +349,7 @@ inductive LKids (n : ℕ) : Type where
   | cons (b : Fin n) (child : LTree n) (rest : LKids n)
 ```
 
-[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 53–56](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L53-L56){.lean-src}
+[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 53–56](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L53-L56){.lean-src}
 
 **Lean** `ZenoFront.LTree.groups` [Lean definition]{.badge .ok}
 
@@ -360,7 +360,7 @@ def LTree.groups : LTree n → Multiset (Fin n) → Multiset (Multiset (Fin n))
   | .node free kids, extra => (free + kids.labels + extra) ::ₘ kids.groups
 ```
 
-[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 65–68](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L65-L68){.lean-src}
+[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 65–68](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L65-L68){.lean-src}
 
 **Lean** `ZenoFront.LTree.WF` [Lean definition]{.badge .ok}
 
@@ -370,7 +370,7 @@ def LTree.WF : LTree n → Prop
   | .node free kids => Odd free.card ∧ kids.WF
 ```
 
-[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 76–78](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L76-L78){.lean-src}
+[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 76–78](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L76-L78){.lean-src}
 
 **Lean** `ZenoFront.forestGroups` [Lean definition]{.badge .ok}
 
@@ -380,7 +380,7 @@ def forestGroups (F : List (LTree n)) : Multiset (Multiset (Fin n)) :=
   (F.map fun t => t.groups 0).sum
 ```
 
-[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 85–87](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L85-L87){.lean-src}
+[`lean/ZenoFront/Symmetric/LinkForest.lean`, lines 85–87](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L85-L87){.lean-src}
 
 
 ```{=html}
@@ -399,7 +399,7 @@ def forestGroups (F : List (LTree n)) : Multiset (Multiset (Fin n)) :=
 **Lemma 2.6 (link forests).** A partition is admissible iff it has a link forest.
 
 ::: {.node-lean}
-Lean: [`admissible_iff_exists_linkForest` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Bounds/TreeExact.lean#L516-L541)
+Lean: [`admissible_iff_exists_linkForest` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Bounds/TreeExact.lean#L516-L541)
 :::
 
 ```{=html}
@@ -460,10 +460,10 @@ theorem admissible_iff_exists_linkForest {P : ℕ} (X : Groups n P) :
     Admissible X ↔ ∃ F : List (LTree n), (∀ t ∈ F, t.WF) ∧ forestGroups F = univ.val.map X := …
 ```
 
-[`lean/ZenoFront/Bounds/TreeExact.lean`, lines 516–541](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Bounds/TreeExact.lean#L516-L541){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Bounds/TreeExact.lean`, lines 516–541](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Bounds/TreeExact.lean#L516-L541){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`Admissible.exists_linkForest` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L228-L333), [`admissible_forestPartition` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Bounds/TreeExact.lean#L245-L262), [`linkWitness` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Bounds/TreeExact.lean#L185-L190), [`IsParityWitness.exists_card_eq_one_of_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L187-L208), [`attachForest` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/LinkForest.lean#L144-L179), [`Admissible.exists_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/MinimalWitness.lean#L231-L240), [`IsParityWitness.exists_edgeCount_lt` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/MinimalWitness.lean#L118-L195)
+Further declarations: [`Admissible.exists_linkForest` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L228-L333), [`admissible_forestPartition` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Bounds/TreeExact.lean#L245-L262), [`linkWitness` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Bounds/TreeExact.lean#L185-L190), [`IsParityWitness.exists_card_eq_one_of_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L187-L208), [`attachForest` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/LinkForest.lean#L144-L179), [`Admissible.exists_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/MinimalWitness.lean#L231-L240), [`IsParityWitness.exists_edgeCount_lt` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/MinimalWitness.lean#L118-L195)
 :::
 
 
@@ -484,7 +484,7 @@ Further declarations: [`Admissible.exists_linkForest` ↗](https://github.com/aq
 parity matrix that touches at most $\min(p - 1,\ t - p)$ cities.
 
 ::: {.node-lean}
-Lean: [`Admissible.exists_card_touched_le` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/MinimalWitness.lean#L248-L254)
+Lean: [`Admissible.exists_card_touched_le` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/MinimalWitness.lean#L248-L254)
 :::
 
 ```{=html}
@@ -519,10 +519,10 @@ theorem Admissible.exists_card_touched_le (I : Instance) {X : Groups I.n I.p}
     ∃ h, IsParityWitness X h ∧ (touched h).card ≤ min (I.p - 1) (I.t - I.p) := …
 ```
 
-[`lean/ZenoFront/Symmetric/MinimalWitness.lean`, lines 248–254](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/MinimalWitness.lean#L248-L254){.lean-src} (statement only; the proof is elided)
+[`lean/ZenoFront/Symmetric/MinimalWitness.lean`, lines 248–254](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/MinimalWitness.lean#L248-L254){.lean-src} (statement only; the proof is elided)
 
 ::: {.node-lean}
-Further declarations: [`IsParityWitness.card_touched_le_of_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/MinimalWitness.lean#L197-L210), [`IsParityWitness.card_touched_le` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/SupportBound.lean#L100-L106), [`IsParityWitness.edgeCount_le` ↗](https://github.com/aquemy/ZenoSolver/blob/19b79626080071002f6321201ef21e5f93c67675/lean/ZenoFront/Symmetric/SupportBound.lean#L92-L98)
+Further declarations: [`IsParityWitness.card_touched_le_of_minimal` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/MinimalWitness.lean#L197-L210), [`IsParityWitness.card_touched_le` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/SupportBound.lean#L100-L106), [`IsParityWitness.edgeCount_le` ↗](https://github.com/aquemy/ZenoSolver/blob/f6b538a96dcb87392865558577662db68a2be785/lean/ZenoFront/Symmetric/SupportBound.lean#L92-L98)
 :::
 
 
