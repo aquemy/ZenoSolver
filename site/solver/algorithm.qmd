@@ -735,7 +735,9 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    ([command line](cli.qmd#limits)); the [results page](../results.qmd#run-configs) measures what
    they add. For $t \ge p + 2$, the plans of the *thread configurations*
    {{< node "Definition 5.23" >}}: $t - p$ such routes, whose flights are dealt to the planes in
-   ordered blocks. They are searched after every bound, below an uncertified fastest point and in
+   ordered blocks.
+   A thread is the path of one empty seat from $C_G$ back to $C_I$: it rides flights that are flown empty, and where a plane then takes a passenger on board it continues on the flight that brought that passenger. It is not a thread of execution (`zeno --threads` counts those).
+   They are searched after every bound, below an uncertified fastest point and in
    the uncertified gaps only, by sets of routes in increasing number of cities; a partial
    placement is dropped when a relaxed timetable shows that no completion can improve the points.
    The search stops at the `threadWork` and `threadSetWork` limits; the
