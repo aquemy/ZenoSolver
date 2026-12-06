@@ -122,6 +122,8 @@ def cell(text: str) -> str:
 # The owner's decision of 2026-12-06: the site does not show the solver's flight-graph work for
 # now, so the history leaves out the commits of its experiment (E23).
 HIDDEN_SUBJECTS = ("experiment(e23)",)
+# and the claim graph leaves out its commit-level node, with its replay steps
+HIDDEN_NODES = {"e23"}
 
 
 def history_table(frames: list[dict], labels: dict[str, str], archived: set[str]) -> str:
@@ -178,7 +180,7 @@ def main() -> None:
     frames = build_timeline(dated, registry)
     papers = {nid for nid in graph.nodes if nid.startswith("paper-")}
     before = {nid: node.effective_status for nid, node in graph.nodes.items()}
-    hidden = hide_claims(graph, archived)
+    hidden = hide_claims(graph, archived | HIDDEN_NODES)
     # Recompute without the archived claims, so that nothing shown takes its effective status from
     # a hidden node (the commit-level node of experiment E10 depended on Conjecture 10.2). The
     # ledger's claims must keep the status the history gives them.
