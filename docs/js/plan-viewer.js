@@ -24,7 +24,8 @@
   "use strict";
 
   var SVGNS = "http://www.w3.org/2000/svg";
-  var UNIT_MS = 450; // one time unit of the plan, in milliseconds of animation
+  var UNIT_MS = 450;   // one time unit of the plan, in milliseconds of animation, for short plans
+  var PLAN_MS = 9000;  // a long plan plays in about this time, whatever its makespan
 
   function el(name, attrs, parent) {
     var e = document.createElementNS(SVGNS, name);
@@ -322,7 +323,9 @@
     var X = function (t) { return L + t / M * (W - L - R); };
     this.X = X; this.M = M; this.W = W; this.L = L; this.R = R;
     var rowTop = function (k) { return top + (k - 1) * (rowH + gap); };
-    var step = M <= 16 ? 1 : M <= 40 ? 2 : M <= 100 ? 5 : 10;
+    // About eight ticks whatever the scale: 1, 2 or 5 times a power of ten.
+    var raw = M / 8, mag = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1))));
+    var step = [1, 2, 5, 10].map(function (m) { return m * mag; }).find(function (s) { return s >= raw; });
     var g = el("g", null, svg);
     for (var t = 0; t <= M; t += step) {
       el("line", { x1: X(t), x2: X(t), y1: top - 6, y2: H - 24, "class": "zs-gantt-grid" }, g);
@@ -365,6 +368,15 @@
         el("text", { x: mid, y: ym - 5, "text-anchor": "middle", "class": "zs-gantt-wait-label" }, g).textContent = txt;
       }
     });
+    // Waits: a plane stays on the ground in a city before its next flight.
+    (plan.waits || []).forEach(function (w) {
+      var y = rowTop(w.plane) + 23;
+      var ln = el("line", { x1: X(w.from) + 1, x2: X(w.to) - 1, y1: y, y2: y, "class": "zs-gantt-groundwait" }, g);
+      el("title", null, ln).textContent = "plane " + w.plane + " waits in " + cityName(w.city) + " from " + w.from + " to " + w.to;
+      if (X(w.to) - X(w.from) > 34) {
+        el("text", { x: (X(w.from) + X(w.to)) / 2, y: rowTop(w.plane) + 11, "text-anchor": "middle", "class": "zs-gantt-wait-label" }, g).textContent = "waits";
+      }
+    });
     this.cursor = el("line", { y1: top - 10, y2: H - 24, "class": "zs-gantt-cursor" }, svg);
     var self = this;
     svg.onpointerdown = function (ev) {
@@ -373,17 +385,29 @@
     };
     // Legend: passengers, and the neutral empty leg.
     this.legend.textContent = "";
-    for (var q = 1; q <= inst.t; q++) {
+    for (var q = 1; q <= Math.min(inst.t, 4); q++) {
       var it = html("span", null, this.legend);
       html("i", "sw", it).style.background = paxColor(q);
       it.appendChild(document.createTextNode("passenger " + q));
     }
+    if (inst.t > 4) {
+      var more = html("span", null, this.legend);
+      html("i", "sw", more).style.background = paxColor(5);
+      more.appendChild(document.createTextNode(inst.t === 5 ? "passenger 5" : "passengers 5 to " + inst.t));
+    }
     var e = html("span", null, this.legend);
     html("i", "sw empty", e);
     e.appendChild(document.createTextNode("empty flight"));
-    var w = html("span", null, this.legend);
-    html("i", "sw wait", w);
-    w.appendChild(document.createTextNode("waits for a hand-off"));
+    if (plan.handoffs.length) {
+      var w = html("span", null, this.legend);
+      html("i", "sw wait", w);
+      w.appendChild(document.createTextNode("waits for a hand-off"));
+    }
+    if ((plan.waits || []).length) {
+      var gw = html("span", null, this.legend);
+      html("i", "sw groundwait", gw);
+      gw.appendChild(document.createTextNode("plane waits on the ground"));
+    }
     return self;
   };
 
@@ -460,12 +484,21 @@
     this.select(this.index);
     var lastW = 0;
     if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(function () {
+      this.ro = new ResizeObserver(function () {
         var w = root.clientWidth;
         if (Math.abs(w - lastW) > 4) { lastW = w; self._build(); self.draw(); }
-      }).observe(root);
+      });
+      this.ro.observe(root);
     }
   }
+
+  // Stop the viewer and empty its parts, so that another instance can be mounted in the same root.
+  Viewer.prototype.destroy = function () {
+    this.pause();
+    if (this.ro) this.ro.disconnect();
+    var parts = this.parts;
+    Object.keys(parts).forEach(function (k) { parts[k].textContent = ""; });
+  };
 
   Viewer.prototype.select = function (i) {
     this.pause();
@@ -549,7 +582,7 @@
     var last = null;
     function frame(now) {
       if (!self.playing) return;
-      if (last !== null) self.tau = Math.min(M, self.tau + (now - last) / UNIT_MS);
+      if (last !== null) self.tau = Math.min(M, self.tau + (now - last) / Math.min(UNIT_MS, PLAN_MS / M));
       last = now;
       self.draw(false);
       if (self.tau >= M) { self.pause(); self.draw(true); return; }
@@ -609,6 +642,8 @@
         });
     });
   }
+  // For pages that switch instances: mount a viewer on a root without data-zs-plans.
+  window.ZenoPlanViewer = { mount: function (root, data) { return new Viewer(root, data); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

@@ -23,97 +23,34 @@ css: [styles/problem.css, styles/home.css]
 <section class="home-hero" aria-labelledby="home-title">
   <h1 class="home-title" id="home-title">ZenoBench: a multi-objective planning benchmark with exact Pareto fronts.</h1>
   <div class="home-copy">
-    <p class="home-lede">The instances are of MultiZenoTravel: planes carry passengers from a start hub C<sub>I</sub> to a goal hub C<sub>G</sub> through central cities. A plan has two objectives: its <strong>cost</strong>, the sum of the landing prices, and its <strong>makespan</strong>, the time its last plane lands. The Pareto front is the set of points (cost, makespan) that no plan improves on both.</p>
-    <p class="home-lede">Each instance of <a href="suite/v1/index.html">ZenoBench v1</a> comes with its exact front, certified by a checker proved sound in Lean 4. A planner returns plans; each valid plan is one point; the run is <a href="instances/evaluate.html">scored against the exact front</a>.</p>
+    <p class="home-lede">ZenoBench is a set of MultiZenoTravel instances <a class="home-cite" href="#ref-KSV13">[Khouadjia et al. 2013]</a>, a two-objective version of ZenoTravel <a class="home-cite" href="#ref-LF03">[Long and Fox 2003]</a>. Planes fly passengers from C<sub>I</sub> to C<sub>G</sub> through cities. Each plan has a <strong>cost</strong> (landing fees) and a <strong>makespan</strong> (when the last plane lands). The Pareto front holds the best trade-offs between the two.</p>
+    <p class="home-lede">Every instance of <a href="suite/v1/index.html">ZenoBench v1</a> comes with its exact front, checked in Lean. Run your planner and <a href="instances/evaluate.html">score its plans against that front</a>.</p>
   </div>
 
-  <div class="home-demo" id="home-demo" data-zs-plans="problem/plans.json" data-featured="20">
+  <div class="home-pickbar">
+    <h2 class="home-demo-title">Examples</h2>
+    <label class="home-pick-label" for="home-pick">Front shape</label>
+    <select class="home-pick" id="home-pick"></select>
+    <p class="home-pick-text" id="home-pick-text"></p>
+  </div>
+  <div class="home-demo" id="home-demo" data-featured="20">
     <figure class="home-map">
-      <p class="home-figlabel">One instance · 3 central cities · 3 passengers · 2 planes</p>
+      <p class="home-figlabel" id="home-maplabel">One instance · 3 cities · 3 passengers · 2 planes</p>
       <div class="zs-plan-stage">
         <div data-part="map" class="zs-plan-map"></div>
         <div data-part="controls" class="zs-plan-controls"></div>
-        <p data-part="story" class="zs-plan-story" aria-live="polite"></p>
+        <div data-part="gantt" class="zs-plan-gantt"></div>
       </div>
-      <figcaption>Numbers on the flights are durations; each central city shows its landing cost. A plane carries one passenger at a time; a passenger may change plane at a central city.</figcaption>
       <noscript><p>The plan player needs JavaScript. The plans are in <a href="problem/plans.json">problem/plans.json</a>.</p></noscript>
     </figure>
 
     <figure class="home-front" id="home-front">
       <p class="home-figlabel">Its Pareto front · cost against makespan</p>
-  <svg viewBox="0 0 440 300" role="img" aria-labelledby="home-front-title home-front-desc">
-          <title id="home-front-title">The Pareto front of the example</title>
-          <desc id="home-front-desc">Six points, as cost and makespan: (4, 20), (14, 16), (20, 14), (24, 12), (30, 10), (36, 8). Every plan of the instance lies on or above and to the right of the staircase through them.</desc>
-          <defs>
-            <clipPath id="hf-plot"><rect x="40" y="22" width="386" height="238"/></clipPath>
-            <filter id="hf-wash" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="9"/>
-              <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/>
-              <feGaussianBlur stdDeviation="1.1"/>
-            </filter>
-          </defs>
-
-          <g class="grid" aria-hidden="true">
-            <line x1="40" x2="426" y1="230.2" y2="230.2"/>
-            <line x1="40" x2="426" y1="170.8" y2="170.8"/>
-            <line x1="40" x2="426" y1="111.2" y2="111.2"/>
-            <line x1="40" x2="426" y1="51.8" y2="51.8"/>
-            <line x1="136.5" x2="136.5" y1="22" y2="260"/>
-            <line x1="233" x2="233" y1="22" y2="260"/>
-            <line x1="329.5" x2="329.5" y1="22" y2="260"/>
-            <line x1="426" x2="426" y1="22" y2="260"/>
-          </g>
-
-          <g clip-path="url(#hf-plot)" aria-hidden="true">
-            <polygon class="wash" filter="url(#hf-wash)"
-              points="78.6,0 78.6,51.8 175.1,51.8 175.1,111.2 233,111.2 233,141 271.6,141 271.6,170.8 329.5,170.8 329.5,200.5 387.4,200.5 387.4,230.2 460,230.2 460,0"/>
-          </g>
-
-          <g aria-hidden="true">
-            <line class="axis-line" x1="40" x2="40" y1="22" y2="260"/>
-            <line class="axis-line" x1="40" x2="426" y1="260" y2="260"/>
-            <text x="32" y="234.2" text-anchor="end">8</text>
-            <text x="32" y="174.8" text-anchor="end">12</text>
-            <text x="32" y="115.2" text-anchor="end">16</text>
-            <text x="32" y="55.8" text-anchor="end">20</text>
-            <text x="40" y="278" text-anchor="middle">0</text>
-            <text x="136.5" y="278" text-anchor="middle">10</text>
-            <text x="233" y="278" text-anchor="middle">20</text>
-            <text x="329.5" y="278" text-anchor="middle">30</text>
-            <text x="426" y="278" text-anchor="middle">40</text>
-            <text class="axis-title" x="40" y="12">makespan</text>
-            <text class="axis-title" x="426" y="297" text-anchor="end">cost</text>
-            <text class="region" x="372" y="86" text-anchor="middle">dominated</text>
-            <text class="region" x="56" y="238">unattainable</text>
-          </g>
-
-          <polyline class="stairs" aria-hidden="true"
-            points="78.6,22 78.6,51.8 175.1,51.8 175.1,111.2 233,111.2 233,141 271.6,141 271.6,170.8 329.5,170.8 329.5,200.5 387.4,200.5 387.4,230.2 426,230.2"/>
-
-          <text class="end-label" x="88" y="43" aria-hidden="true">(4, 20) cheapest</text>
-          <text class="end-label" x="378" y="250" text-anchor="end" aria-hidden="true">fastest (36, 8)</text>
-          <g class="pt" tabindex="0" role="button" aria-pressed="false" aria-label="Play the plan of cost 4 and makespan 20" data-x="78.6" data-y="51.8" data-cost="4" data-makespan="20">
-            <circle class="hit" cx="78.6" cy="51.8" r="15"/><circle class="halo" cx="78.6" cy="51.8" r="10"/><circle class="ring" cx="78.6" cy="51.8" r="9"/><circle class="dot" cx="78.6" cy="51.8" r="4.5"/>
-          </g>
-          <g class="pt" tabindex="0" role="button" aria-pressed="false" aria-label="Play the plan of cost 14 and makespan 16" data-x="175.1" data-y="111.2" data-cost="14" data-makespan="16">
-            <circle class="hit" cx="175.1" cy="111.2" r="15"/><circle class="halo" cx="175.1" cy="111.2" r="10"/><circle class="ring" cx="175.1" cy="111.2" r="9"/><circle class="dot" cx="175.1" cy="111.2" r="4.5"/>
-          </g>
-          <g class="pt" tabindex="0" role="button" aria-pressed="false" aria-label="Play the plan of cost 20 and makespan 14" data-x="233" data-y="141" data-cost="20" data-makespan="14">
-            <circle class="hit" cx="233" cy="141" r="15"/><circle class="halo" cx="233" cy="141" r="10"/><circle class="ring" cx="233" cy="141" r="9"/><circle class="dot" cx="233" cy="141" r="4.5"/>
-          </g>
-          <g class="pt" tabindex="0" role="button" aria-pressed="false" aria-label="Play the plan of cost 24 and makespan 12" data-x="271.6" data-y="170.8" data-cost="24" data-makespan="12">
-            <circle class="hit" cx="271.6" cy="170.8" r="15"/><circle class="halo" cx="271.6" cy="170.8" r="10"/><circle class="ring" cx="271.6" cy="170.8" r="9"/><circle class="dot" cx="271.6" cy="170.8" r="4.5"/>
-          </g>
-          <g class="pt" tabindex="0" role="button" aria-pressed="false" aria-label="Play the plan of cost 30 and makespan 10" data-x="329.5" data-y="200.5" data-cost="30" data-makespan="10">
-            <circle class="hit" cx="329.5" cy="200.5" r="15"/><circle class="halo" cx="329.5" cy="200.5" r="10"/><circle class="ring" cx="329.5" cy="200.5" r="9"/><circle class="dot" cx="329.5" cy="200.5" r="4.5"/>
-          </g>
-          <g class="pt" tabindex="0" role="button" aria-pressed="false" aria-label="Play the plan of cost 36 and makespan 8" data-x="387.4" data-y="230.2" data-cost="36" data-makespan="8">
-            <circle class="hit" cx="387.4" cy="230.2" r="15"/><circle class="halo" cx="387.4" cy="230.2" r="10"/><circle class="ring" cx="387.4" cy="230.2" r="9"/><circle class="dot" cx="387.4" cy="230.2" r="4.5"/>
-          </g>
-        </svg>
+      <p class="front-cta"><span aria-hidden="true">▶</span> Click a point to play its plan on the map</p>
+      <svg viewBox="0 0 440 300" role="img" aria-label="The Pareto front of the instance"></svg>
       <div class="front-tip" hidden><b class="tip-c"></b> <span>cost</span><br><b class="tip-m"></b> <span>makespan</span></div>
       <figcaption>
-        Each point is a plan; no plan is both cheaper and faster. Select a point to play its plan. <a href="problem.html">The problem</a>
+        Each point is a plan; no plan is both cheaper and faster. Dashed: the line through the points that some weighting of cost and makespan picks; hollow points lie above it. <a href="problem.html">The problem</a>
         <ul class="front-points" aria-label="The six points of the front, as (cost, makespan)">
           <li>(4, 20)</li><li>(14, 16)</li><li>(20, 14)</li><li>(24, 12)</li><li>(30, 10)</li><li>(36, 8)</li>
         </ul>
@@ -183,67 +120,193 @@ css: [styles/problem.css, styles/home.css]
   <p class="home-note">(H), the hub triangles: <a href="problem.html#proved">what is proved</a>. Every statement with its Lean declarations and status: <a href="proofs.html">the blueprint</a></p>
 </section>
 
+<section aria-labelledby="home-refs">
+  <h2 class="home-section" id="home-refs">References</h2>
+  <ol class="home-refs">
+    <li id="ref-KSV13">Mostepha Redouane Khouadjia, Marc Schoenauer, Vincent Vidal, Johann Dréo, and Pierre Savéant. Multi-objective AI planning: Evaluating DaE<sub>YAHSP</sub> on a tunable benchmark. In <em>Evolutionary Multi-Criterion Optimization (EMO 2013)</em>, LNCS 7811, pages 36–50. Springer, 2013.</li>
+    <li id="ref-LF03">Derek Long and Maria Fox. The 3rd International Planning Competition: Results and analysis. <em>Journal of Artificial Intelligence Research</em>, 20:1–59, 2003.</li>
+  </ol>
+</section>
+
 </div>
 
-<script src="js/plan-viewer.js"></script>
+<script src="js/plan-viewer.js?v=4"></script>
 <script>
 (function () {
   var fig = document.getElementById('home-front');
   var demo = document.getElementById('home-demo');
-  if (!fig || !demo) return;
+  var picker = document.getElementById('home-pick');
+  if (!fig || !demo || !picker || !window.ZenoPlanViewer) return;
   var svg = fig.querySelector('svg');
   var tip = fig.querySelector('.front-tip');
-  var vc = tip.querySelector('.tip-c');
-  var vm = tip.querySelector('.tip-m');
-  var pts = Array.prototype.slice.call(fig.querySelectorAll('.pt'));
-  var on = null;
-  var viewer = null;
+  var vc = tip.querySelector('.tip-c'), vm = tip.querySelector('.tip-m');
+  var list = fig.querySelector('.front-points');
+  var note = document.getElementById('home-pick-text');
+  var mapLabel = document.getElementById('home-maplabel');
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 440, H = 300, PL = 40, PR = 426, PT = 22, PB = 260;
+  var demos = [], cur = null, viewer = null, on = null, pts = [], first = true;
+
+  function mk(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function nice(lo, hi, n) {
+    var span = Math.max(hi - lo, 1), raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * p; }).find(function (s) { return span / s <= n; });
+    var a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
+    for (var v = a; v <= b + 1e-9; v += step) t.push(Math.round(v * 1000) / 1000);
+    return t;
+  }
+
+  // The front of the current instance, drawn in the style of the original hand-drawn figure:
+  // a washed region of dominated points above a staircase, one button per plan.
+  function drawFront(d) {
+    var front = d.data.front, extra = d.data.plans.filter(function (p) { return p.offFront; });
+    var all = front.concat(extra.map(function (p) { return [p.cost, p.makespan]; }), d.phantom ? [d.phantom] : []);
+    var cs = all.map(function (p) { return p[0]; }), ms = all.map(function (p) { return p[1]; });
+    var clo = Math.min.apply(null, cs), chi = Math.max.apply(null, cs), cpad = Math.max(1, (chi - clo) * 0.06);
+    var xt = nice(clo - cpad, chi + cpad, 4);
+    var mlo = Math.min.apply(null, ms), mhi = Math.max.apply(null, ms), pad = Math.max(1, (mhi - mlo) * 0.12);
+    var yt = nice(mlo - pad, mhi + pad, 4);
+    var x0 = xt[0], x1 = xt[xt.length - 1], y0 = yt[0], y1 = yt[yt.length - 1];
+    var X = function (c) { return PL + (c - x0) / (x1 - x0) * (PR - PL); };
+    var Y = function (m) { return PB - (m - y0) / (y1 - y0) * (PB - PT); };
+    svg.textContent = '';
+    mk('title', {}, svg, 'The Pareto front of the instance');
+    var defs = mk('defs', {}, svg);
+    var cp = mk('clipPath', { id: 'hf-plot' }, defs); mk('rect', { x: PL, y: PT, width: PR - PL, height: PB - PT }, cp);
+    var f = mk('filter', { id: 'hf-wash', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
+    mk('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.028', numOctaves: '3', seed: '9' }, f);
+    mk('feDisplacementMap', { 'in': 'SourceGraphic', scale: '16', xChannelSelector: 'R', yChannelSelector: 'G' }, f);
+    mk('feGaussianBlur', { stdDeviation: '1.1' }, f);
+    var g = mk('g', { 'class': 'grid', 'aria-hidden': 'true' }, svg);
+    yt.slice(1).forEach(function (v) { mk('line', { x1: PL, x2: PR, y1: Y(v), y2: Y(v) }, g); });
+    xt.slice(1).forEach(function (v) { mk('line', { x1: X(v), x2: X(v), y1: PT, y2: PB }, g); });
+    var stairs = [], wash = [];
+    front.forEach(function (p, i) {
+      if (i === 0) { stairs.push([X(p[0]), PT]); wash.push([X(p[0]), 0]); }
+      stairs.push([X(p[0]), Y(p[1])]); wash.push([X(p[0]), Y(p[1])]);
+      var nx = i + 1 < front.length ? X(front[i + 1][0]) : PR;
+      stairs.push([nx, Y(p[1])]); wash.push([i + 1 < front.length ? nx : W + 20, Y(p[1])]);
+    });
+    wash.push([W + 20, 0]);
+    var str = function (a) { return a.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); };
+    var gw = mk('g', { 'clip-path': 'url(#hf-plot)', 'aria-hidden': 'true' }, svg);
+    mk('polygon', { 'class': 'wash', filter: 'url(#hf-wash)', points: str(wash) }, gw);
+    var ga = mk('g', { 'aria-hidden': 'true' }, svg);
+    mk('line', { 'class': 'axis-line', x1: PL, x2: PL, y1: PT, y2: PB }, ga);
+    mk('line', { 'class': 'axis-line', x1: PL, x2: PR, y1: PB, y2: PB }, ga);
+    yt.forEach(function (v) { if (v > y0) mk('text', { x: PL - 8, y: Y(v) + 4, 'text-anchor': 'end' }, ga, String(v)); });
+    xt.forEach(function (v) { mk('text', { x: X(v), y: PB + 18, 'text-anchor': 'middle' }, ga, String(v)); });
+    mk('text', { 'class': 'axis-title', x: PL, y: 12 }, ga, 'makespan');
+    mk('text', { 'class': 'axis-title', x: PR, y: H - 3, 'text-anchor': 'end' }, ga, 'cost');
+    mk('text', { 'class': 'region', x: PR - 54, y: PT + 64, 'text-anchor': 'middle' }, ga, 'dominated');
+    mk('text', { 'class': 'region', x: PL + 16, y: PB - 22 }, ga, 'unattainable');
+    mk('polyline', { 'class': 'stairs', 'aria-hidden': 'true', points: str(stairs) }, svg);
+    var a = front[0], z = front[front.length - 1];
+    mk('text', { 'class': 'end-label', x: X(a[0]) + 10, y: Y(a[1]) - 9, 'aria-hidden': 'true' }, svg, '(' + a[0] + ', ' + a[1] + ') cheapest');
+    if (front.length > 1) mk('text', { 'class': 'end-label', x: X(z[0]) - 8, y: Y(z[1]) + 20, 'text-anchor': 'end', 'aria-hidden': 'true' }, svg, 'fastest (' + z[0] + ', ' + z[1] + ')');
+    // The lower convex hull of the front: its points are the supported ones, the best plan for some
+    // weighting of cost and makespan; the others lie above it (unsupported).
+    var hull = [];
+    front.forEach(function (q) {
+      while (hull.length >= 2) {
+        var a = hull[hull.length - 2], b = hull[hull.length - 1];
+        if ((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) <= 0) hull.pop(); else break;
+      }
+      hull.push(q);
+    });
+    var onHull = function (q) {
+      for (var k = 0; k + 1 < hull.length; k++) {
+        var a = hull[k], b = hull[k + 1];
+        if (q[0] >= a[0] && q[0] <= b[0] && (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) === 0) return true;
+      }
+      return hull.length === 1;
+    };
+    if (hull.length > 1) mk('polyline', { 'class': 'hull', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-dasharray': '4 4', points: str(hull.map(function (q) { return [X(q[0]), Y(q[1])]; })) }, svg);
+    pts = d.data.plans.map(function (p) {
+      var x = X(p.cost), y = Y(p.makespan);
+      var label = (p.offFront ? 'Play the plan of cost ' + p.cost + ' and makespan ' + p.makespan + ', which must wait (not on the front)'
+                               : 'Play the plan of cost ' + p.cost + ' and makespan ' + p.makespan);
+      var gpt = mk('g', { 'class': 'pt' + (p.offFront ? ' off' : '') + (onHull([p.cost, p.makespan]) ? '' : ' unsup'), tabindex: '0', role: 'button', 'aria-pressed': 'false', 'aria-label': label,
+                          'data-x': x, 'data-y': y, 'data-cost': p.cost, 'data-makespan': p.makespan }, svg);
+      mk('circle', { 'class': 'hit', cx: x, cy: y, r: 15 }, gpt);
+      mk('circle', { 'class': 'halo', cx: x, cy: y, r: 10 }, gpt);
+      mk('circle', { 'class': 'ring', cx: x, cy: y, r: 9 }, gpt);
+      mk('circle', { 'class': 'dot', cx: x, cy: y, r: 4.5 }, gpt);
+      if (p.offFront) mk('text', { 'class': 'off-label', x: x + 6, y: y - 16 }, svg, 'must wait: ends at ' + p.makespan);
+      gpt.addEventListener('pointerenter', function () { show(gpt); });
+      gpt.addEventListener('pointerleave', hide);
+      gpt.addEventListener('focus', function () { show(gpt); });
+      gpt.addEventListener('blur', hide);
+      gpt.addEventListener('click', function () { pick(gpt); });
+      gpt.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(gpt); } });
+      return gpt;
+    });
+    list.textContent = '';
+    front.forEach(function (p) { var li = document.createElement('li'); li.textContent = '(' + p[0] + ', ' + p[1] + ')'; list.appendChild(li); });
+  }
 
   // Hover and focus: a tooltip with the point's cost and makespan.
   function show(pt) {
     if (on) on.classList.remove('is-on');
-    on = pt;
-    pt.classList.add('is-on');
+    on = pt; pt.classList.add('is-on');
     vc.textContent = pt.getAttribute('data-cost');
     vm.textContent = pt.getAttribute('data-makespan');
     tip.hidden = false;
-    var s = svg.getBoundingClientRect();
-    var f = fig.getBoundingClientRect();
-    var k = s.width / 440;
+    var s = svg.getBoundingClientRect(), f = fig.getBoundingClientRect(), k = s.width / W;
     var x = s.left - f.left + parseFloat(pt.getAttribute('data-x')) * k;
     var y = s.top - f.top + parseFloat(pt.getAttribute('data-y')) * k;
-    var w = tip.offsetWidth;
-    var h = tip.offsetHeight;
-    var left = Math.min(Math.max(x - w / 2, 0), f.width - w);
-    var top = y - h - 14;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(Math.max(x - w / 2, 0), f.width - w), top = y - h - 14;
     if (top < 0) top = y + 14;
     tip.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
   }
-  function hide() {
-    if (on) on.classList.remove('is-on');
-    on = null;
-    tip.hidden = true;
-  }
+  function hide() { if (on) on.classList.remove('is-on'); on = null; tip.hidden = true; }
 
-  // Selection: a point of the front is a plan; picking it plays that plan on the map.
+  // A point of the front is a plan: picking it plays that plan on the map.
   function pick(pt) {
     if (!viewer) return;
-    var cost = Number(pt.getAttribute('data-cost'));
-    var i = viewer.data.plans.findIndex(function (p) { return p.cost === cost; });
+    fig.classList.add('was-picked');
+    var c = Number(pt.getAttribute('data-cost')), m = Number(pt.getAttribute('data-makespan'));
+    var i = viewer.data.plans.findIndex(function (p) { return p.cost === c && p.makespan === m; });
     if (i < 0) return;
     viewer.select(i);
     viewer.play();
   }
   demo.addEventListener('zs-plan-select', function (e) {
-    var first = viewer === null;
-    viewer = e.detail.viewer;
-    pts.forEach(function (pt) {
-      var sel = Number(pt.getAttribute('data-cost')) === e.detail.plan.cost;
+    pts.forEach(function (pt, j) {
+      var sel = j === e.detail.index;
       pt.classList.toggle('is-sel', sel);
       pt.setAttribute('aria-pressed', String(sel));
     });
-    if (first) autoplay(viewer);
   });
+
+  function choose(k) {
+    var d = demos[k];
+    if (!d || d === cur) return;
+    cur = d;
+    picker.value = String(k);
+    note.textContent = d.text + ' ';
+    if (d.id) {
+      var a = document.createElement('a');
+      a.href = 'suite/v1/index.html#i=' + d.id; a.textContent = 'Open it in ZenoBench v1.';
+      note.appendChild(a);
+    }
+    var x = d.data.instance;
+    mapLabel.textContent = 'One instance · ' + x.n + (x.n === 1 ? ' city · ' : ' cities · ') + x.t + ' passengers · ' + x.p + ' planes';
+    if (viewer) viewer.destroy();
+    demo.setAttribute('data-featured', String(d.featured));
+    drawFront(d);
+    viewer = ZenoPlanViewer.mount(demo, d.data);
+    var fi = d.data.plans.findIndex(function (p) { return p.cost === d.featured; });
+    if (fi >= 0 && fi !== viewer.index) viewer.select(fi);
+    if (first) { first = false; autoplay(viewer); } else viewer.play();
+  }
 
   // Play the featured plan once, when the player first comes into view. Nothing moves on its
   // own for a reader who asked for reduced motion; the controls still play it.
@@ -253,20 +316,21 @@ css: [styles/problem.css, styles/home.css]
     var io = new IntersectionObserver(function (entries) {
       if (!entries.some(function (en) { return en.isIntersecting; })) return;
       io.disconnect();
-      if (!v.playing && v.tau === 0) v.play();
+      if (viewer === v && !v.playing && v.tau === 0) v.play();
     }, { threshold: 0.6 });
     io.observe(demo.querySelector('.home-map'));
   }
 
-  pts.forEach(function (pt) {
-    pt.addEventListener('pointerenter', function () { show(pt); });
-    pt.addEventListener('pointerleave', hide);
-    pt.addEventListener('focus', function () { show(pt); });
-    pt.addEventListener('blur', hide);
-    pt.addEventListener('click', function () { pick(pt); });
-    pt.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(pt); }
+  fetch('problem/demos.json').then(function (r) { return r.json(); }).then(function (j) {
+    demos = j.demos;
+    demos.forEach(function (d, k) {
+      var o = document.createElement('option');
+      o.value = String(k); o.textContent = d.label;
+      picker.appendChild(o);
     });
+    picker.addEventListener('change', function () { choose(Number(picker.value)); });
+    var def = demos.findIndex(function (d) { return d.default; });
+    choose(def >= 0 ? def : 0);
   });
 })();
 </script>
