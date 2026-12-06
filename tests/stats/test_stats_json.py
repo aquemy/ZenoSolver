@@ -320,6 +320,14 @@ class StatsJson(unittest.TestCase):
         # With one thread, the steps fit in the refinement's wall time.
         steps = sum(v for k, v in fs["seconds"].items() if k != "total")
         self.assertLessEqual(steps, fs["seconds"]["total"] * 1.05 + 0.01)
+        # The switch balanced-first: the same front and verdict in either order,
+        # with the Lagrangian bound only where the program gives up (here, nowhere).
+        self.assertEqual(fs["lagrangian_runs"], 0)
+        off, _, _ = self.solve(args, certificate=False, extra=["--threads", "1", "--switches", "balanced-first=off"])
+        self.assertEqual((off["front"], off["certified"]), (data["front"], data["certified"]))
+        self.assertGreater(off["refinement"]["lagrangian_runs"], 0)
+        proved = lambda d: d["gap_proofs"]["balanced"] + d["gap_proofs"]["lagrangian"]
+        self.assertEqual(proved(off), proved(data))
         # The same in the `refinement:` line of --stats.
         text = self.zeno([*args, "--threads", "1", "--stats"]).stderr.decode()
         self.assertRegex(text, r"refinement: rounds \d+, Lagrangian bounds \d+ \(iterations \d+, seconds [0-9.e-]+\), balanced programs [1-9]")
