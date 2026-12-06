@@ -786,7 +786,8 @@ through its passenger, to the end of the matched pick-up plane {{< node "Definit
    $C_I$ to $C_G$, at least $\Phi$ apart, $\Phi$ being the shortest route between the hubs in the
    instance's central table; a plane that ends in $C_G$ climbs at most $\Phi$ more than it
    descends, within the makespan $M$. So $pM \ge (2t - p)\Phi$, and no plan is faster than
-   $W = \lceil (2t - p)\Phi/p\rceil$, whatever the central flights. `zeno` reports $W$ and the
+   $W = \lceil (2t - p)\Phi/p\rceil$, with no assumption on the central flights beyond the symmetry
+   `zeno` requires of every table. `zeno` reports $W$ and the
    $\Phi$ it used, and counts the fastest point as certified when the fastest plan takes $W$. When
    neither the other bounds nor $W$ certify it, under (T), the price bound with the weights $-\mu$
    may prove that no plan is faster than the fastest point. The results page measures what
