@@ -9,6 +9,7 @@
 // instances, plus metric instances (--metric; zeno --help).
 #include <zeno/certificate.hpp>
 #include <zeno/flights.hpp>
+#include <zeno/graph.hpp>
 #include <zeno/io.hpp>
 #include <zeno/no_handover.hpp>
 #include <zeno/ns.hpp>
@@ -19,10 +20,12 @@
 
 #include <algorithm>
 #include <fstream>
+#include <iterator>
 #include <iostream>
 #include <map>
 #include <optional>
 #include <ranges>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -89,7 +92,11 @@ check     verify a front certificate (doc/certificate-format.md) and print
           CentralCert.checkPrice_sound_listed. A gap of the kind split is
           closed by a tree of case splits on the numbers of landings in the
           cities, each case by a price bound with charges on the landings
-          (Theorem 8.15), CentralCert.checkSplit_sound_listed
+          (Theorem 8.15), CentralCert.checkSplit_sound_listed. A certificate
+          of version 3 states the front of an instance on a flight graph
+          (doc/graph-format.md), with no assumption: its plans are simulated
+          on the listed flights and its bounds verified on them
+          (Theorem 8.17), GraphCert.check_sound
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -714,6 +721,32 @@ int runFront(const std::vector<std::string>& args)
     return 0;
 }
 
+// zeno check on a certificate of format v3, a front on a flight graph (Theorem 8.17).
+int runCheckGraph(const std::string& text)
+{
+    std::istringstream in(text);
+    const zeno::GraphCertificate cert = zeno::readGraphCertificate(in);
+    const zeno::GraphCertificateCheck report = zeno::checkGraphCertificate(cert);
+    for(const auto& error : report.errors)
+        std::cout << "error: " << error << "\n";
+    if(!report.ok)
+    {
+        std::cout << "certificate rejected\n";
+        return 2;
+    }
+    const auto& g = cert.instance;
+    std::cout << "certificate accepted, assuming nothing\n"
+              << "graph: the " << cert.front.size() << (cert.front.size() == 1 ? " point is" : " points are")
+              << " the Pareto front of all feasible plans on the flight graph of " << g.n << (g.n == 1 ? " city and " : " cities and ")
+              << g.flights.size() << (g.flights.size() == 1 ? " flight" : " flights")
+              << "; every plan flies listed flights with their durations (checked), and " << report.cases
+              << (report.cases == 1 ? " case of a tree of case splits is" : " cases of trees of case splits are")
+              << " closed by price bounds with charges on the landings or on the flights, verified on the graph (checked): none faster than the first point, "
+              << "none faster than a point and cheaper than the one before it, none cheaper than the last point (Proposition 8.16); "
+              << "the Lean checker is proved sound with no assumption on the graph (GraphCert.check_sound, Theorem 8.17)\n";
+    return 0;
+}
+
 int runCheck(const std::vector<std::string>& args)
 {
     if(args.size() != 1)
@@ -721,7 +754,11 @@ int runCheck(const std::vector<std::string>& args)
     std::ifstream file(args.front());
     if(!file)
         throw std::runtime_error("cannot open " + args.front());
-    const zeno::CertificateCheck report = zeno::checkCertificate(zeno::readCertificate(file));
+    const std::string text{std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
+    if(zeno::certificateVersion(text) == "3")
+        return runCheckGraph(text);
+    std::istringstream in(text);
+    const zeno::CertificateCheck report = zeno::checkCertificate(zeno::readCertificate(in));
     for(const auto& error : report.errors)
         std::cout << "error: " << error << "\n";
     if(!report.ok)

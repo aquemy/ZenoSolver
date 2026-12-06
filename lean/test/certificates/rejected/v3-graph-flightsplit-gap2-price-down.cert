@@ -1,0 +1,97 @@
+# Example 8.21 of the theory note (GraphCerts.FlightSplit in Lean): sample 2's instance 20. The gap
+# below the fourth point is closed by a split on the number of flights C_I -> 1, then on the
+# landings in city 1.
+zeno-certificate 3
+graph 3 4 2
+c 1 9 8
+flights 14
+0 1 4
+0 3 2
+0 4 6
+1 0 4
+1 2 4
+1 4 3
+2 1 4
+2 3 2
+3 0 2
+3 2 2
+3 4 1
+4 0 6
+4 1 3
+4 3 1
+front 5
+48 9
+40 11
+32 12
+16 15
+0 18
+plan 1 2
+plane 1 6
+0 3 0 2 4
+3 4 2 3 4
+4 3 3 4 0
+3 0 4 6 0
+0 3 6 8 2
+3 4 8 9 2
+plane 2 6
+0 3 0 2 3
+3 4 2 3 3
+4 3 3 4 0
+3 0 4 6 0
+0 3 6 8 1
+3 4 8 9 1
+plan 2 2
+plane 1 3
+0 3 0 2 4
+3 0 2 4 0
+0 4 4 10 2
+plane 2 8
+0 3 0 2 3
+3 4 2 3 4
+4 3 3 4 0
+3 4 4 5 3
+4 3 5 6 0
+3 0 6 8 0
+0 3 8 10 1
+3 4 10 11 1
+plan 3 2
+plane 1 5
+0 3 0 2 4
+3 4 2 3 4
+4 3 3 4 0
+3 0 4 6 0
+0 4 6 12 2
+plane 2 5
+0 3 0 2 3
+3 4 2 3 3
+4 3 3 4 0
+3 0 4 6 0
+0 4 6 12 1
+plan 4 2
+plane 1 4
+0 3 0 2 4
+3 4 2 3 4
+4 0 3 9 0
+0 4 9 15 2
+plane 2 4
+0 3 0 2 3
+3 4 2 3 3
+4 0 3 9 0
+0 4 9 15 1
+plan 5 2
+plane 1 3
+0 4 0 6 4
+4 0 6 12 0
+0 4 12 18 2
+plane 2 3
+0 4 0 6 3
+4 0 6 12 0
+0 4 12 18 1
+fastest leaf 1 0 6 0 1 33 0 3 13 0 4 20 2 1 20 3 4 7 4 1 13
+lower-bounds 4
+1 leaf 1 0 5 0 1 40 0 3 24 0 4 40 2 1 16 3 4 16
+2 leaf 1 0 6 0 1 16 0 3 16 0 4 28 1 4 11 3 2 1 3 4 12
+3 fbranch 0 1 0 fleaf 1 0 1 0 1 14 6 0 1 15 0 3 8 0 4 16 1 4 1 2 1 7 3 4 8 branch 1 1 fleaf 1 1 1 15 1 0 1 -16 5 0 3 8 0 4 16 1 2 8 1 4 16 3 4 8 leaf 1 1 1 -9 5 0 1 24 0 3 24 0 4 40 1 4 16 3 4 16
+4 leaf 1 0 7 0 1 7 0 3 6 0 4 14 1 2 7 1 4 7 3 2 8 3 4 8
+floor leaf 1 0 0
+end

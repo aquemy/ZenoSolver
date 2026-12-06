@@ -80,6 +80,7 @@ add_library(zeno_core STATIC
     src/zeno/certificate.cpp
     src/zeno/flights.cpp
     src/zeno/forest.cpp
+    src/zeno/graph.cpp
     src/zeno/instance.cpp
     src/zeno/io.cpp
     src/zeno/legacy_input.cpp

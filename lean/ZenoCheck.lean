@@ -2,16 +2,18 @@ import ZenoFront.Checker.Parse
 import ZenoFront.Checker.CheckerOnePlane
 import ZenoFront.Checker.CheckerCentralPrice
 import ZenoFront.Checker.CheckerSplit
+import ZenoFront.Checker.CheckerGraph
 
 /-!
 # `zeno-check`: the Lean checker for front certificates
 
-`lake exe zeno-check FILE` parses a certificate (format v1 or v2), runs the verified checker
+`lake exe zeno-check FILE` parses a certificate (format v1, v2 or v3), runs the verified checker
 (`ZenoFront.Cert.check`, `ZenoFront.Cert2.check`, `ZenoFront.Cert2.checkOdd` for the one-plane
 certificates, whose bounds have the kind `odd`, `ZenoFront.CentralCert.check` for the
 certificates that list central flights, `ZenoFront.CentralCert.checkPrice` for those of them
 that use the kind `price-central`, or `ZenoFront.CentralCert.checkSplit` for a certificate that
-uses the kind `split`, with or without listed central flights), and prints
+uses the kind `split`, with or without listed central flights; `ZenoFront.GraphCert.check` for a
+certificate of format v3, a front on a flight graph), and prints
 
 * `accepted: …` (exit code 0) when the checker returns `true`. By
   `ZenoFront.Cert.check_sound_hub`, the listed points of a v1 certificate are then the exact
@@ -34,7 +36,9 @@ uses the kind `split`, with or without listed central flights), and prints
   is verified on the listed flights). Those of a certificate with a bound of the kind `split`
   are the exact front for every table that satisfies the hub triangles (T), the other listed
   assumptions, and agrees with the listed flights if there are any
-  (`ZenoFront.CentralCert.checkSplit_sound_listed`);
+  (`ZenoFront.CentralCert.checkSplit_sound_listed`). Those of a v3 certificate are the exact
+  front of every feasible plan of its flight graph, with no assumption
+  (`ZenoFront.GraphCert.check_sound`, Theorem 8.17);
 * `rejected: <reason>` (exit code 1) when the certificate is malformed or an obligation fails.
 
 Only the `accepted` verdict is backed by the theorem; the reasons are diagnostics recomputed
@@ -377,6 +381,57 @@ def acceptedSplit (K : CentralCert) : String :=
     landings of the cities: for every central flight table {tables}{agrees}; \
     ZenoFront.CentralCert.checkSplit_sound_listed)"
 
+/-- Why a plan of a v3 certificate is not accepted with its point, if it is not. -/
+def planReasonGraph {n t p : ℕ} (U : FlightGraph n) (c : Fin n → ℕ) (i : ℕ) (P : Plan n t p)
+    (x : ℕ × ℕ) : Option String :=
+  match (List.finRange p).find? (fun k => !planeOKDur U (P k)) with
+  | some k => some s!"plan {i + 1}: plane {k.val + 1} does not fly a route of listed flights, with \
+      their durations, from C_I at time 0 to C_G"
+  | none =>
+    match (List.finRange t).find? (fun π => !paxOK P π) with
+    | some π => some s!"plan {i + 1}: passenger {π.val + 1} cannot follow its legs from C_I \
+        to C_G"
+    | none =>
+      if planCost c P != x.1 || planMakespan P != x.2 then
+        some s!"plan {i + 1} has cost {planCost c P} and makespan {planMakespan P}, \
+          not {x.1} and {x.2}"
+      else none
+
+/-- The failed obligations of a v3 certificate (`GraphCert.check`). -/
+def reasonsGraph (K : GraphCert) : Array String := Id.run do
+  let mut errs : Array String := #[]
+  if !K.headerOK then
+    errs := errs.push "the header needs p ≥ 1, flights between the locations 0..n+1, no ordered \
+      pair listed twice, and one plan per point"
+  if K.front.isEmpty then
+    errs := errs.push "the front is empty"
+  if !strictlyMonotone K.front then
+    errs := errs.push "the points are not strictly increasing in makespan and decreasing in cost"
+  for ((P, x), i) in (K.plans.zip K.front).zipIdx do
+    if let some why := planReasonGraph K.graph K.c i P x then
+      errs := errs.push why
+  if !errs.isEmpty then return errs
+  if !K.fastestOK then
+    errs := errs.push s!"fastest point: the tree does not rule out plans of makespan at most \
+      {(K.front.head?.map (·.2)).getD 0 - 1} (a case whose walk or route inequalities fail, \
+      whose denominator is 0, or whose charge is positive on a city without an upper end, has \
+      bound 0)"
+  if K.gaps.length + 1 != K.front.length then
+    errs := errs.push "one lower bound per gap is required"
+  else
+    for (((x, y), g), i) in ((K.front.zip K.front.tail).zip K.gaps).zipIdx do
+      let b := K.gapBound g y.2
+      if !decide ((x.1 : WithTop ℕ) ≤ b) then
+        errs := errs.push s!"gap {i + 1}: the bound {showBound b} is below the cost {x.1} (the \
+          least bound of its cases; a case whose walk or route inequalities fail, whose \
+          denominator is 0, or whose charge is positive on a city without an upper end, has \
+          bound 0)"
+  if !K.floorOK then
+    let b := gTreeBound K.graph K.c K.t K.p none K.priceMu (LandBox.all K.n) K.floor
+    errs := errs.push s!"floor: the bound without time {showBound b} is below the cost \
+      {(K.front.getLast?.map (·.1)).getD 0}"
+  return errs
+
 def main (args : List String) : IO UInt32 := do
   let [file] := args | do
     IO.eprintln "usage: zeno-check FILE"
@@ -487,6 +542,17 @@ def main (args : List String) : IO UInt32 := do
         the listed central flights; ZenoFront.CentralCert.check_sound_listed)"
       return 0
     IO.println s!"rejected: {(reasonsC K).getD 0 "an obligation fails"}"
+    return 1
+  | .ok (.v3 K) =>
+    if K.check then
+      let cases := K.fastest.leaves + (K.gaps.map SplitTree.leaves).sum + K.floor.leaves
+      let cities := if K.n == 1 then "city" else "cities"
+      IO.println s!"accepted: the {K.front.length} points are the Pareto front of all feasible \
+        plans of the flight graph (version 3, {K.n} {cities}, {K.flights.length} flights, \
+        {K.gaps.length} gap(s), {cases} case(s) in the trees of the bounds: no assumption; \
+        ZenoFront.GraphCert.check_sound)"
+      return 0
+    IO.println s!"rejected: {(reasonsGraph K).getD 0 "an obligation fails"}"
     return 1
   | .ok (.v1 C) =>
     if C.check then

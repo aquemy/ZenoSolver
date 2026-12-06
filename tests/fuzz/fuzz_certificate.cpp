@@ -6,6 +6,7 @@
 // given on the command line (or found in the directories given) through the
 // same entry point, which CTest runs on the seed corpus on every platform.
 #include <zeno/certificate.hpp>
+#include <zeno/graph.hpp>
 
 #include <algorithm>
 #include <cstddef>
@@ -14,9 +15,52 @@
 #include <stdexcept>
 #include <string>
 
+namespace
+{
+/// Format v3, a front on a flight graph: the reader and the checker of zeno/graph.hpp.
+int testGraphCertificate(const std::string& text)
+{
+    std::istringstream in(text);
+    zeno::GraphCertificate cert;
+    try
+    {
+        cert = zeno::readGraphCertificate(in);
+    }
+    catch(const std::runtime_error&)
+    {
+        return 0; // rejected input: fine
+    }
+    // Keep each run fast: every leaf runs a dynamic program over the times 0..level.
+    const auto& g = cert.instance;
+    if(g.n > 8 || g.t > 12 || g.p > 12 || cert.front.size() > 64 || g.flights.size() > 100)
+        return 0;
+    const auto leaves = [](const auto& self, const zeno::SplitTree& node) -> std::uint64_t {
+        if(node.leaf)
+            return 1;
+        std::uint64_t count = 0;
+        for(const zeno::SplitTree& child : node.children)
+            count += self(self, child);
+        return count;
+    };
+    std::uint64_t trees = leaves(leaves, cert.fastest) + leaves(leaves, cert.floor);
+    for(const auto& tree : cert.gaps)
+        trees += leaves(leaves, tree);
+    std::uint64_t makespan = 0;
+    for(const auto& point : cert.front)
+        makespan = std::max<std::uint64_t>(makespan, static_cast<std::uint64_t>(point.makespan));
+    if((makespan + 1) * (g.flights.size() + 10) * trees > 20'000'000)
+        return 0;
+    (void)zeno::checkGraphCertificate(cert);
+    return 0;
+}
+} // namespace
+
 extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size)
 {
-    std::istringstream in(std::string(reinterpret_cast<const char*>(data), size));
+    const std::string text(reinterpret_cast<const char*>(data), size);
+    if(zeno::certificateVersion(text) == "3")
+        return testGraphCertificate(text);
+    std::istringstream in(text);
     zeno::Certificate cert;
     try
     {
