@@ -42,6 +42,13 @@ target_compile_definitions(ut-graph PRIVATE ZS_LEAN_CERTIFICATES="${PROJECT_SOUR
 add_test(NAME ut-graph COMMAND ut-graph)
 set_tests_properties(ut-graph PROPERTIES TIMEOUT 600)
 
+# zeno graph at the command line: the front of the instance of Example 8.18 with a flight between
+# the hubs, its certificate written and accepted by zeno check.
+add_test(NAME graph/certificate
+    COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:zeno> -DGRAPH=${CMAKE_CURRENT_SOURCE_DIR}/graph/hubflight.graph
+            -DCERT=${CMAKE_CURRENT_BINARY_DIR}/certificates/graph-hubflight.cert -P ${CMAKE_CURRENT_SOURCE_DIR}/graph/checkGraph.cmake)
+set_tests_properties(graph/certificate PROPERTIES LABELS "certificate" TIMEOUT 300)
+
 # The front without hand-over (Theorems 5.17 and 6.11): against an enumeration
 # of the odd partitions, with checked plans that fly crossings only.
 add_executable(ut-no-handover ut-no-handover.cpp)

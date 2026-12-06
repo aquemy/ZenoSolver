@@ -120,7 +120,7 @@ def results() -> None:
     (SITE / "_results-instances.md").write_text("\n".join(rows) + "\n")
 
     # the Lean checker on its own test sets
-    sets = [("zeno-check", "test certificates (`lean/test/certificates`, versions 1 and 2)"),
+    sets = [("zeno-check", "test certificates (`lean/test/certificates`, versions 1, 2 and 3)"),
             ("zeno-check-v2", "version 2 certificates of random non-symmetric instances"),
             ("zeno-check-many-cities", "certificates whose cities all survive the dominance merge")]
     def verdicts(b: list[dict]) -> str:

@@ -1,8 +1,10 @@
 // Instances on a flight graph and their certificates, format v3 (zeno/graph.hpp): the readers
-// and writers, the simulation on a graph, the bounds of the trees, and the verdicts of the
-// reference checker on the Lean test certificates of the format, which the Lean checker
-// (GraphCert.check, lean/test/run.sh) gives too.
+// and writers, the simulation on a graph, the bounds of the trees, the verdicts of the reference
+// checker on the Lean test certificates of the format, which the Lean checker (GraphCert.check,
+// lean/test/run.sh) gives too, and the solver (zeno/graph_solve.hpp) on the instances of the
+// examples, whose fronts their certificates state.
 #include <zeno/graph.hpp>
+#include <zeno/graph_solve.hpp>
 
 #include <cstdlib>
 #include <filesystem>
@@ -175,6 +177,37 @@ void testLeanCertificates()
         }
     check(seen >= 140, "the Lean test certificates of format v3 are found: " + std::to_string(seen));
 }
+/// The solver on the instances of the five examples (Examples 8.18 and 8.21 of the theory note):
+/// the front of each certificate, exact, with a certificate that the checker accepts.
+void testSolve()
+{
+    for(const char* name : {"path", "oneway", "hubflight", "split", "flightsplit"})
+    {
+        std::ifstream file(std::filesystem::path(ZS_LEAN_CERTIFICATES) / "accepted" / ("v3-graph-" + std::string(name) + ".cert"));
+        const zeno::GraphCertificate given = zeno::readGraphCertificate(file);
+        const zeno::GraphSolveResult r = zeno::solveGraph(given.instance);
+        check(r.front == given.front, std::string(name) + ": the solver finds the front of the certificate");
+        check(r.exact && r.certificate && zeno::checkGraphCertificate(*r.certificate).ok, std::string(name) + ": the front is exact, with an accepted certificate");
+        check(r.rejected == 0, std::string(name) + ": no plan is rejected by the simulation");
+        for(std::size_t i = 0; i < r.plans.size(); ++i)
+        {
+            const zeno::PlanCheck sim = zeno::checkGraphPlan(given.instance, r.plans[i]);
+            check(sim.ok && sim.cost == r.front[i].cost && sim.makespan == r.front[i].makespan, std::string(name) + ": every plan has its point");
+        }
+    }
+    // Without the thread configurations and without the closure, nothing is found, and nothing is claimed.
+    std::ifstream file(std::filesystem::path(ZS_LEAN_CERTIFICATES) / "accepted" / "v3-graph-path.cert");
+    zeno::GraphSolveOptions none;
+    none.threads = false;
+    none.closure = false;
+    const zeno::GraphSolveResult r = zeno::solveGraph(zeno::readGraphCertificate(file).instance, none);
+    check(r.front.empty() && !r.exact, "no source of plans: an empty front, not exact");
+    // A graph with no route back from C_G and t > p has no plan.
+    zeno::GraphInstance g = parseInstance(kHubFlight);
+    std::erase_if(g.flights, [](const zeno::GraphFlight& f) { return f.from == 2; });
+    const zeno::GraphSolveResult none2 = zeno::solveGraph(g);
+    check(none2.front.empty() && !none2.exact, "no way back from C_G: no plan");
+}
 } // namespace
 
 int main()
@@ -183,6 +216,7 @@ int main()
     testSimulation();
     testBounds();
     testLeanCertificates();
+    testSolve();
     if(failures > 0)
     {
         std::cerr << failures << " failure(s)\n";
