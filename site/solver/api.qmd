@@ -195,7 +195,8 @@ for it, and `addCost(a, b)` is saturating addition.
   computed for the gap: `relaxed` and `roles` always, the Lagrangian bound, the balanced program and
   the search when they ran. `run`, `runPoint` and `centralFlights` describe the run configurations
   of $t = p + 1$ ([command line](cli.qmd#run-configurations)), `thread` and `threadPoint` the
-  search of the thread configurations of $t \ge p + 2$ ([command line](cli.qmd#thread-configurations)).
+  search of the thread configurations of $t \ge p + 2$ ([command line](cli.qmd#thread-configurations));
+  a thread there is the path of one empty seat from $C_G$ back to $C_I$, not a thread of execution.
 
 `GapProof`
 : `Relaxed` (lemma R with role weight $\min(2d, 2\bar d)$: no assumption on central flights),
