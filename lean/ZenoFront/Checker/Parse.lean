@@ -6,16 +6,23 @@ module
 
 public import ZenoFront.Checker.CheckerV2
 public import ZenoFront.Checker.CheckerCentral
+public import ZenoFront.Checker.CheckerGraph
 
 /-!
-# Parser for certificate formats v1 and v2 (untrusted)
+# Parser for certificate formats v1, v2 and v3 (untrusted)
 
-Reads the text format of `doc/certificate-format.md` into a `Cert` (v1) or a `Cert2` (v2),
-mirroring `readCertificate`
-in `src/zeno/certificate.cpp`: blank lines and lines starting with `#` are ignored, tokens are
-separated by white space, numbers are non-negative integers written with decimal digits only (no
-sign, no `_`), plans, planes and gaps are listed in order, and nothing may follow `end`. An
-assumption other than `S`, `A1`, `A1|AD`, `A1-NS`, `T+AL`, `T` and `H` is rejected.
+Reads the text format of `doc/certificate-format.md` into a `Cert` (v1), a `Cert2` (v2) or a
+`GraphCert` (v3, a front on a flight graph), mirroring `readCertificate` in
+`src/zeno/certificate.cpp` and `readGraphCertificate` in `src/zeno/graph.cpp`: blank lines and
+lines starting with `#` are ignored, tokens are separated by white space, numbers are
+non-negative integers written with decimal digits only (no sign, no `_`), plans, planes and gaps
+are listed in order, and nothing may follow `end`. An assumption other than `S`, `A1`, `A1|AD`,
+`A1-NS`, `T+AL`, `T` and `H` is rejected.
+
+A v3 certificate is read with the limits of the C++ reader: no number above `2^36`, and `n`, `t`
+and `p` at most `100000`; the prices of its trees may name any pair of locations (a flight of a
+graph may join the hubs, or a location to itself). The tests of its header (`p ≥ 1`, the
+locations of the flights, no ordered pair twice) are the checker's (`GraphCert.headerOK`).
 
 The parser is **not** part of the verified statement: `Cert.check_sound` is about the `Cert`
 value. A wrong parser could make the checker verify a different front than the file's. It is
@@ -165,8 +172,10 @@ def takeToks (num k : ℕ) (toks : List String) : ParseM (List String × List St
 `<city> <charge>` (cities `1..n`, each at most once), `<k>` and `k` triples `<from> <to> <price>`
 as for `price`; or `branch <city> <k>` and two trees, for the plans with at most `k` landings in
 the city and for those with at least `k + 1`. `fuel` bounds the depth of the recursion; the
-caller gives the number of tokens. As the C++ reader. -/
-def splitTree (n num : ℕ) : ℕ → List String → ParseM (SplitTree × List String)
+caller gives the number of tokens. With `anyPair` (format v3) a price may name any pair of
+locations; otherwise a pair of hubs is rejected. As the C++ reader. -/
+def splitTree (n num : ℕ) (anyPair : Bool := false) :
+    ℕ → List String → ParseM (SplitTree × List String)
   | 0, _ => throw s!"certificate, line {num}: a split bound ends too early"
   | fuel + 1, toks => do
     match toks with
@@ -196,7 +205,7 @@ def splitTree (n num : ℕ) : ℕ → List String → ParseM (SplitTree × List 
       for (a, b, _) in prices do
         if a > n + 1 || b > n + 1 then
           throw s!"certificate, line {num}: unknown location in a price"
-        if (a == 0 || a == n + 1) && (b == 0 || b == n + 1) then
+        if !anyPair && (a == 0 || a == n + 1) && (b == 0 || b == n + 1) then
           throw s!"certificate, line {num}: a price names {a} {b}, which is not a flight"
       if !(prices.map fun (a, b, _) => (a, b)).Nodup then
         throw s!"certificate, line {num}: a flight has two prices"
@@ -207,8 +216,8 @@ def splitTree (n num : ℕ) : ℕ → List String → ParseM (SplitTree × List 
       if x < 1 || x > n then
         throw s!"certificate, line {num}: a branch names city {x}, not one of 1..{n}"
       let k ← number num (hd.getD 1 "")
-      let (low, rest) ← splitTree n num fuel rest
-      let (high, rest) ← splitTree n num fuel rest
+      let (low, rest) ← splitTree n num anyPair fuel rest
+      let (high, rest) ← splitTree n num anyPair fuel rest
       return (.branch (x - 1) k low high, rest)
     | [] => throw s!"certificate, line {num}: a split bound ends too early"
     | _ => throw s!"certificate, line {num}: a split bound is made of 'leaf' and 'branch'"
@@ -218,7 +227,7 @@ def splitKind (n num : ℕ) (toks : List String) : ParseM Kind2 := do
   match toks with
   | lvl :: rest =>
     let level ← number num lvl
-    let (tree, after) ← splitTree n num (rest.length + 1) rest
+    let (tree, after) ← splitTree n num false (rest.length + 1) rest
     if !after.isEmpty then
       throw s!"certificate, line {num}: unexpected values after a split bound"
     return .split level tree
@@ -260,12 +269,13 @@ def gap2 (n : ℕ) (i : ℕ) : ParseM Kind2 := do
     | .work => throw s!"certificate, line {num}: unknown lower bound 'work'"
     | k => return k
 
-/-- A parsed certificate of either version; `v2c` is a version 2 certificate that lists central
-flights (a `central` block). -/
+/-- A parsed certificate of any version; `v2c` is a version 2 certificate that lists central
+flights (a `central` block), `v3` a certificate of a front on a flight graph. -/
 inductive AnyCert where
   | v1 (C : Cert)
   | v2 (C : Cert2)
   | v2c (K : CentralCert)
+  | v3 (K : GraphCert)
 
 /-- A city `1..n` of a `central` entry. -/
 def city (n : ℕ) (num v : ℕ) : ParseM (Fin n) :=
@@ -293,10 +303,79 @@ def centralBlock (n : ℕ) : ParseM (List (Fin n × Fin n × ℕ)) := do
 /-- The assumptions a certificate may list (`doc/certificate-format.md`). -/
 def knownAssumptions : List String := ["S", "A1", "A1|AD", "A1-NS", "T+AL", "T", "H"]
 
+/-- The largest number a v3 certificate may hold (the limit of the C++ reader). -/
+def maxValue3 : ℕ := 2 ^ 36
+
+/-- Every number of a v3 certificate (a token of digits, after an optional `-`) is at most
+`2 ^ 36`, as the C++ reader requires. -/
+def valuesInRange : ParseM Unit := do
+  for (num, toks) in ← get do
+    for tok in toks do
+      let digits := match tok.toList with
+        | '-' :: cs => cs
+        | cs => cs
+      if isDigits digits then
+        if (String.ofList digits).toNat! > maxValue3 then
+          throw s!"certificate, line {num}: value {tok} exceeds the limit 2^36 of this reader"
+
+/-- A tree on the rest of a line, after its first `skip` tokens: the whole line. -/
+def wholeTree (n num skip : ℕ) (toks : List String) : ParseM SplitTree := do
+  let rest := toks.drop skip
+  if rest.isEmpty then throw s!"certificate, line {num}: a bound lists a tree"
+  let (tree, after) ← splitTree n num true (rest.length + 1) rest
+  if !after.isEmpty then
+    throw s!"certificate, line {num}: unexpected values after a tree"
+  return tree
+
+/-- A version 3 certificate, after its first line: `graph n t p`, the line `c`, `flights k` and
+`k` lines `from to duration`, `front r` and `r` points, `r` plans, `fastest <tree>`,
+`lower-bounds g` and `g` lines `i <tree>`, `floor <tree>`, `end`. -/
+def graphCert : ParseM GraphCert := do
+  valuesInRange
+  let (num, head) ← nextLine "graph" (some 4)
+  let n ← number num (head.getD 1 "")
+  let t ← number num (head.getD 2 "")
+  let p ← number num (head.getD 3 "")
+  if n > 100000 || t > 100000 || p > 100000 then
+    throw s!"certificate, line {num}: n, t and p are limited to 100000 by this reader"
+  let c ← numbers "c" n
+  let (num, fh) ← nextLine "flights" (some 2)
+  let k ← number num (fh.getD 1 "")
+  let flights ← (List.range k).mapM fun _ => do
+    let (num, toks) ← nextLine "" (some 3)
+    let v ← toks.mapM (number num)
+    match v with
+    | [a, b, δ] => return (a, b, δ)
+    | _ => throw s!"certificate, line {num}: expected 3 numbers"
+  let (num, frontHead) ← nextLine "front" (some 2)
+  let r ← number num (frontHead.getD 1 "")
+  let front ← (List.range r).mapM fun _ => do
+    let (num, toks) ← nextLine "" (some 2)
+    return (← number num (toks.getD 0 ""), ← number num (toks.getD 1 ""))
+  let plans ← (List.range r).mapM (plan n t p)
+  let (num, toks) ← nextLine "fastest" none
+  let fastest ← wholeTree n num 1 toks
+  let (num, gapHead) ← nextLine "lower-bounds" (some 2)
+  let g ← number num (gapHead.getD 1 "")
+  let gaps ← (List.range g).mapM fun i => do
+    let (num, toks) ← nextLine "" none
+    if (← number num (toks.getD 0 "")) != i + 1 then
+      throw s!"certificate, line {num}: lower bounds must be listed in order"
+    wholeTree n num 1 toks
+  let (num, toks) ← nextLine "floor" none
+  let floor ← wholeTree n num 1 toks
+  let _ ← nextLine "end" (some 1)
+  if !(← get).isEmpty then throw "certificate: content after 'end'"
+  return { n, t, p, flights
+           c := fun i => c.getD i.val 0
+           front, plans, fastest, gaps, floor }
+
 /-- A whole certificate. -/
 def anyCert : ParseM AnyCert := do
   let (num, header) ← nextLine "zeno-certificate" (some 2)
   let version := header.getD 1 ""
+  if version == "3" then
+    return .v3 (← graphCert)
   if version != "1" && version != "2" then
     throw s!"certificate, line {num}: unsupported version {version}"
   let (num, head) ← nextLine "instance" (some 4)
@@ -367,6 +446,7 @@ def parseCert (text : String) : Except String Cert :=
   | .ok (.v1 C) => .ok C
   | .ok (.v2 _) => .error "certificate: version 2, expected version 1"
   | .ok (.v2c _) => .error "certificate: version 2, expected version 1"
+  | .ok (.v3 _) => .error "certificate: version 3, expected version 1"
   | .error e => .error e
 
 end ZenoFront
