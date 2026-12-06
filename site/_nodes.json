@@ -545,6 +545,27 @@
 "class": "ok",
 "where": "§5"
 },
+"Theorem 5.44": {
+"anchor": "node-theorem-5-44",
+"title": "Theorem 5.44 (the number of thread configurations)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.45": {
+"anchor": "node-theorem-5-45",
+"title": "Theorem 5.45 (the number of thread configurations on a flight graph)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Example 5.46": {
+"anchor": "node-example-5-46",
+"title": "Example 5.46 (sizes of the lists)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",

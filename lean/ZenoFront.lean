@@ -102,3 +102,5 @@ public import ZenoFront.Examples.GraphThreads
 public import ZenoFront.Threads.GraphPrecedence
 public import ZenoFront.Threads.GraphFinite
 public import ZenoFront.Examples.GraphFronts
+public import ZenoFront.Threads.Count
+public import ZenoFront.Examples.ThreadCounts

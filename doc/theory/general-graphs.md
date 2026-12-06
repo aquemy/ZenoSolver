@@ -31,8 +31,8 @@ that reduction.
   the proof of Theorem 5.24(b) up to its last step: where that proof replaces the way of a plane by one direct
   flight, which is the only place where it uses (AΔ), the way is kept and its closed parts are removed. The proof
   is written here (§4) and **is machine-checked** (§10; Theorems 5.35 and 5.36 and Corollary 5.37 of the note),
-  for $t = p + r$, under the weaker hypothesis of Remark 4.6; the count of the family and the sentence on the
-  existence of a plan in Corollary 4.3 are not. Theorem 5.24(b) is the case of a clique under (AΔ) (Corollary
+  for $t = p + r$, under the weaker hypothesis of Remark 4.6; the sentence on the existence of a plan in
+  Corollary 4.3 is not, and its count is machine-checked in another form (Theorem 5.45 of the note, §10.5). Theorem 5.24(b) is the case of a clique under (AΔ) (Corollary
   4.4, machine-checked too).
 * **By reduction, for the makespan: yes.** With costs 0, the least makespan of $U$, and the set of its makespans,
   are those of its *metric closure*, the clique on the same locations whose flight $a \to b$ lasts the
@@ -66,7 +66,7 @@ on the graph, and no configuration better than the flow model. They are evidence
 | Definition 4.1: thread configurations on a flight graph | — | definition |
 | Theorem 4.2(a): a configuration with a timetable is a plan | none | **machine-checked** (Theorem 5.35 of the note, `GThreadConfig.exists_plan`; §10); 1,000 random configurations simulated |
 | Theorem 4.2(b): every plan with $t = p + r$ is weakly dominated by a configuration on $U$, whose flights are among the plan's legs | flights at least 1; $c \ge 0$ | **machine-checked** with "landings among the plan's landings" (Theorem 5.36 of the note, `GFeasible.exists_gThreadConfig`, under the weaker hypothesis of Remark 4.6); "flights among the plan's legs" is proved on paper only; checked on 670 least makespans, 698 points of fronts, 4,629 reduced plans |
-| Corollary 4.3: the front of $U$ for $t = p + r$ is the Pareto set of a finite list | the same | **machine-checked**: $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$ and its forms (Corollary 5.37 of the note), and the finite list with the front computed from it (Theorem 5.42 of the note, §10.4); the count of the list and "a plan exists iff" are proved on paper only |
+| Corollary 4.3: the front of $U$ for $t = p + r$ is the Pareto set of a finite list | the same | **machine-checked**: $\mathcal F_U = \mathrm{Min}\,\mathcal T_U$ and its forms (Corollary 5.37 of the note), and the finite list with the front computed from it (Theorem 5.42 of the note, §10.4), and a bound on its length (Theorem 5.45 of the note, §10.5); "a plan exists iff" and the bound $\sigma_n$ on the simple paths are proved on paper only |
 | Corollary 4.4: Theorem 5.24(b) of the note is the case of a network under (AΔ) | — | **machine-checked** (Corollary 5.38 of the note, `GThreadConfig.exists_threadConfig`), under (W) of Theorem 5.32 |
 | The reduction $f$ of arXiv:2304.14659 §2.4 | — | false (Example 5.9 of the note); its front is above that of $U$ at 4 of 192 cases, never below |
 | A clique with one flight per pair and a cost per flight, exact and metric | — | impossible on Example 6.1 (by hand and by enumeration of the 256 cliques) |
@@ -369,7 +369,12 @@ cost at most $C$ and makespan at most $M$ iff some thread configuration on $U$ h
 of latest arrival at most $M$. The list is finite: with $\sigma_n = \sum_{k=0}^{n} n!/(n - k)!$, an upper bound on
 the number of simple paths between two locations, there are at most $\sigma_n$ routes, each with at most $n + 1$
 flights, at most $\binom{\sigma_n + r - 1}{r}$ lists of routes, finitely many dealings of at most $r(n + 1)$
-flights into $p$ ordered blocks, and at most $\sigma_n$ paths for each of the at most $r(n + 1) + p$ ways. In
+flights into $p$ ordered blocks, and at most $\sigma_n$ paths for each of the at most $r(n + 1) + p$ ways.
+Explicitly, for $p \ge 1$ and $F = r(n + 1)$: $F$ flights have $F!$ orders and an order is cut into $p$ consecutive
+blocks in $\binom{F + p - 1}{p - 1}$ ways, so, with $\sigma$ the number of return routes of $U$ and $\omega$ the
+largest number of simple paths of $U$ between two locations, the list has at most $\sigma^{\,r}\, F!\,\binom{F
++ p - 1}{p - 1}\, \omega^{F + p}$ configurations, where $\sigma \le \omega \le \sigma_n$ (Theorem 5.45 of the
+note). In
 particular, for $p \ge 1$, $U$ has a plan iff it has a route from $C_I$ to $C_G$ and, when $r \ge 1$, one from $C_G$
 to $C_I$.
 
@@ -916,7 +921,8 @@ passengers of Theorem 4.2(a) with several ways without flight in a row are check
 **Open points.**
 
 1. Theorem 4.2 in Lean: done (§10). Left on paper: the flights of the configuration as legs of the plan (Lean
-   has the landings), the count of Corollary 4.3 and its sentence on the existence of a plan. The list of the
+   has the landings), the sentence of Corollary 4.3 on the existence of a plan, and $\omega \le \sigma_n$ in its
+   count (the rest of the count is done, §10.5). The list of the
    family that the kernel evaluates (G7 and G8 of §7) is done (§10.4).
 2. Zero durations: Remark 4.6 is machine-checked and not tested by data; with a closed walk of flights of
    duration 0 Theorem 4.2(b) is open, as on the clique.
@@ -1008,7 +1014,8 @@ inequality of multisets of cities: the landings of the configuration are differe
 
 * $t = p + r$ with $r \ge 0$ is in the types (`Plan n (p + r) p`); $t < p$ is not covered. No statement asks
   $p \ge 1$: with $p = 0$ there is no plan and no configuration unless $r = 0$. The sentence of Corollary 4.3 on
-  the existence of a plan (which needs $p \ge 1$) and the count of the family are not formalised.
+  the existence of a plan (which needs $p \ge 1$) is not formalised; the count of the family was not when the
+  three pull requests were merged, and is now Theorem 5.45 of the note (§10.5).
 * Flights from a location to itself are allowed in `U` and in a plan. A configuration uses none (its routes and
   its ways repeat no location); the proof of (b) deletes the legs from a location to itself first.
 * (b) is proved under `U.ZeroAcyclic` (Remark 4.6), so Theorem 4.2(b) under (P) is a corollary.
@@ -1047,7 +1054,7 @@ otherwise. The extraction (`exists_ways_of_isRoute`, `ThreadSys.OK.exists_gThrea
 * "The flights of the configuration are, with their origins and destinations, different legs of the plan"
   (Theorem 4.2(b)), and with it the sentence on a cost per flight after Example 4.5. Lean proves the
   consequence that the theorem uses: the landings of the configuration form a sub-multiset of the plan's.
-* The count of Corollary 4.3 and "for $p \ge 1$, $U$ has a plan iff …".
+* "For $p \ge 1$, $U$ has a plan iff …" (Corollary 4.3). Its count is now in Lean in an explicit form (§10.5).
 * Finiteness as a computed list was on paper when the three pull requests were merged; it is now in Lean
   (§10.4: G7 and G8 of §7).
 * §§2, 3 and 6 (the closure, the reductions).
@@ -1121,7 +1128,31 @@ every use, so its cost is exponential in the number of rounds, the number of arc
 limit is in the way the table is defined more than in the size of the list. A table kept as a list and proved
 equal to the function would remove it.
 
-**What stays on paper** after this pull request: the count of Corollary 4.3 and its sentence on the existence
-of a plan; "the flights of the configuration are legs of the plan"; §§2, 3 and 6; $t < p$; a closed walk of
-flights of duration 0. That a return route of the list is a simple path from $C_G$ to $C_I$ is plain from the
-definition and is not a Lean theorem.
+**What stays on paper** after this pull request: the count of Corollary 4.3 (done next, §10.5) and its
+sentence on the existence of a plan; "the flights of the configuration are legs of the plan"; §§2, 3 and 6; $t
+< p$; a closed walk of flights of duration 0.
+
+### 10.5 The size of the family
+
+A fifth pull request counts the lists (`Threads/Count.lean`; Theorems 5.44 and 5.45 and Example 5.46 of the
+note).
+
+| Statement | Lean | In the note |
+|---|---|---|
+| A return route of the list is a simple path of $U$ from $C_G$ to $C_I$; $\sigma \le \omega$; $\sigma \le \rho_n + 1 = \sigma_n$ | `GThreadConfig.isWay_of_mem_routeLists`, `GThreadConfig.length_routeLists_le_maxWays`, `GThreadConfig.length_routeLists_le` | Theorem 5.45(a) |
+| The count of Corollary 4.3, explicit: $\lvert\mathcal L_U\rvert \le \sigma^r\, F!\,\binom{F + p - 1}{p - 1}\,\omega^{F + p}$, $F = r(n + 1)$, $p \ge 1$ | `GThreadConfig.length_enum_le`, `GThreadConfig.length_enum_le_maxWays` | Theorem 5.45(b) |
+| The computed front has at most $\lvert\mathcal L_U\rvert$ points | `length_gThreadFront_le` | Theorem 5.45(c) |
+| On the path of Example 5.9 the bound is the length of the list (6, 24, 60 for one route and one, two, three planes) | `ThreadCounts.Path.bound_eq` | Example 5.46(c) |
+
+Here $\sigma$ is the number of return routes of $U$ and $\omega$ the largest number of simple paths of $U$
+between two locations, both computable (`GThreadConfig.routeLists`, `GThreadConfig.maxWays`). The count of
+Corollary 4.3 was right; it left the dealings into blocks uncounted, and the explicit bound is added to its
+statement. Not in Lean: $\omega \le \sigma_n$ (the count of the corollary in terms of $n$ alone); that every
+simple path from $C_G$ to $C_I$ is a listed route, which the bound does not need; an exact count of $\mathcal
+L_U$, the number of simple paths depending on the ends. Sizes, by evaluation of the lists, for $p = 1, 2, 3$
+and $r = 1$, then $r = 2$: the path, 6, 24, 60 and 720, 5,040, 20,160; Example 4.5's graph, 16, 96, 384 and
+592, 6,240, 38,784; the directed graph of Example 5.43(c) of the note, 4, 12, 24 and 74, 390, 1,212.
+
+**What stays on paper** after this one: the sentence of Corollary 4.3 on the existence of a plan; $\omega \le
+\sigma_n$; "the flights of the configuration are legs of the plan"; §§2, 3 and 6; $t < p$; a closed walk of
+flights of duration 0.

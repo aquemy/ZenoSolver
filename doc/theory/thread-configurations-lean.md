@@ -31,6 +31,14 @@ computable list of the configurations and the computed front (`ThreadConfig.enum
 evaluated by the kernel (`ThreadExamples.Shuttle.isParetoFront_one`). In the note: Definition 5.26, Theorems
 5.27 and 5.28, Example 5.29. The parts of this document written before say "later" or "not planned" for them.
 
+**Machine-checked since (2026-12-06), the counts of Corollary 3.3:** the number $\rho_n$ of routes, the number
+of cuts of a list into blocks, the exact length of the list of the configurations and an explicit bound on it
+(`ThreadConfig.length_routeLists`, `length_splits`, `ThreadConfig.length_enum`, `ThreadConfig.length_enum_le`,
+`length_threadFront_le`, in `Threads/Count.lean`). In the note: Theorem 5.44 and Example 5.46. The precedence
+graph is now proved once for the configurations on a network and on a flight graph
+(`Threads/BlockSystem.lean`; Definition 5.40 and Theorem 5.41 of the note); the declarations of
+`Threads/Precedence.lean` keep their names and statements.
+
 **Flights of duration 0 (2026-12-05).** `Network.Positive` is weakened to `Network.ZeroAcyclic`: the flights of
 duration 0 between two different locations form no closed walk (Theorem 5.30 of the note,
 `Feasible.exists_threadConfig_of_zeroAcyclic` and the forms of the corollary with the same suffix). The field

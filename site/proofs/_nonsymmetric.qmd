@@ -4293,8 +4293,7 @@ front is a minimal point of $\mathcal T$, and the configuration with the route $
 C_I$, the blocks $(e_3, e_1)$ and $(e_2)$ and the connection through city 2 has makespan 8 and cost
 15, as the kernel decides. The corollary describes the front by a finite family for given $n$, $p$
 and $r$ only up to the choice of the timetable; Theorems 5.27 and 5.28 below remove that choice and
-list the family. The counts of the working paper are not formalised, and no algorithm for the solver
-is derived here.
+list the family, and Theorem 5.44 counts it. No algorithm for the solver is derived here.
 
 ```{=html}
 </details>
@@ -4749,8 +4748,9 @@ to a list of pairwise incomparable points. (c) Corollary 5.25. $\square$
 :::
 
 The numbers of the working paper (its Corollary 3.3: $\rho_n = \sum_{k=1}^{n} n!/(n-k)!$ routes, at
-most $\binom{\rho_n + r - 1}{r}$ lists of routes up to their order) are not formalised; $\mathcal L$
-has $\rho_n^r$ lists of routes, in every order.
+most $\binom{\rho_n + r - 1}{r}$ lists of routes up to their order) are the subject of Theorem 5.44,
+which gives the length of $\mathcal L$ and an explicit bound; $\mathcal L$ has $\rho_n^r$ lists of
+routes, in every order.
 
 ```{=html}
 </details>
@@ -6272,8 +6272,8 @@ under (T) alone, or with no triangle hypothesis, the front of a network for $t =
 thread configurations whose ways are simple paths. Whether the smaller family of Definition 5.23 gives
 the front under (T) alone stays open. The family of Definition 5.34 is finite for given $U$, $p$ and $r$ (a simple path has at
 most $n + 1$ flights): Theorem 5.42 lists it and computes the front of a flight graph from the list,
-as Theorem 5.28 does for a network, and Example 5.43 evaluates three fronts by the kernel. No count of
-the family is formalised.
+as Theorem 5.28 does for a network, and Example 5.43 evaluates three fronts by the kernel. Theorem
+5.45 bounds the size of the list.
 
 ```{=html}
 </details>
@@ -7134,11 +7134,11 @@ Corollary 5.37. $\square$
 
 A return route of $U$ is a simple path of $U$ from $C_G$ to $C_I$: such a path passes through distinct
 cities, the two hubs being its ends. Lean lists the routes as the lists of distinct cities whose
-flights are flights of $U$ (`GThreadConfig.routeLists`), and the ways from `simplePaths`; that the two
-descriptions of the routes agree is not a Lean theorem. No route and no way needs a city where a list
+flights are flights of $U$ (`GThreadConfig.routeLists`), and the ways from `simplePaths`; Theorem
+5.45(a) proves that a listed route is such a simple path. No route and no way needs a city where a list
 is too short, so, unlike $\mathcal L$ of Theorem 5.28, $\mathcal L_U$ is defined for $n = 0$ too. The
 list $\mathcal L_U$ depends on the flights of $U$ and not on their durations, which enter with the
-makespans. Its size is not bounded here.
+makespans. Theorem 5.45 bounds its size.
 
 ```{=html}
 </details>
@@ -7445,6 +7445,552 @@ theorem isParetoFront_two : IsParetoFront (gAchievable U c (2 + 1) 2) [(6, 10), 
 ::: {.node-lean}
 Further declarations: [`GraphThreads.Path.length_enum_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L52-L52), [`GraphThreads.Path.length_enum_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L54-L54), [`GraphThreads.Path.length_enum_three` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L56-L56), [`GraphThreads.Path.gThreadFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L59-L61), [`GraphThreads.Path.gThreadFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L64-L66), [`GraphThreads.Path.gThreadFront_three` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L69-L71), [`GraphThreads.HubFlight.length_enum_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L90-L90), [`GraphThreads.HubFlight.length_enum_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L92-L92), [`GraphThreads.HubFlight.gThreadFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L95-L98), [`GraphThreads.HubFlight.gThreadFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L101-L104), [`GraphThreads.OneWay.U` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L121-L132), [`GraphThreads.OneWay.c` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L134-L135), [`GraphThreads.OneWay.U_positive` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L137-L137), [`GraphThreads.OneWay.U_oneWay` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L139-L141), [`GraphThreads.OneWay.routeLists_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L143-L144), [`GraphThreads.OneWay.length_enum_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L146-L146), [`GraphThreads.OneWay.length_enum_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L148-L148), [`GraphThreads.OneWay.gThreadFront_one` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L151-L153), [`GraphThreads.OneWay.gThreadFront_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/GraphFronts.lean#L156-L158)
 :::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Theorem 5.44 (the number of thread configurations) {#node-theorem-5-44}
+
+::: {.node-badge}
+[machine-checked]{.badge .ok}
+:::
+
+::: {.node-body}
+**Theorem 5.44 (the number of thread configurations).** Let $n, r \ge 0$ and $p \ge 1$, and let
+$\mathcal L$ be the list of Theorem 5.28 for $n$ cities, $p$ planes and $r$ routes.
+
+(a) There are $\rho_n = \sum_{k=1}^{n} n!/(n-k)!$ return routes, the nonempty lists of distinct
+cities; a route has at most $n + 1$ flights. A list of $L$ flights is cut into $p$ consecutive blocks
+in $\binom{L + p - 1}{p - 1}$ ways.
+
+(b) For a list $R$ of $r$ routes let $F(R)$ be its number of flights, the sum over its routes of the
+number of cities plus one. Then
+$$|\mathcal L| \;=\; \sum_{R} F(R)!\,\binom{F(R) + p - 1}{p - 1}\,n^{F(R) + p},$$
+the sum being over the $\rho_n^r$ lists of $r$ routes.
+
+(c) With $F = r(n + 1)$,
+$$|\mathcal L| \;\le\; \rho_n^{\,r}\; F!\,\binom{F + p - 1}{p - 1}\, n^{F + p}.$$
+
+(d) The front $\mathcal F_{\mathcal L}$ of Theorem 5.28 has at most $|\mathcal L|$ points, for all
+durations and every central table.
+
+Without plane, $\mathcal L$ is empty if $r \ge 1$, and has one configuration if $r = 0$.
+
+::: {.node-lean}
+Lean: [`length_splits` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L104-L113), [`length_nodupLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L163-L176), [`ThreadConfig.length_routeLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L236-L244), [`ThreadConfig.length_enum` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L326-L331), [`ThreadConfig.length_enum_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L305-L316), [`ThreadConfig.enum_zero_planes` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L333-L338), [`length_threadFront_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L529-L534)
+:::
+
+```{=html}
+<details class="node-more"><summary>Proof</summary>
+```
+
+theory note, §5 · ledger `thm-thread-count`
+
+*Proof.* (a) Let $A(s, m)$ be the number of lists of at most $m$ distinct elements among $s$. Such a
+list is empty or has a first element $a$ and a rest that is a list of at most $m - 1$ distinct elements
+among the $s - 1$ others: the listed lists that avoid $a$ are the lists listed for the other elements
+(`filter_notMem_nodupLists`). So $A(s, m + 1) = 1 + s\,A(s - 1, m)$ and $A(s, 0) = 1$, which gives
+$A(s, m) = \sum_{k=0}^{m} s!/(s-k)!$; the routes are the lists counted by $A(n, n)$ but the empty one.
+A cut of a list of length $L$ into $p + 1$ pieces is a first piece of length $i \le L$ and a cut of the
+rest into $p$ pieces, so the number $S(p, L)$ of cuts satisfies $S(p + 1, L) = \sum_{i \le L} S(p, L -
+i)$, with $S(0, 0) = 1$ and $S(0, L) = 0$ for $L \ge 1$; hence $S(1, L) = 1$ and, by the identity
+$\sum_{i \le L} \binom{L - i + q}{q} = \binom{L + q + 1}{q + 1}$, $S(q + 2, L) = \binom{L + q +
+1}{q + 1}$. (b) The list is built by four nested choices: a list $R$ of $r$ routes; one of the
+$F(R)!$ orders of its flights; a cut of the order into $p$ blocks; and, for a block of $j$ flights, $j
++ 1$ cities, that is $n^{j+1}$ choices. The numbers of cities over the blocks of a cut add up to $F(R)
++ p$, whatever the cut. (c) A route has at most $n$ cities, so $F(R) \le r(n + 1)$, and each of the
+three factors of (b) does not decrease with $F(R)$, for $n \ge 1$; without city $\mathcal L$ is empty,
+as $p \ge 1$. (d) The minimal points of a list are obtained by adding its points one by one, each
+addition adding at most one point; and the points are those of the configurations of $\mathcal L$
+that have a timetable. Without plane the blocks of a valid configuration are empty, so it has no
+flight and no route. $\square$
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+This is Corollary 3.3 of the working paper with its count made explicit. The working paper counts
+the lists of routes up to their order, $\binom{\rho_n + r - 1}{r}$ of them, and does not count the
+dealings of the flights into blocks; $\mathcal L$ takes the lists of routes in every order and the
+blocks in the order of the planes, and gives a city to every way, used or not, so it is longer than
+the family of the working paper and (c) bounds both. In Lean the statements for $p \ge 1$ are stated
+for $p + 1$ planes, and (b) for every $p$ with `numSplits`. The sum of (b) is the function
+`ThreadConfig.numConfigs`, computed without building the list. Grouping the lists of routes by the
+numbers $k_1, \dots, k_r$ of their cities, (b) reads $\sum_{k \in \{1..n\}^r} \prod_i n!/(n-k_i)!
+\cdot F!\binom{F + p - 1}{p - 1} n^{F + p}$ with $F = r + \sum_i k_i$; this grouping is not a Lean
+theorem.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `length_listsOfLength`, `length_prodLists`, `numSplits`, `length_splits`,
+`filter_notMem_nodupLists`, `numNodup`, `length_nodupLists`, `nodup_nodupLists`, `configCount`,
+`configCount_mono`, `ThreadConfig.numRoutes`, `ThreadConfig.length_routeLists`,
+`ThreadConfig.length_flights`, `ThreadConfig.length_enumFrom`, `ThreadConfig.length_flights_le`,
+`ThreadConfig.numConfigs`, `ThreadConfig.length_enum`, `ThreadConfig.length_enum_le`,
+`ThreadConfig.enum_zero_planes`, `length_minimalList_le`, `length_threadFront_le`
+(Threads/Count.lean).
+
+**Lean** `ZenoFront.length_splits` [machine-checked]{.badge .ok}
+
+```lean
+theorem length_splits : ∀ (p : ℕ) (l : List α), (splits p l).length = numSplits p l.length
+  …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 104–113](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L104-L113){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.length_nodupLists` [machine-checked]{.badge .ok}
+
+```lean
+theorem length_nodupLists [DecidableEq α] : ∀ (m : ℕ) {S : List α}, S.Nodup →
+    (nodupLists S m).length = numNodup S.length m
+  …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 163–176](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L163-L176){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadConfig.length_routeLists` [machine-checked]{.badge .ok}
+
+```lean
+/-- **There are `ρ_n` return routes.** -/
+theorem length_routeLists (n : ℕ) : (routeLists n).length = numRoutes n := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 236–244](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L236-L244){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadConfig.length_enum` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The length of the list of the thread configurations.** -/
+theorem length_enum : ∀ n p r : ℕ, (enum n p r).length = numConfigs n p r
+  …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 326–331](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L326-L331){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadConfig.length_enum_le` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The counting bound on the family** (Corollary 3.3 of the thread paper, made explicit):
+the list of the thread configurations for `n` cities, `p + 1` planes and `r` routes has at most
+`ρ_n ^ r · F! · C(F + p, p) · n ^ (F + p + 1)` configurations, with `F = r (n + 1)`. -/
+theorem length_enum_le (n p r : ℕ) :
+    (enum n (p + 1) r).length ≤ numRoutes n ^ r * configCount n (p + 1) (r * (n + 1)) := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 305–316](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L305-L316){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadConfig.enum_zero_planes` [machine-checked]{.badge .ok}
+
+```lean
+/-- Without plane there is no configuration, unless there is no route. -/
+theorem enum_zero_planes (n r : ℕ) : enum n 0 (r + 1) = [] := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 333–338](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L333-L338){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.length_threadFront_le` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The computed front of the thread configurations has at most as many points as the list
+has configurations.** -/
+theorem length_threadFront_le (N : Network n) (c : Fin n → ℕ) :
+    (threadFront N c p r).length ≤ ThreadConfig.numConfigs n p r := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 529–534](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L529-L534){.lean-src} (statement only; the proof is elided)
+
+::: {.node-lean}
+Further declarations: [`length_listsOfLength` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L66-L70), [`length_prodLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L72-L77), [`numSplits` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L79-L83), [`filter_notMem_nodupLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L130-L148), [`numNodup` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L150-L151), [`nodup_nodupLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L192-L208), [`configCount` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L212-L214), [`configCount_mono` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L216-L219), [`ThreadConfig.numRoutes` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L229-L231), [`ThreadConfig.length_flights` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L246-L248), [`ThreadConfig.length_enumFrom` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L274-L289), [`ThreadConfig.length_flights_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L291-L303), [`ThreadConfig.numConfigs` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L318-L324), [`length_minimalList_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L521-L525)
+:::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Theorem 5.45 (the number of thread configurations on a flight graph) {#node-theorem-5-45}
+
+::: {.node-badge}
+[machine-checked]{.badge .ok}
+:::
+
+::: {.node-body}
+**Theorem 5.45 (the number of thread configurations on a flight graph).** Let $U$ be a flight graph
+with $n$ central vertices, $\sigma$ the number of its return routes (Theorem 5.42), and $\omega$ the
+largest number of simple paths of $U$ from a location to a location; let $r \ge 0$, $p \ge 1$ and
+$\mathcal L_U$ the list of Theorem 5.42.
+
+(a) A return route of $U$ through the cities $y_1, \dots, y_{m-1}$ is the simple path of $U$ from
+$C_G$ with the landings $y_1, \dots, y_{m-1}, C_I$. So $\sigma$ is at most the number of simple paths
+from $C_G$ to $C_I$, and $\sigma \le \omega$. Also $\sigma \le \rho_n + 1$, and $\omega \ge 1$.
+
+(b) With $F = r(n + 1)$,
+$$|\mathcal L_U| \;\le\; \sigma^{\,r}\; F!\,\binom{F + p - 1}{p - 1}\, \omega^{F + p} \;\le\;
+\omega^{\,r}\; F!\,\binom{F + p - 1}{p - 1}\, \omega^{F + p}.$$
+
+(c) The front $\mathcal F_{\mathcal L_U}$ of Theorem 5.42 has at most $|\mathcal L_U|$ points.
+
+::: {.node-lean}
+Lean: [`GThreadConfig.isWay_of_mem_routeLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L423-L431), [`GThreadConfig.length_routeLists_le_wayLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L433-L443), [`GThreadConfig.length_routeLists_le_maxWays` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L445-L446), [`GThreadConfig.length_routeLists_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L448-L454), [`GThreadConfig.one_le_maxWays` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L360-L363), [`GThreadConfig.length_enum_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L470-L493), [`GThreadConfig.length_enum_le_maxWays` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L502-L508), [`length_gThreadFront_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L536-L540)
+:::
+
+```{=html}
+<details class="node-more"><summary>Proof</summary>
+```
+
+theory note, §5 · ledger `thm-graph-thread-count`
+
+*Proof.* (a) The flights of the route are flights of $U$, one after the other from $C_G$, and they end
+in $C_I$; the cities are distinct and are not hubs. Different routes are different paths and the list
+of the routes has no repetition (`nodup_nodupLists`), so the routes are at most as many as the simple
+paths from $C_G$ to $C_I$, which Theorem 5.42(a) lists. The routes are lists of distinct cities, of
+which there are $\rho_n + 1$ with the empty one. A location is joined to itself by one simple path.
+(b) As Theorem 5.44(b) and (c), with inequalities: a plane with a block of $j$ flights has at most
+$\omega$ simple paths for each of its $j + 1$ ways, by induction along the block, so a cut of an order
+of $F'$ flights has at most $\omega^{F' + p}$ choices of ways; $F' \le F$ since a route has at most $n$
+cities, and $\omega \ge 1$. (c) As Theorem 5.44(d). $\square$
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+The numbers $\sigma$ and $\omega$ are computable (`GThreadConfig.routeLists`, `GThreadConfig.maxWays`)
+and depend on the flights of $U$, not on their durations. The working paper `general-graphs.md`
+bounds both by $\sigma_n = \rho_n + 1$ (its Corollary 4.3); Lean proves $\sigma \le \rho_n + 1$, and
+not $\omega \le \rho_n + 1$, which stays on paper (the inner locations of a simple path between two
+different locations are distinct and are among the $n$ others). No exact count of $\mathcal L_U$ is
+proved: the number of simple paths depends on the ends. That every simple path from $C_G$ to $C_I$
+is a listed route, the converse of (a), is not a Lean theorem; the bound does not need it.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `GThreadConfig.maxWays`, `GThreadConfig.length_wayLists_le`,
+`GThreadConfig.one_le_maxWays`, `GThreadConfig.length_wayChoices_le`,
+`GThreadConfig.length_prodLists_wayChoices_le`, `GThreadConfig.routeLoc`,
+`GThreadConfig.isWalk_route_iff`, `GThreadConfig.routeOK_iff_isWalk`,
+`GThreadConfig.isWay_of_mem_routeLists`, `GThreadConfig.length_routeLists_le_wayLists`,
+`GThreadConfig.length_routeLists_le_maxWays`, `GThreadConfig.length_routeLists_le`,
+`GThreadConfig.length_flights_skelOf_le`, `GThreadConfig.length_enum_le`,
+`GThreadConfig.length_enum_le_numRoutes`, `GThreadConfig.length_enum_le_maxWays`,
+`length_gThreadFront_le` (Threads/Count.lean).
+
+**Lean** `ZenoFront.GThreadConfig.isWay_of_mem_routeLists` [machine-checked]{.badge .ok}
+
+```lean
+/-- **A return route of the list is a simple path of the graph from `C_G` to `C_I`**, with the
+cities of the route and `C_I` as landings. -/
+theorem isWay_of_mem_routeLists {U : FlightGraph n} {l : List (Fin n)} (h : l ∈ routeLists U) :
+    U.IsWay .cg (l.map .city ++ [.ci]) .ci := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 423–431](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L423-L431){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.length_routeLists_le_wayLists` [machine-checked]{.badge .ok}
+
+```lean
+/-- **There are at most as many return routes as simple paths from `C_G` to `C_I`.** -/
+theorem length_routeLists_le_wayLists (U : FlightGraph n) :
+    (routeLists U).length ≤ (wayLists U .cg .ci).length := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 433–443](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L433-L443){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.length_routeLists_le_maxWays` [machine-checked]{.badge .ok}
+
+```lean
+theorem length_routeLists_le_maxWays (U : FlightGraph n) : (routeLists U).length ≤ maxWays U := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 445–446](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L445-L446){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.length_routeLists_le` [machine-checked]{.badge .ok}
+
+```lean
+/-- A return route of the graph is a list of distinct cities: there are at most `ρ_n + 1` of
+them (the `ρ_n` routes of a network and the flight `C_G → C_I`). -/
+theorem length_routeLists_le (U : FlightGraph n) :
+    (routeLists U).length ≤ ThreadConfig.numRoutes n + 1 := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 448–454](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L448-L454){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.one_le_maxWays` [machine-checked]{.badge .ok}
+
+```lean
+/-- A location is joined to itself by one simple path, without flight. -/
+theorem one_le_maxWays (U : FlightGraph n) : 1 ≤ maxWays U := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 360–363](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L360-L363){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.length_enum_le` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The counting bound on a flight graph**: with `σ` return routes and at most `ω` simple
+paths between two locations, the list of the thread configurations on the graph for `p + 1`
+planes and `r` routes has at most `σ ^ r · F! · C(F + p, p) · ω ^ (F + p + 1)` configurations,
+with `F = r (n + 1)`. -/
+theorem length_enum_le (U : FlightGraph n) (p r : ℕ) :
+    (enum U (p + 1) r).length ≤
+      (routeLists U).length ^ r * configCount (maxWays U) (p + 1) (r * (n + 1)) := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 470–493](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L470-L493){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.GThreadConfig.length_enum_le_maxWays` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The counting bound on a flight graph, by the numbers of simple paths alone**: with at
+most `ω` simple paths between two locations, the list for `p + 1` planes and `r` routes has at
+most `ω ^ r · F! · C(F + p, p) · ω ^ (F + p + 1)` configurations, with `F = r (n + 1)`. -/
+theorem length_enum_le_maxWays (U : FlightGraph n) (p r : ℕ) :
+    (enum U (p + 1) r).length ≤ maxWays U ^ r * configCount (maxWays U) (p + 1) (r * (n + 1)) := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 502–508](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L502-L508){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.length_gThreadFront_le` [machine-checked]{.badge .ok}
+
+```lean
+/-- **The computed front of a flight graph has at most as many points as the list has
+configurations.** -/
+theorem length_gThreadFront_le (U : FlightGraph n) (c : Fin n → ℕ) :
+    (gThreadFront U c p r).length ≤ (GThreadConfig.enum U p r).length := …
+```
+
+[`lean/ZenoFront/Threads/Count.lean`, lines 536–540](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L536-L540){.lean-src} (statement only; the proof is elided)
+
+::: {.node-lean}
+Further declarations: [`GThreadConfig.maxWays` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L352-L354), [`GThreadConfig.length_wayLists_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L356-L358), [`GThreadConfig.length_wayChoices_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L365-L373), [`GThreadConfig.length_prodLists_wayChoices_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L375-L388), [`GThreadConfig.routeLoc` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L392-L393), [`GThreadConfig.isWalk_route_iff` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L400-L415), [`GThreadConfig.routeOK_iff_isWalk` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L417-L421), [`GThreadConfig.length_flights_skelOf_le` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L456-L468), [`GThreadConfig.length_enum_le_numRoutes` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Threads/Count.lean#L495-L500)
+:::
+
+
+```{=html}
+</details>
+```
+
+:::
+
+### Example 5.46 (sizes of the lists) {#node-example-5-46}
+
+::: {.node-badge}
+[machine-checked]{.badge .ok}
+:::
+
+::: {.node-body}
+**Example 5.46 (sizes of the lists).** (a) $\rho_2 = 4$, $\rho_3 = 15$, $\rho_4 = 64$. (b) For $(n,
+p, r) = (2, 1, 1)$, $(2, 2, 1)$, $(2, 1, 2)$ and $(3, 1, 1)$ the list $\mathcal L$ has 224, 1,728,
+433,152 and 38,070 configurations; for $(2, 1, 1)$ the bound of Theorem 5.44(c) is 384. (c) On the
+path of Example 5.9, $\sigma = \omega = 1$, and for one route and one, two and three planes the bound
+of Theorem 5.45(b) is 6, 24 and 60, the lengths of $\mathcal L_U$ (Example 5.43): the bound is
+attained.
+
+::: {.node-lean}
+Lean: [`ThreadCounts.numRoutes_two` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L34-L34), [`ThreadCounts.numRoutes_three` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L36-L36), [`ThreadCounts.numRoutes_four` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L38-L38), [`ThreadCounts.length_enum_211` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L40-L42), [`ThreadCounts.length_enum_221` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L44-L46), [`ThreadCounts.length_enum_212` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L48-L50), [`ThreadCounts.length_enum_311` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L52-L54), [`ThreadCounts.bound_211` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L56-L57), [`ThreadCounts.Path.maxWays_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L63-L64), [`ThreadCounts.Path.length_routeLists` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L66-L67), [`ThreadCounts.Path.bound_eq` ↗](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L69-L74)
+:::
+
+```{=html}
+<details class="node-more"><summary>Proof</summary>
+```
+
+theory note, §5 · ledger `ex-thread-counts`
+
+*Proof.* The kernel evaluates the sum of Theorem 5.44(b) and the bounds (`decide +kernel`); the lists
+of (b) are not built. $\square$
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Remarks</summary>
+```
+
+::: {.content-visible unless-format="html"}
+*Remarks in the note.*
+:::
+
+*How long the lists are.* The table gives $|\mathcal L|$ for $n = 2, 3, 4$ cities, $p = 1, 2, 3$
+planes and $r = 1, 2, 3$ routes. These numbers are **evaluations**, by the compiled code, of the
+function `ThreadConfig.numConfigs`, which Theorem 5.44(b) proves equal to the length of the list
+(`#eval ThreadConfig.numConfigs n p r`); only the four values of Example 5.46(b) are decided by the
+kernel. For the eight cases $(2, p, 1)$, $(2, 1, 2)$, $(2, 2, 2)$ and $(3, p, 1)$ the list itself was
+built by the compiled code and has the length of the table (`#eval (ThreadConfig.enum n p r).length`).
+
+| $n$ | $r$ | $p = 1$ | $p = 2$ | $p = 3$ |
+|---|---|---|---|---|
+| 2 | 1 | 224 | 1,728 | 8,448 |
+| 2 | 2 | 433,152 | 5,928,960 | 46,632,960 |
+| 2 | 3 | 3,499,868,160 | 68,878,172,160 | 747,719,884,800 |
+| 3 | 1 | 38,070 | 561,330 | 4,995,108 |
+| 3 | 2 | 31,067,699,688 | 830,976,106,680 | 12,371,528,413,080 |
+| 3 | 3 | $1.79 \times 10^{17}$ | $6.95 \times 10^{18}$ | $1.45 \times 10^{20}$ |
+| 4 | 1 | 12,405,248 | 295,213,056 | 4,108,173,312 |
+| 4 | 2 | $9.22 \times 10^{15}$ | $4.04 \times 10^{17}$ | $9.65 \times 10^{18}$ |
+| 4 | 3 | $8.16 \times 10^{25}$ | $5.21 \times 10^{27}$ | $1.77 \times 10^{29}$ |
+
+The exact values of the rounded entries are, for $(3, 3)$: 179,345,621,089,018,800;
+6,949,320,004,109,765,520; 145,128,998,822,671,644,480; for $(4, 2)$: 9,217,665,521,811,456;
+403,723,387,223,408,640; 9,652,490,762,736,107,520; for $(4, 3)$:
+81,629,454,038,176,672,272,875,520; 5,207,900,427,174,814,153,325,936,640;
+176,578,838,263,034,177,790,777,753,600. The bound of Theorem 5.44(c) is larger by a factor between
+1.7 and 18.2 on this table (384 against 224 for $(2, 1, 1)$; $1.47 \times 10^{27}$ against $8.16 \times
+10^{25}$ for $(4, 1, 3)$): it counts every route as if it had $n + 1$ flights. The list is redundant:
+it has every order of the routes, every order of the planes, and a city for every way, of which only
+the connections count. On the flight graphs of Example 5.43, by evaluation of the lists
+(`#eval (GThreadConfig.enum U p r).length`), for $p = 1, 2, 3$: the path has 6, 24, 60 configurations
+with one route and 720, 5,040, 20,160 with two, and the bound of Theorem 5.45(b) is attained in the
+six cases; the graph with a flight between the hubs ($\sigma = \omega = 2$) has 16, 96, 384 and 592,
+6,240, 38,784, against the bounds 32, 192, 768 and 3,072, 30,720, 184,320; the directed graph
+($\sigma = 2$, $\omega = 3$) has 4, 12, 24 and 74, 390, 1,212, against 972, 11,664, 87,480 and about
+$6.3 \times 10^{6}$, $1.3 \times 10^{8}$, $1.6 \times 10^{9}$.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="node-more"><summary>Lean statement and source</summary>
+```
+
+*Lean:* `ThreadCounts.numRoutes_two`, `ThreadCounts.numRoutes_three`, `ThreadCounts.numRoutes_four`,
+`ThreadCounts.length_enum_211`, `ThreadCounts.length_enum_221`, `ThreadCounts.length_enum_212`,
+`ThreadCounts.length_enum_311`, `ThreadCounts.bound_211`, `ThreadCounts.Path.maxWays_eq`,
+`ThreadCounts.Path.length_routeLists`, `ThreadCounts.Path.bound_eq` (Examples/ThreadCounts.lean).
+
+**Lean** `ZenoFront.ThreadCounts.numRoutes_two` [machine-checked]{.badge .ok}
+
+```lean
+theorem numRoutes_two : numRoutes 2 = 4 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 34–34](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L34-L34){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.numRoutes_three` [machine-checked]{.badge .ok}
+
+```lean
+theorem numRoutes_three : numRoutes 3 = 15 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 36–36](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L36-L36){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.numRoutes_four` [machine-checked]{.badge .ok}
+
+```lean
+theorem numRoutes_four : numRoutes 4 = 64 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 38–38](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L38-L38){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.length_enum_211` [machine-checked]{.badge .ok}
+
+```lean
+/-- Two cities, one plane, one route: `224` configurations. -/
+theorem length_enum_211 : (enum 2 1 1).length = 224 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 40–42](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L40-L42){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.length_enum_221` [machine-checked]{.badge .ok}
+
+```lean
+/-- Two cities, two planes, one route: `1728` configurations. -/
+theorem length_enum_221 : (enum 2 2 1).length = 1728 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 44–46](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L44-L46){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.length_enum_212` [machine-checked]{.badge .ok}
+
+```lean
+/-- Two cities, one plane, two routes: `433152` configurations. -/
+theorem length_enum_212 : (enum 2 1 2).length = 433152 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 48–50](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L48-L50){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.length_enum_311` [machine-checked]{.badge .ok}
+
+```lean
+/-- Three cities, one plane, one route: `38070` configurations. -/
+theorem length_enum_311 : (enum 3 1 1).length = 38070 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 52–54](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L52-L54){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.bound_211` [machine-checked]{.badge .ok}
+
+```lean
+/-- The bound for two cities, one plane and one route is `384`. -/
+theorem bound_211 : numRoutes 2 ^ 1 * configCount 2 1 (1 * (2 + 1)) = 384 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 56–57](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L56-L57){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.Path.maxWays_eq` [machine-checked]{.badge .ok}
+
+```lean
+/-- The path has one simple path between two locations. -/
+theorem maxWays_eq : maxWays U = 1 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 63–64](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L63-L64){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.Path.length_routeLists` [machine-checked]{.badge .ok}
+
+```lean
+/-- The path has one return route. -/
+theorem length_routeLists : (routeLists U).length = 1 := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 66–67](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L66-L67){.lean-src} (statement only; the proof is elided)
+
+**Lean** `ZenoFront.ThreadCounts.Path.bound_eq` [machine-checked]{.badge .ok}
+
+```lean
+/-- **On the path the counting bound is attained**: for one route and one, two and three planes
+it is `6`, `24` and `60`, the lengths of the lists. -/
+theorem bound_eq :
+    (List.range 3).map (fun p =>
+      (routeLists U).length ^ 1 * configCount (maxWays U) (p + 1) (1 * (2 + 1))) = [6, 24, 60] := …
+```
+
+[`lean/ZenoFront/Examples/ThreadCounts.lean`, lines 69–74](https://github.com/aquemy/ZenoSolver/blob/master/lean/ZenoFront/Examples/ThreadCounts.lean#L69-L74){.lean-src} (statement only; the proof is elided)
 
 
 ```{=html}

@@ -78,6 +78,9 @@
 | [Theorem 5.41 (the makespan on a flight graph is a longest walk)](#node-theorem-5-41) | [machine-checked]{.badge .ok} | §5 | `thm-graph-longest-walk` |
 | [Theorem 5.42 (the thread configurations on a flight graph form a finite family)](#node-theorem-5-42) | [machine-checked]{.badge .ok} | §5 | `thm-graph-thread-finite` |
 | [Example 5.43 (fronts of three flight graphs, computed from the family)](#node-example-5-43) | [machine-checked]{.badge .ok} | §5 | `ex-graph-front-computed` |
+| [Theorem 5.44 (the number of thread configurations)](#node-theorem-5-44) | [machine-checked]{.badge .ok} | §5 | `thm-thread-count` |
+| [Theorem 5.45 (the number of thread configurations on a flight graph)](#node-theorem-5-45) | [machine-checked]{.badge .ok} | §5 | `thm-graph-thread-count` |
+| [Example 5.46 (sizes of the lists)](#node-example-5-46) | [machine-checked]{.badge .ok} | §5 | `ex-thread-counts` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |
