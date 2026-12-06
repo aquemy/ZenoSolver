@@ -224,8 +224,29 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
     keys_[0].push_back(zero);
     layers_[0].push_back({0, -1, 0, 0});
     std::size_t states = 1, work = 0;
+    // states() and work(), however the program ends.
+    struct Record
+    {
+        std::size_t& states;
+        std::size_t& work;
+        std::size_t& keptStates;
+        std::size_t& keptWork;
+        ~Record()
+        {
+            keptStates = states;
+            keptWork = work;
+        }
+    } record{states, work, states_, work_};
     std::vector<int> v(at(n));
-    for(int k = 1; k <= r.p; ++k)
+    // Fast path with four planes or more: the layers up to b = ceil(p / 2)
+    // planes only, and the configurations of p planes as a state of layer b
+    // joined to one of layer a = p - b with the opposite imbalance and the
+    // other landings (the planes are interchangeable: any a of the p planes
+    // form a state of layer a). This replaces the layers b + 1 .. p, whose
+    // work is their states times the options.
+    joined_ = fast && r.p >= 4;
+    const int half = joined_ ? (r.p + 1) / 2 : r.p;
+    for(int k = 1; k <= half; ++k)
     {
         std::unordered_map<Key, std::size_t, KeyHash> index;
         FlatIndex flat(fast ? layers_[at(k - 1)].size() : 0);
@@ -243,10 +264,13 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
             const int j = static_cast<int>(key % static_cast<Key>(s + 1));
             Key rest = key / static_cast<Key>(s + 1);
             int normV = 0;
+            Cost weightV = 0; // sum_i |v_i| c_i
             for(int i = 0; i < n; ++i)
             {
                 v[at(i)] = static_cast<int>(rest % B) - links;
-                normV += v[at(i)] < 0 ? -v[at(i)] : v[at(i)];
+                const int a = v[at(i)] < 0 ? -v[at(i)] : v[at(i)];
+                normV += a;
+                weightV += static_cast<Cost>(a) * r.c[at(i)];
                 rest /= B;
             }
             if(!fast)
@@ -263,13 +287,17 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
             const auto tryOption = [&](std::size_t o) -> bool {
                 const Option& opt = options_[o];
                 int norm = 0;
+                Cost weight = 0; // sum_i |v_i + delta_i| c_i, fast path only
                 if(fast)
                 {
                     norm = normV;
+                    weight = weightV;
                     for(const auto& [i, d] : support[o])
                     {
                         const int before = v[at(i)], after = before + d;
-                        norm += (after < 0 ? -after : after) - (before < 0 ? -before : before);
+                        const int change = (after < 0 ? -after : after) - (before < 0 ? -before : before);
+                        norm += change;
+                        weight += static_cast<Cost>(change) * r.c[at(i)];
                     }
                 }
                 else
@@ -293,6 +321,12 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
                     const Cost cost = prev[st].cost + opt.cost + crossings;
                     if(!isInf(target) &&
                        (cost >= target || (remaining && addCost(cost, (*remaining)[at(planesLeft)][at(s - landings)]) >= target)))
+                        continue;
+                    // Fast path: the planes still to come cancel the imbalance,
+                    // |v_i| landings at c_i, and their other landings cost c_min
+                    // or more (the balance bound of searchGap).
+                    if(fast && (norm > s - landings ||
+                                (!isInf(target) && cost + weight + static_cast<Cost>(s - landings - norm) * cmin >= target)))
                         continue;
                     const Key next = moved + static_cast<Key>(landings - j);
                     const auto [where, fresh] = fast ? flat.tryEmplace(next, layer.size()) : [&] {
@@ -342,6 +376,46 @@ BalancedRoles::BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill
         }
     }
     value_ = isInf(target) ? kInfCost : target;
+    if(joined_)
+    {
+        // Join: a state (v, j) of layer b with the state (-v, s - j) of layer a.
+        const int a = r.p - half;
+        const auto& keysA = keys_[at(a)];
+        FlatIndex byKey(keysA.size());
+        for(std::size_t st = 0; st < keysA.size(); ++st)
+            byKey.tryEmplace(keysA[st], st);
+        const auto& keysB = keys_[at(half)];
+        const auto& layerA = layers_[at(a)];
+        const auto& layerB = layers_[at(half)];
+        for(std::size_t st = 0; st < keysB.size(); ++st)
+        {
+            if(late())
+                return;
+            const Key key = keysB[st];
+            const int j = static_cast<int>(key % static_cast<Key>(s + 1));
+            Key rest = key / static_cast<Key>(s + 1);
+            // The opposite imbalance: v_i + links becomes links - v_i.
+            Key other = static_cast<Key>(s - j);
+            for(int i = 0; i < n; ++i)
+            {
+                const auto shifted = static_cast<int>(rest % B); // v_i + links
+                other += static_cast<Key>(2 * links - shifted) * power[at(i)];
+                rest /= B;
+            }
+            ++work;
+            if(const std::size_t* u = byKey.find(other))
+            {
+                const Cost cost = addCost(layerB[st].cost, layerA[*u].cost);
+                if(cost < value_)
+                {
+                    value_ = cost;
+                    final_ = st;
+                    finalOther_ = *u;
+                }
+            }
+        }
+        return;
+    }
     const Key done = zero + static_cast<Key>(s);
     const auto& keys = keys_[at(r.p)];
     for(std::size_t st = 0; st < keys.size(); ++st)
@@ -357,8 +431,9 @@ RoleConfig BalancedRoles::reconstruct() const
     if(!optimal() || isInf(value_))
         throw std::invalid_argument("BalancedRoles::reconstruct: no configuration");
     RoleConfig config;
-    std::size_t st = final_;
-    for(int k = r_.p; k >= 1; --k)
+    // The planes of a chain of states, from layer `top` down to layer 0.
+    const auto planes = [&](int top, std::size_t st) {
+    for(int k = top; k >= 1; --k)
     {
         const Entry& e = layers_[at(k)][st];
         const Option& opt = options_[at(e.option)];
@@ -371,6 +446,15 @@ RoleConfig BalancedRoles::reconstruct() const
         config.crossings.push_back(fill_.witness(e.crossings, T_ - opt.load));
         st = e.parent;
     }
+    };
+    if(joined_)
+    {
+        const int half = (r_.p + 1) / 2;
+        planes(half, final_);
+        planes(r_.p - half, finalOther_);
+    }
+    else
+        planes(r_.p, final_);
     return config;
 }
 

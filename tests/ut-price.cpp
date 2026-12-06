@@ -792,7 +792,10 @@ void testOpenGapsByPrices()
     zeno::SolveOptions options;
     options.plans = true;
     options.threads = 1;
-    options.refineSeconds = 3600; // the refinement takes about 3 s, far longer under the sanitizers: no wall-clock limit
+    options.refineSeconds = 3600; // the refinement takes about 5 s, far longer under the sanitizers: no wall-clock limit
+    // Without the fast path of the balanced program (switch role-dp), which
+    // closes the gap by itself, one gap stays open for the prices.
+    zeno::applySwitches(options.switches, "role-dp=off");
     const zeno::BracketResult r = zeno::solveBracket(in, options);
     std::size_t open = 0;
     for(std::size_t i = 0; i < r.gapProof.size(); ++i)

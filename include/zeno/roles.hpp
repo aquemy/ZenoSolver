@@ -55,7 +55,15 @@ public:
     /// open-addressing state index, options by increasing cost (the loop stops
     /// at the first that cannot beat the target), each option's imbalance
     /// norm updated over its nonzero cities only, and the last plane, which
-    /// must cancel the imbalance, found by one lookup.
+    /// must cancel the imbalance, found by one lookup. It also prunes a state
+    /// whose imbalance cannot be cancelled cheaply enough: the planes still to
+    /// come need |v_i| landings at city i, at c_i each, and their other
+    /// landings cost c_min or more. With four planes or more it builds the
+    /// layers up to b = ceil(p / 2) planes only, and finds the optimum as a
+    /// state (v, j) of layer b joined to the state (-v, s - j) of layer p - b:
+    /// the planes are interchangeable, so any p - b planes of a configuration
+    /// form a state of that layer. The work of the layers b + 1 .. p, their
+    /// states times the options, becomes one lookup per state of layer b.
     ///
     /// The program also gives up (complete() false, timedOut() true) once
     /// `deadline` has passed; it reads the clock every few thousand options
@@ -67,6 +75,11 @@ public:
                   std::chrono::steady_clock::time_point deadline = std::chrono::steady_clock::time_point::max());
 
     [[nodiscard]] bool complete() const noexcept { return complete_; }
+    /// The size of the program: its options (plane imbalances), the states it
+    /// stored over all layers, and its work (options tried, fast path).
+    [[nodiscard]] std::size_t options() const noexcept { return options_.size(); }
+    [[nodiscard]] std::size_t states() const noexcept { return states_; }
+    [[nodiscard]] std::size_t work() const noexcept { return work_; }
     /// The program gave up at its deadline (complete() is then false).
     [[nodiscard]] bool timedOut() const noexcept { return timedOut_; }
     [[nodiscard]] Cost value() const noexcept { return value_; }
@@ -99,8 +112,11 @@ private:
     std::vector<std::vector<Entry>> layers_;
     bool complete_ = true;
     bool timedOut_ = false;
+    std::size_t states_ = 0, work_ = 0;
     Cost value_ = kInfCost;
     std::size_t final_ = 0;
+    bool joined_ = false;         ///< fast path, p >= 4: the optimum joins two half layers
+    std::size_t finalOther_ = 0;  ///< then: its state in layer p - ceil(p / 2)
 };
 
 /// Role relaxation at level T (under A1-NS, Corollary 5.4): every plane flies
