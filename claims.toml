@@ -1174,6 +1174,36 @@ lean_partial = "ZenoFront.GraphCerts.Path.cert, ZenoFront.GraphCerts.Path.cert_c
 paper        = "Example 8.18, doc/theory/exact-front.md §8; doc/theory/graph-certificates.md"
 created      = "2026-12-06"
 
+[claims.prop-graph-flight-charges]
+label        = "Proposition 8.19"
+kind         = "proposition"
+statement    = "Proposition 8.19 (price bound with charges on the flights): Let U be a flight graph with landing costs c, t passengers and p planes; fix a level M, prices μ(a, b) ∈ ℕ, a denominator q, a charge λ_x ∈ ℤ for every city x and a list E of charged flights (a, b, κ), κ ∈ ℤ, a pair possibly listed more than once. The weight of a flight a → b is w(a, b) = q c(b) − μ(a, b) + λ_b + Σ of the κ of the entries of E that name (a, b), with c(b) = λ_b = 0 at a hub. Let F_ab(P) be the number of legs of P from a to b. Nothing is assumed on U, on the signs of the charges or on E. (a) For a walk bound V of U up to M for w, a route bound ρ of U for μ and v ≤ V(M, C_G), every feasible plan P of U with cost C and makespan at most M satisfies p v + t ρ(C_G) ≤ q C + Σ_x λ_x L_x(P) + Σ_{(a, b, κ) ∈ E} κ F_ab(P). (b) A box on the flights gives every ordered pair (a, b) a range lo_ab and possibly hi_ab. For a plan in a box B on the landings in which every city with λ_x > 0 has hi_x and in a box F on the flights in which every entry with κ > 0 has hi_ab, p v + t ρ(C_G) − Σ_x λ_x k_x − Σ_{e ∈ E} κ k_e ≤ q C, where k_x is as in Proposition 8.14(b) and k_e = hi_ab if κ > 0, lo_ab if κ < 0. (c) For a network these hold with its walk and route bounds (the case of its flight graph); with E empty they are Propositions 8.14(a) and 8.14(b). Lean form: E is a `List (Loc n × Loc n × ℤ)`, F_ab is `flightCount`, the weights `flightWeight`, the boxes `FlightBox` and `InFBox`."
+status       = "math.machine-checked"
+lean         = "ZenoFront.GFeasible.price_bound_flights, ZenoFront.Feasible.price_bound_flights, ZenoFront.GFeasible.price_bound_flights_of_mem, ZenoFront.Feasible.price_bound_flights_of_mem, ZenoFront.GFeasible.price_bound_landings"
+lean_partial = "ZenoFront.legFlies, ZenoFront.flightCount, ZenoFront.flightCharge, ZenoFront.flightWeight, ZenoFront.flightWeight_nil, ZenoFront.flightCharge_leg, ZenoFront.sum_legWeight_flightWeight, ZenoFront.sum_list_sum_comm, ZenoFront.FlightBox, ZenoFront.FlightBox.all, ZenoFront.InFBox, ZenoFront.inFBox_all, ZenoFront.fboxEnd, ZenoFront.fchargeSideOK, ZenoFront.sum_fcharge_le"
+paper        = "Proposition 8.19, doc/theory/exact-front.md §8; doc/theory/graph-certificates.md"
+created      = "2026-12-06"
+
+[claims.thm-checker-flight-splits]
+label        = "Theorem 8.20"
+kind         = "theorem"
+statement    = "Theorem 8.20 (trees with case splits on the flights, H3): The trees of Theorem 8.15 have two more kinds of node, locations numbered by `Loc.code`: a charged leaf (a denominator, charges on the cities, a list of charged flights and prices) and a branch on a flight (two numbers, a natural number k and two trees). The bound of a tree is taken in a box B on the landings and a box F on the flights at a level on a flight graph U': a leaf and a branch on a city as in Theorems 8.15 and 8.17; a charged leaf as a leaf of Theorem 8.17 with the weights of Proposition 8.19, Σ_e κ k_e subtracted as well, and 0 if a number names no location or an entry with a positive charge has no upper end in F; a branch on the flight a → b at k the smaller of the bounds of the low tree with hi_ab replaced by min(hi_ab, k) and of the high tree with lo_ab replaced by max(lo_ab, k + 1), 0 if a number names no location. The bound in a box B, as Theorems 8.15 and 8.17 use it, is the bound in B and in the box on the flights of all plans. (a) If every flight of U is a flight of U' that lasts at most as long and p ≥ 1, for every tree, boxes B and F and level, the bound is at most the cost of every feasible plan of U in B and F whose makespan fits the level. (b) Theorems 8.15(a), 8.15(c), 8.17(a) and 8.17(b) hold with the same statements for trees that use the two new kinds of node. (c) On trees without them the bounds, hence the verdicts of both checkers, are those of Theorems 8.15 and 8.17. Lean form: the nodes are `SplitTree.fleaf` and `SplitTree.fbranch`, the bound in two boxes `gTreeBoundF`; `gTreeBound` is its value in the box on the flights of all plans, with the equations of Theorem 8.17 on leaves and branches on cities."
+status       = "math.machine-checked"
+lean         = "ZenoFront.gLeafBoundF_le, ZenoFront.gTreeBoundF_le, ZenoFront.gTreeBound_le, ZenoFront.treeBound_le, ZenoFront.gTreeBound_leaf, ZenoFront.gTreeBound_branch, ZenoFront.CentralCert.checkSplit_sound_listed, ZenoFront.GraphCert.check_sound"
+lean_partial = "ZenoFront.SplitTree.fleaf, ZenoFront.SplitTree.fbranch, ZenoFront.FlightBox.atMost, ZenoFront.FlightBox.atLeast, ZenoFront.InFBox.atMost, ZenoFront.InFBox.atLeast, ZenoFront.Loc.ofCode?, ZenoFront.fchargeLocs, ZenoFront.gLeafBoundF, ZenoFront.gTreeBoundF, ZenoFront.gTreeBound"
+paper        = "Theorem 8.20, doc/theory/exact-front.md §8; doc/theory/graph-certificates.md"
+created      = "2026-12-06"
+
+[claims.ex-graph-flight-split]
+label        = "Example 8.21"
+kind         = "claim"
+statement    = "Example 8.21 (a gap that no case split on the landings closes): Three cities with the two-way flights C_I–1 (4), C_I–3 (2), C_I–C_G (6), 1–2 (4), 1–C_G (3), 2–3 (2), 3–C_G (1), costs (1, 9, 8), t = 4, p = 2. The kernel evaluates `GraphCert.check` on a certificate to true, so by Theorems 8.17(b) and 8.20(b) the Pareto front of all its feasible plans is {(48, 9), (40, 11), (32, 12), (16, 15), (0, 18)}. The tree of the gap below (16, 15), at the level 14 against the cost 32, branches on the number of flights C_I → 1 (at most 0: a leaf charged 14 on C_I → 1; at least 1: a branch on the landings in city 1, at most 1 with λ_1 = 15 and the charge −16 on C_I → 1, at least 2 with λ_1 = −9); every leaf has q = 1."
+status       = "math.machine-checked"
+lean         = "ZenoFront.GraphCerts.FlightSplit.front"
+lean_partial = "ZenoFront.GraphCerts.FlightSplit.cert, ZenoFront.GraphCerts.FlightSplit.cert_check"
+paper        = "Example 8.21, doc/theory/exact-front.md §8; doc/theory/graph-certificates.md"
+created      = "2026-12-06"
+
 # ===========================================================================
 # Refuted claims: of the 2015/2023 papers, and of revision 2 of the note
 # ===========================================================================

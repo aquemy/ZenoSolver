@@ -118,10 +118,17 @@ open Finset
 (`0`-based): at most `k` (`low`), or at least `k + 1` (`high`). A `leaf` closes its case by a
 price bound with charges on the landings (Proposition 8.14): a denominator `q`, the charges
 `(city, charge)` (`0`-based cities; a city not listed has charge `0`), and the prices
-`(from, to, price)`, locations numbered by `Loc.code`. -/
+`(from, to, price)`, locations numbered by `Loc.code`. The case splits on the numbers of
+flights: an `fbranch src dst k low high` splits the plans by their number of flights from `src`
+to `dst` (locations numbered by `Loc.code`): at most `k` (`low`), or at least `k + 1` (`high`);
+an `fleaf` is a `leaf` with charges `(from, to, charge)` on the flights as well (locations
+numbered by `Loc.code`; charges of a flight listed twice add up). -/
 inductive SplitTree where
   | leaf (q : ℕ) (charges : List (ℕ × ℤ)) (prices : List (ℕ × ℕ × ℕ))
   | branch (city k : ℕ) (low high : SplitTree)
+  | fleaf (q : ℕ) (charges : List (ℕ × ℤ)) (fcharges : List (ℕ × ℕ × ℤ))
+      (prices : List (ℕ × ℕ × ℕ))
+  | fbranch (src dst k : ℕ) (low high : SplitTree)
   deriving DecidableEq, Repr
 
 /-- The bound kinds of format v2: for the fastest point (`closed`, `relaxed`, `roles`,

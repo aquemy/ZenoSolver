@@ -14,8 +14,8 @@ A certificate of formats v1 and v2 holds hub durations and no central table, so 
 verify the bounds for every table under an assumption. A **certificate of a graph instance**
 (`GraphCert`) holds the instance outright: the flights with their durations, the landing costs,
 the numbers of passengers and planes. Its points come each with a plan, and every bound is a tree
-of case splits on the landings of the cities (`SplitTree`; a tree with one leaf is a price bound,
-Proposition 3.8), verified on the graph itself:
+of case splits on the landings of the cities or on the numbers of flights (`SplitTree`, Theorem
+8.20; a tree with one leaf is a price bound, Proposition 3.8), verified on the graph itself:
 
 1. every plan is simulated on the graph (`planOKDur`), with its cost and makespan;
 2. the tree `fastest`, with no landing cost, at the level `M₁ − 1`, has a bound of at least `1`
