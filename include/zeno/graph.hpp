@@ -90,13 +90,22 @@ void writeGraphCertificate(std::ostream& out, const GraphCertificate& certificat
 [[nodiscard]] PlanCheck checkGraphPlan(const GraphInstance& instance, const Plan& plan);
 
 /// The bound of a tree of case splits on a graph instance, as the Lean
-/// checker's gTreeBound: at the level `level` (the plans of makespan at most
+/// checker's gTreeBound (gTreeBoundF in the box of all plans on the flights): at the level `level` (the plans of makespan at most
 /// it), or without time (std::nullopt: every plan); with the landing costs of
 /// the instance, or none (`costs` false). A leaf whose denominator is 0, whose
 /// route or walk inequalities fail, or with a positive charge on a city
 /// without an upper end in its case, has bound 0; a leaf whose walks cannot
 /// reach C_G has bound kInfCost. Computed in 128-bit arithmetic; a bound
 /// above kInfCost is kInfCost, which every cost of a plan is below.
+/// The range of the numbers of landings in a city of a case: lo <= landings,
+/// and landings <= hi when hi >= 0 (hi < 0: no upper end).
+struct LandingRange
+{
+    std::int64_t lo = 0;
+    std::int64_t hi = -1;
+    auto operator<=>(const LandingRange&) const = default;
+};
+
 struct GraphTreeBound
 {
     Cost bound = 0;
@@ -104,7 +113,14 @@ struct GraphTreeBound
     int failed = 0;        ///< leaves of bound 0 by a failed test
     std::string firstFailure; ///< why the first of them failed
 };
-[[nodiscard]] GraphTreeBound graphTreeBound(const GraphInstance& instance, std::optional<Time> level, const SplitTree& tree, bool costs);
+/// Splits on the flights (`fleaf`, `fbranch`; gTreeBoundF, Theorem 8.20) are
+/// evaluated with a second box, on the numbers of flights from a location to
+/// another. With `box` (one range per city) and `flightBox` (one range per
+/// ordered pair of locations, by from * (n + 2) + to), the tree is evaluated
+/// from those boxes instead of the boxes of all plans (the solver's search of
+/// trees evaluates a subtree in the boxes of its node).
+[[nodiscard]] GraphTreeBound graphTreeBound(const GraphInstance& instance, std::optional<Time> level, const SplitTree& tree, bool costs,
+                                            const std::vector<LandingRange>* box = nullptr, const std::vector<LandingRange>* flightBox = nullptr);
 
 struct GraphCertificateCheck
 {

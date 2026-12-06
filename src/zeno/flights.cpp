@@ -275,7 +275,7 @@ std::vector<CentralEntry> centralTable(const Instance& in)
 }
 
 PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool costs, const std::vector<CentralEntry>& central,
-                              const std::vector<std::int64_t>* charge)
+                              const std::vector<std::int64_t>* charge, const std::vector<FlightPrice>* flightCharge)
 {
     PriceEvaluation out;
     const int n = in.n(), L = n + 2, goal = n + 1;
@@ -329,6 +329,11 @@ PriceEvaluation evaluatePrice(const Instance& in, const PriceProof& proof, bool 
         // The charge on the landings of a city (Proposition 8.14).
         if(charge && f.to >= 1 && f.to <= n && at(f.to - 1) < charge->size() && !addChecked(w[k], (*charge)[at(f.to - 1)], w[k]))
             return fail("the price bound overflows 64-bit arithmetic");
+        // The charges of the flights (Proposition 8.19).
+        if(flightCharge)
+            for(const FlightPrice& e : *flightCharge)
+                if(e.from == f.from && e.to == f.to && !addChecked(w[k], e.price, w[k]))
+                    return fail("the price bound overflows 64-bit arithmetic");
     }
 
     // V by dynamic programming over the times 0..M.
@@ -448,8 +453,8 @@ struct LandRange
     std::int64_t hi = -1;
 };
 
-void evaluateSplitNode(const Instance& in, Time level, const SplitTree& node, std::vector<LandRange>& box, const std::vector<CentralEntry>& listed,
-                       int depth, SplitEvaluation& out)
+void evaluateSplitNode(const Instance& in, Time level, const SplitTree& node, std::vector<LandRange>& box, std::vector<LandRange>& fbox,
+                       const std::vector<CentralEntry>& listed, int depth, SplitEvaluation& out)
 {
     if(!out.error.empty())
         return;
@@ -458,6 +463,25 @@ void evaluateSplitNode(const Instance& in, Time level, const SplitTree& node, st
     out.depth = std::max(out.depth, depth);
     if(depth > 4096)
         return fail("the tree of case splits is too deep for this checker");
+    const int L = in.n() + 2;
+    if(!node.leaf && node.flight)
+    {
+        // A branch on the number of flights from `from` to `to` (Theorem 8.20).
+        if(node.from < 0 || node.from >= L || node.to < 0 || node.to >= L)
+            return fail("a flight split names a location outside 0.." + std::to_string(L - 1));
+        if(node.k < 0 || node.k == std::numeric_limits<std::int64_t>::max())
+            return fail("a branch needs a number of flights k >= 0");
+        if(node.children.size() != 2)
+            return fail("a branch has two cases");
+        LandRange& range = fbox[at(node.from) * at(L) + at(node.to)];
+        const LandRange saved = range;
+        range.hi = saved.hi < 0 ? node.k : std::min(saved.hi, node.k);
+        evaluateSplitNode(in, level, node.children[0], box, fbox, listed, depth + 1, out);
+        fbox[at(node.from) * at(L) + at(node.to)] = {std::max(saved.lo, node.k + 1), saved.hi};
+        evaluateSplitNode(in, level, node.children[1], box, fbox, listed, depth + 1, out);
+        fbox[at(node.from) * at(L) + at(node.to)] = saved;
+        return;
+    }
     if(!node.leaf)
     {
         if(node.city < 0 || node.city >= in.n())
@@ -469,10 +493,10 @@ void evaluateSplitNode(const Instance& in, Time level, const SplitTree& node, st
         const LandRange saved = box[at(node.city)];
         // At most k landings in the city.
         box[at(node.city)].hi = saved.hi < 0 ? node.k : std::min(saved.hi, node.k);
-        evaluateSplitNode(in, level, node.children[0], box, listed, depth + 1, out);
+        evaluateSplitNode(in, level, node.children[0], box, fbox, listed, depth + 1, out);
         // At least k + 1.
         box[at(node.city)] = {std::max(saved.lo, node.k + 1), saved.hi};
-        evaluateSplitNode(in, level, node.children[1], box, listed, depth + 1, out);
+        evaluateSplitNode(in, level, node.children[1], box, fbox, listed, depth + 1, out);
         box[at(node.city)] = saved;
         return;
     }
@@ -500,11 +524,25 @@ void evaluateSplitNode(const Instance& in, Time level, const SplitTree& node, st
         if(!mulChecked(ch, end, term) || !addChecked(correction, term, correction))
             return fail(leaf + "the bound overflows 64-bit arithmetic");
     }
+    // The charges of the flights of an `fleaf`, and their correction (fboxEnd).
+    for(const FlightPrice& f : node.fcharges)
+    {
+        if(f.from < 0 || f.from >= L || f.to < 0 || f.to >= L)
+            return fail(leaf + "a flight charge names a location outside 0.." + std::to_string(L - 1));
+        const LandRange& range = fbox[at(f.from) * at(L) + at(f.to)];
+        if(f.price > 0 && range.hi < 0)
+            return fail(leaf + "the charge of the flight " + std::to_string(f.from) + " -> " + std::to_string(f.to) +
+                        " is positive and its case has no largest number of flights");
+        const std::int64_t end = f.price >= 0 ? std::max<std::int64_t>(range.hi, 0) : range.lo;
+        std::int64_t term = 0;
+        if(!mulChecked(f.price, end, term) || !addChecked(correction, term, correction))
+            return fail(leaf + "the bound overflows 64-bit arithmetic");
+    }
     PriceProof prices;
     prices.level = level;
     prices.q = node.q;
     prices.prices = node.prices;
-    const PriceEvaluation e = evaluatePrice(in, prices, true, listed, &charge);
+    const PriceEvaluation e = evaluatePrice(in, prices, true, listed, &charge, node.flight ? &node.fcharges : nullptr);
     if(!e.verified)
         return fail(leaf + e.error);
     Cost bound = kInfCost;
@@ -524,7 +562,8 @@ SplitEvaluation evaluateSplit(const Instance& in, const SplitProof& proof, const
     SplitEvaluation out;
     out.bound = kInfCost;
     std::vector<LandRange> box(static_cast<std::size_t>(in.n()));
-    evaluateSplitNode(in, proof.level, proof.tree, box, listed, 0, out);
+    std::vector<LandRange> fbox(static_cast<std::size_t>(in.n() + 2) * static_cast<std::size_t>(in.n() + 2));
+    evaluateSplitNode(in, proof.level, proof.tree, box, fbox, listed, 0, out);
     out.verified = out.error.empty();
     if(!out.verified)
         out.bound = 0;

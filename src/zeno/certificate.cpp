@@ -378,20 +378,31 @@ std::optional<std::string> noCertificateReason(const Instance& instance, const B
 namespace detail
 {
 /// A tree of case splits, as tokens: `leaf <q> <m>` and m pairs `<city> <charge>`, `<k>` and k
-/// triples `<from> <to> <price>`; or `branch <city> <k>` and the two cases. Cities 1..n.
+/// triples `<from> <to> <price>`; or `branch <city> <k>` and the two cases. Cities 1..n. With
+/// splits on the flights: `fleaf`, a `leaf` with `<f>` and f triples `<from> <to> <charge>`
+/// before `<k>`, and `fbranch <from> <to> <k>` and the two cases; locations 0..n+1.
 void writeSplitTree(std::ostream& out, const SplitTree& node)
 {
     if(node.leaf)
     {
-        out << " leaf " << node.q << " " << node.charges.size();
+        out << (node.flight ? " fleaf " : " leaf ") << node.q << " " << node.charges.size();
         for(const auto& [city, charge] : node.charges)
             out << " " << city + 1 << " " << charge;
+        if(node.flight)
+        {
+            out << " " << node.fcharges.size();
+            for(const FlightPrice& f : node.fcharges)
+                out << " " << f.from << " " << f.to << " " << f.price;
+        }
         out << " " << node.prices.size();
         for(const FlightPrice& f : node.prices)
             out << " " << f.from << " " << f.to << " " << f.price;
         return;
     }
-    out << " branch " << node.city + 1 << " " << node.k;
+    if(node.flight)
+        out << " fbranch " << node.from << " " << node.to << " " << node.k;
+    else
+        out << " branch " << node.city + 1 << " " << node.k;
     for(const SplitTree& child : node.children)
         writeSplitTree(out, child);
 }
@@ -422,8 +433,27 @@ SplitTree readSplitTree(Lines& lines, const std::vector<std::string>& tokens, st
         node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1, pairs));
         return node;
     }
-    if(head != "leaf")
-        lines.fail("a split bound is made of 'leaf' and 'branch'");
+    const auto goal = n + 1;
+    if(head == "fbranch")
+    {
+        need(3);
+        const auto from = lines.number(tokens[pos]), to = lines.number(tokens[pos + 1]);
+        for(const auto loc : {from, to})
+            if(loc > goal)
+                lines.fail("a flight split names location " + std::to_string(loc) + ", not one of 0.." + std::to_string(goal));
+        node.leaf = false;
+        node.flight = true;
+        node.from = static_cast<int>(from);
+        node.to = static_cast<int>(to);
+        node.k = lines.number(tokens[pos + 2]);
+        pos += 3;
+        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1, pairs));
+        node.children.push_back(readSplitTree(lines, tokens, pos, n, depth + 1, pairs));
+        return node;
+    }
+    if(head != "leaf" && head != "fleaf")
+        lines.fail("a split bound is made of 'leaf', 'branch', 'fleaf' and 'fbranch'");
+    node.flight = head == "fleaf";
     need(2);
     node.q = lines.number(tokens[pos]);
     const auto m = lines.number(tokens[pos + 1]);
@@ -442,11 +472,30 @@ SplitTree readSplitTree(Lines& lines, const std::vector<std::string>& tokens, st
     std::ranges::sort(cities);
     if(std::ranges::adjacent_find(cities) != cities.end())
         lines.fail("a city has two charges");
+    if(node.flight)
+    {
+        need(1);
+        const auto f = lines.number(tokens[pos++]);
+        if(static_cast<std::uint64_t>(f) > (tokens.size() - pos) / 3)
+            lines.fail("a split bound ends too early");
+        std::vector<std::pair<std::int64_t, std::int64_t>> charged;
+        for(std::int64_t j = 0; j < f; ++j, pos += 3)
+        {
+            const auto from = lines.number(tokens[pos]), to = lines.number(tokens[pos + 1]);
+            const auto charge = lines.signedNumber(tokens[pos + 2]);
+            if(from > goal || to > goal)
+                lines.fail("unknown location in a flight charge");
+            charged.emplace_back(from, to);
+            node.fcharges.push_back({static_cast<int>(from), static_cast<int>(to), charge});
+        }
+        std::ranges::sort(charged);
+        if(std::ranges::adjacent_find(charged) != charged.end())
+            lines.fail("a flight has two charges");
+    }
     need(1);
     const auto k = lines.number(tokens[pos++]);
     if(static_cast<std::uint64_t>(k) > (tokens.size() - pos) / 3)
         lines.fail("a split bound ends too early");
-    const auto goal = n + 1;
     std::vector<std::pair<std::int64_t, std::int64_t>> seen;
     for(std::int64_t j = 0; j < k; ++j, pos += 3)
     {

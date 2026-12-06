@@ -362,12 +362,7 @@ PlanCheck checkGraphPlan(const GraphInstance& g, const Plan& plan)
 
 namespace
 {
-/// A range of landings: lo <= landings, and landings <= hi when hi >= 0 (hi < 0: no upper end).
-struct LandRange
-{
-    std::int64_t lo = 0;
-    std::int64_t hi = -1;
-};
+using LandRange = LandingRange;
 
 struct WFlight
 {
@@ -401,10 +396,11 @@ public:
         std::ranges::sort(flights_, [](const WFlight& a, const WFlight& b) { return std::pair(a.from, a.to) < std::pair(b.from, b.to); });
     }
 
-    GraphTreeBound run(const SplitTree& tree)
+    GraphTreeBound run(const SplitTree& tree, const std::vector<LandRange>* start, const std::vector<LandRange>* flightStart)
     {
         GraphTreeBound out;
-        std::vector<LandRange> box(at(g_.n));
+        std::vector<LandRange> box = start && start->size() == at(g_.n) ? *start : std::vector<LandRange>(at(g_.n));
+        fbox_ = flightStart && flightStart->size() == at(L_) * at(L_) ? *flightStart : std::vector<LandRange>(at(L_) * at(L_));
         out.bound = clampCost(node(tree, box, out));
         return out;
     }
@@ -412,6 +408,23 @@ public:
 private:
     Wide node(const SplitTree& t, std::vector<LandRange>& box, GraphTreeBound& out)
     {
+        if(!t.leaf && t.flight)
+        {
+            // A branch on the number of flights from `from` to `to` (gTreeBoundF, FlightBox).
+            if(t.from < 0 || t.from >= L_ || t.to < 0 || t.to >= L_ || t.children.size() != 2)
+            {
+                ++out.leaves;
+                return failed(out, "a flight split names a location outside 0.." + std::to_string(L_ - 1));
+            }
+            LandRange& range = fbox_[at(t.from) * at(L_) + at(t.to)];
+            const LandRange saved = range;
+            range.hi = saved.hi < 0 ? t.k : std::min(saved.hi, t.k);
+            const Wide low = node(t.children[0], box, out);
+            fbox_[at(t.from) * at(L_) + at(t.to)] = {std::max(saved.lo, t.k + 1), saved.hi};
+            const Wide high = node(t.children[1], box, out);
+            fbox_[at(t.from) * at(L_) + at(t.to)] = saved;
+            return std::min(low, high);
+        }
         if(!t.leaf)
         {
             if(t.city < 0 || t.city >= g_.n || t.children.size() != 2)
@@ -456,6 +469,22 @@ private:
             }
         for(WFlight& f : flights_)
             f.price = mu[at(f.from) * at(L_) + at(f.to)];
+        // The charges of the flights of an `fleaf` (flightCharge: the entries that name a flight
+        // add up), and their correction with the ends of their ranges (fboxEnd).
+        std::vector<Wide> fch(at(L_) * at(L_), 0);
+        Wide fcorrection = 0;
+        if(t.flight)
+            for(const FlightPrice& e : t.fcharges)
+            {
+                if(e.from < 0 || e.from >= L_ || e.to < 0 || e.to >= L_)
+                    return failed(out, "a flight charge names a location outside 0.." + std::to_string(L_ - 1));
+                const LandRange& range = fbox_[at(e.from) * at(L_) + at(e.to)];
+                if(e.price > 0 && range.hi < 0)
+                    return failed(out, "the charge of the flight " + pairName(e.from, e.to) +
+                                           " is positive and its case has no largest number of flights");
+                fch[at(e.from) * at(L_) + at(e.to)] += e.price;
+                fcorrection += Wide{e.price} * Wide{e.price >= 0 ? std::max<std::int64_t>(range.hi, 0) : range.lo};
+            }
 
         // The route bound: n + 2 rounds of Bellman-Ford over the prices; an unreached location
         // gets the largest value of the table (potMax).
@@ -485,7 +514,8 @@ private:
         {
             const WFlight& f = flights_[k];
             const bool city = f.to >= 1 && f.to <= n;
-            w[k] = (costs_ && city ? q * Wide{g_.c[at(f.to - 1)]} : Wide{0}) - f.price + (city ? ch[at(f.to - 1)] : Wide{0});
+            w[k] = (costs_ && city ? q * Wide{g_.c[at(f.to - 1)]} : Wide{0}) - f.price + (city ? ch[at(f.to - 1)] : Wide{0}) +
+                   fch[at(f.from) * at(L_) + at(f.to)];
         }
         Wide end = 0;
         if(level_)
@@ -513,7 +543,7 @@ private:
             const Wide e = ch[at(x)] >= 0 ? Wide{std::max<std::int64_t>(box[at(x)].hi, 0)} : Wide{box[at(x)].lo};
             correction += ch[at(x)] * e;
         }
-        const Wide value = Wide{g_.p} * end + Wide{g_.t} * rho[at(n + 1)] - correction;
+        const Wide value = Wide{g_.p} * end + Wide{g_.t} * rho[at(n + 1)] - correction - fcorrection;
         return std::max<Wide>(0, floorDiv(value + q - 1, q));
     }
 
@@ -611,16 +641,18 @@ private:
     bool costs_;
     int L_;
     std::vector<WFlight> flights_;
+    std::vector<LandRange> fbox_; ///< the box on the flights, by from * (n + 2) + to
     std::string walkFailure_;
 };
 
 std::string showBound(Cost b) { return isInf(b) ? std::string("∞") : std::to_string(b); }
 } // namespace
 
-GraphTreeBound graphTreeBound(const GraphInstance& instance, std::optional<Time> level, const SplitTree& tree, bool costs)
+GraphTreeBound graphTreeBound(const GraphInstance& instance, std::optional<Time> level, const SplitTree& tree, bool costs,
+                              const std::vector<LandingRange>* box, const std::vector<LandingRange>* flightBox)
 {
     TreeEvaluator evaluator(instance, level, costs);
-    return evaluator.run(tree);
+    return evaluator.run(tree, box, flightBox);
 }
 
 GraphCertificateCheck checkGraphCertificate(const GraphCertificate& cert)

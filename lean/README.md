@@ -165,11 +165,15 @@ holds for every plan; `rejected/v2-unknown-assumption.cert` is the same certific
 The `v3-graph-*` certificates are version 3 certificates of instances on a flight graph
 (`doc/graph-format.md`), checked by `GraphCert.check` (Theorem 8.17, no assumption): the four of
 Example 8.18 (`ZenoFront/Examples/GraphCerts.lean`: a path, a one-way flight, a flight between
-the hubs, a gap closed by a case split), 19 variants of them that both checkers accept
-(`v3-graph-variant-*`: prices and denominators that still reach the bounds, a denominator `0`
-where the bound needed is `0`), and 125 mutants in `rejected/` (a point, a leg, a duration, a
-flight removed, listed twice or out of range, a price, a denominator, a charge, a branch, the
-header, a missing gap). The C++ checker (`tests/ut-graph.cpp`) agrees with every verdict.
+the hubs, a gap closed by a case split) and that of Example 8.21 (`v3-graph-flightsplit.cert`, a
+gap closed by a split on the flights `C_I → 1`, `fbranch` and `fleaf`), 31 variants of them that
+both checkers accept (`v3-graph-variant-*`: prices, denominators and charges that still reach the
+bounds, a denominator `0` where the bound needed is `0`, a flight that no plan flies changed), and
+168 mutants in `rejected/` (a point, a leg, a duration, a flight removed, listed twice or out of
+range, a price, a denominator, a charge, a branch, a split or a charge on the flights, the header,
+a missing gap). `v2-split-fbranch.cert`, `v2-split-fleaf*.cert` and their rejected companions use
+the splits on the flights in a version 2 tree. The C++ checker (`tests/ut-graph.cpp`,
+`tests/ut-price.cpp`) agrees with every verdict.
 
 ## Contents
 

@@ -741,7 +741,7 @@ int runCheckGraph(const std::string& text)
               << g.flights.size() << (g.flights.size() == 1 ? " flight" : " flights")
               << "; every plan flies listed flights with their durations (checked), and " << report.cases
               << (report.cases == 1 ? " case of a tree of case splits is" : " cases of trees of case splits are")
-              << " closed by price bounds with charges on the landings, verified on the graph (checked): none faster than the first point, "
+              << " closed by price bounds with charges on the landings or on the flights, verified on the graph (checked): none faster than the first point, "
               << "none faster than a point and cheaper than the one before it, none cheaper than the last point (Proposition 8.16); "
               << "the Lean checker is proved sound with no assumption on the graph (GraphCert.check_sound, Theorem 8.17)\n";
     return 0;

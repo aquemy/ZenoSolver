@@ -221,9 +221,13 @@ struct PriceEvaluation
 /// the city x is q c(x) - mu(a, x) + charge[x]: the price bound with charges
 /// on the landings (Proposition 8.14; landWeight in Lean), which evaluateSplit
 /// uses for the leaves of a tree of case splits. `value` and `bound` are then
-/// those of the charged weights, before the correction of the leaf.
+/// those of the charged weights, before the correction of the leaf. With
+/// `flightCharge` (from, to, charge in `price`), the weight of a flight a -> b
+/// also carries the charges of the entries that name it (an `fleaf`,
+/// Proposition 8.19; flightWeight in Lean).
 [[nodiscard]] PriceEvaluation evaluatePrice(const Instance& instance, const PriceProof& proof, bool costs,
-                                            const std::vector<CentralEntry>& listed = {}, const std::vector<std::int64_t>* charge = nullptr);
+                                            const std::vector<CentralEntry>& listed = {}, const std::vector<std::int64_t>* charge = nullptr,
+                                            const std::vector<FlightPrice>* flightCharge = nullptr);
 
 // ---------------------------------------------------------------------------
 // Case splits on the landings of the cities (Proposition 8.14, Theorem 8.15;
@@ -247,13 +251,21 @@ struct PriceEvaluation
 /// A tree of case splits. A leaf: the denominator, the charges (city 0-based,
 /// charge), the prices. A branch: the city (0-based), k, and two children: the
 /// plans with at most k landings in the city, then those with at least k + 1.
+/// With `flight` (Proposition 8.19 and Theorem 8.20; `fleaf` and `fbranch` in
+/// the text and in Lean): a leaf also charges the flights listed in
+/// `fcharges` (from, to, charge; locations 0..n+1), each charge times the
+/// number of legs of the plan from `from` to `to`; a branch splits on the
+/// number of legs from `from` to `to` instead of the landings of a city.
 struct SplitTree
 {
     bool leaf = true;
+    bool flight = false;
     std::int64_t q = 1;
     std::vector<std::pair<int, std::int64_t>> charges;
+    std::vector<FlightPrice> fcharges; ///< with `flight`, on a leaf: the charge in `price`
     std::vector<FlightPrice> prices;
     int city = 0;
+    int from = 0, to = 0; ///< with `flight`, on a branch
     std::int64_t k = 0;
     std::vector<SplitTree> children;
 };

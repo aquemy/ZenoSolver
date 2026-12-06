@@ -168,48 +168,73 @@ def takeToks (num k : ℕ) (toks : List String) : ParseM (List String × List St
   if toks.length < k then throw s!"certificate, line {num}: a split bound ends too early"
   else pure (toks.take k, toks.drop k)
 
-/-- A tree of case splits from `toks`, and the tokens after it: `leaf <q> <m>`, `m` pairs
-`<city> <charge>` (cities `1..n`, each at most once), `<k>` and `k` triples `<from> <to> <price>`
-as for `price`; or `branch <city> <k>` and two trees, for the plans with at most `k` landings in
-the city and for those with at least `k + 1`. `fuel` bounds the depth of the recursion; the
-caller gives the number of tokens. With `anyPair` (format v3) a price may name any pair of
-locations; otherwise a pair of hubs is rejected. As the C++ reader. -/
+/-- A leaf from `toks` (after its keyword), and the tokens after it: `<q> <m>`, `m` pairs
+`<city> <charge>` (cities `1..n`, each at most once), for an `fleaf` (`flight`) `<f>` and `f`
+triples `<from> <to> <charge>` (locations `0..n+1`, each flight at most once), then `<k>` and `k`
+triples `<from> <to> <price>`. As the C++ reader. -/
+def leafToks (n num : ℕ) (anyPair flight : Bool) (rest : List String) :
+    ParseM (SplitTree × List String) := do
+  let (hd, rest) ← takeToks num 2 rest
+  let q ← number num (hd.getD 0 "")
+  let m ← number num (hd.getD 1 "")
+  let (chToks, rest) ← takeToks num (2 * m) rest
+  let rec pairs : List String → ParseM (List (ℕ × ℤ))
+    | a :: b :: more => do
+      let x ← number num a
+      if x < 1 || x > n then
+        throw s!"certificate, line {num}: a charge names city {x}, not one of 1..{n}"
+      return (x - 1, ← signedNumber num b) :: (← pairs more)
+    | _ => pure []
+  let charges ← pairs chToks
+  if !(charges.map fun e => e.1).Nodup then
+    throw s!"certificate, line {num}: a city has two charges"
+  let (fcharges, rest) ← if flight then do
+      let (fTok, rest) ← takeToks num 1 rest
+      let f ← number num (fTok.getD 0 "")
+      let (fToks, rest) ← takeToks num (3 * f) rest
+      let rec fTriples : List String → ParseM (List (ℕ × ℕ × ℤ))
+        | a :: b :: v :: more => do
+          let x ← number num a
+          let y ← number num b
+          if x > n + 1 || y > n + 1 then
+            throw s!"certificate, line {num}: unknown location in a flight charge"
+          return (x, y, ← signedNumber num v) :: (← fTriples more)
+        | _ => pure []
+      let fch ← fTriples fToks
+      if !(fch.map fun (a, b, _) => (a, b)).Nodup then
+        throw s!"certificate, line {num}: a flight has two charges"
+      pure (fch, rest)
+    else pure ([], rest)
+  let (kTok, rest) ← takeToks num 1 rest
+  let k ← number num (kTok.getD 0 "")
+  let (prToks, rest) ← takeToks num (3 * k) rest
+  let vals ← prToks.mapM (number num)
+  let rec triples : List ℕ → List (ℕ × ℕ × ℕ)
+    | a :: b :: m :: more => (a, b, m) :: triples more
+    | _ => []
+  let prices := triples vals
+  for (a, b, _) in prices do
+    if a > n + 1 || b > n + 1 then
+      throw s!"certificate, line {num}: unknown location in a price"
+    if !anyPair && (a == 0 || a == n + 1) && (b == 0 || b == n + 1) then
+      throw s!"certificate, line {num}: a price names {a} {b}, which is not a flight"
+  if !(prices.map fun (a, b, _) => (a, b)).Nodup then
+    throw s!"certificate, line {num}: a flight has two prices"
+  return (if flight then .fleaf q charges fcharges prices else .leaf q charges prices, rest)
+
+/-- A tree of case splits from `toks`, and the tokens after it: a leaf (`leaf`, or `fleaf` with
+charges on the flights, `leafToks`); `branch <city> <k>` and two trees, for the plans with at most
+`k` landings in the city and for those with at least `k + 1`; or `fbranch <from> <to> <k>` and two
+trees, the same on the number of flights from `from` to `to` (locations `0..n+1`). `fuel` bounds
+the depth of the recursion; the caller gives the number of tokens. With `anyPair` (format v3) a
+price may name any pair of locations; otherwise a pair of hubs is rejected. As the C++ reader. -/
 def splitTree (n num : ℕ) (anyPair : Bool := false) :
     ℕ → List String → ParseM (SplitTree × List String)
   | 0, _ => throw s!"certificate, line {num}: a split bound ends too early"
   | fuel + 1, toks => do
     match toks with
-    | "leaf" :: rest =>
-      let (hd, rest) ← takeToks num 2 rest
-      let q ← number num (hd.getD 0 "")
-      let m ← number num (hd.getD 1 "")
-      let (chToks, rest) ← takeToks num (2 * m) rest
-      let rec pairs : List String → ParseM (List (ℕ × ℤ))
-        | a :: b :: more => do
-          let x ← number num a
-          if x < 1 || x > n then
-            throw s!"certificate, line {num}: a charge names city {x}, not one of 1..{n}"
-          return (x - 1, ← signedNumber num b) :: (← pairs more)
-        | _ => pure []
-      let charges ← pairs chToks
-      if !(charges.map fun e => e.1).Nodup then
-        throw s!"certificate, line {num}: a city has two charges"
-      let (kTok, rest) ← takeToks num 1 rest
-      let k ← number num (kTok.getD 0 "")
-      let (prToks, rest) ← takeToks num (3 * k) rest
-      let vals ← prToks.mapM (number num)
-      let rec triples : List ℕ → List (ℕ × ℕ × ℕ)
-        | a :: b :: m :: more => (a, b, m) :: triples more
-        | _ => []
-      let prices := triples vals
-      for (a, b, _) in prices do
-        if a > n + 1 || b > n + 1 then
-          throw s!"certificate, line {num}: unknown location in a price"
-        if !anyPair && (a == 0 || a == n + 1) && (b == 0 || b == n + 1) then
-          throw s!"certificate, line {num}: a price names {a} {b}, which is not a flight"
-      if !(prices.map fun (a, b, _) => (a, b)).Nodup then
-        throw s!"certificate, line {num}: a flight has two prices"
-      return (.leaf q charges prices, rest)
+    | "leaf" :: rest => leafToks n num anyPair false rest
+    | "fleaf" :: rest => leafToks n num anyPair true rest
     | "branch" :: rest =>
       let (hd, rest) ← takeToks num 2 rest
       let x ← number num (hd.getD 0 "")
@@ -219,8 +244,21 @@ def splitTree (n num : ℕ) (anyPair : Bool := false) :
       let (low, rest) ← splitTree n num anyPair fuel rest
       let (high, rest) ← splitTree n num anyPair fuel rest
       return (.branch (x - 1) k low high, rest)
+    | "fbranch" :: rest =>
+      let (hd, rest) ← takeToks num 3 rest
+      let a ← number num (hd.getD 0 "")
+      let b ← number num (hd.getD 1 "")
+      for x in [a, b] do
+        if x > n + 1 then
+          throw s!"certificate, line {num}: a flight split names location {x}, not one of \
+            0..{n + 1}"
+      let k ← number num (hd.getD 2 "")
+      let (low, rest) ← splitTree n num anyPair fuel rest
+      let (high, rest) ← splitTree n num anyPair fuel rest
+      return (.fbranch a b k low high, rest)
     | [] => throw s!"certificate, line {num}: a split bound ends too early"
-    | _ => throw s!"certificate, line {num}: a split bound is made of 'leaf' and 'branch'"
+    | _ => throw s!"certificate, line {num}: a split bound is made of 'leaf', 'branch', 'fleaf' \
+      and 'fbranch'"
 
 /-- The kind `split` from `toks`: `<level>` and one tree. -/
 def splitKind (n num : ℕ) (toks : List String) : ParseM Kind2 := do
