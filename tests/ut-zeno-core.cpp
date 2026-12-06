@@ -436,11 +436,12 @@ void testBracketNonSymmetric(std::mt19937& rng, int trials)
 // instances: the Lagrangian bound never exceeds the balanced optimum, the
 // target-pruned search agrees with the full one, and the optimum's
 // configuration is balanced, has s landings and fits the level.
-void testBalancedRoles(std::mt19937& rng, int trials)
+// maxP >= 4 reaches the fast path's join of two half layers.
+void testBalancedRoles(std::mt19937& rng, int trials, int maxP = 3, int maxT = 6, int maxS = 9)
 {
     for(int trial = 0; trial < trials; ++trial)
     {
-        zeno::Instance in = randomInstance(rng, 4, 6, 3, 9);
+        zeno::Instance in = randomInstance(rng, 4, maxT, maxP, maxS);
         std::uniform_int_distribution<int> value(0, 12);
         for(auto& v : in.dbar)
             v = value(rng);
@@ -458,6 +459,24 @@ void testBalancedRoles(std::mt19937& rng, int trials)
             check(zeno::lagrangianValue(r, T, lagrange.multipliers) == lagrange.value, "Lagrangian multipliers reproduce the bound: " + where);
             if(zeno::isInf(full.value()))
                 continue;
+            // A configuration of p planes, each an odd number of crossings and
+            // within T, balanced city by city, with s landings, costing the optimum.
+            const auto consistent = [&](const zeno::RoleConfig& c) {
+                std::vector<int> bal(static_cast<std::size_t>(r.n()), 0);
+                int count = 0;
+                zeno::Cost sum = 0;
+                bool ok = c.drops.size() == static_cast<std::size_t>(r.p);
+                for(std::size_t k = 0; k < c.drops.size(); ++k)
+                {
+                    zeno::Time load = 0;
+                    for(int x : c.drops[k]) { ++bal[static_cast<std::size_t>(x)]; load += r.drop[static_cast<std::size_t>(x)]; sum += r.c[static_cast<std::size_t>(x)]; }
+                    for(int x : c.picks[k]) { --bal[static_cast<std::size_t>(x)]; load += r.pick[static_cast<std::size_t>(x)]; sum += r.c[static_cast<std::size_t>(x)]; }
+                    for(int x : c.crossings[k]) { load += r.fill[static_cast<std::size_t>(x)]; sum += r.c[static_cast<std::size_t>(x)]; }
+                    count += static_cast<int>(c.drops[k].size() + c.picks[k].size() + c.crossings[k].size());
+                    ok = ok && load <= T && c.crossings[k].size() % 2 == 1;
+                }
+                return ok && std::ranges::all_of(bal, [](int b) { return b == 0; }) && count == r.landings() && sum == full.value();
+            };
             for(zeno::Cost target : {full.value(), full.value() + 1, full.value() + 50})
             {
                 const zeno::BalancedRoles pruned(r, G, T, 2'000'000, 50'000'000, target);
@@ -478,13 +497,11 @@ void testBalancedRoles(std::mt19937& rng, int trials)
                                                  std::chrono::steady_clock::now() - std::chrono::seconds(1));
                 check(passed.timedOut() ? !passed.complete() : passed.complete() && passed.value() == full.value(),
                       "a passed deadline stops the program or changes nothing: " + where);
-                const zeno::RoleConfig fc = fast.reconstruct();
-                zeno::Cost fcost = 0;
-                for(std::size_t k = 0; k < fc.drops.size(); ++k)
-                    for(const auto* part : {&fc.drops[k], &fc.picks[k], &fc.crossings[k]})
-                        for(int x : *part)
-                            fcost += r.c[static_cast<std::size_t>(x)];
-                check(fcost == full.value(), "fast reconstruction costs the optimum: " + where);
+                check(consistent(fast.reconstruct()), "fast reconstruction is a balanced configuration of the optimum: " + where);
+                // With a target above the optimum (the pruned and joined path).
+                const zeno::BalancedRoles fastTarget(r, G, T, 2'000'000, 50'000'000, full.value() + 1, nullptr, true);
+                check(fastTarget.optimal() && consistent(fastTarget.reconstruct()),
+                      "fast pruned reconstruction is a balanced configuration of the optimum: " + where);
             }
             const zeno::RoleConfig config = full.reconstruct();
             std::vector<int> balance(static_cast<std::size_t>(r.n()), 0);
@@ -954,6 +971,7 @@ int main(int argc, char** argv)
     testBracketSymmetric(rng, trials, sizes);
     testBracketNonSymmetric(rng, trials / 4);
     testBalancedRoles(rng, trials / 4);
+    testBalancedRoles(rng, trials / 8, 6, 9, 13);
     testSearchFastPaths(rng, trials / 8);
     testMetamorphic(rng, trials, sizes);
     testBracketCertificates(rng, trials / 4);
