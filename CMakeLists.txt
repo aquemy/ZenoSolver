@@ -81,6 +81,7 @@ add_library(zeno_core STATIC
     src/zeno/flights.cpp
     src/zeno/forest.cpp
     src/zeno/graph.cpp
+    src/zeno/graph_solve.cpp
     src/zeno/instance.cpp
     src/zeno/io.cpp
     src/zeno/legacy_input.cpp

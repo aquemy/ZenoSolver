@@ -2,6 +2,7 @@
 //
 //   zeno [front] [instance options] [solver options]
 //   zeno check CERTIFICATE
+//   zeno graph FILE [options]
 //   zeno pddl [instance options] [-O FILE] [--no-front]
 //   zeno generate [instance options] [-O FILE]
 //
@@ -10,6 +11,7 @@
 #include <zeno/certificate.hpp>
 #include <zeno/flights.hpp>
 #include <zeno/graph.hpp>
+#include <zeno/graph_solve.hpp>
 #include <zeno/io.hpp>
 #include <zeno/no_handover.hpp>
 #include <zeno/ns.hpp>
@@ -35,6 +37,8 @@ namespace
 {
 constexpr std::string_view kUsage = R"(usage: zeno [front] [instance options] [solver options]
        zeno check CERTIFICATE
+       zeno graph FILE [--plans] [--certificate FILE] [--stats]
+                       [--thread-work N] [--no-threads] [--no-closure]
        zeno pddl [instance options] [-O FILE] [--no-front]
        zeno generate [instance options] [-O FILE]
 
@@ -97,6 +101,21 @@ check     verify a front certificate (doc/certificate-format.md) and print
           (doc/graph-format.md), with no assumption: its plans are simulated
           on the listed flights and its bounds verified on them
           (Theorem 8.17), GraphCert.check_sound
+graph     the front of an instance on a flight graph (doc/graph-format.md),
+          whose flights may be one-way, join the hubs or a location to
+          itself: "cost makespan" lines by increasing cost, achieved by plans
+          simulated on the graph (thread configurations on the graph, with
+          Pareto-optimal ways, within --thread-work N timetables, default
+          20000000; and, for an undirected connected graph without a flight
+          between the hubs, the clique solver on its metric closure, the
+          plans unfolded along shortest paths). Every bound (the fastest
+          point, every gap, the cost floor) is a tree of case splits on the
+          landings of the cities, each case closed by the price bound on the
+          graph (Proposition 8.16), searched by a linear program. stderr
+          says which are certified; the front is exact when all are and the
+          certificate (version 3, --certificate FILE) is accepted by the
+          checker (Theorem 8.17, GraphCert.check_sound), and a bracket
+          otherwise, with its open gaps and their lower bounds
 pddl      write the instance as a PDDL problem for pddl/multi-zeno-travel.pddl,
           with its front as comments unless --no-front (default file
           zeno<n>n<t>t<p>pMulti.pddl)
@@ -814,6 +833,99 @@ int runCheck(const std::vector<std::string>& args)
     return 0;
 }
 
+// zeno graph FILE: the front of an instance on a flight graph (zeno/graph_solve.hpp).
+int runGraph(const std::vector<std::string>& args)
+{
+    std::vector<std::string> rest = args;
+    const auto certificate = takeValue(rest, "--certificate");
+    const auto threadWork = takeValue(rest, "--thread-work");
+    const bool plans = takeFlag(rest, "--plans");
+    const bool stats = takeFlag(rest, "--stats");
+    zeno::GraphSolveOptions options;
+    options.threads = !takeFlag(rest, "--no-threads");
+    options.closure = !takeFlag(rest, "--no-closure");
+    if(threadWork)
+        options.threadWork = static_cast<std::uint64_t>(zeno::cli::integerValue("--thread-work", *threadWork));
+    if(rest.size() != 1)
+        throw std::invalid_argument(rest.empty() ? "usage: zeno graph FILE [options] (see zeno --help)" : "unknown option " + rest[1] + " (see zeno --help)");
+    std::ifstream file(rest.front());
+    if(!file)
+        throw std::runtime_error("cannot open " + rest.front());
+    const zeno::GraphInstance g = zeno::readGraphInstance(file);
+    const zeno::GraphSolveResult result = zeno::solveGraph(g, options);
+    for(const auto& point : std::views::reverse(result.front))
+        std::cout << point.cost << " " << point.makespan << "\n";
+    if(plans)
+        printPlans(result.front, result.plans, g.n);
+    const auto count = [](std::size_t k, const char* one, const char* many) { return std::to_string(k) + " " + (k == 1 ? one : many); };
+    std::cerr << "flight graph: " << count(static_cast<std::size_t>(g.n), "city", "cities") << ", " << count(g.flights.size(), "flight", "flights")
+              << ", " << count(static_cast<std::size_t>(g.t), "passenger", "passengers") << ", " << count(static_cast<std::size_t>(g.p), "plane", "planes")
+              << "\n";
+    if(result.front.empty())
+    {
+        std::cerr << "no plan found: no route from C_I to C_G" << (g.t > g.p ? ", or none back from C_G to C_I," : "")
+                  << " among the configurations searched" << (result.threadComplete ? "" : " within the work limit") << "\n";
+        if(certificate)
+            throw std::runtime_error("no certificate: no plan was found");
+        return 0;
+    }
+    const auto closure = static_cast<std::size_t>(std::ranges::count(result.fromClosure, 1));
+    std::cerr << "plans: " << count(result.front.size() - closure, "point", "points") << " from the thread configurations on the graph ("
+              << (result.threadSearched ? (result.threadComplete ? "searched to the end" : "stopped at the work limit") : "not searched") << ", "
+              << result.configurations << " timetables), " << count(closure, "point", "points") << " from the metric closure"
+              << (result.closureUsed ? "" : " (not used: " + (result.closureWhy.empty() ? std::string("switched off") : result.closureWhy) + ")")
+              << "; every plan is simulated on the graph\n";
+    const auto leaves = [](const auto& self, const zeno::SplitTree& t) -> std::size_t {
+        if(t.leaf)
+            return 1;
+        std::size_t k = 0;
+        for(const auto& c : t.children)
+            k += self(self, c);
+        return k;
+    };
+    const auto cases = [&](const zeno::GraphBound& b) { return b.tree ? count(leaves(leaves, *b.tree), "case", "cases") : std::string(); };
+    const auto bound = [](zeno::Cost b) { return zeno::isInf(b) ? std::string("infinite") : std::to_string(b); };
+    if(result.fastest.tree)
+        std::cerr << "fastest point: certified (" << cases(result.fastest) << ")\n";
+    else
+        std::cerr << "fastest point: not certified: a plan of makespan < " << result.front.front().makespan << " is not ruled out ("
+                  << result.fastest.why << ")\n";
+    std::size_t closed = 0;
+    for(std::size_t i = 0; i < result.gaps.size(); ++i)
+    {
+        const zeno::GraphBound& b = result.gaps[i];
+        if(b.tree)
+        {
+            ++closed;
+            continue;
+        }
+        std::cerr << "  open gap between makespans " << result.front[i].makespan << " and " << result.front[i + 1].makespan << ": a plan of makespan < "
+                  << result.front[i + 1].makespan << " costs at least " << bound(b.verified) << " (achieved: " << result.front[i].cost << "; " << b.why
+                  << ")\n";
+    }
+    if(result.floor.tree)
+        std::cerr << "floor: certified, no plan costs less than " << result.front.back().cost << " (" << cases(result.floor) << ")\n";
+    else
+        std::cerr << "floor: not certified: a plan may cost less than " << result.front.back().cost << "; every plan costs at least "
+                  << bound(result.floor.verified) << " (" << result.floor.why << ")\n";
+    std::cerr << closed << " of " << result.gaps.size() << " gaps certified; "
+              << (result.exact ? "the front is exact: its certificate is accepted by the checker (Theorem 8.17, GraphCert.check_sound), with no "
+                                 "assumption on the graph"
+                               : "the front is a bracket: its points are achieved, and the bounds above are what is proved")
+              << "\n";
+    if(stats)
+        std::cerr << "work: " << result.threadWork << " units of the thread search, " << result.configurations << " timetables, " << result.rejected
+                  << " plans rejected by the simulation; seconds " << result.seconds << "\n";
+    if(certificate)
+    {
+        if(!result.exact)
+            throw std::runtime_error("no certificate: the front is a bracket");
+        auto out = openOutput(*certificate);
+        zeno::writeGraphCertificate(out, *result.certificate);
+    }
+    return 0;
+}
+
 int runPddl(const std::vector<std::string>& args)
 {
     auto parsed = zeno::cli::parseInstanceArguments(args);
@@ -866,13 +978,15 @@ int main(int argc, char** argv)
             return 0;
         }
         std::string command = "front";
-        if(!args.empty() && (args.front() == "front" || args.front() == "check" || args.front() == "pddl" || args.front() == "generate"))
+        if(!args.empty() && (args.front() == "front" || args.front() == "check" || args.front() == "graph" || args.front() == "pddl" || args.front() == "generate"))
         {
             command = args.front();
             args.erase(args.begin());
         }
         if(command == "check")
             return runCheck(args);
+        if(command == "graph")
+            return runGraph(args);
         if(command == "pddl")
             return runPddl(args);
         if(command == "generate")
