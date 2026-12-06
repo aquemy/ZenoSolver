@@ -4,7 +4,7 @@ const REG = {
   "symmetric-clusters": {name: "Symmetric clusters", col: "--mz-r2", text: "As the symmetric line, but the cities come in a few tight clusters along that line, so many flight times are close.", cert: "by Theorem 4.5."},
   "asymmetric-beyond-goal": {name: "Asymmetric beyond the goal", col: "--mz-r3", text: "The cities lie past the goal hub, so both hubs rank them alike: the farther from the start, the farther from the goal.", cert: "by Theorem 5.12."},
   "asymmetric-off-centre-line": {name: "Asymmetric off-centre line", col: "--mz-r4", text: "The cities lie on a line across the route, nearer one hub. The farther a city is from the route, the farther it is from both hubs, so both hubs rank the cities alike.", cert: "by Theorem 5.12."},
-  "asymmetric-between-hubs": {name: "Asymmetric between the hubs", col: "--mz-r5", text: "The cities are scattered between the start and the goal, like real routes. Two cities can be ranked in opposite orders by the two hubs.", cert: "by its certificate, which closes every gap. Its fronts come from a later version of the solver (545b5ef), which proves the bounds crossed maps need; as in every family, only instances with a certified front could be picked, here 331 of the 440 in the pool.", readme: true}};
+  "asymmetric-between-hubs": {name: "Asymmetric between the hubs", col: "--mz-r5", text: "The cities are scattered between the start and the goal, like real routes. Two cities can be ranked in opposite orders by the two hubs.", cert: "by its certificate, which closes every gap. Its fronts come from solver 545b5ef, which proves the bounds crossed maps need; as in every family, only instances with a certified front could be picked, here 331 of the 440 in the pool.", readme: true}};
 const RK = Object.keys(REG), CORE = RK.slice(0, 4);
 const view = () => document.getElementById("mz-view");
 const DATA = new URL("data/", document.currentScript.src).href, PINKEY = "zenosolver-suite-v1-pins";
@@ -167,7 +167,7 @@ function overview() {
   <section><h3>Five families of maps</h3><p class="muted small" style="margin-top:4px">They differ in where the cities lie relative to the two hubs. Click one to browse it.</p>
   <div class="regs">${rows.map(x => `<a class="reg" href="#browse" data-r="${x.r}" style="--rc:var(${REG[x.r].col});color:inherit;text-decoration:none">
     <h4><span>${REG[x.r].name}</span><span class="n">${nf(x.n)}</span></h4>${sketch(x.r)}<p class="small">${REG[x.r].text}</p></a>`).join("")}</div>
-    <p class="small muted" style="margin-top:10px">How the asymmetric between-the-hubs family was selected, and every change since the first build: <a href="${DATA}README.md">the release's README</a>.</p></section>
+    <p class="small muted" style="margin-top:10px">How the instances were selected, and the release's files: <a href="${DATA}README.md">the release's README</a>.</p></section>
   <section style="margin-top:24px">
     <div class="box"><h3>Every instance on one chart</h3><p class="small muted" style="margin-top:4px">Across: landings 2t − p, the size of a plan. Up: points on the exact front.${D.certified.some(c => !c) ? " Hollow: instances with bounds only." : ""} Click a dot to open the instance.</p>
       <div class="fig" id="mapbox"><canvas id="map"></canvas><div id="tip" hidden></div></div>
