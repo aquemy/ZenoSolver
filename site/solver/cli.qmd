@@ -239,8 +239,9 @@ the central flight. The certificate of this front lists that flight
 [**Two passengers or more beyond the planes.**]{#thread-configurations} For $t \ge p + 2$, on a
 non-symmetric instance whose central table violates (A1-NS), `zeno` searches the *thread
 configurations* ({{< node "Definition 5.23" >}}): $t - p$ return routes from $C_G$ to $C_I$
-through distinct cities, flown empty, whose flights are dealt to the planes in ordered blocks. The
-search runs after every bound, and only where a better plan can still be: below the fastest point
+through distinct cities, flown empty, whose flights are dealt to the planes in ordered blocks.
+A thread is the path of one empty seat from $C_G$ back to $C_I$: it rides flights that are flown empty, and where a plane then takes a passenger on board it continues on the flight that brought that passenger. It is not a thread of execution (`zeno --threads` counts those).
+The search runs after every bound, and only where a better plan can still be: below the fastest point
 if no bound certifies it, and in every gap that no bound holding for these central flights
 certifies. It stops at the work limits `threadWork` and `threadSetWork` ([below](#limits)), which
 read no clock. Each plan is checked by simulation. The plans add points and no bound; when they add

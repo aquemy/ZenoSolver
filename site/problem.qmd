@@ -203,7 +203,9 @@ $p = 2$, a central flight of 2), a plan of cost 15 and makespan 8 uses the centr
 proves that no configuration of the kind the rows for (A1-NS) and (T) use reaches makespan 8
 ({{< node "Theorem 5.12" >}}). Thread configurations include such plans
 ({{< node "Definition 5.23" >}}): $r = t - p$ return routes from $C_G$ to $C_I$ through distinct
-cities, whose flights are dealt to the planes in ordered blocks. Under (AΔ), with every flight
+cities, whose flights are dealt to the planes in ordered blocks.
+A thread is the path of one empty seat from $C_G$ back to $C_I$: it rides flights that are flown empty, and where a plane then takes a passenger on board it continues on the flight that brought that passenger. It is not a thread of execution (`zeno --threads` counts those).
+Under (AΔ), with every flight
 between two different locations lasting at least 1, the front is that of the thread
 configurations ({{< node "Corollary 5.25" >}}); the instance of Example 5.10 satisfies these
 hypotheses, and (15, 8) is a point of its front. The corollary characterises the front; it is not an

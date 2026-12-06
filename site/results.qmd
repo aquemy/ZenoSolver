@@ -135,7 +135,7 @@ $(p, t) = (2, 3)$ or $(3, 4)$. Its rows hold for those cells only. The run confi
 thread configurations with one return route, so under the triangle inequality (AΔ), with every
 flight between two different locations lasting at least 1, the front for $t = p + 1$ is theirs
 ({{< node "Corollary 5.25" >}}, proved in Lean). Nothing `zeno` reports rests on it: a front is
-exact only when its bounds close it, and a certificate carries only those bounds.
+exact only when its bounds close it, and a certificate carries only those bounds. A thread is the path of one empty seat from $C_G$ back to $C_I$: it rides flights that are flown empty, and where a plane then takes a passenger on board it continues on the flight that brought that passenger. It is not a thread of execution.
 
 ### Prices by linear program {#price-program}
 

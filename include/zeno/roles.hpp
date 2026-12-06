@@ -6,6 +6,7 @@
 #include <zeno/reduce.hpp>
 
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -55,11 +56,19 @@ public:
     /// at the first that cannot beat the target), each option's imbalance
     /// norm updated over its nonzero cities only, and the last plane, which
     /// must cancel the imbalance, found by one lookup.
+    ///
+    /// The program also gives up (complete() false, timedOut() true) once
+    /// `deadline` has passed; it reads the clock every few thousand options
+    /// and states. The default never passes, so the result depends on the
+    /// limits alone, as the certificate checker needs.
     BalancedRoles(const ReducedInstance& r, const OnePlaneTable& fill, Time T, std::size_t stateLimit = 2'000'000,
                   std::size_t workLimit = 50'000'000, Cost target = kInfCost,
-                  const std::vector<std::vector<Cost>>* remaining = nullptr, bool fast = false);
+                  const std::vector<std::vector<Cost>>* remaining = nullptr, bool fast = false,
+                  std::chrono::steady_clock::time_point deadline = std::chrono::steady_clock::time_point::max());
 
     [[nodiscard]] bool complete() const noexcept { return complete_; }
+    /// The program gave up at its deadline (complete() is then false).
+    [[nodiscard]] bool timedOut() const noexcept { return timedOut_; }
     [[nodiscard]] Cost value() const noexcept { return value_; }
     /// True when the value is an optimum (below the target), not just the target.
     [[nodiscard]] bool optimal() const noexcept { return complete_ && value_ < target_; }
@@ -89,6 +98,7 @@ private:
     std::vector<std::vector<RoleKey>> keys_; ///< per layer: packed (imbalance, landings)
     std::vector<std::vector<Entry>> layers_;
     bool complete_ = true;
+    bool timedOut_ = false;
     Cost value_ = kInfCost;
     std::size_t final_ = 0;
 };
@@ -137,6 +147,7 @@ struct LagrangianBound
 {
     Cost value = 0;
     std::vector<Cost> multipliers; ///< mu with lagrangianValue(r, T, mu) == value
+    int iterations = 0;            ///< evaluations of the Lagrangian function done
 };
 
 /// Subgradient search for multipliers that raise the Lagrangian bound to

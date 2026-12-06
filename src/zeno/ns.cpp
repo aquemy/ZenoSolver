@@ -318,6 +318,10 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         // What ran, and against which cost (result.gapBounds).
         bool lagrangeRan = false, balancedRan = false;
         Cost lagrangeTarget = 0, balancedTarget = kInfCost;
+        // For result.refinement.
+        int lagrangeIterations = 0;
+        bool timedOut = false, scheduleRan = false;
+        double lagrangeSeconds = 0, balancedSeconds = 0, scheduleSeconds = 0;
     };
     std::map<Time, Balanced> cache;
     std::set<std::pair<Cost, Time>> searched, closedBySearch; // gaps by (cost of the left point, makespan of the right one)
@@ -361,6 +365,13 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
         }
     };
     const auto refine = [&] {
+    // Its wall time, into result.refinement.seconds, however the loop ends.
+    struct Timer
+    {
+        double& total;
+        std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+        ~Timer() { total += std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count(); }
+    } timer{result.refinement.seconds};
     for(int round = 0; round < 64 && std::chrono::steady_clock::now() < refineUntil; ++round)
     {
         std::vector<Time> wanted;
@@ -383,7 +394,10 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 return; // out of time: the level stays incomplete
             if(const auto it = target.find(wanted[k]); it != target.end())
             {
+                const auto lagrangeStart = std::chrono::steady_clock::now();
                 LagrangianBound lagrange = lagrangianRoles(r, wanted[k], it->second);
+                computed[k].lagrangeSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - lagrangeStart).count();
+                computed[k].lagrangeIterations = lagrange.iterations;
                 computed[k].lagrangeRan = true;
                 computed[k].lagrangeTarget = it->second;
                 computed[k].lagrange = lagrange.value;
@@ -396,23 +410,43 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
             }
             // Bound on the planes still to come: the role relaxation per plane.
             const Time T = wanted[k];
+            const auto balancedStart = std::chrono::steady_clock::now();
             const auto remaining = remainingPlanesBound(r, roles, T);
             const auto it = target.find(T);
             const BalancedRoles program(r, Gfill, T, options.roleStates, options.roleWork, it == target.end() ? kInfCost : it->second, &remaining,
-                                        options.switches.roleDp);
+                                        options.switches.roleDp, refineUntil);
             Balanced& b = computed[k];
+            b.balancedSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - balancedStart).count();
+            b.timedOut = program.timedOut();
             b.balancedRan = true;
             b.balancedTarget = it == target.end() ? kInfCost : it->second;
             b.complete = program.complete();
             b.value = program.value();
             if(!program.optimal() || isInf(b.value))
                 return;
+            const auto scheduleStart = std::chrono::steady_clock::now();
+            b.scheduleRan = true;
             if(auto plan = scheduleRoles(instance, r, program.reconstruct()))
             {
                 const PlanCheck check = checkPlan(instance, *plan);
                 b.scheduled.emplace(FrontPoint{check.cost, check.makespan}, std::move(*plan));
             }
+            b.scheduleSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - scheduleStart).count();
         });
+        auto& rs = result.refinement;
+        ++rs.rounds;
+        for(const Balanced& b : computed)
+        {
+            rs.lagrangianRuns += b.lagrangeRan ? 1 : 0;
+            rs.lagrangianIterations += static_cast<std::uint64_t>(b.lagrangeIterations);
+            rs.balancedRuns += b.balancedRan ? 1 : 0;
+            rs.balancedIncomplete += b.balancedRan && !b.complete ? 1 : 0;
+            rs.balancedTimedOut += b.timedOut ? 1 : 0;
+            rs.schedules += b.scheduleRan ? 1 : 0;
+            rs.lagrangianSeconds += b.lagrangeSeconds;
+            rs.balancedSeconds += b.balancedSeconds;
+            rs.scheduleSeconds += b.scheduleSeconds;
+        }
         for(std::size_t k = 0; k < wanted.size(); ++k)
             cache.emplace(wanted[k], std::move(computed[k]));
         stats.exactCalls += wanted.size();
@@ -473,6 +507,7 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                     todo.emplace_back(i, gapLevel(i));
             std::vector<GapSearch> outcomes(todo.size());
             std::vector<char> ran(todo.size(), 0);
+            std::vector<double> searchSeconds(todo.size(), 0);
             parallelFor(todo.size(), threads, [&](std::size_t k) {
                 if(std::chrono::steady_clock::now() >= refineUntil)
                 {
@@ -483,9 +518,16 @@ BracketResult solveBracket(const Instance& instance, const SolveOptions& options
                 const auto [i, T] = todo[k];
                 const Cost below = i == fastest ? kInfCost : result.upper[i].cost;
                 const Time makespanBelow = i == fastest ? result.upper.front().makespan : result.upper[i + 1].makespan;
+                const auto searchStart = std::chrono::steady_clock::now();
                 outcomes[k] = searchGap(instance, r, Gfill, roles, T, below, makespanBelow, options.searchWork, refineUntil,
                                         options.switches.gapSearch, options.switches.scheduleSearch);
+                searchSeconds[k] = std::chrono::duration<double>(std::chrono::steady_clock::now() - searchStart).count();
             });
+            for(std::size_t k = 0; k < todo.size(); ++k)
+            {
+                result.refinement.searches += ran[k] ? 1 : 0;
+                result.refinement.searchSeconds += searchSeconds[k];
+            }
             for(std::size_t k = 0; k < todo.size(); ++k)
             {
                 const auto i = todo[k].first;

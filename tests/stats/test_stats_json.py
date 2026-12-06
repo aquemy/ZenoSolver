@@ -304,6 +304,26 @@ class StatsJson(unittest.TestCase):
             data, _, _ = self.solve(other, certificate=False)
             self.assertFalse(data["run_configurations"]["applied"], other)
 
+    # The refinement of the open gaps: what ran, and its time by step.
+    def test_refinement(self):
+        args = ["-n", "5", "-t", "6", "-p", "3", "-C", "2", "-E", "1", "-W", "3", "-r", "100"]
+        data, _, _ = self.solve(args, certificate=False, extra=["--threads", "1"])
+        fs = data["refinement"]
+        self.assertEqual(set(fs), {"rounds", "lagrangian_runs", "lagrangian_iterations", "balanced_runs", "balanced_incomplete",
+                                   "balanced_timed_out", "schedules", "searches", "seconds"})
+        self.assertEqual(set(fs["seconds"]), {"lagrangian", "balanced", "schedule", "search", "total"})
+        self.assertGreaterEqual(fs["rounds"], 1)
+        self.assertGreater(fs["balanced_runs"], 0)
+        self.assertEqual((fs["balanced_incomplete"], fs["balanced_timed_out"]), (0, 0))
+        # Every balanced gap was proved by a balanced program that ran.
+        self.assertGreater(data["gap_proofs"]["balanced"], 0)
+        # With one thread, the steps fit in the refinement's wall time.
+        steps = sum(v for k, v in fs["seconds"].items() if k != "total")
+        self.assertLessEqual(steps, fs["seconds"]["total"] * 1.05 + 0.01)
+        # The same in the `refinement:` line of --stats.
+        text = self.zeno([*args, "--threads", "1", "--stats"]).stderr.decode()
+        self.assertRegex(text, r"refinement: rounds \d+, Lagrangian bounds \d+ \(iterations \d+, seconds [0-9.e-]+\), balanced programs [1-9]")
+
     # (3c) t = p + 2 with a central table that violates (A1-NS): the thread configurations add points.
     def test_thread_configurations(self):
         # Example 4.4 of doc/theory/guarantees.md: the point (15, 22) needs a central flight.
