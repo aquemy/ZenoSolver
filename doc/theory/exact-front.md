@@ -4666,7 +4666,7 @@ potential of a network (Proposition 3.7), with the value 0 in $C_I$, is a potent
 `GFeasible.route_bound_le`, `GFeasible.walk_bound_le`, `GFeasible.price_bound`,
 `GFeasible.walkBound_ne_top`, `GFeasible.lt_makespan_of_top`, `priceWeight_zero`,
 `GFeasible.lt_makespan_of_price`, `Network.isWalkBound_iff_toGraph`, `Network.isRouteBound_iff_toGraph`,
-`Network.toGraph_le_of_dc_le` (PriceBound.lean); `GFeasible.price_bound_landings`,
+`Network.toGraph_le_of_dc_le`, `GFeasible.price_bound_ceil` (PriceBound.lean); `GFeasible.price_bound_landings`,
 `GFeasible.price_bound_landings_of_mem` (LandingBound.lean); `GFeasible.price_floor_landings_of_mem`,
 `GFeasible.price_floor`, `FlightGraph.IsDistBound`, `GFeasible.dist_le_makespan`, `GFeasible.carry_bound`,
 `FlightGraph.IsPotential`, `FlightGraph.IsPotential.isDistBound`, `GFeasible.work_bound_div`,

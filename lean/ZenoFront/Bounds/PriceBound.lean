@@ -458,6 +458,16 @@ theorem Feasible.price_bound_ceil {N : Network n} {c : Fin n → ℕ} {q M : ℕ
     (p * v + t * ρ .cg + q - 1) / q ≤ planCost c P :=
   int_ceil_div_le_of_le_mul hq (hP.price_bound hV hρ hv hM)
 
+/-- **The price bound on a flight graph, `⌈·⌉` form** (Proposition 8.16(a)): for `q ≥ 1`, every
+feasible plan of `U` of makespan at most `M` costs at least `⌈(p · v + t · ρ C_G) / q⌉`. -/
+theorem GFeasible.price_bound_ceil {U : FlightGraph n} {c : Fin n → ℕ} {q M : ℕ}
+    {μ : Loc n → Loc n → ℕ} {V : ℕ → Loc n → WithTop ℤ} {ρ : Loc n → ℤ} (hq : 0 < q)
+    (hV : U.IsWalkBound M (priceWeight c q μ) V) (hρ : U.IsRouteBound μ ρ) {v : ℤ}
+    (hv : (v : WithTop ℤ) ≤ V M .cg) {P : Plan n t p} (hP : GFeasible U P)
+    (hM : planMakespan P ≤ M) :
+    (p * v + t * ρ .cg + q - 1) / q ≤ planCost c P :=
+  int_ceil_div_le_of_le_mul hq (hP.price_bound hV hρ hv hM)
+
 /-! ### Infeasibility -/
 
 /-- **A plan reaches `C_G`.** If `p ≥ 1`, the walk bound at `(M, C_G)` of every walk bound is
