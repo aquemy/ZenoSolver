@@ -4568,6 +4568,111 @@ walk bound at the locations it reaches. Without time the same holds for the clos
 flights. (d) is a second proof of Proposition 3.7(a) for feasible plans, through the price bound; the
 proof by rises and falls of `WorkBound.lean` is kept, and also covers the planes that end anywhere.
 
+*Certificates of graph instances.* A *level* is a natural number $M$ or *no time*; a makespan *fits* the
+level $M$ if it is at most $M$, and every makespan fits the level no time. The *bound of a tree of case
+splits in a box $B$ at a level on a flight graph $U'$* is that of Theorem 8.15, computed on the flights
+of $U'$: at a leaf, the route bound is the table of $n + 2$ rounds of Bellman–Ford from $C_I$ for the
+prices, with the largest value of the table at the locations that the program does not reach, and the
+end $v$ of the walk bound is, at a level $M$, the value at $(M, C_G)$ of the table of the dynamic program
+of Theorem 8.10 over the times $0, \dots, M$ and, at the level no time, the value at $C_G$ of the table of
+$n + 2$ rounds of Bellman–Ford over all the flights for the charged weights; the bound of the leaf is
+$\lceil (p\,v + t\,\rho(C_G) - \sum_x \lambda_x\,k_x)/q\rceil$, $+\infty$ if $v = +\infty$, and 0 if $q =
+0$, if one of the inequalities of a route bound, of a walk bound (at a level $M$) or of a walk bound
+without time (at the level no time) fails on the tables, or if a city with a positive charge has no
+$hi_x$ in $B$. A *certificate of a graph instance* states $n$, $t$, $p$, the landing costs, the flights as
+triples (from, to, duration) with the locations numbered 0 for $C_I$, $1, \dots, n$ for the cities and $n +
+1$ for $C_G$, the points $(C_1, M_1), \dots, (C_r, M_r)$ each with a plan, a tree `fastest`, a tree for
+each gap $i < r$ and a tree `floor`. Its flight graph has, from $a$ to $b$, the first flight listed for
+the pair. The function `GraphCert.check` accepts it when: (0) $p \ge 1$, every flight joins two locations
+of the instance, no ordered pair is listed twice, there are as many plans as points, and the points are
+strictly increasing in makespan and strictly decreasing in cost; (1) every plan is feasible on the flight
+graph, by simulation, with the cost and the makespan of its point; (2) $M_1 = 0$, or the bound of
+`fastest` in the box of all plans at the level $M_1 - 1$, computed with all landing costs 0, is at least
+1; (3) for every gap $i$, the bound of its tree in the box of all plans at the level $M_{i+1} - 1$ is at
+least $C_i$; (4) the bound of `floor` in the box of all plans at the level no time is at least $C_r$.
+
+**Theorem 8.17 (certificates of graph instances, H3).**
+
+* (a) Let every flight of a flight graph $U$ be a flight of a flight graph $U'$ that lasts at most as
+  long, and $p \ge 1$. For every tree, every box $B$ and every level, the bound of the tree in $B$ at the
+  level on $U'$ is at most the cost of every feasible plan of $U$ in $B$ whose makespan fits the level.
+  The bounds `leafBound` and `treeBound` of Theorem 8.15 are these bounds on the flight graph of the
+  network, at a level $M$.
+* (b) If `GraphCert.check` accepts a certificate, its points are the Pareto front of the feasible plans of
+  its flight graph, for its landing costs, $t$ and $p$. Nothing is assumed on the graph, and $p \le t$ is
+  not used.
+
+*Lean:* `gWalkBoundOK`, `gWalkBoundOK_spec`, `gFreeBoundOK`, `gFreeBoundOK_spec`, `gRouteBoundOK`,
+`gRouteBoundOK_spec`, `gFlightList`, `gWalkTable`, `gPotTable`, `potMax`, `gRouteTable` (PriceCheck.lean);
+`FitsLevel`, `fitsLevel_none`, `fitsLevel_some`, `gWalkEnd`, `gWalkEnd_spec`, `gLeafBound`,
+`gLeafBound_le`, `gTreeBound`, `gTreeBound_le` (CheckerSplit.lean); `graphOfFlights`,
+`FlightGraph.dur_le_self`, `GraphCert`, `GraphCert.graph`, `GraphCert.priceMu`, `GraphCert.headerOK`,
+`GraphCert.plansOK`, `GraphCert.gapBound`, `GraphCert.fastestOK`, `GraphCert.floorOK`, `GraphCert.check`,
+`GraphCert.gapBound_le`, `GraphCert.le_makespan_of_fastestOK`, `GraphCert.le_cost_of_floorOK`,
+`GraphCert.check_sound`, `GraphCert.check_sound_minimal` (CheckerGraph.lean).
+
+*Proof.* (a) By induction on the tree, as Theorem 8.15(a). For a leaf whose bound is not 0, the tests
+give a route bound of $U'$, hence of $U$, $q \ge 1$, a $hi_x$ for every city with a positive charge, and:
+at a level $M$, a walk bound of $U'$ up to $M$ for the charged weights, whose value at $(M, C_G)$ is the
+end $v$; it is a walk bound up to every $m \le M$, with $v \le V(m, C_G)$ by waiting; at the level no
+time, a walk bound without time, which is a walk bound up to every $m$ with the value $v$ at $(m, C_G)$.
+In both cases, for $m$ the makespan of a feasible plan of $U$ in $B$ that fits the level, this is a walk
+bound of $U$ up to $m$ (Proposition 8.16(a)), and Proposition 8.14(b) on $U$ gives the bound; if $v =
++\infty$ no such plan exists, as $p \ge 1$. A branch is as in Theorem 8.15(a): the number of landings of
+a plan in the city is at most $k$ or at least $k + 1$. The last claim is the definition of `leafBound`
+and `treeBound`, with $U' = U_{N'}$ and Proposition 3.8(b) for the two networks.
+
+(b) Theorem 8.1 for the points of the feasible plans of the flight graph $U$ of the certificate.
+Obligation (1): a plan that the simulation accepts is feasible on $U$ (`gFeasible_of_planOKDur`), and
+its cost and makespan are tested. Obligation (2): let a feasible plan have makespan below $M_1$; then
+$M_1 \ge 1$ and the makespan fits the level $M_1 - 1$, so by (a), with the landing costs 0 and $U' = U$,
+the bound of `fastest` is at most the cost of the plan for these costs, which is 0: it is not at least
+1. Obligation (3): a feasible plan of makespan below $M_{i+1}$ fits the level $M_{i+1} - 1$, and by (a)
+costs at least the bound of the tree of the gap, which is at least $C_i$. Obligation (4): every makespan
+fits the level no time, so by (a) every feasible plan costs at least the bound of `floor`, which is at
+least $C_r$. $p \ge 1$ is test (0). $\square$
+
+A tree with one leaf and no charge is a price bound (Proposition 3.8), so a certificate of a graph
+instance has one kind of bound. The two closed forms of the other formats are gone: on a flight graph a
+plane may reach $C_G$ without landing in a city, so the last cost is not $s\,c_{\min}$, and the shortest
+route may cross several cities, so the fastest point is not bounded by $W$. Completeness is not claimed:
+the price bound drops the times of the passengers, and the level no time those of the planes too. The
+dynamic programs are written with folds over lists, which the kernel evaluates. No reader of a file
+exists for these certificates: `zeno-check` and `zeno check` read formats v1 and v2 only.
+
+**Example 8.18 (four certificates of graph instances).** For each of the four instances below, the kernel
+evaluates `GraphCert.check` on a certificate to `true`, so by Theorem 8.17(b) the list is the Pareto front
+of all its feasible plans.
+
+* (a) The path $C_I$–$a$–$b$–$C_G$ of Example 5.9 (durations 1, 2, 1 in both directions, $c_a = c_b =
+  1$), $t = 3$, $p = 2$: the front is $\{(8, 8)\}$.
+* (b) Two cities $a, b$ with the two-way flights $C_I$–$a$ (duration 1), $C_I$–$b$ (2), $b$–$C_G$ (1) and
+  the one-way flight $a \to C_G$ (1), $c_a = 3$, $c_b = 1$, $t = 2$, $p = 1$: the front is $\{(7, 7), (5,
+  8), (3, 9)\}$.
+* (c) One city $a$ with the two-way flights $C_I$–$a$ (1), $a$–$C_G$ (1) and $C_I$–$C_G$ (3), $c_a = 2$, $t
+  = 3$, $p = 2$: the front is $\{(8, 4), (4, 5), (2, 8), (0, 9)\}$.
+* (d) Four cities with the two-way flights $C_I$–1 (1), $C_I$–2 (3), 1–2 (3), 1–4 (1), 1–$C_G$ (2),
+  2–$C_G$ (3), 3–4 (3) and the one-way flight $C_I \to C_G$ (6), costs $(3, 5, 0, 1)$, $t = 2$, $p = 1$:
+  the front is $\{(9, 9), (6, 12), (3, 15)\}$. The tree of its first gap has one branch, on the landings
+  in city 1 (at most 2, or at least 3); the other bounds of the four certificates are trees with one leaf
+  and no charge.
+
+*Lean:* `GraphCerts.Path.cert`, `GraphCerts.Path.cert_check`, `GraphCerts.Path.front`,
+`GraphCerts.Path.mem_front_iff`, `GraphCerts.OneWay.cert`, `GraphCerts.OneWay.cert_check`,
+`GraphCerts.OneWay.front`, `GraphCerts.OneWay.mem_front_iff`, `GraphCerts.HubFlight.cert`,
+`GraphCerts.HubFlight.cert_check`, `GraphCerts.HubFlight.front`, `GraphCerts.HubFlight.mem_front_iff`,
+`GraphCerts.Split.cert`, `GraphCerts.Split.cert_check`, `GraphCerts.Split.front`,
+`GraphCerts.Split.mem_front_iff` (GraphCerts.lean).
+
+*Proof.* The kernel reduces `GraphCert.check` on each certificate to `true` (`decide +kernel`): it
+simulates the plans and runs the dynamic programs of every leaf. Theorem 8.17(b) concludes. $\square$
+
+The plans come from a flow model and the prices and the tree from a linear program, outside Lean; only
+the certificates are verified. In (a) the path has one point: every way of a plane lands in both cities.
+The metric closure of the path has a flight $C_I \to b$ and a plan of cost 5 and makespan 8
+(`doc/theory/general-graphs.md`, Example 3.2), so its bounds do not certify $(8, 8)$: a certificate of a
+graph instance is verified on the graph, not on a clique derived from it.
+
 ## Changes from revision 2
 
 *Model.* §1 now describes the model that Lean encodes: natural-number durations, times and costs, with
