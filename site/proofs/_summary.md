@@ -74,6 +74,10 @@
 | [Corollary 5.37 (the front of a flight graph for $t = p + r$)](#node-corollary-5-37) | [machine-checked]{.badge .ok} | §5 | `cor-graph-thread-front` |
 | [Corollary 5.38 (the clique theorem from the graph theorem)](#node-corollary-5-38) | [machine-checked]{.badge .ok} | §5 | `cor-graph-clique` |
 | [Example 5.39 (two flight graphs)](#node-example-5-39) | [machine-checked]{.badge .ok} | §5 | `ex-graph-threads` |
+| [Definition 5.40 (block systems; the precedence graph on a flight graph)](#node-definition-5-40) | [Lean definition]{.badge .ok} | §5 | `def-graph-precedence` |
+| [Theorem 5.41 (the makespan on a flight graph is a longest walk)](#node-theorem-5-41) | [machine-checked]{.badge .ok} | §5 | `thm-graph-longest-walk` |
+| [Theorem 5.42 (the thread configurations on a flight graph form a finite family)](#node-theorem-5-42) | [machine-checked]{.badge .ok} | §5 | `thm-graph-thread-finite` |
+| [Example 5.43 (fronts of three flight graphs, computed from the family)](#node-example-5-43) | [machine-checked]{.badge .ok} | §5 | `ex-graph-front-computed` |
 | [Lemma 6.1 (one-plane table)](#node-lemma-6-1) | [machine-checked]{.badge .ok} | §6 | `lem-7-2` |
 | [Lemma 6.2 (the function $E$)](#node-lemma-6-2) | [machine-checked]{.badge .ok} | §6 | `lem-min-cost` |
 | [Proposition 6.3 (front = breakpoints of $E$)](#node-proposition-6-3) | [machine-checked]{.badge .ok} | §6 | `prop-7-1` |

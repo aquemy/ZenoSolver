@@ -517,6 +517,34 @@
 "class": "ok",
 "where": "§5"
 },
+"Definition 5.40": {
+"anchor": "node-definition-5-40",
+"title": "Definition 5.40 (block systems; the precedence graph on a flight graph)",
+"lean": "Lean definition",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.41": {
+"anchor": "node-theorem-5-41",
+"title": "Theorem 5.41 (the makespan on a flight graph is a longest walk)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Theorem 5.42": {
+"anchor": "node-theorem-5-42",
+"title": "Theorem 5.42 (the thread configurations on a flight graph form a finite family)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
+"Example 5.43": {
+"anchor": "node-example-5-43",
+"title": "Example 5.43 (fronts of three flight graphs, computed from the family)",
+"lean": "machine-checked",
+"class": "ok",
+"where": "§5"
+},
 "Lemma 6.1": {
 "anchor": "node-lemma-6-1",
 "title": "Lemma 6.1 (one-plane table)",
