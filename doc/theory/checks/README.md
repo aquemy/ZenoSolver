@@ -39,6 +39,17 @@ Every script that runs a program takes this directory as its first argument (it 
 | `zero_duration_search.py` | Theorem 5.30 of the note and its open case (flights of duration 0 between different locations): the thread configurations by enumeration, each evaluated by a longest path, against an exhaustive search of the plans of Definition 1.2 of cost at most a budget (the walks of the planes, the legs of every passenger in order, the earliest schedule by a longest path); no solver, standard library only. Usage in its docstring | the note: Theorem 5.30, and the case of closed walks of zero flights, which it leaves open |
 | `thread_wild.py` | `thread_checks.py` on tables with (T) only whose central flights exceed the least value that (T) allows by large amounts (the modes `least`, `fronts`, `scale` with the family name `loose`): the search for a counterexample to Theorem 5.24(b) under (T) alone, which found none. Usage in its docstring | the note: the remark after Theorem 5.32 |
 
+The factoring consistency pilot is separate from the Lean-verified statements above:
+
+| File | Checks | Scope |
+|---|---|---|
+| `factoring_consistency.py`, `factoring_consistency_driver.cpp` | literal parity matrices, small copy gadgets, exact-fill queries and complete fronts against `zeno_core` | [research note](../factoring-consistency.md), [one-plane port limit](../factoring-port-limit.md) |
+| `factoring_chain.py` | raw scalar sums at r=2; local moments and complete populations at r=2,...,6, with GF(2) parity checks | [polynomial equality path](../factoring-equality-path.md), informal proof |
+| `factoring_arithmetic.py` | local arithmetic truth tables, homogeneous repetition, false product 31, explicit gate-attachment counterexample | local correctness and failure of naive composition |
+
+These scripts print JSON. Their recorded outputs use the same basename followed by `_results.json`.
+Build and run instructions are in the research note. No improved factoring algorithm is claimed.
+
 The exhaustive search (`truth.cpp`) needs durations of at least 1 and caps costs (as revision 2 of the note described).
 
 `flowplan.py` needs `highspy` (`pip install highspy`); the CP-SAT backend of `flowplan.py`, `cpsat_check.py` and `price_bound.py` need `ortools`. Use one of the two solvers per process: HiGHS 1.16 crashed (segmentation fault) after OR-Tools 9.15 had run in the same process. HiGHS 1.16 with presolve can also call a feasible model infeasible, so `min_cost` answers "no plan" only when the run without presolve agrees; `python3 flowplan.py presolve` checks the model on which this was found.
