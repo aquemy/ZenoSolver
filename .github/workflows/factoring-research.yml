@@ -1,0 +1,459 @@
+name: Factoring research
+
+on:
+  pull_request:
+    paths:
+      - "doc/theory/factoring-*.md"
+      - "doc/theory/checks/factoring_*"
+      - "doc/theory/checks/native/**"
+      - "include/**"
+      - "src/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/factoring-research.yml"
+  push:
+    branches: [master]
+    paths:
+      - "doc/theory/factoring-*.md"
+      - "doc/theory/checks/factoring_*"
+      - "doc/theory/checks/native/**"
+      - "include/**"
+      - "src/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/factoring-research.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact native factoring dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev pkg-config
+      - name: Build and verify exact native factoring blocks
+        run: |
+          python3 doc/theory/checks/factoring_native_search.py --build /tmp/libfactoring-search.so --output /tmp/factoring-native-build.json
+          python3 doc/theory/checks/factoring_native_geometry_controls.py --output /tmp/factoring-native-geometry.json
+          python3 -O doc/theory/checks/factoring_native_geometry_controls.py --output /tmp/factoring-native-geometry-optimized.json
+          cmp doc/theory/checks/factoring_native_geometry_results.json /tmp/factoring-native-geometry.json
+          cmp /tmp/factoring-native-geometry.json /tmp/factoring-native-geometry-optimized.json
+          c++ -std=c++17 -O3 doc/theory/checks/native/factoring_kernel_controls.cpp -o /tmp/factoring-native-kernel $(pkg-config --cflags --libs gmpxx)
+          python3 doc/theory/checks/factoring_native_kernel_controls.py --binary /tmp/factoring-native-kernel --output /tmp/factoring-native-kernel.json
+          python3 -O doc/theory/checks/factoring_native_kernel_controls.py --binary /tmp/factoring-native-kernel --output /tmp/factoring-native-kernel-optimized.json
+          cmp doc/theory/checks/factoring_native_kernel_results.json /tmp/factoring-native-kernel.json
+          cmp /tmp/factoring-native-kernel.json /tmp/factoring-native-kernel-optimized.json
+      - name: Check native bridge memory and undefined behavior
+        run: |
+          c++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined doc/theory/checks/native/factoring_native.cpp doc/theory/checks/native/factoring_bridge_sanitizer.cpp -o /tmp/factoring-native-sanitizer $(pkg-config --cflags --libs gmpxx)
+          /tmp/factoring-native-sanitizer
+          c++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined doc/theory/checks/native/factoring_kernel_controls.cpp -o /tmp/factoring-kernel-sanitizer $(pkg-config --cflags --libs gmpxx)
+          python3 doc/theory/checks/factoring_native_kernel_controls.py --binary /tmp/factoring-kernel-sanitizer --output /tmp/factoring-kernel-sanitizer.json
+          cmp doc/theory/checks/factoring_native_kernel_results.json /tmp/factoring-kernel-sanitizer.json
+      - name: Verify complete screened and native factoring searches
+        run: |
+          python3 doc/theory/checks/factoring_screened_search_controls.py --output /tmp/factoring-screened-search.json
+          python3 -O doc/theory/checks/factoring_screened_search_controls.py --output /tmp/factoring-screened-search-optimized.json
+          cmp doc/theory/checks/factoring_screened_search_results.json /tmp/factoring-screened-search.json
+          cmp /tmp/factoring-screened-search.json /tmp/factoring-screened-search-optimized.json
+          python3 doc/theory/checks/factoring_native_search_controls.py --library /tmp/libfactoring-search.so --output /tmp/factoring-native-search.json
+          python3 -O doc/theory/checks/factoring_native_search_controls.py --library /tmp/libfactoring-search.so --output /tmp/factoring-native-search-optimized.json
+          cmp doc/theory/checks/factoring_native_search_results.json /tmp/factoring-native-search.json
+          cmp /tmp/factoring-native-search.json /tmp/factoring-native-search-optimized.json
+      - name: Verify analytic fine covers and complete native integration
+        run: |
+          python3 doc/theory/checks/factoring_fine_cover_controls.py --output /tmp/factoring-fine-cover.json
+          python3 -O doc/theory/checks/factoring_fine_cover_controls.py --output /tmp/factoring-fine-cover-opt.json
+          cmp doc/theory/checks/factoring_fine_cover_results.json /tmp/factoring-fine-cover.json
+          cmp /tmp/factoring-fine-cover.json /tmp/factoring-fine-cover-opt.json
+          python3 doc/theory/checks/factoring_periodic_cover_controls.py --output /tmp/factoring-periodic-cover.json
+          python3 -O doc/theory/checks/factoring_periodic_cover_controls.py --output /tmp/factoring-periodic-cover-opt.json
+          cmp doc/theory/checks/factoring_periodic_cover_results.json /tmp/factoring-periodic-cover.json
+          cmp /tmp/factoring-periodic-cover.json /tmp/factoring-periodic-cover-opt.json
+          FACTORING_SEARCH_LIBRARY=/tmp/libfactoring-search.so python3 doc/theory/checks/factoring_fine_cover_native_controls.py > /tmp/factoring-fine-native-controls.json
+          FACTORING_SEARCH_LIBRARY=/tmp/libfactoring-search.so python3 -O doc/theory/checks/factoring_fine_cover_native_controls.py > /tmp/factoring-fine-native-controls-opt.json
+          cmp doc/theory/checks/factoring_fine_cover_native_controls_results.json /tmp/factoring-fine-native-controls.json
+          cmp /tmp/factoring-fine-native-controls.json /tmp/factoring-fine-native-controls-opt.json
+      - name: Reproduce exact arithmetic and interface controls
+        run: |
+          python3 doc/theory/checks/factoring_transition_path.py
+          python3 doc/theory/checks/factoring_parity_interfaces.py > doc/theory/checks/factoring_parity_interfaces_results.json
+          python3 doc/theory/checks/factoring_prefix_interfaces.py > doc/theory/checks/factoring_prefix_interfaces_results.json
+          python3 doc/theory/checks/factoring_register_multiplier.py
+          python3 doc/theory/checks/factoring_register_controls.py --output doc/theory/checks/factoring_register_controls_results.json
+      - name: Reproduce complete symbolic factor search and certificate checks
+        run: python3 doc/theory/checks/factoring_search_check.py
+      - name: Reproduce compact prices, fractional obstruction, and packing control
+        run: |
+          python3 doc/theory/checks/factoring_price_certificate_controls.py --output doc/theory/checks/factoring_price_certificate_results.json
+          python3 doc/theory/checks/factoring_price_obstruction_controls.py --output doc/theory/checks/factoring_price_obstruction_results.json
+          python3 doc/theory/checks/factoring_price_packing_control.py --output doc/theory/checks/factoring_price_packing_results.json
+          python3 -O doc/theory/checks/factoring_price_certificate_controls.py --output /tmp/price-certificate-optimized.json
+          python3 -O doc/theory/checks/factoring_price_obstruction_controls.py --output /tmp/price-obstruction-optimized.json
+          python3 -O doc/theory/checks/factoring_price_packing_control.py --output /tmp/price-packing-optimized.json
+          cmp doc/theory/checks/factoring_price_certificate_results.json /tmp/price-certificate-optimized.json
+          cmp doc/theory/checks/factoring_price_obstruction_results.json /tmp/price-obstruction-optimized.json
+          cmp doc/theory/checks/factoring_price_packing_results.json /tmp/price-packing-optimized.json
+      - name: Reproduce direct arithmetic and shared scalar certificates
+        run: |
+          python3 doc/theory/checks/factoring_direct_controls.py --output doc/theory/checks/factoring_direct_results.json
+          python3 -O doc/theory/checks/factoring_direct_controls.py --output /tmp/factoring-direct-optimized.json
+          cmp doc/theory/checks/factoring_direct_results.json /tmp/factoring-direct-optimized.json
+          python3 doc/theory/checks/factoring_modular_price_control.py --output doc/theory/checks/factoring_modular_price_results.json
+          python3 -O doc/theory/checks/factoring_modular_price_control.py --output /tmp/factoring-modular-optimized.json
+          cmp doc/theory/checks/factoring_modular_price_results.json /tmp/factoring-modular-optimized.json
+      - name: Reproduce joint CRT certificates and arithmetic comparisons
+        run: |
+          python3 doc/theory/checks/factoring_crt_controls.py --output doc/theory/checks/factoring_crt_results.json
+          python3 -O doc/theory/checks/factoring_crt_controls.py --output /tmp/factoring-crt-optimized.json
+          cmp doc/theory/checks/factoring_crt_results.json /tmp/factoring-crt-optimized.json
+      - name: Reproduce bounded relation joins and nonlinear certificates
+        run: |
+          python3 doc/theory/checks/factoring_relation_controls.py --output doc/theory/checks/factoring_relation_results.json
+          python3 -O doc/theory/checks/factoring_relation_controls.py --output /tmp/factoring-relations-optimized.json
+          cmp doc/theory/checks/factoring_relation_results.json /tmp/factoring-relations-optimized.json
+          python3 doc/theory/checks/factoring_signature_controls.py --output doc/theory/checks/factoring_signature_results.json
+          python3 -O doc/theory/checks/factoring_signature_controls.py --output /tmp/factoring-signature-optimized.json
+          cmp doc/theory/checks/factoring_signature_results.json /tmp/factoring-signature-optimized.json
+      - name: Reproduce exact geometric relation collectors
+        run: |
+          python3 doc/theory/checks/factoring_geometry_controls.py --output doc/theory/checks/factoring_geometry_results.json
+          python3 -O doc/theory/checks/factoring_geometry_controls.py --output /tmp/factoring-geometry-optimized.json
+          cmp doc/theory/checks/factoring_geometry_results.json /tmp/factoring-geometry-optimized.json
+      - name: Reproduce lazy geometric reporting and counted lattice closure
+        run: |
+          python3 doc/theory/checks/factoring_hybrid_controls.py --output doc/theory/checks/factoring_hybrid_results.json
+          python3 -O doc/theory/checks/factoring_hybrid_controls.py --output /tmp/factoring-hybrid-optimized.json
+          cmp doc/theory/checks/factoring_hybrid_results.json /tmp/factoring-hybrid-optimized.json
+          python3 doc/theory/checks/factoring_line_peeling_controls.py --output doc/theory/checks/factoring_line_peeling_results.json
+          python3 -O doc/theory/checks/factoring_line_peeling_controls.py --output /tmp/factoring-line-peeling-optimized.json
+          cmp doc/theory/checks/factoring_line_peeling_results.json /tmp/factoring-line-peeling-optimized.json
+      - name: Reproduce complete count-only factor search and cover checking
+        run: |
+          python3 doc/theory/checks/factoring_peeling_search_controls.py --output doc/theory/checks/factoring_peeling_search_results.json
+          python3 -O doc/theory/checks/factoring_peeling_search_controls.py --output /tmp/factoring-peeling-search-optimized.json
+          cmp doc/theory/checks/factoring_peeling_search_results.json /tmp/factoring-peeling-search-optimized.json
+          python3 doc/theory/checks/factoring_peeling_search_controls.py --count-first-followup --output doc/theory/checks/factoring_peeling_search_count_first_results.json
+          python3 -O doc/theory/checks/factoring_peeling_search_controls.py --count-first-followup --output /tmp/factoring-peeling-search-count-first-optimized.json
+          cmp doc/theory/checks/factoring_peeling_search_count_first_results.json /tmp/factoring-peeling-search-count-first-optimized.json
+      - name: Reproduce direct Euclidean lattice selection
+        run: |
+          python3 doc/theory/checks/factoring_direct_select_controls.py --output doc/theory/checks/factoring_direct_select_results.json
+          python3 -O doc/theory/checks/factoring_direct_select_controls.py --output /tmp/factoring-direct-select-optimized.json
+          cmp doc/theory/checks/factoring_direct_select_results.json /tmp/factoring-direct-select-optimized.json
+      - name: Reproduce exact lattice-width closure and independent checking
+        run: |
+          python3 doc/theory/checks/factoring_width_controls.py --output doc/theory/checks/factoring_width_results.json
+          python3 -O doc/theory/checks/factoring_width_controls.py --output /tmp/factoring-width-optimized.json
+          cmp doc/theory/checks/factoring_width_results.json /tmp/factoring-width-optimized.json
+      - name: Reproduce matched selector integration and complete-search controls
+        run: |
+          python3 doc/theory/checks/factoring_selection_search_controls.py --output doc/theory/checks/factoring_selection_search_results.json
+          python3 -O doc/theory/checks/factoring_selection_search_controls.py --output /tmp/factoring-selection-search-optimized.json
+          cmp doc/theory/checks/factoring_selection_search_results.json /tmp/factoring-selection-search-optimized.json
+      - name: Reproduce quadratic arithmetic support and exact-state reuse controls
+        run: |
+          python3 doc/theory/checks/factoring_quadratic_support_controls.py --output doc/theory/checks/factoring_quadratic_support_results.json
+          python3 -O doc/theory/checks/factoring_quadratic_support_controls.py --output /tmp/factoring-quadratic-support-optimized.json
+          cmp doc/theory/checks/factoring_quadratic_support_results.json /tmp/factoring-quadratic-support-optimized.json
+      - name: Reproduce projected support and independently checked covers
+        run: |
+          python3 doc/theory/checks/factoring_projection_support_controls.py --output doc/theory/checks/factoring_projection_support_results.json
+          python3 -O doc/theory/checks/factoring_projection_support_controls.py --output /tmp/factoring-projection-support-optimized.json
+          cmp doc/theory/checks/factoring_projection_support_results.json /tmp/factoring-projection-support-optimized.json
+          python3 doc/theory/checks/factoring_projected_cover_controls.py --output doc/theory/checks/factoring_projected_cover_results.json
+          python3 -O doc/theory/checks/factoring_projected_cover_controls.py --output /tmp/factoring-projected-cover-optimized.json
+          cmp doc/theory/checks/factoring_projected_cover_results.json /tmp/factoring-projected-cover-optimized.json
+          python3 doc/theory/checks/factoring_projected_independent_audit.py --output doc/theory/checks/factoring_projected_independent_audit_results.json
+          python3 -O doc/theory/checks/factoring_projected_independent_audit.py --output /tmp/factoring-projected-audit-optimized.json
+          cmp doc/theory/checks/factoring_projected_independent_audit_results.json /tmp/factoring-projected-audit-optimized.json
+          python3 doc/theory/checks/factoring_projection_probe.py --output doc/theory/checks/factoring_projection_probe_results.json
+          python3 -O doc/theory/checks/factoring_projection_probe.py --output /tmp/factoring-projection-probe-optimized.json
+          cmp doc/theory/checks/factoring_projection_probe_results.json /tmp/factoring-projection-probe-optimized.json
+      - name: Reproduce explicit support-acquisition controls
+        run: |
+          python3 doc/theory/checks/factoring_support_acquisition_controls.py --output doc/theory/checks/factoring_support_acquisition_controls_results.json
+          python3 -O doc/theory/checks/factoring_support_acquisition_controls.py --output /tmp/factoring-support-acquisition-optimized.json
+          cmp doc/theory/checks/factoring_support_acquisition_controls_results.json /tmp/factoring-support-acquisition-optimized.json
+      - name: Reproduce complete small-prime sieve and frozen-comparison controls
+        run: |
+          python3 doc/theory/checks/factoring_sieved_batching_controls.py --output doc/theory/checks/factoring_sieved_batching_results.json
+          python3 -O doc/theory/checks/factoring_sieved_batching_controls.py --output /tmp/factoring-sieved-batching-optimized.json
+          cmp doc/theory/checks/factoring_sieved_batching_results.json /tmp/factoring-sieved-batching-optimized.json
+          python3 doc/theory/checks/factoring_sieved_comparison.py --output doc/theory/checks/factoring_sieved_comparison_results.json
+          python3 -O doc/theory/checks/factoring_sieved_comparison.py --output /tmp/factoring-sieved-comparison-optimized.json
+          cmp doc/theory/checks/factoring_sieved_comparison_results.json /tmp/factoring-sieved-comparison-optimized.json
+      - name: Reproduce larger confirmation and complete reference controls
+        run: |
+          python3 doc/theory/checks/factoring_confirmation_controls.py --output doc/theory/checks/factoring_confirmation_results.json
+          python3 -O doc/theory/checks/factoring_confirmation_controls.py --output /tmp/factoring-confirmation-optimized.json
+          cmp doc/theory/checks/factoring_confirmation_results.json /tmp/factoring-confirmation-optimized.json
+      - name: Reproduce compact quadratic roots and layer counts
+        run: |
+          python3 doc/theory/checks/factoring_quadratic_layers_controls.py --output doc/theory/checks/factoring_quadratic_layers_results.json
+          python3 -O doc/theory/checks/factoring_quadratic_layers_controls.py --output /tmp/factoring-quadratic_layers-optimized.json
+          cmp doc/theory/checks/factoring_quadratic_layers_results.json /tmp/factoring-quadratic_layers-optimized.json
+      - name: Reproduce conditional geometric-layer batching
+        run: |
+          python3 doc/theory/checks/factoring_layer_bsgs_controls.py --output doc/theory/checks/factoring_layer_bsgs_results.json
+          python3 -O doc/theory/checks/factoring_layer_bsgs_controls.py --output /tmp/factoring-layer_bsgs-optimized.json
+          cmp doc/theory/checks/factoring_layer_bsgs_results.json /tmp/factoring-layer_bsgs-optimized.json
+      - name: Reproduce complete batched factor search and safe fallback
+        run: |
+          python3 doc/theory/checks/factoring_batching_controls.py --output doc/theory/checks/factoring_batching_results.json
+          python3 -O doc/theory/checks/factoring_batching_controls.py --output /tmp/factoring-batching-optimized.json
+          cmp doc/theory/checks/factoring_batching_results.json /tmp/factoring-batching-optimized.json
+      - name: Reproduce quadratic level covers and cubic factor recovery
+        run: |
+          python3 doc/theory/checks/factoring_quadratic_closure_controls.py --output doc/theory/checks/factoring_quadratic_closure_results.json
+          python3 -O doc/theory/checks/factoring_quadratic_closure_controls.py --output /tmp/factoring-quadratic-closure-optimized.json
+          cmp doc/theory/checks/factoring_quadratic_closure_results.json /tmp/factoring-quadratic-closure-optimized.json
+      - name: Reproduce global shared arithmetic and exact partition
+        run: |
+          python3 doc/theory/checks/factoring_global_batching_controls.py --output doc/theory/checks/factoring_global_batching_results.json
+          python3 -O doc/theory/checks/factoring_global_batching_controls.py --output /tmp/factoring-global_batching-optimized.json
+          cmp doc/theory/checks/factoring_global_batching_results.json /tmp/factoring-global_batching-optimized.json
+      - name: Reproduce hyperbola-only covers and certificate separation
+        run: |
+          python3 doc/theory/checks/factoring_hyperbola_closure_controls.py --output doc/theory/checks/factoring_hyperbola_closure_results.json
+          python3 -O doc/theory/checks/factoring_hyperbola_closure_controls.py --output /tmp/factoring-hyperbola_closure-optimized.json
+          cmp doc/theory/checks/factoring_hyperbola_closure_results.json /tmp/factoring-hyperbola_closure-optimized.json
+      - name: Reproduce complete global and curve-search integration
+        run: |
+          python3 doc/theory/checks/factoring_global_search_controls.py --output doc/theory/checks/factoring_global_search_results.json
+          python3 -O doc/theory/checks/factoring_global_search_controls.py --output /tmp/factoring-global_search-optimized.json
+          cmp doc/theory/checks/factoring_global_search_results.json /tmp/factoring-global_search-optimized.json
+      - name: Audit frozen global timing evidence without retiming
+        run: |
+          python3 doc/theory/checks/factoring_global_timing_audit.py --output doc/theory/checks/factoring_global_timing_audit_results.json
+          python3 -O doc/theory/checks/factoring_global_timing_audit.py --output /tmp/factoring-global-timing-audit-optimized.json
+          cmp doc/theory/checks/factoring_global_timing_audit_results.json /tmp/factoring-global-timing-audit-optimized.json
+      - name: Reproduce inexpensive curve screening and progressive sharing
+        run: |
+          python3 doc/theory/checks/factoring_cheap_hyperbola_controls.py --output doc/theory/checks/factoring_cheap_hyperbola_results.json
+          python3 -O doc/theory/checks/factoring_cheap_hyperbola_controls.py --output /tmp/factoring-cheap-hyperbola-optimized.json
+          cmp doc/theory/checks/factoring_cheap_hyperbola_results.json /tmp/factoring-cheap-hyperbola-optimized.json
+          python3 doc/theory/checks/factoring_progressive_batching_controls.py --output doc/theory/checks/factoring_progressive_batching_results.json
+          python3 -O doc/theory/checks/factoring_progressive_batching_controls.py --output /tmp/factoring-progressive-batching-optimized.json
+          cmp doc/theory/checks/factoring_progressive_batching_results.json /tmp/factoring-progressive-batching-optimized.json
+          python3 doc/theory/checks/factoring_inexpensive_controls.py --output doc/theory/checks/factoring_inexpensive_results.json
+          python3 -O doc/theory/checks/factoring_inexpensive_controls.py --output /tmp/factoring-inexpensive-optimized.json
+          cmp doc/theory/checks/factoring_inexpensive_results.json /tmp/factoring-inexpensive-optimized.json
+      - name: Audit frozen inexpensive timing evidence without retiming
+        run: |
+          python3 doc/theory/checks/factoring_inexpensive_timing_audit.py --output doc/theory/checks/factoring_inexpensive_timing_audit_results.json
+          python3 -O doc/theory/checks/factoring_inexpensive_timing_audit.py --output /tmp/factoring-inexpensive-timing-audit-optimized.json
+          cmp doc/theory/checks/factoring_inexpensive_timing_audit_results.json /tmp/factoring-inexpensive-timing-audit-optimized.json
+      - name: Reproduce curvature identities and range obstructions
+        run: |
+          python3 doc/theory/checks/factoring_curve_curvature_controls.py --output doc/theory/checks/factoring_curve_curvature_results.json
+          python3 -O doc/theory/checks/factoring_curve_curvature_controls.py --output /tmp/factoring-curve-curvature-optimized.json
+          cmp doc/theory/checks/factoring_curve_curvature_results.json /tmp/factoring-curve-curvature-optimized.json
+      - name: Audit frozen small-prime timing evidence without retiming
+        run: |
+          python3 doc/theory/checks/factoring_sieved_timing_audit.py --output doc/theory/checks/factoring_sieved_timing_audit_results.json
+          python3 -O doc/theory/checks/factoring_sieved_timing_audit.py --output /tmp/factoring-sieved-timing-audit-optimized.json
+          cmp doc/theory/checks/factoring_sieved_timing_audit_results.json /tmp/factoring-sieved-timing-audit-optimized.json
+      - name: Reproduce sparse-baby arithmetic and complete coverage
+        run: |
+          python3 doc/theory/checks/factoring_sparse_babies_controls.py --output doc/theory/checks/factoring_sparse_babies_results.json
+          python3 -O doc/theory/checks/factoring_sparse_babies_controls.py --output /tmp/factoring-sparse-babies-optimized.json
+          cmp doc/theory/checks/factoring_sparse_babies_results.json /tmp/factoring-sparse-babies-optimized.json
+          python3 doc/theory/checks/factoring_sparse_layout_controls.py --output doc/theory/checks/factoring_sparse_layout_results.json
+          python3 -O doc/theory/checks/factoring_sparse_layout_controls.py --output /tmp/factoring-sparse-layout-optimized.json
+          cmp doc/theory/checks/factoring_sparse_layout_results.json /tmp/factoring-sparse-layout-optimized.json
+          python3 doc/theory/checks/factoring_sparse_layout_controls.py --profile --output doc/theory/checks/factoring_sparse_layout_profile.json
+          python3 -O doc/theory/checks/factoring_sparse_layout_controls.py --profile --output /tmp/factoring-sparse-layout-profile-optimized.json
+          cmp doc/theory/checks/factoring_sparse_layout_profile.json /tmp/factoring-sparse-layout-profile-optimized.json
+          python3 doc/theory/checks/factoring_sparse_layout_controls.py --profile --mask hyperbola --output doc/theory/checks/factoring_sparse_hyperbola_profile.json
+          python3 -O doc/theory/checks/factoring_sparse_layout_controls.py --profile --mask hyperbola --output /tmp/factoring-sparse-hyperbola-profile-optimized.json
+          cmp doc/theory/checks/factoring_sparse_hyperbola_profile.json /tmp/factoring-sparse-hyperbola-profile-optimized.json
+          python3 doc/theory/checks/factoring_sparse_search_controls.py --output doc/theory/checks/factoring_sparse_search_controls_results.json
+          python3 -O doc/theory/checks/factoring_sparse_search_controls.py --output /tmp/factoring-sparse-search-optimized.json
+          cmp doc/theory/checks/factoring_sparse_search_controls_results.json /tmp/factoring-sparse-search-optimized.json
+          python3 doc/theory/checks/factoring_sparse_comparison.py --output doc/theory/checks/factoring_sparse_comparison_results.json
+          python3 -O doc/theory/checks/factoring_sparse_comparison.py --output /tmp/factoring-sparse-comparison-optimized.json
+          cmp doc/theory/checks/factoring_sparse_comparison_results.json /tmp/factoring-sparse-comparison-optimized.json
+      - name: Audit frozen sparse timing evidence without retiming
+        run: |
+          python3 doc/theory/checks/factoring_sparse_timing_audit.py --output doc/theory/checks/factoring_sparse_timing_audit_results.json
+          python3 -O doc/theory/checks/factoring_sparse_timing_audit.py --output /tmp/factoring-sparse-timing-audit-optimized.json
+          cmp doc/theory/checks/factoring_sparse_timing_audit_results.json /tmp/factoring-sparse-timing-audit-optimized.json
+      - name: Reproduce bounded early recovery and unchanged profiling controls
+        run: |
+          python3 doc/theory/checks/factoring_early_recovery_controls.py --output doc/theory/checks/factoring_early_recovery_results.json
+          python3 -O doc/theory/checks/factoring_early_recovery_controls.py --output /tmp/factoring-early-recovery-optimized.json
+          cmp doc/theory/checks/factoring_early_recovery_results.json /tmp/factoring-early-recovery-optimized.json
+          python3 doc/theory/checks/factoring_discovery_profile.py --controls --output /tmp/factoring-discovery-profile-controls.json
+          python3 -O doc/theory/checks/factoring_discovery_profile.py --controls --output /tmp/factoring-discovery-profile-controls-optimized.json
+          cmp doc/theory/checks/factoring_discovery_profile_controls_results.json /tmp/factoring-discovery-profile-controls.json
+          cmp /tmp/factoring-discovery-profile-controls.json /tmp/factoring-discovery-profile-controls-optimized.json
+      - name: Reproduce native one-factor controls and audit saved discovery evidence
+        run: |
+          python3 -m pip install python-flint==0.8.0
+          PYTHONPATH=doc/theory/checks python3 -c "import json; from factoring_native_baseline import setup, controls; setup(); print(json.dumps(controls(), sort_keys=True, indent=2))" > /tmp/factoring-native-controls.json
+          cmp doc/theory/checks/factoring_native_controls_results.json /tmp/factoring-native-controls.json
+          python3 doc/theory/checks/factoring_discovery_audit.py --output doc/theory/checks/factoring_discovery_audit_results.json
+          python3 -O doc/theory/checks/factoring_discovery_audit.py --output /tmp/factoring-discovery-audit-optimized.json
+          cmp doc/theory/checks/factoring_discovery_audit_results.json /tmp/factoring-discovery-audit-optimized.json
+          python3 doc/theory/checks/factoring_discovery_audit.py --replay-native --output /tmp/factoring-discovery-audit-native.json
+      - name: Reproduce modular products and complete-cover identities
+        run: |
+          python3 doc/theory/checks/factoring_modular_product_controls.py --output /tmp/factoring-modular-product.json
+          python3 -O doc/theory/checks/factoring_modular_product_controls.py --output /tmp/factoring-modular-product-opt.json
+          cmp doc/theory/checks/factoring_modular_product_results.json /tmp/factoring-modular-product.json
+          cmp /tmp/factoring-modular-product.json /tmp/factoring-modular-product-opt.json
+          python3 doc/theory/checks/factoring_modular_product_controls.py --backend flint --output /tmp/factoring-modular-product-flint.json
+          python3 -O doc/theory/checks/factoring_modular_product_controls.py --backend flint --output /tmp/factoring-modular-product-flint-opt.json
+          cmp doc/theory/checks/factoring_modular_product_flint_results.json /tmp/factoring-modular-product-flint.json
+          cmp /tmp/factoring-modular-product-flint.json /tmp/factoring-modular-product-flint-opt.json
+          python3 doc/theory/checks/factoring_modular_product_cover_controls.py --output /tmp/factoring-modular-product-cover.json
+          python3 -O doc/theory/checks/factoring_modular_product_cover_controls.py --output /tmp/factoring-modular-product-cover-opt.json
+          cmp doc/theory/checks/factoring_modular_product_cover_results.json /tmp/factoring-modular-product-cover.json
+          cmp /tmp/factoring-modular-product-cover.json /tmp/factoring-modular-product-cover-opt.json
+      - name: Replay resident controls and audit saved timing without retiming
+        run: |
+          python3 doc/theory/checks/factoring_resident_experiment.py --build /tmp/libfactoring-resident.so
+          python3 doc/theory/checks/factoring_resident_experiment.py --library /tmp/libfactoring-resident.so --controls --output /tmp/factoring-resident-controls.json
+          python3 -O doc/theory/checks/factoring_resident_experiment.py --library /tmp/libfactoring-resident.so --controls --output /tmp/factoring-resident-controls-opt.json
+          cmp doc/theory/checks/factoring_resident_controls_results.json /tmp/factoring-resident-controls.json
+          cmp /tmp/factoring-resident-controls.json /tmp/factoring-resident-controls-opt.json
+          python3 doc/theory/checks/factoring_resident_audit.py --output /tmp/factoring-resident-audit.json
+          python3 -O doc/theory/checks/factoring_resident_audit.py --output /tmp/factoring-resident-audit-opt.json
+          cmp doc/theory/checks/factoring_resident_audit_results.json /tmp/factoring-resident-audit.json
+          cmp /tmp/factoring-resident-audit.json /tmp/factoring-resident-audit-opt.json
+          python3 doc/theory/checks/factoring_resident_audit.py --verify-git --output /tmp/factoring-resident-audit-provenance.json
+      - name: Audit frozen native comparison without retiming
+        run: |
+          python3 doc/theory/checks/factoring_native_audit.py --self-test --output /tmp/factoring-native-audit.json
+          python3 -O doc/theory/checks/factoring_native_audit.py --self-test --output /tmp/factoring-native-audit-optimized.json
+          cmp doc/theory/checks/factoring_native_audit_results.json /tmp/factoring-native-audit.json
+          cmp /tmp/factoring-native-audit.json /tmp/factoring-native-audit-optimized.json
+          FACTORING_SEARCH_LIBRARY=/tmp/libfactoring-search.so python3 doc/theory/checks/factoring_native_audit.py --replay --output /tmp/factoring-native-replay.json
+      - name: Reproduce joint geometry and unit-image bounds
+        run: |
+          python3 doc/theory/checks/factoring_joint_selection_controls.py > doc/theory/checks/factoring_joint_selection_results.json
+          python3 -O doc/theory/checks/factoring_joint_selection_controls.py > /tmp/factoring-joint-selection-optimized.json
+          cmp doc/theory/checks/factoring_joint_selection_results.json /tmp/factoring-joint-selection-optimized.json
+      - name: Reproduce exact coordinate screening bounds
+        run: |
+          python3 doc/theory/checks/factoring_coordinate_screen_controls.py > doc/theory/checks/factoring_coordinate_screen_results.json
+          python3 -O doc/theory/checks/factoring_coordinate_screen_controls.py > /tmp/factoring-coordinate-screen-optimized.json
+          cmp doc/theory/checks/factoring_coordinate_screen_results.json /tmp/factoring-coordinate-screen-optimized.json
+      - name: Reproduce dyadic table-budget floor and early-exit limits
+        run: |
+          python3 doc/theory/checks/factoring_dyadic_budget_controls.py --output /tmp/factoring-dyadic-budget.json
+          python3 -O doc/theory/checks/factoring_dyadic_budget_controls.py --output /tmp/factoring-dyadic-budget-optimized.json
+          cmp doc/theory/checks/factoring_dyadic_budget_results.json /tmp/factoring-dyadic-budget.json
+          cmp /tmp/factoring-dyadic-budget.json /tmp/factoring-dyadic-budget-optimized.json
+      - name: Check physical-form correctness on Python 3.12
+        # These controls check their oracles internally. Sort comparison counts
+        # are implementation work, so byte replay below uses the frozen runtime.
+        run: |
+          python3 doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls-python312.json
+          python3 -O doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls-python312-optimized.json
+          cmp /tmp/factoring-form-controls-python312.json /tmp/factoring-form-controls-python312-optimized.json
+      - name: Select the frozen physical-form experiment runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15.2'
+      - name: Reproduce signed-orbit collision and exact physical-form controls
+        run: |
+          python3 doc/theory/checks/factoring_orbit_controls.py --output /tmp/factoring-orbit-controls.json
+          python3 -O doc/theory/checks/factoring_orbit_controls.py --output /tmp/factoring-orbit-controls-optimized.json
+          cmp doc/theory/checks/factoring_orbit_controls_results.json /tmp/factoring-orbit-controls.json
+          cmp /tmp/factoring-orbit-controls.json /tmp/factoring-orbit-controls-optimized.json
+          python3 doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls.json
+          python3 -O doc/theory/checks/factoring_form_controls.py --output /tmp/factoring-form-controls-optimized.json
+          cmp doc/theory/checks/factoring_form_controls_results.json /tmp/factoring-form-controls.json
+          cmp /tmp/factoring-form-controls.json /tmp/factoring-form-controls-optimized.json
+      - name: Reproduce joint-projection identities and the exact-line gate
+        run: |
+          python3 doc/theory/checks/factoring_joint_projection_controls.py --output /tmp/factoring-joint-projection-controls.json
+          python3 -O doc/theory/checks/factoring_joint_projection_controls.py --output /tmp/factoring-joint-projection-controls-optimized.json
+          cmp doc/theory/checks/factoring_joint_projection_controls_results.json /tmp/factoring-joint-projection-controls.json
+          cmp /tmp/factoring-joint-projection-controls.json /tmp/factoring-joint-projection-controls-optimized.json
+      - name: Audit frozen physical-form comparison without retiming
+        run: |
+          python3 doc/theory/checks/factoring_form_comparison.py --audit --replay > /tmp/factoring-form-audit.json
+          cmp doc/theory/checks/factoring_form_compression_audit_results.json /tmp/factoring-form-audit.json
+          python3 -O doc/theory/checks/factoring_form_comparison.py --audit > /tmp/factoring-form-audit-optimized.json
+      - name: Reproduce direct-cover optimization and exact integer queries
+        run: |
+          python3 doc/theory/checks/factoring_global_cover_controls.py --output /tmp/factoring-global-cover-controls.json
+          python3 -O doc/theory/checks/factoring_global_cover_controls.py --output /tmp/factoring-global-cover-controls-optimized.json
+          cmp doc/theory/checks/factoring_global_cover_controls_results.json /tmp/factoring-global-cover-controls.json
+          cmp /tmp/factoring-global-cover-controls.json /tmp/factoring-global-cover-controls-optimized.json
+          python3 doc/theory/checks/factoring_global_cover_fast_controls.py --output /tmp/factoring-global-cover-fast-controls.json
+          python3 -O doc/theory/checks/factoring_global_cover_fast_controls.py --output /tmp/factoring-global-cover-fast-controls-optimized.json
+          cmp doc/theory/checks/factoring_global_cover_fast_results.json /tmp/factoring-global-cover-fast-controls.json
+          cmp /tmp/factoring-global-cover-fast-controls.json /tmp/factoring-global-cover-fast-controls-optimized.json
+      - name: Audit frozen cover cohorts and complete dependency closure
+        run: |
+          python3 doc/theory/checks/factoring_global_cover_audit.py > /tmp/factoring-global-cover-audit.json
+          python3 -O doc/theory/checks/factoring_global_cover_audit.py > /tmp/factoring-global-cover-audit-optimized.json
+          cmp /tmp/factoring-global-cover-audit.json /tmp/factoring-global-cover-audit-optimized.json
+          python3 doc/theory/checks/factoring_global_cover_fast_experiment.py --audit doc/theory/checks/factoring_global_cover_fast_experiment_results.json > /tmp/factoring-global-cover-fast-audit.json
+          python3 -O doc/theory/checks/factoring_global_cover_fast_experiment.py --audit doc/theory/checks/factoring_global_cover_fast_experiment_results.json > /tmp/factoring-global-cover-fast-audit-optimized.json
+          cmp /tmp/factoring-global-cover-fast-audit.json /tmp/factoring-global-cover-fast-audit-optimized.json
+          python3 doc/theory/checks/factoring_cover_cycle_audit.py --output /tmp/factoring-cover-cycle-audit.json
+          python3 -O doc/theory/checks/factoring_cover_cycle_audit.py --output /tmp/factoring-cover-cycle-audit-optimized.json
+          cmp /tmp/factoring-cover-cycle-audit.json /tmp/factoring-cover-cycle-audit-optimized.json
+      - name: Reproduce periodic-strip products and factor localization
+        run: |
+          python3 doc/theory/checks/factoring_implicit_product_controls.py --output /tmp/factoring-implicit-product-controls.json
+          python3 -O doc/theory/checks/factoring_implicit_product_controls.py --output /tmp/factoring-implicit-product-controls-optimized.json
+          cmp doc/theory/checks/factoring_implicit_product_results.json /tmp/factoring-implicit-product-controls.json
+          cmp /tmp/factoring-implicit-product-controls.json /tmp/factoring-implicit-product-controls-optimized.json
+      - name: Verify the pinned ECM source-counter model
+        run: |
+          curl --fail --location --retry 3 https://codeload.github.com/sethtroisi/gmp-ecm/tar.gz/8ea5e214fdf2f0ddf9415141b8dc039ed6f5874e --output /tmp/factoring-ecm-source.tar.gz
+          printf '%s  %s\n' 32339eaedca0664e20049894821d030d04d3265703d262ab38dfe6e0e6af1494 /tmp/factoring-ecm-source.tar.gz | sha256sum --check
+          mkdir /tmp/factoring-ecm-source
+          tar -xzf /tmp/factoring-ecm-source.tar.gz -C /tmp/factoring-ecm-source --strip-components=1
+          python3 doc/theory/checks/factoring_ecm_plan_gate.py --source-dir /tmp/factoring-ecm-source --check-upstream --output /tmp/factoring-ecm-plan-gate.json
+          python3 -O doc/theory/checks/factoring_ecm_plan_gate.py --source-dir /tmp/factoring-ecm-source --check-upstream --output /tmp/factoring-ecm-plan-gate-optimized.json
+          cmp doc/theory/checks/factoring_ecm_plan_gate_results.json /tmp/factoring-ecm-plan-gate.json
+          cmp /tmp/factoring-ecm-plan-gate.json /tmp/factoring-ecm-plan-gate-optimized.json
+      - name: Audit frozen native development gates without retiming
+        run: |
+          python3 doc/theory/checks/factoring_ecm_native_runner_controls.py --output /tmp/factoring-ecm-runner.json
+          python3 -O doc/theory/checks/factoring_ecm_native_runner_controls.py --output /tmp/factoring-ecm-runner-opt.json
+          cmp doc/theory/checks/factoring_ecm_native_runner_results.json /tmp/factoring-ecm-runner.json
+          cmp /tmp/factoring-ecm-runner.json /tmp/factoring-ecm-runner-opt.json
+          python3 doc/theory/checks/factoring_ecm_native_experiment.py audit --freeze doc/theory/checks/factoring_ecm_native_freeze.json --controls doc/theory/checks/factoring_ecm_native_controls_results.json --profile doc/theory/checks/factoring_ecm_native_profile_results.json --comparison doc/theory/checks/factoring_ecm_native_comparison_results.json --output /tmp/factoring-ecm-native-audit.json > /tmp/factoring-ecm-native-audit.log
+          python3 -O doc/theory/checks/factoring_ecm_native_experiment.py audit --freeze doc/theory/checks/factoring_ecm_native_freeze.json --controls doc/theory/checks/factoring_ecm_native_controls_results.json --profile doc/theory/checks/factoring_ecm_native_profile_results.json --comparison doc/theory/checks/factoring_ecm_native_comparison_results.json --output /tmp/factoring-ecm-native-audit-opt.json > /tmp/factoring-ecm-native-audit-opt.log
+          cmp doc/theory/checks/factoring_ecm_native_audit_results.json /tmp/factoring-ecm-native-audit.json
+          cmp /tmp/factoring-ecm-native-audit.json /tmp/factoring-ecm-native-audit-opt.json
+          python3 doc/theory/checks/factoring_ecm_native_report.py --output /tmp/factoring-ecm-native-report.json
+          python3 -O doc/theory/checks/factoring_ecm_native_report.py --output /tmp/factoring-ecm-native-report-opt.json
+          cmp doc/theory/checks/factoring_ecm_native_report_results.json /tmp/factoring-ecm-native-report.json
+          cmp /tmp/factoring-ecm-native-report.json /tmp/factoring-ecm-native-report-opt.json
+          python3 doc/theory/checks/factoring_fine_cover_native_audit.py --input doc/theory/checks/factoring_fine_cover_native_results.json --output /tmp/factoring-fine-native-audit.json
+          python3 -O doc/theory/checks/factoring_fine_cover_native_audit.py --input doc/theory/checks/factoring_fine_cover_native_results.json --output /tmp/factoring-fine-native-audit-opt.json
+          cmp doc/theory/checks/factoring_fine_cover_native_audit_results.json /tmp/factoring-fine-native-audit.json
+          cmp /tmp/factoring-fine-native-audit.json /tmp/factoring-fine-native-audit-opt.json
+      - name: Restore the repository validation runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the physical witness adapter
+        run: |
+          cmake -S . -B /tmp/zeno-factoring-build -DCMAKE_BUILD_TYPE=Release -DZS_BUILD_TESTS=OFF -DZS_ENABLE_IPO=OFF
+          cmake --build /tmp/zeno-factoring-build --target zeno_core --parallel
+          c++ -std=c++23 -O2 -Iinclude doc/theory/checks/factoring_physical_path_driver.cpp /tmp/zeno-factoring-build/libzeno_core.a -o /tmp/zeno-factoring-physical
+      - name: Validate concrete temporal plans and corrupted controls
+        run: python3 doc/theory/checks/factoring_physical_path_check.py --driver /tmp/zeno-factoring-physical
+      - name: Require reproducible records
+        run: git diff --exit-code -- doc/theory/checks/factoring_*

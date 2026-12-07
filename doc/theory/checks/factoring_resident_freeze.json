@@ -1,0 +1,143 @@
+{
+  "before_timing": true,
+  "call_limit_seconds": 2,
+  "controls_sha256": "1c26d3d530aa669d868042834718aeb7e2990dcce933aadb28d73751e87c894f",
+  "flint": {
+    "adapter_version": 1,
+    "api": "n_factor_pollard_brent",
+    "build_origin": {
+      "installation": "installed wheel metadata found; no source compilation by adapter",
+      "metadata_sha256": "eddc36cd602df9831258cab223f06113a96403983c01fe866ae61a9d7dc4c134",
+      "package": "python-flint",
+      "record_sha256": "de50473179ea3f1a86374466fd20cce0659042d62ec0bf6548bd489046bd3a54",
+      "version": "0.8.0",
+      "wheel_metadata_sha256": "1a77459ac1909217ac24c074f71779c72d4915ac0a2650d9b7a00c320a89f8fc",
+      "wheel_tags": [
+        "cp312-cp312-macosx_11_0_arm64"
+      ]
+    },
+    "counter_scope": "configured native limits only; actual native iterations not exposed",
+    "dependencies": [
+      {
+        "name": "libflint.21.0.dylib",
+        "sha256": "ebebb28bd791eb226e18b0fdeb49e9401fc2c29702ed7bb21ee675cd23334349"
+      },
+      {
+        "name": "libgmp.10.dylib",
+        "sha256": "f5b67752db8791d7979ebfba705f7c452b72047f9cd5fe02411a103cb0ddfa94"
+      },
+      {
+        "name": "libmpfr.6.dylib",
+        "sha256": "eefed865a4cc0665a45ab9dbc5f27911fc8d50a3f9a6f6c02566bfe1fd70242f"
+      }
+    ],
+    "library_path": "/private/tmp/factoring-native-env/lib/python3.12/site-packages/flint/.dylibs/libflint.21.0.dylib",
+    "library_sha256": "ebebb28bd791eb226e18b0fdeb49e9401fc2c29702ed7bb21ee675cd23334349",
+    "library_version": "3.3.1",
+    "max_iters": 1048576,
+    "max_tries": 8,
+    "platform": "macOS-15.7.1-arm64-arm-64bit",
+    "python": "3.12.8 (main, Dec  3 2024, 18:42:41) [Clang 16.0.0 (clang-1600.0.26.4)]",
+    "seeds": [
+      1234567,
+      89101112
+    ],
+    "word_bits": 64
+  },
+  "historical_sha256": {
+    "factoring_fine_cover_native_manifest.json": "78fe1abca1c5269856fffe12e655c54e4fd715a59df35a2f88fc208ae1b0b9a0",
+    "factoring_fine_cover_native_results.json": "d2e89e6cf238040b4f1763f2889904229ffa64872f2e0302755e157d17284480",
+    "factoring_native_manifest.json": "4daf2e8c6975376dbe4b52a0384a926ea2a57eb932efdcc79430ed8f42c8e8fe",
+    "factoring_native_timings.json": "a54b10ea8f046e8f56a4d9b57bbbe5898334222dbda9088b84003897285377d0"
+  },
+  "manifest_sha256": "1b85f5df3f65eca9dcda99d507aeae742724f2b198948107f1d801f104a3722b",
+  "method_commit": "d49f2d01d78e2da8ceab0d146f747c877d770164",
+  "platform": "macOS-15.7.1-arm64-arm-64bit",
+  "primary_phase_limit_seconds": 30,
+  "primary_planned": 1040,
+  "primary_repetitions": 5,
+  "profile_phase_limit_seconds": 30,
+  "profile_planned": 104,
+  "profile_repetitions": 1,
+  "python": "3.12.8 (main, Dec  3 2024, 18:42:41) [Clang 16.0.0 (clang-1600.0.26.4)]",
+  "resident": {
+    "build": {
+      "binary_sha256": "75eee099e001e3bfa3c3f12a6d2284b3d9c7c0c00980baaaca6ca438b861f6a7",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-DNDEBUG",
+        "-fPIC",
+        "-shared",
+        "-I/Users/aquemy/.codex/worktrees/factoring-consistency/ZenoSolver/doc/theory/checks",
+        "-I/private/tmp/libfactoring-resident-v1.dylib.include",
+        "/Users/aquemy/.codex/worktrees/factoring-consistency/ZenoSolver/doc/theory/checks/factoring_resident_driver.cpp",
+        "-o",
+        "/private/tmp/libfactoring-resident-v1.dylib",
+        "-I/opt/homebrew/Cellar/gmp/6.3.0/include",
+        "-L/opt/homebrew/Cellar/gmp/6.3.0/lib",
+        "-lgmpxx",
+        "-lgmp"
+      ],
+      "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+      "dependencies": [
+        {
+          "path": "/opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib",
+          "sha256": "bc6145edbeca608b4fecd4440dbbd7b27cacd55cbfd2b552b8bc333febe43b35"
+        },
+        {
+          "path": "/opt/homebrew/Cellar/gmp/6.3.0/lib/libgmpxx.4.dylib",
+          "sha256": "85f9c1c2df8b07456b0ca126cea95a7db478ba51e5d49855a1c8a991ab8ed7c9"
+        }
+      ],
+      "headers": {
+        "gmp.h": {
+          "path": "/opt/homebrew/Cellar/gmp/6.3.0/include/gmp.h",
+          "sha256": "920496a9867a23dec3410e19da39ac446743694d539651bd78015240b0704e4b"
+        },
+        "gmpxx.h": {
+          "path": "/opt/homebrew/Cellar/gmp/6.3.0/include/gmpxx.h",
+          "sha256": "b287e1197a745582acb9c4aa0d2f2ffa16fabaeeabd0dee836553771556a00ea"
+        }
+      },
+      "profile_source_sha256": "10b37f92e8388251168f3bd83aed1d915cf9a199891c9d3dcd8fee28764b8e84",
+      "schema": "resident_build_v1",
+      "source_sha256": {
+        "factoring_resident_driver.cpp": "96f3374d2dbe774ea4ecd24ca3bf4130e702341f1c62cfb6caa7915dd9d207e7",
+        "native/factoring_common.hpp": "5575624eee73a3e3b124107166fe59300204287a968192a5fb567501d1fc83b8",
+        "native/factoring_kernel.hpp": "ab1addce5bca58ef8f2e5b8130f6f59483304ca8abbea7286db5a752bf47c9f0"
+      }
+    },
+    "library_path": "/private/tmp/libfactoring-resident-v1.dylib"
+  },
+  "schema": "resident_freeze_v1",
+  "source_sha256": {
+    "doc/theory/checks/factoring_adaptive.py": "42bf9dac71947dbbdfa842988e45325a42f5da9530ee109282d68f6324ffe046",
+    "doc/theory/checks/factoring_direct_select.py": "3ed4868ddc6a7ad6a081e1826eb8ed3005d03ac52714527db3f1f548f96ad93f",
+    "doc/theory/checks/factoring_fine_cover_cf.py": "5533853969a4ca22138644b654b5c1a84bfa7ae9f9e062dd6596b3f10820967f",
+    "doc/theory/checks/factoring_fine_cover_native_search.py": "df8884761e004da7bad17dfab42efa5bb873f3857631b8e26f2d8645fb2d689b",
+    "doc/theory/checks/factoring_form_compression.py": "1e994c76d801495107090108389cfd7c16d0d5d4cc0f07ec32e8bdb894353d68",
+    "doc/theory/checks/factoring_global_batching.py": "ff4e2767db7cf7ab82b7ab79b26d9d08e4da240ed7f2c7990d96b6e3e4b8565f",
+    "doc/theory/checks/factoring_global_cover.py": "366a6e0783e8244f67c3baf16315763dd4b032f4d597049f20e5b00c0f5f7333",
+    "doc/theory/checks/factoring_global_cover_fast.py": "c4a22bf575f1c9510a5632e69a879ad927d97e86fb21e931f8445a6a1c132e0b",
+    "doc/theory/checks/factoring_layer_bsgs.py": "0ec767a42f900de3a23f6ef24b33cd91280539b31f62017ec0b9777d0b500aa4",
+    "doc/theory/checks/factoring_line_peeling.py": "80a2ae9423ec7935ca6b998965cf73aa0d04845f67b8ea0496a68248a381deb1",
+    "doc/theory/checks/factoring_moments.py": "d914d816646a9cbfa886f1a82c3dc2f630d2fd8b993626b3996604720b3a2ab5",
+    "doc/theory/checks/factoring_native_baseline.py": "ab364a4629c463241a25f015b5d9eef19eae3ec1f665360ff840aab813975478",
+    "doc/theory/checks/factoring_native_search.py": "d29bc6d0a50c82304568a950850464ad20dbfcdb29f86decd36f2e31744c458c",
+    "doc/theory/checks/factoring_peeling_search.py": "df7373e193bbf20e56171325b78d2964d42fc5cc3344bfe16639ed9c931836ff",
+    "doc/theory/checks/factoring_progressive_batching.py": "11b171d6f8f7a02f2f568cbe4dbbf2d87b5537607b245b6ce23a154940d8f35b",
+    "doc/theory/checks/factoring_resident_driver.cpp": "96f3374d2dbe774ea4ecd24ca3bf4130e702341f1c62cfb6caa7915dd9d207e7",
+    "doc/theory/checks/factoring_resident_experiment.py": "d2e57df05a08312d75eda8002e99fcae7addd29a3babd80f1122a2c346b71202",
+    "doc/theory/checks/factoring_screened_search.py": "72fc1917b1a6a7641f57957499160c50693fc97ac814df2056ca6486842ca939",
+    "doc/theory/checks/factoring_sparse_babies.py": "919fd114fa2bdfb546ed312210a41c8e75322424d07e8f17ee39aa6943428d98",
+    "doc/theory/checks/factoring_sparse_layout.py": "18289d4f9c1717a03eb4e1e5e1941e94a252227bfd073cd5a645b9ac6fae3fb0",
+    "doc/theory/checks/factoring_sparse_search.py": "7b53d2de4e91976387cc376fcbcb397a45bfdae9f718eb214ce669b051a563c7",
+    "doc/theory/checks/factoring_symbolic.py": "1276b5676e31721f9fb4aa69093e9f2e0db70ef5fe4ac8ba736c98b2df38f796",
+    "doc/theory/checks/factoring_width_closure.py": "72b2e6ba1b6cc84a6330055988a75aa8ac8785b196848144599ec0b7255af882",
+    "doc/theory/checks/native/factoring_common.hpp": "5575624eee73a3e3b124107166fe59300204287a968192a5fb567501d1fc83b8",
+    "doc/theory/checks/native/factoring_kernel.hpp": "ab1addce5bca58ef8f2e5b8130f6f59483304ca8abbea7286db5a752bf47c9f0",
+    "doc/theory/factoring-resident-protocol.md": "e1558a93b50972a760785479bf2d7e81d37722d965c0abe4f2d06014556c1aed"
+  }
+}

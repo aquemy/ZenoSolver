@@ -1,0 +1,235 @@
+{
+  "artifacts_sha256": {
+    "controls": "1c26d3d530aa669d868042834718aeb7e2990dcce933aadb28d73751e87c894f",
+    "freeze": "a43307d412e13d322310c6ba25360d67135d583fc3a70a0e2d1fa101f0216b6f",
+    "journal": "67430a1fd82f0ac320c97bfba9b8429c7a4e04e2fc3bb64aab2ef79c003930ee",
+    "manifest": "1b85f5df3f65eca9dcda99d507aeae742724f2b198948107f1d801f104a3722b",
+    "results": "9ee37fe03526a243e4cfb8273eaea7244149bb3268fe5d8e88518e92836d87dc"
+  },
+  "cohort_gates": [
+    {
+      "complete": true,
+      "fused_prototype_gate": false,
+      "input_median_wins": 2,
+      "inputs": 24,
+      "interface_only_ten_percent_gate_excluded": true,
+      "methods": {
+        "flint_brent": {
+          "complete": true,
+          "median_total_ns": {
+            "cpu": 233000,
+            "wall": 239667
+          },
+          "totals_ns": {
+            "cpu": [
+              278000,
+              233000,
+              215000,
+              210000,
+              330000
+            ],
+            "wall": [
+              291750,
+              239667,
+              228753,
+              215170,
+              350504
+            ]
+          }
+        },
+        "resident": {
+          "complete": true,
+          "median_total_ns": {
+            "cpu": 10881000,
+            "wall": 11389085
+          },
+          "totals_ns": {
+            "cpu": [
+              11285000,
+              13869000,
+              10161000,
+              8994000,
+              10881000
+            ],
+            "wall": [
+              11389085,
+              14986625,
+              10180084,
+              9004252,
+              11531208
+            ]
+          }
+        }
+      },
+      "resident_over_flint": 47.52045546529143,
+      "selection": {
+        "cohort": "cf"
+      }
+    },
+    {
+      "complete": true,
+      "fused_prototype_gate": false,
+      "input_median_wins": 1,
+      "inputs": 80,
+      "interface_only_ten_percent_gate_excluded": true,
+      "methods": {
+        "flint_brent": {
+          "complete": true,
+          "median_total_ns": {
+            "cpu": 9746000,
+            "wall": 10674916
+          },
+          "totals_ns": {
+            "cpu": [
+              9746000,
+              10374000,
+              9519000,
+              10377000,
+              9729000
+            ],
+            "wall": [
+              9928002,
+              10674916,
+              9566001,
+              11251373,
+              12246582
+            ]
+          }
+        },
+        "resident": {
+          "complete": true,
+          "median_total_ns": {
+            "cpu": 213433000,
+            "wall": 219673873
+          },
+          "totals_ns": {
+            "cpu": [
+              206379000,
+              213522000,
+              224608000,
+              212131000,
+              213433000
+            ],
+            "wall": [
+              212130951,
+              216794290,
+              241029790,
+              219673873,
+              233229041
+            ]
+          }
+        }
+      },
+      "resident_over_flint": 20.57851068804663,
+      "selection": {
+        "cohort": "coarse"
+      }
+    }
+  ],
+  "corruptions": {
+    "cases": [
+      "missing_journal_row",
+      "reordered_journal",
+      "duplicated_journal_row",
+      "nonpositive_time",
+      "boolean_time",
+      "invalid_factor",
+      "changed_kernel_counter",
+      "changed_gate",
+      "resumed_records",
+      "resumed_profiles",
+      "changed_build_source",
+      "missing_build_source",
+      "changed_profile_clone"
+    ],
+    "fully_censored_fixtures_accepted": [
+      "budget_exhausted",
+      "error",
+      "timeout"
+    ],
+    "rejected": 13,
+    "skipped": []
+  },
+  "git_blobs_checked": 0,
+  "limitations": [
+    "Saved-record audit; no historical timing is reconstructed or repeated.",
+    "Resident rows, storage, text transport and acquisition are excluded; this is not a complete factorer.",
+    "Work-map counters and allocations remain inside the unchanged kernel.",
+    "Profile instrumentation overhead remains inside attributed phases.",
+    "The asymmetrical resident-versus-complete-FLINT comparison favors the research kernel.",
+    "Native deadlines are soft; observed failed calls are retained and never ranked as zero.",
+    "Only each complete cohort gate can support its development decision; combined or stratum figures do not override it."
+  ],
+  "original_runtime_hashes_checked": false,
+  "primary_queries": 1040,
+  "primary_statuses": {
+    "completed": 1040
+  },
+  "profile": [
+    {
+      "cohort": "coarse",
+      "complete": true,
+      "exit_counts": {
+        "exact_line": 40,
+        "order_gcd": 39,
+        "polynomial_gcd": 1
+      },
+      "inputs": 80,
+      "phase_shares": {
+        "gcd_recovery": 3.1804244845550304e-05,
+        "giant_traversal": 0.42724634094402786,
+        "lookup_prepare": 0.16176602014734462,
+        "order_table": 0.4081196666754245,
+        "polynomial": 0.0012550929529563932,
+        "precheck": 0.0005079308853078595,
+        "receipt_check_cleanup": 0.0010731441500932179
+      },
+      "phase_totals_ns": {
+        "gcd_recovery": 6958,
+        "giant_traversal": 93471172,
+        "lookup_prepare": 35390495,
+        "order_table": 89286718,
+        "polynomial": 274584,
+        "precheck": 111123,
+        "receipt_check_cleanup": 234778
+      },
+      "total_profile_wall_ns": 218775828
+    },
+    {
+      "cohort": "cf",
+      "complete": true,
+      "exit_counts": {
+        "exact_line": 6,
+        "order_gcd": 11,
+        "polynomial_gcd": 7
+      },
+      "inputs": 24,
+      "phase_shares": {
+        "gcd_recovery": 0.012964561394621661,
+        "giant_traversal": 0.10721065327664735,
+        "lookup_prepare": 0.012924814043583397,
+        "order_table": 0.04520563941867175,
+        "polynomial": 0.8068127908303715,
+        "precheck": 0.010664053017464266,
+        "receipt_check_cleanup": 0.004217488018640084
+      },
+      "phase_totals_ns": {
+        "gcd_recovery": 136667,
+        "giant_traversal": 1130170,
+        "lookup_prepare": 136248,
+        "order_table": 476539,
+        "polynomial": 8505084,
+        "precheck": 112416,
+        "receipt_check_cleanup": 44459
+      },
+      "total_profile_wall_ns": 10541583
+    }
+  ],
+  "profile_queries": 104,
+  "profile_statuses": {
+    "completed": 104
+  },
+  "schema": "resident_audit_v1",
+  "source_files": 26,
+  "status": "passed"
+}

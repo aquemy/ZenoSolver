@@ -1,0 +1,85 @@
+{
+  "distinct_queries": 240,
+  "exit_mechanisms": {
+    "bounded_rho_trial": {
+      "native": 48
+    },
+    "native_brent": {
+      "native": 48
+    },
+    "split_hyperbola": {
+      "kernel_exact_line": 23,
+      "kernel_order_gcd": 24,
+      "kernel_polynomial_gcd": 1
+    },
+    "terminal_fermat16": {
+      "complete_fallback": 46,
+      "early_fermat_line": 2
+    },
+    "terminal_width16": {
+      "complete_fallback": 45,
+      "early_width_line": 3
+    }
+  },
+  "failures": [],
+  "manifest_sha256": "f3bb31e6a504ec9c27ac4c58737b62f3f60269c2638437e06a5ba850203f6213",
+  "native_replay_contract": "same pinned FLINT version, API and fixed budgets; platform binaries may differ",
+  "native_replay_details": {
+    "library_sha256": "ebebb28bd791eb226e18b0fdeb49e9401fc2c29702ed7bb21ee675cd23334349",
+    "recorded_binary_match": true,
+    "recorded_dependencies_match": true
+  },
+  "native_replayed": true,
+  "per_input_wins": {
+    "fermat_over_split": {
+      "eligible": 48,
+      "wins": 18
+    },
+    "split_over_native": {
+      "eligible": 48,
+      "wins": 0
+    },
+    "width_over_fermat": {
+      "eligible": 48,
+      "wins": 1
+    },
+    "width_over_split": {
+      "eligible": 48,
+      "wins": 3
+    }
+  },
+  "profile": {
+    "bookkeeping_ns": 8150443,
+    "failures": [],
+    "phase_ns": {
+      "exact_recovery": 29171,
+      "fallback": 0,
+      "final_verification": 100832,
+      "geometry": 44485547,
+      "giant_traversal": 8549711,
+      "masks": 2457043,
+      "orchestration": 4008243,
+      "order_checks": 5362312,
+      "polynomial": 4271709,
+      "power_table": 21177487
+    },
+    "queries": 48,
+    "scope": "instrumented attribution; wrapper dispatch overhead remains in phases",
+    "sha256": "6df848c8ccdcf3610b75298bd06ac8789c7a94032376a2c65455ae037e1ccfe3",
+    "wall_ns": 98592498
+  },
+  "ratios": {
+    "fermat_over_split": 0.9772702630612277,
+    "split_over_native": 102.81201563778346,
+    "split_over_python_rho": 4.096487219877175,
+    "width_over_native": 104.7983061769604,
+    "width_over_split": 1.0193196342553463
+  },
+  "raw_rows": 1200,
+  "raw_sha256": "42ff597f1c34593114395aca86c538fc4918103661a1b699172193da20bcd7f2",
+  "replayed_queries": 240,
+  "replayed_sha256": "9770df0fe83a2421e88a56844595d9258d59aa3a647760b27b5658e60bd8b085",
+  "schema_version": 1,
+  "status": "passed",
+  "summary_sha256": "ac6e37621f193b9b528a81040c9f698e4d972a466778271d0de3a2171ddf5d82"
+}

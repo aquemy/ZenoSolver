@@ -1,0 +1,33 @@
+{
+  "deadline_seconds": 30,
+  "git_head": "908bbc020f30c67927bf2e4a0ebcf37b7e44d03f",
+  "methods": [
+    "fine",
+    "merged_fine",
+    "coarse"
+  ],
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "repetitions": 3,
+  "sources": {
+    "doc/theory/checks/factoring_adaptive.py": "42bf9dac71947dbbdfa842988e45325a42f5da9530ee109282d68f6324ffe046",
+    "doc/theory/checks/factoring_direct_select.py": "3ed4868ddc6a7ad6a081e1826eb8ed3005d03ac52714527db3f1f548f96ad93f",
+    "doc/theory/checks/factoring_form_cohort.py": "57e5346f607e2d2f0a58e2a29709bdf5fb6204e5db821eb076971974976a5257",
+    "doc/theory/checks/factoring_form_comparison.py": "6a10dfe2fdb0abe71230a67c025c5172188d3bcc55e9b49b4d2b7e7d4169d258",
+    "doc/theory/checks/factoring_form_compression.py": "1e994c76d801495107090108389cfd7c16d0d5d4cc0f07ec32e8bdb894353d68",
+    "doc/theory/checks/factoring_form_compression_manifest.json": "1c6404dc98e14369ba0870efd3f575ae54e760194b02f8ed2ee96c8cb898acfe",
+    "doc/theory/checks/factoring_global_batching.py": "ff4e2767db7cf7ab82b7ab79b26d9d08e4da240ed7f2c7990d96b6e3e4b8565f",
+    "doc/theory/checks/factoring_layer_bsgs.py": "0ec767a42f900de3a23f6ef24b33cd91280539b31f62017ec0b9777d0b500aa4",
+    "doc/theory/checks/factoring_line_peeling.py": "80a2ae9423ec7935ca6b998965cf73aa0d04845f67b8ea0496a68248a381deb1",
+    "doc/theory/checks/factoring_moments.py": "d914d816646a9cbfa886f1a82c3dc2f630d2fd8b993626b3996604720b3a2ab5",
+    "doc/theory/checks/factoring_peeling_search.py": "df7373e193bbf20e56171325b78d2964d42fc5cc3344bfe16639ed9c931836ff",
+    "doc/theory/checks/factoring_progressive_batching.py": "11b171d6f8f7a02f2f568cbe4dbbf2d87b5537607b245b6ce23a154940d8f35b",
+    "doc/theory/checks/factoring_screened_search.py": "72fc1917b1a6a7641f57957499160c50693fc97ac814df2056ca6486842ca939",
+    "doc/theory/checks/factoring_sparse_babies.py": "919fd114fa2bdfb546ed312210a41c8e75322424d07e8f17ee39aa6943428d98",
+    "doc/theory/checks/factoring_sparse_layout.py": "18289d4f9c1717a03eb4e1e5e1941e94a252227bfd073cd5a645b9ac6fae3fb0",
+    "doc/theory/checks/factoring_sparse_search.py": "7b53d2de4e91976387cc376fcbcb397a45bfdae9f718eb214ce669b051a563c7",
+    "doc/theory/checks/factoring_symbolic.py": "1276b5676e31721f9fb4aa69093e9f2e0db70ef5fe4ac8ba736c98b2df38f796",
+    "doc/theory/checks/factoring_width_closure.py": "72b2e6ba1b6cc84a6330055988a75aa8ac8785b196848144599ec0b7255af882",
+    "doc/theory/factoring-form-compression-protocol.md": "e8135f0702bdd4874600307bdf12db89ea7be708f4162db58146c1820f435835"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "distinct_queries": 132,
+  "failed_queries": [],
+  "input_bits": [
+    24,
+    39
+  ],
+  "ratios": {
+    "cheap_curve_over_width": 2.007882331332691,
+    "global_over_progressive": 0.7280328303721063,
+    "local_over_progressive": 1.7191717878256698,
+    "old_curve_over_cheap_curve": 4.010900272073631,
+    "progressive_over_rho_composites": 31.717166086825713
+  },
+  "raw_rows": 660,
+  "raw_sha256": "0c878fa1f6b2dab95a5856cbbeb85de6265aab79b9ac821922959cfb39afc9d3",
+  "recomputed_queries": 132,
+  "recomputed_sha256": "11dd6ca7122317fa7f4523e76001746610fe52ff708ca57239e82f5849d206ae",
+  "schema_version": 1,
+  "status": "passed",
+  "summary_sha256": "b7c1ce9f2ed7f09308539188dca2d4aba5cf664c06a529d9c2f20d118cf1da0f"
+}

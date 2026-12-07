@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "accepted_censored_audits": 3,
+    "accepted_complete_audits": 1,
+    "censored_summary_gates": 1,
+    "composite_outcome_triplets": 40,
+    "failed_phase_journal_checks": 1,
+    "headroom_boundaries": 3,
+    "mocked_untimed_native_calls": 198,
+    "paired_timed_samples": 168,
+    "practical_lead_gates": 5,
+    "profile_samples": 72,
+    "rejected_censor_corruptions": 6,
+    "rejected_comparison_corruptions": 10,
+    "rejected_control_corruptions": 6,
+    "rejected_profile_corruptions": 7,
+    "remaining_budget_checks": 1,
+    "representation_headroom_gates": 2,
+    "retained_child_failures": 6,
+    "retained_os_failures": 1,
+    "retained_timeout_kinds": 2,
+    "root_trace_pairs": 24,
+    "successful_parser_cases": 1,
+    "synthetic_retry_controls": 4,
+    "untimed_warmups": 24
+  },
+  "evidence_sha256": "754887f968a2613420ca9b22b50c399d577fc8af2c98185719a4cd36d128606a",
+  "runner_sha256": "52e05e1c12f7a865ee1661701f5c05f66b87f68352b96ed3f6c311413b389a0b",
+  "schema_version": 1,
+  "scope": "synthetic process, trace, aggregation, order, censor, and saved-audit controls; no native execution or performance observations",
+  "status": "passed"
+}

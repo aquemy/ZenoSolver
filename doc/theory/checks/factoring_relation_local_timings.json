@@ -1,0 +1,58 @@
+{
+  "median_seconds": {
+    "cartesian": 0.5288616249999905,
+    "range": 0.1340512500000841,
+    "residue": 0.08978470900001412
+  },
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "repetitions": 3,
+  "runs": [
+    {
+      "method": "cartesian",
+      "repetition": 0,
+      "seconds": 0.5283658750004179
+    },
+    {
+      "method": "residue",
+      "repetition": 0,
+      "seconds": 0.0910878340000636
+    },
+    {
+      "method": "range",
+      "repetition": 0,
+      "seconds": 0.13906991699968785
+    },
+    {
+      "method": "residue",
+      "repetition": 1,
+      "seconds": 0.08978470900001412
+    },
+    {
+      "method": "range",
+      "repetition": 1,
+      "seconds": 0.1340512500000841
+    },
+    {
+      "method": "cartesian",
+      "repetition": 1,
+      "seconds": 0.531227915999807
+    },
+    {
+      "method": "range",
+      "repetition": 2,
+      "seconds": 0.13341349999973318
+    },
+    {
+      "method": "cartesian",
+      "repetition": 2,
+      "seconds": 0.5288616249999905
+    },
+    {
+      "method": "residue",
+      "repetition": 2,
+      "seconds": 0.08773433399983332
+    }
+  ],
+  "scope": "All 56 frozen queries; construction, generation, verification, smoothness, recovery included. Local Python comparison only; no lattice/SSS/SIQS/NFS comparator."
+}

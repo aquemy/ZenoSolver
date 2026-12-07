@@ -1,0 +1,197 @@
+{
+  "counts": {
+    "aggregate_inequality_checks": 9574,
+    "cancellation_sign_checks": 27,
+    "coefficient_exception_controls": 3,
+    "coefficient_minimum_checks": 17,
+    "growing_resonance_controls": 10,
+    "higher_degree_checks": 120,
+    "irregular_interpolation_checks": 3307,
+    "irregular_physical_cover_checks": 3,
+    "irregular_support_checks": 3361,
+    "large_coefficient_ranges": 18,
+    "level_interval_checks": 3575,
+    "literal_ranges": 9479,
+    "nonlinear_exclusions": 1512,
+    "physical_cover_checks": 7,
+    "second_difference_checks": 3818,
+    "sharp_bound_controls": 3,
+    "third_difference_checks": 15810
+  },
+  "evidence_sha256": "f3639834472dd273c9cd5940f2d0ec42f436f265ee7e10e5d23df13ce8bcb121",
+  "growing_family": [
+    {
+      "congruence_admissible": true,
+      "d_bits": 12,
+      "levels": 1,
+      "n_bits": 19,
+      "radius_bits": 2,
+      "range": [
+        [
+          -32,
+          517
+        ],
+        [
+          32,
+          509
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": false,
+      "d_bits": 12,
+      "levels": 0,
+      "n_bits": 19,
+      "radius_bits": 2,
+      "range": [
+        [
+          453,
+          1034
+        ],
+        [
+          573,
+          1018
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": true,
+      "d_bits": 15,
+      "levels": 1,
+      "n_bits": 25,
+      "radius_bits": 3,
+      "range": [
+        [
+          -256,
+          4105
+        ],
+        [
+          256,
+          4089
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": false,
+      "d_bits": 15,
+      "levels": 0,
+      "n_bits": 25,
+      "radius_bits": 3,
+      "range": [
+        [
+          3593,
+          8210
+        ],
+        [
+          4601,
+          8178
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": true,
+      "d_bits": 24,
+      "levels": 1,
+      "n_bits": 43,
+      "radius_bits": 6,
+      "range": [
+        [
+          -131072,
+          2097217
+        ],
+        [
+          131072,
+          2097089
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": false,
+      "d_bits": 24,
+      "levels": 0,
+      "n_bits": 43,
+      "radius_bits": 6,
+      "range": [
+        [
+          1835073,
+          4194434
+        ],
+        [
+          2359233,
+          4194178
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": true,
+      "d_bits": 45,
+      "levels": 1,
+      "n_bits": 85,
+      "radius_bits": 13,
+      "range": [
+        [
+          -274877906944,
+          4398046519297
+        ],
+        [
+          274877906944,
+          4398046502913
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": false,
+      "d_bits": 45,
+      "levels": 0,
+      "n_bits": 85,
+      "radius_bits": 13,
+      "range": [
+        [
+          3848290705409,
+          8796093038594
+        ],
+        [
+          4947802316801,
+          8796093005826
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": true,
+      "d_bits": 129,
+      "levels": 1,
+      "n_bits": 253,
+      "radius_bits": 41,
+      "range": [
+        [
+          -5316911983139663491615228241121378304,
+          85070591730234615865843654056965308417
+        ],
+        [
+          5316911983139663491615228241121378304,
+          85070591730234615865843649658918797313
+        ]
+      ]
+    },
+    {
+      "congruence_admissible": false,
+      "d_bits": 129,
+      "levels": 0,
+      "n_bits": 253,
+      "radius_bits": 41,
+      "range": [
+        [
+          74436767763955288882613197574722551809,
+          170141183460469231731687308113930616834
+        ],
+        [
+          95704415696513942849074106141161553921,
+          170141183460469231731687299317837594626
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "scope": "exact range certificates; no factoring or bit-time lower bound",
+  "status": "passed"
+}

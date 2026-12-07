@@ -39,6 +39,34 @@ Every script that runs a program takes this directory as its first argument (it 
 | `zero_duration_search.py` | Theorem 5.30 of the note and its open case (flights of duration 0 between different locations): the thread configurations by enumeration, each evaluated by a longest path, against an exhaustive search of the plans of Definition 1.2 of cost at most a budget (the walks of the planes, the legs of every passenger in order, the earliest schedule by a longest path); no solver, standard library only. Usage in its docstring | the note: Theorem 5.30, and the case of closed walks of zero flights, which it leaves open |
 | `thread_wild.py` | `thread_checks.py` on tables with (T) only whose central flights exceed the least value that (T) allows by large amounts (the modes `least`, `fronts`, `scale` with the family name `loose`): the search for a counterexample to Theorem 5.24(b) under (T) alone, which found none. Usage in its docstring | the note: the remark after Theorem 5.32 |
 
+The [factoring research](../factoring-research.md) is separate from the Lean-verified statements above:
+
+| File | Checks | Scope |
+|---|---|---|
+| `factoring_consistency.py`, `factoring_consistency_driver.cpp` | literal parity matrices, small copy gadgets, exact-fill queries and complete fronts against `zeno_core` | [research note](../factoring-consistency.md), [one-plane port limit](../factoring-port-limit.md) |
+| `factoring_chain.py` | raw scalar sums at r=2; local moments and complete populations at r=2,...,6, with GF(2) parity checks | [polynomial equality path](../factoring-equality-path.md), informal proof |
+| `factoring_transition_path.py` | exact scalar encodings and complete small populations of changing-state paths | [layered-transition theorem](../factoring-transition-path.md), informal proof |
+| `factoring_parity_interfaces.py` | all 16 naive cyclic assignments and unrestricted connector repairs | [restricted interface obstruction](../factoring-parity-interfaces.md) |
+| `factoring_prefix_interfaces.py` | exact next-block relations, distinct slopes and the carry-only collision | [multiplication-prefix audit](../factoring-prefix-interfaces.md) |
+| `factoring_register_multiplier.py`, `factoring_register_controls.py` | instruction-derived multiplication, canonical-group reverse decoder, bounded-factor controls | [arithmetic program](../factoring-register-multiplier.md); explicit state enumeration, no efficient factoring claim |
+| `factoring_physical_path_check.py`, `factoring_physical_path_driver.cpp` | generated paths through actual `buildPlan`/`checkPlan`, including corrupted controls | [physical witnesses](../factoring-physical-witnesses.md); no horizon DP |
+| `factoring_arithmetic.py` | local arithmetic truth tables, homogeneous repetition, false product 31, explicit gate-attachment counterexample | local correctness and failure of naive composition |
+| `factoring_direct_select_controls.py` | exhaustive signed strips, modular and unimodular stress, exact prefixes with count/select disabled | [direct selection](../factoring-direct-selection.md), O(L) arithmetic proof, informal |
+| `factoring_width_controls.py` | complete bounded direction oracle, shears, exact layer covers, recovery and corruptions | [width closure](../factoring-width-closure.md), established geometry comparator |
+| `factoring_selection_search_controls.py` | five complete methods, exhaustive small inputs, identical selector certificates and fresh full-cost comparisons | [selection results](../factoring-selection-results.md), local performance only |
+| `factoring_quadratic_support_controls.py` | four exact counters on full frontiers, physical witnesses and cache obstruction family | [quadratic support](../factoring-quadratic-support.md), sqrt(M) baseline and negligible exact-state sharing |
+| `factoring_confirmation_controls.py` | larger disjoint cohort, complete negative covers, common positive checker and elementary references | [frozen confirmation](../factoring-confirmation-protocol.md), certification and composite factor-finding reported separately |
+| `factoring_global_batching_controls.py` | signed shared unions, exact partition, padding, prime powers and real fallback | [global cost proof](../factoring-global-batching.md), known batching ingredients |
+| `factoring_hyperbola_closure_controls.py` | exact curve ranges, all-divisor recovery and certificate-class separation | [hyperbola-only certificate](../factoring-hyperbola-closure.md), informal proofs and easy constructed family |
+| `factoring_global_search_controls.py`, `factoring_global_timing_audit.py` | complete policy integration, negative-tree corruptions and independently regenerated timing outcomes | [global comparison](../factoring-global-results.md), faster sharing but negative fine-partition and curve integration results |
+| `factoring_cheap_hyperbola_controls.py` | rational Taylor/Bernstein enclosures, guarded range calls, all-divisor recovery and negative-tree corruptions | [cheap generation](../factoring-cheap-curve-research.md), no lattice reduction or changed checker |
+| `factoring_progressive_batching_controls.py` | doubling chunks, early exits, complete negative covers and actual width fallback | [fresh comparison](../factoring-inexpensive-results.md), no unconditional exponent change |
+| `factoring_inexpensive_controls.py`, `factoring_inexpensive_timing_audit.py` | complete policies, fixed raw timing rows, totals, ordering and independent reproduction of every distinct outcome | [frozen inexpensive comparison](../factoring-inexpensive-protocol.md), outcomes audited without retiming |
+| `factoring_curve_curvature_controls.py` | literal exact ranges, finite/divided differences, irregular supports, coefficient restrictions and dense-cover inequalities | [curvature theorem](../factoring-curve-curvature.md), certificate-format and declared-proxy limitations |
+
+These scripts print or save JSON. Their recorded outputs use the same basename followed by `_results.json`.
+Build and run instructions are in the research note. No improved factoring algorithm is claimed.
+
 The exhaustive search (`truth.cpp`) needs durations of at least 1 and caps costs (as revision 2 of the note described).
 
 `flowplan.py` needs `highspy` (`pip install highspy`); the CP-SAT backend of `flowplan.py`, `cpsat_check.py` and `price_bound.py` need `ortools`. Use one of the two solvers per process: HiGHS 1.16 crashed (segmentation fault) after OR-Tools 9.15 had run in the same process. HiGHS 1.16 with presolve can also call a feasible model infeasible, so `min_cost` answers "no plan" only when the run without presolve agrees; `python3 flowplan.py presolve` checks the model on which this was found.

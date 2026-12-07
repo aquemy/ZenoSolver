@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "common_positive_boundary": 28,
+    "complete_queries": 786,
+    "corruptions": 36,
+    "kernel_differentials": 12,
+    "literal_masks": 93,
+    "literal_unions": 93,
+    "malformed_inputs": 31,
+    "negative_results": 174,
+    "preparation_checks": 786,
+    "prepared_repeat_checks": 24,
+    "real_fallbacks": 4
+  },
+  "evidence_sha256": "3be564595cf08e7b1c3f72f5f88cff715a52c93dbfa470874771e5436d8133e3",
+  "schema_version": 1,
+  "scope": "old inputs only; no query timing",
+  "status": "passed"
+}

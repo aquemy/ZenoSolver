@@ -1,0 +1,21 @@
+{
+  "distinct_queries": 100,
+  "failed_queries": [],
+  "input_bits": [
+    25,
+    39
+  ],
+  "ratios": {
+    "original_over_q1": 1.0127031144600345,
+    "q1_over_q15": 0.7586149471323017,
+    "q1_over_q3": 1.0074383586920177,
+    "q3_over_rho_composites": 22.985598783405145
+  },
+  "raw_rows": 500,
+  "raw_sha256": "a5cdc31792465a8cdf1e66e44ea20095547b6f423604613522efd3d9b7bee40d",
+  "recomputed_queries": 100,
+  "recomputed_sha256": "e3b6cfe2d6911b81af0a029098ca986f4a59008a0e7b538ab08d7a3495f1dfaf",
+  "schema_version": 1,
+  "status": "passed",
+  "summary_sha256": "7d3979693ab02062152ac64043ad5fa2d06cfa453d4ba28939baadf0c4c1ea6b"
+}

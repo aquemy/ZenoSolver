@@ -1,0 +1,6019 @@
+{
+  "corruption": {
+    "corrupt_relations_rejected": 8,
+    "corrupt_square_witnesses_rejected": 4,
+    "malformed_problems_rejected": 9
+  },
+  "counterexamples": {
+    "prefix_factor": {
+      "a": {
+        "exponents": [
+          0,
+          0,
+          2
+        ],
+        "residual": -160,
+        "u": 49,
+        "v": 1
+      },
+      "b": {
+        "exponents": [
+          -4,
+          4,
+          2
+        ],
+        "residual": 625,
+        "u": 3969,
+        "v": 16
+      },
+      "b_factors": [
+        11,
+        19
+      ],
+      "common_future": [
+        49,
+        1
+      ],
+      "number": 209,
+      "prefix_a": [
+        1,
+        1
+      ],
+      "prefix_b": [
+        81,
+        16
+      ],
+      "q": 5
+    },
+    "ratio_window": {
+      "broad_accepts": [
+        true,
+        true,
+        true
+      ],
+      "exact_accepts": [
+        true,
+        true,
+        false
+      ],
+      "limit": 3,
+      "narrow_accepts": [
+        false,
+        false,
+        false
+      ],
+      "number": 35,
+      "q": 3,
+      "right_pairs": [
+        [
+          32,
+          1
+        ],
+        [
+          67,
+          2
+        ],
+        [
+          131,
+          4
+        ]
+      ]
+    },
+    "same_parity": {
+      "a": {
+        "exponents": [
+          -1,
+          2,
+          0
+        ],
+        "residual": 16,
+        "u": 121,
+        "v": 7
+      },
+      "a_factors": [],
+      "b": {
+        "exponents": [
+          -1,
+          0,
+          2
+        ],
+        "residual": 256,
+        "u": 361,
+        "v": 7
+      },
+      "b_factors": [
+        3,
+        5
+      ],
+      "number": 15,
+      "q": 16
+    },
+    "signed_differences": {
+      "factors": [
+        3,
+        5
+      ],
+      "number": 15,
+      "relations": [
+        {
+          "exponents": [
+            0,
+            -1,
+            1
+          ],
+          "residual": -92,
+          "u": 13,
+          "v": 7
+        },
+        {
+          "exponents": [
+            0,
+            -1,
+            0
+          ],
+          "residual": -104,
+          "u": 1,
+          "v": 7
+        },
+        {
+          "exponents": [
+            0,
+            0,
+            1
+          ],
+          "residual": -2,
+          "u": 13,
+          "v": 1
+        }
+      ],
+      "witnesses": [
+        {
+          "factor": 3,
+          "relation_indices": [
+            1,
+            2
+          ],
+          "x": 1,
+          "y": 4
+        },
+        {
+          "factor": 5,
+          "relation_indices": [
+            1,
+            2
+          ],
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    "smoothness": {
+      "a": {
+        "exponents": [
+          -2,
+          0,
+          1
+        ],
+        "residual": -565,
+        "u": 7,
+        "v": 4
+      },
+      "b": {
+        "exponents": [
+          0,
+          -2,
+          1
+        ],
+        "residual": -1280,
+        "u": 7,
+        "v": 9
+      },
+      "common_future": [
+        7,
+        1
+      ],
+      "number": 143,
+      "prefix_a": [
+        1,
+        4
+      ],
+      "prefix_b": [
+        1,
+        9
+      ],
+      "q": 5
+    }
+  },
+  "dependency_controls": {
+    "collections": 60,
+    "factor_producing_collections": 49,
+    "seed": 20261204,
+    "subsets_checked": 8040
+  },
+  "exhaustive": {
+    "full_exponent_assignments": 5270,
+    "method_comparisons": 300,
+    "problems": 100,
+    "seed": 20261203
+  },
+  "protocol": "doc/theory/factoring-relations-protocol.md",
+  "protocol_deviations": [],
+  "queries": [
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 4,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5467,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 3910,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 4,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 2,
+        "relations_checked": 4,
+        "smooth_divisibility_tests": 39,
+        "smooth_relations": 4,
+        "square_checks": 0
+      },
+      "relations_sha256": "bae13ed9dd864bbc2eb6a8f9486572942c129068271764a86ba493c9434e7df6",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 12,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5467,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 3910,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 6,
+        "relations_checked": 12,
+        "smooth_divisibility_tests": 111,
+        "smooth_relations": 6,
+        "square_checks": 0
+      },
+      "relations_sha256": "30f8f7f9ca5362c26df867f57f0274fa3759250300ef0f538b79d088d068d110",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [
+        29,
+        31
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 66,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 66,
+          "prime_power_values": 18,
+          "residual_evaluations": 66,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5472,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 66,
+          "prime_power_values": 18,
+          "residual_evaluations": 3910,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 11,
+        "gcd_calls": 22,
+        "parity_xors": 41,
+        "relations_checked": 66,
+        "smooth_divisibility_tests": 613,
+        "smooth_relations": 17,
+        "square_checks": 11
+      },
+      "relations_sha256": "03d3c2dd2f068b83cab55b5baa98b9431208b9fac88975ce6c48d098e76cf301",
+      "representative_witnesses": [
+        {
+          "factor": 31,
+          "relation_indices": [
+            10,
+            11,
+            20,
+            24,
+            25,
+            29
+          ],
+          "x": 838,
+          "y": 32
+        },
+        {
+          "factor": 29,
+          "relation_indices": [
+            10,
+            11,
+            20,
+            24,
+            25,
+            29
+          ],
+          "x": 838,
+          "y": 32
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 738,
+          "endpoint_divisions": 1476,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 4,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1546,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 782,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 4,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 1,
+        "relations_checked": 4,
+        "smooth_divisibility_tests": 42,
+        "smooth_relations": 4,
+        "square_checks": 0
+      },
+      "relations_sha256": "10f5bdbff371979f6aeeac12ac43bb9939f09b288df3e76ebb402723be053fe3",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [
+        29,
+        31
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 738,
+          "endpoint_divisions": 1476,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 12,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1546,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 782,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 3,
+        "gcd_calls": 6,
+        "parity_xors": 15,
+        "relations_checked": 12,
+        "smooth_divisibility_tests": 134,
+        "smooth_relations": 9,
+        "square_checks": 3
+      },
+      "relations_sha256": "0d9c3831686f666a5a54ec7ce66d7c069d15bede88c8aa64e23a685608dd9d3b",
+      "representative_witnesses": [
+        {
+          "factor": 29,
+          "relation_indices": [
+            2,
+            5,
+            7,
+            8,
+            11
+          ],
+          "x": 37,
+          "y": 211
+        },
+        {
+          "factor": 31,
+          "relation_indices": [
+            2,
+            5,
+            7,
+            8,
+            11
+          ],
+          "x": 37,
+          "y": 211
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [
+        29,
+        31
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 40,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 738,
+          "endpoint_divisions": 1476,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 40,
+          "prime_power_values": 18,
+          "residual_evaluations": 40,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1547,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 40,
+          "prime_power_values": 18,
+          "residual_evaluations": 782,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 7,
+        "gcd_calls": 14,
+        "parity_xors": 26,
+        "relations_checked": 40,
+        "smooth_divisibility_tests": 407,
+        "smooth_relations": 13,
+        "square_checks": 7
+      },
+      "relations_sha256": "345fa20eacae1a734697d6128465140110d2a3da7f4025e6b3fb2d639a58247c",
+      "representative_witnesses": [
+        {
+          "factor": 29,
+          "relation_indices": [
+            1,
+            18,
+            19,
+            22
+          ],
+          "x": 37,
+          "y": 211
+        },
+        {
+          "factor": 31,
+          "relation_indices": [
+            1,
+            18,
+            19,
+            22
+          ],
+          "x": 37,
+          "y": 211
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 2,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5446,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 1517,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 2,
+        "smooth_divisibility_tests": 19,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "025df40e2295acfc943a619228f01db6e45e1cd6c93f6bd900f68ba1c8aabb49",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 8,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 8,
+          "prime_power_values": 18,
+          "residual_evaluations": 8,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5445,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 8,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 1517,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 4,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 8,
+        "smooth_divisibility_tests": 74,
+        "smooth_relations": 4,
+        "square_checks": 0
+      },
+      "relations_sha256": "62ad0848fee31f0d510bab7604db6abcf7e955fa78858382fd3543d2390a398e",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [
+        37,
+        41
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 41,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 41,
+          "prime_power_values": 18,
+          "residual_evaluations": 41,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5445,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 41,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 1517,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 7,
+        "gcd_calls": 14,
+        "parity_xors": 30,
+        "relations_checked": 41,
+        "smooth_divisibility_tests": 384,
+        "smooth_relations": 13,
+        "square_checks": 7
+      },
+      "relations_sha256": "bbbe3881c72c05a4067e26ae390e2c05ae097f05de14a8b87a13b4a348e5342e",
+      "representative_witnesses": [
+        {
+          "factor": 41,
+          "relation_indices": [
+            8,
+            11,
+            12,
+            14
+          ],
+          "x": 1207,
+          "y": 1494
+        },
+        {
+          "factor": 37,
+          "relation_indices": [
+            8,
+            11,
+            12,
+            14
+          ],
+          "x": 1207,
+          "y": 1494
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 737,
+          "endpoint_divisions": 1474,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 2,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1534,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 1517,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 2,
+        "smooth_divisibility_tests": 21,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "107a83fb49ad9e2f59e1c01063afd2d06575489ec67b7a918251e75fe384dd3c",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [
+        37,
+        41
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 737,
+          "endpoint_divisions": 1474,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 15,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1534,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 1517,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 4,
+        "gcd_calls": 8,
+        "parity_xors": 21,
+        "relations_checked": 15,
+        "smooth_divisibility_tests": 157,
+        "smooth_relations": 10,
+        "square_checks": 4
+      },
+      "relations_sha256": "25cab5241d84c12df5464ef2676d4d4ec6e14ceb11f330c2551d873e73bde20c",
+      "representative_witnesses": [
+        {
+          "factor": 37,
+          "relation_indices": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "x": 103,
+          "y": 1250
+        },
+        {
+          "factor": 41,
+          "relation_indices": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "x": 103,
+          "y": 1250
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [
+        37,
+        41
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 32,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 737,
+          "endpoint_divisions": 1474,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 32,
+          "prime_power_values": 18,
+          "residual_evaluations": 32,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1535,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 32,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 1517,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 7,
+        "gcd_calls": 14,
+        "parity_xors": 28,
+        "relations_checked": 32,
+        "smooth_divisibility_tests": 328,
+        "smooth_relations": 13,
+        "square_checks": 7
+      },
+      "relations_sha256": "82c2967b9af9fe2223a6f665dc99a413f4c65fdc211110125bb71311ef9636aa",
+      "representative_witnesses": [
+        {
+          "factor": 41,
+          "relation_indices": [
+            10,
+            11
+          ],
+          "x": 221,
+          "y": 1000
+        },
+        {
+          "factor": 37,
+          "relation_indices": [
+            10,
+            11
+          ],
+          "x": 221,
+          "y": 1000
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 1,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5417,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 1,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 1,
+        "smooth_divisibility_tests": 9,
+        "smooth_relations": 1,
+        "square_checks": 0
+      },
+      "relations_sha256": "8b95888c4f3056443ec029c9eb3fc77d75dcf22683673f1d9056dd760d533172",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 5,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5417,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 1,
+        "relations_checked": 5,
+        "smooth_divisibility_tests": 42,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "aa8bdd3a53a31bbc9987d456b285d1ab7ca1a6eb31076570bf93dbc6ec3b709f",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [
+        53,
+        59
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 18,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 18,
+          "prime_power_values": 18,
+          "residual_evaluations": 18,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5418,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 18,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 5,
+        "dependency_attempts": 2,
+        "gcd_calls": 4,
+        "parity_xors": 11,
+        "relations_checked": 18,
+        "smooth_divisibility_tests": 168,
+        "smooth_relations": 7,
+        "square_checks": 2
+      },
+      "relations_sha256": "25bba0b1fa941056baac0f55bb3dc49799d0b0e22f0e5af6f8a40e37a9bb357b",
+      "representative_witnesses": [
+        {
+          "factor": 53,
+          "relation_indices": [
+            4,
+            5,
+            10
+          ],
+          "x": 1349,
+          "y": 2250
+        },
+        {
+          "factor": 59,
+          "relation_indices": [
+            4,
+            5,
+            10
+          ],
+          "x": 1349,
+          "y": 2250
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 735,
+          "endpoint_divisions": 1470,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 1,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1528,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 1,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 1,
+        "smooth_divisibility_tests": 10,
+        "smooth_relations": 1,
+        "square_checks": 0
+      },
+      "relations_sha256": "6df22876982e6ac2f2acdee6166258bf193e2e4a1aaef2a0e311f41482cc3d85",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 735,
+          "endpoint_divisions": 1470,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 5,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1529,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 4,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 2,
+        "relations_checked": 5,
+        "smooth_divisibility_tests": 57,
+        "smooth_relations": 4,
+        "square_checks": 0
+      },
+      "relations_sha256": "28348372cb9a51b43e866fb7192ea06d94c2589899486521ceb8601ead23437e",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [
+        53,
+        59
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 19,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 735,
+          "endpoint_divisions": 1470,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 19,
+          "prime_power_values": 18,
+          "residual_evaluations": 19,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1528,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 19,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 2,
+        "gcd_calls": 4,
+        "parity_xors": 8,
+        "relations_checked": 19,
+        "smooth_divisibility_tests": 202,
+        "smooth_relations": 8,
+        "square_checks": 2
+      },
+      "relations_sha256": "269a1aea00523e584e371469e281e42742c3bb437c182952d5287964cb8764e6",
+      "representative_witnesses": [
+        {
+          "factor": 53,
+          "relation_indices": [
+            4,
+            6,
+            11
+          ],
+          "x": 1349,
+          "y": 2250
+        },
+        {
+          "factor": 59,
+          "relation_indices": [
+            4,
+            6,
+            11
+          ],
+          "x": 1349,
+          "y": 2250
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 0,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5378,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 10403,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 0,
+        "smooth_divisibility_tests": 0,
+        "smooth_relations": 0,
+        "square_checks": 0
+      },
+      "relations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 2,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5378,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 10403,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 2,
+        "smooth_divisibility_tests": 17,
+        "smooth_relations": 0,
+        "square_checks": 0
+      },
+      "relations_sha256": "e7a1a87311dad9807ab911b387edf0e1f23f03891f6451877e79b71073cb26e9",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 5,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5378,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 10403,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 5,
+        "smooth_divisibility_tests": 44,
+        "smooth_relations": 0,
+        "square_checks": 0
+      },
+      "relations_sha256": "711a3e8590e88cbf2b74adc84d6b2a20a79c96fabf614241fc59e4c086b2f5c6",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 736,
+          "endpoint_divisions": 1472,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 0,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1520,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 10403,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 0,
+        "smooth_divisibility_tests": 0,
+        "smooth_relations": 0,
+        "square_checks": 0
+      },
+      "relations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 736,
+          "endpoint_divisions": 1472,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 0,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1520,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 10403,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 0,
+        "smooth_divisibility_tests": 0,
+        "smooth_relations": 0,
+        "square_checks": 0
+      },
+      "relations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 736,
+          "endpoint_divisions": 1472,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 4,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1519,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 10403,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 4,
+        "smooth_divisibility_tests": 38,
+        "smooth_relations": 0,
+        "square_checks": 0
+      },
+      "relations_sha256": "de2802da0a86d82aa97ab9f37d742a21745bdf4b9b4d49e1e384ac37b5a34921",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 2,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5454,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 1,
+        "relations_checked": 2,
+        "smooth_divisibility_tests": 17,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "d2a4ba46b9aa5c2908a0637f9c56637d3ed535c842b9293db24cfbb6a87c9cf9",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 12,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5454,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 12,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 1,
+        "gcd_calls": 2,
+        "parity_xors": 5,
+        "relations_checked": 12,
+        "smooth_divisibility_tests": 112,
+        "smooth_relations": 7,
+        "square_checks": 1
+      },
+      "relations_sha256": "d5bce0e9778c69a7b6509b772b6247132e0ed8089269439ecaf2db93a181894e",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        31,
+        43
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 46,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 46,
+          "prime_power_values": 18,
+          "residual_evaluations": 46,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5456,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 46,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 8,
+        "gcd_calls": 16,
+        "parity_xors": 25,
+        "relations_checked": 46,
+        "smooth_divisibility_tests": 429,
+        "smooth_relations": 14,
+        "square_checks": 8
+      },
+      "relations_sha256": "146ac4b8bb5f26338e15bbcd775bae9d1224f81ee84093923d14d2eb1d3161dd",
+      "representative_witnesses": [
+        {
+          "factor": 31,
+          "relation_indices": [
+            0,
+            12,
+            21
+          ],
+          "x": 245,
+          "y": 400
+        },
+        {
+          "factor": 43,
+          "relation_indices": [
+            0,
+            12,
+            21
+          ],
+          "x": 245,
+          "y": 400
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 737,
+          "endpoint_divisions": 1474,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 3,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1540,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 3,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 1,
+        "relations_checked": 3,
+        "smooth_divisibility_tests": 32,
+        "smooth_relations": 3,
+        "square_checks": 0
+      },
+      "relations_sha256": "310eda43802f7bb63348fd5d0a315c4fc621e7addefc7b59035997a1a47a0c65",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        31,
+        43
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 10,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 737,
+          "endpoint_divisions": 1474,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 10,
+          "prime_power_values": 18,
+          "residual_evaluations": 10,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1542,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 10,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 1,
+        "gcd_calls": 2,
+        "parity_xors": 9,
+        "relations_checked": 10,
+        "smooth_divisibility_tests": 106,
+        "smooth_relations": 7,
+        "square_checks": 1
+      },
+      "relations_sha256": "c671a78c0497b23b426742680b01b8b57530d919947bd44fa728115b5062d14d",
+      "representative_witnesses": [
+        {
+          "factor": 31,
+          "relation_indices": [
+            0,
+            1,
+            2,
+            5,
+            9
+          ],
+          "x": 156,
+          "y": 962
+        },
+        {
+          "factor": 43,
+          "relation_indices": [
+            0,
+            1,
+            2,
+            5,
+            9
+          ],
+          "x": 156,
+          "y": 962
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        31,
+        43
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 30,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 737,
+          "endpoint_divisions": 1474,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 30,
+          "prime_power_values": 18,
+          "residual_evaluations": 30,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1542,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 30,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 2,
+        "gcd_calls": 4,
+        "parity_xors": 12,
+        "relations_checked": 30,
+        "smooth_divisibility_tests": 296,
+        "smooth_relations": 8,
+        "square_checks": 2
+      },
+      "relations_sha256": "043d1bbbdeed4cdb10e0e4f87e139874442158209e5793785eb4f040b8020088",
+      "representative_witnesses": [
+        {
+          "factor": 31,
+          "relation_indices": [
+            0,
+            10,
+            13,
+            16,
+            27
+          ],
+          "x": 156,
+          "y": 962
+        },
+        {
+          "factor": 43,
+          "relation_indices": [
+            0,
+            10,
+            13,
+            16,
+            27
+          ],
+          "x": 156,
+          "y": 962
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 3,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5426,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 2501,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 3,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 3,
+        "smooth_divisibility_tests": 31,
+        "smooth_relations": 3,
+        "square_checks": 0
+      },
+      "relations_sha256": "d8eceba914179a17f1ed38b92135d23a352e3e9c48237be414dbe56ea621748d",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        41,
+        61
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 6,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 6,
+          "prime_power_values": 18,
+          "residual_evaluations": 6,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5426,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 6,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 2501,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 4,
+        "dependency_attempts": 1,
+        "gcd_calls": 2,
+        "parity_xors": 1,
+        "relations_checked": 6,
+        "smooth_divisibility_tests": 61,
+        "smooth_relations": 5,
+        "square_checks": 1
+      },
+      "relations_sha256": "051ce554c542174f9018b061a5c6ed5bbc73bc831f8b177f343347bcc72afea2",
+      "representative_witnesses": [
+        {
+          "factor": 41,
+          "relation_indices": [
+            3
+          ],
+          "x": 51,
+          "y": 10
+        },
+        {
+          "factor": 61,
+          "relation_indices": [
+            3
+          ],
+          "x": 51,
+          "y": 10
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        41,
+        61
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 27,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 27,
+          "prime_power_values": 18,
+          "residual_evaluations": 27,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5428,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 27,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 2501,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 4,
+        "dependency_attempts": 4,
+        "gcd_calls": 8,
+        "parity_xors": 5,
+        "relations_checked": 27,
+        "smooth_divisibility_tests": 248,
+        "smooth_relations": 8,
+        "square_checks": 4
+      },
+      "relations_sha256": "06a0ff844db639da3d7ab356e55f185bc7ba25a28b22ea8a7964ffb35ec5204c",
+      "representative_witnesses": [
+        {
+          "factor": 41,
+          "relation_indices": [
+            3,
+            4
+          ],
+          "x": 2245,
+          "y": 195
+        },
+        {
+          "factor": 61,
+          "relation_indices": [
+            3,
+            4
+          ],
+          "x": 2245,
+          "y": 195
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        41,
+        61
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 736,
+          "endpoint_divisions": 1472,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 1,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1530,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 2501,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 1,
+        "gcd_calls": 2,
+        "parity_xors": 0,
+        "relations_checked": 1,
+        "smooth_divisibility_tests": 11,
+        "smooth_relations": 1,
+        "square_checks": 1
+      },
+      "relations_sha256": "1078665bcae1e1a1faba6043cd74e17872c1e4d2a570219222078d5c016e43ed",
+      "representative_witnesses": [
+        {
+          "factor": 41,
+          "relation_indices": [
+            0
+          ],
+          "x": 51,
+          "y": 10
+        },
+        {
+          "factor": 61,
+          "relation_indices": [
+            0
+          ],
+          "x": 51,
+          "y": 10
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        41,
+        61
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 9,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 736,
+          "endpoint_divisions": 1472,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 9,
+          "prime_power_values": 18,
+          "residual_evaluations": 9,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1530,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 9,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 2501,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 1,
+        "gcd_calls": 2,
+        "parity_xors": 0,
+        "relations_checked": 9,
+        "smooth_divisibility_tests": 89,
+        "smooth_relations": 3,
+        "square_checks": 1
+      },
+      "relations_sha256": "63850fad5a6a4772162dd90371dbb86083fac651f92264c3310441fcb697a358",
+      "representative_witnesses": [
+        {
+          "factor": 41,
+          "relation_indices": [
+            4
+          ],
+          "x": 51,
+          "y": 10
+        },
+        {
+          "factor": 61,
+          "relation_indices": [
+            4
+          ],
+          "x": 51,
+          "y": 10
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        41,
+        61
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 21,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 736,
+          "endpoint_divisions": 1472,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 21,
+          "prime_power_values": 18,
+          "residual_evaluations": 21,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1530,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 21,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 2501,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 5,
+        "dependency_attempts": 2,
+        "gcd_calls": 4,
+        "parity_xors": 6,
+        "relations_checked": 21,
+        "smooth_divisibility_tests": 214,
+        "smooth_relations": 7,
+        "square_checks": 2
+      },
+      "relations_sha256": "7f76fe46b3691e0b152a8886cc736fee51bff29dbaff6ea473057f7ee2ed2790",
+      "representative_witnesses": [
+        {
+          "factor": 41,
+          "relation_indices": [
+            9
+          ],
+          "x": 51,
+          "y": 10
+        },
+        {
+          "factor": 61,
+          "relation_indices": [
+            9
+          ],
+          "x": 51,
+          "y": 10
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 2,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5403,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 2,
+        "smooth_divisibility_tests": 20,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "b8dc610374fedd2d655ae704b7291426536d011b5d018d6071fa5bb5477db4bd",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 4,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5403,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 4,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 1,
+        "relations_checked": 4,
+        "smooth_divisibility_tests": 41,
+        "smooth_relations": 4,
+        "square_checks": 0
+      },
+      "relations_sha256": "b4839979a840e3884febe46fc678f6511e758c85a1c3eb91228173a37b43978a",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 15,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5403,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 3,
+        "relations_checked": 15,
+        "smooth_divisibility_tests": 145,
+        "smooth_relations": 6,
+        "square_checks": 0
+      },
+      "relations_sha256": "1084062ea4e51eb11fc53936a7109813f3142a8d03eb47442d00d581617554a6",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 740,
+          "endpoint_divisions": 1480,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 2,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1537,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 2,
+        "smooth_divisibility_tests": 20,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "4866c60f40886f5fbeaf007c78f137930d704520297ae617fad1d98414629283",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 740,
+          "endpoint_divisions": 1480,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 4,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1537,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 4,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 4,
+        "smooth_divisibility_tests": 38,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "566ec810a23d1ac61db8b579c8bd5077226cd32c2a2109e77e7e5199bd9e40b0",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        67,
+        73
+      ],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 740,
+          "endpoint_divisions": 1480,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 15,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1538,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 15,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 3,
+        "dependency_attempts": 1,
+        "gcd_calls": 2,
+        "parity_xors": 2,
+        "relations_checked": 15,
+        "smooth_divisibility_tests": 151,
+        "smooth_relations": 4,
+        "square_checks": 1
+      },
+      "relations_sha256": "c9b6575c856abfdcf6b6118885d945d7a23a2112edabfc5dfc10ead7d3525a8e",
+      "representative_witnesses": [
+        {
+          "factor": 67,
+          "relation_indices": [
+            2,
+            13
+          ],
+          "x": 4547,
+          "y": 125
+        },
+        {
+          "factor": 73,
+          "relation_indices": [
+            2,
+            13
+          ],
+          "x": 4547,
+          "y": 125
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 1,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5371,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 1,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 11663,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 1,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 1,
+        "smooth_divisibility_tests": 10,
+        "smooth_relations": 1,
+        "square_checks": 0
+      },
+      "relations_sha256": "5dda874595f60de4a57b3e0fb1ae5ca68859c1dfaa236c15a36e0f087c8d5b82",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 3,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5371,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 3,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 11663,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 3,
+        "smooth_divisibility_tests": 28,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "94317843e5ec35f94b3c9228a67a961476ff7c42f09a1be57a4be57fb57d06ad",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 1875,
+          "endpoint_divisions": 3750,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 9,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 5,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 60,
+          "search_comparisons": 5370,
+          "sorting_comparisons": 88,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 35,
+          "modular_inversions": 250,
+          "output_relations": 5,
+          "prime_power_values": 18,
+          "residual_evaluations": 3905,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 11663,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 5,
+        "smooth_divisibility_tests": 45,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "782bf2a918d8b839b1f7496cd324f9da77da4d32f666d39707c335df38c9044e",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 738,
+          "endpoint_divisions": 1476,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 0,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1522,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 0,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 16,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 11663,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 0,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 0,
+        "smooth_divisibility_tests": 0,
+        "smooth_relations": 0,
+        "square_checks": 0
+      },
+      "relations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 738,
+          "endpoint_divisions": 1476,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 2,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1522,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 2,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 11663,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 1,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 2,
+        "smooth_divisibility_tests": 22,
+        "smooth_relations": 1,
+        "square_checks": 0
+      },
+      "relations_sha256": "10eb0e72f5af6162e56f6ccedbbffc87b42f59e29e2d9ac110724c20b22cfe71",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "primary",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 8,
+          "prime_power_values": 18,
+          "residual_evaluations": 15625,
+          "residual_modulus_tests": 15625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        },
+        "range": {
+          "denominator_groups_visited": 738,
+          "endpoint_divisions": 1476,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 2,
+          "modular_inversions": 250,
+          "output_relations": 8,
+          "prime_power_values": 18,
+          "residual_evaluations": 8,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 118,
+          "search_comparisons": 1522,
+          "sorting_comparisons": 7,
+          "stored_half_states": 250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 310,
+          "half_multiplications": 620,
+          "half_states": 250,
+          "largest_group": 7,
+          "modular_inversions": 250,
+          "output_relations": 8,
+          "prime_power_values": 18,
+          "residual_evaluations": 781,
+          "residual_modulus_tests": 0,
+          "residue_products": 375,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 256,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 11663,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 2,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 0,
+        "relations_checked": 8,
+        "smooth_divisibility_tests": 83,
+        "smooth_relations": 2,
+        "square_checks": 0
+      },
+      "relations_sha256": "a6295d28638d791f13708f45dfcb20ad03992a8436a5ac24f18b8b6fa0318977",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        29,
+        31
+      ],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 32,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 36875,
+          "endpoint_divisions": 73750,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 21,
+          "modular_inversions": 1250,
+          "output_relations": 32,
+          "prime_power_values": 24,
+          "residual_evaluations": 32,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 236,
+          "search_comparisons": 109971,
+          "sorting_comparisons": 766,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 158,
+          "modular_inversions": 1250,
+          "output_relations": 32,
+          "prime_power_values": 24,
+          "residual_evaluations": 97660,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 8,
+        "dependency_attempts": 16,
+        "gcd_calls": 32,
+        "parity_xors": 67,
+        "relations_checked": 32,
+        "smooth_divisibility_tests": 370,
+        "smooth_relations": 24,
+        "square_checks": 16
+      },
+      "relations_sha256": "37409f5b510c5bc66389634dce22502edb20ac85358e6edb8572d104c6f94f15",
+      "representative_witnesses": [
+        {
+          "factor": 29,
+          "relation_indices": [
+            4,
+            5,
+            7,
+            8,
+            9,
+            11
+          ],
+          "x": 500,
+          "y": 616
+        },
+        {
+          "factor": 31,
+          "relation_indices": [
+            4,
+            5,
+            7,
+            8,
+            9,
+            11
+          ],
+          "x": 500,
+          "y": 616
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [
+        29,
+        31
+      ],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 36,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 14563,
+          "endpoint_divisions": 29126,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 6,
+          "modular_inversions": 1250,
+          "output_relations": 36,
+          "prime_power_values": 24,
+          "residual_evaluations": 36,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 466,
+          "search_comparisons": 33592,
+          "sorting_comparisons": 191,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 33,
+          "modular_inversions": 1250,
+          "output_relations": 36,
+          "prime_power_values": 24,
+          "residual_evaluations": 19532,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 899,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 8,
+        "dependency_attempts": 19,
+        "gcd_calls": 38,
+        "parity_xors": 68,
+        "relations_checked": 36,
+        "smooth_divisibility_tests": 464,
+        "smooth_relations": 27,
+        "square_checks": 19
+      },
+      "relations_sha256": "4fffc46ffb95e79d07799a688b4e9b3c1aa8260ef34e178dd2a983cbd40423bc",
+      "representative_witnesses": [
+        {
+          "factor": 29,
+          "relation_indices": [
+            0,
+            1,
+            3,
+            9
+          ],
+          "x": 371,
+          "y": 342
+        },
+        {
+          "factor": 31,
+          "relation_indices": [
+            0,
+            1,
+            3,
+            9
+          ],
+          "x": 371,
+          "y": 342
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 36875,
+          "endpoint_divisions": 73750,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 21,
+          "modular_inversions": 1250,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 10,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 236,
+          "search_comparisons": 108958,
+          "sorting_comparisons": 766,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 158,
+          "modular_inversions": 1250,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 97650,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 7,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 7,
+        "relations_checked": 10,
+        "smooth_divisibility_tests": 109,
+        "smooth_relations": 7,
+        "square_checks": 0
+      },
+      "relations_sha256": "cfb6848d2395ace634312159883ed9b03c14136d35115342f89d2b6600cda079",
+      "representative_witnesses": [],
+      "split": "development"
+    },
+    {
+      "factors": [
+        53,
+        59
+      ],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 13,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 14562,
+          "endpoint_divisions": 29124,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 6,
+          "modular_inversions": 1250,
+          "output_relations": 13,
+          "prime_power_values": 24,
+          "residual_evaluations": 13,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 466,
+          "search_comparisons": 33265,
+          "sorting_comparisons": 191,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 33,
+          "modular_inversions": 1250,
+          "output_relations": 13,
+          "prime_power_values": 24,
+          "residual_evaluations": 19530,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 3127,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 8,
+        "dependency_attempts": 3,
+        "gcd_calls": 6,
+        "parity_xors": 14,
+        "relations_checked": 13,
+        "smooth_divisibility_tests": 169,
+        "smooth_relations": 11,
+        "square_checks": 3
+      },
+      "relations_sha256": "075b19a6b1b19f9f86cd93db296be57489c66f3bb15c81be78758a808fe80551",
+      "representative_witnesses": [
+        {
+          "factor": 59,
+          "relation_indices": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "x": 1519,
+          "y": 1873
+        },
+        {
+          "factor": 53,
+          "relation_indices": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "x": 1519,
+          "y": 1873
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "factors": [
+        31,
+        43
+      ],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 31,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 36875,
+          "endpoint_divisions": 73750,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 21,
+          "modular_inversions": 1250,
+          "output_relations": 31,
+          "prime_power_values": 24,
+          "residual_evaluations": 31,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 236,
+          "search_comparisons": 109622,
+          "sorting_comparisons": 766,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 158,
+          "modular_inversions": 1250,
+          "output_relations": 31,
+          "prime_power_values": 24,
+          "residual_evaluations": 97650,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 8,
+        "dependency_attempts": 16,
+        "gcd_calls": 32,
+        "parity_xors": 61,
+        "relations_checked": 31,
+        "smooth_divisibility_tests": 363,
+        "smooth_relations": 24,
+        "square_checks": 16
+      },
+      "relations_sha256": "5464877d46c6d3627442dd5b29a87973ea1109357fd690ed6f1869bf217311b2",
+      "representative_witnesses": [
+        {
+          "factor": 31,
+          "relation_indices": [
+            7,
+            9,
+            10,
+            19
+          ],
+          "x": 1279,
+          "y": 1000
+        },
+        {
+          "factor": 43,
+          "relation_indices": [
+            7,
+            9,
+            10,
+            19
+          ],
+          "x": 1279,
+          "y": 1000
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [
+        31,
+        43
+      ],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 30,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 14563,
+          "endpoint_divisions": 29126,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 6,
+          "modular_inversions": 1250,
+          "output_relations": 30,
+          "prime_power_values": 24,
+          "residual_evaluations": 30,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 466,
+          "search_comparisons": 33491,
+          "sorting_comparisons": 191,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 33,
+          "modular_inversions": 1250,
+          "output_relations": 30,
+          "prime_power_values": 24,
+          "residual_evaluations": 19530,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 1333,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 8,
+        "dependency_attempts": 14,
+        "gcd_calls": 28,
+        "parity_xors": 54,
+        "relations_checked": 30,
+        "smooth_divisibility_tests": 373,
+        "smooth_relations": 22,
+        "square_checks": 14
+      },
+      "relations_sha256": "1e7e7c758b98c36d3fe122a20c9122765126c076a64e0f9d521b4d9189fdf243",
+      "representative_witnesses": [
+        {
+          "factor": 43,
+          "relation_indices": [
+            1,
+            6,
+            10
+          ],
+          "x": 324,
+          "y": 668
+        },
+        {
+          "factor": 31,
+          "relation_indices": [
+            1,
+            6,
+            10
+          ],
+          "x": 324,
+          "y": 668
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 36875,
+          "endpoint_divisions": 73750,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 21,
+          "modular_inversions": 1250,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 10,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 236,
+          "search_comparisons": 108643,
+          "sorting_comparisons": 766,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 158,
+          "modular_inversions": 1250,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 97665,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 4,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 5,
+      "recovery_work": {
+        "basis_rank": 8,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 4,
+        "relations_checked": 10,
+        "smooth_divisibility_tests": 117,
+        "smooth_relations": 8,
+        "square_checks": 0
+      },
+      "relations_sha256": "3635960371b2ec19c6bae72df1d9d8308bd29c8510e7f6b647cd36741930845a",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    },
+    {
+      "factors": [],
+      "kind": "scaling",
+      "methods": {
+        "cartesian": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 0,
+          "modular_inversions": 0,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 390625,
+          "residual_modulus_tests": 390625,
+          "residue_products": 0,
+          "right_groups": 0,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        },
+        "range": {
+          "denominator_groups_visited": 14562,
+          "endpoint_divisions": 29124,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 6,
+          "modular_inversions": 1250,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 10,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 466,
+          "search_comparisons": 33163,
+          "sorting_comparisons": 191,
+          "stored_half_states": 1250
+        },
+        "residue": {
+          "denominator_groups_visited": 0,
+          "endpoint_divisions": 0,
+          "half_expansions": 1560,
+          "half_multiplications": 3120,
+          "half_states": 1250,
+          "largest_group": 33,
+          "modular_inversions": 1250,
+          "output_relations": 10,
+          "prime_power_values": 24,
+          "residual_evaluations": 19533,
+          "residual_modulus_tests": 0,
+          "residue_products": 1875,
+          "right_groups": 20,
+          "search_comparisons": 0,
+          "sorting_comparisons": 0,
+          "stored_half_states": 1250
+        }
+      },
+      "problem": {
+        "cofactor_limit": 64,
+        "exponent_bound": 2,
+        "modulus_factors": [
+          [
+            5,
+            2
+          ]
+        ],
+        "number": 4891,
+        "primes": [
+          2,
+          3,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ]
+      },
+      "q": 25,
+      "recovery_work": {
+        "basis_rank": 6,
+        "dependency_attempts": 0,
+        "gcd_calls": 0,
+        "parity_xors": 4,
+        "relations_checked": 10,
+        "smooth_divisibility_tests": 122,
+        "smooth_relations": 6,
+        "square_checks": 0
+      },
+      "relations_sha256": "10a2b602f667099a67f9bc001d8ee90e45249f7a528377ede3181f3f221706ac",
+      "representative_witnesses": [],
+      "split": "evaluation"
+    }
+  ],
+  "summary": {
+    "development": {
+      "bounded_relations": 389,
+      "factor_producing_queries": 11,
+      "queries": 28,
+      "range_denominator_groups": 134213,
+      "range_search_comparisons": 369300,
+      "range_sort_comparisons": 3054,
+      "residual_evaluations": {
+        "cartesian": 1937500,
+        "range": 389,
+        "residue": 290622
+      },
+      "smooth_relations": 189
+    },
+    "evaluation": {
+      "bounded_relations": 312,
+      "factor_producing_queries": 11,
+      "queries": 28,
+      "range_denominator_groups": 134228,
+      "range_search_comparisons": 368276,
+      "range_sort_comparisons": 3054,
+      "residual_evaluations": {
+        "cartesian": 1937500,
+        "range": 312,
+        "residue": 290610
+      },
+      "smooth_relations": 156
+    }
+  }
+}

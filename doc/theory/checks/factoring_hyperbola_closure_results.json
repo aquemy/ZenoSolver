@@ -1,0 +1,649 @@
+{
+  "contract_separation": [
+    {
+      "all_triangle_certificates_minimum_levels": 32,
+      "baseline": "floor(cuberoot(N)) equals the proper divisor",
+      "bits_parameter": 18,
+      "direction": [
+        1,
+        0
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            51539804162,
+            -393217,
+            1,
+            -1
+          ],
+          "kind": "hyperbola-only",
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            18014604670795785,
+            262113,
+            262177,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "hyperbola_levels": 1,
+          "lll_size_reductions": 3,
+          "lll_swaps": 2,
+          "panel_count_queries": 0
+        }
+      },
+      "interval": [
+        262113,
+        262177
+      ],
+      "matched_modulus_four": {
+        "hyperbola": {
+          "certificate": {
+            "coefficients": [
+              25769902080,
+              -393218,
+              2,
+              -2
+            ],
+            "kind": "hyperbola-only",
+            "level_budget": 52,
+            "levels": [
+              0
+            ],
+            "panel": [
+              18014604670795785,
+              262113,
+              262177,
+              4,
+              1,
+              1,
+              3,
+              2
+            ],
+            "schema_version": 1
+          },
+          "status": "closed",
+          "work": {
+            "coefficient_candidates": 13,
+            "hyperbola_levels": 1,
+            "lll_size_reductions": 4,
+            "lll_swaps": 3,
+            "panel_count_queries": 0
+          }
+        },
+        "triangle": {
+          "certificate": {
+            "coefficients": [
+              -262144,
+              4,
+              0,
+              0
+            ],
+            "level_budget": 52,
+            "levels": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "panel": [
+              18014604670795785,
+              262113,
+              262177,
+              4,
+              1,
+              1,
+              3,
+              2
+            ],
+            "schema_version": 1
+          },
+          "status": "closed",
+          "work": {
+            "coefficient_candidates": 13,
+            "lll_size_reductions": 4,
+            "lll_swaps": 1,
+            "panel_count_queries": 0,
+            "quadratic_levels": 17
+          }
+        }
+      },
+      "minimum_straight_width": [
+        32,
+        1
+      ],
+      "modulus": 2,
+      "n": 18014604670795785,
+      "n_bits": 55,
+      "proper_divisor": 262145,
+      "radius_u": 16,
+      "recovered": [
+        262145
+      ],
+      "residue": 1,
+      "same_polynomial_triangle_range_over_modulus": [
+        [
+          -67163569620263168249586,
+          524715377793048888889
+        ],
+        [
+          8796160262272,
+          68720001025
+        ]
+      ]
+    },
+    {
+      "all_triangle_certificates_minimum_levels": 128,
+      "baseline": "floor(cuberoot(N)) equals the proper divisor",
+      "bits_parameter": 24,
+      "direction": [
+        1,
+        0
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            211106245115906,
+            -25165825,
+            1,
+            -1
+          ],
+          "kind": "hyperbola-only",
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            4722367327294759895049,
+            16777089,
+            16777345,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "hyperbola_levels": 1,
+          "lll_size_reductions": 3,
+          "lll_swaps": 2,
+          "panel_count_queries": 0
+        }
+      },
+      "interval": [
+        16777089,
+        16777345
+      ],
+      "matched_modulus_four": {
+        "hyperbola": {
+          "certificate": {
+            "coefficients": [
+              105553122557952,
+              -25165826,
+              2,
+              -2
+            ],
+            "kind": "hyperbola-only",
+            "level_budget": 52,
+            "levels": [
+              0
+            ],
+            "panel": [
+              4722367327294759895049,
+              16777089,
+              16777345,
+              4,
+              1,
+              1,
+              3,
+              2
+            ],
+            "schema_version": 1
+          },
+          "status": "closed",
+          "work": {
+            "coefficient_candidates": 13,
+            "hyperbola_levels": 1,
+            "lll_size_reductions": 4,
+            "lll_swaps": 3,
+            "panel_count_queries": 0
+          }
+        },
+        "triangle": {
+          "certificate": null,
+          "status": "unresolved",
+          "work": {
+            "coefficient_candidates": 13,
+            "lll_size_reductions": 4,
+            "lll_swaps": 1,
+            "panel_count_queries": 0,
+            "quadratic_levels": 65
+          }
+        }
+      },
+      "minimum_straight_width": [
+        128,
+        1
+      ],
+      "modulus": 2,
+      "n": 4722367327294759895049,
+      "n_bits": 73,
+      "proper_divisor": 16777217,
+      "radius_u": 64,
+      "recovered": [
+        16777217
+      ],
+      "residue": 1,
+      "same_polynomial_triangle_range_over_modulus": [
+        [
+          -18028812834196268594270607131762,
+          8803131266056509420661575225
+        ],
+        [
+          576460821056456704,
+          281475010265089
+        ]
+      ]
+    },
+    {
+      "all_triangle_certificates_minimum_levels": 512,
+      "baseline": "floor(cuberoot(N)) equals the proper divisor",
+      "bits_parameter": 30,
+      "direction": [
+        1,
+        0
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            864691129260441602,
+            -1610612737,
+            1,
+            -1
+          ],
+          "kind": "hyperbola-only",
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            1237940042744144800530825225,
+            1073741313,
+            1073742337,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "hyperbola_levels": 1,
+          "lll_size_reductions": 2,
+          "lll_swaps": 2,
+          "panel_count_queries": 0
+        }
+      },
+      "interval": [
+        1073741313,
+        1073742337
+      ],
+      "matched_modulus_four": {
+        "hyperbola": {
+          "certificate": {
+            "coefficients": [
+              432345564630220800,
+              -1610612738,
+              2,
+              -2
+            ],
+            "kind": "hyperbola-only",
+            "level_budget": 52,
+            "levels": [
+              0
+            ],
+            "panel": [
+              1237940042744144800530825225,
+              1073741313,
+              1073742337,
+              4,
+              1,
+              1,
+              3,
+              2
+            ],
+            "schema_version": 1
+          },
+          "status": "closed",
+          "work": {
+            "coefficient_candidates": 13,
+            "hyperbola_levels": 1,
+            "lll_size_reductions": 3,
+            "lll_swaps": 3,
+            "panel_count_queries": 0
+          }
+        },
+        "triangle": {
+          "certificate": null,
+          "status": "unresolved",
+          "work": {
+            "coefficient_candidates": 13,
+            "lll_size_reductions": 4,
+            "lll_swaps": 1,
+            "panel_count_queries": 0,
+            "quadratic_levels": 257
+          }
+        }
+      },
+      "minimum_straight_width": [
+        512,
+        1
+      ],
+      "modulus": 2,
+      "n": 1237940042744144800530825225,
+      "n_bits": 91,
+      "proper_divisor": 1073741825,
+      "radius_u": 256,
+      "recovered": [
+        1073741825
+      ],
+      "residue": 1,
+      "same_polynomial_triangle_range_over_modulus": [
+        [
+          -4839571458681330354699871796052148984946,
+          147692000081785730450213782893071929
+        ],
+        [
+          37778931933334495854592,
+          1152921506754330625
+        ]
+      ]
+    },
+    {
+      "all_triangle_certificates_minimum_levels": 8192,
+      "baseline": "floor(cuberoot(N)) equals the proper divisor",
+      "bits_parameter": 42,
+      "direction": [
+        1,
+        0
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            14507109835378848631357442,
+            -6597069766657,
+            1,
+            -1
+          ],
+          "kind": "hyperbola-only",
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            85070591730292644305185202436839571465,
+            4398046502913,
+            4398046519297,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "hyperbola_levels": 1,
+          "lll_size_reductions": 2,
+          "lll_swaps": 2,
+          "panel_count_queries": 0
+        }
+      },
+      "interval": [
+        4398046502913,
+        4398046519297
+      ],
+      "matched_modulus_four": {
+        "hyperbola": {
+          "certificate": {
+            "coefficients": [
+              7253554917689424315678720,
+              -6597069766658,
+              2,
+              -2
+            ],
+            "kind": "hyperbola-only",
+            "level_budget": 52,
+            "levels": [
+              0
+            ],
+            "panel": [
+              85070591730292644305185202436839571465,
+              4398046502913,
+              4398046519297,
+              4,
+              1,
+              1,
+              3,
+              2
+            ],
+            "schema_version": 1
+          },
+          "status": "closed",
+          "work": {
+            "coefficient_candidates": 13,
+            "hyperbola_levels": 1,
+            "lll_size_reductions": 3,
+            "lll_swaps": 3,
+            "panel_count_queries": 0
+          }
+        },
+        "triangle": {
+          "certificate": null,
+          "status": "unresolved",
+          "work": {
+            "coefficient_candidates": 13,
+            "lll_size_reductions": 4,
+            "lll_swaps": 1,
+            "panel_count_queries": 0,
+            "quadratic_levels": 4097
+          }
+        }
+      },
+      "minimum_straight_width": [
+        8192,
+        1
+      ],
+      "modulus": 2,
+      "n": 85070591730292644305185202436839571465,
+      "n_bits": 127,
+      "proper_divisor": 4398046511105,
+      "radius_u": 4096,
+      "recovered": [
+        4398046511105
+      ],
+      "residue": 1,
+      "same_polynomial_triangle_range_over_modulus": [
+        [
+          -348727874188466096570725860658526049916779052195929070706,
+          41571602128561269647879549158568456586553041587769
+        ],
+        [
+          162259276829287150930822810304512,
+          19342813113842862888321025
+        ]
+      ]
+    },
+    {
+      "all_triangle_certificates_minimum_levels": 524288,
+      "baseline": "floor(cuberoot(N)) equals the proper divisor",
+      "bits_parameter": 60,
+      "direction": [
+        1,
+        0
+      ],
+      "generated": {
+        "certificate": {
+          "coefficients": [
+            996920996838686905542546423665393666,
+            -1729382256910270465,
+            1,
+            -1
+          ],
+          "kind": "hyperbola-only",
+          "level_budget": 52,
+          "levels": [
+            0
+          ],
+          "panel": [
+            1532495540865888862346031014505056815012296853699952649,
+            1152921504606322689,
+            1152921504607371265,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "schema_version": 1
+        },
+        "status": "closed",
+        "work": {
+          "coefficient_candidates": 13,
+          "hyperbola_levels": 1,
+          "lll_size_reductions": 2,
+          "lll_swaps": 2,
+          "panel_count_queries": 0
+        }
+      },
+      "interval": [
+        1152921504606322689,
+        1152921504607371265
+      ],
+      "matched_modulus_four": {
+        "hyperbola": {
+          "certificate": {
+            "coefficients": [
+              498460498419343452771273211832696832,
+              -1729382256910270466,
+              2,
+              -2
+            ],
+            "kind": "hyperbola-only",
+            "level_budget": 52,
+            "levels": [
+              0
+            ],
+            "panel": [
+              1532495540865888862346031014505056815012296853699952649,
+              1152921504606322689,
+              1152921504607371265,
+              4,
+              1,
+              1,
+              3,
+              2
+            ],
+            "schema_version": 1
+          },
+          "status": "closed",
+          "work": {
+            "coefficient_candidates": 13,
+            "hyperbola_levels": 1,
+            "lll_size_reductions": 3,
+            "lll_swaps": 3,
+            "panel_count_queries": 0
+          }
+        },
+        "triangle": {
+          "certificate": null,
+          "status": "unresolved",
+          "work": {
+            "coefficient_candidates": 13,
+            "lll_size_reductions": 4,
+            "lll_swaps": 1,
+            "panel_count_queries": 0,
+            "quadratic_levels": 262145
+          }
+        }
+      },
+      "minimum_straight_width": [
+        524288,
+        1
+      ],
+      "modulus": 2,
+      "n": 1532495540865888862346031014505056815012296853699952649,
+      "n_bits": 181,
+      "proper_divisor": 1152921504606846977,
+      "radius_u": 262144,
+      "recovered": [
+        1152921504606846977
+      ],
+      "residue": 1,
+      "same_polynomial_triangle_range_over_modulus": [
+        [
+          -6745378098006003741873084278855192996720530889085980694522244546837825914812177522,
+          196316340530931592857030992606183921309419956743712211791545012226068025
+        ],
+        [
+          45671926166590716273093322981381147731442008064,
+          1329227995784915875209650069494038529
+        ]
+      ]
+    }
+  ],
+  "physical_controls": {
+    "closed": 1801,
+    "empty_integer_domains": 192,
+    "literal_hyperbola_coordinates": 3225,
+    "nonlinear_certificates": 616,
+    "outcomes_sha256": "84a1f845d595ce99c5d55f78b1e48107f803036ec689da115a2274e3e597e3d2",
+    "panels": 1801,
+    "recovered_proper_divisors": 503,
+    "rejected_corruptions": 14035,
+    "singleton_integer_domains": 883
+  },
+  "range_controls": {
+    "exhaustive_and_random_ranges": 4750,
+    "large_coordinate_ranges": 5,
+    "maximum_center_bits": 513
+  },
+  "rejection_controls": {
+    "broad_unresolved_panels": 1,
+    "rejected_invalid_arguments": 12
+  },
+  "schema_version": 1,
+  "scope": "exactness and an easy certificate-contract separation; no timing or factoring difficulty claim"
+}

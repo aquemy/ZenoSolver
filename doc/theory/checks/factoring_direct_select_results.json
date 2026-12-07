@@ -1,0 +1,563 @@
+{
+  "large_strip_records": [
+    {
+      "coefficient_bits": 11,
+      "depth": 13,
+      "empty": true,
+      "euclidean_steps": 13,
+      "index": 16,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 13,
+      "empty": false,
+      "euclidean_steps": 13,
+      "index": 16,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 9,
+      "empty": true,
+      "euclidean_steps": 9,
+      "index": 16,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 9,
+      "empty": false,
+      "euclidean_steps": 9,
+      "index": 16,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 9,
+      "empty": true,
+      "euclidean_steps": 9,
+      "index": 16,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 9,
+      "empty": false,
+      "euclidean_steps": 9,
+      "index": 16,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 14,
+      "empty": true,
+      "euclidean_steps": 14,
+      "index": 16,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 14,
+      "empty": false,
+      "euclidean_steps": 14,
+      "index": 16,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 12,
+      "empty": true,
+      "euclidean_steps": 12,
+      "index": 16,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 12,
+      "empty": false,
+      "euclidean_steps": 12,
+      "index": 16,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 12,
+      "empty": true,
+      "euclidean_steps": 12,
+      "index": 16,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 11,
+      "depth": 12,
+      "empty": false,
+      "euclidean_steps": 12,
+      "index": 16,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 61,
+      "empty": true,
+      "euclidean_steps": 61,
+      "index": 64,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 61,
+      "empty": false,
+      "euclidean_steps": 61,
+      "index": 64,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 56,
+      "empty": true,
+      "euclidean_steps": 56,
+      "index": 64,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 56,
+      "empty": false,
+      "euclidean_steps": 56,
+      "index": 64,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 56,
+      "empty": true,
+      "euclidean_steps": 56,
+      "index": 64,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 56,
+      "empty": false,
+      "euclidean_steps": 56,
+      "index": 64,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 62,
+      "empty": true,
+      "euclidean_steps": 62,
+      "index": 64,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 62,
+      "empty": false,
+      "euclidean_steps": 62,
+      "index": 64,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 60,
+      "empty": true,
+      "euclidean_steps": 60,
+      "index": 64,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 60,
+      "empty": false,
+      "euclidean_steps": 60,
+      "index": 64,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 60,
+      "empty": true,
+      "euclidean_steps": 60,
+      "index": 64,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 44,
+      "depth": 60,
+      "empty": false,
+      "euclidean_steps": 60,
+      "index": 64,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 253,
+      "empty": true,
+      "euclidean_steps": 253,
+      "index": 256,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 253,
+      "empty": false,
+      "euclidean_steps": 253,
+      "index": 256,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 251,
+      "empty": true,
+      "euclidean_steps": 251,
+      "index": 256,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 251,
+      "empty": false,
+      "euclidean_steps": 251,
+      "index": 256,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 251,
+      "empty": true,
+      "euclidean_steps": 251,
+      "index": 256,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 251,
+      "empty": false,
+      "euclidean_steps": 251,
+      "index": 256,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 254,
+      "empty": true,
+      "euclidean_steps": 254,
+      "index": 256,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 254,
+      "empty": false,
+      "euclidean_steps": 254,
+      "index": 256,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 253,
+      "empty": true,
+      "euclidean_steps": 253,
+      "index": 256,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 253,
+      "empty": false,
+      "euclidean_steps": 253,
+      "index": 256,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 250,
+      "empty": true,
+      "euclidean_steps": 250,
+      "index": 256,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 178,
+      "depth": 250,
+      "empty": false,
+      "euclidean_steps": 250,
+      "index": 256,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1019,
+      "empty": true,
+      "euclidean_steps": 1019,
+      "index": 1024,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1019,
+      "empty": false,
+      "euclidean_steps": 1019,
+      "index": 1024,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1019,
+      "empty": true,
+      "euclidean_steps": 1019,
+      "index": 1024,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1019,
+      "empty": false,
+      "euclidean_steps": 1019,
+      "index": 1024,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1016,
+      "empty": true,
+      "euclidean_steps": 1016,
+      "index": 1024,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1016,
+      "empty": false,
+      "euclidean_steps": 1016,
+      "index": 1024,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1020,
+      "empty": true,
+      "euclidean_steps": 1020,
+      "index": 1024,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1020,
+      "empty": false,
+      "euclidean_steps": 1020,
+      "index": 1024,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1020,
+      "empty": true,
+      "euclidean_steps": 1020,
+      "index": 1024,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1020,
+      "empty": false,
+      "euclidean_steps": 1020,
+      "index": 1024,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1020,
+      "empty": true,
+      "euclidean_steps": 1020,
+      "index": 1024,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 711,
+      "depth": 1020,
+      "empty": false,
+      "euclidean_steps": 1020,
+      "index": 1024,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4093,
+      "empty": true,
+      "euclidean_steps": 4093,
+      "index": 4096,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4093,
+      "empty": false,
+      "euclidean_steps": 4093,
+      "index": 4096,
+      "sign": -1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4091,
+      "empty": true,
+      "euclidean_steps": 4091,
+      "index": 4096,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4091,
+      "empty": false,
+      "euclidean_steps": 4091,
+      "index": 4096,
+      "sign": -1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4091,
+      "empty": true,
+      "euclidean_steps": 4091,
+      "index": 4096,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4091,
+      "empty": false,
+      "euclidean_steps": 4091,
+      "index": 4096,
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4094,
+      "empty": true,
+      "euclidean_steps": 4094,
+      "index": 4096,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4094,
+      "empty": false,
+      "euclidean_steps": 4094,
+      "index": 4096,
+      "sign": 1,
+      "width": 0
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4093,
+      "empty": true,
+      "euclidean_steps": 4093,
+      "index": 4096,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4093,
+      "empty": false,
+      "euclidean_steps": 4093,
+      "index": 4096,
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4091,
+      "empty": true,
+      "euclidean_steps": 4091,
+      "index": 4096,
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "coefficient_bits": 2844,
+      "depth": 4091,
+      "empty": false,
+      "euclidean_steps": 4091,
+      "index": 4096,
+      "sign": 1,
+      "width": 2
+    }
+  ],
+  "panel_controls": {
+    "arbitrary_line_sets": 948,
+    "invalid_inputs": 11,
+    "large_panel_comparisons": 36,
+    "literal_points": 4375,
+    "old_rank_comparisons": 739,
+    "panels": 2316,
+    "prefixes": 51060
+  },
+  "panel_records_sha256": "824f093d65a25b60362b0191262970f9030bb1c757d20cd116b6e870adf0f79c",
+  "schema_version": 1,
+  "scope": "exact direct selection correctness; no timing claim",
+  "strip_controls": {
+    "exhaustive": 64827,
+    "large_congruence": 60,
+    "large_unimodular_polygons": 25,
+    "maximum_euclidean_depth": 4094,
+    "translated": 160
+  }
+}

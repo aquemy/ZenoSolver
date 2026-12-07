@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "affine_panels": 164,
+    "count_queries": 2653,
+    "dense_only_queries": 4714,
+    "empty_supports": 226,
+    "equality_endpoint_controls": 2,
+    "guarded_dense_queries": 2,
+    "large_coordinate_controls": 1,
+    "neighbor_queries": 5480,
+    "point_oracle_points": 1518,
+    "prefix_queries": 2740,
+    "quadratic_panels": 289,
+    "range_queries": 10872,
+    "rank_queries": 1369,
+    "rejected_inputs": 2302,
+    "signed_coordinate_panels": 3,
+    "tightened_ranges": 768
+  },
+  "evidence_sha256": "9b5c19a909da6182f62b5a7b8b33b1243d5c48d05e67539d47e15b4b5cb4a320",
+  "projection_work": {
+    "dense_intervals_prepared": 453,
+    "dense_only_queries": 4714,
+    "empty_queries": 5119,
+    "monotone_pieces": 5330,
+    "point_count_queries": 25937,
+    "predecessor_requests": 3876,
+    "prefix_requests": 2740,
+    "projection_count_queries": 30358,
+    "range_queries": 10872,
+    "range_sign_queries": 5232,
+    "range_value_evaluations": 4020,
+    "rank_searches": 7836,
+    "rank_steps": 10291,
+    "successor_requests": 8070
+  },
+  "schema_version": 1,
+  "scope": "exact projection/range primitive; no factorer or speedup claim",
+  "status": "passed"
+}

@@ -1,0 +1,60 @@
+{
+  "complete_exit_mechanisms": {
+    "complete_prime_exclusion": 308,
+    "even": 1024,
+    "kernel_exact_line": 60,
+    "kernel_localized_gcd": 1,
+    "kernel_order_gcd": 150,
+    "kernel_polynomial_gcd": 66,
+    "small_prime": 478,
+    "square": 11,
+    "width_fallback": 1
+  },
+  "counts": {
+    "actual_width_fallbacks": 7,
+    "complete_inputs": 2099,
+    "complete_method_queries": 14693,
+    "exact_preparation_pairs": 4198,
+    "generator_independent_checks": 3,
+    "kernel_differential_pairs": 1212,
+    "large_preparation_pairs": 8,
+    "negative_results": 2184,
+    "old_semiprime_labels_checked": 48,
+    "positive_results": 12509,
+    "prepared_kernel_pairs": 1172,
+    "rejected_bridge_inputs": 81,
+    "rejected_certificate_corruptions": 34,
+    "rejected_factor_corruptions": 7,
+    "rejected_fallback_corruptions": 4,
+    "rejected_provenance_corruptions": 4
+  },
+  "evidence_sha256": "8af3ff863ebe9d477c42be92caad5e8d8f687894e62bceb66e79eff08bd099fd",
+  "kernel_exit_mechanisms": {
+    "factor/None": 675,
+    "factor/exact_line": 1,
+    "factor/localized_gcd": 2,
+    "factor/polynomial_gcd": 35,
+    "no_prime_factor/None": 441,
+    "unresolved/base": 6,
+    "unresolved/order": 52
+  },
+  "methods": [
+    "original",
+    "refactor",
+    "python_screen",
+    "native_geometry",
+    "native_kernel",
+    "native_full",
+    "native_full_screen"
+  ],
+  "native_source_sha256": {
+    "factoring_common.hpp": "5575624eee73a3e3b124107166fe59300204287a968192a5fb567501d1fc83b8",
+    "factoring_geometry.hpp": "b1f969062707a2a24cc00413f20c35c1fcfb221720053ab5aad73522abaa937f",
+    "factoring_kernel.hpp": "ab1addce5bca58ef8f2e5b8130f6f59483304ca8abbea7286db5a752bf47c9f0",
+    "factoring_native.cpp": "83b1c548a28ed61b3896744723b809be349785675330f226f102b3945e3317b0"
+  },
+  "random_seed": 2026120401,
+  "schema_version": 1,
+  "scope": "untimed native differential and independent certificate controls",
+  "status": "pass"
+}

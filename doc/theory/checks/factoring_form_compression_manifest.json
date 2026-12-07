@@ -1,0 +1,328 @@
+{
+  "exclusion_sources": [
+    {
+      "file": "factoring_batching_timings.json",
+      "sha256": "722ceb935d823595f2fa70a9f3ea6f76b7669fbc390b2f97e1e0ce8695954e55"
+    },
+    {
+      "file": "factoring_batching_timings.raw.jsonl",
+      "sha256": "6a871d2283c59fa684d9333f2ecc1073017784d967dee952580ac50641da3214"
+    },
+    {
+      "file": "factoring_batching_timings_sorted.json",
+      "sha256": "e98e0c03e2f7153a34a89efd5c621880143c114ba8b41f8b47edf43f790f3a52"
+    },
+    {
+      "file": "factoring_batching_timings_sorted.raw.jsonl",
+      "sha256": "5c62165b38f850b4c32da3907eec71f79fa39d97005c99e307eac98ed550c32b"
+    },
+    {
+      "file": "factoring_confirmation_timings.json",
+      "sha256": "e9aba5f8861cf279d2d0e6daadddfdcb9f097957b4bc7fc16e28eab998711b25"
+    },
+    {
+      "file": "factoring_confirmation_timings.raw.jsonl",
+      "sha256": "e9b851e99754064337c2ebfeb1d2af257073b5c76c7998183e8893ffe0a4b572"
+    },
+    {
+      "file": "factoring_discovery_timings.json",
+      "sha256": "ac6e37621f193b9b528a81040c9f698e4d972a466778271d0de3a2171ddf5d82"
+    },
+    {
+      "file": "factoring_discovery_timings.raw.jsonl",
+      "sha256": "42ff597f1c34593114395aca86c538fc4918103661a1b699172193da20bcd7f2"
+    },
+    {
+      "file": "factoring_geometry_local_timings.json",
+      "sha256": "5c85a0537a1c2cf78e62e0650e84b48e5e23d9607d426e867083e2eb2e1474ef"
+    },
+    {
+      "file": "factoring_global_search_timings.json",
+      "sha256": "a6194e44fb9147340bc34df65b80f1bbb72e8e3120a6bba0cf8051c06cdb6ab4"
+    },
+    {
+      "file": "factoring_global_search_timings.raw.jsonl",
+      "sha256": "e5018bfe1d9c3383ca3025d3e5d79266ce7b10dc57b02e7a9f19339cacbcb81e"
+    },
+    {
+      "file": "factoring_global_timing_audit_results.json",
+      "sha256": "eefeb8c822d436be67e1dfbc0959d9dae72a6b3c27096db667a1d745274c58eb"
+    },
+    {
+      "file": "factoring_hybrid_local_timings.json",
+      "sha256": "38d6b1497781d8b87a5f3755fc358919127654bf972be6fa4e6e25045ad6f2f0"
+    },
+    {
+      "file": "factoring_inexpensive_timing_audit_results.json",
+      "sha256": "a6ca4c4c50bacc828d9043d812e8cc90dac28c7e97c661b0d12be1ddeefb6714"
+    },
+    {
+      "file": "factoring_inexpensive_timings.json",
+      "sha256": "b7c1ce9f2ed7f09308539188dca2d4aba5cf664c06a529d9c2f20d118cf1da0f"
+    },
+    {
+      "file": "factoring_inexpensive_timings.raw.jsonl",
+      "sha256": "0c878fa1f6b2dab95a5856cbbeb85de6265aab79b9ac821922959cfb39afc9d3"
+    },
+    {
+      "file": "factoring_line_peeling_timings.json",
+      "sha256": "13ba7ccfc01b4e2054959dba165468b99bff063810830a2711e812bbf4972bbd"
+    },
+    {
+      "file": "factoring_native_timings.json",
+      "sha256": "a54b10ea8f046e8f56a4d9b57bbbe5898334222dbda9088b84003897285377d0"
+    },
+    {
+      "file": "factoring_native_timings.raw.jsonl",
+      "sha256": "2d6358a9ae5bd0474fed779c2fecddaa665071ee0ad3427961ff2de6a48a24b1"
+    },
+    {
+      "file": "factoring_peeling_search_count_first_timings.json",
+      "sha256": "0ecea260e7e519eae74f99f5a78dfa9a7ba21ffcc6c0dadbb24661edab833014"
+    },
+    {
+      "file": "factoring_peeling_search_timings.json",
+      "sha256": "9f03f2f7314ea6592ccf03c1cca1623bd95e847980fd20a9c0d46c208dfe51d3"
+    },
+    {
+      "file": "factoring_relation_local_timings.json",
+      "sha256": "89bddcded829e18b17895b8aab4f93c13598d8387e94fb6b035b937dd4d33344"
+    },
+    {
+      "file": "factoring_search_local_timings.json",
+      "sha256": "20e5c73a6605d711a6747a8e441c91fbe56c91a1437b88f2daa28a8bd12f462a"
+    },
+    {
+      "file": "factoring_selection_search_timings.json",
+      "sha256": "30b161a1b49f49a1847d49bf942bc5cba8d9be2520d565053c776cce0cebf6be"
+    },
+    {
+      "file": "factoring_selection_search_with_imports_timings.json",
+      "sha256": "3e612eff1bd254ac395b36d1cefabf16b4c74e313f51c82186bc3df29f07e1fa"
+    },
+    {
+      "file": "factoring_sieved_timing_audit_results.json",
+      "sha256": "5a0c2670be33f1b01553fcc659d7df6f1e94c199e3d7fe6d2a5fc29a32938525"
+    },
+    {
+      "file": "factoring_sieved_timings.json",
+      "sha256": "7d3979693ab02062152ac64043ad5fa2d06cfa453d4ba28939baadf0c4c1ea6b"
+    },
+    {
+      "file": "factoring_sieved_timings.raw.jsonl",
+      "sha256": "a5cdc31792465a8cdf1e66e44ea20095547b6f423604613522efd3d9b7bee40d"
+    },
+    {
+      "file": "factoring_signature_local_timings.json",
+      "sha256": "10c088cc7805ed5d493a42d43634120158c27012697210a129aab6d8621e0b58"
+    },
+    {
+      "file": "factoring_sparse_timing_audit_results.json",
+      "sha256": "594dedd4b48dc8b4a5ecb9eaba0b9d6142b3b0612f5b5155c8e786c1dd6c950f"
+    },
+    {
+      "file": "factoring_sparse_timings.json",
+      "sha256": "94ead007f66f9c5788818b46deadbada893c98553fe90fe91f70c0222b37c196"
+    },
+    {
+      "file": "factoring_sparse_timings.raw.jsonl",
+      "sha256": "1bb9e272aadb073adb1abfc0ba7a17d2040ab9cf23ccb9e30666b31e481582eb"
+    }
+  ],
+  "inputs": [
+    {
+      "family": "balanced",
+      "id": "24-balanced-0",
+      "n": 5018053,
+      "p": 2357,
+      "q": 2129,
+      "target_bits": 24
+    },
+    {
+      "family": "balanced",
+      "id": "24-balanced-1",
+      "n": 8765683,
+      "p": 3719,
+      "q": 2357,
+      "target_bits": 24
+    },
+    {
+      "family": "balanced",
+      "id": "24-balanced-2",
+      "n": 14528117,
+      "p": 3581,
+      "q": 4057,
+      "target_bits": 24
+    },
+    {
+      "family": "unbalanced",
+      "id": "24-unbalanced-0",
+      "n": 12319309,
+      "p": 191,
+      "q": 64499,
+      "target_bits": 24
+    },
+    {
+      "family": "unbalanced",
+      "id": "24-unbalanced-1",
+      "n": 7069397,
+      "p": 193,
+      "q": 36629,
+      "target_bits": 24
+    },
+    {
+      "family": "unbalanced",
+      "id": "24-unbalanced-2",
+      "n": 12514129,
+      "p": 191,
+      "q": 65519,
+      "target_bits": 24
+    },
+    {
+      "family": "balanced",
+      "id": "32-balanced-0",
+      "n": 1806087277,
+      "p": 35129,
+      "q": 51413,
+      "target_bits": 32
+    },
+    {
+      "family": "balanced",
+      "id": "32-balanced-1",
+      "n": 3195988813,
+      "p": 57203,
+      "q": 55871,
+      "target_bits": 32
+    },
+    {
+      "family": "balanced",
+      "id": "32-balanced-2",
+      "n": 2362886429,
+      "p": 37831,
+      "q": 62459,
+      "target_bits": 32
+    },
+    {
+      "family": "unbalanced",
+      "id": "32-unbalanced-0",
+      "n": 3256928009,
+      "p": 953,
+      "q": 3417553,
+      "target_bits": 32
+    },
+    {
+      "family": "unbalanced",
+      "id": "32-unbalanced-1",
+      "n": 3173399261,
+      "p": 757,
+      "q": 4192073,
+      "target_bits": 32
+    },
+    {
+      "family": "unbalanced",
+      "id": "32-unbalanced-2",
+      "n": 3414529583,
+      "p": 881,
+      "q": 3875743,
+      "target_bits": 32
+    },
+    {
+      "family": "balanced",
+      "id": "40-balanced-0",
+      "n": 949289400811,
+      "p": 941407,
+      "q": 1008373,
+      "target_bits": 40
+    },
+    {
+      "family": "balanced",
+      "id": "40-balanced-1",
+      "n": 349892659591,
+      "p": 589717,
+      "q": 593323,
+      "target_bits": 40
+    },
+    {
+      "family": "balanced",
+      "id": "40-balanced-2",
+      "n": 724743732341,
+      "p": 749941,
+      "q": 966401,
+      "target_bits": 40
+    },
+    {
+      "family": "unbalanced",
+      "id": "40-unbalanced-0",
+      "n": 657463563649,
+      "p": 7583,
+      "q": 86702303,
+      "target_bits": 40
+    },
+    {
+      "family": "unbalanced",
+      "id": "40-unbalanced-1",
+      "n": 529469189027,
+      "p": 5281,
+      "q": 100259267,
+      "target_bits": 40
+    },
+    {
+      "family": "unbalanced",
+      "id": "40-unbalanced-2",
+      "n": 289414140493,
+      "p": 4139,
+      "q": 69923687,
+      "target_bits": 40
+    },
+    {
+      "family": "balanced",
+      "id": "48-balanced-0",
+      "n": 125285994213187,
+      "p": 14429347,
+      "q": 8682721,
+      "target_bits": 48
+    },
+    {
+      "family": "balanced",
+      "id": "48-balanced-1",
+      "n": 221003567804917,
+      "p": 15436693,
+      "q": 14316769,
+      "target_bits": 48
+    },
+    {
+      "family": "balanced",
+      "id": "48-balanced-2",
+      "n": 146631826412347,
+      "p": 10476181,
+      "q": 13996687,
+      "target_bits": 48
+    },
+    {
+      "family": "unbalanced",
+      "id": "48-unbalanced-0",
+      "n": 109544169417799,
+      "p": 45503,
+      "q": 2407405433,
+      "target_bits": 48
+    },
+    {
+      "family": "unbalanced",
+      "id": "48-unbalanced-1",
+      "n": 176119452201617,
+      "p": 45491,
+      "q": 3871522987,
+      "target_bits": 48
+    },
+    {
+      "family": "unbalanced",
+      "id": "48-unbalanced-2",
+      "n": 197692670436883,
+      "p": 55171,
+      "q": 3583271473,
+      "target_bits": 48
+    }
+  ],
+  "prior_numbers": 261,
+  "seed": 2026120402
+}

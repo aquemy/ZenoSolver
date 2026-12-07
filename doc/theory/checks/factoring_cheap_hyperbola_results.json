@@ -1,0 +1,47 @@
+{
+  "candidate_enclosure_checks": 3308,
+  "closed_panels": 1435,
+  "complete_evidence_sha256": "d7307d4f94ae455bd161677330183487a028a6fa740b05f059b541430ec0cfdd",
+  "complete_searches": 522,
+  "continuous_enclosure_cases": 2500,
+  "denominator_policy": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "large_coordinate_controls": [
+    {
+      "baseline": "floor(cuberoot(N)) also recovers this easy factor",
+      "n_bits": 55,
+      "result_sha256": "45c0f350254f58b954822ae9a4ad6a60b43a6c2adbbc5bb7d9eb86741d05709c"
+    },
+    {
+      "baseline": "floor(cuberoot(N)) also recovers this easy factor",
+      "n_bits": 91,
+      "result_sha256": "6b32e2f66d55de8e1b72fbd1c6f7b5f3fe06d8c13afab21a7c359ec75c39c8d7"
+    },
+    {
+      "baseline": "floor(cuberoot(N)) also recovers this easy factor",
+      "n_bits": 181,
+      "result_sha256": "79802310f09e20825f8be3bf695f65e3b505fa842d73be432de7c54c71b1d4ae"
+    },
+    {
+      "baseline": "floor(cuberoot(N)) also recovers this easy factor",
+      "n_bits": 361,
+      "result_sha256": "63b02aeae8326468e3609f2182ececfb2ae949575f71a4cedd9513caa4fc4279"
+    },
+    {
+      "baseline": "floor(cuberoot(N)) also recovers this easy factor",
+      "n_bits": 721,
+      "result_sha256": "e1421a57cbb1bd1134eefd6c2eaed21a17a37974638a830881758c1810c8924a"
+    }
+  ],
+  "nonlinear_closures": 664,
+  "panel_evidence_sha256": "0042eca1540f01d3777e20bb147388ec5946fb430c41d27af9b3ee73373c4715",
+  "physical_panels": 1443,
+  "recovered_proper_divisors": 299,
+  "rejected_corruptions": 6035,
+  "rejected_invalid_inputs": 14,
+  "schema_version": 1
+}

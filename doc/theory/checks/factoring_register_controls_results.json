@@ -1,0 +1,30 @@
+[
+  {
+    "bits": 2,
+    "targets": 20,
+    "maximum_reachable_layer": 2,
+    "odd_target_width_lower_bounds_checked": 12,
+    "proved_width_lower_bound": 2
+  },
+  {
+    "bits": 3,
+    "targets": 68,
+    "maximum_reachable_layer": 6,
+    "odd_target_width_lower_bounds_checked": 36,
+    "proved_width_lower_bound": 6
+  },
+  {
+    "bits": 4,
+    "targets": 260,
+    "maximum_reachable_layer": 14,
+    "odd_target_width_lower_bounds_checked": 132,
+    "proved_width_lower_bound": 14
+  },
+  {
+    "bits": 5,
+    "targets": 1028,
+    "maximum_reachable_layer": 30,
+    "odd_target_width_lower_bounds_checked": 516,
+    "proved_width_lower_bound": 30
+  }
+]

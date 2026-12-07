@@ -1,0 +1,771 @@
+{
+  "cohort": [
+    {
+      "family": "balanced",
+      "n": 11355343,
+      "sample": 0,
+      "size": 24
+    },
+    {
+      "family": "balanced",
+      "n": 12421963,
+      "sample": 1,
+      "size": 24
+    },
+    {
+      "family": "unbalanced",
+      "n": 9530089,
+      "sample": 0,
+      "size": 24
+    },
+    {
+      "family": "unbalanced",
+      "n": 10236349,
+      "sample": 1,
+      "size": 24
+    },
+    {
+      "family": "balanced",
+      "n": 204026573,
+      "sample": 0,
+      "size": 28
+    },
+    {
+      "family": "balanced",
+      "n": 246254873,
+      "sample": 1,
+      "size": 28
+    },
+    {
+      "family": "unbalanced",
+      "n": 136895459,
+      "sample": 0,
+      "size": 28
+    },
+    {
+      "family": "unbalanced",
+      "n": 144705367,
+      "sample": 1,
+      "size": 28
+    },
+    {
+      "family": "balanced",
+      "n": 3270892039,
+      "sample": 0,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 2440879787,
+      "sample": 1,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2248498519,
+      "sample": 0,
+      "size": 32
+    },
+    {
+      "family": "unbalanced",
+      "n": 2717814007,
+      "sample": 1,
+      "size": 32
+    },
+    {
+      "family": "balanced",
+      "n": 36908290823,
+      "sample": 0,
+      "size": 36
+    },
+    {
+      "family": "balanced",
+      "n": 38008269547,
+      "sample": 1,
+      "size": 36
+    },
+    {
+      "family": "unbalanced",
+      "n": 49183485629,
+      "sample": 0,
+      "size": 36
+    },
+    {
+      "family": "unbalanced",
+      "n": 36160798601,
+      "sample": 1,
+      "size": 36
+    },
+    {
+      "family": "balanced",
+      "n": 852051380743,
+      "sample": 0,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 595161719837,
+      "sample": 1,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 567478537529,
+      "sample": 0,
+      "size": 40
+    },
+    {
+      "family": "unbalanced",
+      "n": 655169061467,
+      "sample": 1,
+      "size": 40
+    },
+    {
+      "family": "balanced",
+      "n": 12603240041647,
+      "sample": 0,
+      "size": 44
+    },
+    {
+      "family": "balanced",
+      "n": 9821902632497,
+      "sample": 1,
+      "size": 44
+    },
+    {
+      "family": "unbalanced",
+      "n": 12375979019813,
+      "sample": 0,
+      "size": 44
+    },
+    {
+      "family": "unbalanced",
+      "n": 12188045988941,
+      "sample": 1,
+      "size": 44
+    }
+  ],
+  "dependency_sha256": {
+    "/opt/homebrew/Cellar/gmp/6.3.0/include/gmp.h": "920496a9867a23dec3410e19da39ac446743694d539651bd78015240b0704e4b",
+    "/opt/homebrew/Cellar/gmp/6.3.0/include/gmpxx.h": "b287e1197a745582acb9c4aa0d2f2ffa16fabaeeabd0dee836553771556a00ea",
+    "/opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib": "bc6145edbeca608b4fecd4440dbbd7b27cacd55cbfd2b552b8bc333febe43b35",
+    "/opt/homebrew/Cellar/gmp/6.3.0/lib/libgmpxx.4.dylib": "85f9c1c2df8b07456b0ca126cea95a7db478ba51e5d49855a1c8a991ab8ed7c9",
+    "/private/tmp/factoring-native-env/lib/python3.12/site-packages/flint/.dylibs/libflint.21.0.dylib": "ebebb28bd791eb226e18b0fdeb49e9401fc2c29702ed7bb21ee675cd23334349",
+    "/private/tmp/factoring-native-env/lib/python3.12/site-packages/flint/.dylibs/libgmp.10.dylib": "f5b67752db8791d7979ebfba705f7c452b72047f9cd5fe02411a103cb0ddfa94",
+    "/private/tmp/factoring-native-env/lib/python3.12/site-packages/flint/.dylibs/libmpfr.6.dylib": "eefed865a4cc0665a45ab9dbc5f27911fc8d50a3f9a6f6c02566bfe1fd70242f",
+    "/private/tmp/libfactoring-native-dev2.dylib": "e7ca9354d3a0eb0d390b8dc53b183d62f5e35ee94075a2b7cb81ae6a56194918",
+    "/private/tmp/libfactoring-native-dev2.dylib.json": "9bb1e9ab8feea729e6d9f2a8ad8cbe4a8020559a7d03619798420153356e5e12"
+  },
+  "diagnostics": [
+    "cf_raw_zero_prep",
+    "cf_coalesced_zero_prep"
+  ],
+  "manifest_sha256": "78fe1abca1c5269856fffe12e655c54e4fd715a59df35a2f88fc208ae1b0b9a0",
+  "method_closure_clean": true,
+  "method_commit": "87be743ed90e794f9fb71d504c2bcb2b5a885395",
+  "methods": [
+    "cf_raw",
+    "cf_coalesced",
+    "coarse_native",
+    "coarse_coalesced",
+    "flint_brent"
+  ],
+  "native": {
+    "brent": {
+      "available": true,
+      "metadata": {
+        "adapter_version": 1,
+        "api": "n_factor_pollard_brent",
+        "build_origin": {
+          "installation": "installed wheel metadata found; no source compilation by adapter",
+          "metadata_sha256": "eddc36cd602df9831258cab223f06113a96403983c01fe866ae61a9d7dc4c134",
+          "package": "python-flint",
+          "record_sha256": "de50473179ea3f1a86374466fd20cce0659042d62ec0bf6548bd489046bd3a54",
+          "version": "0.8.0",
+          "wheel_metadata_sha256": "1a77459ac1909217ac24c074f71779c72d4915ac0a2650d9b7a00c320a89f8fc",
+          "wheel_tags": [
+            "cp312-cp312-macosx_11_0_arm64"
+          ]
+        },
+        "counter_scope": "configured native limits only; actual native iterations not exposed",
+        "dependencies": [
+          {
+            "name": "libflint.21.0.dylib",
+            "sha256": "ebebb28bd791eb226e18b0fdeb49e9401fc2c29702ed7bb21ee675cd23334349"
+          },
+          {
+            "name": "libgmp.10.dylib",
+            "sha256": "f5b67752db8791d7979ebfba705f7c452b72047f9cd5fe02411a103cb0ddfa94"
+          },
+          {
+            "name": "libmpfr.6.dylib",
+            "sha256": "eefed865a4cc0665a45ab9dbc5f27911fc8d50a3f9a6f6c02566bfe1fd70242f"
+          }
+        ],
+        "library_path": "/private/tmp/factoring-native-env/lib/python3.12/site-packages/flint/.dylibs/libflint.21.0.dylib",
+        "library_sha256": "ebebb28bd791eb226e18b0fdeb49e9401fc2c29702ed7bb21ee675cd23334349",
+        "library_version": "3.3.1",
+        "max_iters": 1048576,
+        "max_tries": 8,
+        "platform": "macOS-15.7.1-arm64-arm-64bit",
+        "python": "3.12.8 (main, Dec  3 2024, 18:42:41) [Clang 16.0.0 (clang-1600.0.26.4)]",
+        "seeds": [
+          1234567,
+          89101112
+        ],
+        "word_bits": 64
+      }
+    },
+    "search": {
+      "available": true,
+      "metadata": {
+        "build": {
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O3",
+            "-DNDEBUG",
+            "-fPIC",
+            "-shared",
+            "/Users/aquemy/.codex/worktrees/factoring-consistency/ZenoSolver/doc/theory/checks/native/factoring_native.cpp",
+            "-o",
+            "/private/tmp/libfactoring-native-dev2.dylib",
+            "-I/opt/homebrew/Cellar/gmp/6.3.0/include",
+            "-L/opt/homebrew/Cellar/gmp/6.3.0/lib",
+            "-lgmpxx",
+            "-lgmp"
+          ],
+          "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+          "dependencies": [
+            {
+              "path": "/opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib",
+              "sha256": "bc6145edbeca608b4fecd4440dbbd7b27cacd55cbfd2b552b8bc333febe43b35"
+            },
+            {
+              "path": "/opt/homebrew/Cellar/gmp/6.3.0/lib/libgmpxx.4.dylib",
+              "sha256": "85f9c1c2df8b07456b0ca126cea95a7db478ba51e5d49855a1c8a991ab8ed7c9"
+            }
+          ],
+          "headers": {
+            "gmp.h": {
+              "path": "/opt/homebrew/Cellar/gmp/6.3.0/include/gmp.h",
+              "sha256": "920496a9867a23dec3410e19da39ac446743694d539651bd78015240b0704e4b"
+            },
+            "gmpxx.h": {
+              "path": "/opt/homebrew/Cellar/gmp/6.3.0/include/gmpxx.h",
+              "sha256": "b287e1197a745582acb9c4aa0d2f2ffa16fabaeeabd0dee836553771556a00ea"
+            }
+          },
+          "library_sha256": "e7ca9354d3a0eb0d390b8dc53b183d62f5e35ee94075a2b7cb81ae6a56194918",
+          "schema_version": 1,
+          "source_sha256": {
+            "factoring_common.hpp": "5575624eee73a3e3b124107166fe59300204287a968192a5fb567501d1fc83b8",
+            "factoring_geometry.hpp": "b1f969062707a2a24cc00413f20c35c1fcfb221720053ab5aad73522abaa937f",
+            "factoring_kernel.hpp": "ab1addce5bca58ef8f2e5b8130f6f59483304ca8abbea7286db5a752bf47c9f0",
+            "factoring_native.cpp": "83b1c548a28ed61b3896744723b809be349785675330f226f102b3945e3317b0"
+          }
+        },
+        "library_path": "/private/tmp/libfactoring-native-dev2.dylib",
+        "platform": "macOS-15.7.1-arm64-arm-64bit",
+        "python": "3.12.8 (main, Dec  3 2024, 18:42:41) [Clang 16.0.0 (clang-1600.0.26.4)]",
+        "runtime": {
+          "abi_version": 1,
+          "compiler": "Apple LLVM 17.0.0 (clang-1700.3.19.1)",
+          "gmp": "6.3.0",
+          "ulong_bits": 64
+        }
+      }
+    }
+  },
+  "native_metadata_sha256": "65cf19651b38e8de53f8ab877638f76abb2056ba60f81c560fa98c3259681cf8",
+  "planned_complete_queries": 600,
+  "planned_diagnostic_queries": 240,
+  "platform": "macOS-15.7.1-arm64-arm-64bit",
+  "prior_artifacts": {
+    "doc/theory/checks/factoring_arithmetic_results.json": {
+      "labelled_inputs": 1,
+      "sha256": "aa70b73b00abc6a1b3eb55f9a5913525d4e791020e8010b7e3ae81f024c2ff14"
+    },
+    "doc/theory/checks/factoring_batching_results.json": {
+      "labelled_inputs": 17,
+      "sha256": "34fa61f4d004a6506494a8159c92522c0af0410d637af17eb5d3bcfcc457ef64"
+    },
+    "doc/theory/checks/factoring_batching_timings.json": {
+      "labelled_inputs": 16,
+      "sha256": "722ceb935d823595f2fa70a9f3ea6f76b7669fbc390b2f97e1e0ce8695954e55"
+    },
+    "doc/theory/checks/factoring_batching_timings_sorted.json": {
+      "labelled_inputs": 16,
+      "sha256": "e98e0c03e2f7153a34a89efd5c621880143c114ba8b41f8b47edf43f790f3a52"
+    },
+    "doc/theory/checks/factoring_chain_results.json": {
+      "labelled_inputs": 5,
+      "sha256": "ef604b8affebbfb2703c61753c4df1e65bfdc88e15fb08fad981ed357676a864"
+    },
+    "doc/theory/checks/factoring_cheap_hyperbola_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "25d958d4a786b27cbf24fb34b6299f0b3c317de42bc407844d6f24ee6aa9da46"
+    },
+    "doc/theory/checks/factoring_confirmation_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "526d6fdac486fd221ae86d4a02cd8b199dfa5b80b0ef680d3c51dc20838e534f"
+    },
+    "doc/theory/checks/factoring_confirmation_timings.json": {
+      "labelled_inputs": 16,
+      "sha256": "e9aba5f8861cf279d2d0e6daadddfdcb9f097957b4bc7fc16e28eab998711b25"
+    },
+    "doc/theory/checks/factoring_consistency_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "bb6716f3be9b0072847d8d4d2d638019d659d379b408ec7e8189ccc4dda06f45"
+    },
+    "doc/theory/checks/factoring_coordinate_screen_results.json": {
+      "labelled_inputs": 1,
+      "sha256": "1a792223f73ddc39ef338e7e8f476631d89ee78866b376a5ae3a9142c528987d"
+    },
+    "doc/theory/checks/factoring_cover_cycle_manifest.json": {
+      "labelled_inputs": 0,
+      "sha256": "ebb56beb1cb08606145ebba716cfdc7e963d56b8ec97485b1eefc0979a9178df"
+    },
+    "doc/theory/checks/factoring_crt_results.json": {
+      "labelled_inputs": 7,
+      "sha256": "f70c2e936b69d10389dcc18e016fa886d747254e7317cec34ec28e40028b32c1"
+    },
+    "doc/theory/checks/factoring_curve_curvature_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "872c48b6077a661f5cc7f994a54c87784f95a6ce4e3bb15717d6ede3e0045be9"
+    },
+    "doc/theory/checks/factoring_direct_results.json": {
+      "labelled_inputs": 8,
+      "sha256": "764d5b0847723a6eed0c8d4ffe01fb48b117c84ad85b665d6b46cf7efd17614e"
+    },
+    "doc/theory/checks/factoring_direct_select_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "2cb2fa2338beb36c29baa357f76c37267305d24d843b969b572d43b261d15de9"
+    },
+    "doc/theory/checks/factoring_discovery_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "2a47e4faab13c03d01536c110159421825c07da2f529b2f81fc2c3fcd52b3b94"
+    },
+    "doc/theory/checks/factoring_discovery_manifest.json": {
+      "labelled_inputs": 48,
+      "sha256": "f3bb31e6a504ec9c27ac4c58737b62f3f60269c2638437e06a5ba850203f6213"
+    },
+    "doc/theory/checks/factoring_discovery_native_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "37456a9d17e6bbf33ecd87b5ce12b789657adeeacd3d79639694d652fb0163ab"
+    },
+    "doc/theory/checks/factoring_discovery_profile_controls_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "a236ba68b0c4d0005196ee3cea98ad15acfb250356d0476cb5874254f53fb79e"
+    },
+    "doc/theory/checks/factoring_discovery_profile_results.json": {
+      "labelled_inputs": 48,
+      "sha256": "6df848c8ccdcf3610b75298bd06ac8789c7a94032376a2c65455ae037e1ccfe3"
+    },
+    "doc/theory/checks/factoring_discovery_timings.json": {
+      "labelled_inputs": 48,
+      "sha256": "ac6e37621f193b9b528a81040c9f698e4d972a466778271d0de3a2171ddf5d82"
+    },
+    "doc/theory/checks/factoring_dyadic_budget_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "593b20ca7a26cf7b2c21a0866fbf57850c70f4831b1a177c5c922f18097b895c"
+    },
+    "doc/theory/checks/factoring_early_recovery_results.json": {
+      "labelled_inputs": 7,
+      "sha256": "04e58148bb266676a1063647c13d28004e90bd2e9c3eb2a71d244c570a558bd0"
+    },
+    "doc/theory/checks/factoring_ecm_native_controls_results.json": {
+      "labelled_inputs": 7,
+      "sha256": "13aa6226ab0e951004ba9e9919fb853058660fec322627dd583bd1aae1ef3499"
+    },
+    "doc/theory/checks/factoring_ecm_native_freeze.json": {
+      "labelled_inputs": 7,
+      "sha256": "62305240f8dee705d856ebf0682b4b25fb763787c3baeedff1513579ad5fb766"
+    },
+    "doc/theory/checks/factoring_ecm_native_runner_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "c06f7ad189ea25f14d7eda2856ea9a5ae8af61a8dd63074c7e562c4a27b7cbe7"
+    },
+    "doc/theory/checks/factoring_ecm_plan_gate_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "1ecd57d75d7113e0ca2c57017b837996eb010042a83f59d9b6e3c4802c12ac55"
+    },
+    "doc/theory/checks/factoring_fine_cover_results.json": {
+      "labelled_inputs": 6,
+      "sha256": "a1075747c250dbefd1a1969c3614a3111720aa8f86de8e93d9a65e3c5874dfc7"
+    },
+    "doc/theory/checks/factoring_form_compression_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "01ce4ec75a33e6995aea2e7f91469dd03bf4197b0aecf7ea9f23307de3cf2dfd"
+    },
+    "doc/theory/checks/factoring_form_compression_freeze.json": {
+      "labelled_inputs": 0,
+      "sha256": "5e742d001100acbbcd9718778c4588d46f80d80b0b3158ab15f5c555a17c8741"
+    },
+    "doc/theory/checks/factoring_form_compression_manifest.json": {
+      "labelled_inputs": 24,
+      "sha256": "1c6404dc98e14369ba0870efd3f575ae54e760194b02f8ed2ee96c8cb898acfe"
+    },
+    "doc/theory/checks/factoring_form_compression_timings.json": {
+      "labelled_inputs": 24,
+      "sha256": "c1d8fd794c425c4df4adaa7dd3e6cae0f95c1492fdd3641c1a597f9617d34dc5"
+    },
+    "doc/theory/checks/factoring_form_controls_results.json": {
+      "labelled_inputs": 24,
+      "sha256": "9a518f32f6d06c42bf6f38da6dfab3fd31f0301415c7d1f0c25b11544d5be8da"
+    },
+    "doc/theory/checks/factoring_geometry_local_timings.json": {
+      "labelled_inputs": 0,
+      "sha256": "5c85a0537a1c2cf78e62e0650e84b48e5e23d9607d426e867083e2eb2e1474ef"
+    },
+    "doc/theory/checks/factoring_geometry_results.json": {
+      "labelled_inputs": 4,
+      "sha256": "8bfee6434e0e45a490effe7457e764461712c0553bc7afaf59e76ea7c121493e"
+    },
+    "doc/theory/checks/factoring_global_batching_results.json": {
+      "labelled_inputs": 266,
+      "sha256": "8b86084daa0acd5d5c63ac59c328e1ab63bf0a215f94a001544bb23507efd7d1"
+    },
+    "doc/theory/checks/factoring_global_cover_controls_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "05ad6fb883daa40dd070eb7d0603b5ff4d817bf263c70da81ed9f043ea1297f4"
+    },
+    "doc/theory/checks/factoring_global_cover_fast_experiment_results.json": {
+      "labelled_inputs": 18,
+      "sha256": "e1bcf8bfc5c5ceecc20e48e62086b79037b78a38db1650c5a9725b59113236f3"
+    },
+    "doc/theory/checks/factoring_global_cover_fast_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "b576938b5488e0a8019cd677028fcfea8580669ea616d246e161f24d22077767"
+    },
+    "doc/theory/checks/factoring_global_cover_results.json": {
+      "labelled_inputs": 18,
+      "sha256": "30bb228f1f57d4c8e37b7039cdbd0b55a78faf2317448f25af24cedd111e8f56"
+    },
+    "doc/theory/checks/factoring_global_search_results.json": {
+      "labelled_inputs": 28,
+      "sha256": "744238775820b76d2a09250e7dd37afa9152c1cc6e1505f5317454bf0d868967"
+    },
+    "doc/theory/checks/factoring_global_search_timings.json": {
+      "labelled_inputs": 16,
+      "sha256": "a6194e44fb9147340bc34df65b80f1bbb72e8e3120a6bba0cf8051c06cdb6ab4"
+    },
+    "doc/theory/checks/factoring_global_timing_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "eefeb8c822d436be67e1dfbc0959d9dae72a6b3c27096db667a1d745274c58eb"
+    },
+    "doc/theory/checks/factoring_hybrid_local_timings.json": {
+      "labelled_inputs": 0,
+      "sha256": "38d6b1497781d8b87a5f3755fc358919127654bf972be6fa4e6e25045ad6f2f0"
+    },
+    "doc/theory/checks/factoring_hybrid_results.json": {
+      "labelled_inputs": 4,
+      "sha256": "3c78ceaf4b907822440f3418ccd2ff336ef2c8aa7c9d55823e190c45550a710c"
+    },
+    "doc/theory/checks/factoring_hyperbola_closure_results.json": {
+      "labelled_inputs": 5,
+      "sha256": "5bad9227338d8defea5de5b474344d86baca3862620d69b4d59d3d1a8265b3d2"
+    },
+    "doc/theory/checks/factoring_implicit_product_results.json": {
+      "labelled_inputs": 1,
+      "sha256": "addf53ff7d6e410913a99961f4fa59b07ac92d2ed50faa7a61ea8702ee878543"
+    },
+    "doc/theory/checks/factoring_inexpensive_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "08daf5dba0e83f59326c038d3e9c4d46b8a6166cac4cd30c0a0c9e2d52471732"
+    },
+    "doc/theory/checks/factoring_inexpensive_timing_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "a6ca4c4c50bacc828d9043d812e8cc90dac28c7e97c661b0d12be1ddeefb6714"
+    },
+    "doc/theory/checks/factoring_inexpensive_timings.json": {
+      "labelled_inputs": 16,
+      "sha256": "b7c1ce9f2ed7f09308539188dca2d4aba5cf664c06a529d9c2f20d118cf1da0f"
+    },
+    "doc/theory/checks/factoring_joint_projection_controls_results.json": {
+      "labelled_inputs": 3,
+      "sha256": "2cd7137999c47993214d8b799fb2f780375d671e6ea426e1c7b41ed023288c2a"
+    },
+    "doc/theory/checks/factoring_joint_selection_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "9c393707d33cc6302a6c9a1b01d2c013c2e01cf81f57c0bc399d976f58bf1366"
+    },
+    "doc/theory/checks/factoring_layer_bsgs_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "8b6f629bc144955b9a937c2e5cc75e526b6867db165e100f4aaf7e594fa64e45"
+    },
+    "doc/theory/checks/factoring_line_peeling_results.json": {
+      "labelled_inputs": 3,
+      "sha256": "11b061c30062aa398d3feee845cd9f6cdef8364f29ae63df84fbbed7da5c68d6"
+    },
+    "doc/theory/checks/factoring_line_peeling_timings.json": {
+      "labelled_inputs": 0,
+      "sha256": "13ba7ccfc01b4e2054959dba165468b99bff063810830a2711e812bbf4972bbd"
+    },
+    "doc/theory/checks/factoring_modular_price_results.json": {
+      "labelled_inputs": 4,
+      "sha256": "b68fc20485e441ad820e77894c216ca34f9c106bac1d11c51793c95f3a7b68b4"
+    },
+    "doc/theory/checks/factoring_native_audit_results.json": {
+      "labelled_inputs": 80,
+      "sha256": "89dad09df946fa57b39e8706c167d0d12156055ac304b808b798f418cd08ad25"
+    },
+    "doc/theory/checks/factoring_native_controls_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "c0160eca03d996d3b40838a1c9416efa4a16b2b681c895cab4d7431e7b4541f8"
+    },
+    "doc/theory/checks/factoring_native_geometry_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "42cc58ac721d3e0f20f24fd6aab2cc88427e874a73c9a7bc2dc31cef0e8cbaaf"
+    },
+    "doc/theory/checks/factoring_native_kernel_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "a3cd807f5443c7b81b2786f58bcec4a07763f8040218310cd52f7a677f2ce47c"
+    },
+    "doc/theory/checks/factoring_native_manifest.json": {
+      "labelled_inputs": 80,
+      "sha256": "4daf2e8c6975376dbe4b52a0384a926ea2a57eb932efdcc79430ed8f42c8e8fe"
+    },
+    "doc/theory/checks/factoring_native_replay_results.json": {
+      "labelled_inputs": 80,
+      "sha256": "2af16407804109e9f7850e1d663a4e91d7bd81f9782e7d205090a0c447de6472"
+    },
+    "doc/theory/checks/factoring_native_search_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "1c02dd2d04e946dd8d23ff7d6cf1d50653c3e3b3326353b49a82ed534356e295"
+    },
+    "doc/theory/checks/factoring_native_timings.json": {
+      "labelled_inputs": 80,
+      "sha256": "a54b10ea8f046e8f56a4d9b57bbbe5898334222dbda9088b84003897285377d0"
+    },
+    "doc/theory/checks/factoring_orbit_controls_results.json": {
+      "labelled_inputs": 4,
+      "sha256": "57f1c978553d6a5e0668c147c7ddcb55349992210987e870aa5f9fa7152e9211"
+    },
+    "doc/theory/checks/factoring_parity_interfaces_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "8cf9f24f3f28adc443f1d38f2be2bf605805a346e7d74d8b238889a12855d2be"
+    },
+    "doc/theory/checks/factoring_peeling_search_count_first_results.json": {
+      "labelled_inputs": 15,
+      "sha256": "02385f6ae65cbbcd92f01f1cea2fb8e46e116ee31b3d18e361256bcaf1801ff2"
+    },
+    "doc/theory/checks/factoring_peeling_search_count_first_timings.json": {
+      "labelled_inputs": 15,
+      "sha256": "0ecea260e7e519eae74f99f5a78dfa9a7ba21ffcc6c0dadbb24661edab833014"
+    },
+    "doc/theory/checks/factoring_peeling_search_results.json": {
+      "labelled_inputs": 15,
+      "sha256": "f6302f6606ecc0c5f2feb1eede96230225e15482e6afd4c119314a73a90d321f"
+    },
+    "doc/theory/checks/factoring_peeling_search_timings.json": {
+      "labelled_inputs": 15,
+      "sha256": "9f03f2f7314ea6592ccf03c1cca1623bd95e847980fd20a9c0d46c208dfe51d3"
+    },
+    "doc/theory/checks/factoring_periodic_cover_results.json": {
+      "labelled_inputs": 1,
+      "sha256": "c245c06a775cd9e417ca3c90557a1aed986d078694f9d2d764133c6f1d2c499e"
+    },
+    "doc/theory/checks/factoring_physical_path_certificates.json": {
+      "labelled_inputs": 0,
+      "sha256": "122c78552c949c9561cdff1f9951ef08f6480d1902d819587ceb26ab407f09cb"
+    },
+    "doc/theory/checks/factoring_physical_path_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "0feacdd319d67e07f431d79ee902e5b5cdbe481dfa64786b4476713ee551c023"
+    },
+    "doc/theory/checks/factoring_prefix_interfaces_results.json": {
+      "labelled_inputs": 12,
+      "sha256": "8fd6609e78872cd7a705703f8e32e2d3e8928af1437485267fc04889cb8d4866"
+    },
+    "doc/theory/checks/factoring_price_certificate_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "ed8166f373a7d55e3f27ad6f6b7265ba093ae32ac52dfe8c12359d50b83dd33a"
+    },
+    "doc/theory/checks/factoring_price_obstruction_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "841c5dccacfcd163e8cd3360e251c7b61b48af5819839ad47f5352a40b614bf1"
+    },
+    "doc/theory/checks/factoring_price_packing_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "1306c180bc10a18c52edd8b23a226d51e10395b57db0700249b161f0b3c9efc1"
+    },
+    "doc/theory/checks/factoring_progressive_batching_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "b35b8ebdc145a375def9a5fcb53f2107dc82c08c3c157d6c18ca5319bf2dfa1a"
+    },
+    "doc/theory/checks/factoring_projected_cover_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "0f08829f86ae581c489ddf9ba6c1e486f56b868f78b7a52ae0929c50b34ea5f1"
+    },
+    "doc/theory/checks/factoring_projected_independent_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "b27b6017e2bdf3a6c851c8f931ede492c3c8d2e9547710d9449e3568bcb23ec9"
+    },
+    "doc/theory/checks/factoring_projection_probe_results.json": {
+      "labelled_inputs": 6,
+      "sha256": "583cbe5e697f43c9436b60466023b37722d2c965ac824e65548370e5fd06bb3f"
+    },
+    "doc/theory/checks/factoring_projection_support_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "95beba13b34f6c18dc62c06927125bc27887a35c28ae46bd91db5441c5db9009"
+    },
+    "doc/theory/checks/factoring_quadratic_closure_results.json": {
+      "labelled_inputs": 11,
+      "sha256": "6ddf355235ed51f29ee3ecea0ed0391539385f1487b14c5c4d4f2024f6882e06"
+    },
+    "doc/theory/checks/factoring_quadratic_layers_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "53e22646af9b9d9c270aa8285c4ea0723be05d1eb8292332428b6445300a7bd3"
+    },
+    "doc/theory/checks/factoring_quadratic_support_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "82981813c46143d8fcfac5e5292fbd43b761beb398959ec0b52ca78b0eb675e3"
+    },
+    "doc/theory/checks/factoring_register_controls_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "2e877c11159682c0d37082178127fa5b1a7fd44ee818e0355514de50441b3a21"
+    },
+    "doc/theory/checks/factoring_register_multiplier_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "5749992ed4c14c47defb0c960b84734501d65c4b5007eaffcd74bcdb52866739"
+    },
+    "doc/theory/checks/factoring_relation_local_timings.json": {
+      "labelled_inputs": 0,
+      "sha256": "89bddcded829e18b17895b8aab4f93c13598d8387e94fb6b035b937dd4d33344"
+    },
+    "doc/theory/checks/factoring_relation_results.json": {
+      "labelled_inputs": 12,
+      "sha256": "1ff78073467d030f689b74ae39a8825e29f6b6ee0cafc231b9ac8054d9eb779a"
+    },
+    "doc/theory/checks/factoring_screened_search_results.json": {
+      "labelled_inputs": 7,
+      "sha256": "34bd0992581ade32a8fd6800222db53ff8f20b26f40482decc701ed80869597a"
+    },
+    "doc/theory/checks/factoring_search_local_timings.json": {
+      "labelled_inputs": 2,
+      "sha256": "20e5c73a6605d711a6747a8e441c91fbe56c91a1437b88f2daa28a8bd12f462a"
+    },
+    "doc/theory/checks/factoring_search_results.json": {
+      "labelled_inputs": 21,
+      "sha256": "53eb84ba169a837a4e1eef547c3db7eb4ca26954b1206ef5a700602db9f53cfb"
+    },
+    "doc/theory/checks/factoring_selection_search_results.json": {
+      "labelled_inputs": 20,
+      "sha256": "fce87c8bd4919ba5c84acde91aac9eb39a1f57ecc5a3b925b9af0475c0b2ffb5"
+    },
+    "doc/theory/checks/factoring_selection_search_timings.json": {
+      "labelled_inputs": 20,
+      "sha256": "30b161a1b49f49a1847d49bf942bc5cba8d9be2520d565053c776cce0cebf6be"
+    },
+    "doc/theory/checks/factoring_selection_search_with_imports_timings.json": {
+      "labelled_inputs": 20,
+      "sha256": "3e612eff1bd254ac395b36d1cefabf16b4c74e313f51c82186bc3df29f07e1fa"
+    },
+    "doc/theory/checks/factoring_sieved_batching_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "4ed33c3a7706c05566804b51274d530e31fa0678feec9223746522d4b7768d1c"
+    },
+    "doc/theory/checks/factoring_sieved_comparison_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "7bdac5d7c861480f8a677adcb186947c1e0a08f7b98854aeb5cc9254ecfec38f"
+    },
+    "doc/theory/checks/factoring_sieved_timing_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "5a0c2670be33f1b01553fcc659d7df6f1e94c199e3d7fe6d2a5fc29a32938525"
+    },
+    "doc/theory/checks/factoring_sieved_timings.json": {
+      "labelled_inputs": 16,
+      "sha256": "7d3979693ab02062152ac64043ad5fa2d06cfa453d4ba28939baadf0c4c1ea6b"
+    },
+    "doc/theory/checks/factoring_signature_local_timings.json": {
+      "labelled_inputs": 0,
+      "sha256": "10c088cc7805ed5d493a42d43634120158c27012697210a129aab6d8621e0b58"
+    },
+    "doc/theory/checks/factoring_signature_results.json": {
+      "labelled_inputs": 8,
+      "sha256": "52cf651c4c84ca213216bc43c26f36d1c17978553c548a3f09d825a80dafa314"
+    },
+    "doc/theory/checks/factoring_sparse_babies_results.json": {
+      "labelled_inputs": 9,
+      "sha256": "d7f06845c8029c9a7881cdf2f904f4a044feecff0db2242f9bff3ecf92b1bd38"
+    },
+    "doc/theory/checks/factoring_sparse_comparison_results.json": {
+      "labelled_inputs": 16,
+      "sha256": "a066485d20ce1584f8893e1aa2251c6a6a349d079070bb11fe78592ae15ed501"
+    },
+    "doc/theory/checks/factoring_sparse_hyperbola_profile.json": {
+      "labelled_inputs": 16,
+      "sha256": "671d6c62b64555067fb81d9828e8103f7ec4f187a7c1024a343684e708d1a791"
+    },
+    "doc/theory/checks/factoring_sparse_layout_profile.json": {
+      "labelled_inputs": 16,
+      "sha256": "ad6d7e0ccfa64fd95582a6687777c141d432d45c0bae6c21ae4dca8454f026da"
+    },
+    "doc/theory/checks/factoring_sparse_layout_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "c55b3322603e5a5855b44233a4feb82704be310c85b428743a3de5994f8e6eba"
+    },
+    "doc/theory/checks/factoring_sparse_search_controls_results.json": {
+      "labelled_inputs": 7,
+      "sha256": "5a6383f3f97ff18634f83b3d9ddf2897d8ffe5b5783e5b638bb7ede06b943b25"
+    },
+    "doc/theory/checks/factoring_sparse_timing_audit_results.json": {
+      "labelled_inputs": 0,
+      "sha256": "594dedd4b48dc8b4a5ecb9eaba0b9d6142b3b0612f5b5155c8e786c1dd6c950f"
+    },
+    "doc/theory/checks/factoring_sparse_timings.json": {
+      "labelled_inputs": 16,
+      "sha256": "94ead007f66f9c5788818b46deadbada893c98553fe90fe91f70c0222b37c196"
+    },
+    "doc/theory/checks/factoring_support_acquisition_controls_results.json": {
+      "labelled_inputs": 5,
+      "sha256": "3f73f8a911ffb85bb4059dd3d49d51eb0b84067ef74341e08df319401eab8fad"
+    },
+    "doc/theory/checks/factoring_transition_path_results.json": {
+      "labelled_inputs": 6,
+      "sha256": "5bea1c242b8071d26e8ce87495b7646ea60e1aab9011a09f7e7db0a096baa391"
+    },
+    "doc/theory/checks/factoring_width_results.json": {
+      "labelled_inputs": 3,
+      "sha256": "328a671d57e9e2ce79441c31d4828fb4e7d03e4a2a999c01ca274bf213f5bc96"
+    }
+  },
+  "prior_distinct_inputs": 704,
+  "prior_inputs_sha256": "1f9aa0655033798e7c2ce4fbbbec6cc2d4ba3f2f622de99e051e91cbe6cf865a",
+  "protocol": "doc/theory/factoring-fine-cover-native-protocol.md",
+  "protocol_sha256": "6384a1a3af77d2691291966229e8b149072a344b6ccec944148105b0e639ea10",
+  "python": "3.12.8",
+  "repetitions": 5,
+  "schema_version": 1,
+  "source_sha256": {
+    "factoring_adaptive.py": "42bf9dac71947dbbdfa842988e45325a42f5da9530ee109282d68f6324ffe046",
+    "factoring_direct_select.py": "3ed4868ddc6a7ad6a081e1826eb8ed3005d03ac52714527db3f1f548f96ad93f",
+    "factoring_fine_cover_cf.py": "5533853969a4ca22138644b654b5c1a84bfa7ae9f9e062dd6596b3f10820967f",
+    "factoring_fine_cover_native_cohort.py": "789cc4762a40dd427db471256d3d1f255f04ff653c85d5178b64867b58a34865",
+    "factoring_fine_cover_native_comparison.py": "db0a6f67837ab73cc6b79bf77ee977adddc047fbfda29559e86d864d713d7a19",
+    "factoring_fine_cover_native_search.py": "df8884761e004da7bad17dfab42efa5bb873f3857631b8e26f2d8645fb2d689b",
+    "factoring_form_compression.py": "1e994c76d801495107090108389cfd7c16d0d5d4cc0f07ec32e8bdb894353d68",
+    "factoring_global_batching.py": "ff4e2767db7cf7ab82b7ab79b26d9d08e4da240ed7f2c7990d96b6e3e4b8565f",
+    "factoring_global_cover.py": "366a6e0783e8244f67c3baf16315763dd4b032f4d597049f20e5b00c0f5f7333",
+    "factoring_global_cover_fast.py": "c4a22bf575f1c9510a5632e69a879ad927d97e86fb21e931f8445a6a1c132e0b",
+    "factoring_layer_bsgs.py": "0ec767a42f900de3a23f6ef24b33cd91280539b31f62017ec0b9777d0b500aa4",
+    "factoring_line_peeling.py": "80a2ae9423ec7935ca6b998965cf73aa0d04845f67b8ea0496a68248a381deb1",
+    "factoring_moments.py": "d914d816646a9cbfa886f1a82c3dc2f630d2fd8b993626b3996604720b3a2ab5",
+    "factoring_native_baseline.py": "ab364a4629c463241a25f015b5d9eef19eae3ec1f665360ff840aab813975478",
+    "factoring_native_search.py": "d29bc6d0a50c82304568a950850464ad20dbfcdb29f86decd36f2e31744c458c",
+    "factoring_peeling_search.py": "df7373e193bbf20e56171325b78d2964d42fc5cc3344bfe16639ed9c931836ff",
+    "factoring_progressive_batching.py": "11b171d6f8f7a02f2f568cbe4dbbf2d87b5537607b245b6ce23a154940d8f35b",
+    "factoring_screened_search.py": "72fc1917b1a6a7641f57957499160c50693fc97ac814df2056ca6486842ca939",
+    "factoring_sparse_babies.py": "919fd114fa2bdfb546ed312210a41c8e75322424d07e8f17ee39aa6943428d98",
+    "factoring_sparse_layout.py": "18289d4f9c1717a03eb4e1e5e1941e94a252227bfd073cd5a645b9ac6fae3fb0",
+    "factoring_sparse_search.py": "7b53d2de4e91976387cc376fcbcb397a45bfdae9f718eb214ce669b051a563c7",
+    "factoring_symbolic.py": "1276b5676e31721f9fb4aa69093e9f2e0db70ef5fe4ac8ba736c98b2df38f796",
+    "factoring_width_closure.py": "72b2e6ba1b6cc84a6330055988a75aa8ac8785b196848144599ec0b7255af882",
+    "native/factoring_common.hpp": "5575624eee73a3e3b124107166fe59300204287a968192a5fb567501d1fc83b8",
+    "native/factoring_geometry.hpp": "b1f969062707a2a24cc00413f20c35c1fcfb221720053ab5aad73522abaa937f",
+    "native/factoring_kernel.hpp": "ab1addce5bca58ef8f2e5b8130f6f59483304ca8abbea7286db5a752bf47c9f0",
+    "native/factoring_native.cpp": "83b1c548a28ed61b3896744723b809be349785675330f226f102b3945e3317b0"
+  },
+  "timeout_seconds": 30
+}

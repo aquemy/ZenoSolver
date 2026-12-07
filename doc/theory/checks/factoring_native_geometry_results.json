@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "empty_layer_rows": 508,
+    "gauss_steps": 33294,
+    "negative_support_width_cases": 559,
+    "panel_checks": 27522,
+    "screen_passes": 11984,
+    "signed_normal_width_cases": 107,
+    "singleton_panels": 324
+  },
+  "evidence_sha256": "9d485542fea43c57bfd5a8c26b24db95608fd282e2e7e77ec23e26afe60f98dd",
+  "input_count": 996,
+  "malformed_input_checks": 12,
+  "maximum_preparation_bits": 129,
+  "preparation_checks": 1992,
+  "schema_version": 1,
+  "seed": 20261204,
+  "signed_rational_width_checks": 708,
+  "singular_triangle_rejections": 3,
+  "source_sha256": {
+    "factoring_global_batching.py": "ff4e2767db7cf7ab82b7ab79b26d9d08e4da240ed7f2c7990d96b6e3e4b8565f",
+    "factoring_native_geometry_controls.py": "c136c26e0f8dd132d22b2ffe93a508fb0620b760c0412054a827a7cde4123350",
+    "factoring_screened_search.py": "72fc1917b1a6a7641f57957499160c50693fc97ac814df2056ca6486842ca939",
+    "factoring_sparse_layout.py": "18289d4f9c1717a03eb4e1e5e1941e94a252227bfd073cd5a645b9ac6fae3fb0",
+    "factoring_sparse_search.py": "7b53d2de4e91976387cc376fcbcb397a45bfdae9f718eb214ce669b051a563c7",
+    "factoring_symbolic.py": "1276b5676e31721f9fb4aa69093e9f2e0db70ef5fe4ac8ba736c98b2df38f796",
+    "factoring_width_closure.py": "72b2e6ba1b6cc84a6330055988a75aa8ac8785b196848144599ec0b7255af882",
+    "native/factoring_common.hpp": "5575624eee73a3e3b124107166fe59300204287a968192a5fb567501d1fc83b8",
+    "native/factoring_geometry.hpp": "b1f969062707a2a24cc00413f20c35c1fcfb221720053ab5aad73522abaa937f",
+    "native/factoring_geometry_controls.cpp": "6f53253d69e46f5405fd2f010fd7cd826d2bdd87ea2a31eb11dd6135ab957071"
+  },
+  "status": "passed"
+}

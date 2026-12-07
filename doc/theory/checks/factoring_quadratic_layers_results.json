@@ -1,0 +1,14 @@
+{
+  "exhaustive_polynomials": 37449,
+  "large_singular_controls": 20,
+  "layer_queries": 8459,
+  "maximum_control_modulus_bits": 4096,
+  "minimum_width_queries": 576,
+  "panel_direction_queries": 2880,
+  "physical_witnesses": 610,
+  "projection_images": 800,
+  "rejected_inputs": 41,
+  "sampled_polynomials": 3900,
+  "schema_version": 1,
+  "signed_intervals": 3900
+}

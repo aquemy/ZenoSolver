@@ -1,0 +1,10 @@
+{
+  "evidence_sha256": "131cd155a6c218ebd57beed6ed2c95f6c41cf6b603a38113def8c4fbaab6cc6c",
+  "factor_recoveries_checked": 2048,
+  "literal_certificate_checks": 2048,
+  "physical_panels": 256,
+  "range_checker_queries": 2048,
+  "schema_version": 1,
+  "seed": 202612034,
+  "status": "passed"
+}

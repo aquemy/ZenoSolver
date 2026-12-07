@@ -1,0 +1,233 @@
+{
+  "artifacts_sha256": {
+    "factoring_fine_cover_native_freeze.json": "4833691c9483b377b3349e57bc05be44725f47523d9e9f8978477026daf53c0e",
+    "factoring_fine_cover_native_raw.jsonl": "e2e8d581193357c8ff60f8426bf304308714ad97021da0b19059c99965ebf315",
+    "factoring_fine_cover_native_raw.outcomes.jsonl": "a033eee0ed3229997befd4337d3690291611e2f81669fe55c4627ad713b331e6",
+    "factoring_fine_cover_native_results.json": "d2e89e6cf238040b4f1763f2889904229ffa64872f2e0302755e157d17284480"
+  },
+  "backends": {
+    "availability": {
+      "brent": true,
+      "search": true
+    },
+    "dependency_files": 9,
+    "metadata_sha256": "65cf19651b38e8de53f8ab877638f76abb2056ba60f81c560fa98c3259681cf8",
+    "original_host_files_checked": false
+  },
+  "competitive_gate_passed": false,
+  "complete_comparisons": [
+    {
+      "candidate": "cf_raw",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "coarse_native",
+      "gate_passed": false,
+      "paired_query_losses": 118,
+      "paired_query_ties": 0,
+      "paired_query_wins": 2,
+      "per_input_losses": 24,
+      "per_input_ties": 0,
+      "per_input_wins": 0,
+      "whole_workload_ratio": 0.08728464313075865,
+      "whole_workload_win": false
+    },
+    {
+      "candidate": "cf_raw",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "flint_brent",
+      "gate_passed": false,
+      "paired_query_losses": 120,
+      "paired_query_ties": 0,
+      "paired_query_wins": 0,
+      "per_input_losses": 24,
+      "per_input_ties": 0,
+      "per_input_wins": 0,
+      "whole_workload_ratio": 0.003580784023520191,
+      "whole_workload_win": false
+    },
+    {
+      "candidate": "cf_coalesced",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "coarse_native",
+      "gate_passed": false,
+      "paired_query_losses": 120,
+      "paired_query_ties": 0,
+      "paired_query_wins": 0,
+      "per_input_losses": 24,
+      "per_input_ties": 0,
+      "per_input_wins": 0,
+      "whole_workload_ratio": 0.07427047313797923,
+      "whole_workload_win": false
+    },
+    {
+      "candidate": "cf_coalesced",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "flint_brent",
+      "gate_passed": false,
+      "paired_query_losses": 120,
+      "paired_query_ties": 0,
+      "paired_query_wins": 0,
+      "per_input_losses": 24,
+      "per_input_ties": 0,
+      "per_input_wins": 0,
+      "whole_workload_ratio": 0.003046887907112762,
+      "whole_workload_win": false
+    }
+  ],
+  "complete_median_seconds": {
+    "cf_coalesced": {
+      "search": 0.05613220497616567,
+      "total": 0.05615007894812152,
+      "verify": 1.5375990187749267e-05
+    },
+    "cf_raw": {
+      "search": 0.04776437606778927,
+      "total": 0.04777808306971565,
+      "verify": 1.5537982108071446e-05
+    },
+    "coarse_coalesced": {
+      "search": 0.0047109590377658606,
+      "total": 0.004723042977275327,
+      "verify": 1.083497772924602e-05
+    },
+    "coarse_native": {
+      "search": 0.004162291967077181,
+      "total": 0.004170292930211872,
+      "verify": 8.124974556267262e-06
+    },
+    "flint_brent": {
+      "search": 0.00015849896590225399,
+      "total": 0.00017108299653045833,
+      "verify": 7.040071068331599e-06
+    }
+  },
+  "complete_queries": 600,
+  "corruption_checks": {
+    "cases": [
+      "dropped_query",
+      "duplicated_query",
+      "reordered_queries",
+      "nonfinite_time",
+      "negative_time",
+      "zero_time",
+      "changed_factor",
+      "changed_status",
+      "changed_outcome_hash",
+      "completed_over_deadline",
+      "changed_summary",
+      "changed_backend_fingerprint",
+      "diagnostic_ranking_confusion"
+    ],
+    "rejected": 13
+  },
+  "diagnostic_preparations": {
+    "preparation_records": 240,
+    "without_returned_preparation": 0
+  },
+  "distinct_method_inputs": 168,
+  "limitations": [
+    "Elapsed-time measurements cannot be independently reproduced from saved records.",
+    "Positive preparation verification is outside the recorded query time.",
+    "Optimistic rows omit acquisition and merging and are not complete algorithms.",
+    "Without --check-runtime, backend files are validated by recorded fingerprints only."
+  ],
+  "optimistic_comparisons": [
+    {
+      "candidate": "cf_raw_zero_prep",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "coarse_native",
+      "paired_query_losses": 67,
+      "paired_query_ties": 0,
+      "paired_query_wins": 53,
+      "per_input_losses": 13,
+      "per_input_ties": 0,
+      "per_input_wins": 11,
+      "whole_workload_ratio": 0.3061664730922998,
+      "whole_workload_win": false
+    },
+    {
+      "candidate": "cf_raw_zero_prep",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "flint_brent",
+      "paired_query_losses": 120,
+      "paired_query_ties": 0,
+      "paired_query_wins": 0,
+      "per_input_losses": 24,
+      "per_input_ties": 0,
+      "per_input_wins": 0,
+      "whole_workload_ratio": 0.0125602394197118,
+      "whole_workload_win": false
+    },
+    {
+      "candidate": "cf_coalesced_zero_prep",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "coarse_native",
+      "paired_query_losses": 53,
+      "paired_query_ties": 0,
+      "paired_query_wins": 67,
+      "per_input_losses": 11,
+      "per_input_ties": 0,
+      "per_input_wins": 13,
+      "whole_workload_ratio": 0.3691968494687332,
+      "whole_workload_win": false
+    },
+    {
+      "candidate": "cf_coalesced_zero_prep",
+      "comparable_inputs": 24,
+      "comparable_query_pairs": 120,
+      "comparator": "flint_brent",
+      "paired_query_losses": 120,
+      "paired_query_ties": 0,
+      "paired_query_wins": 0,
+      "per_input_losses": 24,
+      "per_input_ties": 0,
+      "per_input_wins": 0,
+      "whole_workload_ratio": 0.015146011173250226,
+      "whole_workload_win": false
+    }
+  ],
+  "optimistic_median_seconds": {
+    "cf_coalesced_zero_prep": {
+      "search": 0.011277956975391135,
+      "total": 0.011295581032754853,
+      "verify": 1.7831975128501654e-05
+    },
+    "cf_raw_zero_prep": {
+      "search": 0.013602959021227434,
+      "total": 0.013620998041005805,
+      "verify": 1.399993197992444e-05
+    }
+  },
+  "optimistic_queries": 240,
+  "outcome_checks": {
+    "accepted_negative_outcomes": 0,
+    "positive_preparation_checks": 72,
+    "proper_factor_outcomes": 120,
+    "unique_outcomes_checked": 120
+  },
+  "outcomes": 120,
+  "practical_gate_passed": false,
+  "provenance": {
+    "historical_artifact_census_checked": true,
+    "historical_artifacts": 112,
+    "historical_commit_checked": true,
+    "historical_inputs": 704,
+    "prior_inputs_sha256": "1f9aa0655033798e7c2ce4fbbbec6cc2d4ba3f2f622de99e051e91cbe6cf865a",
+    "source_closure_sha256": "6b0081d4d613ede34949869391271d7ef893d0a520e2091a11e1a49a0572f0ce",
+    "source_files": 27
+  },
+  "schema_version": 1,
+  "scope": "saved records, source provenance and stored certificate verification only; no searches or timings",
+  "source_commit": "87be743ed90e794f9fb71d504c2bcb2b5a885395",
+  "status": "passed",
+  "statuses": {
+    "completed": 840
+  },
+  "total_queries": 840
+}

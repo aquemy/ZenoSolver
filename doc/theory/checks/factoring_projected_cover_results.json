@@ -1,0 +1,18 @@
+{
+  "checker_dependencies": "shared point-count, integer sign-run and polynomial-root primitives; independent range reconstruction",
+  "counts": {
+    "cap_rejections": 52,
+    "covers": 5607,
+    "empty_support": 4553,
+    "factors_recovered": 810,
+    "malformed_contexts_rejected": 4,
+    "malformed_panels_rejected": 3,
+    "malformed_rejected": 56070,
+    "nonempty_zero_levels": 142,
+    "old_contract_rejected": 5607,
+    "positive_queries": 735
+  },
+  "mismatches": 0,
+  "schema_version": 1,
+  "trace_sha256": "6ba61f769cea1eb55e52d4d476744d15e4a0cc0022fed7cc0316cf4c574264f1"
+}
